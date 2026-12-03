@@ -1,0 +1,11 @@
+20130416
+[13:56:12.888] ---Patch Start : PatchCheck--- 
+[13:56:18.232] CFileManager::size [263633] 
+[13:56:18.279] CFileManager::ReadANSICode SUCCESSED 
+[13:56:18.310] CFileManager::DATA LEN [263633] , OUT LEN [263569] 
+[13:56:18.310] CFileManager::ReadANSICode DECODE SUCCESSED 
+[14:23:28.623] ---Patch Start : PatchCheck--- 
+[14:23:28.701] CFileManager::size [263633] 
+[14:23:28.701] CFileManager::ReadANSICode SUCCESSED 
+[14:23:28.748] CFileManager::DATA LEN [263633] , OUT LEN [263569] 
+[14:23:28.748] CFileManager::ReadANSICode DECODE SUCCESSED 

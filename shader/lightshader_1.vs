@@ -1,0 +1,27 @@
+vs_2_0
+
+def c9, 3, 1 , 0 , 0
+
+dcl_position v0
+dcl_normal v1
+dcl_texcoord0 v2
+
+dcl_texcoord1 v3
+dcl_texcoord2 v4
+
+dcl_texcoord3 v5
+dcl_texcoord4 v6
+
+mul r0, v5.xyzw, c9.xxxx
+
+//Set 1
+mova a0.x, r0.x
+m4x3 r1.xyz,v0,c[a0.x + 10]
+//blend them
+mul r3.xyz,r1.xyz,v3.xxx
+
+mov r3.w, c9.y
+m4x4 oPos, r3, c0
+mov oT0.xy, v2.xy
+
+
