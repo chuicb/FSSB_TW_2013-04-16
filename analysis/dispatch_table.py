@@ -226,7 +226,11 @@ def merge_into(json_path, fn_name):
     added = 0
     for pid, handler in arms.items():
         key = str(pid)
-        if key not in data['cases'] and key not in inline:
+        # an id that is in `cases` with value None is exactly an inline arm, so
+        # it belongs here too; only ids with a real table address are excluded
+        if data['cases'].get(key) is not None:
+            continue
+        if key not in inline:
             inline[key] = handler
             added += 1
     json.dump(data, open(json_path, 'w'), indent=1, sort_keys=True)
@@ -288,6 +292,41 @@ def build_lobby_ids(out_path='server/fssb/lobby_ids.py'):
 
     a, ai = split(d6)
     b, bi = split(d5)
+
+    # packet id -> handler symbol.  Inline arms carry it in the dump; jump-table
+    # arms are a small basic block ending in `call <handler>`, so decode those.
+    handlers = {}
+    for dump in (d5, d6):
+        for k, v in dump.get('inline_cases', {}).items():
+            if v:
+                handlers[int(k)] = v
+    try:
+        import pefile
+        from capstone import CS_ARCH_X86, CS_MODE_32, Cs
+        pe = pefile.PE('FreeStyleU_DEVM.exe')
+        base = pe.OPTIONAL_HEADER.ImageBase
+        data = pe.get_memory_mapped_image()
+        md = Cs(CS_ARCH_X86, CS_MODE_32)
+
+        def decode_arm(addr):
+            for ins in md.disasm(data[addr - base:addr - base + 0x40], addr):
+                if ins.mnemonic == 'call' and ins.op_str.startswith('0x'):
+                    return 'sub_%X' % int(ins.op_str, 16)
+                if ins.mnemonic in ('jmp', 'ret'):
+                    return None
+            return None
+
+        for dump in (d5, d6):
+            for k, v in dump.get('cases', {}).items():
+                if v and int(k) not in handlers:
+                    try:
+                        sym = decode_arm(int(v, 16))
+                    except (ValueError, TypeError):
+                        sym = None
+                    if sym:
+                        handlers[int(k)] = sym
+    except Exception as exc:
+        print('(arm decode skipped: %s)' % exc)
     everything = sorted(set(a) | set(ai) | set(b) | set(bi))
 
     with open(out_path, 'w') as fh:
@@ -302,6 +341,10 @@ def build_lobby_ids(out_path='server/fssb/lobby_ids.py'):
         fh.write('SHARED_LAYER_INLINE = %s\n\n' % pprint.pformat(bi, width=76))
         fh.write('#: Every id either dispatcher can route: %d.\n' % len(everything))
         fh.write('ALL = %s\n\n' % pprint.pformat(everything, width=76))
+        fh.write('#: packet id -> handler symbol, where the handler could be resolved.\n')
+        fh.write('#: Jump-table arms and inline arms come from the machine code;\n')
+        fh.write('#: anything in analysis/handler_overrides.json is hand-verified.\n')
+        fh.write('HANDLERS = %s\n\n' % pprint.pformat(handlers, width=76))
         fh.write('''ALL_SET = frozenset(ALL)
 LOBBY_SET = frozenset(LOBBY_LAYER)
 LOBBY_INLINE_SET = frozenset(LOBBY_LAYER_INLINE)
@@ -326,6 +369,11 @@ def which(pid):
 def inline(pid):
     """True when the case sits inline at a `cmp` rather than in a jump table."""
     return pid in LOBBY_INLINE_SET or pid in SHARED_INLINE_SET
+
+
+def handler(pid):
+    """The handler symbol for this id, or None when it was not resolved."""
+    return HANDLERS.get(pid)
 ''')
     print('wrote %s (%d ids)' % (out_path, len(everything)))
     return everything

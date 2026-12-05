@@ -96,7 +96,7 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | **3002 房間／頻道列表（4 種 kind）** | ✅ 用 unicorn 跑真實 `sub_709E00` 驗證 8 種組合 |
 | **3450 3002 的單 byte 回應** | ✅ `sub_709BA0` 唯一呼叫者在 3002 尾端 |
 | **3451 / 3461 查詢答案（5 bytes）** | ✅ `sub_709B10` / `sub_709C90` |
-| **45 個內聯 arm 全解** | ✅ `analysis/inline_cases.py` 遞迴下降 |
+| **96 個派發 id 全解（修正）** | ✅ byte 重映射表，見 `analysis/15` |
 | **3006 / 3008 房間狀態與錯誤** | ✅ `sub_707E00` / `sub_7083E0` |
 | **3012 單一房間詳情（3 種 layout）** | ✅ `sub_70CD10` |
 | 玩家列表（介面 28）同步 | ⬜ 尚未定位 |
@@ -225,8 +225,17 @@ python3 analysis/interface_factory.py       # -> interface_factory.json
 python3 analysis/verify_6077.py             # -> 6077 格式驗證
 python3 analysis/verify_6011.py             # -> 6011 格式驗證
 python3 analysis/verify_3002.py             # -> 3002 選擇器驗證
-python3 analysis/inline_cases.py            # -> 45 個內聯 arm
+python3 analysis/dispatch_precise.py        # -> 96 個 id（權威）
+python3 analysis/build_precise_ids.py       # -> 重新產生 lobby_ids.py
 ```
+
+> **⚠ 派發數是 96，不是 158。** `sub_6F4690` 的跳表是 **byte 重映射**：
+> `ecx` 是從 `BYTETAB + (id - BASE)` 讀出的 byte，值 10 = 「沒有 case」。
+> 舊解碼按索引直接讀，憑空生出 62 個不存在的 id（79/119/170/203 等）。
+> 詳見 `analysis/15_dispatch_correction.md`。
+>
+> 已實作的封包（6011/6077/3002/6167/7415/3450）**不受影響**，
+> 因為它們的 handler 都是靠 unicorn 執行驗證獨立確認的。
 
 房間畫面的三支封包：
 

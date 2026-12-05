@@ -1,0 +1,578 @@
+{
+ "10022": {
+  "arm": "0x6f4f3b",
+  "handler": "sub_721150",
+  "how": "inline",
+  "vslot": null
+ },
+ "1004": {
+  "arm": "0x6f4ad1",
+  "handler": "sub_707910",
+  "how": "inline",
+  "vslot": null
+ },
+ "1501": {
+  "arm": "0x6f541f",
+  "handler": "sub_723EA0",
+  "how": "inline",
+  "vslot": null
+ },
+ "3002": {
+  "arm": "0x6f4b29",
+  "handler": "sub_709E00",
+  "how": "inline",
+  "vslot": null
+ },
+ "3004": {
+  "arm": "0x6f4bad",
+  "handler": "sub_5FFB60",
+  "how": "inline",
+  "vslot": null
+ },
+ "3006": {
+  "arm": "0x6f4ae7",
+  "handler": "sub_707E00",
+  "how": "inline",
+  "vslot": null
+ },
+ "3008": {
+  "arm": "0x6f4afd",
+  "handler": "sub_7083E0",
+  "how": "inline",
+  "vslot": null
+ },
+ "3012": {
+  "arm": "0x6f4c1b",
+  "handler": "sub_70CD10",
+  "how": "inline",
+  "vslot": null
+ },
+ "32100": {
+  "arm": "0x6f534c",
+  "handler": "sub_722AF0",
+  "how": "inline",
+  "vslot": null
+ },
+ "3451": {
+  "arm": "0x6f4b3f",
+  "handler": "sub_709B10",
+  "how": "inline",
+  "vslot": null
+ },
+ "3461": {
+  "arm": "0x6f4b55",
+  "handler": "sub_709C90",
+  "how": "inline",
+  "vslot": null
+ },
+ "3502": {
+  "arm": "0x6f53a4",
+  "handler": "sub_722FD0",
+  "how": "inline",
+  "vslot": null
+ },
+ "3506": {
+  "arm": "0x6f5378",
+  "handler": "sub_722EF0",
+  "how": "inline",
+  "vslot": null
+ },
+ "3514": {
+  "arm": "0x6f53ba",
+  "handler": "sub_70D480",
+  "how": "inline",
+  "vslot": null
+ },
+ "40000": {
+  "arm": "0x6f5211",
+  "handler": "sub_AE7110",
+  "how": "inline",
+  "vslot": null
+ },
+ "4010": {
+  "arm": "0x6f5025",
+  "handler": "sub_68E9F0",
+  "how": "inline",
+  "vslot": null
+ },
+ "5002": {
+  "arm": "0x6f4bc3",
+  "handler": "sub_70C350",
+  "how": "inline",
+  "vslot": null
+ },
+ "5042": {
+  "arm": "0x6f4f51",
+  "handler": "sub_6F75C0",
+  "how": "inline",
+  "vslot": null
+ },
+ "5202": {
+  "arm": "0x6f4c31",
+  "handler": null,
+  "how": "inline",
+  "vslot": "0xc0"
+ },
+ "5317": {
+  "arm": "0x6f538e",
+  "handler": "sub_70D1A0",
+  "how": "inline",
+  "vslot": null
+ },
+ "5319": {
+  "arm": "0x6f5432",
+  "handler": "sub_723040",
+  "how": "inline",
+  "vslot": null
+ },
+ "5504": {
+  "arm": "0x6f5276",
+  "handler": "sub_5F5F60",
+  "how": "inline",
+  "vslot": null
+ },
+ "5506": {
+  "arm": "0x6f5260",
+  "handler": "sub_722670",
+  "how": "inline",
+  "vslot": null
+ },
+ "5508": {
+  "arm": "0x6f524a",
+  "handler": "sub_722530",
+  "how": "inline",
+  "vslot": null
+ },
+ "5510": {
+  "arm": "0x6f5234",
+  "handler": "sub_7223F0",
+  "how": "inline",
+  "vslot": null
+ },
+ "6011": {
+  "arm": "0x6f4bd9",
+  "handler": "sub_70D5E0",
+  "how": "inline",
+  "vslot": null
+ },
+ "6017": {
+  "arm": "0x6f5001",
+  "handler": "sub_68E9F0",
+  "how": "table",
+  "vslot": null
+ },
+ "6030": {
+  "arm": "0x6f509b",
+  "handler": null,
+  "how": "table",
+  "vslot": "0x5c"
+ },
+ "6039": {
+  "arm": "0x6f4bef",
+  "handler": "sub_7188B0",
+  "how": "table",
+  "vslot": null
+ },
+ "6041": {
+  "arm": "0x6f51fb",
+  "handler": "sub_6F74F0",
+  "how": "table",
+  "vslot": null
+ },
+ "6045": {
+  "arm": "0x6f4c05",
+  "handler": "sub_70B630",
+  "how": "table",
+  "vslot": null
+ },
+ "6062": {
+  "arm": "0x6f4b81",
+  "handler": "sub_70B860",
+  "how": "table",
+  "vslot": null
+ },
+ "6068": {
+  "arm": "0x6f4e2d",
+  "handler": "sub_718D10",
+  "how": "table",
+  "vslot": null
+ },
+ "6077": {
+  "arm": "0x6f4c91",
+  "handler": "sub_71A0B0",
+  "how": "table",
+  "vslot": null
+ },
+ "6084": {
+  "arm": "0x6f52ec",
+  "handler": null,
+  "how": "table",
+  "vslot": "0xc4"
+ },
+ "6102": {
+  "arm": "0x6f4b97",
+  "handler": "sub_70BE00",
+  "how": "table",
+  "vslot": null
+ },
+ "6152": {
+  "arm": "0x6f4b6b",
+  "handler": "sub_70B6E0",
+  "how": "table",
+  "vslot": null
+ },
+ "6168": {
+  "arm": "0x6f4dc5",
+  "handler": "sub_7209B0",
+  "how": "table",
+  "vslot": null
+ },
+ "6172": {
+  "arm": "0x6f4d99",
+  "handler": "sub_71B940",
+  "how": "table",
+  "vslot": null
+ },
+ "6220": {
+  "arm": "0x6f4abb",
+  "handler": "sub_6F7560",
+  "how": "table",
+  "vslot": null
+ },
+ "6301": {
+  "arm": "0x6f4cd3",
+  "handler": "sub_71D350",
+  "how": "inline",
+  "vslot": null
+ },
+ "6302": {
+  "arm": "0x6f4d2b",
+  "handler": "sub_71E030",
+  "how": "table",
+  "vslot": null
+ },
+ "6306": {
+  "arm": "0x6f4ce9",
+  "handler": "sub_71D6D0",
+  "how": "table",
+  "vslot": null
+ },
+ "6308": {
+  "arm": "0x6f4d41",
+  "handler": "sub_71E220",
+  "how": "table",
+  "vslot": null
+ },
+ "6311": {
+  "arm": "0x6f4cff",
+  "handler": "sub_71DB70",
+  "how": "table",
+  "vslot": null
+ },
+ "6314": {
+  "arm": "0x6f4d15",
+  "handler": "sub_71DBD0",
+  "how": "table",
+  "vslot": null
+ },
+ "6317": {
+  "arm": "0x6f4d6d",
+  "handler": "sub_71E280",
+  "how": "table",
+  "vslot": null
+ },
+ "6331": {
+  "arm": "0x6f4d57",
+  "handler": "sub_71B070",
+  "how": "table",
+  "vslot": null
+ },
+ "6336": {
+  "arm": "0x6f4cbd",
+  "handler": "sub_71C020",
+  "how": "table",
+  "vslot": null
+ },
+ "6340": {
+  "arm": "0x6f4d83",
+  "handler": "sub_71BAF0",
+  "how": "table",
+  "vslot": null
+ },
+ "6341": {
+  "arm": "0x6f4daf",
+  "handler": "sub_71BFC0",
+  "how": "table",
+  "vslot": null
+ },
+ "6344": {
+  "arm": "0x6f4e59",
+  "handler": "sub_71C480",
+  "how": "table",
+  "vslot": null
+ },
+ "6346": {
+  "arm": "0x6f4e85",
+  "handler": "sub_71CDC0",
+  "how": "table",
+  "vslot": null
+ },
+ "6348": {
+  "arm": "0x6f4e43",
+  "handler": "sub_71C250",
+  "how": "table",
+  "vslot": null
+ },
+ "6350": {
+  "arm": "0x6f4e6f",
+  "handler": "sub_71CB90",
+  "how": "table",
+  "vslot": null
+ },
+ "6354": {
+  "arm": "0x6f540c",
+  "handler": "sub_6F5F90",
+  "how": "table",
+  "vslot": null
+ },
+ "6412": {
+  "arm": "0x6f4df9",
+  "handler": "sub_70C050",
+  "how": "table",
+  "vslot": null
+ },
+ "6420": {
+  "arm": "0x6f4ddb",
+  "handler": null,
+  "how": "table",
+  "vslot": "0xb0"
+ },
+ "6421": {
+  "arm": "0x6f4e0f",
+  "handler": null,
+  "how": "table",
+  "vslot": "0xb4"
+ },
+ "6712": {
+  "arm": "0x6f4f7d",
+  "handler": "sub_71DE10",
+  "how": "inline",
+  "vslot": null
+ },
+ "6726": {
+  "arm": "0x6f4fa9",
+  "handler": "sub_71D510",
+  "how": "table",
+  "vslot": null
+ },
+ "6728": {
+  "arm": "0x6f4fbf",
+  "handler": "sub_71D730",
+  "how": "table",
+  "vslot": null
+ },
+ "6730": {
+  "arm": "0x6f4fd5",
+  "handler": "sub_71D790",
+  "how": "table",
+  "vslot": null
+ },
+ "6736": {
+  "arm": "0x6f4f67",
+  "handler": "sub_70C1D0",
+  "how": "table",
+  "vslot": null
+ },
+ "6740": {
+  "arm": "0x6f4f93",
+  "handler": "sub_720C40",
+  "how": "table",
+  "vslot": null
+ },
+ "6767": {
+  "arm": "0x6f53e6",
+  "handler": "sub_725010",
+  "how": "table",
+  "vslot": null
+ },
+ "6773": {
+  "arm": "0x6f53f9",
+  "handler": "sub_725140",
+  "how": "table",
+  "vslot": null
+ },
+ "6813": {
+  "arm": "0x6f5362",
+  "handler": "sub_6F5E40",
+  "how": "table",
+  "vslot": null
+ },
+ "6835": {
+  "arm": "0x6f5102",
+  "handler": null,
+  "how": "table",
+  "vslot": "0x5c"
+ },
+ "6896": {
+  "arm": "0x6f5049",
+  "handler": "sub_68E9F0",
+  "how": "table",
+  "vslot": null
+ },
+ "7077": {
+  "arm": "0x6f51e5",
+  "handler": "sub_6F7270",
+  "how": "inline",
+  "vslot": null
+ },
+ "7100": {
+  "arm": "0x6f5445",
+  "handler": "sub_725AF0",
+  "how": "inline",
+  "vslot": null
+ },
+ "7101": {
+  "arm": "0x6f5458",
+  "handler": "sub_725D10",
+  "how": "inline",
+  "vslot": null
+ },
+ "7108": {
+  "arm": "0x6f4ca7",
+  "handler": "sub_71A320",
+  "how": "inline",
+  "vslot": null
+ },
+ "7112": {
+  "arm": "0x6f4ec7",
+  "handler": null,
+  "how": "inline",
+  "vslot": "0x2c"
+ },
+ "7201": {
+  "arm": "0x6f4c4f",
+  "handler": "sub_7112E0",
+  "how": "inline",
+  "vslot": null
+ },
+ "7301": {
+  "arm": "0x6f5169",
+  "handler": "sub_68E9F0",
+  "how": "inline",
+  "vslot": null
+ },
+ "7420": {
+  "arm": "0x6f4e9b",
+  "handler": "sub_70CB90",
+  "how": "inline",
+  "vslot": null
+ },
+ "7422": {
+  "arm": "0x6f4eb1",
+  "handler": "sub_70CC50",
+  "how": "inline",
+  "vslot": null
+ },
+ "8002": {
+  "arm": "0x6f4c65",
+  "handler": "sub_719430",
+  "how": "table",
+  "vslot": null
+ },
+ "8006": {
+  "arm": "0x6f4b13",
+  "handler": "sub_708AE0",
+  "how": "table",
+  "vslot": null
+ },
+ "8020": {
+  "arm": "0x6f4c7b",
+  "handler": "sub_708170",
+  "how": "table",
+  "vslot": null
+ },
+ "8066": {
+  "arm": "0x6f4feb",
+  "handler": "sub_709670",
+  "how": "table",
+  "vslot": null
+ },
+ "8070": {
+  "arm": "0x6f506d",
+  "handler": "sub_68E9F0",
+  "how": "table",
+  "vslot": null
+ },
+ "8081": {
+  "arm": "0x6f51b9",
+  "handler": "sub_7075E0",
+  "how": "table",
+  "vslot": null
+ },
+ "8083": {
+  "arm": "0x6f51cf",
+  "handler": "sub_707630",
+  "how": "inline",
+  "vslot": null
+ },
+ "8212": {
+  "arm": "0x6f530a",
+  "handler": "sub_6F6790",
+  "how": "inline",
+  "vslot": null
+ },
+ "8262": {
+  "arm": "0x6f5320",
+  "handler": "sub_6F6660",
+  "how": "inline",
+  "vslot": null
+ },
+ "8280": {
+  "arm": "0x6f52aa",
+  "handler": "sub_6F67F0",
+  "how": "inline",
+  "vslot": null
+ },
+ "8281": {
+  "arm": "0x6f528c",
+  "handler": null,
+  "how": "inline",
+  "vslot": "0xe0"
+ },
+ "8437": {
+  "arm": "0x6f53d0",
+  "handler": "sub_7230B0",
+  "how": "inline",
+  "vslot": null
+ },
+ "8613": {
+  "arm": "0x6f518d",
+  "handler": "sub_721D10",
+  "how": "inline",
+  "vslot": null
+ },
+ "8619": {
+  "arm": "0x6f51a3",
+  "handler": "sub_721470",
+  "how": "inline",
+  "vslot": null
+ },
+ "8801": {
+  "arm": "0x6f5336",
+  "handler": "sub_6F6450",
+  "how": "inline",
+  "vslot": null
+ },
+ "9301": {
+  "arm": "0x6f52c0",
+  "handler": "sub_5FCCF0",
+  "how": "inline",
+  "vslot": null
+ },
+ "9303": {
+  "arm": "0x6f52d6",
+  "handler": "sub_5FD2F0",
+  "how": "inline",
+  "vslot": null
+ }
+}

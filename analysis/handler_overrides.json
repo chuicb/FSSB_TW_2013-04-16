@@ -1,0 +1,23 @@
+{
+ "_comment": "Hand-verified packet id -> handler. These ids' inline arms could not be auto-resolved (the je target lands inside a shared block). Keyed by id; value is the handler. Merged by build_lobby_ids.py after every table rebuild.",
+ "79": {
+  "handler": "sub_722AF0",
+  "arm": "0x6F5358",
+  "note": "shared arm with 119 and 170; one call, then jmp to the function tail"
+ },
+ "119": {
+  "handler": "sub_722AF0",
+  "arm": "0x6F5358",
+  "note": "same shared arm as 79"
+ },
+ "170": {
+  "handler": "sub_722AF0",
+  "arm": "0x6F5358",
+  "note": "same shared arm as 79"
+ },
+ "203": {
+  "handler": "sub_71E030",
+  "arm": "0x6F4D37",
+  "note": "call then jmp; the arm is a single call"
+ }
+}

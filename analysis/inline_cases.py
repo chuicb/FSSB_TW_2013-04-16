@@ -75,6 +75,22 @@ def walk(md, data, lo, hi):
     return seen
 
 
+_IMAGE = None
+
+
+def self_insn(addr):
+    """Decode one instruction anywhere in the image (used for arm windows)."""
+    global _IMAGE
+    if _IMAGE is None:
+        pe, data, md = _decoder()
+        _IMAGE = (pe.OPTIONAL_HEADER.ImageBase, data, md)
+    base, data, md = _IMAGE
+    try:
+        return next(md.disasm(data[addr - base:addr - base + 16], addr))
+    except StopIteration:
+        return None
+
+
 def inline_arms(func_name):
     """{packet_id: {'cmp': addr, 'arm': addr, 'call': addr}} for one dispatcher."""
     lo, hi = FUNCS[func_name]
@@ -106,14 +122,16 @@ def inline_arms(func_name):
                 # than continuing past the je (which falls into the next cmp)
                 call = None
                 a2 = arm
-                for _ in range(12):
-                    if a2 not in seen:
+                # the je target can land a few bytes into the arm (the compiler
+                # reuses one block), so scan a window for the call
+                for _ in range(40):
+                    cand = self_insn(a2)
+                    if cand is None:
                         break
-                    cand = seen[a2]
                     if cand.mnemonic == 'call' and cand.op_str.startswith('0x'):
                         call = int(cand.op_str, 16)
                         break
-                    if cand.mnemonic in ('jmp', 'ret', 'je', 'jne'):
+                    if cand.mnemonic in ('jmp', 'ret'):
                         break
                     a2 += cand.size
                 if call is not None:

@@ -121,8 +121,23 @@ async def scenario():
               not lobby_ids.is_lobby_packet(10032))
         check('1101 is not a lobby packet',
               not lobby_ids.is_lobby_packet(1101))
-        check('lobby table is the 158 decoded ids',
-              len(lobby_ids.ALL) == 158, '(%d)' % len(lobby_ids.ALL))
+        # 96, not the 158 an earlier decoder reported: sub_6F4690 routes through
+        # byte-remap tables, and a byte of 10 means "no case here".  Reading the
+        # pointer tables by raw index invented 62 ids that never existed
+        # (analysis/15).  79/119/170/203 were among them.
+        check('lobby table is the 96 decoded ids',
+              len(lobby_ids.ALL) == 96, '(%d)' % len(lobby_ids.ALL))
+        check('the 62 phantom ids are gone',
+              not any(lobby_ids.is_lobby_packet(p)
+                      for p in (79, 119, 170, 203)))
+        check('6077 still routes to sub_71A0B0',
+              lobby_ids.handler(6077) == 'sub_71A0B0',
+              str(lobby_ids.handler(6077)))
+        check('7077 is a different packet from 6077',
+              lobby_ids.handler(7077) == 'sub_6F7270'
+              and lobby_ids.handler(6077) != lobby_ids.handler(7077),
+              '%s vs %s' % (lobby_ids.handler(7077),
+                            lobby_ids.handler(6077)))
         check('6011 is a lobby packet', lobby_ids.is_lobby_packet(6011))
         check('6011 is in the lobby layer',
               lobby_ids.which(6011) == 'lobby', str(lobby_ids.which(6011)))
