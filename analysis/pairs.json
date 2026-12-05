@@ -1,0 +1,3219 @@
+[
+ {
+  "id": 1003,
+  "composer": "009940A0",
+  "reader": "sub_A245B0",
+  "variant": "fields_compressed",
+  "nfields": 13,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1003,
+  "composer": "00A241D0",
+  "reader": "sub_A245B0",
+  "variant": "fields_compressed",
+  "nfields": 13,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "009943F0",
+  "reader": "sub_A1C150",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "00A24850",
+  "reader": "sub_A1C150",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1007,
+  "composer": "00991450",
+  "reader": "sub_A1C150",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1007,
+  "composer": "00A1BDA0",
+  "reader": "sub_A1C150",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "009943F0",
+  "reader": "sub_A24A60",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "00A24850",
+  "reader": "sub_A24A60",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1008,
+  "composer": "00991AE0",
+  "reader": "sub_A1D820",
+  "variant": "fields_compressed",
+  "nfields": 15,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1008,
+  "composer": "00A1D400",
+  "reader": "sub_A1D820",
+  "variant": "fields_compressed",
+  "nfields": 15,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1009,
+  "composer": "00994570",
+  "reader": "sub_A24DB0",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1009,
+  "composer": "00A24B60",
+  "reader": "sub_A24DB0",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1011,
+  "composer": "00991ED0",
+  "reader": "sub_A1E4E0",
+  "variant": "fields_compressed",
+  "nfields": 9,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1011,
+  "composer": "00A1E200",
+  "reader": "sub_A1E4E0",
+  "variant": "fields_compressed",
+  "nfields": 9,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00992870",
+  "reader": "sub_A20270",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00A20020",
+  "reader": "sub_A20270",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00992870",
+  "reader": "sub_A1B970",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00A20020",
+  "reader": "sub_A1B970",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1013,
+  "composer": "009912B0",
+  "reader": "sub_A1B970",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1013,
+  "composer": "00A1B740",
+  "reader": "sub_A1B970",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00992460",
+  "reader": "sub_A1F000",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00A1ECE0",
+  "reader": "sub_A1F000",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1015,
+  "composer": "00994730",
+  "reader": "sub_A25100",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1015,
+  "composer": "00A24EF0",
+  "reader": "sub_A25100",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00992460",
+  "reader": "sub_A1EA60",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00A1ECE0",
+  "reader": "sub_A1EA60",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1017,
+  "composer": "00992130",
+  "reader": "sub_A1EA60",
+  "variant": "fields_compressed",
+  "nfields": 12,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1017,
+  "composer": "00A1E6A0",
+  "reader": "sub_A1EA60",
+  "variant": "fields_compressed",
+  "nfields": 12,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1017,
+  "composer": "00992130",
+  "reader": "sub_A1FA00",
+  "variant": "fields_compressed",
+  "nfields": 12,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1017,
+  "composer": "00A1E6A0",
+  "reader": "sub_A1FA00",
+  "variant": "fields_compressed",
+  "nfields": 12,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "009926B0",
+  "reader": "sub_A1FEE0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "00A1FC90",
+  "reader": "sub_A1FEE0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "009926B0",
+  "reader": "sub_A20610",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "00A1FC90",
+  "reader": "sub_A20610",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1020,
+  "composer": "00992A30",
+  "reader": "sub_A20610",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1020,
+  "composer": "00A203B0",
+  "reader": "sub_A20610",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1022,
+  "composer": "00992E80",
+  "reader": "sub_A20EE0",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1022,
+  "composer": "00A20C80",
+  "reader": "sub_A20EE0",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993060",
+  "reader": "sub_A21270",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993220",
+  "reader": "sub_A21270",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00A21030",
+  "reader": "sub_A21270",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993060",
+  "reader": "sub_A215E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993220",
+  "reader": "sub_A215E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00A21030",
+  "reader": "sub_A215E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1024,
+  "composer": "00A213A0",
+  "reader": "sub_A215E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1025,
+  "composer": "009935A0",
+  "reader": "sub_A21CB0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1025,
+  "composer": "00A21A80",
+  "reader": "sub_A21CB0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "009938E0",
+  "reader": "sub_A22300",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "00A220C0",
+  "reader": "sub_A22300",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "009938E0",
+  "reader": "sub_A22860",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "00A220C0",
+  "reader": "sub_A22860",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1027,
+  "composer": "00993AA0",
+  "reader": "sub_A22860",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1027,
+  "composer": "00A225E0",
+  "reader": "sub_A22860",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1028,
+  "composer": "00991160",
+  "reader": "sub_A1B640",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1028,
+  "composer": "00A1B470",
+  "reader": "sub_A1B640",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1031,
+  "composer": "00993C60",
+  "reader": "sub_A23BE0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1031,
+  "composer": "00A23920",
+  "reader": "sub_A23BE0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1033,
+  "composer": "00993F20",
+  "reader": "sub_A240E0",
+  "variant": "fields_compressed",
+  "nfields": 4,
+  "types": [
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1033,
+  "composer": "00A23EE0",
+  "reader": "sub_A240E0",
+  "variant": "fields_compressed",
+  "nfields": 4,
+  "types": [
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1034,
+  "composer": "00991800",
+  "reader": "sub_A1C7D0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1034,
+  "composer": "00A1C570",
+  "reader": "sub_A1C7D0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1038,
+  "composer": "00A1D070",
+  "reader": "sub_A1D1A0",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1039,
+  "composer": "00A22430",
+  "reader": "sub_A21950",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1040,
+  "composer": "009933E0",
+  "reader": "sub_A21950",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1040,
+  "composer": "00A21710",
+  "reader": "sub_A21950",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1041,
+  "composer": "00A1BA90",
+  "reader": "sub_A1BCA0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00993740",
+  "reader": "sub_A21FA0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00A21DD0",
+  "reader": "sub_A21FA0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00993740",
+  "reader": "sub_A1E0C0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00A21DD0",
+  "reader": "sub_A1E0C0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1046,
+  "composer": "00A38ED0",
+  "reader": "sub_A38F80",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1102,
+  "composer": "00A30250",
+  "reader": "sub_A30B50",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6632,
+  "composer": "009814E0",
+  "reader": "sub_C6F260",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6500,
+  "composer": "00A4BC00",
+  "reader": "sub_A25270",
+  "variant": "fields_plain",
+  "nfields": 9,
+  "types": [
+   "u32",
+   "u32",
+   "f32",
+   "f32",
+   "f32",
+   "f32",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1242,
+  "composer": "00A1F1B0",
+  "reader": "sub_A1F390",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1000,
+  "composer": "00990EE0",
+  "reader": "sub_A4E430",
+  "variant": "fields_plain",
+  "nfields": 5,
+  "types": [
+   "u32",
+   "u32",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1000,
+  "composer": "00A1AFF0",
+  "reader": "sub_A4E430",
+  "variant": "fields_plain",
+  "nfields": 5,
+  "types": [
+   "u32",
+   "u32",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1003,
+  "composer": "009940A0",
+  "reader": "sub_A4ECB0",
+  "variant": "fields_compressed",
+  "nfields": 13,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1003,
+  "composer": "00A241D0",
+  "reader": "sub_A4ECB0",
+  "variant": "fields_compressed",
+  "nfields": 13,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 5013,
+  "composer": "00A58D50",
+  "reader": "sub_A1B370",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 1004,
+  "composer": "009943F0",
+  "reader": "sub_A4F3E0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "00A24850",
+  "reader": "sub_A4F3E0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "009943F0",
+  "reader": "sub_A4F950",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1004,
+  "composer": "00A24850",
+  "reader": "sub_A4F950",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1007,
+  "composer": "00991450",
+  "reader": "sub_A4F950",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1007,
+  "composer": "00A1BDA0",
+  "reader": "sub_A4F950",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1009,
+  "composer": "00994570",
+  "reader": "sub_A50C40",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1009,
+  "composer": "00A24B60",
+  "reader": "sub_A50C40",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1011,
+  "composer": "00991ED0",
+  "reader": "sub_A512D0",
+  "variant": "fields_compressed",
+  "nfields": 9,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1011,
+  "composer": "00A1E200",
+  "reader": "sub_A512D0",
+  "variant": "fields_compressed",
+  "nfields": 9,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00992870",
+  "reader": "sub_A52810",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00A20020",
+  "reader": "sub_A52810",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00992870",
+  "reader": "sub_A56980",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1012,
+  "composer": "00A20020",
+  "reader": "sub_A56980",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1013,
+  "composer": "009912B0",
+  "reader": "sub_A56980",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1013,
+  "composer": "00A1B740",
+  "reader": "sub_A56980",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1015,
+  "composer": "00994730",
+  "reader": "sub_A57590",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1015,
+  "composer": "00A24EF0",
+  "reader": "sub_A57590",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1013,
+  "composer": "009912B0",
+  "reader": "sub_A55C20",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1013,
+  "composer": "00A1B740",
+  "reader": "sub_A55C20",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00992460",
+  "reader": "sub_A55C20",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00A1ECE0",
+  "reader": "sub_A55C20",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00992460",
+  "reader": "sub_A56210",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1016,
+  "composer": "00A1ECE0",
+  "reader": "sub_A56210",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1017,
+  "composer": "00992130",
+  "reader": "sub_A56210",
+  "variant": "fields_compressed",
+  "nfields": 12,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1017,
+  "composer": "00A1E6A0",
+  "reader": "sub_A56210",
+  "variant": "fields_compressed",
+  "nfields": 12,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "009926B0",
+  "reader": "sub_A52CC0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "00A1FC90",
+  "reader": "sub_A52CC0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "009926B0",
+  "reader": "sub_A52FA0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1019,
+  "composer": "00A1FC90",
+  "reader": "sub_A52FA0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1020,
+  "composer": "00992A30",
+  "reader": "sub_A52FA0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1020,
+  "composer": "00A203B0",
+  "reader": "sub_A52FA0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1022,
+  "composer": "00992E80",
+  "reader": "sub_A53220",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1022,
+  "composer": "00A20C80",
+  "reader": "sub_A53220",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993060",
+  "reader": "sub_A534A0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993220",
+  "reader": "sub_A534A0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00A21030",
+  "reader": "sub_A534A0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993060",
+  "reader": "sub_A536E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00993220",
+  "reader": "sub_A536E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1023,
+  "composer": "00A21030",
+  "reader": "sub_A536E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1024,
+  "composer": "00A213A0",
+  "reader": "sub_A536E0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1025,
+  "composer": "009935A0",
+  "reader": "sub_A53B60",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1025,
+  "composer": "00A21A80",
+  "reader": "sub_A53B60",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1024,
+  "composer": "00A213A0",
+  "reader": "sub_A54090",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "009938E0",
+  "reader": "sub_A54090",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "00A220C0",
+  "reader": "sub_A54090",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "009938E0",
+  "reader": "sub_A542D0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1026,
+  "composer": "00A220C0",
+  "reader": "sub_A542D0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1027,
+  "composer": "00993AA0",
+  "reader": "sub_A542D0",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1027,
+  "composer": "00A225E0",
+  "reader": "sub_A542D0",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1028,
+  "composer": "00991160",
+  "reader": "sub_A4E9A0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1028,
+  "composer": "00A1B470",
+  "reader": "sub_A4E9A0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1028,
+  "composer": "00991160",
+  "reader": "sub_A54CB0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1028,
+  "composer": "00A1B470",
+  "reader": "sub_A54CB0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1031,
+  "composer": "00993C60",
+  "reader": "sub_A54CB0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1031,
+  "composer": "00A23920",
+  "reader": "sub_A54CB0",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1032,
+  "composer": "00993E70",
+  "reader": "sub_A54FB0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1032,
+  "composer": "00A23D60",
+  "reader": "sub_A54FB0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1033,
+  "composer": "00993F20",
+  "reader": "sub_A55090",
+  "variant": "fields_compressed",
+  "nfields": 4,
+  "types": [
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1033,
+  "composer": "00A23EE0",
+  "reader": "sub_A55090",
+  "variant": "fields_compressed",
+  "nfields": 4,
+  "types": [
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1032,
+  "composer": "00993E70",
+  "reader": "sub_A55450",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1032,
+  "composer": "00A23D60",
+  "reader": "sub_A55450",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1034,
+  "composer": "00991800",
+  "reader": "sub_A55450",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1034,
+  "composer": "00A1C570",
+  "reader": "sub_A55450",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1035,
+  "composer": "00990E30",
+  "reader": "sub_A55250",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1035,
+  "composer": "00A1AE70",
+  "reader": "sub_A55250",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1035,
+  "composer": "00990E30",
+  "reader": "sub_A4CB90",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1035,
+  "composer": "00A1AE70",
+  "reader": "sub_A4CB90",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1038,
+  "composer": "00A1D070",
+  "reader": "sub_A4CB90",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1035,
+  "composer": "00990E30",
+  "reader": "sub_A4C790",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1035,
+  "composer": "00A1AE70",
+  "reader": "sub_A4C790",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1038,
+  "composer": "00A1D070",
+  "reader": "sub_A4C790",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1039,
+  "composer": "00A22430",
+  "reader": "sub_A4C790",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1038,
+  "composer": "00A1D070",
+  "reader": "sub_A53920",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1039,
+  "composer": "00A22430",
+  "reader": "sub_A53920",
+  "variant": "fields_plain",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32",
+   "f32",
+   "f32"
+  ]
+ },
+ {
+  "id": 1040,
+  "composer": "009933E0",
+  "reader": "sub_A53920",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1040,
+  "composer": "00A21710",
+  "reader": "sub_A53920",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1041,
+  "composer": "00A1BA90",
+  "reader": "sub_A57020",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1042,
+  "composer": "00A1DB00",
+  "reader": "sub_A54550",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00993740",
+  "reader": "sub_A53E50",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00A21DD0",
+  "reader": "sub_A53E50",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1042,
+  "composer": "00A1DB00",
+  "reader": "sub_A54A30",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00993740",
+  "reader": "sub_A54A30",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1043,
+  "composer": "00A21DD0",
+  "reader": "sub_A54A30",
+  "variant": "fields_compressed",
+  "nfields": 6,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1044,
+  "composer": "00A1DEB0",
+  "reader": "sub_A54A30",
+  "variant": "fields_compressed",
+  "nfields": 7,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1045,
+  "composer": "00A38DF0",
+  "reader": "sub_A547D0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1045,
+  "composer": "00A38DF0",
+  "reader": "sub_A54900",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1046,
+  "composer": "00A38ED0",
+  "reader": "sub_A54900",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1045,
+  "composer": "00A38DF0",
+  "reader": "sub_A59970",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1046,
+  "composer": "00A38ED0",
+  "reader": "sub_A59970",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1047,
+  "composer": "00A40FE0",
+  "reader": "sub_A59970",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1046,
+  "composer": "00A38ED0",
+  "reader": "sub_A55330",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1047,
+  "composer": "00A40FE0",
+  "reader": "sub_A55330",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1060,
+  "composer": "00A1CF10",
+  "reader": "sub_A55330",
+  "variant": "fields_plain",
+  "nfields": 4,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "f32"
+  ]
+ },
+ {
+  "id": 1101,
+  "composer": "00A30000",
+  "reader": "sub_A4DA90",
+  "variant": "fields_plain",
+  "nfields": 12,
+  "types": [
+   "u32",
+   "u32",
+   "bytes",
+   "u32",
+   "u32",
+   "u32",
+   "u32",
+   "f32",
+   "u32",
+   "u32",
+   "bytes",
+   "u32"
+  ]
+ },
+ {
+  "id": 1102,
+  "composer": "00A30250",
+  "reader": "sub_A4E2A0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1102,
+  "composer": "00A30250",
+  "reader": "sub_97F360",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1103,
+  "composer": "00A2FF60",
+  "reader": "sub_97F360",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1102,
+  "composer": "00A30250",
+  "reader": "sub_A4DEE0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1103,
+  "composer": "00A2FF60",
+  "reader": "sub_A4DEE0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1102,
+  "composer": "00A30250",
+  "reader": "sub_A572F0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1103,
+  "composer": "00A2FF60",
+  "reader": "sub_A572F0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 1230,
+  "composer": "00A38CA0",
+  "reader": "sub_A4CEE0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u8"
+  ]
+ },
+ {
+  "id": 1230,
+  "composer": "00A38CA0",
+  "reader": "sub_A4D080",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u8"
+  ]
+ },
+ {
+  "id": 1240,
+  "composer": "00A39400",
+  "reader": "sub_A4D080",
+  "variant": "fields_plain",
+  "nfields": 3,
+  "types": [
+   "u8",
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1230,
+  "composer": "00A38CA0",
+  "reader": "sub_A4D190",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u8"
+  ]
+ },
+ {
+  "id": 1240,
+  "composer": "00A39400",
+  "reader": "sub_A4D190",
+  "variant": "fields_plain",
+  "nfields": 3,
+  "types": [
+   "u8",
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1242,
+  "composer": "00A1F1B0",
+  "reader": "sub_A4D190",
+  "variant": "fields_compressed",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u16",
+   "u16"
+  ]
+ },
+ {
+  "id": 1240,
+  "composer": "00A39400",
+  "reader": "sub_A4D450",
+  "variant": "fields_plain",
+  "nfields": 3,
+  "types": [
+   "u8",
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1243,
+  "composer": "00A1F4E0",
+  "reader": "sub_A4D450",
+  "variant": "fields_plain",
+  "nfields": 3,
+  "types": [
+   "u8",
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1244,
+  "composer": "00A15380",
+  "reader": "sub_A4C900",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1244,
+  "composer": "00A15380",
+  "reader": "sub_A4D770",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1245,
+  "composer": "00A154C0",
+  "reader": "sub_A4D770",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 1300,
+  "composer": "00A1C920",
+  "reader": "sub_A4D770",
+  "variant": "fields_plain",
+  "nfields": 4,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 1245,
+  "composer": "00A154C0",
+  "reader": "sub_A487C0",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 1301,
+  "composer": "009948B0",
+  "reader": "sub_A487C0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u8"
+  ]
+ },
+ {
+  "id": 1301,
+  "composer": "009948B0",
+  "reader": "sub_A4CFA0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u8"
+  ]
+ },
+ {
+  "id": 1304,
+  "composer": "00A38D40",
+  "reader": "sub_A4CFA0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 6604,
+  "composer": "00A476A0",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6605,
+  "composer": "00A477E0",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6606,
+  "composer": "00A479D0",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6607,
+  "composer": "00A47CA0",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6608,
+  "composer": "00A47DD0",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6609,
+  "composer": "00A47F10",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6620,
+  "composer": "00981440",
+  "reader": "sub_981F00",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6609,
+  "composer": "00A47F10",
+  "reader": "sub_981850",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6620,
+  "composer": "00981440",
+  "reader": "sub_981850",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6621,
+  "composer": "00981580",
+  "reader": "sub_981850",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u32",
+   "u32"
+  ]
+ },
+ {
+  "id": 6613,
+  "composer": "00A37DF0",
+  "reader": "sub_A57FF0",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6619,
+  "composer": "00A37C40",
+  "reader": "sub_A57FF0",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6619,
+  "composer": "00A46070",
+  "reader": "sub_A57FF0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6620,
+  "composer": "00981440",
+  "reader": "sub_A57FF0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6619,
+  "composer": "00A37C40",
+  "reader": "sub_A58460",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6619,
+  "composer": "00A46070",
+  "reader": "sub_A58460",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6620,
+  "composer": "00981440",
+  "reader": "sub_A58460",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6621,
+  "composer": "00981580",
+  "reader": "sub_A58460",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u32",
+   "u32"
+  ]
+ },
+ {
+  "id": 6620,
+  "composer": "00981440",
+  "reader": "sub_9817C0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6621,
+  "composer": "00981580",
+  "reader": "sub_9817C0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u32",
+   "u32"
+  ]
+ },
+ {
+  "id": 6622,
+  "composer": "00981670",
+  "reader": "sub_9817C0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u32",
+   "u32"
+  ]
+ },
+ {
+  "id": 6620,
+  "composer": "00981440",
+  "reader": "sub_A58580",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6621,
+  "composer": "00981580",
+  "reader": "sub_A58580",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u32",
+   "u32"
+  ]
+ },
+ {
+  "id": 6622,
+  "composer": "00981670",
+  "reader": "sub_A58580",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u32",
+   "u32"
+  ]
+ },
+ {
+  "id": 6632,
+  "composer": "009814E0",
+  "reader": "sub_981F70",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6627,
+  "composer": "00A15550",
+  "reader": "sub_A58360",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6628,
+  "composer": "00A155E0",
+  "reader": "sub_A58360",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6632,
+  "composer": "009814E0",
+  "reader": "sub_A58360",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ },
+ {
+  "id": 6628,
+  "composer": "00A155E0",
+  "reader": "sub_A580D0",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6633,
+  "composer": "009848B0",
+  "reader": "sub_A580D0",
+  "variant": "fields_plain",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "bytes",
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 6660,
+  "composer": "00A15430",
+  "reader": "sub_A481F0",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6702,
+  "composer": "00A37650",
+  "reader": "sub_A481F0",
+  "variant": "fields_plain",
+  "nfields": 5,
+  "types": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u32"
+  ]
+ },
+ {
+  "id": 6660,
+  "composer": "00A15430",
+  "reader": "sub_A47FA0",
+  "variant": "fields_plain",
+  "nfields": 0,
+  "types": []
+ },
+ {
+  "id": 6703,
+  "composer": "00A37780",
+  "reader": "sub_A47FA0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 6703,
+  "composer": "00A37780",
+  "reader": "sub_A480B0",
+  "variant": "fields_plain",
+  "nfields": 2,
+  "types": [
+   "u8",
+   "u8"
+  ]
+ },
+ {
+  "id": 6705,
+  "composer": "00A37830",
+  "reader": "sub_A48180",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u8"
+  ]
+ },
+ {
+  "id": 20005,
+  "composer": "00A15760",
+  "reader": "sub_A4CDC0",
+  "variant": "fields_plain",
+  "nfields": 1,
+  "types": [
+   "u32"
+  ]
+ }
+]

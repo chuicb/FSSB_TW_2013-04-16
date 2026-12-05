@@ -3268,8 +3268,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -3303,8 +3303,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -3405,8 +3405,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -3440,8 +3440,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -4313,11 +4313,11 @@
     "id": 1305
    },
    {
-    "disp": "sub_979E30_GamePlayGround",
+    "disp": "sub_A25300_Game",
     "id": 6500
    },
    {
-    "disp": "sub_A25300_Game",
+    "disp": "sub_979E30_GamePlayGround",
     "id": 6500
    }
   ],
@@ -4370,8 +4370,8 @@
     "reader": "sub_C6F2C0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -7839,8 +7839,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -7874,8 +7874,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -7973,8 +7973,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -8013,8 +8013,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -8092,8 +8092,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -8127,8 +8127,8 @@
     "reader": "sub_C6F1A0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {
@@ -9017,8 +9017,8 @@
     "reader": "sub_C6F0E0"
    },
    {
-    "t": "i8",
-    "size": 1,
+    "t": "bytes",
+    "size": 0,
     "reader": "sub_C6F080"
    },
    {

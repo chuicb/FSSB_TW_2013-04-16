@@ -30,7 +30,9 @@ import sys
 SRC = 'FreeStyleU_DEVM.exe.c'
 
 READERS = {
-    'sub_C6F080': ('i8', 1),      # raw byte(s) - takes a pointer, width unknown from call
+    'sub_C6F080': ('bytes', 0),   # memcpy(dst, buf+cursor, Size); size is the
+                                  # preceding field, so it is NOT a fixed width
+
     'sub_C6F0E0': ('u8', 1),
     'sub_C6F140': ('u16', 2),
     'sub_C6F1A0': ('u32', 4),

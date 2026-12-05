@@ -16,7 +16,7 @@ same 8-byte header is present with only [4..5]=num and [6..7]=len populated.
 """
 from .coder import ServerCoder, BareCoder
 from .packet import GamePacket, build_game_packet, parse_game_packet
-from . import ids
+from . import codec, ids, schemas
 
 __all__ = ['ServerCoder', 'BareCoder', 'GamePacket', 'build_game_packet',
-           'parse_game_packet', 'ids']
+           'parse_game_packet', 'codec', 'ids', 'schemas']

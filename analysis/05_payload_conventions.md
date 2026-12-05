@@ -117,3 +117,78 @@ reader   sub_A4DA90 : u32,u32,bytes,u32,u32,u32,u32,f32,u32,(u32,bytes)*n,u32
 | `f` | f32 | — | 未知 |
 | `skills` | bytes[] | `+52+12i` | 技能名稱列表 |
 | `g` | u32 | `+4` | 未知 |
+
+---
+
+## 5.5 自動化：schema 驅動的編解碼
+
+有了 §5.1/§5.2 的慣例，加上第 3/4 章的欄位表，可以讓伺服器**不需要手寫每個封包**。
+
+### 產生 schema
+
+```sh
+python3 analysis/find_pairs.py        # 找 composer/reader 配對 → pairs.json
+python3 server/tools/gen_schemas.py   # 產生 server/fssb/schemas.py
+```
+
+`gen_schemas.py` 把抽取器的「平鋪型別序列」轉成無歧義的 **field script**：
+
+| token | 意義 | 位元組 |
+|---|---|---|
+| `u8` `i8` | 純量 | 1 |
+| `u16` | 純量 | 2 |
+| `u32` `f32` | 純量 | 4 |
+| `bytes` | 一個長度前綴字串 | `4 + strlen+1` |
+| `nbytes` | `[count]` 後接 count 個 `bytes` | 變動 |
+
+為什麼需要轉換：抽取器把「長度 + 內容」拆成兩個槽（`u32` 然後 `bytes`），
+重複區塊則每個迭代各出現一次。`to_script()` 把連續的 `(u32, bytes)` 對
+收斂成單一 `bytes` 或 `nbytes`，讓編碼器不必猜。
+
+### 結果
+
+| 項目 | 數量 |
+|---|---|
+| `OUTGOING`（伺服器要送的） | 149 個 ID |
+| `INCOMING`（客戶端會送的） | 102 個 ID |
+| `PAIRS`（雙向都確認一致） | 71 個 ID |
+| **定長可自動編碼** | **141 個 ID，141/141 往返一致** |
+
+### 用法
+
+```python
+from fssb.codec import encode, decode
+
+# 1004 = u8,u8,u8,f32,f32
+payload = encode(1004, [1, 2, 3, 1.5, -2.0])
+
+# 1101 = 玩家資訊
+payload = encode(1101, [7, ['TestPlayer'], 11, 22, 33, 44, 1.5, 2,
+                        ['Fire', 'Ice'], 99])
+fields = decode(1101_simple_payload)      # 定長封包才保證 round-trip
+```
+
+> **限制**：一個 ID 有兩個以上連續 `bytes` 欄位時，`decode()` 會回傳 `None`，
+> 因為 schema 無法區分「一個字串」與「重複區塊」。這種封包請用專用手寫模型
+> （如 `fssb/player_info.py` 的 1101）。
+
+### 驗證
+
+```sh
+python3 server/tests/test_codec.py
+#   141 fixed-width ids                  OK
+#   1101 codec output == captured client bytes   OK
+```
+
+---
+
+## 5.6 里程碑總結
+
+| 層 | 狀態 | 驗證方式 |
+|---|---|---|
+| TCP 框架 + 加密 | ✅ | 真實 exe 60/60 |
+| 握手 #10→#11→#12 | ✅ | 真實 sub_C78BA0 + 狀態機測試 |
+| 5-byte 遊戲標頭 | ✅ | 真實 decomposer 60/60 |
+| **欄位自動編碼（141 ID）** | ✅ | 往返一致 141/141 |
+| **玩家資訊 1101** | ✅ | 真實 composer 4/4 位元組相同 |
+| 大廳／房間語意 | ⬜ | 尚未開始 |
