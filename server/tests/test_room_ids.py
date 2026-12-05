@@ -14,7 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
 
-from fssb import base_ids, lobby_ids, room_ids, tournament_ids
+from fssb import (base_common_ids, base_ids, lobby_ids, room_ids,
+                  tournament_ids)
 
 
 def main():
@@ -126,6 +127,32 @@ def main():
     check('8360 elicits 8362',
           tournament_ids.response_for(8360) == 8362,
           str(tournament_ids.response_for(8360)))
+
+    # ---- the base-class common layer: sub_5ECE70 ------------------------
+    print()
+    print('  base-class common layer (CInterfaceLayer::sub_5ECE70):')
+    check('38 ids', len(base_common_ids.ALL) == 38, str(len(base_common_ids.ALL)))
+    check('1501 -> sub_602840, agreeing with base_ids',
+          base_common_ids.handler(1501) == 'sub_602840'
+          and base_ids.handler(1501) == 'sub_602840',
+          str(base_common_ids.handler(1501)))
+    only_here = [i for i in base_common_ids.ALL
+                 if i not in lobby_ids.ALL and i not in room_ids.ALL
+                 and i not in base_ids.ALL and i not in tournament_ids.ALL]
+    check('30 ids exist only in this table', len(only_here) == 30,
+          str(len(only_here)))
+    # the binary-search pivots must NOT be counted as cases.  A naive scan of
+    # every `cmp [ebp-0xc], imm` reports 43 ids; only the 38 that are followed
+    # immediately by `je` are real.  143/173/249/3016/3018 are pivots only.
+    check('6757 and 5314 are real cases, not pivots',
+          base_common_ids.is_base_common(6757)
+          and base_common_ids.is_base_common(5314))
+    check('the five pivot-only values are not cases',
+          [i for i in (143, 173, 249, 3016, 3018)
+           if base_common_ids.is_base_common(i)] == [])
+    twice = sorted(set(base_common_ids.ALL) & set(lobby_ids.ALL))
+    check('7 ids are handled twice unless layer 1 sets the flag',
+          len(twice) == 7, str(twice))
 
     only_base = [i for i in base_ids.ALL
                  if i not in lobby_ids.ALL and i not in room_ids.ALL]

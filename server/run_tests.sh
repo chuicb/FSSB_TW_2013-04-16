@@ -41,6 +41,12 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== room-layer dispatch table ==="
     python3 server/tests/test_room_ids.py
+    echo
+    echo "=== tournament layer vs real machine code ==="
+    python3 analysis/verify_tournament.py
+    echo
+    echo "=== 3450 acknowledgement vs real machine code ==="
+    python3 analysis/verify_3450.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

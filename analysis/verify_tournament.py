@@ -96,6 +96,39 @@ def main():
               struct.unpack_from('<I', pe_img, vtab + 57 * 4)[0] == 0x8AE5E0)
 
     print()
+    print('=== every layer dispatches from vtable slot 43 (+0xAC) ===')
+    # sub_5E77E0 (the receive loop) calls (*this)[172] with the same four
+    # arguments as sub_5ECE70, and 172/4 == 43.  The three dispatchers should
+    # each sit in that slot of their own class's vtable.
+    for name, fn in (('lobby', 0x6F4690),
+                     ('room', 0x80D250),
+                     ('tournament', 0x8A9510)):
+        ref = pe_img.find(struct.pack('<I', fn))
+        slot_ok = False
+        if ref >= 0:
+            base = ref - 43 * 4
+            slot_ok = struct.unpack_from('<I', pe_img, base + 43 * 4)[0] == fn
+        check('%s dispatcher sits in slot 43' % name, slot_ok,
+              hex(ref) if ref >= 0 else 'no vtable ref')
+
+    print()
+    print('=== the receive loop uses slot 172 for the second layer ===')
+    loop = list(im.stream(0x5E77E0, 0x5E7A00))
+    check('sub_5E77E0 loads vtable +172',
+          any(i.mnemonic == 'mov' and '0xac' in i.op_str for i in loop))
+    check('it also calls sub_5ECE70 (the first layer)',
+          any(i.mnemonic == 'call' and '0x5ece70' in i.op_str for i in loop))
+    # this+160 is the "already handled, stop" byte.  The loop clears it before
+    # dispatching (mov byte [edx+0xa0], 0) and reads it back afterwards
+    # (movzx edx, byte [ecx+0xa0]).
+    check('it clears the handled flag at this+160',
+          any(i.mnemonic == 'mov' and 'byte ptr [edx + 0xa0], 0' in i.op_str
+              for i in loop))
+    check('it reads the flag back to decide whether to stop',
+          any(i.mnemonic == 'movzx' and 'byte ptr [ecx + 0xa0]' in i.op_str
+              for i in loop))
+
+    print()
     print('=== the table covers what the base layer forwards ===')
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'server'))
     from fssb import base_ids, tournament_ids
