@@ -53,6 +53,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 3002 kind-1/2 room fields vs real machine code ==="
     python3 analysis/verify_3002_rooms.py
+    echo
+    echo "=== 4002/8008 leave-room mode fork vs real machine code ==="
+    python3 analysis/verify_4002.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi
