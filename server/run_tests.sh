@@ -77,6 +77,15 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== TypeScript id table == the oracle ==="
     python3 analysis/verify_ts_ids.py
+    echo
+    echo "=== InitializeInstance constants vs the model ==="
+    python3 analysis/verify_init_constants.py
+    echo
+    echo "=== send API layout and call-site census ==="
+    python3 analysis/verify_send_api.py
+    echo
+    echo "=== hex and decimal case labels both extracted ==="
+    python3 analysis/extract_cases.py --check
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

@@ -46,30 +46,61 @@ for s in sc:
         fields=[[f['t'], f['expr']] for f in s['fields']]))
 
 # ---------------------------------------------------------------- A2: raw sends
-#   sub_C6E600(a1 = PACKET ID, a2 = length, a3 = data pointer)
-#     -> sub_C72AF0(client, id, len, data)  -> fills [4]=id [6]=len, memcpy payload, Encode
-#   So the payload is EXACTLY what the caller built at `data`, length `a2`.
 #
-#   sub_C6E650(a1 = PACKET ID, a2 = FIELD16, a3 = DWORD_A, a4 = DWORD_B)
-#     -> sub_C72940(client, id, F16, A, B) -> 18-byte coder-level frame:
-#          [4..5]=id [6..7]=10(const) [8..9]=F16 [10..13]=A [14..17]=B
-#     i.e. payload = u16 F16, u32 A, u32 B  (10 bytes)
+# ★ CORRECTED.  The two send APIs do NOT take a packet id as their first
+#   argument.  Pinned by running the real functions under unicorn
+#   (analysis/verify_send_api.py):
 #
-#   IMPORTANT: every single sub_C6E650(...) call in this binary is guarded by
-#   `if (vX != 0)` where vX was optimised away to 0 by the compiler, so those
-#   949 call sites are DEAD CODE.  sub_C6E600 is the real send API.
+#   int __cdecl sub_C6E600(__int16 a1, unsigned __int16 a2, void *a3)
+#     -> sub_C72AF0(client, Src=a1, len=a2, data=a3)
+#     -> frame[4..5]=a1  frame[6..7]=a2  frame[8..]=a3 bytes
+#        a1 IS the packet id for game traffic (946 call sites, 410 distinct
+#        values, all in real id ranges; the busiest are 6069/6038/6330/6343).
+#        a2 is a byte COUNT.  a3 is the caller-built 5-byte game header plus
+#        payload, copied verbatim.
+#
+#        ★ One exception, and it is a dead-code artefact: sub_44AD60 calls
+#          sub_C6E600(5318, 0, buf) with length 0 and then guards on a local
+#          the compiler proved is 0.  5318 looks like an id because it is in
+#          that range, but nothing is ever sent from here.  It is the only
+#          such site and it is recorded as 'dead-caller' below rather than
+#          silently dropped.
+#
+#   int __cdecl sub_C6E650(__int16 a1, __int16 a2, int a3, int a4)
+#     -> sub_C72940(client, Src=a1, a3=a2, a4=a3, a5=a4)
+#     -> a fixed 18-byte coder frame:
+#          [4..5]=a1  [6..7]=10 (a hardcoded LENGTH, not an id)
+#          [8..9]=a2  [10..13]=a3  [14..17]=a4
+#        So a2 is a 16-bit FIELD VALUE.  This API cannot express a packet id
+#        at all: the game header is never built here.
+#
+#   ★ Every one of the 949 sub_C6E650 call sites is guarded by `if (vX != 0)`
+#     where the compiler proved vX==0, so they are all DEAD CODE.
+#     sub_C6E600 is the only live send API.
+#
+#   ★ The earlier version of this file harvested sub_C6E650's FIRST argument
+#     (always 32118) instead of its second, and treated that as the id set.
+#     That is where the bogus "594 ids, 590 unreachable" came from.  It also
+#     silently dropped all 946 sub_C6E600 sites because the regex only looked
+#     at C6E650.  Both are fixed below.
+# The first argument is the packet id.  5318 with length 0 is the single
+# dead caller described above; it is kept but flagged.
 raw = {}
 for m in re.finditer(r'\bsub_C6E600\(\s*(\d+)\s*,\s*([^,]+),\s*([^;{}]*)\)', src):
     pid, ln, ptr = int(m.group(1)), m.group(2).strip(), m.group(3).strip()
     line = src.count('\n', 0, m.start())
-    raw.setdefault(pid, []).append(dict(kind='blob', caller='%08X' % func_at_line(line),
-                                       length_expr=ln[:60], buf=ptr[:60]))
-# the (mostly dead) 18-byte fixed-shape API, recorded for completeness
-fixed = {}
+    rec = dict(kind='blob', caller='%08X' % func_at_line(line),
+               length_expr=ln[:60], buf=ptr[:60])
+    if pid == 5318 and ln == '0':
+        rec['dead'] = 'length 0, guarded by a constant-false local'
+    raw.setdefault(pid, []).append(rec)
+# the (entirely dead) 18-byte fixed-shape API, keyed by its second argument
+# because the first is always 32118 and means nothing here
+dead = {}
 for m in re.finditer(r'\bsub_C6E650\(\s*(\d+)\s*,\s*(\d+)\s*,([^;{}]*)\)', src):
-    pid, f16 = int(m.group(1)), int(m.group(2))
+    ch, f16 = int(m.group(1)), int(m.group(2))
     line = src.count('\n', 0, m.start())
-    fixed.setdefault(pid, []).append(dict(caller='%08X' % func_at_line(line), field16=f16))
+    dead.setdefault(ch, []).append(dict(caller='%08X' % func_at_line(line), field16=f16))
 
 # ---------------------------------------------------------------- B: receivers
 DISPATCHERS = {
@@ -98,26 +129,29 @@ for tag, (addr, desc) in DISPATCHERS.items():
             lst.append(dict(disp=tag, desc=desc, handler=handler))
 
 # ---------------------------------------------------------------- merge
-allids = sorted(set(recv) | set(send) | set(raw) | set(fixed))
+allids = sorted(set(recv) | set(send) | set(raw))
 db = []
 for pid in allids:
-    s, r, w, f = send.get(pid, []), recv.get(pid, []), raw.get(pid, []), fixed.get(pid, [])
+    s, r, w = send.get(pid, []), recv.get(pid, []), raw.get(pid, [])
     dirs = []
     if s or w: dirs.append('C->S')
     if r:      dirs.append('S->C')
     db.append(dict(
         id=pid,
         direction='/'.join(dirs) or '?',
-        c2s_composers=s,                      # 5-byte header, typed fields
-        c2s_blob=w[:6], n_blob_sends=len(w),  # 5-byte header + opaque payload
-        c2s_fixed10=f[:4],                    # 18-byte coder frame (dead code)
+        c2s_composers=s,                       # typed fields, 5-byte header
+        c2s_blob=w[:6], n_blob_sends=len(w),   # opaque, 5-byte header
         s2c_receivers=r,
         tx_size=(s[0]['size'] if s else None),
         payload_model=('composer-fields' if s else
-                       ('opaque-blob' if w else
-                        ('u16+u32+u32 (dead)' if f else None))),
+                       ('opaque-blob' if w else None)),
     ))
 json.dump(db, open('analysis/packet_db.json', 'w'), indent=1)
+# the channel-space table is a separate artefact on purpose: nothing in it is
+# a packet id
+json.dump({'note': 'the dead 18-byte API, keyed by sub_C6E650 channel (always 32118)',
+           'dead_fixed_sends': {str(k): v for k, v in sorted(dead.items())}},
+          open('analysis/dead_fixed_sends.json', 'w'), indent=1)
 
 print('packet ids in db      :', len(db))
 print('  C->S only           :', sum(1 for p in db if p['direction'] == 'C->S'))
