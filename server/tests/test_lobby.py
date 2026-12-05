@@ -320,6 +320,18 @@ def test_room_list():
     check('the prev/next buttons hide for views 2, 6 and 10',
           R.NO_PAGING_VIEW == (2, 6, 10))
 
+    # 3451 / 3461 - the server's answer to a 3002 request
+    for pid in (R.RESPONSE_ID, R.RESPONSE_ROOM_ID):
+        resp = R.Response(value=1234, prefix=1, packet_id=pid)
+        raw5 = R.build_response(resp)
+        check('%d is 5 bytes' % pid, len(raw5) == R.RESPONSE_SIZE, str(len(raw5)))
+        check('%d round-trips' % pid, R.parse_response(raw5, pid) == resp)
+        check('%d has a dispatcher arm' % pid, lobby_ids.is_lobby_packet(pid),
+              '%s' % (lobby_ids.which(pid),))
+    check('3451 and 3461 are distinct ids',
+          R.RESPONSE_ID != R.RESPONSE_ROOM_ID)
+    check('a short response is rejected', R.parse_response(b'\1\2\3') is None)
+
 
 
 def main():

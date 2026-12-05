@@ -70,6 +70,15 @@ ACK_ID = 3450
 ACK_SIZE = 1
 ACK_MODE = 0
 ACK_REPLY = 1
+
+#: The server answers a 3002 request with 3451 (channel) or 3461 (room).  Both
+#: handlers are five bytes in: one prefix byte, then a dword.  They store that
+#: dword in this+576 / this+584 and hand it to sub_7186F0 together with the
+#: request value this+572 / this+580 that the preceding 3002 wrote - so the
+#: 3002 `field` is a request tag and the 3451/3461 dword is the answer.
+RESPONSE_ID = 3451
+RESPONSE_ROOM_ID = 3461
+RESPONSE_SIZE = 5
 #: view states whose prev/next buttons are hidden and this+344 disabled.
 NO_PAGING_VIEW = (2, 6, 10)
 
@@ -336,6 +345,47 @@ def parse_ack(payload):
         return None
     mode = payload[0] - 1
     return mode if mode in CHANNEL_VIEW else None
+
+
+class Response(object):
+    """A 3451 (channel) or 3461 (room) reply.
+
+    The five bytes are a one-byte prefix then a dword.  Which byte the prefix
+    is has not been pinned down, so it is kept verbatim.
+    """
+
+    __slots__ = ('packet_id', 'prefix', 'value')
+
+    def __init__(self, value=0, prefix=0, packet_id=RESPONSE_ID):
+        self.packet_id, self.prefix, self.value = packet_id, prefix, value
+
+    def __repr__(self):
+        return 'Response(%d, prefix=%d, value=%d)' % (
+            self.packet_id, self.prefix, self.value)
+
+    def __eq__(self, o):
+        return (isinstance(o, Response)
+                and (self.packet_id, self.prefix, self.value)
+                == (o.packet_id, o.prefix, o.value))
+
+
+def build_response(resp):
+    """Encode a 3451 / 3461 payload: prefix byte then the value dword."""
+    return bytes([resp.prefix & 0xFF]) + struct.pack('<I', resp.value)
+
+
+def parse_response(payload, packet_id=RESPONSE_ID):
+    if len(payload) != RESPONSE_SIZE:
+        return None
+    return Response(value=struct.unpack_from('<I', payload, 1)[0],
+                    prefix=payload[0], packet_id=packet_id)
+
+
+def describe_response(payload, packet_id=RESPONSE_ID):
+    r = parse_response(payload, packet_id)
+    if r is None:
+        return 'unparsed %d (%d bytes)' % (packet_id, len(payload))
+    return '%d prefix=%d value=%d' % (packet_id, r.prefix, r.value)
 
 
 def describe_ack(payload):

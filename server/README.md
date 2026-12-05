@@ -95,6 +95,8 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | 6167 / 7415 進入大廳（客戶端主動送） | ✅ 由 `sub_6EE640` 的機器碼確認 |
 | **3002 房間／頻道列表（4 種 kind）** | ✅ 用 unicorn 跑真實 `sub_709E00` 驗證 8 種組合 |
 | **3450 3002 的單 byte 回應** | ✅ `sub_709BA0` 唯一呼叫者在 3002 尾端 |
+| **3451 / 3461 查詢答案（5 bytes）** | ✅ `sub_709B10` / `sub_709C90` |
+| **45 個內聯 arm 全解** | ✅ `analysis/inline_cases.py` 遞迴下降 |
 | 玩家列表（介面 28）同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
@@ -171,6 +173,21 @@ kind 4:   8 B = header only          (純重畫，不讀 payload)
 **每個處理過的 3002，客戶端都會回一個 1 byte 的 3450**（`mode+1`）。
 `sub_709BA0` 在整個 binary 只有一個呼叫者，就在 `sub_709E00` 的尾端。
 
+**而且 3002 的 `field` 是查詢協定的請求欄位**：它被寫進 `this+572`，
+之後 3451（頻道）或 3461（房間）把答案寫進 `this+576` / `this+584`，
+兩者一起交給 UI（`sub_7186F0`）。
+
+```
+伺服器 -> 3002  field = 請求標記
+客戶端 -> 3451  頻道查詢答案（1B 前綴 + u32）
+客戶端 -> 3461  房間查詢答案（1B 前綴 + u32）
+客戶端 -> 3450  已處理確認（1 byte）
+```
+
+第 7 章漏掉的 **45 個內聯 arm** 現在全解（`analysis/12_inline_dispatch.md`）：
+`sub_6F4690` 的 case 本體直接接在 `cmp [ebp-0x20], imm` → `je` 之後，
+跳表裡沒有格子。掃描必須用遞迴下降，線性反組譯會在 `0x6F4728` 起落偏。
+
 view state 2 / 6 / 10 會隱藏 `button_room_prev` / `button_room_next`——
 它們是「沒有下一頁」的狀態。
 
@@ -204,6 +221,7 @@ python3 analysis/interface_factory.py       # -> interface_factory.json
 python3 analysis/verify_6077.py             # -> 6077 格式驗證
 python3 analysis/verify_6011.py             # -> 6011 格式驗證
 python3 analysis/verify_3002.py             # -> 3002 選擇器驗證
+python3 analysis/inline_cases.py            # -> 45 個內聯 arm
 ```
 
 > `dispatch_table.py` 只解跳表；`sub_6F4690` / `sub_5ECE70` 還有一批
