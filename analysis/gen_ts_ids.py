@@ -39,19 +39,29 @@ HEADER = '''/**
 
 '''
 
-FOOTER = '''
+def footer():
+    """Transport numbers, read from the oracle rather than typed in.
+
+    Earlier this block was a literal and said CHANNEL_GAME = 13.  The real
+    value is 32118 (0x7D76), which is why it looks like a typo rather than a
+    frame number - and it silently made every framed packet unparseable
+    because the dispatcher compared against the wrong constant.
+    """
+    import fssb.ids as _ids
+    return '''
 /** Transport-level frame numbers, not packet ids. */
-export const TCP_CONNECT = 10;
-export const KEY_EXCHANGE = 11;
-export const KEY_CONFIRM = 12;
-export const CHANNEL_GAME = 13;
+export const TCP_CONNECT = %d;
+export const KEY_EXCHANGE = %d;
+export const KEY_CONFIRM = %d;
+export const CHANNEL_GAME = %d;   // 0x%04X - looks like a bad constant, is not
 
 /** Interface numbers used by the client's vfn[44] switch. */
 export const IFACE_LOBBY = 2;
 export const IFACE_ROOM = 3;
 export const IFACE_USERLIST = 28;
 export const IFACE_TOURNAMENT = 76;
-'''
+''' % (_ids.TCP_CONNECT, _ids.KEY_EXCHANGE, _ids.KEY_CONFIRM,
+       _ids.CHANNEL_GAME, _ids.CHANNEL_GAME)
 
 
 def ts_map(name, mapping, comment):
@@ -95,7 +105,23 @@ def main():
     parts.append('')
     parts.append(ts_set('BASE_COMMON_ALL', base_common_ids.ALL,
                         '/** Union of layer-1 ids. */'))
-    parts.append(FOOTER)
+    parts.append('')
+    # The *named* handler tables are smaller than the sets the dispatchers can
+    # reach: some arms have no symbol in the client, so the model records them
+    # positionally.  A server that dispatched only from HANDLERS would silently
+    # ignore 8 lobby ids (5202, 6030, 6084, 6420, 6421, 6835, 7112, 8281).
+    parts.append(ts_set('LOBBY_ALL', lobby_ids.ALL_SET,
+                        '/** Every lobby id the dispatcher can route, named or not. */'))
+    parts.append('')
+    parts.append(ts_set('ROOM_ALL', room_ids.ALL,
+                        '/** Every room id the dispatcher can route. */'))
+    parts.append('')
+    parts.append(ts_set('LOBBY_TABLE_ONLY', set(lobby_ids.TABLE_LAYER) - set(lobby_ids.HANDLERS),
+                        '/** Reached through the jump table but have no handler symbol. */'))
+    parts.append('')
+    parts.append(ts_set('LOBBY_INLINE_ONLY', set(lobby_ids.INLINE_LAYER) - set(lobby_ids.HANDLERS),
+                        '/** Reached through an inline `je`, no handler symbol. */'))
+    parts.append(footer())
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:

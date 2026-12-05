@@ -74,6 +74,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 3002 channel payload: 16 vs 12 bytes ==="
     python3 analysis/verify_3002_len.py
+    echo
+    echo "=== TypeScript id table == the oracle ==="
+    python3 analysis/verify_ts_ids.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

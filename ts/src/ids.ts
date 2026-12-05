@@ -334,11 +334,23 @@ export const TOURNAMENT_DROPPED: ReadonlySet<number> = new Set([8365]);
 /** Union of layer-1 ids. */
 export const BASE_COMMON_ALL: ReadonlySet<number> = new Set([1004, 1302, 1501, 1502, 1503, 3514, 3515, 5314, 5504, 5552, 5562, 6056, 6077, 6084, 6110, 6122, 6300, 6315, 6352, 6381, 6383, 6751, 6753, 6757, 8280, 8713, 8719, 8725, 8727, 8805, 9366, 9445, 9450, 10023, 10024, 15005, 15006, 15010]);
 
+/** Every lobby id the dispatcher can route, named or not. */
+export const LOBBY_ALL: ReadonlySet<number> = new Set([1004, 1501, 3002, 3004, 3006, 3008, 3012, 3451, 3461, 3502, 3506, 3514, 4010, 5002, 5042, 5202, 5317, 5319, 5504, 5506, 5508, 5510, 6011, 6017, 6030, 6039, 6041, 6045, 6062, 6068, 6077, 6084, 6102, 6152, 6168, 6172, 6220, 6301, 6302, 6306, 6308, 6311, 6314, 6317, 6331, 6336, 6340, 6341, 6344, 6346, 6348, 6350, 6354, 6412, 6420, 6421, 6712, 6726, 6728, 6730, 6736, 6740, 6767, 6773, 6813, 6835, 6896, 7077, 7100, 7101, 7108, 7112, 7201, 7301, 7420, 7422, 8002, 8006, 8020, 8066, 8070, 8081, 8083, 8212, 8262, 8280, 8281, 8437, 8613, 8619, 8801, 9301, 9303, 10022, 32100, 40000]);
+
+/** Every room id the dispatcher can route. */
+export const ROOM_ALL: ReadonlySet<number> = new Set([1501, 3004, 3052, 3461, 3514, 4002, 4006, 4010, 4014, 5002, 5061, 5202, 6017, 6021, 6025, 6026, 6030, 6033, 6039, 6041, 6047, 6054, 6055, 6076, 6084, 6087, 6090, 6122, 6132, 6142, 6144, 6146, 6172, 6174, 6176, 6186, 6199, 6306, 6308, 6311, 6314, 6317, 6331, 6336, 6340, 6341, 6344, 6346, 6348, 6350, 6712, 6728, 6730, 6763, 6803, 6807, 6835, 6896, 7018, 7025, 7092, 7094, 7097, 7100, 7101, 7112, 7301, 7304, 7420, 7422, 8004, 8008, 8010, 8012, 8014, 8017, 8024, 8028, 8050, 8056, 8060, 8070, 8072, 8073, 8075, 8077, 8079, 8280, 8316, 8408, 8496, 8601, 8610, 8701, 8703, 8711, 8751, 9301, 9303, 10022, 32100, 32102, 32106, 32108, 32110, 32112, 32114]);
+
+/** Reached through the jump table but have no handler symbol. */
+export const LOBBY_TABLE_ONLY: ReadonlySet<number> = new Set([6030, 6084, 6420, 6421, 6835]);
+
+/** Reached through an inline `je`, no handler symbol. */
+export const LOBBY_INLINE_ONLY: ReadonlySet<number> = new Set([5202, 7112, 8281]);
+
 /** Transport-level frame numbers, not packet ids. */
 export const TCP_CONNECT = 10;
 export const KEY_EXCHANGE = 11;
 export const KEY_CONFIRM = 12;
-export const CHANNEL_GAME = 13;
+export const CHANNEL_GAME = 32118;   // 0x7D76 - looks like a bad constant, is not
 
 /** Interface numbers used by the client's vfn[44] switch. */
 export const IFACE_LOBBY = 2;

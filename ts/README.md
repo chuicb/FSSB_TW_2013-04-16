@@ -21,7 +21,8 @@ checked against the machine code:
 |---|---|---|
 | `test/vectors/coder.json` | `analysis/dump_coder_vectors.py` | `analysis/verify_coder.py` 300/300 both directions |
 | `test/vectors/room_list.json` | `analysis/dump_3002_vectors.py` | `analysis/verify_3002_rooms.py` 14 fields + cursor |
-| `src/ids.ts` | `analysis/gen_ts_ids.py` | `server/tests/test_room_ids.py` |
+| `src/ids.ts` | `analysis/gen_ts_ids.py` | `analysis/verify_ts_ids.py` |
+| `test/vectors/connection.json` | `analysis/dump_conn_vectors.py` | drives the real `transport.Connection` |
 
 Regenerate after changing the Python model; the TS tests will then fail until
 the port catches up, which is the point.
@@ -35,6 +36,8 @@ the port catches up, which is the point.
   asymmetry (B7/B4 inbound vs B2/B4 outbound).
 - `src/ids.ts` - generated id tables for all four dispatch layers.
 - `src/packets/roomList.ts` - packet 3002, all four kinds, plus the 3450 ack.
+- `src/connection.ts` - handshake state machine (#10 -> #11 -> #12) and the
+  framed packet pump, ported from `server/fssb/transport.py`.
 
 ## Traps recorded in the code
 
@@ -53,4 +56,18 @@ debugging session:
    accepted for views 2/10, but the handler never checks the length, so a
    short payload for a view that *does* read the field silently stores 0.
 4. **`srvEncode` and `srvDecode` are not inverses.** Different layouts,
-   different key sets, independent counters.
+   different key sets, independent counters. Feeding an `srvEncode` result to
+   `srvDecode` returns null - the Python oracle does the same, so a round-trip
+   assertion here would be testing nothing. Compare against oracle frames.
+5. **`CHANNEL_GAME` is 32118 (0x7D76), not 13.** 13 is the *interface* enum
+   neighbourhood and looks plausible; the real frame number is 0x7D76. This
+   was a literal in the id-table generator and made every framed packet
+   unparseable while every other test still passed.
+6. **The named handler tables are smaller than the reachable sets.** 8 lobby
+   ids (5202, 6030, 6084, 6420, 6421, 6835, 7112, 8281) route through the
+   dispatcher without a handler symbol. Dispatch from `LOBBY_ALL` (96), not
+   `LOBBY_HANDLERS` (88).
+7. **The framed counter advances per frame, per direction.** Fixtures for
+   several frames must come from one client instance in order, or from fresh
+   instances each; mixing them makes frames undecodable for reasons that look
+   like an arithmetic bug.
