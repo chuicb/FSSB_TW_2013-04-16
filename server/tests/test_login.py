@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, 'server')
 sys.path.insert(0, 'analysis')
 
-from fssb import ids
+from fssb import ids, lobby_ids, lobby_entry
 from fssb.coder import BareCoder
 from fssb.login import Login, build as build_login, parse as parse_login
 from fssb.packet import build_game_packet, parse_game_packet
@@ -115,7 +115,6 @@ async def scenario():
         # 10007 / 10032 / 1101 are NOT pushable: the client's lobby dispatchers
         # have no case for them (analysis/07).  A correct server sends nothing
         # until the client speaks.
-        from fssb import lobby_ids
         check('10007 is not a lobby packet',
               not lobby_ids.is_lobby_packet(10007))
         check('10032 is not a lobby packet',
@@ -206,10 +205,71 @@ def test_login_codec():
     check('rejects bad variant', parse_login(b'\x09' + b'\0' * 65) is None)
 
 
+async def entry_scenario():
+    """The client walks into the lobby: it sends 6167 then 7415 (analysis/10)."""
+    seen = []
+
+    def tracked(conn):
+        seen.append(conn)
+        on_ready(conn)
+
+    server = await serve('127.0.0.1', PORT + 1, handlers=build_handler_map(),
+                         skey=SKEY, ckey=CKEY, on_ready=tracked)
+    try:
+        r, w = await asyncio.open_connection('127.0.0.1', PORT + 1)
+        c = Client(r, w)
+
+        await c.send_bare(ids.TCP_CONNECT)
+        _, num, body = await c.recv_packet()
+        sk = struct.unpack_from('<I', body, 3)[0] ^ 0x4538A4F9
+        ck = struct.unpack_from('<I', body, 7)[0] ^ 0x177F4ED2
+        c.coder = Coder().init_instance(sk, ck)
+        c.coder.setd(8, 1)
+        await c.send_bare(ids.KEY_CONFIRM)
+
+        await c.send_packet(3005, build_login(
+            Login(account='walker', password='pw')))
+        # drain the two packets the server pushes on login
+        await c.recv_packet(timeout=2.0)
+        await c.recv_packet(timeout=2.0)
+
+        print()
+        print('=== client enters the lobby: 6167 then 7415 ===')
+        check('6167 is empty', lobby_entry.build_hello() == b'')
+        check('7415 carries 0xFFFFFFFF',
+              lobby_entry.build_enter() == b'\xff' * 4)
+        check('6167 has no dispatcher case',
+              not lobby_ids.is_lobby_packet(6167))
+        check('7415 has no dispatcher case',
+              not lobby_ids.is_lobby_packet(7415))
+
+        await c.send_packet(lobby_entry.ID_HELLO, lobby_entry.build_hello())
+        await c.send_packet(lobby_entry.ID_ENTER, lobby_entry.build_enter())
+
+        try:
+            got = await c.recv_packet(timeout=0.6)
+        except asyncio.TimeoutError:
+            got = None
+        check('neither one gets a reply', got is None,
+              repr(got and got[1]))
+        check('the connection survived both', not w.is_closing())
+        check('state moved to IN_LOBBY',
+              seen and seen[0].state == 'IN_LOBBY',
+              repr(seen and seen[0].state))
+        check('the 7415 payload was recorded',
+              seen and seen[0].lobby_entry is not None
+              and seen[0].lobby_entry.enter_payload == b'\xff' * 4,
+              repr(seen and getattr(seen[0], 'lobby_entry', None)))
+        w.close()
+    finally:
+        server.close()
+
+
 def main():
     test_login_codec()
     print()
     asyncio.run(scenario())
+    asyncio.run(entry_scenario())
     print('\n%s' % ('ALL PASS' if not fail else 'FAILURES: %s' % fail))
     return 1 if fail else 0
 

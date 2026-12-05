@@ -217,9 +217,36 @@ def test_player_record():
     check('6011 is in the lobby layer', lobby_ids.which(6011) == 'lobby')
 
 
+def test_lobby_entry():
+    """6167 / 7415 - the client's own lobby-entry packets (analysis/10)."""
+    from fssb import lobby_entry
+
+    print()
+    print('=== 6167 / 7415: client enters the lobby ===')
+    check('6167 is empty', lobby_entry.build_hello() == b'')
+    check('6167 has zero length', lobby_entry.HELLO_SIZE == 0)
+    check('7415 is 4 bytes', len(lobby_entry.build_enter()) == 4)
+    check('7415 carries FF FF FF FF',
+          lobby_entry.build_enter() == b'\xff' * 4,
+          lobby_entry.build_enter().hex(' '))
+    check('6167 is NOT dispatchable',
+          not lobby_ids.is_lobby_packet(6167))
+    check('7415 is NOT dispatchable',
+          not lobby_ids.is_lobby_packet(7415))
+    check('6167 describe', 'hello' in lobby_entry.describe(b''), )
+    check('7415 describe',
+          lobby_entry.describe(b'\xff' * 4, 7415) == '7415 enter (ff ff ff ff)',
+          lobby_entry.describe(b'\xff' * 4, 7415))
+    e = lobby_entry.parse_hello(b'')
+    check('parse_hello records 0 bytes', e.hello_len == 0)
+    e2 = lobby_entry.parse_enter(b'\xff' * 4)
+    check('parse_enter keeps the payload', e2.enter_payload == b'\xff' * 4)
+
+
 def main():
     test_player_stats()
     test_player_record()
+    test_lobby_entry()
     test_interfaces()
     print()
     asyncio.run(scenario())

@@ -227,7 +227,11 @@ int __thiscall sub_5FFB60(_DWORD **this, int a2, unsigned __int16 a3)
 1. ~~找大廳玩家資訊的 handler~~ → **6077 = `sub_71A0B0`，格式已由機器碼驗證**
    （SP = payload[4]、BP = payload[8]）。★ 注意：`sub_6EDE30` 猜錯了，
    它是羣體戰面板，不是玩家資訊。
-2. 反推大廳進入時**有沒有** client → server 的「我進來了」封包。（未解）
+2. ~~反推大廳進入時有沒有 client → server 的「我進來了」封包~~
+   → **已解：6167（空包）與 7415（`FF FF FF FF`）**，
+   由 `CInterfaceLayer_Lobby::sub_6EE640`（vtable[41]）送出，
+   兩者在兩個派發器裡都**沒有 case**（單向）。
+   見 `analysis/10_lobby_entry.md`。
 3. 子介面編號已對回類別（第八章 108 項表）：23 / 28 / 99 / 100 都是
    `CGUIContainer`，真正的畫面層是 **28 = `CInterfaceLayer_UserList`**、
    **32 = `CInterfaceLayer_UserInfo`**。這兩個的 payload 仍未展開。

@@ -23,7 +23,7 @@ import logging
 
 from fssb import lobby_ids
 from fssb.login import describe, parse as parse_login
-from fssb import player_record, player_stats
+from fssb import lobby_entry, player_record, player_stats
 from fssb.player_record import PlayerInfo
 from fssb.player_stats import Stats as PlayerStats
 from fssb.player_stats import build as build_stats
@@ -35,6 +35,10 @@ ID_LOGIN = 3005
 # Ids this module *used* to push and now deliberately does not.  Kept so the
 # comments above and the tests agree on what was rejected.  (1101 moved to
 # player_info.py; it is a P2P in-game packet, not a lobby one.)
+#
+# Note the asymmetry with lobby_entry: 6167/7415 are *incoming* only.  The
+# client sends them when it walks into the lobby and never expects a reply, and
+# neither dispatcher has a case for them, so pushing them back would be wrong.
 REJECTED = {
     10007: 'in-process UI flag on the client; the lobby dispatchers have no case',
     10032: 'in-process UI switch; same',
@@ -87,5 +91,28 @@ def handle_login(conn, pkt):
     log.info('%s: sent 6077 sp=%d bp=%d', conn.peer, line.sp, line.bp)
 
 
+def handle_hello(conn, pkt):
+    """6167 - the client announcing it is in the lobby.  It wants no answer."""
+    log.info('%s: %s', conn.peer, lobby_entry.describe(pkt.payload,
+                                                       lobby_entry.ID_HELLO))
+    if conn.lobby_entry is None:
+        conn.lobby_entry = lobby_entry.Entry()
+    conn.lobby_entry.hello_len = len(pkt.payload)
+    conn.state = 'IN_LOBBY'
+
+
+def handle_enter(conn, pkt):
+    """7415 - the client's lobby-entry payload (a single 0xFFFFFFFF)."""
+    log.info('%s: %s', conn.peer, lobby_entry.describe(pkt.payload,
+                                                       lobby_entry.ID_ENTER))
+    if conn.lobby_entry is None:
+        conn.lobby_entry = lobby_entry.Entry()
+    conn.lobby_entry.enter_payload = bytes(pkt.payload)
+
+
 def handlers():
-    return {ID_LOGIN: handle_login}
+    return {
+        ID_LOGIN: handle_login,
+        lobby_entry.ID_HELLO: handle_hello,
+        lobby_entry.ID_ENTER: handle_enter,
+    }

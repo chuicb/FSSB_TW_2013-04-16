@@ -92,6 +92,7 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | **6011 完整玩家面板**（名字/SP/BP/道具） | ✅ 格式由 unicorn 跑真實 `sub_70D5E0` 驗證 |
 | 6077 大廳 SP/BP 更新 | ✅ 格式由 unicorn 跑真實 `sub_71A0B0` 驗證 |
 | 客戶端 108 個 UI 介面 → 類別名 | ✅ `fssb/interfaces.py`（生成檔） |
+| 6167 / 7415 進入大廳（客戶端主動送） | ✅ 由 `sub_6EE640` 的機器碼確認 |
 | 玩家列表 / 房間列表同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
@@ -128,6 +129,31 @@ u32 bp    # -> text_lobby_userinfo_bp
 `analysis/08_part7_ui_interfaces.md`（6077）；
 `analysis/verify_6011.py` / `verify_6077.py` 可重跑驗證。
 
+### 客戶端進來時會自己送兩個封包
+
+`CInterfaceLayer_Lobby::sub_6EE640`（vtable[41]）在填完面板之後送出：
+
+| id | 長度 | payload | 說明 |
+|---|---|---|---|
+| **6167** | 0 | 空 | 「我進大廳了」 |
+| **7415** | 4 | `FF FF FF FF` | 附帶資料 |
+
+兩者在**兩個派發器裡都沒有 case**，所以是單向的——伺服器只接受、不回覆，
+並把狀態推進到 `IN_LOBBY`。**收到 6167 之後才是開始推送大廳內容的時機。**
+
+完整流程：
+
+```
+#10 -> #11         連線
+#12                確認
+        <- 3005    帳密
+6011, 6077 ->      玩家資料
+        <- 6167    我進大廳了
+        <- 7415
+```
+
+推導見 `analysis/10_lobby_entry.md`。
+
 ### 新增的檔案
 
 | 路徑 | 內容 |
@@ -138,30 +164,22 @@ u32 bp    # -> text_lobby_userinfo_bp
 | `tests/test_login.py` | 真實 socket 走完握手 → 3005 |
 | `tests/test_login_flow.py` | unicorn 跑真實機器碼比對 3005 |
 | `fssb/player_record.py` | 6011 的 build / parse / describe |
+| `fssb/lobby_entry.py` | 6167 / 7415 的模型 |
 | `fssb/player_stats.py` | 6077 的 build / parse / describe |
 | `fssb/interfaces.py` | 108 個 UI 介面 id → 類別名（生成檔） |
 
 ### 重新生成生成檔
 
 ```sh
-python3 analysis/dispatch_table.py 5ECE70      # -> lobby_ids.py 的一半
+python3 analysis/dispatch_table.py 5ECE70   # 跳表
 python3 analysis/dispatch_table.py 6F4690
-python3 analysis/interface_factory.py          # -> interface_factory.json
-python3 analysis/verify_6077.py                # -> 6077 格式驗證
-python3 analysis/verify_6011.py                # -> 6011 格式驗證
+python3 analysis/build_lobby_ids.py         # 補上內聯 case + 生成 lobby_ids.py
+python3 analysis/interface_factory.py       # -> interface_factory.json
+python3 analysis/verify_6077.py             # -> 6077 格式驗證
+python3 analysis/verify_6011.py             # -> 6011 格式驗證
 ```
 
-> 注意：`dispatch_table.py` 只解跳表；`sub_6F4690` 還有 71 個內聯
-> `case 0xNNNNu:` arm，要用 `dispatch_table.case_arms()` /
-> `merge_into()` 補上，否則像 6011 這種 id 會被漏掉。
-
-`lobby_ids.py` 的完整重建流程：
-
-```sh
-python3 analysis/dispatch_table.py 5ECE70
-python3 analysis/dispatch_table.py 6F4690
-python3 -c "import sys;sys.path.insert(0,'analysis');\
-from dispatch_table import merge_into;\
-merge_into('analysis/dispatch_6F4690.json','sub_6F4690')"
-# 然後依 analysis/09 的表重新產生 server/fssb/lobby_ids.py
-```
+> `dispatch_table.py` 只解跳表；`sub_6F4690` / `sub_5ECE70` 還有一批
+> 內聯 `case 0xNNNNu:` arm（分別 21 / 43 個），由
+> `build_lobby_ids.py` 透過 `merge_into()` 補進 `inline_cases`，
+> 否則像 6011 這種 id 會被漏掉。
