@@ -1,0 +1,441 @@
+{
+ "1101": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"CLogicLayer_Game::ProcessPacket_UserLogin\"",
+  "fields": [
+   "u32",
+   "u32",
+   "u32",
+   "bytes",
+   "u32",
+   "u32",
+   "u32",
+   "f32",
+   "u32",
+   "u32",
+   "bytes",
+   "u32",
+   "f32",
+   "f32",
+   "f32"
+  ],
+  "handler": "sub_A30320",
+  "name": "ProcessPacket_UserLogin — 使用者登入",
+  "remapped_to": null
+ },
+ "1102": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"CLogicLayer_Game::ProcessPacket_UserLogout\"",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A30B50",
+  "name": "ProcessPacket_UserLogout — 使用者登出",
+  "remapped_to": null
+ },
+ "1103": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"CLogicLayer_Game::ProcessPacket_UserRequest\"",
+  "fields": [
+   "u32",
+   "u32",
+   "u32",
+   "u32",
+   "bytes",
+   "u32",
+   "u32",
+   "u32",
+   "f32",
+   "u32",
+   "u32",
+   "bytes",
+   "u32",
+   "f32",
+   "f32",
+   "f32"
+  ],
+  "handler": "sub_A30BF0",
+  "name": "ProcessPacket_UserRequest — 使用者請求",
+  "remapped_to": null
+ },
+ "5011": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"call_relax\"",
+  "fields": [],
+  "handler": "sub_A38620",
+  "name": "call_relax — 放鬆／就緒",
+  "remapped_to": null
+ },
+ "6600": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "與 6601 同構，屬規則系統",
+  "fields": [
+   "u32",
+   "u32",
+   "u32",
+   "u32"
+  ],
+  "handler": "sub_A31CB0",
+  "name": "計時／回合事件（4×u32）",
+  "remapped_to": null
+ },
+ "6601": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "8 個 u32，可能是雙方比分與計時",
+  "fields": [
+   "u32",
+   "u32",
+   "u32",
+   "u32",
+   "u32",
+   "u32",
+   "u32",
+   "u32"
+  ],
+  "handler": "sub_A32A90",
+  "name": "計時／回合事件（8×u32）",
+  "remapped_to": null
+ },
+ "6602": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "sub_A47220 的字串 \"call_start\"；S2C sub_A35060 讀 u32,u32,u32,f32，與寫入完全吻合",
+  "fields": "u32 mode, u32 seed(1..10000), u32 tick, f32 half(6.0~8.0)",
+  "handler": "sub_A35060",
+  "name": "call_start — 比賽開始",
+  "remapped_to": null
+ },
+ "6603": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u8 陣列，與違例家族不同",
+  "fields": [
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8",
+   "u8"
+  ],
+  "handler": "sub_A35800",
+  "name": "8×u8 的事件（可能是球員名單狀態）",
+  "remapped_to": null
+ },
+ "6604": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A35DF0",
+  "name": "單一 u32 的規則事件",
+  "remapped_to": null
+ },
+ "6605": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A361A0",
+  "name": "單一 u32 的規則事件",
+  "remapped_to": null
+ },
+ "6606": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"call_violation\"；S2C 空封包",
+  "fields": [],
+  "handler": "sub_A368B0",
+  "name": "call_violation — 一般違例",
+  "remapped_to": null
+ },
+ "6607": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A37120",
+  "name": "單一 u32 的規則事件",
+  "remapped_to": null
+ },
+ "6608": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "與違例同構",
+  "fields": [],
+  "handler": "sub_A371B0",
+  "name": "規則事件（空封包）",
+  "remapped_to": null
+ },
+ "6609": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "與違例同構",
+  "fields": [],
+  "handler": "sub_A37510",
+  "name": "規則事件（空封包）",
+  "remapped_to": null
+ },
+ "6610": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A360C0",
+  "name": "單一 u32 的規則事件",
+  "remapped_to": null
+ },
+ "6611": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "sub_A47180 寫 1×u32 後廣播",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A34AC0",
+  "name": "單一 u32 的規則事件（sub_A47180 廣播）",
+  "remapped_to": null
+ },
+ "6612": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A363B0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6613": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A487A0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6614": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"call_violation_8sec\"；S2C 空封包",
+  "fields": [],
+  "handler": "sub_A36C90",
+  "name": "call_violation_8sec — 8 秒違例",
+  "remapped_to": null
+ },
+ "6615": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"call_violation_5sec\"；S2C 空封包",
+  "fields": [],
+  "handler": "sub_A36AB0",
+  "name": "call_violation_5sec — 5 秒違例",
+  "remapped_to": null
+ },
+ "6616": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32,u32",
+  "fields": [
+   "u32",
+   "u32"
+  ],
+  "handler": "sub_A36680",
+  "name": "2×u32 的規則事件",
+  "remapped_to": null
+ },
+ "6617": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32,u32",
+  "fields": [
+   "u32",
+   "u32"
+  ],
+  "handler": "sub_A36280",
+  "name": "2×u32 的規則事件",
+  "remapped_to": null
+ },
+ "6618": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"call_violation_backcourt\"；S2C 空封包",
+  "fields": [],
+  "handler": "sub_A36E80",
+  "name": "call_violation_backcourt — 回場違例",
+  "remapped_to": null
+ },
+ "6619": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A31C90",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6620": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A57FF0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6621": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [
+   "u32",
+   "u32"
+  ],
+  "handler": "sub_A58460",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6622": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [
+   "u32",
+   "u32"
+  ],
+  "handler": "sub_A58580",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6623": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": null,
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6625": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A36570",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6627": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A4CAA0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6628": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A4CAD0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": 6629
+ },
+ "6629": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A364C0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6630": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"call_violation_3sec\"；S2C 空封包",
+  "fields": [],
+  "handler": "sub_A36F70",
+  "name": "call_violation_3sec — 3 秒違例（禁區）",
+  "remapped_to": null
+ },
+ "6631": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "u32",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A367C0",
+  "name": "單一 u32 的規則事件",
+  "remapped_to": null
+ },
+ "6632": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [
+   "u32"
+  ],
+  "handler": "sub_A58360",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6633": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [
+   "u8",
+   "u8",
+   "bytes",
+   "u8",
+   "u8"
+  ],
+  "handler": "sub_A580D0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ },
+ "6640": {
+  "c2s_side": false,
+  "confidence": "medium（同構推論，無字串）",
+  "evidence": "與違例同構",
+  "fields": [],
+  "handler": "sub_A37200",
+  "name": "規則事件（空封包）",
+  "remapped_to": null
+ },
+ "6660": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": "sub_A4C9B0",
+  "name": "（未分類的 66xx）",
+  "remapped_to": 6661
+ },
+ "6661": {
+  "c2s_side": false,
+  "confidence": "high（有字串證據）",
+  "evidence": "字串 \"T_MSG_GIVEUP_01\"/\"T_MSG_GIVEUP_02\"；C2S 6660 → S2C 6661（換號轉發）",
+  "fields": [],
+  "handler": "sub_A29E20",
+  "name": "放棄比賽（T_MSG_GIVEUP）",
+  "remapped_to": null
+ },
+ "6662": {
+  "c2s_side": false,
+  "confidence": "low",
+  "fields": [],
+  "handler": null,
+  "name": "（未分類的 66xx）",
+  "remapped_to": null
+ }
+}

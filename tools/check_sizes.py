@@ -198,8 +198,16 @@ def main():
     relay = json.load(open(os.path.join(HERE, 'relay_ops.json')))
     SZ = {'i8': 1, 'u8': 1, 'i16': 2, 'u16': 2, 'i32': 4, 'u32': 4, 'f32': 4}
 
+    # 驗證範圍：所有「有實際讀取端」的 opcode。
+    # 不能只挑 relay + drop —— 像 6602（call_start）這種純 S2C、伺服器端
+    # 沒有 C2S case 的封包也有讀取端，長度一樣要驗。
+    all_ops = set(relay['relay'] + relay['drop'])
+    for k, e in spec.items():
+        if (e.get('s2c') or {}).get('variants'):
+            all_ops.add(int(k))
+
     checked = bad = skipped = 0
-    for op in sorted(set(relay['relay'] + relay['drop'])):
+    for op in sorted(all_ops):
         e = spec.get(str(op))
         s2c = (e or {}).get('s2c')
         if not s2c:
@@ -229,14 +237,22 @@ def main():
                       f'抽取={got} 組語區段={sorted(set(wants))}')
     # C2S：對每個寫入端組語驗證（用 WRITE 表）
     cchecked = cbad = cskip = 0
-    for op in sorted(set(relay['relay'] + relay['drop'])):
+    for op in sorted(all_ops):
         e = spec.get(str(op)) or {}
         for site in e.get('c2s') or []:
             # site['func'] 形如 '00993AA0'（8 碼，沒有 sub_ 前綴）；
             # 也容忍 'sub_A22860' 這種帶前綴的寫法
             fn = site['func']
+            # 若 sig 裡有 `→ sub_X`，代表這是委派寫入（真正的欄位在別處）
+            # 例如 6708：sub_A15760 只是觸發點，欄位寫在 sub_A39B30。
+            sig = site.get('sig') or ''
+            deleg = None
+            if '→' in sig:
+                deleg = sig.rsplit('→', 1)[1].strip()
             fn = fn[4:] if fn.startswith('sub_') else fn
-            wants = read_bytes(int(fn, 16), WRITE)
+            target = deleg[4:] if (deleg or '').startswith('sub_') else (deleg or fn)
+            target = target.rjust(8, '0')
+            wants = read_bytes(int(target, 16), WRITE)
             if not wants:
                 cskip += 1
                 continue

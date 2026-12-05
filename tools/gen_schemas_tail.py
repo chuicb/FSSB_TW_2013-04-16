@@ -107,6 +107,12 @@ def ts_variants(vs):
 
 
 BATTLE = {}
+RULES = {}
+try:
+    RULES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       'rules_ops.json')))
+except FileNotFoundError:
+    pass
 try:
     BATTLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                         'battle_ops.json')))
@@ -114,8 +120,24 @@ except FileNotFoundError:
     pass
 
 
+# 有 S2C 讀取端的 opcode（伺服器 / host 會主動送出）也要有 schema，
+# 即使它既不在 relay 也不在 drop。例如 6602（call_start）純粹是 host
+# 廣播的比賽參數，伺服器端沒有對應的 C2S case。
+def s2c_only_targets():
+    out = []
+    for k, e in SPEC.items():
+        if not e.get('s2c'):
+            continue
+        op = int(k)
+        if op in HANDWRITTEN:
+            continue
+        out.append(op)
+    return out
+
+
 def main():
-    targets = sorted(set(RELAY['relay'] + RELAY['drop']) - HANDWRITTEN)
+    targets = sorted(set(RELAY['relay'] + RELAY['drop']) | set(s2c_only_targets())
+                     - HANDWRITTEN)
     lines = [BEGIN,
              '// 以下由 tools/gen_schemas_tail.py 從 tools/spec_fields.json 產生。',
              '// 欄位名稱一律是 f0, f1, …（語意未定）；note: \'auto\' 表示未經人工確認。',
@@ -136,8 +158,13 @@ def main():
         lines.append(f'    op: {op},')
         # 如果有結構描述（battle_ops.json），就用它取代「語意未定」
         bop = BATTLE.get(str(op))
-        if bop:
+        rob = RULES.get(str(op))
+        if rob and rob.get('confidence', '').startswith('high'):
+            lines.append(f"    name: '{rob['name']}',")
+        elif bop:
             lines.append(f"    name: '{bop['kind']}（對戰動作，語意未定）',")
+        elif rob:
+            lines.append(f"    name: '{rob['name']}',")
         else:
             lines.append(f"    name: '（自動抽取，語意未定）',")
         if c:
