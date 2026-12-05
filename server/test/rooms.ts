@@ -1,0 +1,126 @@
+/**
+ * 房間與廣播層測試。
+ *   node --experimental-strip-types server/test/rooms.ts
+ *
+ * 重點：`relay()` 必須把「練習版 3 座標的 1027」升級成「對戰版 4 座標」，
+ * 否則房間裡其他客戶端會少讀一個座標而整包錯位。這是原版
+ * `00A572F0` → `sub_A57890` 那套「解析後重建」流程存在的理由。
+ */
+import assert from 'node:assert';
+import { broadcast, createRoom, getRoom, join, leave, relay, roomOf } from '../src/rooms.ts';
+import { lookup, pick } from '../src/schemas.ts';
+import { Reader } from '../src/codec.ts';
+import { build1027, parse1027 } from '../src/ops/motion.ts';
+import { settings } from '../src/settings.ts';
+
+let bad = 0;
+const check = (ok: boolean, what: string) => { if (!ok) { console.log('FAIL:', what); bad++; } };
+
+// ---- 假的收件者：記錄收到的 (op, payload) -----------------------------
+interface Got { op: number; payload: Uint8Array }
+function fakeMember(sid: string, box: Got[]) {
+  return { sid, send: (op: number, payload: Uint8Array) => box.push({ op, payload }) };
+}
+
+// ---- 1. 房間的基本操作 ------------------------------------------------
+{
+  const room = createRoom();
+  const a: Got[] = [], b: Got[] = [];
+  join(room.id, fakeMember('A', a));
+  join(room.id, fakeMember('B', b));
+  check(room.members.size === 2, `房間人數 ${room.members.size}`);
+  check(roomOf('A')?.id === room.id, 'roomOf(A)');
+  check(getRoom(room.id)?.id === room.id, 'getRoom');
+
+  // 廣播不應回送給自己
+  const n = broadcast(room, 'A', 1028, new Uint8Array([1, 2, 3]));
+  check(n === 1, `廣播只送 1 人（實得 ${n}）`);
+  check(a.length === 0, 'A 不應收到自己的廣播');
+  check(b.length === 1 && b[0].op === 1028, 'B 收到 1028');
+
+  leave('A');
+  check(roomOf('A') === undefined, '離開後 roomOf 為 undefined');
+  check(room.members.size === 1, '離開後人數 1');
+  leave('B');
+  check(getRoom(room.id) === undefined, '空房間應被回收');
+}
+
+// ---- 2. 1027：練習版 3 座標 → 對戰版 4 座標 -----------------------------
+{
+  const room = createRoom();
+  const got: Got[] = [];
+  join(room.id, fakeMember('TX', got));
+
+  const c2s3 = build1027({ a: 1, b: 2, c: 3, x: 8, y: -2, z: 0 }, false);
+  check(c2s3.length === 15, `練習版 1027 應 15 bytes（實得 ${c2s3.length}）`);
+
+  const rx = pick(lookup(1027)!.c2s, false)!;   // 客戶端送 3 座標
+  const tx = pick(lookup(1027)!.s2c, false)!;   // 伺服器送 4 座標
+  const { payload, sent } = relay(room, 'RX', 1027, c2s3, rx, tx);
+
+  check(sent === 1, `1027 廣播 1 人（實得 ${sent}）`);
+  check(payload.length === 19, `升級後應 19 bytes（實得 ${payload.length}）`);
+  const back = parse1027(payload, false);
+  check(back.a === 1 && back.b === 2 && back.c === 3, '1027 狀態 bytes 保留');
+  check(back.x === 8 && back.y === -2, '1027 座標保留');
+  check(back.w === 0, `1027 補上的第 4 座標應為 0（實得 ${back.w}）`);
+  check(got.length === 1 && got[0].payload.length === 19, '收件者拿到 19 bytes');
+}
+
+// ---- 3. 1027 壓縮開時也一樣要升級（9 → 11）----------------------------
+{
+  const room = createRoom();
+  const got: Got[] = [];
+  join(room.id, fakeMember('TX', got));
+
+  const c2s3 = build1027({ a: 9, b: 8, c: 7, x: 4, y: 5, z: 0 }, true);
+  check(c2s3.length === 9, `練習版 1027 壓縮開應 9 bytes（實得 ${c2s3.length}）`);
+
+  const rx = pick(lookup(1027)!.c2s, true)!;
+  const tx = pick(lookup(1027)!.s2c, true)!;
+  const { payload } = relay(room, 'RX', 1027, c2s3, rx, tx);
+  check(payload.length === 11, `壓縮開升級後應 11 bytes（實得 ${payload.length}）`);
+  const back = parse1027(payload, true);
+  check(back.a === 9 && back.x === 4 && back.w === 0, '1027 壓縮開升級後內容正確');
+}
+
+// ---- 4. 同欄位數的 op 只是原值重組（不應變動語意）---------------------
+{
+  const room = createRoom();
+  join(room.id, fakeMember('TX', []));
+  const op = 1028;
+  const rx = pick(lookup(op)!.c2s, false)!;
+  const tx = pick(lookup(op)!.s2c, false)!;
+  const body = new Uint8Array(11);
+  body[0] = 4; body[1] = 5; body[2] = 6;
+  new DataView(body.buffer).setFloat32(3, 1.5, true);
+  new DataView(body.buffer).setFloat32(7, -2.25, true);
+  const { payload } = relay(room, 'RX', op, body, rx, tx);
+  const r = new Reader(payload, false);
+  check(r.u8() === 4 && r.u8() === 5 && r.u8() === 6, '1028 狀態 bytes');
+  check(r.rawF32() === 1.5 && r.rawF32() === -2.25, '1028 座標');
+  check(payload.length === 11, `1028 長度不變（實得 ${payload.length}）`);
+}
+
+// ---- 5. 沒有房間時 relay 不應被呼叫（handlers 端負責判斷）-------------
+{
+  check(roomOf('不存在的sid') === undefined, '未加入房間回 undefined');
+}
+
+// ---- 6. 一個成員離開後就不再收到廣播 ----------------------------------
+{
+  const room = createRoom();
+  const a: Got[] = [], b: Got[] = [];
+  join(room.id, fakeMember('A', a));
+  join(room.id, fakeMember('B', b));
+  leave('B');
+  const n = broadcast(room, 'A', 1032, new Uint8Array([1, 2]));
+  check(n === 0, `B 離開後應 0 人（實得 ${n}）`);
+  check(b.length === 0, 'B 不應再收到');
+  leave('A');
+}
+
+console.log(bad === 0
+  ? 'PASS: 房間廣播與 1027 格式升級正確'
+  : `${bad} 項失敗`);
+assert.equal(bad, 0);

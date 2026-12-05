@@ -860,6 +860,30 @@ a7[1] = 0.0;            // z 固定為 0
 可執行實作：`server/src/ops/motion.ts`（`build1027` … `build1034`、
 `parse1027` … `parse1034`），測試 `server/test/motion.ts`。
 
+#### 伺服器怎麼轉發這一組
+
+原版**不是原樣轉發**。每個 handler 對應一個 `sub_A5xxxx`（`00A4D190`、
+`00A572F0`、…），模板固定是：
+
+```c
+v2 = sub_C6EFF0(a2);              // 取 opcode
+CPacketComposer::ctor(v8, v2);    // 用同一個 opcode 重建
+sub_C6F260(a2, &v5);  ...         // 逐欄位解析
+sub_C6F800(v8, v5);   ...         // 逐欄位寫回
+sub_A57890(this, v8, 1);          // 送給房間其他玩家
+```
+
+`sub_A57890` 一般把內層封包交給 `sub_AEEE60` 逐人送出，某些場合
+（`dword_11B69B0 == 1`）改走 channel 3。
+
+**為什麼「解析後重建」是必要的**：1027 的練習版客戶端只送 3 個座標
+（9 / 15 bytes），但所有讀取端都讀 4 個（11 / 19 bytes）。原樣轉發
+會讓房間裡其他玩家少讀一個座標而整包錯位。伺服器的做法是：解析成
+物件 → 用**接收端**的欄位表重組 → 逐人編碼送出。
+
+實作在 `server/src/rooms.ts`（`relay()`），測試
+`server/test/rooms.ts` 與真 TCP 的 `server/test/e2e_room.ts`。
+
 
 - **C2S** `00993AA0`：`_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8`
   - 壓縮開：`@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 （固定 9 bytes）
@@ -1916,6 +1940,10 @@ server/
   test/half.ts           half-float 位元一致性（53 組）
   test/schemas.ts        欄位表長度 + 與 Python 抽取結果交叉比對
   src/ops/motion.ts      球場物件同步 1027–1034 的組包／解析
+  src/rooms.ts           房間成員與廣播（解析 → 重組 → 逐人送出）
+  src/settings.ts        壓縮開關（原版 dword_11B6A68 / dword_11B696C）
+  test/rooms.ts          廣播與 1027 格式升級
+  test/e2e_room.ts       真 TCP：兩人房間的 1027 廣播
   test/motion.ts         1027–1034 欄位往返與長度
   test/login.ts          1101 / 1103 往返
   test/e2e_login.ts      真 TCP：握手 → 1101 → 1103
@@ -1925,7 +1953,7 @@ server/
 ```
 
 ```bash
-bash server/test/run_all.sh        # 全套（10 個測試段，全綠）
+bash server/test/run_all.sh        # 全套（12 個測試段，全綠）
 PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 ```
 
@@ -1956,9 +1984,10 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 | half-float 座標壓縮 | **完成** | bias 7、截斷式；53 組值位元一致 |
 | 欄位編解碼層（Reader/Writer） | **完成** | 支援變長欄位與壓縮切換 |
 | 登入鏈 1101 / 1103 | **完成** | 真 TCP 端到端通過 |
-| 物件同步 1027–1034 | **欄位完成** | 組包／解析往返通過；尚未接上廣播 |
+| 物件同步 1027–1034 | **完成（含廣播）** | 組包／解析往返 + 房間廣播；真 TCP 雙人驗證 |
 | 其餘 opcode 語意 | 部分 | 只有少數 op 有 handler 字串佐證（如 66xx 的違規訊息） |
-| 遊戲邏輯（房間、對戰、物理） | 未開始 | 1027–1034 目前只解析與記錄，未做房間內廣播 |
+| 房間成員／加入離開 | **骨架完成** | `src/rooms.ts`；尚未接 1200/1230/1300 等房間 opcode |
+| 遊戲邏輯（對戰、物理、判定） | 未開始 | 6500/66xx/67xx 尚未實作 |
 | 資料表（角色／道具／技能） | 未開始 | `*.pak` 為客戶端資源，需另做解包 |
 | `dword_11B6A68` / `dword_11B696C` | 未定位 | 壓縮開關；多次搜尋無賦值點，推測由設定檔載入 |
 
@@ -1966,9 +1995,11 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 
 1. **登入鏈**：1001（大廳）→ 1101（UserLogin）→ 1103（UserRequest）。
    這三個 opcode 通了，客戶端才會進到角色選單。
-2. **物件同步**：1027–1034 欄位已定（`server/src/ops/motion.ts`），
-   下一步是把 1027/1028/1033/1034 的 payload 原樣廣播給同房間其他玩家。
-3. **房間鏈**：1200 系列（建立與加入）→ 1300/1301（開始）
+2. **物件同步**：1027–1034 已完成欄位與廣播（`src/ops/motion.ts`、
+   `src/rooms.ts`）。廣播採「解析後重建」，因為 1027 的 C2S 可能是
+   3 座標而 S2C 一律 4 座標。
+3. **房間鏈**：1200 系列（建立與加入）→ 1300/1301（開始）。
+   目前 `server.ts` 用 `ROOM=<id>` 環境變數讓連線自動同房，這是測試用的
 4. **對戰**：6500/6501（球權）→ 66xx（事件）→ 6702–6708（判定）
 
 ### 8.2 驗證方式

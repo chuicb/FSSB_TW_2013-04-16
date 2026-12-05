@@ -16,12 +16,17 @@ import { createServer, type Socket } from 'node:net';
 import { createCoder, decodeC2S, encodeS2C, type Coder } from './coder.ts';
 import { peekFrameLength } from './framing.ts';
 import { dispatch, type Handler } from './handlers.ts';
+import { join, leave, type Room } from './rooms.ts';
 
 const PORT = Number(process.env.PORT ?? 10001);
 const VERBOSE = process.env.LOG !== '0';
 const log = (...a: unknown[]) => { if (VERBOSE) console.log(`[${new Date().toISOString()}]`, ...a); };
 
-interface Conn { sid: string; coder: Coder; queue: Uint8Array; phase: string; sock: Socket }
+interface Conn {
+  sid: string; coder: Coder; queue: Uint8Array; phase: string; sock: Socket;
+  /** 所在房間（`ROOM=0` 或未設定時為 undefined，代表不廣播） */
+  room?: Room;
+}
 
 const server = createServer((sock) => {
   const conn: Conn = {
@@ -67,7 +72,23 @@ const server = createServer((sock) => {
         log(`  ${conn.sid} 握手：已送出金鑰`);
         continue;
       }
-      if (kind === 12) { conn.phase = 'ready'; log(`  ${conn.sid} 握手完成`); continue; }
+      if (kind === 12) {
+        conn.phase = 'ready';
+        log(`  ${conn.sid} 握手完成`);
+        // 測試用途：ROOM=<id> 讓所有連線自動加入同一個房間
+        const roomId = Number(process.env.ROOM ?? 0);
+        if (roomId) {
+          conn.room = join(roomId, {
+            sid: conn.sid,
+            send: (op, payload) => {
+              try { sock.write(encodeS2C(conn.coder, op, payload)); }
+              catch (e) { log(`! ${conn.sid} send: ${(e as Error).message}`); }
+            },
+          });
+          log(`  ${conn.sid} 加入房間 ${roomId}（目前 ${conn.room.members.size} 人）`);
+        }
+        continue;
+      }
 
       if (conn.phase !== 'ready') { log(`  ? ${conn.sid} kind=${kind}（尚未握手完成，忽略）`); continue; }
 
@@ -84,7 +105,10 @@ const server = createServer((sock) => {
     }
   });
 
-  sock.on('close', () => log(`- ${conn.sid}`));
+  sock.on('close', () => {
+    const r = leave(conn.sid);
+    log(`- ${conn.sid}` + (r ? `（離開房間 ${r.id}，剩 ${r.members.size} 人）` : ''));
+  });
   sock.on('error', (e) => log(`! ${conn.sid} socket: ${e.message}`));
 });
 

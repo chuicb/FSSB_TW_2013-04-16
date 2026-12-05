@@ -6,7 +6,7 @@
 ## 快速開始
 
 ```bash
-# 全套測試（10 個測試段）
+# 全套測試（12 個測試段）
 bash server/test/run_all.sh
 
 # 起伺服器
@@ -27,6 +27,8 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 | `src/half.ts` | 1-5-10 截斷式 half-float（bias 7，非 IEEE binary16） |
 | `src/ops/login.ts` | 1101 / 1103 的組包與解析 |
 | `src/ops/motion.ts` | 1027–1034 物件同步的組包與解析 |
+| `src/rooms.ts` | 房間成員表與廣播（解析 → 重組 → 逐人送出） |
+| `src/settings.ts` | 壓縮開關（原版 `dword_11B6A68` / `dword_11B696C`） |
 | `src/gamedata.ts` | 最小記憶體資料層（帳號／角色） |
 | `src/session.ts` | 握手狀態機（kind 10 → 11 → 12） |
 | `src/handlers.ts` | opcode → handler 表，以及 `Reader` / `Writer` 序列化原語 |
@@ -34,6 +36,8 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 | `test/vectors.json` | 由原版二進位產生的固定向量（`python3 ../tools/gen_vectors.py` 重生） |
 | `test/schemas.ts` | 欄位表長度 + 與 `tools/spec_fields.json` 交叉比對 |
 | `test/motion.ts` | 1027–1034 欄位往返與長度 |
+| `test/rooms.ts` | 房間廣播與 1027 格式升級 |
+| `test/e2e_room.ts` | 真 TCP：兩人房間的 1027 廣播 |
 
 ## 三個實作互為驗證
 
@@ -51,8 +55,36 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 - **1101** UserLogin → 回單一角色資料
 - **1103** UserRequest → 回角色清單
 - **1102** UserLogout
-- **1027–1034** 物件同步封包：已能解析與組包（`src/ops/motion.ts`），
-  目前 handler 只記錄長度，房間內廣播尚未實作
+- **1027–1034** 物件同步封包：解析、組包與**房間內廣播**都已實作
+
+### 廣播為什麼不是「原樣轉發」
+
+原版每個轉發 handler（`00A4D190`、`00A572F0`…）都是同一個模板：取 opcode →
+用**同一個 opcode 重建** → 逐欄位解析 → 逐欄位寫回 → `sub_A57890` 送給房間。
+不是把收到的 bytes 直接丟出去。
+
+原因是同一 opcode 的 C2S 可能不只一種長度，而 S2C 只有一種。以 1027 為例：
+
+| 來源 | 座標數 | 長度（壓縮開 / 關） |
+|---|---:|---|
+| 練習版 C2S `00993AA0` | 3 | 9 / 15 |
+| 對戰版 C2S `00A225E0` | 4 | 11 / 19 |
+| S2C 讀取端 `sub_A22860` | 4 | 11 / 19 |
+
+收到 15 bytes 卻原樣轉發，其他客戶端會少讀一個座標而整包錯位。
+`relay()` 因此會用**接收端**的欄位表重組，缺的欄位補 0。
+
+`server/test/e2e_room.ts` 就是驗這件事：A 送 15 bytes，B 收到 19 bytes。
+
+### 測試房間
+
+`ROOM=<id>` 環境變數會讓所有完成握手的連線自動加入同一個房間：
+
+```bash
+ROOM=1 PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
+```
+
+正式運作時應該由 1200 系列（建立／加入房間）的 handler 呼叫 `join()`。
 
 ### 1027 / 1031 的雙格式要注意
 
@@ -68,5 +100,5 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 在 `src/handlers.ts` 增加 handler 即可。欄位順序查 `PROTOCOL_SPEC.md` §5，
 每個 opcode 都有 C2S/S2C 的型別序列；命名語意尚未完全逆完（§8）。
 
-最近的下一步是把 1027/1028/1033/1034 的 payload 原樣廣播給同房間的其他玩家
-（欄位不需要重組，只要換掉外層的加解密與序號）。
+下一步是房間鏈：1200 系列（建立／加入）→ 1300/1301（開始）。
+目前房間是靠 `ROOM` 環境變數手動指定，正式流程要由這些 opcode 驅動。

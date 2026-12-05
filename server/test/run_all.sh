@@ -6,7 +6,7 @@ echo "== 位元層（Unicorn vs Python）"
 python3 tools/coder_difftest.py
 echo "== 金鑰推導"
 node --experimental-strip-types tools/coder_ts_check.ts
-for t in half schemas motion login handshake coder_vectors e2e_tcp e2e_login; do
+for t in half schemas motion rooms login handshake coder_vectors e2e_tcp e2e_login e2e_room; do
   echo "== server/test/$t.ts"
   node --experimental-strip-types "server/test/$t.ts"
 done

@@ -11,6 +11,8 @@ import type { Coder } from './coder.ts';
 import { Reader, Writer } from './codec.ts';
 import { fixedLength, lookup, pick, type Variant } from './schemas.ts';
 import { getAccount, selected } from './gamedata.ts';
+import { settings } from './settings.ts';
+import { relay, roomOf } from './rooms.ts';
 import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
 
 export { Reader, Writer };
@@ -25,11 +27,7 @@ export interface Ctx {
 
 export type Handler = (ctx: Ctx) => void;
 
-/** 伺服器端的壓縮開關（原版全域 dword_11B6A68 / dword_11B696C）。 */
-export const settings = {
-  compressBattle: false,
-  compressPractice: false,
-};
+export { settings };
 
 export const dispatch = new Map<number, Handler>();
 
@@ -89,19 +87,39 @@ dispatch.set(1103, (ctx) => {
   ctx.reply(1103, buildUserListS2C(acc.characters, settings.compressBattle));
 });
 
-// ---- 1027–1034：球場物件同步 -------------------------------------------
-// 這組是「每幀級」的高頻封包，伺服器目前只解析並記錄，之後要做
-// 廣播就把 payload 原樣轉給同房間的其他玩家（欄位不需重組）。
+// ---- 1027–1034：球場物件同步（解析 → 重組 → 廣播）---------------------
+// 原版對這組的處理模板（例如 1027 的 `sub_A5xxxx`）是：
+//   解析欄位 → 用「同一個 opcode」重新組包 → sub_A57890 送給房間其他玩家。
+// 這裡照做，但有一個關鍵差異要處理：
+//
+//   **1027 的 C2S 可能是 3 座標（練習版 9/15 bytes），S2C 一律 4 座標**
+//   （11/19 bytes）。所以必須用「S2C 的欄位表」重組，不能原樣轉發。
 const MOTION_OPS = [1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034];
 for (const op of MOTION_OPS) {
   dispatch.set(op, (ctx) => {
-    const v = schema(op, 'c2s');
-    const compressed = v?.compressed ?? (v ? settings.compressBattle : false);
-    const fixed = v ? fixedLength(v) : undefined;
+    const rx = schema(op, 'c2s')
+      ?? (settings.compressBattle ? pick(lookup(op)?.s2c, true) : pick(lookup(op)?.s2c, false));
+    const tx = schema(op, 's2c') ?? rx;
+    const fixed = (v: Variant | undefined) => (v ? fixedLength(v) : undefined);
+
     if (process.env.LOG !== '0') {
+      const note = fixed(rx);
       console.log(`[${op}] ${ctx.conn.sid} len=${ctx.payload.length}` +
-        (fixed !== undefined ? ` (期望 ${fixed})` : '') +
-        (fixed !== undefined && fixed !== ctx.payload.length ? ' <-- 長度不符！' : ''));
+        (note !== undefined ? ` (期望 ${note})` : '') +
+        (note !== undefined && note !== ctx.payload.length ? ' <-- 長度不符！' : ''));
+    }
+    if (!rx || !tx) return;
+
+    const room = roomOf(ctx.conn.sid);
+    if (!room) {
+      // 還沒加入房間：原版此時也不會轉發（沒有收件者）
+      return;
+    }
+    try {
+      const { sent } = relay(room, ctx.conn.sid, op, ctx.payload, rx, tx);
+      if (process.env.LOG !== '0' && sent) console.log(`[${op}]   → 房間 ${room.id} 廣播 ${sent} 人`);
+    } catch (e) {
+      console.log(`! [${op}] 廣播失敗：${(e as Error).message}`);
     }
   });
 }
