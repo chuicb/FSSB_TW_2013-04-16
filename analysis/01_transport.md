@@ -301,6 +301,36 @@ int __thiscall DecodePacket(int this,      // ECX = coder
 
 ---
 
+### 1.4.1 裸模式的實際位元組（★★★ 已用真實 `sub_C78BA0` 驗證）
+
+前面 §1.4 說裸模式「封包只有 num(2) + payload」——**這是不精確的**。
+實際的 `sub_C72AF0` 一定會先配置 `len+8` 的緩衝區，寫入 `[4..5]=num`、`[6..7]=len`，
+再呼叫 `sub_C78BA0`。而 `sub_C78BA0` 在 `[+4]≠0`、`[+8]==0` 時只是把 8-byte 標頭
+重排回原位（金鑰全為 0），所以**線路上仍然是 8 bytes 標頭**：
+
+```
+[0..3] = 00 00 00 00        （tag 金鑰為 0，roll 後仍為 0）
+[4..5] = num  (LE u16)
+[6..7] = len  (LE u16)
+[8..]  = payload（明文，不加密）
+```
+
+⇒ **握手封包（#10/#11/#12）與遊戲封包用同一個 8-byte 框架，差別只在於沒加密。**
+
+驗證（`analysis/verify_handshake.py`，5/5）：
+```
+  num=10     len=0    identity OK
+  num=11     len=16   identity OK
+  num=65535  len=40   identity OK
+```
+
+> **★ 另一個陷阱：`InitializeInstance` 會把 `[+4]` 與 `[+8]` 重設為 0。**
+> `ProcessCoderPacket` 的順序是 `InitializeInstance()` → `unbuffered(+8,1)` →
+> `SetOwningNode(+4,1)`，所以初始化之後才設旗標。若先設旗標再初始化，
+> coder 會停在「什麼都不做」的狀態（表現為送出的封包完全不加密）。
+
+---
+
 ### 1.5 標頭 tag 驗證（防偽 / 斷線判定）
 
 ```c

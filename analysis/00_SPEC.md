@@ -118,7 +118,29 @@ sock.sendall(frame)
 
 ---
 
-## 五、實作優先順序建議
+## 五、實作狀態
+
+傳輸層已完成並**用真實 exe 機器碼驗證**（`server/tests/test_vs_real_client.py`）：
+伺服器產生的位元組餵給原版 `GetPacketLen` / `DecodePacket` / decomposer，
+60/60 全部接受。
+
+| 層 | 狀態 |
+|---|---|
+| TCP 框架 + 加密 | ✅ `fssb/coder.py`、`fssb/tcp_coder.py` |
+| 握手 #10→#11→#12 | ✅ `fssb/transport.py` |
+| 5-byte 遊戲標頭 | ✅ `fssb/packet.py` |
+| payload 欄位讀寫 | ✅ `fssb/fields.py`（含座標壓縮） |
+| 大廳／房間 handler | ⬜ 僅骨架，回 echo/log |
+| 遊戲中／P2P | ⬜ 未實作 |
+
+跑起來：
+
+```sh
+python3 server/main.py -v          # 0.0.0.0:10001
+./server/run_tests.sh              # 三組測試
+```
+
+## 六、實作優先順序建議
 
 | 階段 | 內容 | 依據 |
 |---|---|---|
@@ -127,7 +149,7 @@ sock.sendall(frame)
 | 3 | 大廳階段（`sub_6F1310` 的 39 個 case） | `dispatchers.json` |
 | 4 | 房間階段（29 個） | 同上 |
 | 5 | 遊戲中（80 + 63 個） | 同上 |
-| 6 | P2P（72 個，RakNet/ENet 雙棧） | 第五章（未寫） |
+| 6 | P2P（72 個，RakNet/ENet 雙棧） | 尚未分析 |
 
 **認證與資料庫目前不在範圍內** —— 第 6 章會說明登入流程在哪裡被略過
 （`Option.ini` 直接寫死 IP，沒有帳密輸入的封包）。
@@ -148,3 +170,4 @@ sock.sendall(frame)
 | `composer_schemas.json` | Composer 欄位表（JSON） |
 | `incoming_packets.json` | Handler 欄位表（JSON） |
 | `dispatchers.json` | 7 個分派器的完整 case 表 |
+| `server/` | **可執行的伺服器**（傳輸層已完成） |
