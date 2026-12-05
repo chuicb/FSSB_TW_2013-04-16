@@ -203,6 +203,27 @@ for tag, (addr, desc) in DISPATCHERS.items():
             lst.append(dict(disp=tag, desc=desc, handler=handler,
                             handles=handles))
 
+# ---------------------------------------------------------------- reachability
+# "has a call site" is not "sends".  analysis/reachability.py walks the call
+# graph from the PE's 1,236 static vtables plus WinMain and marks which
+# functions the client can actually reach; 398 of the 410 send ids sit on a
+# reachable path and 12 do not.  Attach that verdict to every blob site so the
+# distinction survives into the data.
+try:
+    _reach = json.load(open('analysis/send_reachability.json'))
+    _live = set(_reach['live_ids'])
+    _both = set(_reach['both_ids'])
+    _dead = set(_reach['dead_only_ids'])
+except (OSError, ValueError):
+    _live, _both, _dead = set(), set(), set()
+for pid, sites in raw.items():
+    for rec in sites:
+        if pid in _dead:
+            rec['reachable'] = False
+            rec['why'] = 'no caller chain: the enclosing function is never invoked'
+        elif pid in _live or pid in _both:
+            rec['reachable'] = True
+
 # ---------------------------------------------------------------- merge
 allids = sorted(set(recv) | set(send) | set(raw))
 db = []

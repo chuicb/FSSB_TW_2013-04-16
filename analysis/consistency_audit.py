@@ -193,6 +193,36 @@ def main():
             differs('VSLobby recognises more than it handles',
                     [('listed', len(_listed)), ('handled', len(_got))])
 
+
+    # ------------------------------------------------------- 8. reachability
+    print()
+    print('8. send sites sit on a path the client can reach')
+    try:
+        _r = json.load(open('analysis/send_reachability.json'))
+    except (OSError, ValueError):
+        _r = None
+    if _r is None:
+        warn += 1
+        print('  %-44s WARN no send_reachability.json' % 'reachability data')
+    else:
+        _dbp = json.load(open('analysis/packet_db.json'))
+        _sent = {_p['id'] for _p in _dbp if _p['n_blob_sends']}
+        _classified = set(_r['live_ids']) | set(_r['dead_only_ids'])
+        same('every send id is classified',
+             [('classified', len(_classified)), ('send ids', len(_sent))])
+        same('the two sets cover it exactly',
+             [('missing', len(_sent - _classified)),
+              ('extra', len(_classified - _sent))])
+        same('12 send ids are unreachable',
+             [('dead', len(_r['dead_only_ids'])), ('want', 12)])
+        same('the rest are reachable',
+             [('live', len(_r['live_ids'])), ('want', 398)])
+        check_pct = 5.0 < _r['pct'] < 95.0
+        same('reachable fraction is plausible',
+             [('in range', 1 if check_pct else 0), ('want', 1)])
+        same('no id is both live and dead-only',
+             [('overlap', len(set(_r['live_ids']) & set(_r['dead_only_ids'])))])
+
     print('=' * 70)
     if bad:
         print('FAILED (%d disagreement(s))' % bad)

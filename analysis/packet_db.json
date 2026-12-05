@@ -48,7 +48,8 @@
     "kind": "blob",
     "caller": "00693B40",
     "length_expr": "0",
-    "buf": "v142"
+    "buf": "v142",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -1685,37 +1686,43 @@
     "kind": "blob",
     "caller": "005F5330",
     "length_expr": "(_BYTE *)v9 - v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00623490",
     "length_expr": "(_BYTE *)v9 - v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00636F30",
     "length_expr": "(_BYTE *)v10 - v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00648340",
     "length_expr": "(_BYTE *)v10 - v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006883D0",
     "length_expr": "(_BYTE *)v9 - v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006ADE60",
     "length_expr": "(_BYTE *)v10 - v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    }
   ],
   "n_blob_sends": 9,
@@ -3494,37 +3501,43 @@
     "kind": "blob",
     "caller": "005F5330",
     "length_expr": "(_BYTE *)v9 + 21 - v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00623490",
     "length_expr": "(_BYTE *)v9 + 21 - v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00636F30",
     "length_expr": "(_BYTE *)v10 + 2 - v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00648340",
     "length_expr": "(_BYTE *)v10 + 2 - v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006883D0",
     "length_expr": "(_BYTE *)v9 + 21 - v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006ADE60",
     "length_expr": "(_BYTE *)v10 + 2 - v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    }
   ],
   "n_blob_sends": 9,
@@ -4225,19 +4238,22 @@
     "kind": "blob",
     "caller": "005FC500",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00620B10",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A71F70",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -5919,7 +5935,8 @@
     "kind": "blob",
     "caller": "00602FC0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -5936,13 +5953,15 @@
     "kind": "blob",
     "caller": "00713560",
     "length_expr": "(char *)(v9 + 1) - (char *)v11",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00713B10",
     "length_expr": "(char *)(v9 + 1) - (char *)v12",
-    "buf": "v12"
+    "buf": "v12",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -5976,37 +5995,43 @@
     "kind": "blob",
     "caller": "0060A9C0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0060AD60",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006B1BC0",
     "length_expr": "v14 - (_BYTE *)v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006B42A0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00830260",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0088DE00",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 6,
@@ -6046,19 +6071,22 @@
     "kind": "blob",
     "caller": "00655180",
     "length_expr": "(char *)&v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007121C0",
     "length_expr": "(char *)(v7 + 1) - v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007125E0",
     "length_expr": "(char *)&v9 - v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -6092,37 +6120,43 @@
     "kind": "blob",
     "caller": "00648920",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00648920",
     "length_expr": "(char *)&v11 - (char *)v10",
-    "buf": "v10"
+    "buf": "v10",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0069F880",
     "length_expr": "(char *)&v12 - (char *)v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007127C0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007127C0",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007131B0",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 7,
@@ -6173,7 +6207,8 @@
     "kind": "blob",
     "caller": "0089E960",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6207,13 +6242,15 @@
     "kind": "blob",
     "caller": "00727FB0",
     "length_expr": "v82 - (_BYTE *)&v81",
-    "buf": "&v81"
+    "buf": "&v81",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0072BBB0",
     "length_expr": "v36 - (_BYTE *)&v35",
-    "buf": "&v35"
+    "buf": "&v35",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -6230,7 +6267,8 @@
     "kind": "blob",
     "caller": "00709BA0",
     "length_expr": "v2 - &v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6264,19 +6302,22 @@
     "kind": "blob",
     "caller": "00648260",
     "length_expr": "v1 - &v0",
-    "buf": "&v0"
+    "buf": "&v0",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00709D20",
     "length_expr": "v1 - &v0",
-    "buf": "&v0"
+    "buf": "&v0",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0083F450",
     "length_expr": "v1 - &v0",
-    "buf": "&v0"
+    "buf": "&v0",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -6316,13 +6357,15 @@
     "kind": "blob",
     "caller": "00901440",
     "length_expr": "(char *)&v4 - (char *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "009031D0",
     "length_expr": "(char *)&v16 - (char *)&v15",
-    "buf": "&v15"
+    "buf": "&v15",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -6356,13 +6399,15 @@
     "kind": "blob",
     "caller": "006254E0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008FB9A0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -6379,25 +6424,29 @@
     "kind": "blob",
     "caller": "006255B0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00722E10",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008FB660",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AB3770",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -6431,7 +6480,8 @@
     "kind": "blob",
     "caller": "008FB890",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6448,7 +6498,8 @@
     "kind": "blob",
     "caller": "008FB730",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6465,7 +6516,8 @@
     "kind": "blob",
     "caller": "008FB7E0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6528,25 +6580,29 @@
     "kind": "blob",
     "caller": "005E0FA0",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008043B0",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008123D0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00934870",
     "length_expr": "(char *)&v40 - (char *)v39",
-    "buf": "v39"
+    "buf": "v39",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -6580,25 +6636,29 @@
     "kind": "blob",
     "caller": "006B2D10",
     "length_expr": "&v9 - v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00825E40",
     "length_expr": "v407 - (_BYTE *)v406",
-    "buf": "v406"
+    "buf": "v406",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "&v127 - (char *)v126",
-    "buf": "v126"
+    "buf": "v126",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A869B0",
     "length_expr": "&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -6615,13 +6675,15 @@
     "kind": "blob",
     "caller": "00830090",
     "length_expr": "&v4 - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A86800",
     "length_expr": "&v4 - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -6695,7 +6757,8 @@
     "kind": "blob",
     "caller": "00A2C7F0",
     "length_expr": "0",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6712,7 +6775,8 @@
     "kind": "blob",
     "caller": "00A48D70",
     "length_expr": "&v8 - v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6729,7 +6793,8 @@
     "kind": "blob",
     "caller": "00693B40",
     "length_expr": "0",
-    "buf": "v251"
+    "buf": "v251",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6746,7 +6811,8 @@
     "kind": "blob",
     "caller": "00A48EB0",
     "length_expr": "0",
-    "buf": "v35"
+    "buf": "v35",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6763,37 +6829,43 @@
     "kind": "blob",
     "caller": "005E8D70",
     "length_expr": "(_BYTE *)v5 + v7 + 1 - (_BYTE *)&v8",
-    "buf": "&v8"
+    "buf": "&v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0069C790",
     "length_expr": "(char *)&v7 - (char *)v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006A2F30",
     "length_expr": "(_BYTE *)v8 + v11 + 1 - (_BYTE *)&v12",
-    "buf": "&v12"
+    "buf": "&v12",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006A3150",
     "length_expr": "(_BYTE *)v6 + v8 + 1 - (_BYTE *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007C1FB0",
     "length_expr": "(_BYTE *)v5 + v7 + 1 - (_BYTE *)&v8",
-    "buf": "&v8"
+    "buf": "&v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007F7CE0",
     "length_expr": "(_BYTE *)v5 + v7 + 1 - (_BYTE *)&v8",
-    "buf": "&v8"
+    "buf": "&v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 8,
@@ -6947,7 +7019,8 @@
     "kind": "blob",
     "caller": "005E8BC0",
     "length_expr": "(char *)&v8 - (char *)v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -6987,25 +7060,29 @@
     "kind": "blob",
     "caller": "005E9060",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00693B40",
     "length_expr": "v140 - v142",
-    "buf": "v142"
+    "buf": "v142",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00693B40",
     "length_expr": "v264 - (_BYTE *)&v263",
-    "buf": "&v263"
+    "buf": "&v263",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00693B40",
     "length_expr": "v257 - (_BYTE *)&v256",
-    "buf": "&v256"
+    "buf": "&v256",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -7045,13 +7122,15 @@
     "kind": "blob",
     "caller": "0068E700",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00721C60",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -7085,7 +7164,8 @@
     "kind": "blob",
     "caller": "00746100",
     "length_expr": "0",
-    "buf": "v115"
+    "buf": "v115",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7148,31 +7228,36 @@
     "kind": "blob",
     "caller": "0074EDD0",
     "length_expr": "(char *)&v40 - (char *)v39",
-    "buf": "v39"
+    "buf": "v39",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "(char *)&v54 - (char *)v53",
-    "buf": "v53"
+    "buf": "v53",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B66C0",
     "length_expr": "(char *)&v11 - (char *)v10",
-    "buf": "v10"
+    "buf": "v10",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C7800",
     "length_expr": "(char *)&v11 - (char *)v10",
-    "buf": "v10"
+    "buf": "v10",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A91D30",
     "length_expr": "(char *)&v44 - (char *)v43",
-    "buf": "v43"
+    "buf": "v43",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -7206,7 +7291,8 @@
     "kind": "blob",
     "caller": "006245F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7309,13 +7395,15 @@
     "kind": "blob",
     "caller": "00714E00",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AB39D0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -7332,13 +7420,15 @@
     "kind": "blob",
     "caller": "00714D50",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AB3920",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -7379,7 +7469,8 @@
     "caller": "0044AD60",
     "length_expr": "0",
     "buf": "v1",
-    "dead": "length 0, guarded by a constant-false local"
+    "dead": "length 0, guarded by a constant-false local",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7413,19 +7504,22 @@
     "kind": "blob",
     "caller": "00702D30",
     "length_expr": "v473 - v472",
-    "buf": "v472"
+    "buf": "v472",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00825E40",
     "length_expr": "v400 - v399",
-    "buf": "v399"
+    "buf": "v399",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A9C920",
     "length_expr": "v193 - v192",
-    "buf": "v192"
+    "buf": "v192",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -7465,7 +7559,8 @@
     "kind": "blob",
     "caller": "00702D30",
     "length_expr": "v497 - v496",
-    "buf": "v496"
+    "buf": "v496",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7499,7 +7594,8 @@
     "kind": "blob",
     "caller": "00702D30",
     "length_expr": "0",
-    "buf": "v514"
+    "buf": "v514",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7533,7 +7629,8 @@
     "kind": "blob",
     "caller": "006111E0",
     "length_expr": "&v34[Src + 1] - v33",
-    "buf": "v33"
+    "buf": "v33",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7613,7 +7710,8 @@
     "kind": "blob",
     "caller": "007120E0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7630,13 +7728,15 @@
     "kind": "blob",
     "caller": "006233C0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00631400",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -7670,25 +7770,29 @@
     "kind": "blob",
     "caller": "00623930",
     "length_expr": "v3 - (_BYTE *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00623A30",
     "length_expr": "v4 - (_BYTE *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00631E60",
     "length_expr": "v4 - (_BYTE *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006320D0",
     "length_expr": "v3 - (_BYTE *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -7722,31 +7826,36 @@
     "kind": "blob",
     "caller": "006DB7A0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00714EF0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0074C180",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAFA00",
     "length_expr": "v39 - (_BYTE *)&v38",
-    "buf": "&v38"
+    "buf": "&v38",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AF9270",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -7763,7 +7872,8 @@
     "kind": "blob",
     "caller": "00711D60",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7809,13 +7919,15 @@
     "kind": "blob",
     "caller": "00811900",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAE060",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -7832,7 +7944,8 @@
     "kind": "blob",
     "caller": "008120C0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7866,25 +7979,29 @@
     "kind": "blob",
     "caller": "00812240",
     "length_expr": "(char *)&v8 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008BC4A0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008CC5E0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AADED0",
     "length_expr": "(char *)&v8 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -7901,7 +8018,8 @@
     "kind": "blob",
     "caller": "00A2AF90",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7964,7 +8082,8 @@
     "kind": "blob",
     "caller": "00A489A0",
     "length_expr": "(char *)&v7 - (char *)v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -7981,7 +8100,9 @@
     "kind": "blob",
     "caller": "00A2BCC0",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -8027,19 +8148,22 @@
     "kind": "blob",
     "caller": "006E9BA0",
     "length_expr": "v73 - (_BYTE *)&v72",
-    "buf": "&v72"
+    "buf": "&v72",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008125D0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAE300",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -8056,19 +8180,22 @@
     "kind": "blob",
     "caller": "008126A0",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008127A0",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A955D0",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -8108,13 +8235,15 @@
     "kind": "blob",
     "caller": "00811E20",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AACCD0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -8131,7 +8260,8 @@
     "kind": "blob",
     "caller": "00935240",
     "length_expr": "(char *)v5 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8148,37 +8278,43 @@
     "kind": "blob",
     "caller": "0045A560",
     "length_expr": "v6 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00469980",
     "length_expr": "v6 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00639D30",
     "length_expr": "v6 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00645E70",
     "length_expr": "v6 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00652190",
     "length_expr": "v318 - (_BYTE *)v317",
-    "buf": "v317"
+    "buf": "v317",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0065E0B0",
     "length_expr": "v6 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 27,
@@ -8224,7 +8360,8 @@
     "kind": "blob",
     "caller": "0082DAF0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8270,13 +8407,15 @@
     "kind": "blob",
     "caller": "00646280",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00713470",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -8310,13 +8449,15 @@
     "kind": "blob",
     "caller": "00812240",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AADED0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -8356,13 +8497,15 @@
     "kind": "blob",
     "caller": "0081BD40",
     "length_expr": "(_BYTE *)v175 - v177",
-    "buf": "v177"
+    "buf": "v177",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A95C90",
     "length_expr": "v254 - v253",
-    "buf": "v253"
+    "buf": "v253",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -8465,7 +8608,8 @@
     "kind": "blob",
     "caller": "007F7BF0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8482,37 +8626,43 @@
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v109 - (char *)&v108",
-    "buf": "&v108"
+    "buf": "&v108",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v76 - (char *)&v75",
-    "buf": "&v75"
+    "buf": "&v75",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "v124 - (_BYTE *)&v123",
-    "buf": "&v123"
+    "buf": "&v123",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "v116 - (_BYTE *)&v115",
-    "buf": "&v115"
+    "buf": "&v115",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00646020",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "v119 - (_BYTE *)&v118",
-    "buf": "&v118"
+    "buf": "&v118",
+    "reachable": true
    }
   ],
   "n_blob_sends": 16,
@@ -8546,19 +8696,22 @@
     "kind": "blob",
     "caller": "006DB870",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0074C250",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AF9340",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -8575,31 +8728,36 @@
     "kind": "blob",
     "caller": "006BCD20",
     "length_expr": "v226 - (_BYTE *)v225",
-    "buf": "v225"
+    "buf": "v225",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00725140",
     "length_expr": "(char *)&v7 - v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0074C040",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "v97 - (_BYTE *)v96",
-    "buf": "v96"
+    "buf": "v96",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AF9150",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -8616,25 +8774,29 @@
     "kind": "blob",
     "caller": "00643C50",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006DB690",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00711C50",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AF9040",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -8668,37 +8830,43 @@
     "kind": "blob",
     "caller": "0045AF10",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "004658E0",
     "length_expr": "v14 - (_BYTE *)v13",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "004798E0",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00479E70",
     "length_expr": "v23 - (_BYTE *)v21",
-    "buf": "v21"
+    "buf": "v21",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00618C30",
     "length_expr": "(char *)&v159 - (char *)v158",
-    "buf": "v158"
+    "buf": "v158",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00618C30",
     "length_expr": "(char *)&v104 - (char *)v103",
-    "buf": "v103"
+    "buf": "v103",
+    "reachable": true
    }
   ],
   "n_blob_sends": 30,
@@ -8715,37 +8883,43 @@
     "kind": "blob",
     "caller": "00456890",
     "length_expr": "(char *)&v22 - (char *)&v21",
-    "buf": "&v21"
+    "buf": "&v21",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00462BE0",
     "length_expr": "(char *)&v29 - (char *)&v28",
-    "buf": "&v28"
+    "buf": "&v28",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D0820",
     "length_expr": "(char *)&v125 - (char *)&v124",
-    "buf": "&v124"
+    "buf": "&v124",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D0820",
     "length_expr": "(char *)&v112 - (char *)&v111",
-    "buf": "&v111"
+    "buf": "&v111",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00746100",
     "length_expr": "(char *)&v108 - (char *)&v107",
-    "buf": "&v107"
+    "buf": "&v107",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AF4E10",
     "length_expr": "(char *)&v14 - (char *)&v13",
-    "buf": "&v13"
+    "buf": "&v13",
+    "reachable": true
    }
   ],
   "n_blob_sends": 7,
@@ -8814,7 +8988,8 @@
     "kind": "blob",
     "caller": "005F5210",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8831,19 +9006,22 @@
     "kind": "blob",
     "caller": "006CA430",
     "length_expr": "(char *)&v107 - (char *)v106",
-    "buf": "v106"
+    "buf": "v106",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006DCC60",
     "length_expr": "v48 - (_BYTE *)v47",
-    "buf": "v47"
+    "buf": "v47",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AF27B0",
     "length_expr": "(char *)&v71 - (char *)v70",
-    "buf": "v70"
+    "buf": "v70",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -8860,7 +9038,8 @@
     "kind": "blob",
     "caller": "005E9510",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8929,7 +9108,8 @@
     "kind": "blob",
     "caller": "00A48800",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8963,7 +9143,8 @@
     "kind": "blob",
     "caller": "0083B7C0",
     "length_expr": "(char *)&v4 - (char *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -8997,7 +9178,8 @@
     "kind": "blob",
     "caller": "007BF320",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9014,13 +9196,15 @@
     "kind": "blob",
     "caller": "0045F6D0",
     "length_expr": "0",
-    "buf": "v104"
+    "buf": "v104",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006C7E90",
     "length_expr": "0",
-    "buf": "v146"
+    "buf": "v146",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9037,7 +9221,8 @@
     "kind": "blob",
     "caller": "0061E7A0",
     "length_expr": "(char *)&v4 - (char *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9054,37 +9239,43 @@
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v114 - (char *)&v113",
-    "buf": "&v113"
+    "buf": "&v113",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v104 - (char *)&v103",
-    "buf": "&v103"
+    "buf": "&v103",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "(char *)&v109 - (char *)&v108",
-    "buf": "&v108"
+    "buf": "&v108",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "(char *)&v104 - (char *)&v103",
-    "buf": "&v103"
+    "buf": "&v103",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006460F0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "(char *)&v125 - (char *)&v124",
-    "buf": "&v124"
+    "buf": "&v124",
+    "reachable": true
    }
   ],
   "n_blob_sends": 16,
@@ -9118,13 +9309,15 @@
     "kind": "blob",
     "caller": "00763C20",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0085A560",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9141,7 +9334,8 @@
     "kind": "blob",
     "caller": "0085A640",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9158,7 +9352,8 @@
     "kind": "blob",
     "caller": "0085A730",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9198,13 +9393,15 @@
     "kind": "blob",
     "caller": "00763D00",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0085A840",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9221,19 +9418,22 @@
     "kind": "blob",
     "caller": "00763DD0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "(char *)&v91 - (char *)&v90",
-    "buf": "&v90"
+    "buf": "&v90",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0085A8F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -9250,7 +9450,8 @@
     "kind": "blob",
     "caller": "00766960",
     "length_expr": "(char *)&v4 - (char *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9267,13 +9468,15 @@
     "kind": "blob",
     "caller": "00766A90",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00766A90",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9290,13 +9493,15 @@
     "kind": "blob",
     "caller": "005E9130",
     "length_expr": "0",
-    "buf": "v23"
+    "buf": "v23",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A72440",
     "length_expr": "0",
-    "buf": "v95"
+    "buf": "v95",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9342,7 +9547,8 @@
     "kind": "blob",
     "caller": "00751F10",
     "length_expr": "&v12 - v11",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9359,13 +9565,15 @@
     "kind": "blob",
     "caller": "00746100",
     "length_expr": "v134 - (_BYTE *)&v133",
-    "buf": "&v133"
+    "buf": "&v133",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00751F10",
     "length_expr": "(char *)&v23 - (char *)&v22",
-    "buf": "&v22"
+    "buf": "&v22",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9382,7 +9590,8 @@
     "kind": "blob",
     "caller": "00751F10",
     "length_expr": "(char *)&v18 - (char *)v17",
-    "buf": "v17"
+    "buf": "v17",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9399,7 +9608,8 @@
     "kind": "blob",
     "caller": "00751F10",
     "length_expr": "&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9416,7 +9626,8 @@
     "kind": "blob",
     "caller": "0083BCF0",
     "length_expr": "&v4 - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9456,13 +9667,15 @@
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "&v90 - v89",
-    "buf": "v89"
+    "buf": "v89",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A91D30",
     "length_expr": "&v50 - v49",
-    "buf": "v49"
+    "buf": "v49",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -9479,7 +9692,8 @@
     "kind": "blob",
     "caller": "0061E480",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9513,25 +9727,29 @@
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v113 - (char *)&v112",
-    "buf": "&v112"
+    "buf": "&v112",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B8760",
     "length_expr": "(char *)&v20 - (char *)&v19",
-    "buf": "&v19"
+    "buf": "&v19",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C9120",
     "length_expr": "(char *)&v18 - (char *)&v17",
-    "buf": "&v17"
+    "buf": "&v17",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A80D40",
     "length_expr": "(char *)&v148 - (char *)&v147",
-    "buf": "&v147"
+    "buf": "&v147",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -9571,25 +9789,29 @@
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "(_BYTE *)v77 - &v83",
-    "buf": "&v83"
+    "buf": "&v83",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B66C0",
     "length_expr": "(_BYTE *)v30 - &v36",
-    "buf": "&v36"
+    "buf": "&v36",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C7800",
     "length_expr": "(_BYTE *)v30 - &v36",
-    "buf": "&v36"
+    "buf": "&v36",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAC7D0",
     "length_expr": "v9 - (char *)&v15",
-    "buf": "&v15"
+    "buf": "&v15",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -9629,19 +9851,22 @@
     "kind": "blob",
     "caller": "008B8760",
     "length_expr": "0",
-    "buf": "v29"
+    "buf": "v29",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C9120",
     "length_expr": "0",
-    "buf": "v27"
+    "buf": "v27",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A80D40",
     "length_expr": "(char *)&v135 - (char *)&v134",
-    "buf": "&v134"
+    "buf": "&v134",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -9681,19 +9906,22 @@
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "(_BYTE *)v62 - v69",
-    "buf": "v69"
+    "buf": "v69",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B66C0",
     "length_expr": "(_BYTE *)v15 - v22",
-    "buf": "v22"
+    "buf": "v22",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C7800",
     "length_expr": "(_BYTE *)v15 - v22",
-    "buf": "v22"
+    "buf": "v22",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -9710,7 +9938,8 @@
     "kind": "blob",
     "caller": "00745EF0",
     "length_expr": "(char *)&v7 - (char *)&v6",
-    "buf": "&v6"
+    "buf": "&v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9727,37 +9956,43 @@
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v86 - (char *)&v85",
-    "buf": "&v85"
+    "buf": "&v85",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "(char *)&v87 - (char *)&v86",
-    "buf": "&v86"
+    "buf": "&v86",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0063AEC0",
     "length_expr": "(char *)&v49 - (char *)&v48",
-    "buf": "&v48"
+    "buf": "&v48",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0065DC00",
     "length_expr": "(char *)&v19 - (char *)&v18",
-    "buf": "&v18"
+    "buf": "&v18",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "(char *)&v89 - (char *)&v88",
-    "buf": "&v88"
+    "buf": "&v88",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007149E0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 14,
@@ -9791,25 +10026,29 @@
     "kind": "blob",
     "caller": "007DEBA0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E0390",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E2000",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E4590",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -9826,31 +10065,36 @@
     "kind": "blob",
     "caller": "007D4F70",
     "length_expr": "&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007DED10",
     "length_expr": "&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E0500",
     "length_expr": "&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E2170",
     "length_expr": "&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E4700",
     "length_expr": "&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -9867,7 +10111,8 @@
     "kind": "blob",
     "caller": "007D4E90",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9884,7 +10129,8 @@
     "kind": "blob",
     "caller": "007D9860",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9901,7 +10147,8 @@
     "kind": "blob",
     "caller": "007D9950",
     "length_expr": "v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9918,7 +10165,8 @@
     "kind": "blob",
     "caller": "0072E480",
     "length_expr": "0",
-    "buf": "v46"
+    "buf": "v46",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -9935,19 +10183,22 @@
     "kind": "blob",
     "caller": "006383C0",
     "length_expr": "0",
-    "buf": "v24"
+    "buf": "v24",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00641790",
     "length_expr": "0",
-    "buf": "v93"
+    "buf": "v93",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006EE640",
     "length_expr": "0",
-    "buf": "v160"
+    "buf": "v160",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -10021,7 +10272,8 @@
     "kind": "blob",
     "caller": "0081BD40",
     "length_expr": "v143 - v142",
-    "buf": "v142"
+    "buf": "v142",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10055,7 +10307,8 @@
     "kind": "blob",
     "caller": "0081BD40",
     "length_expr": "v134 - v133",
-    "buf": "v133"
+    "buf": "v133",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10089,13 +10342,15 @@
     "kind": "blob",
     "caller": "00837080",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAF720",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -10135,25 +10390,29 @@
     "kind": "blob",
     "caller": "00979240",
     "length_expr": "(char *)&v20 - (char *)&v19",
-    "buf": "&v19"
+    "buf": "&v19",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00986C80",
     "length_expr": "v21 - (_BYTE *)&v20",
-    "buf": "&v20"
+    "buf": "&v20",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A15760",
     "length_expr": "v35 - (_BYTE *)&v34",
-    "buf": "&v34"
+    "buf": "&v34",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A5E4E0",
     "length_expr": "v20 - (_BYTE *)&v19",
-    "buf": "&v19"
+    "buf": "&v19",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -10187,19 +10446,22 @@
     "kind": "blob",
     "caller": "005EC450",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2B4C0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A47E60",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -10216,19 +10478,22 @@
     "kind": "blob",
     "caller": "00663280",
     "length_expr": "(char *)&v60 - (char *)v59",
-    "buf": "v59"
+    "buf": "v59",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00671560",
     "length_expr": "(char *)&v15 - (char *)v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00672A00",
     "length_expr": "(char *)&v69 - (char *)v68",
-    "buf": "v68"
+    "buf": "v68",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -10245,19 +10510,22 @@
     "kind": "blob",
     "caller": "00623E10",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0079DD80",
     "length_expr": "(char *)&v6 - (char *)&v5",
-    "buf": "&v5"
+    "buf": "&v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0079DD80",
     "length_expr": "v14 - (_BYTE *)&v13",
-    "buf": "&v13"
+    "buf": "&v13",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -10274,7 +10542,8 @@
     "kind": "blob",
     "caller": "00618C30",
     "length_expr": "&v91[v4 + 1] - v94",
-    "buf": "v94"
+    "buf": "v94",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10291,7 +10560,8 @@
     "kind": "blob",
     "caller": "0073F650",
     "length_expr": "(char *)&v30 - (char *)&v29",
-    "buf": "&v29"
+    "buf": "&v29",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10325,7 +10595,8 @@
     "kind": "blob",
     "caller": "005E9460",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10422,7 +10693,8 @@
     "kind": "blob",
     "caller": "007B0350",
     "length_expr": "v71 - &v70",
-    "buf": "&v70"
+    "buf": "&v70",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10462,31 +10734,36 @@
     "kind": "blob",
     "caller": "007AB0D0",
     "length_expr": "v169 - &v168",
-    "buf": "&v168"
+    "buf": "&v168",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "v172 - &v171",
-    "buf": "&v171"
+    "buf": "&v171",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "v182 - &v181",
-    "buf": "&v181"
+    "buf": "&v181",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007B0350",
     "length_expr": "v83 - &v82",
-    "buf": "&v82"
+    "buf": "&v82",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007B0350",
     "length_expr": "v64 - &v63",
-    "buf": "&v63"
+    "buf": "&v63",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -10526,7 +10803,8 @@
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "v106 - &v105",
-    "buf": "&v105"
+    "buf": "&v105",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -10543,19 +10821,22 @@
     "kind": "blob",
     "caller": "0065C2F0",
     "length_expr": "(_BYTE *)v37 - v42",
-    "buf": "v42"
+    "buf": "v42",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00732EC0",
     "length_expr": "(_BYTE *)v37 - v42",
-    "buf": "v42"
+    "buf": "v42",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007B6E10",
     "length_expr": "&v53[v55 + 1] - v52",
-    "buf": "v52"
+    "buf": "v52",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -10641,25 +10922,29 @@
     "kind": "blob",
     "caller": "007AB0D0",
     "length_expr": "(_BYTE *)v154 - v156",
-    "buf": "v156"
+    "buf": "v156",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "(_BYTE *)v146 - &v148",
-    "buf": "&v148"
+    "buf": "&v148",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "(_BYTE *)v124 - v126",
-    "buf": "v126"
+    "buf": "v126",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "(_BYTE *)v157 - v159",
-    "buf": "v159"
+    "buf": "v159",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -10699,37 +10984,43 @@
     "kind": "blob",
     "caller": "0045B170",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0063EEA0",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00657170",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006E0E60",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F2F90",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0073BD00",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 18,
@@ -10775,37 +11066,43 @@
     "kind": "blob",
     "caller": "00657690",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F34B0",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00739D00",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0083B570",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B2E50",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A943A0",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 6,
@@ -10903,37 +11200,43 @@
     "kind": "blob",
     "caller": "0045B170",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0063EEA0",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00657170",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006E0E60",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F2F90",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0073BD00",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 18,
@@ -10979,37 +11282,43 @@
     "kind": "blob",
     "caller": "0045B170",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0063EEA0",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00657170",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006E0E60",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F2F90",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0073BD00",
     "length_expr": "v7 - (bool *)&v9",
-    "buf": "&v9"
+    "buf": "&v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 18,
@@ -11055,37 +11364,43 @@
     "kind": "blob",
     "caller": "00657690",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F34B0",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00739D00",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0083B570",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B2E50",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A943A0",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 6,
@@ -11131,37 +11446,43 @@
     "kind": "blob",
     "caller": "00657690",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F34B0",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00739D00",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0083B570",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B2E50",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A943A0",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 6,
@@ -11207,7 +11528,8 @@
     "kind": "blob",
     "caller": "006BCD20",
     "length_expr": "(char *)v254 - (char *)&v252",
-    "buf": "&v252"
+    "buf": "&v252",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11241,13 +11563,15 @@
     "kind": "blob",
     "caller": "004592C0",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00719360",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11281,7 +11605,8 @@
     "kind": "blob",
     "caller": "004593D0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11298,13 +11623,15 @@
     "kind": "blob",
     "caller": "0044C5E0",
     "length_expr": "(char *)&v8 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0044F1D0",
     "length_expr": "(char *)&v13 - (char *)&v12",
-    "buf": "&v12"
+    "buf": "&v12",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11321,7 +11648,8 @@
     "kind": "blob",
     "caller": "00459490",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11338,7 +11666,8 @@
     "kind": "blob",
     "caller": "006BCD20",
     "length_expr": "v135 - (_BYTE *)&v134",
-    "buf": "&v134"
+    "buf": "&v134",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11378,13 +11707,15 @@
     "kind": "blob",
     "caller": "008D04B0",
     "length_expr": "&v9[v6] - (_BYTE *)&v8",
-    "buf": "&v8"
+    "buf": "&v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A67EC0",
     "length_expr": "&v26[v23] - (_BYTE *)&v25",
-    "buf": "&v25"
+    "buf": "&v25",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11424,7 +11755,9 @@
     "kind": "blob",
     "caller": "00A2F2D0",
     "length_expr": "(char *)&v2 - (char *)v1",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -11441,31 +11774,36 @@
     "kind": "blob",
     "caller": "00624070",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006AE6E0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0094E890",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A73520",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AACDB0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -11482,13 +11820,15 @@
     "kind": "blob",
     "caller": "008D04B0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A67EC0",
     "length_expr": "v17 - (_BYTE *)&v16",
-    "buf": "&v16"
+    "buf": "&v16",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11539,7 +11879,8 @@
     "kind": "blob",
     "caller": "00615380",
     "length_expr": "v89 - (_BYTE *)v88",
-    "buf": "v88"
+    "buf": "v88",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11556,37 +11897,43 @@
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v81 - (char *)&v80",
-    "buf": "&v80"
+    "buf": "&v80",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "(char *)&v82 - (char *)&v81",
-    "buf": "&v81"
+    "buf": "&v81",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "(char *)&v73 - (char *)&v72",
-    "buf": "&v72"
+    "buf": "&v72",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00714B90",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00747B40",
     "length_expr": "(char *)&v97 - (char *)&v96",
-    "buf": "&v96"
+    "buf": "&v96",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00763EA0",
     "length_expr": "(char *)&v105 - (char *)&v104",
-    "buf": "&v104"
+    "buf": "&v104",
+    "reachable": true
    }
   ],
   "n_blob_sends": 10,
@@ -11620,37 +11967,43 @@
     "kind": "blob",
     "caller": "00636530",
     "length_expr": "0",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0063AEC0",
     "length_expr": "0",
-    "buf": "v44"
+    "buf": "v44",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0063B720",
     "length_expr": "0",
-    "buf": "v63"
+    "buf": "v63",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0065B200",
     "length_expr": "0",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0065DC00",
     "length_expr": "0",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00733B00",
     "length_expr": "0",
-    "buf": "v31"
+    "buf": "v31",
+    "reachable": true
    }
   ],
   "n_blob_sends": 8,
@@ -11701,13 +12054,15 @@
     "kind": "blob",
     "caller": "0065E460",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00791BE0",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11724,37 +12079,43 @@
     "kind": "blob",
     "caller": "0065E250",
     "length_expr": "(char *)&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0067B7C0",
     "length_expr": "(char *)&v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00682290",
     "length_expr": "v20 - &v18",
-    "buf": "&v18"
+    "buf": "&v18",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00792DF0",
     "length_expr": "(char *)&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00893360",
     "length_expr": "(char *)&v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00893A60",
     "length_expr": "v111 - v110",
-    "buf": "v110"
+    "buf": "v110",
+    "reachable": true
    }
   ],
   "n_blob_sends": 10,
@@ -11771,7 +12132,8 @@
     "kind": "blob",
     "caller": "00639970",
     "length_expr": "v5 - (_BYTE *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11788,7 +12150,8 @@
     "kind": "blob",
     "caller": "00634CD0",
     "length_expr": "&v33[v5 + 1] - &v32",
-    "buf": "&v32"
+    "buf": "&v32",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11805,19 +12168,22 @@
     "kind": "blob",
     "caller": "00639B90",
     "length_expr": "v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0065E340",
     "length_expr": "v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00733690",
     "length_expr": "v4 - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -11834,7 +12200,8 @@
     "kind": "blob",
     "caller": "00790960",
     "length_expr": "(_BYTE *)v99 - v106",
-    "buf": "v106"
+    "buf": "v106",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11851,13 +12218,15 @@
     "kind": "blob",
     "caller": "00634CD0",
     "length_expr": "0",
-    "buf": "v41"
+    "buf": "v41",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007387B0",
     "length_expr": "0",
-    "buf": "v78"
+    "buf": "v78",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11874,19 +12243,22 @@
     "kind": "blob",
     "caller": "006368A0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00639C80",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007338A0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -11903,7 +12275,8 @@
     "kind": "blob",
     "caller": "007337C0",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -11920,13 +12293,15 @@
     "kind": "blob",
     "caller": "00735DE0",
     "length_expr": "v108 - &v107",
-    "buf": "&v107"
+    "buf": "&v107",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007387B0",
     "length_expr": "&v67[v4 + 1] - v66",
-    "buf": "v66"
+    "buf": "v66",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11943,13 +12318,15 @@
     "kind": "blob",
     "caller": "00735DE0",
     "length_expr": "&v99 - v98",
-    "buf": "v98"
+    "buf": "v98",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007387B0",
     "length_expr": "&v58[v5 + 1] - v57",
-    "buf": "v57"
+    "buf": "v57",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -11966,19 +12343,22 @@
     "kind": "blob",
     "caller": "0060AD60",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0076D4E0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0088DD00",
     "length_expr": "(char *)&v2 - (char *)v1",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -11995,7 +12375,8 @@
     "kind": "blob",
     "caller": "006367C0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12012,13 +12393,15 @@
     "kind": "blob",
     "caller": "0078EA10",
     "length_expr": "v20 - &v19",
-    "buf": "&v19"
+    "buf": "&v19",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0078EA10",
     "length_expr": "v13 - &v12",
-    "buf": "&v12"
+    "buf": "&v12",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -12035,7 +12418,8 @@
     "kind": "blob",
     "caller": "00606C70",
     "length_expr": "(char *)&v4 - (char *)&NumBorrowedCores",
-    "buf": "&NumBorrowedCores"
+    "buf": "&NumBorrowedCores",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12161,7 +12545,8 @@
     "kind": "blob",
     "caller": "0065E530",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12185,19 +12570,22 @@
     "kind": "blob",
     "caller": "0065C220",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00732DF0",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00792D20",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -12214,7 +12602,8 @@
     "kind": "blob",
     "caller": "00733B00",
     "length_expr": "0",
-    "buf": "v23"
+    "buf": "v23",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12231,7 +12620,8 @@
     "kind": "blob",
     "caller": "00639AE0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12248,7 +12638,8 @@
     "kind": "blob",
     "caller": "0063AE10",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12265,7 +12656,8 @@
     "kind": "blob",
     "caller": "00790960",
     "length_expr": "&v74 - v73",
-    "buf": "v73"
+    "buf": "v73",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -12282,7 +12674,8 @@
     "kind": "blob",
     "caller": "00790960",
     "length_expr": "(char *)&v64 - v63",
-    "buf": "v63"
+    "buf": "v63",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13430,7 +13823,8 @@
     "kind": "blob",
     "caller": "00865950",
     "length_expr": "v3 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13514,7 +13908,8 @@
     "kind": "blob",
     "caller": "00865AD0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13631,7 +14026,8 @@
     "kind": "blob",
     "caller": "00868BF0",
     "length_expr": "(char *)&v16 - v15",
-    "buf": "v15"
+    "buf": "v15",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13672,7 +14068,8 @@
     "kind": "blob",
     "caller": "0076D6C0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13689,7 +14086,8 @@
     "kind": "blob",
     "caller": "0076D5F0",
     "length_expr": "&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13729,7 +14127,8 @@
     "kind": "blob",
     "caller": "007CF470",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13746,7 +14145,8 @@
     "kind": "blob",
     "caller": "007CF520",
     "length_expr": "&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13763,7 +14163,8 @@
     "kind": "blob",
     "caller": "0076D770",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13780,7 +14181,8 @@
     "kind": "blob",
     "caller": "0076D300",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13797,7 +14199,8 @@
     "kind": "blob",
     "caller": "0076D1A0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13814,7 +14217,8 @@
     "kind": "blob",
     "caller": "0076D410",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13848,7 +14252,8 @@
     "kind": "blob",
     "caller": "007B0350",
     "length_expr": "v57 - &v56",
-    "buf": "&v56"
+    "buf": "&v56",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13888,7 +14293,8 @@
     "kind": "blob",
     "caller": "007AE380",
     "length_expr": "v79 - v78",
-    "buf": "v78"
+    "buf": "v78",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13928,7 +14334,8 @@
     "kind": "blob",
     "caller": "007D9A20",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13945,7 +14352,8 @@
     "kind": "blob",
     "caller": "007D9B30",
     "length_expr": "(char *)&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -13962,31 +14370,36 @@
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "0",
-    "buf": "v78"
+    "buf": "v78",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006FCCB0",
     "length_expr": "0",
-    "buf": "v94"
+    "buf": "v94",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00747B40",
     "length_expr": "0",
-    "buf": "v73"
+    "buf": "v73",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00763EA0",
     "length_expr": "0",
-    "buf": "v78"
+    "buf": "v78",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0085B960",
     "length_expr": "0",
-    "buf": "v77"
+    "buf": "v77",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -14020,7 +14433,8 @@
     "kind": "blob",
     "caller": "0076D250",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14037,13 +14451,15 @@
     "kind": "blob",
     "caller": "006461D0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F3700",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14077,31 +14493,36 @@
     "kind": "blob",
     "caller": "0076D940",
     "length_expr": "0",
-    "buf": "v34"
+    "buf": "v34",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0076E490",
     "length_expr": "0",
-    "buf": "v24"
+    "buf": "v24",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00772480",
     "length_expr": "0",
-    "buf": "v27"
+    "buf": "v27",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00866C80",
     "length_expr": "0",
-    "buf": "v20"
+    "buf": "v20",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00868D70",
     "length_expr": "0",
-    "buf": "v31"
+    "buf": "v31",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -14118,7 +14539,8 @@
     "kind": "blob",
     "caller": "005FD4F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14152,7 +14574,8 @@
     "kind": "blob",
     "caller": "005FD8A0",
     "length_expr": "&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14192,7 +14615,8 @@
     "kind": "blob",
     "caller": "005FDA90",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14278,7 +14702,8 @@
     "kind": "blob",
     "caller": "005EE0F0",
     "length_expr": "&v4 - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14341,13 +14766,15 @@
     "kind": "blob",
     "caller": "006D43B0",
     "length_expr": "0",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D43B0",
     "length_expr": "0",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14364,37 +14791,43 @@
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "(char *)&v71 - (char *)&v70",
-    "buf": "&v70"
+    "buf": "&v70",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "(char *)&v68 - (char *)&v67",
-    "buf": "&v67"
+    "buf": "&v67",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00724F30",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00747B40",
     "length_expr": "(char *)&v68 - (char *)&v67",
-    "buf": "&v67"
+    "buf": "&v67",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00763EA0",
     "length_expr": "(char *)&v73 - (char *)&v72",
-    "buf": "&v72"
+    "buf": "&v72",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0085B960",
     "length_expr": "(char *)&v72 - (char *)&v71",
-    "buf": "&v71"
+    "buf": "&v71",
+    "reachable": true
    }
   ],
   "n_blob_sends": 8,
@@ -14428,7 +14861,8 @@
     "kind": "blob",
     "caller": "00460D20",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14462,13 +14896,15 @@
     "kind": "blob",
     "caller": "00465000",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00465630",
     "length_expr": "(char *)&v8 - (char *)v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14485,7 +14921,8 @@
     "kind": "blob",
     "caller": "00469860",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14502,7 +14939,8 @@
     "kind": "blob",
     "caller": "0046AD10",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14519,7 +14957,8 @@
     "kind": "blob",
     "caller": "008D7980",
     "length_expr": "v11 - (_BYTE *)v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14536,13 +14975,15 @@
     "kind": "blob",
     "caller": "008EB350",
     "length_expr": "v6 - (_BYTE *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008F37E0",
     "length_expr": "v6 - (_BYTE *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14582,7 +15023,8 @@
     "kind": "blob",
     "caller": "008DD9D0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14599,19 +15041,22 @@
     "kind": "blob",
     "caller": "008DDA80",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008EB470",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008F3AE0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -14651,7 +15096,8 @@
     "kind": "blob",
     "caller": "008ED570",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14668,7 +15114,8 @@
     "kind": "blob",
     "caller": "008EB520",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14685,37 +15132,43 @@
     "kind": "blob",
     "caller": "00457080",
     "length_expr": "0",
-    "buf": "v66"
+    "buf": "v66",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00463520",
     "length_expr": "0",
-    "buf": "v77"
+    "buf": "v77",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00647650",
     "length_expr": "0",
-    "buf": "v33"
+    "buf": "v33",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006D2230",
     "length_expr": "0",
-    "buf": "v107"
+    "buf": "v107",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006F5D90",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00747B40",
     "length_expr": "0",
-    "buf": "v107"
+    "buf": "v107",
+    "reachable": true
    }
   ],
   "n_blob_sends": 8,
@@ -14749,13 +15202,15 @@
     "kind": "blob",
     "caller": "008ED1B0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008F3900",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14772,7 +15227,8 @@
     "kind": "blob",
     "caller": "008ED620",
     "length_expr": "0",
-    "buf": "v13"
+    "buf": "v13",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14789,7 +15245,8 @@
     "kind": "blob",
     "caller": "008ED2A0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14806,7 +15263,8 @@
     "kind": "blob",
     "caller": "008E4CD0",
     "length_expr": "v9 - (_BYTE *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14823,13 +15281,15 @@
     "kind": "blob",
     "caller": "008ED390",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008F39F0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14846,7 +15306,8 @@
     "kind": "blob",
     "caller": "008ED480",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14863,7 +15324,8 @@
     "kind": "blob",
     "caller": "008E5F70",
     "length_expr": "v47 - (_BYTE *)v46",
-    "buf": "v46"
+    "buf": "v46",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -14914,7 +15376,9 @@
     "kind": "blob",
     "caller": "00794A70",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -14931,13 +15395,15 @@
     "kind": "blob",
     "caller": "008DDB30",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008EB5D0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -14977,7 +15443,8 @@
     "kind": "blob",
     "caller": "005EDB80",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15011,7 +15478,8 @@
     "kind": "blob",
     "caller": "00861140",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15028,7 +15496,8 @@
     "kind": "blob",
     "caller": "008628E0",
     "length_expr": "v4 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15045,7 +15514,8 @@
     "kind": "blob",
     "caller": "00862FC0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15062,7 +15532,8 @@
     "kind": "blob",
     "caller": "00767860",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15079,7 +15550,8 @@
     "kind": "blob",
     "caller": "00767AA0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15096,7 +15568,8 @@
     "kind": "blob",
     "caller": "00767D60",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15113,7 +15586,8 @@
     "kind": "blob",
     "caller": "00769B10",
     "length_expr": "v7 - v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15130,25 +15604,29 @@
     "kind": "blob",
     "caller": "007252D0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00843190",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AB4530",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00B0E2D0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -15188,7 +15666,8 @@
     "kind": "blob",
     "caller": "0076A2A0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15222,7 +15701,8 @@
     "kind": "blob",
     "caller": "00A488F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15239,7 +15719,9 @@
     "kind": "blob",
     "caller": "00A2B570",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -15256,7 +15738,9 @@
     "kind": "blob",
     "caller": "00A2B150",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -15273,7 +15757,8 @@
     "kind": "blob",
     "caller": "00A2B250",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15290,7 +15775,9 @@
     "kind": "blob",
     "caller": "00A2B300",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -15307,19 +15794,22 @@
     "kind": "blob",
     "caller": "005EC500",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2B3F0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A48B00",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -15336,13 +15826,15 @@
     "kind": "blob",
     "caller": "009A77B0",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2BED0",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15405,13 +15897,15 @@
     "kind": "blob",
     "caller": "009A7910",
     "length_expr": "0",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2C180",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15428,7 +15922,8 @@
     "kind": "blob",
     "caller": "00A2C280",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15445,13 +15940,15 @@
     "kind": "blob",
     "caller": "009A7A10",
     "length_expr": "(char *)&v4 - (char *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2C380",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15468,13 +15965,15 @@
     "kind": "blob",
     "caller": "009A7C40",
     "length_expr": "0",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2C6F0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15491,13 +15990,15 @@
     "kind": "blob",
     "caller": "009A7B40",
     "length_expr": "0",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2C4B0",
     "length_expr": "(char *)&v6 - (char *)&v5",
-    "buf": "&v5"
+    "buf": "&v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15514,7 +16015,8 @@
     "kind": "blob",
     "caller": "00A2C5F0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15531,13 +16033,15 @@
     "kind": "blob",
     "caller": "00A2B660",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A48BD0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15554,7 +16058,8 @@
     "kind": "blob",
     "caller": "00A31370",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15571,7 +16076,8 @@
     "kind": "blob",
     "caller": "00A31450",
     "length_expr": "(char *)&v8 - (char *)v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15588,7 +16094,8 @@
     "kind": "blob",
     "caller": "00A48CA0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15605,13 +16112,15 @@
     "kind": "blob",
     "caller": "00A2BDE0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A6BE80",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15628,7 +16137,8 @@
     "kind": "blob",
     "caller": "00A2C000",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15645,7 +16155,8 @@
     "kind": "blob",
     "caller": "00A2A940",
     "length_expr": "(_BYTE *)v13 - v21",
-    "buf": "v21"
+    "buf": "v21",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15662,7 +16173,8 @@
     "kind": "blob",
     "caller": "0069FDA0",
     "length_expr": "0",
-    "buf": "v35"
+    "buf": "v35",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15679,7 +16191,8 @@
     "kind": "blob",
     "caller": "00712000",
     "length_expr": "&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15713,7 +16226,8 @@
     "kind": "blob",
     "caller": "00754550",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15730,7 +16244,8 @@
     "kind": "blob",
     "caller": "0074BF90",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15747,7 +16262,8 @@
     "kind": "blob",
     "caller": "00746100",
     "length_expr": "(char *)&v90 - (char *)&v89",
-    "buf": "&v89"
+    "buf": "&v89",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15764,7 +16280,8 @@
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "v39 - (_BYTE *)&v38",
-    "buf": "&v38"
+    "buf": "&v38",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15804,37 +16321,43 @@
     "kind": "blob",
     "caller": "00808DB0",
     "length_expr": "v156 - (_BYTE *)&v155",
-    "buf": "&v155"
+    "buf": "&v155",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v160 - (char *)&v159",
-    "buf": "&v159"
+    "buf": "&v159",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v166 - (char *)&v165",
-    "buf": "&v165"
+    "buf": "&v165",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v172 - (char *)&v171",
-    "buf": "&v171"
+    "buf": "&v171",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v154 - (char *)&v153",
-    "buf": "&v153"
+    "buf": "&v153",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v148 - (char *)&v147",
-    "buf": "&v147"
+    "buf": "&v147",
+    "reachable": true
    }
   ],
   "n_blob_sends": 8,
@@ -15891,13 +16414,15 @@
     "kind": "blob",
     "caller": "0083F2F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AACB40",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -15937,7 +16462,8 @@
     "kind": "blob",
     "caller": "00A31600",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -15954,19 +16480,22 @@
     "kind": "blob",
     "caller": "00725840",
     "length_expr": "&v14 - (char *)&v10",
-    "buf": "&v10"
+    "buf": "&v10",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00843700",
     "length_expr": "v8 - (_BYTE *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AB4AA0",
     "length_expr": "&v14 - (char *)&v10",
-    "buf": "&v10"
+    "buf": "&v10",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -16006,19 +16535,22 @@
     "kind": "blob",
     "caller": "0069FDA0",
     "length_expr": "0",
-    "buf": "v66"
+    "buf": "v66",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00942570",
     "length_expr": "0",
-    "buf": "v109"
+    "buf": "v109",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A2B740",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -16048,37 +16580,43 @@
     "kind": "blob",
     "caller": "00656CC0",
     "length_expr": "v21 - (_BYTE *)v20",
-    "buf": "v20"
+    "buf": "v20",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00656CC0",
     "length_expr": "(char *)&v15 - (char *)v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00656CC0",
     "length_expr": "v10 - (_BYTE *)v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00656CC0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00714FC0",
     "length_expr": "v21 - (_BYTE *)v20",
-    "buf": "v20"
+    "buf": "v20",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00714FC0",
     "length_expr": "(char *)&v15 - (char *)v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    }
   ],
   "n_blob_sends": 17,
@@ -16095,19 +16633,22 @@
     "kind": "blob",
     "caller": "0060AA90",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0088DF10",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00901610",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -16124,31 +16665,36 @@
     "kind": "blob",
     "caller": "00647E30",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00654B60",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00715470",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00830170",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A95C90",
     "length_expr": "v266 - (_BYTE *)v265",
-    "buf": "v265"
+    "buf": "v265",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -16188,7 +16734,8 @@
     "kind": "blob",
     "caller": "0077DBF0",
     "length_expr": "(char *)&v28 - (char *)v27",
-    "buf": "v27"
+    "buf": "v27",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16251,7 +16798,8 @@
     "kind": "blob",
     "caller": "007D0730",
     "length_expr": "v18 - (_BYTE *)&v17",
-    "buf": "&v17"
+    "buf": "&v17",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16297,13 +16845,15 @@
     "kind": "blob",
     "caller": "00811FE0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AACBF0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -16320,7 +16870,8 @@
     "kind": "blob",
     "caller": "006EB7A0",
     "length_expr": "v35 - (_BYTE *)&v34",
-    "buf": "&v34"
+    "buf": "&v34",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16360,7 +16911,8 @@
     "kind": "blob",
     "caller": "006EE640",
     "length_expr": "v132 - (_BYTE *)&v131",
-    "buf": "&v131"
+    "buf": "&v131",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16435,7 +16987,8 @@
     "kind": "blob",
     "caller": "00A2B7F0",
     "length_expr": "(char *)v5 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16452,13 +17005,15 @@
     "kind": "blob",
     "caller": "00714170",
     "length_expr": "(_BYTE *)v10 - (_BYTE *)&v13",
-    "buf": "&v13"
+    "buf": "&v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A99430",
     "length_expr": "(char *)(v6 + 1) - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -16492,7 +17047,8 @@
     "kind": "blob",
     "caller": "00830360",
     "length_expr": "(char *)(v6 + 1) - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16526,37 +17082,43 @@
     "kind": "blob",
     "caller": "00645C50",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00645C50",
     "length_expr": "(char *)&v10 - (char *)v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0069F880",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00712AE0",
     "length_expr": "v7 - (char *)&v8",
-    "buf": "&v8"
+    "buf": "&v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00712AE0",
     "length_expr": "(char *)&v15 - (char *)v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAD920",
     "length_expr": "v7 - (_BYTE *)&v10",
-    "buf": "&v10"
+    "buf": "&v10",
+    "reachable": true
    }
   ],
   "n_blob_sends": 8,
@@ -16596,25 +17158,29 @@
     "kind": "blob",
     "caller": "005E10A0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008043B0",
     "length_expr": "(char *)&v2[1] - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008124F0",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAE220",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -16654,7 +17220,8 @@
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v143 - (char *)&v142",
-    "buf": "&v142"
+    "buf": "&v142",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16694,19 +17261,22 @@
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v129 - (char *)&v128",
-    "buf": "&v128"
+    "buf": "&v128",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "(char *)&v99 - (char *)&v98",
-    "buf": "&v98"
+    "buf": "&v98",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A80D40",
     "length_expr": "v158 - (_BYTE *)&v157",
-    "buf": "&v157"
+    "buf": "&v157",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -16740,7 +17310,8 @@
     "kind": "blob",
     "caller": "008119E0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -16803,19 +17374,22 @@
     "kind": "blob",
     "caller": "00645A70",
     "length_expr": "(char *)(v11 + 1) - v12",
-    "buf": "v12"
+    "buf": "v12",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00712400",
     "length_expr": "(char *)(v11 + 1) - v12",
-    "buf": "v12"
+    "buf": "v12",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AACE60",
     "length_expr": "(char *)(v11 + 1) - v12",
-    "buf": "v12"
+    "buf": "v12",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -16855,13 +17429,15 @@
     "kind": "blob",
     "caller": "00811F00",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAE140",
     "length_expr": "(char *)&v2 - (char *)&v1",
-    "buf": "&v1"
+    "buf": "&v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -16901,37 +17477,43 @@
     "kind": "blob",
     "caller": "00781AF0",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00781EA0",
     "length_expr": "(char *)&v7 - (char *)v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0081BD40",
     "length_expr": "v190 - (_BYTE *)v189",
-    "buf": "v189"
+    "buf": "v189",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0081ECC0",
     "length_expr": "v128 - (_BYTE *)v127",
-    "buf": "v127"
+    "buf": "v127",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "(char *)&v178 - (char *)&v177",
-    "buf": "&v177"
+    "buf": "&v177",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA8A60",
     "length_expr": "v128 - (_BYTE *)v127",
-    "buf": "v127"
+    "buf": "v127",
+    "reachable": true
    }
   ],
   "n_blob_sends": 6,
@@ -16971,13 +17553,15 @@
     "kind": "blob",
     "caller": "00647F20",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007146F0",
     "length_expr": "(char *)&v7 - (char *)v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -16994,31 +17578,36 @@
     "kind": "blob",
     "caller": "00664590",
     "length_expr": "(char *)&v8 - (char *)v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00664730",
     "length_expr": "v10 - v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00664CC0",
     "length_expr": "(char *)&v8 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00664DC0",
     "length_expr": "(char *)&v10 - (char *)v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00664FE0",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -17035,7 +17624,8 @@
     "kind": "blob",
     "caller": "00623B20",
     "length_expr": "&v3 - v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17052,7 +17642,9 @@
     "kind": "blob",
     "caller": "00623BF0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -17069,37 +17661,43 @@
     "kind": "blob",
     "caller": "00668200",
     "length_expr": "&v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00673AA0",
     "length_expr": "&v8 - v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00673C70",
     "length_expr": "&v8 - v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00673E30",
     "length_expr": "(char *)&v10 - v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006742C0",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006745A0",
     "length_expr": "(char *)&v8 - (char *)&v7",
-    "buf": "&v7"
+    "buf": "&v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 7,
@@ -17133,7 +17731,8 @@
     "kind": "blob",
     "caller": "00668100",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17150,7 +17749,8 @@
     "kind": "blob",
     "caller": "00667F80",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17184,13 +17784,15 @@
     "kind": "blob",
     "caller": "0069FDA0",
     "length_expr": "0",
-    "buf": "v61"
+    "buf": "v61",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00934870",
     "length_expr": "0",
-    "buf": "v23"
+    "buf": "v23",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -17224,7 +17826,8 @@
     "kind": "blob",
     "caller": "00B0B290",
     "length_expr": "(char *)&v6 - (char *)&v5[1]",
-    "buf": "&v5[1]"
+    "buf": "&v5[1]",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17241,13 +17844,15 @@
     "kind": "blob",
     "caller": "0069FDA0",
     "length_expr": "0",
-    "buf": "v56"
+    "buf": "v56",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A28230",
     "length_expr": "0",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -17264,25 +17869,29 @@
     "kind": "blob",
     "caller": "00712F50",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00713080",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008AD9A0",
     "length_expr": "(char *)&v8 - (char *)v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008B8090",
     "length_expr": "(char *)&v29 - (char *)v28",
-    "buf": "v28"
+    "buf": "v28",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -17385,7 +17994,8 @@
     "kind": "blob",
     "caller": "008305F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17419,7 +18029,8 @@
     "kind": "blob",
     "caller": "0082DBC0",
     "length_expr": "(char *)&v46 - (char *)&v45",
-    "buf": "&v45"
+    "buf": "&v45",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17453,7 +18064,8 @@
     "kind": "blob",
     "caller": "005E8F20",
     "length_expr": "v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17487,7 +18099,8 @@
     "kind": "blob",
     "caller": "00712E00",
     "length_expr": "v3 - (_BYTE *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17521,7 +18134,8 @@
     "kind": "blob",
     "caller": "00712E00",
     "length_expr": "v3 - (_BYTE *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17555,19 +18169,22 @@
     "kind": "blob",
     "caller": "006AD420",
     "length_expr": "0",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "006AD7E0",
     "length_expr": "0",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007C4670",
     "length_expr": "0",
-    "buf": "v17"
+    "buf": "v17",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -17584,7 +18201,8 @@
     "kind": "blob",
     "caller": "007C2B00",
     "length_expr": "v60 - (_BYTE *)v59",
-    "buf": "v59"
+    "buf": "v59",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17601,7 +18219,8 @@
     "kind": "blob",
     "caller": "007C4670",
     "length_expr": "v36 - (_BYTE *)v35",
-    "buf": "v35"
+    "buf": "v35",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17618,13 +18237,15 @@
     "kind": "blob",
     "caller": "0095CF00",
     "length_expr": "(char *)&v4 - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "009A7590",
     "length_expr": "v10 - v9",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -17641,7 +18262,8 @@
     "kind": "blob",
     "caller": "0094E010",
     "length_expr": "v6 - v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17675,7 +18297,8 @@
     "kind": "blob",
     "caller": "00998DE0",
     "length_expr": "0",
-    "buf": "v158"
+    "buf": "v158",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17692,7 +18315,8 @@
     "kind": "blob",
     "caller": "00951DD0",
     "length_expr": "0",
-    "buf": "v162"
+    "buf": "v162",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17709,13 +18333,15 @@
     "kind": "blob",
     "caller": "00951DD0",
     "length_expr": "0",
-    "buf": "v167"
+    "buf": "v167",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "009A4BE0",
     "length_expr": "0",
-    "buf": "v9"
+    "buf": "v9",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -17732,7 +18358,8 @@
     "kind": "blob",
     "caller": "00A57EE0",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17749,7 +18376,8 @@
     "kind": "blob",
     "caller": "0092B560",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17783,7 +18411,8 @@
     "kind": "blob",
     "caller": "0099F5A0",
     "length_expr": "v6 - (_BYTE *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17886,7 +18515,8 @@
     "kind": "blob",
     "caller": "0061E1F0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -17926,13 +18556,15 @@
     "kind": "blob",
     "caller": "00622260",
     "length_expr": "v40 - (_BYTE *)&v39",
-    "buf": "&v39"
+    "buf": "&v39",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0078EA10",
     "length_expr": "(char *)&v7 - (char *)&v6",
-    "buf": "&v6"
+    "buf": "&v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -17972,7 +18604,8 @@
     "kind": "blob",
     "caller": "00623CA0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18006,7 +18639,8 @@
     "kind": "blob",
     "caller": "00618C30",
     "length_expr": "v81 - (_BYTE *)&v80",
-    "buf": "&v80"
+    "buf": "&v80",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18040,7 +18674,8 @@
     "kind": "blob",
     "caller": "0061B150",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18091,7 +18726,8 @@
     "kind": "blob",
     "caller": "00625FE0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18108,7 +18744,8 @@
     "kind": "blob",
     "caller": "008A9FA0",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18125,7 +18762,8 @@
     "kind": "blob",
     "caller": "008AA4A0",
     "length_expr": "(char *)&v9 - (char *)v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18193,7 +18831,8 @@
     "kind": "blob",
     "caller": "008AB390",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18227,7 +18866,8 @@
     "kind": "blob",
     "caller": "008A4E30",
     "length_expr": "(char *)&v31 - v30",
-    "buf": "v30"
+    "buf": "v30",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18244,7 +18884,8 @@
     "kind": "blob",
     "caller": "008AB0C0",
     "length_expr": "v7 - (_BYTE *)v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18278,13 +18919,15 @@
     "kind": "blob",
     "caller": "005E1180",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "005E7720",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -18335,7 +18978,8 @@
     "kind": "blob",
     "caller": "008AC390",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18369,7 +19013,8 @@
     "kind": "blob",
     "caller": "008A0F10",
     "length_expr": "&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18420,7 +19065,8 @@
     "kind": "blob",
     "caller": "00600210",
     "length_expr": "&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18437,7 +19083,8 @@
     "kind": "blob",
     "caller": "005F9870",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18471,7 +19118,9 @@
     "kind": "blob",
     "caller": "008ABA70",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -18505,7 +19154,8 @@
     "kind": "blob",
     "caller": "008A15F0",
     "length_expr": "v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18556,7 +19206,8 @@
     "kind": "blob",
     "caller": "008ABBC0",
     "length_expr": "v17 - v16",
-    "buf": "v16"
+    "buf": "v16",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18590,7 +19241,8 @@
     "kind": "blob",
     "caller": "008ABF60",
     "length_expr": "v7 - v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18624,7 +19276,8 @@
     "kind": "blob",
     "caller": "008A1750",
     "length_expr": "0",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18675,7 +19328,8 @@
     "kind": "blob",
     "caller": "008AC1C0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18777,7 +19431,8 @@
     "kind": "blob",
     "caller": "008A1C70",
     "length_expr": "v7 - v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18828,7 +19483,8 @@
     "kind": "blob",
     "caller": "008AE4B0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18879,7 +19535,8 @@
     "kind": "blob",
     "caller": "008AE1A0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18913,7 +19570,8 @@
     "kind": "blob",
     "caller": "008AD8F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -18930,13 +19588,15 @@
     "kind": "blob",
     "caller": "006F6B20",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A8AAA0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -18987,7 +19647,8 @@
     "kind": "blob",
     "caller": "0089CC50",
     "length_expr": "0",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19089,7 +19750,8 @@
     "kind": "blob",
     "caller": "008B4850",
     "length_expr": "(char *)&v7 - (char *)v6",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19123,7 +19785,8 @@
     "kind": "blob",
     "caller": "008B49C0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19208,7 +19871,8 @@
     "kind": "blob",
     "caller": "00901540",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19242,25 +19906,29 @@
     "kind": "blob",
     "caller": "007DEE10",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E0600",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E2270",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007E4800",
     "length_expr": "&v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -19351,7 +20019,8 @@
     "kind": "blob",
     "caller": "00A37200",
     "length_expr": "&v9 - v8",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19368,7 +20037,8 @@
     "kind": "blob",
     "caller": "006A9340",
     "length_expr": "&v7 - (char *)&v5",
-    "buf": "&v5"
+    "buf": "&v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19392,7 +20062,8 @@
     "kind": "blob",
     "caller": "00899200",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19409,7 +20080,8 @@
     "kind": "blob",
     "caller": "00623EE0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19426,7 +20098,8 @@
     "kind": "blob",
     "caller": "00899130",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19443,7 +20116,8 @@
     "kind": "blob",
     "caller": "00898FA0",
     "length_expr": "v11 - v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19483,13 +20157,17 @@
     "kind": "blob",
     "caller": "00811AB0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    },
    {
     "kind": "blob",
     "caller": "00AAE4A0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 2,
@@ -19603,19 +20281,22 @@
     "kind": "blob",
     "caller": "008B50F0",
     "length_expr": "0",
-    "buf": "v64"
+    "buf": "v64",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C6780",
     "length_expr": "0",
-    "buf": "v45"
+    "buf": "v45",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A9BC00",
     "length_expr": "0",
-    "buf": "v34"
+    "buf": "v34",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -19632,19 +20313,22 @@
     "kind": "blob",
     "caller": "008B50F0",
     "length_expr": "0",
-    "buf": "v59"
+    "buf": "v59",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "008C6780",
     "length_expr": "0",
-    "buf": "v40"
+    "buf": "v40",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A9BC00",
     "length_expr": "0",
-    "buf": "v29"
+    "buf": "v29",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -19661,7 +20345,8 @@
     "kind": "blob",
     "caller": "00715560",
     "length_expr": "0",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19695,13 +20380,15 @@
     "kind": "blob",
     "caller": "00811D50",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AAE3D0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -19741,13 +20428,15 @@
     "kind": "blob",
     "caller": "00823C60",
     "length_expr": "0",
-    "buf": "v134"
+    "buf": "v134",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A80D40",
     "length_expr": "0",
-    "buf": "v163"
+    "buf": "v163",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -19787,13 +20476,15 @@
     "kind": "blob",
     "caller": "0082D530",
     "length_expr": "v11 - &v10",
-    "buf": "&v10"
+    "buf": "&v10",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A95760",
     "length_expr": "v11 - &v10",
-    "buf": "&v10"
+    "buf": "&v10",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -19856,7 +20547,8 @@
     "kind": "blob",
     "caller": "00668030",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19890,7 +20582,8 @@
     "kind": "blob",
     "caller": "005EE370",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19930,7 +20623,8 @@
     "kind": "blob",
     "caller": "005EE620",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19970,7 +20664,8 @@
     "kind": "blob",
     "caller": "00623310",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -19987,7 +20682,8 @@
     "kind": "blob",
     "caller": "00811BF0",
     "length_expr": "v4 - &v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20038,13 +20734,15 @@
     "kind": "blob",
     "caller": "006F2A40",
     "length_expr": "v3 - &v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0092D500",
     "length_expr": "v14 - &v13",
-    "buf": "&v13"
+    "buf": "&v13",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -20078,37 +20776,43 @@
     "kind": "blob",
     "caller": "00942570",
     "length_expr": "0",
-    "buf": "v119"
+    "buf": "v119",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00942570",
     "length_expr": "0",
-    "buf": "v114"
+    "buf": "v114",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00942570",
     "length_expr": "0",
-    "buf": "v101"
+    "buf": "v101",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0095D660",
     "length_expr": "0",
-    "buf": "v33"
+    "buf": "v33",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00994950",
     "length_expr": "0",
-    "buf": "v67"
+    "buf": "v67",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0099E700",
     "length_expr": "0",
-    "buf": "v22"
+    "buf": "v22",
+    "reachable": true
    }
   ],
   "n_blob_sends": 6,
@@ -20125,7 +20829,8 @@
     "kind": "blob",
     "caller": "00602B50",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20159,13 +20864,15 @@
     "kind": "blob",
     "caller": "00A69440",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A71E80",
     "length_expr": "0",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -20182,7 +20889,8 @@
     "kind": "blob",
     "caller": "00A694F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20199,7 +20907,9 @@
     "kind": "blob",
     "caller": "00A6B630",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -20250,7 +20960,8 @@
     "kind": "blob",
     "caller": "00A6CEE0",
     "length_expr": "v35 - (_BYTE *)v31",
-    "buf": "v31"
+    "buf": "v31",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20284,7 +20995,8 @@
     "kind": "blob",
     "caller": "00A6D5F0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20335,7 +21047,8 @@
     "kind": "blob",
     "caller": "00A6E610",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20403,7 +21116,8 @@
     "kind": "blob",
     "caller": "00A6E860",
     "length_expr": "(char *)&v6 - (char *)&v5",
-    "buf": "&v5"
+    "buf": "&v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20437,7 +21151,8 @@
     "kind": "blob",
     "caller": "00A690C0",
     "length_expr": "&v4[v8 + 1] - v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20488,7 +21203,8 @@
     "kind": "blob",
     "caller": "00A71480",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20522,7 +21238,8 @@
     "kind": "blob",
     "caller": "00AAD870",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20556,7 +21273,8 @@
     "kind": "blob",
     "caller": "00AAD7C0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20590,7 +21308,8 @@
     "kind": "blob",
     "caller": "00A7B7F0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20624,7 +21343,8 @@
     "kind": "blob",
     "caller": "00600E80",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20658,7 +21378,8 @@
     "kind": "blob",
     "caller": "00A722D0",
     "length_expr": "(char *)&v4 - (char *)&v3",
-    "buf": "&v3"
+    "buf": "&v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20692,7 +21413,8 @@
     "kind": "blob",
     "caller": "00AAD040",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20726,7 +21448,8 @@
     "kind": "blob",
     "caller": "00A999D0",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20760,7 +21483,8 @@
     "kind": "blob",
     "caller": "00AAD6A0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20794,7 +21518,8 @@
     "kind": "blob",
     "caller": "006EAD60",
     "length_expr": "0",
-    "buf": "v24"
+    "buf": "v24",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20828,7 +21553,8 @@
     "kind": "blob",
     "caller": "00A69BF0",
     "length_expr": "(char *)&v12 - (char *)v11",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20845,7 +21571,8 @@
     "kind": "blob",
     "caller": "00A8A510",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20879,19 +21606,22 @@
     "kind": "blob",
     "caller": "00913250",
     "length_expr": "0",
-    "buf": "v8"
+    "buf": "v8",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE5940",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE59F0",
     "length_expr": "0",
-    "buf": "v19"
+    "buf": "v19",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -20925,7 +21655,8 @@
     "kind": "blob",
     "caller": "00AE5870",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20959,7 +21690,8 @@
     "kind": "blob",
     "caller": "00AE57C0",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -20993,7 +21725,8 @@
     "kind": "blob",
     "caller": "00AE5710",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21112,7 +21845,8 @@
     "kind": "blob",
     "caller": "00A5E4E0",
     "length_expr": "0",
-    "buf": "v25"
+    "buf": "v25",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21231,7 +21965,8 @@
     "kind": "blob",
     "caller": "00A634E0",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21282,7 +22017,8 @@
     "kind": "blob",
     "caller": "005FCAE0",
     "length_expr": "&v2 - v1",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21328,7 +22064,8 @@
     "kind": "blob",
     "caller": "005FD010",
     "length_expr": "(_BYTE *)v16 - v22",
-    "buf": "v22"
+    "buf": "v22",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21459,7 +22196,8 @@
     "kind": "blob",
     "caller": "00AE59F0",
     "length_expr": "0",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21527,7 +22265,8 @@
     "kind": "blob",
     "caller": "00ADE6E0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21544,7 +22283,8 @@
     "kind": "blob",
     "caller": "00A6D880",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21578,7 +22318,9 @@
     "kind": "blob",
     "caller": "00A6DA70",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -21697,7 +22439,8 @@
     "kind": "blob",
     "caller": "00A6D360",
     "length_expr": "(char *)&v8 - (char *)v7",
-    "buf": "v7"
+    "buf": "v7",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21799,7 +22542,9 @@
     "kind": "blob",
     "caller": "00AB20C0",
     "length_expr": "0",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": false,
+    "why": "no caller chain: the enclosing function is never invoked"
    }
   ],
   "n_blob_sends": 1,
@@ -21873,25 +22618,29 @@
     "kind": "blob",
     "caller": "00603290",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00725D50",
     "length_expr": "(char *)&v18 - (char *)&v17",
-    "buf": "&v17"
+    "buf": "&v17",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007856A0",
     "length_expr": "v89 - (_BYTE *)&v88",
-    "buf": "&v88"
+    "buf": "&v88",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AB21A0",
     "length_expr": "0",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -21942,13 +22691,15 @@
     "kind": "blob",
     "caller": "006AD7E0",
     "length_expr": "0",
-    "buf": "v6"
+    "buf": "v6",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007C4670",
     "length_expr": "v12 - v11",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -21965,7 +22716,8 @@
     "kind": "blob",
     "caller": "007C2B00",
     "length_expr": "v38 - v37",
-    "buf": "v37"
+    "buf": "v37",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21982,7 +22734,8 @@
     "kind": "blob",
     "caller": "007C4670",
     "length_expr": "v30 - v29",
-    "buf": "v29"
+    "buf": "v29",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -21999,7 +22752,8 @@
     "kind": "blob",
     "caller": "005F6290",
     "length_expr": "&v18[Src + 1] - (_BYTE *)&v17",
-    "buf": "&v17"
+    "buf": "&v17",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22073,13 +22827,15 @@
     "kind": "blob",
     "caller": "00A95C90",
     "length_expr": "v222 - (_BYTE *)&v221",
-    "buf": "&v221"
+    "buf": "&v221",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A95C90",
     "length_expr": "v213 - (_BYTE *)&v212",
-    "buf": "&v212"
+    "buf": "&v212",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -22096,7 +22852,8 @@
     "kind": "blob",
     "caller": "00728EC0",
     "length_expr": "v12 - v11",
-    "buf": "v11"
+    "buf": "v11",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22113,31 +22870,36 @@
     "kind": "blob",
     "caller": "00597000",
     "length_expr": "v14 - (_BYTE *)&v13",
-    "buf": "&v13"
+    "buf": "&v13",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00784100",
     "length_expr": "v15 - (_BYTE *)&v14",
-    "buf": "&v14"
+    "buf": "&v14",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00784100",
     "length_expr": "(char *)&v7 - (char *)&v6",
-    "buf": "&v6"
+    "buf": "&v6",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "007856A0",
     "length_expr": "v171 - (_BYTE *)&v170",
-    "buf": "&v170"
+    "buf": "&v170",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00C62FE0",
     "length_expr": "4u",
-    "buf": "v62"
+    "buf": "v62",
+    "reachable": true
    }
   ],
   "n_blob_sends": 5,
@@ -22154,7 +22916,8 @@
     "kind": "blob",
     "caller": "005F4750",
     "length_expr": "0",
-    "buf": "v0"
+    "buf": "v0",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22205,7 +22968,8 @@
     "kind": "blob",
     "caller": "00A6F920",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22222,7 +22986,8 @@
     "kind": "blob",
     "caller": "005F4A70",
     "length_expr": "(char *)&v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22262,7 +23027,8 @@
     "kind": "blob",
     "caller": "00A6FEF0",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22296,7 +23062,8 @@
     "kind": "blob",
     "caller": "00A6F310",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22330,13 +23097,15 @@
     "kind": "blob",
     "caller": "005F4B70",
     "length_expr": "(char *)&v3 - (char *)&v2",
-    "buf": "&v2"
+    "buf": "&v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A6ECA0",
     "length_expr": "(char *)&v5 - (char *)&v4",
-    "buf": "&v4"
+    "buf": "&v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
@@ -22370,7 +23139,8 @@
     "kind": "blob",
     "caller": "00A700C0",
     "length_expr": "(char *)&v4 - (char *)v3",
-    "buf": "v3"
+    "buf": "v3",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22387,7 +23157,8 @@
     "kind": "blob",
     "caller": "00A70250",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22404,7 +23175,8 @@
     "kind": "blob",
     "caller": "00A70250",
     "length_expr": "(char *)&v25 - (char *)&v24",
-    "buf": "&v24"
+    "buf": "&v24",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22421,7 +23193,8 @@
     "kind": "blob",
     "caller": "00A70250",
     "length_expr": "(char *)&v17 - (char *)v16",
-    "buf": "v16"
+    "buf": "v16",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22438,7 +23211,8 @@
     "kind": "blob",
     "caller": "00812190",
     "length_expr": "0",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22455,7 +23229,8 @@
     "kind": "blob",
     "caller": "006316D0",
     "length_expr": "v5 - v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22489,7 +23264,8 @@
     "kind": "blob",
     "caller": "005E77E0",
     "length_expr": "0",
-    "buf": "v12"
+    "buf": "v12",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22506,7 +23282,8 @@
     "kind": "blob",
     "caller": "0072C230",
     "length_expr": "v13 - v12",
-    "buf": "v12"
+    "buf": "v12",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22584,25 +23361,29 @@
     "kind": "blob",
     "caller": "00722AF0",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "0083D060",
     "length_expr": "v29 - (_BYTE *)v28",
-    "buf": "v28"
+    "buf": "v28",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00A29BD0",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA5670",
     "length_expr": "v33 - (_BYTE *)v32",
-    "buf": "v32"
+    "buf": "v32",
+    "reachable": true
    }
   ],
   "n_blob_sends": 4,
@@ -22642,19 +23423,22 @@
     "kind": "blob",
     "caller": "0083D320",
     "length_expr": "v17 - (_BYTE *)&v15",
-    "buf": "&v15"
+    "buf": "&v15",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA5970",
     "length_expr": "v17 - (_BYTE *)&v15",
-    "buf": "&v15"
+    "buf": "&v15",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AEF220",
     "length_expr": "v27 - (_BYTE *)&v19",
-    "buf": "&v19"
+    "buf": "&v19",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -22694,19 +23478,22 @@
     "kind": "blob",
     "caller": "0083D520",
     "length_expr": "v17 - (_BYTE *)&v16",
-    "buf": "&v16"
+    "buf": "&v16",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA5B70",
     "length_expr": "v17 - (_BYTE *)&v16",
-    "buf": "&v16"
+    "buf": "&v16",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AEF630",
     "length_expr": "(_BYTE *)v10 - (_BYTE *)v14",
-    "buf": "v14"
+    "buf": "v14",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -22746,19 +23533,22 @@
     "kind": "blob",
     "caller": "0083DB10",
     "length_expr": "(char *)&v6 - (char *)&v5",
-    "buf": "&v5"
+    "buf": "&v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA5F20",
     "length_expr": "(char *)&v6 - (char *)&v5",
-    "buf": "&v5"
+    "buf": "&v5",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AEFA40",
     "length_expr": "(_BYTE *)v6 - (_BYTE *)v10",
-    "buf": "v10"
+    "buf": "v10",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -22821,19 +23611,22 @@
     "kind": "blob",
     "caller": "0083E120",
     "length_expr": "(char *)&v28 - (char *)v27",
-    "buf": "v27"
+    "buf": "v27",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA61B0",
     "length_expr": "(char *)&v26 - (char *)v25",
-    "buf": "v25"
+    "buf": "v25",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AEFD10",
     "length_expr": "(char *)&v6 - (char *)v5",
-    "buf": "v5"
+    "buf": "v5",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -22873,19 +23666,22 @@
     "kind": "blob",
     "caller": "0083E6C0",
     "length_expr": "(char *)&v16 - (char *)v15",
-    "buf": "v15"
+    "buf": "v15",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AA6690",
     "length_expr": "(char *)&v16 - (char *)v15",
-    "buf": "v15"
+    "buf": "v15",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AEFE90",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 3,
@@ -22902,7 +23698,8 @@
     "kind": "blob",
     "caller": "00A2B040",
     "length_expr": "(char *)&v5 - (char *)v4",
-    "buf": "v4"
+    "buf": "v4",
+    "reachable": true
    }
   ],
   "n_blob_sends": 1,
@@ -22936,37 +23733,43 @@
     "kind": "blob",
     "caller": "00AE7560",
     "length_expr": "(char *)v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE7680",
     "length_expr": "(char *)v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE77A0",
     "length_expr": "(char *)v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE78C0",
     "length_expr": "(char *)v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE79E0",
     "length_expr": "(char *)v3 - (char *)v2",
-    "buf": "v2"
+    "buf": "v2",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00AE7B00",
     "length_expr": "(char *)v2 - (char *)v1",
-    "buf": "v1"
+    "buf": "v1",
+    "reachable": true
    }
   ],
   "n_blob_sends": 11,
@@ -22983,13 +23786,15 @@
     "kind": "blob",
     "caller": "00702D30",
     "length_expr": "v464 - v463",
-    "buf": "v463"
+    "buf": "v463",
+    "reachable": true
    },
    {
     "kind": "blob",
     "caller": "00825E40",
     "length_expr": "v390 - v389",
-    "buf": "v389"
+    "buf": "v389",
+    "reachable": true
    }
   ],
   "n_blob_sends": 2,
