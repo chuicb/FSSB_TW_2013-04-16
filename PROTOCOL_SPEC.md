@@ -1855,16 +1855,23 @@ server/
   src/session.ts   握手狀態機（kind 10 → 11 → 12）
   src/handlers.ts  opcode 對照表 + Reader/Writer 序列化原語
   src/server.ts    node:net TCP 伺服器（也可用 bun run）
+  src/codec.ts     Reader/Writer + 宣告式欄位表（依壓縮模式換 f32/half）
+  src/schemas.ts   各 opcode 的欄位表（1001/1101/1102/1103 已完成）
+  src/half.ts      1-5-10 截斷式 half-float（bias 7）
+  src/ops/login.ts 登入鏈的組包／解析（1101、1103）
+  src/gamedata.ts  最小記憶體資料層（帳號／角色）
   test/handshake.ts      握手 + 多封包 + 交錯往返
+  test/half.ts           half-float 位元一致性（53 組）
+  test/login.ts          1101 / 1103 往返
+  test/e2e_login.ts      真 TCP：握手 → 1101 → 1103
+  test/run_all.sh        全部測試
   test/coder_vectors.ts  固定向量（由原版二進位產生）
   test/e2e_tcp.ts        真實 TCP 連線往返
 ```
 
 ```bash
-cd server && node --experimental-strip-types test/handshake.ts
-node --experimental-strip-types test/coder_vectors.ts
-node --experimental-strip-types test/e2e_tcp.ts
-PORT=10001 LOG=1 node --experimental-strip-types src/server.ts
+bash server/test/run_all.sh        # 全套 8 項測試
+PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 ```
 
 三份實作（原版二進位 / Python `tools/ref_coder.py` / TypeScript）
@@ -1891,7 +1898,10 @@ PORT=10001 LOG=1 node --experimental-strip-types src/server.ts
 |---|---|---|
 | 傳輸層（framing／加解密／握手） | **完成** | 三份實作互驗，位元一致 |
 | opcode 欄位表（110 個） | **完成（靜態抽取）** | 見 §5；長度以 C2S 為準，§4.1 有不對稱說明 |
-| opcode 語意（欄位叫什麼） | 部分 | 只有少數 op 有 handler 字串佐證（如 6606/6614/6615/6618/6630 的違規訊息） |
+| half-float 座標壓縮 | **完成** | bias 7、截斷式；53 組值位元一致 |
+| 欄位編解碼層（Reader/Writer） | **完成** | 支援變長欄位與壓縮切換 |
+| 登入鏈 1101 / 1103 | **完成** | 真 TCP 端到端通過 |
+| 其餘 opcode 語意 | 部分 | 只有少數 op 有 handler 字串佐證（如 66xx 的違規訊息） |
 | 遊戲邏輯（房間、對戰、物理） | 未開始 | 需要 `server/src/handlers.ts` 逐 op 實作 |
 | 資料表（角色／道具／技能） | 未開始 | `*.pak` 為客戶端資源，需另做解包 |
 | `dword_11B6A68` / `dword_11B696C` | 未定位 | 壓縮開關；多次搜尋無賦值點，推測由設定檔載入 |

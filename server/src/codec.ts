@@ -48,6 +48,8 @@ export class Reader {
   get remaining() { return this.b.length - this.o; }
 
   private dv(): DataView {
+    // DataView 從整段 buffer 起算，offset 由呼叫端的 index 決定；
+    // 但若 b 是 subarray（有 byteOffset），必須把它算進去。
     return new DataView(this.b.buffer, this.b.byteOffset, this.b.byteLength);
   }
 
@@ -57,9 +59,12 @@ export class Reader {
   i16() { const v = this.dv().getInt16(this.o, true); this.o += 2; return v; }
   u32() { const v = this.dv().getUint32(this.o, true); this.o += 4; return v; }
   i32() { const v = this.dv().getInt32(this.o, true); this.o += 4; return v; }
-  f32() { const v = this.dv().getFloat32(this.o, true); this.o += 4; return v; }
-  /** 依壓縮模式讀位置欄位（這是比 f32() 更安全的入口，請優先用它）。 */
-  coord() { return this.compressed ? this.half() : this.f32(); }
+  /** 讀 f32；壓縮模式開啟時自動改讀 16-bit half（與 Writer.f32 對稱）。 */
+  f32() { return this.compressed ? this.half() : this.rawF32(); }
+  /** 永遠讀 4 bytes 的 f32（不受壓縮旗標影響）。 */
+  rawF32() { const v = this.dv().getFloat32(this.o, true); this.o += 4; return v; }
+  /** 別名，語意更清楚。 */
+  coord() { return this.f32(); }
   /** 讀 16-bit half（先用 u16 取出原始值，避免再走 DataView）。 */
   half() {
     const raw = this.b[this.o] | (this.b[this.o + 1] << 8);

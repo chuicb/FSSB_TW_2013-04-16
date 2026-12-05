@@ -10,6 +10,8 @@ import type { Socket } from 'node:net';
 import type { Coder } from './coder.ts';
 import { Reader, Writer } from './codec.ts';
 import { lookup, pick, type Variant } from './schemas.ts';
+import { getAccount, selected } from './gamedata.ts';
+import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
 
 export { Reader, Writer };
 
@@ -56,4 +58,33 @@ dispatch.set(1102, (ctx) => {
   const r = v ? new Reader(ctx.payload).struct(v.fields) : { handle: 0 };
   if (process.env.LOG !== '0') console.log(`[1102] ${ctx.conn.sid} logout handle=${r.handle}`);
   ctx.conn.sock.end();
+});
+
+// ---- 1101：UserLogin ---------------------------------------------------
+// 原版 C2S 由客戶端把全域變數打包（帳號 id + 名字 + 通道 + 變長附掛資料），
+// S2C 回「一筆角色資料」。真正的驗證（帳密）不在這個 opcode 裡，
+// 客戶端登入時已經先跟 login server 換過 token。
+dispatch.set(1101, (ctx) => {
+  const info = parseLoginC2S(ctx.payload);
+  console.log(`[1101] ${ctx.conn.sid} account=${info.accountId} name=${info.name} channel=${info.channel}`);
+  const acc = getAccount(info.accountId);
+  if (!acc) {
+    // 找不到帳號：原版沒有專門的錯誤包，直接斷線最安全
+    ctx.conn.sock.end();
+    return;
+  }
+  const ch = acc.characters[0];
+  if (!ch) { ctx.conn.sock.end(); return; }
+  selected.set(ctx.conn.sid, ch);
+  ctx.reply(1101, buildLoginS2C(ch, ch.id, ch.id, settings.compressBattle));
+});
+
+// ---- 1103：UserRequest（角色清單）--------------------------------------
+dispatch.set(1103, (ctx) => {
+  const channel = ctx.payload.length >= 4
+    ? new Reader(ctx.payload).i32()
+    : 0;
+  const acc = getAccount(1)!;            // TODO: 由 token 對應帳號
+  console.log(`[1103] ${ctx.conn.sid} 請求角色清單（channel=${channel}）`);
+  ctx.reply(1103, buildUserListS2C(acc.characters, settings.compressBattle));
 });

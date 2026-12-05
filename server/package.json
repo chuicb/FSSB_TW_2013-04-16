@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "bun run src/server.ts",
-    "test": "node --experimental-strip-types test/handshake.ts && node --experimental-strip-types test/coder_vectors.ts",
+    "test": "bash test/run_all.sh",
     "difftest": "python3 ../tools/coder_difftest.py"
   }
 }
