@@ -1,0 +1,143 @@
+{
+  "note": "oracle: server/fssb/tcp_coder.py, itself checked 300/300 against the real client under unicorn (analysis/verify_coder.py)",
+  "masks": {
+    "skey": 287454020,
+    "ckey": 1432778632,
+    "tagMask_x": 1145324748,
+    "inboundMaskWord_before_any_frame": 30583
+  },
+  "s2c": [
+    {
+      "num": 4096,
+      "body": "",
+      "frame": "3244230122442340"
+    },
+    {
+      "num": 4103,
+      "body": "3b",
+      "frame": "32442e022244284069"
+    },
+    {
+      "num": 4110,
+      "body": "96a1",
+      "frame": "32443e0322443240aa83"
+    },
+    {
+      "num": 4117,
+      "body": "c15059",
+      "frame": "3244491c22445f408b722b"
+    },
+    {
+      "num": 4124,
+      "body": "b2659224",
+      "frame": "32445d1d224445407e741bec"
+    },
+    {
+      "num": 4131,
+      "body": "ca04f0179fe3a6",
+      "frame": "32446e1e22444a40111579dff6c1d9"
+    },
+    {
+      "num": 4138,
+      "body": "ec4a3e5be6c618fa",
+      "frame": "3244721f22445040075bb7930dd79132"
+    },
+    {
+      "num": 4145,
+      "body": "7a28c350ba9c2f6a85",
+      "frame": "324485182244bd4086394a98468da6a2a4"
+    },
+    {
+      "num": 4152,
+      "body": "23f2ac700e1bb1733ab6e6",
+      "frame": "324494192244a7402de025b8000938bba5947c"
+    },
+    {
+      "num": 4159,
+      "body": "53091fe6d32307939af148f8",
+      "frame": "3244bf1a22448c40721b962ef2318e5bbbe3c130"
+    },
+    {
+      "num": 4166,
+      "body": "e3d668e1e72bef380a01691ec7963acd",
+      "frame": "3244d81b22448e40d6c4e129d23966f03f13e0d6f284b305"
+    },
+    {
+      "num": 4173,
+      "body": "5d932430370b993f1c34c21c1be34bef34c9f582c670d99bbd",
+      "frame": "3244c714224493401781adf87d1910f756264bd451f1c2277edb7c4a8c62505302"
+    },
+    {
+      "num": 4180,
+      "body": "f37d1d778098dd7b8fa545d9df2aab5e35c56f80d4fbd704bbc0aa71a1c68e35b1862198050fda64",
+      "frame": "3244dd152244a140936f94bfe08a54b3efb7cc11bf38229655d7e648b4e95eccdbd223b9c1d407fdd194a850651d53ac"
+    }
+  ],
+  "c2s": [
+    {
+      "num": 8192,
+      "body": "",
+      "frame": "cd77444c77445777"
+    },
+    {
+      "num": 8205,
+      "body": "58",
+      "frame": "ce75444c7744577920"
+    },
+    {
+      "num": 8218,
+      "body": "4475",
+      "frame": "cf60444c774457783e02"
+    },
+    {
+      "num": 8231,
+      "body": "c4da20",
+      "frame": "c85a444c7744577eb9adb5"
+    },
+    {
+      "num": 8244,
+      "body": "13dbfa80",
+      "frame": "c9b5444c77445785be9989f7"
+    },
+    {
+      "num": 8257,
+      "body": "4e3b6691a98549",
+      "frame": "cac7444c77445781fe7d15e62ff2e7"
+    },
+    {
+      "num": 8270,
+      "body": "427e2631c2cd2fc1",
+      "frame": "cbc2444c77445784f634554676875cb6"
+    },
+    {
+      "num": 8283,
+      "body": "bec8f51a581a680ae6",
+      "frame": "c4c8444c7744579a0786866de1541b7d4d"
+    },
+    {
+      "num": 8296,
+      "body": "fb34f26ff59979e6730bf3",
+      "frame": "c5f3444c77445790446681184acb0a91e87c28"
+    },
+    {
+      "num": 8309,
+      "body": "240e898fa798bd420de4d877",
+      "frame": "c6d1444c774457a8e258faf861cece35cbb2ab00"
+    },
+    {
+      "num": 8322,
+      "body": "4e5b2b73bc40868abcbe510442b76ccc",
+      "frame": "c72c444c774457be80015804721af5fd72e422738ced1fbb"
+    },
+    {
+      "num": 8335,
+      "body": "0e4bc6dea82abf6e1c9a3ed97547924dfcce0a372e08526f7e",
+      "frame": "c036444c774457a0d915b5a97f74cc19cbc44daea219e13a2b907940f95621189f"
+    },
+    {
+      "num": 8348,
+      "body": "179426cf314a8baf2fe54055d4208059de210c35cf54da7f78077de44ac553e45c74704f3b2e4d83",
+      "frame": "c159444c774457edf6f655b8d028f8d8ce8733223542f32e3f437f422e36a90899650e93aba72093bd160338da4c3ef4"
+    }
+  ]
+}

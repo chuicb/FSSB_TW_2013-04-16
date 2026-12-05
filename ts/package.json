@@ -1,0 +1,17 @@
+{
+  "name": "fssb-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FreeStyle Street Basketball TWN 2013 server, ported from the verified Python model",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "start": "node --experimental-strip-types src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -10,3 +10,5 @@ __pycache__/
 
 # venv for the unicorn/pefile verification tests
 .venv/
+node_modules/
+dist/
