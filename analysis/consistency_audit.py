@@ -171,6 +171,7 @@ def main():
         ('TCP.Lobby', set(lobby_ids.ALL_SET), 96),
         ('TCP.Room', set(room_ids.ALL), 107),
         ('TCP.VSLobby', set(vsl['active_ids']), 214),
+        ('TCP.BaseCommon', set(base_common_ids.ALL), 61),
     ):
         _got = {_p['id'] for _p in _db
                 if any(_r['disp'] == _tag for _r in _p['s2c_receivers'])}

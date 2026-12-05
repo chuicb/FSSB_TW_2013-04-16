@@ -1,7 +1,8 @@
 {
+ "_comment": "base-class common handler, layer 1 of the two-stage dispatch",
  "function": "CInterfaceLayer::sub_5ECE70",
- "note": "base-class common handler, layer 1 of the two-stage dispatch",
- "count": 38,
+ "note": "ids: 38 from inline cmp/je arms + 23 from three jump tables. The jump tables index 565 values but 542 of them land on the shared empty exit at 0x5ED759 (mov esp,ebp / pop ebp / ret 0xc) and are therefore NOT handled.",
+ "count": 61,
  "ids": {
   "1004": "sub_5F0CD0",
   "1302": "sub_5F5080",
@@ -40,6 +41,29 @@
   "10024": "sub_5F1BF0",
   "15005": "sub_5F4290",
   "15006": "sub_5F4800",
-  "15010": "sub_5F4970"
+  "15010": "sub_5F4970",
+  "5032": "0x5f1fe0",
+  "5034": "0x5f6620",
+  "5046": "0x5f0990",
+  "5051": "0x5f0610",
+  "5202": "0x5f1330",
+  "5203": "0x5f4cc0",
+  "5205": "0x5f50a0",
+  "6758": "0x5edc50",
+  "6760": "0x5edfa0",
+  "6762": "0x5ee1e0",
+  "6877": "0x5edc30",
+  "6901": "0x5fe6a0",
+  "8302": "0x5eef90",
+  "8304": "0x5eefa0",
+  "8306": "0x5ef0f0",
+  "8309": "0x5fe0c0",
+  "8313": "0x5edac0",
+  "8322": "0x5eecb0",
+  "8352": "0x5eef70",
+  "8497": "0x5eeee0",
+  "8498": "0x5eedf0",
+  "8500": "0x5eec50",
+  "8551": "0x5ee900"
  }
 }

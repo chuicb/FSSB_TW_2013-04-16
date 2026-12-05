@@ -20,6 +20,20 @@ sub_5ECE70 is a binary-search switch (cmp/je pairs with cmp/jg pivots), which
 is why a naive "collect every cmp immediate" scan over-reports: the pivots
 6757 and 5314 are not cases.  Only cmp immediately followed by je counts.
 
+But 38 is only the INLINE half.  sub_5ECE70 also has three jump tables:
+
+    0x5ED760  base 5032, byte remap at 0x5ED780, 8 distinct targets
+    0x5ED830  base 6758, byte remap at 0x5ED848, 6 distinct targets
+    0x5ED8D8  base 8302, byte remap at 0x5ED908, 12 distinct targets
+
+They index 568 values between them (174 + 144 + 250), but 545 of those map
+to 0x5ED759, which is `mov esp, ebp / pop ebp / ret 0xc` - the shared exit
+that `ja 0x5ed759` also jumps to.  So those 545 are NOT handled; they fall straight
+out of the function exactly as an unmatched id would.
+
+Only 23 jump-table ids reach a real handler.  38 + 23 = 61, and that matches
+the decompiled `case` labels exactly, both from machine code and from source.
+
 Generated from analysis/base_common_dispatch.json.
 """
 
@@ -30,6 +44,31 @@ HANDLERS = {
     1501  : 'sub_602840',
     1502  : 'sub_602DA0',
     1503  : 'sub_602ED0',
+    # --- the 23 the jump tables reach ---
+    5032  : 'sub_5F1FE0',
+    5034  : 'sub_5F6620',
+    5046  : 'sub_5F0990',
+    5051  : 'sub_5F0610',
+    5202  : 'sub_5F1330',
+    5203  : 'sub_5F4CC0',
+    5205  : 'sub_5F50A0',
+    6758  : 'sub_5EDC50',
+    6760  : 'sub_5EDFA0',
+    6762  : 'sub_5EE1E0',
+    6877  : 'sub_5EDC30',
+    6901  : 'sub_5FE6A0',
+    8302  : 'sub_5EEF90',
+    8304  : 'sub_5EEFA0',
+    8306  : 'sub_5EF0F0',
+    8309  : 'sub_5FE0C0',
+    8313  : 'sub_5EDAC0',
+    8322  : 'sub_5EECB0',
+    8352  : 'sub_5EEF70',
+    8497  : 'sub_5EEEE0',
+    8498  : 'sub_5EEDF0',
+    8500  : 'sub_5EEC50',
+    8551  : 'sub_5EE900',
+    # --- the 38 inline arms ---
     3514  : 'sub_5EDA10',
     3515  : 'sub_602980',
     5314  : 'sub_601480',

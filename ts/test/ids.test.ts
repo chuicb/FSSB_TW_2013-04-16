@@ -68,7 +68,11 @@ test('MySpecialTeam contributes 9 ids nothing else had', () => {
   assert.equal(ids.MY_SPECIAL_TEAM_IDS_NEW.size, 9);
 });
 
-test('VSLobby exposes all 214 ids and 96 are new', () => {
+// 96 was the count before base_common grew from 38 to 61.  That growth is
+// real (sub_5ECE70 has three jump tables), and 11 of the ids it brought in
+// were previously counted as newly-discovered VSLobby ids, so the honest
+// number is now 85.  Asserting 96 here would pin a stale baseline.
+test('VSLobby exposes all 214 ids and 85 are new', () => {
   const a = byAddr('00A60CD0');
   assert.equal(a.case_labels, 214);
   assert.equal(ids.VS_LOBBY_IDS.size, 214);
@@ -76,7 +80,7 @@ test('VSLobby exposes all 214 ids and 96 are new', () => {
     [...ids.VS_LOBBY_IDS].sort((x, y) => x - y),
     [...a.active_ids].sort((x, y) => x - y),
   );
-  assert.equal(ids.VS_LOBBY_IDS_NEW.size, 96);
+  assert.equal(ids.VS_LOBBY_IDS_NEW.size, 85);
   for (const id of ids.VS_LOBBY_IDS_NEW) {
     assert.equal(ids.VS_LOBBY_IDS.has(id), true, `${id} must be in the full set`);
   }

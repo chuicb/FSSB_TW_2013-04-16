@@ -139,7 +139,7 @@ def main():
         ('00771450', 'MY_SPECIAL_TEAM_IDS',
          '/** MySpecialTeam ids with a real handler (22 of 282 case labels). */'),
         ('00A60CD0', 'VS_LOBBY_IDS',
-         '/** VSLobby ids that reach a handler (all 214; 96 were unknown before). */'),
+         '/** VSLobby ids that reach a handler (all 214). */'),
     ):
         r = arms.get(addr)
         if not r:
@@ -147,7 +147,7 @@ def main():
             continue
         ids_ = sorted(r['active_ids'])
         parts.append(ts_set(const, set(ids_), doc))
-        parts.append('/** Of those, not present in any table before round 5. */')
+        parts.append('/** Of those, not present in any table already extracted. */')
         parts.append(ts_set(const + '_NEW', set(ids_) - known,
                             '/** %s: %d ids newly discovered. */'
                             % (const, len(set(ids_) - known))))

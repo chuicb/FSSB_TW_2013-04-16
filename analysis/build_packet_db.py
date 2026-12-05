@@ -118,6 +118,10 @@ DISPATCHERS = {
     'TCP.ItemShop':       (0x6C9C10, 'CInterfaceLayer_ItemShop::OnReceivePacket'),
     'TCP.VSLobby':        (0xA60CD0, 'CInterfaceLayer_VSLobby::OnReceivePacket'),
     'P2P.Host':           (0xA4BE60, 'IFSP2PNetEventHandler::OnReceive'),
+    # layer ONE of the dispatch, before the per-layer vfn[43] call.  Its 38
+    # ids are the ones every interface inherits; a server that ignores them
+    # leaves those packets unanswered.
+    'TCP.BaseCommon':     (0x5ECE70, 'CInterfaceLayer::sub_5ECE70'),
 }
 recv = {}
 for tag, (addr, desc) in DISPATCHERS.items():

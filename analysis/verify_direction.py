@@ -59,8 +59,18 @@ def main():
 
     print('=== direction is decided by send sites, not by tables ===')
     both = sorted(sent & handled)
-    check('exactly one id is both sent and handled',
-          both == [7101], str(both))
+    # 7101 was long the only bidirectional id.  8500 joined it once
+    # sub_5ECE70 grew from 38 to 61: it has one send site (opaque blob) and a
+    # real handler at layer one (sub_5EEC50).  Both are genuine; the earlier
+    # "exactly one" was true only while the layer-one table was incomplete.
+    check('two ids are both sent and handled', both == [7101, 8500], str(both))
+    check('8500 is handled at layer one only',
+          8500 in tables['common']
+          and 8500 not in tables['lobby']
+          and 8500 not in tables['room'],
+          'common=%s lobby=%s room=%s'
+          % (8500 in tables['common'], 8500 in tables['lobby'],
+             8500 in tables['room']))
     check('7101 is in the lobby table', 7101 in tables['lobby'])
     check('7101 is in the room table', 7101 in tables['room'])
     check('the lobby handler differs from the room handler',
