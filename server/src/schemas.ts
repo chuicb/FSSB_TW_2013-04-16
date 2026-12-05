@@ -30,6 +30,14 @@ export interface Variant {
    * 決定，不能只看欄位表。
    */
   tailIf?: { field: string; equals: number; tail: Field[] };
+  /**
+   * 變長陣列：`countField` 這個欄位的值 = 後面重複 `item` 幾次。
+   *
+   * 6708 用到（前段 102 bytes + u32 count + 每人 52 bytes）。
+   * `fixedLength()` 在有 `repeat` 時回 undefined（長度取決於資料），
+   * 需要精確長度時用 `lengthWithValues(v, values)`。
+   */
+  repeat?: { countField: string; item: Field[] };
   /** 反編譯碼中的額外資訊（條件、迴圈等） */
   note?: string;
 }
@@ -84,6 +92,43 @@ function mk6633(): OpcodeSchema {
   };
 }
 const SCHEMA_6633: OpcodeSchema = mk6633();
+
+/**
+ * 6708 的欄位結構（C2S / S2C 共用）。
+ *
+ * 送出端 sub_A39B30 有 41 個 `sub_C6Fxxx` 寫入；讀取端 sub_A3A220 有 41 個
+ * `sub_C6Fxxx` 讀取，順序完全一致 —— 所以同一個 variant 兩邊都能用。
+ *
+ * 長度：前段 102（27 欄位）+ 每玩家 48 × N。N=1 → 150；
+ * `check_sizes` 給的候選 [102, 150, 158] 全部對得上
+ * （158 = 102 + 48 + 條件尾段 8）。
+ */
+const SCHEMA_6708_VARIANTS: Variant[] = [{
+  fields: [
+    f('worldTick','u32'), f('frame','u32'),
+    f('state','u8'), f('prevState','u8'),
+    f('clock','u32'), f('clock2','u32'),
+    f('homeScore','f32'), f('awayScore','f32'),
+    f('shotClock','f32'), f('f4','f32'), f('injury','f32'),
+    f('ballX','f32'), f('ballY','f32'), f('ballZ','f32'),
+    f('ballVelX','f32'), f('ballVelY','f32'), f('ballVelZ','f32'),
+    f('shotX','f32'), f('shotY','f32'), f('shotZ','f32'), f('f20','f32'),
+    f('f21','u32'), f('clockZone','u32'), f('f22','u32'), f('f23','u32'),
+    f('f24','u32'), f('count','u32'),
+  ],
+  repeat: {
+    countField: 'count',
+    item: [
+      f('playerId','u32'),
+      f('posX','f32'), f('posY','f32'), f('posZ','f32'),
+      f('velX','f32'), f('velY','f32'), f('velZ','f32'),
+      f('facing','f32'),
+      f('anim','u32'), f('state','u32'), f('f31','u32'),
+      f('f33','f32'),
+    ],
+  },
+  tailIf: { field: 'f24', equals: 0xffffffff, tail: [f('t0','u32'), f('t1','u32')] },
+}];
 
 const MANUAL_SCHEMAS: OpcodeSchema[] = [
   // ------------------------------------------------------------------
@@ -334,26 +379,10 @@ const MANUAL_SCHEMAS: OpcodeSchema[] = [
   },
   {
     op: 6708,
-    name: '對戰層狀態回報',
-    // 送出端 sub_A15760 只是觸發點，真正的欄位寫入在 sub_A39B30。
-    // 41 個欄位全部落在 `if (*(this+136) != 0)` 內（幾乎恆真），總長 158：
-    //   2×u32 + 2×u8 + 2×u32 + 17×f32 + 4×u32 + 6×f32 + 4×u32 + 1×f32 + 2×u32
-    // 與 S2C 讀取端 sub_A3A220 的 41 個欄位完全對稱。
-    note: '固定 158 bytes（41 欄位）；語意未定，原樣轉發',
-    c2s: [{ fields: [
-      f('f0','u32'), f('f1','u32'), f('f2','u8'), f('f3','u8'),
-      f('f4','u32'), f('f5','u32'),
-      f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'),
-      f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'),
-      f('f14','f32'), f('f15','f32'), f('f16','f32'), f('f17','f32'),
-      f('f18','f32'), f('f19','f32'), f('f20','f32'), f('f21','f32'),
-      f('f22','f32'),
-      f('f23','u32'), f('f24','u32'), f('f25','u32'), f('f26','u32'), f('f27','u32'),
-      f('f28','f32'), f('f29','f32'), f('f30','f32'), f('f31','f32'),
-      f('f32','f32'), f('f33','f32'),
-      f('f34','u32'), f('f35','u32'), f('f36','u32'), f('f37','u32'),
-      f('f38','f32'), f('f39','u32'), f('f40','u32'),
-    ] }],
+    name: '對戰狀態回報（全域 + 每玩家的陣列）',
+    note: '102 + 48×N；N=人數。C2S / S2C 結構完全對稱（41 個寫入 vs 41 個讀取），共用長度 158 等於 102+48+8',
+    c2s: SCHEMA_6708_VARIANTS,
+    s2c: SCHEMA_6708_VARIANTS,
   },
 ];
 
@@ -792,6 +821,8 @@ export function fieldSize(type: string): number | undefined {
  */
 export function fixedLength(v: Variant | undefined): number | undefined {
   if (!v) return undefined;
+  // 有 repeat（變長陣列）就沒有固定長度
+  if (v.repeat) return undefined;
   let n = 0;
   for (const fl of v.fields) {
     const s = fieldSize(fl.type);
@@ -802,6 +833,39 @@ export function fixedLength(v: Variant | undefined): number | undefined {
 }
 
 /** 含條件式尾欄位的最大長度（用於「可能的長度集合」）。 */
+/** 依「實際資料值」算長度（有 repeat 時需要）。 */
+export function lengthWithValues(
+  v: Variant | undefined, values: Record<string, any>,
+): number | undefined {
+  if (!v) return undefined;
+  let n = 0;
+  for (const fl of v.fields) {
+    const sz = fieldSize(fl.type);
+    if (sz === undefined) return undefined;
+    n += sz;
+  }
+  if (v.repeat) {
+    const cnt = Number(values[v.repeat.countField] ?? 0);
+    let per = 0;
+    for (const fl of v.repeat.item) {
+      const sz = fieldSize(fl.type);
+      if (sz === undefined) return undefined;
+      per += sz;
+    }
+    n += per * cnt;
+  }
+  if (v.tailIf) {
+    if (Number(values[v.tailIf.field] ?? 0) === v.tailIf.equals) {
+      for (const fl of v.tailIf.tail) {
+        const sz = fieldSize(fl.type);
+        if (sz === undefined) return undefined;
+        n += sz;
+      }
+    }
+  }
+  return n;
+}
+
 export function fixedLengthWithTail(v: Variant | undefined): number | undefined {
   const base = fixedLength(v);
   if (base === undefined || !v?.tailIf) return base;

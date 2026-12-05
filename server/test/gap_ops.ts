@@ -32,7 +32,7 @@ const expect: Record<number, number | undefined> = {
   1037: 0,    // 空封包
   6623: 8,    // u32 + u32（兩個 dword！）
   6662: 0,    // 空封包
-  6708: 158,  // 41 欄位；真正寫入在 sub_A39B30，與 S2C 完全對稱
+  6708: undefined,  // 102 + 48×N（N=人數）；158 只是 N=1 加尾段的特例
 };
 for (const op of GAP) {
   const s = lookup(op);

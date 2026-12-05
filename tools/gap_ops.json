@@ -66,14 +66,14 @@
   },
   "6708": {
    "confidence": "high",
-   "evidence": "sub_A15760 內呼叫 sub_A39B30；sub_A39B30 有 41 個 C6F 寫入，全部在 if (*(this+136) != 0) 內。S2C 讀取端 sub_A3A220 也是 41 欄位 158 bytes，完全對稱。check_sizes 候選含 158。Hex-Rays 標記的 bad sp value 不影響這件事。",
-   "fields": "41 欄位 / 158 bytes（2×u32 + 2×u8 + 2×u32 + 17×f32 + 4×u32 + 6×f32 + 4×u32 + f32 + 2×u32）",
+   "evidence": "送出端 sub_A15760 → sub_A39B30（41 個寫入）；讀取端 sub_A3A220（41 個讀取）把值分派到各物件，因此可反推語意：v24/v25/v26 → (+192/+188/+224) 座標、v37/v38/v39 → (+196)、v36 → (+200)、v56 → sub_52D150、v40 → +1509、v59 → sub_53A4A0、v22/v41/v23/v53 → +1276/+1272/+1288/+1284。長度公式 102 + 48×N 與 check_sizes 候選 [102, 150, 158] 完全吻合。",
+   "fields": "前段 102（27 欄位：10×u32 + 2×u8 + 15×f32）+ 每玩家 48 × N + 條件尾段 8",
    "layer": "CLogicLayer_Game（虛擬方法）",
-   "meaning": "對戰層狀態回報。送出端 sub_A15760 只是觸發點，真正寫入在 sub_A39B30。",
+   "meaning": "對戰狀態回報。前段是全域狀態（世界 tick、比分、投籃計時、球座標與速度、出手座標），後面是每位玩家的陣列（id、座標、速度、面向、動畫、狀態）。",
    "senders": [
     "00A15760"
    ],
-   "server_action": "relay（不解析）"
+   "server_action": "relay（已用 repeat 精確解析與重組，battle6708.ts 29 項驗證）"
   }
  }
 }

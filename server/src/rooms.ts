@@ -245,6 +245,24 @@ function readVariant(payload: Uint8Array, v: Variant): Record<string, any> {
     }
     out[f.name] = r.readField(f);
   }
+  // 變長陣列：count 欄位的值 = 重複幾次
+  if (v.repeat) {
+    const cnt = Number(out[v.repeat.countField] ?? 0);
+    for (let i = 0; i < cnt; i++) {
+      for (const f of v.repeat.item) {
+        const n = sizeOf(f.type);
+        const key = `${f.name}_${i}`;
+        if (n < 0) {
+          const got = r.struct([{ ...f, name: key }]);
+          Object.assign(out, got);
+          continue;
+        }
+        if (r.remaining < n) { out[key] = 0; continue; }
+        out[key] = r.readField({ ...f, name: key });
+      }
+    }
+  }
+
   // 條件式尾欄位：控制欄位等於指定值時才讀
   if (v.tailIf && Number(out[v.tailIf.field]) === v.tailIf.equals) {
     for (const f of v.tailIf.tail) {
@@ -354,6 +372,15 @@ function writeVariant(v: Variant, values: Record<string, any>): Uint8Array {
     }
   };
   emit(v.fields);
+  // 變長陣列：依 count 重複寫
+  if (v.repeat) {
+    const cnt = Number(values[v.repeat.countField] ?? 0);
+    for (let i = 0; i < cnt; i++) {
+      for (const f of v.repeat.item) {
+        emit([{ ...f, name: `${f.name}_${i}` }]);
+      }
+    }
+  }
   // 條件式尾欄位：只有當控制欄位等於指定值時才寫尾巴
   if (v.tailIf) {
     const ctrl = values[v.tailIf.field];
