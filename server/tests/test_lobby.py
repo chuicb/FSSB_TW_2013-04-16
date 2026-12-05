@@ -292,6 +292,34 @@ def test_room_list():
     check('3002 sits inline in the lobby layer',
           lobby_ids.inline(3002) and lobby_ids.which(3002) == 'lobby')
 
+    # kind 3: remove one room by id, 12 bytes
+    rm = R.RoomRemoval(42)
+    raw3 = R.build(rm)
+    check('kind 3 is 12 bytes', len(raw3) == R.DELETE_SIZE, str(len(raw3)))
+    check('kind 3 carries the room id at offset 8',
+          _s.unpack_from('<I', raw3, 8)[0] == 42)
+    check('kind 3 round-trips', R.parse(raw3) == rm, repr(R.parse(raw3)))
+
+    # kind 4: payloadless view refresh, 8 bytes
+    raw4 = R.build(R.ViewRefresh())
+    check('kind 4 is 8 bytes', len(raw4) == 8, str(len(raw4)))
+    check('kind 4 is only the two header dwords', raw4 == b'\0' * 4 + b'\4\0\0\0')
+    check('kind 4 round-trips', isinstance(R.parse(raw4), R.ViewRefresh))
+
+    # the 3450 acknowledgement
+    check('3002 is answered with 3450', R.ACK_ID == 3450)
+    for mode in (0, 1):
+        check('mode %d acks with byte %d' % (mode, mode + 1),
+              R.ack_payload(mode) == bytes([mode + 1]),
+              repr(R.ack_payload(mode)))
+        check('mode %d ack round-trips' % mode,
+              R.parse_ack(R.ack_payload(mode)) == mode)
+    check('a malformed ack is rejected', R.parse_ack(b'\1\2') is None)
+    check('3450 has no dispatcher case either',
+          not lobby_ids.is_lobby_packet(3450))
+    check('the prev/next buttons hide for views 2, 6 and 10',
+          R.NO_PAGING_VIEW == (2, 6, 10))
+
 
 
 def main():

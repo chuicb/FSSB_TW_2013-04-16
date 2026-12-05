@@ -110,6 +110,7 @@ class Connection(object):
         self.player_name = 'Player'
         #: Set by lobby/session.py once 6167/7415 arrive (analysis/10).
         self.lobby_entry = None
+        self.room_list_ack = None
         self.on_ready = on_ready  # callable(conn), invoked after the handshake
         self.stats = {'frames_in': 0, 'frames_out': 0, 'packets_in': 0,
                       'packets_out': 0, 'unknown': 0}

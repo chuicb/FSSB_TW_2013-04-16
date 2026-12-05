@@ -256,6 +256,11 @@ async def entry_scenario():
         check('3002 asks for the public channel list',
               isinstance(ch, room_list.ChannelList) and ch.view == 10,
               repr(ch))
+        # the client answers every processed 3002 with a one-byte 3450
+        await c.send_packet(3450, room_list.ack_payload(ch.mode))
+        await asyncio.sleep(0.15)
+        check('3450 is recorded', seen[0].room_list_ack == ch.mode,
+              repr(seen[0].room_list_ack))
         try:
             extra = await c.recv_packet(timeout=0.5)
         except asyncio.TimeoutError:

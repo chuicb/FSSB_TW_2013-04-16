@@ -93,7 +93,8 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | 6077 大廳 SP/BP 更新 | ✅ 格式由 unicorn 跑真實 `sub_71A0B0` 驗證 |
 | 客戶端 108 個 UI 介面 → 類別名 | ✅ `fssb/interfaces.py`（生成檔） |
 | 6167 / 7415 進入大廳（客戶端主動送） | ✅ 由 `sub_6EE640` 的機器碼確認 |
-| **3002 房間／頻道列表** | ✅ 用 unicorn 跑真實 `sub_709E00` 驗證 8 種組合 |
+| **3002 房間／頻道列表（4 種 kind）** | ✅ 用 unicorn 跑真實 `sub_709E00` 驗證 8 種組合 |
+| **3450 3002 的單 byte 回應** | ✅ `sub_709BA0` 唯一呼叫者在 3002 尾端 |
 | 玩家列表（介面 28）同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
@@ -151,6 +152,7 @@ u32 bp    # -> text_lobby_userinfo_bp
 6011, 6077 ->      玩家資料
         <- 6167    我進大廳了
 3002 ->            頻道列表（view 10）
+3450 ->            確認（1 byte：mode+1）
         <- 7415
 ```
 
@@ -158,10 +160,19 @@ u32 bp    # -> text_lobby_userinfo_bp
 
 ```
 u32 mode      # 只在 kind==0 用
-u32 kind      # 0=頻道, 1/2=房間, 3/4=未解
+u32 kind      # 0=頻道, 1/2=房間, 3=刪房, 4=重畫
 u32 sub       # kind==0 時：mode 0 -> view 1..4，mode 1 -> view 9..12
 u32 field     # view 2 / 10 時不存在
+
+kind 3:  12 B = header + room_id     (按 id 清掉一間房)
+kind 4:   8 B = header only          (純重畫，不讀 payload)
 ```
+
+**每個處理過的 3002，客戶端都會回一個 1 byte 的 3450**（`mode+1`）。
+`sub_709BA0` 在整個 binary 只有一個呼叫者，就在 `sub_709E00` 的尾端。
+
+view state 2 / 6 / 10 會隱藏 `button_room_prev` / `button_room_next`——
+它們是「沒有下一頁」的狀態。
 
 房間模式（kind 1/2）是 `room_id + 33B 名稱 + 17B 密碼 + 固定欄位 + 10n 項目`，
 按 `room_id` 排序、上限 10 間。推導見 `analysis/11_room_list_3002.md`。

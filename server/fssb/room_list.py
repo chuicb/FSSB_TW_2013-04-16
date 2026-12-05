@@ -54,16 +54,30 @@ ID = 3002
 #: Offsets 0 and 4 carry two different selectors; the decompiler calls them
 #: v110 and v111.  v111 is the outer one (this module's `kind`).
 KIND_CHANNEL = 0
-KIND_ROOM = 1            # and 2; 3 and 4 are further branches not yet decoded
+KIND_ROOM = 1            # and 2
+KIND_DELETE = 3          # removes a room by id (re-inserts it when 11B6904 is set)
+KIND_RESTORE = 4         # payloadless; only re-runs the view transition
 
 #: The inner selector for kind 0.
 MODE_INNER_0 = 0
 MODE_INNER_1 = 1
 
+#: 3002 is not fire-and-forget: the handler's tail calls sub_709BA0 with `mode`,
+#: which sends packet 3450 carrying one byte, `(mode + 1) & 0xFF`.
+#: 0x70B5F6 is the only call site of sub_709BA0 in the whole binary, and it sits
+#: inside sub_709E00, so every 3002 that parses successfully is answered.
+ACK_ID = 3450
+ACK_SIZE = 1
+ACK_MODE = 0
+ACK_REPLY = 1
+#: view states whose prev/next buttons are hidden and this+344 disabled.
+NO_PAGING_VIEW = (2, 6, 10)
+
 HEADER_SIZE = 8
 NAME_LEN = 33
 PASSWORD_LEN = 17
 ROOM_FIXED = 95          # header + room_id + name + password + the fixed dwords
+DELETE_SIZE = 12         # header + room_id
 ROOM_ENTRY_SIZE = 10     # u32 + u16 + u32
 
 CHANNEL_SIZE = 16        # header + sub + field
@@ -134,6 +148,40 @@ class Room(object):
         return (isinstance(o, Room)
                 and (self.room_id, self.name, self.password, self.items)
                 == (o.room_id, o.name, o.password, o.items))
+
+
+class RoomRemoval(object):
+    """kind 3 - take room `room_id` out of the list.
+
+    The handler walks the list for a matching id and, when it finds one,
+    clears the record (sub_5A5F90), mirrors back the default password -1, and
+    copies the 172-byte blank into the slot.  If dword_11B6904 is zero the node
+    is re-inserted.  It then re-runs the view transition, so the row disappears
+    without a full list refresh.
+    """
+
+    __slots__ = ('room_id',)
+
+    def __init__(self, room_id=0):
+        self.room_id = room_id
+
+    def __repr__(self):
+        return 'RoomRemoval(id=%d)' % self.room_id
+
+    def __eq__(self, o):
+        return isinstance(o, RoomRemoval) and self.room_id == o.room_id
+
+
+class ViewRefresh(object):
+    """kind 4 - payloadless, only re-applies the view transition."""
+
+    __slots__ = ()
+
+    def __repr__(self):
+        return 'ViewRefresh()'
+
+    def __eq__(self, o):
+        return isinstance(o, ViewRefresh)
 
 
 class RoomList(object):
@@ -233,15 +281,30 @@ def parse_room(payload):
                     kind=kind)
 
 
+def build_delete(removal):
+    """Encode a kind-3 payload: header plus the room id."""
+    return struct.pack('<III', 0, KIND_DELETE, removal.room_id)
+
+
+def build_refresh():
+    """Encode a kind-4 payload: just the two header dwords."""
+    return struct.pack('<II', 0, KIND_RESTORE)
+
+
 def build(payload_obj):
-    """Encode either a ChannelList or a RoomList."""
+    """Encode any of the four payload kinds."""
     if isinstance(payload_obj, ChannelList):
         return build_channel(payload_obj)
+    if isinstance(payload_obj, RoomRemoval):
+        return build_delete(payload_obj)
+    if isinstance(payload_obj, ViewRefresh):
+        return build_refresh()
     if isinstance(payload_obj, RoomList):
         if not payload_obj.rooms:
             raise ValueError('a RoomList needs at least one room')
         return build_room(payload_obj.rooms[0], kind=payload_obj.kind)
-    raise TypeError('expected ChannelList or RoomList')
+    raise TypeError('expected ChannelList, RoomList, RoomRemoval or '
+                    'ViewRefresh')
 
 
 def parse(payload):
@@ -253,7 +316,33 @@ def parse(payload):
         return parse_channel(payload)
     if kind in (KIND_ROOM, 2):
         return parse_room(payload)
+    if kind == KIND_DELETE:
+        if len(payload) < DELETE_SIZE:
+            return None
+        return RoomRemoval(struct.unpack_from('<I', payload, 8)[0])
+    if kind == KIND_RESTORE:
+        return ViewRefresh()
     return None
+
+
+def ack_payload(mode):
+    """The one byte packet 3450 carries, given the 3002 `mode` that was parsed."""
+    return bytes([(mode + 1) & 0xFF])
+
+
+def parse_ack(payload):
+    """Decode a 3450 payload back to the mode it names; None when malformed."""
+    if len(payload) != ACK_SIZE:
+        return None
+    mode = payload[0] - 1
+    return mode if mode in CHANNEL_VIEW else None
+
+
+def describe_ack(payload):
+    mode = parse_ack(payload)
+    if mode is None:
+        return 'unparsed 3450 (%d bytes)' % len(payload)
+    return '3450 ack mode=%d' % mode
 
 
 def describe(payload):
@@ -263,6 +352,10 @@ def describe(payload):
     if isinstance(obj, ChannelList):
         return '3002 channel mode=%d sub=%d field=%d (view=%s)' % (
             obj.mode, obj.sub, obj.field, obj.view)
+    if isinstance(obj, RoomRemoval):
+        return '3002 remove room id=%d' % obj.room_id
+    if isinstance(obj, ViewRefresh):
+        return '3002 view refresh' 
     if not obj.rooms:
         return '3002 room list (empty)'
     r = obj.rooms[0]

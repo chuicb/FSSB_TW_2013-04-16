@@ -23,6 +23,8 @@ def main():
     print('6077 present: %s' % (6077 in ids))
     print('6167 present: %s (expected False - one-way)' % (6167 in ids))
     print('7415 present: %s (expected False - one-way)' % (7415 in ids))
+    print('3450 present: %s (expected False - one-way)' % (3450 in ids))
+    print('3460 present: %s (expected False - one-way)' % (3460 in ids))
 
 
 if __name__ == '__main__':

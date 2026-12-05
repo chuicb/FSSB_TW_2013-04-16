@@ -114,6 +114,17 @@ def handle_hello(conn, pkt):
         room_list.build(chan)))
 
 
+def handle_room_list_ack(conn, pkt):
+    """3450 - the client acknowledging a 3002, one byte naming the mode.
+
+    sub_709BA0 is the only sender of 3450 and its only caller is the tail of
+    sub_709E00, so this byte is the client echoing back which 3002 it
+    processed.  Nothing in the client consumes a reply to it.
+    """
+    log.info('%s: %s', conn.peer, room_list.describe_ack(pkt.payload))
+    conn.room_list_ack = room_list.parse_ack(pkt.payload)
+
+
 def handle_enter(conn, pkt):
     """7415 - the client's lobby-entry payload (a single 0xFFFFFFFF)."""
     log.info('%s: %s', conn.peer, lobby_entry.describe(pkt.payload,
@@ -126,6 +137,7 @@ def handle_enter(conn, pkt):
 def handlers():
     return {
         ID_LOGIN: handle_login,
+        room_list.ACK_ID: handle_room_list_ack,
         lobby_entry.ID_HELLO: handle_hello,
         lobby_entry.ID_ENTER: handle_enter,
     }
