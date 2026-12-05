@@ -1,0 +1,1621 @@
+
+=== OP 1000  (2 site(s))
+  @00990EE0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_990EE0(_DWORD **this, int a2, float a3, float a4, float a5, int a6)
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u32   a2
+      +4    u32   a6
+      +8    f32   a3
+      +12   f32   a4
+      +16   f32   a5
+      => payload 20 bytes (hdr 5 => total 25)
+  @00A1AFF0 _DWORD *__thiscall CLogicLayer_Game::sub_A1AFF0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u32   (int)ExecutingProxy
+      +4    u32   a6
+      +8    f32   a3
+      +12   f32   a4
+      +16   f32   a5
+      => payload 20 bytes (hdr 5 => total 25)
+
+=== OP 1001  (2 site(s))
+  @00990FD0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_990FD0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v11
+      +5    u16   v13
+      +7    u16   v12
+      +9    f32   *(float *)&a6
+      +13   f32   *(float *)&a7
+      +17   f32   *(float *)&a9
+      => payload 21 bytes (hdr 5 => total 26)
+  @00A1B160 _DWORD *__thiscall CLogicLayer_Game::sub_A1B160(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v14
+      +7    u16   v13
+      +9    f32   *(float *)&a6
+      +13   f32   *(float *)&a7
+      +17   f32   *(float *)&a9
+      => payload 21 bytes (hdr 5 => total 26)
+
+=== OP 1003  (2 site(s))
+  @009940A0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9940A0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u8    a6
+      +5    u16   v24
+      +7    u16   v21
+      +9    u16   v20
+      +11   u16   v22
+      +13   u16   v18
+      +15   u16   v19
+      +17   u16   v25
+      +19   u16   v23
+      +21   u8    a2
+      +22   u8    a3
+      +23   u8    a4
+      +24   u8    a5
+      +25   u8    a6
+      +26   f32   *(float *)&a7
+      +30   f32   *(float *)&a9
+      +34   f32   *(float *)&a10
+      +38   f32   *(float *)&a11
+      +42   f32   *(float *)&a12
+      +46   f32   *(float *)&a13
+      +50   f32   *(float *)&a14
+      +54   f32   *(float *)&a15
+      +58   u8    a16
+      => payload 59 bytes (hdr 5 => total 64)
+  @00A241D0 _DWORD *__thiscall CLogicLayer_Game::sub_A241D0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u8    a6
+      +5    u16   v25
+      +7    u16   v22
+      +9    u16   v21
+      +11   u16   v23
+      +13   u16   v19
+      +15   u16   v20
+      +17   u16   v26
+      +19   u16   v24
+      +21   u8    a2
+      +22   u8    a3
+      +23   u8    a4
+      +24   u8    a5
+      +25   u8    a6
+      +26   f32   *(float *)&a7
+      +30   f32   *(float *)&a9
+      +34   f32   *(float *)&a10
+      +38   f32   *(float *)&a11
+      +42   f32   *(float *)&a12
+      +46   f32   *(float *)&a13
+      +50   f32   *(float *)&a14
+      +54   f32   *(float *)&a15
+      +58   u8    a16
+      => payload 59 bytes (hdr 5 => total 64)
+
+=== OP 1004  (2 site(s))
+  @009943F0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9943F0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v10
+      +5    u16   v9
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      => payload 18 bytes (hdr 5 => total 23)
+  @00A24850 _DWORD *__thiscall CLogicLayer_Game::sub_A24850(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v11
+      +5    u16   v10
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      => payload 18 bytes (hdr 5 => total 23)
+
+=== OP 1007  (2 site(s))
+  @00991450 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991450(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v19
+      +5    u16   v18
+      +7    u16   v17
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a9
+      +24   u32   a10
+      +28   u8    a11
+      +29   u8    a12
+      +30   u8    a13
+      +31   u8    a14
+      +32   u8    a15
+      => payload 33 bytes (hdr 5 => total 38)
+  @00A1BDA0 _DWORD *__thiscall CLogicLayer_Game::sub_A1BDA0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v21
+      +5    u16   v20
+      +7    u16   v19
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a9
+      +24   u32   a10
+      +28   u8    a11
+      +29   u8    a12
+      +30   u8    a13
+      +31   u8    a14
+      +32   u8    a15
+      => payload 33 bytes (hdr 5 => total 38)
+
+=== OP 1008  (2 site(s))
+  @00991AE0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991AE0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u8    a6
+      +5    u8    a17
+      +6    u8    a18
+      +7    u16   v25
+      +9    u16   v22
+      +11   u16   v20
+      +13   u16   v26
+      +15   u16   v24
+      +17   u16   v27
+      +19   u16   v21
+      +21   u16   v23
+      +23   u8    a2
+      +24   u8    a3
+      +25   u8    a4
+      +26   u8    a5
+      +27   u8    a6
+      +28   u8    a17
+      +29   u8    a18
+      +30   f32   *(float *)&a7
+      +34   f32   *(float *)&a9
+      +38   f32   *(float *)&a10
+      +42   f32   *(float *)&a11
+      +46   f32   *(float *)&a12
+      +50   f32   *(float *)&a13
+      +54   f32   *(float *)&a14
+      +58   f32   *(float *)&a15
+      +62   u8    a16
+      => payload 63 bytes (hdr 5 => total 68)
+  @00A1D400 _DWORD *__thiscall CLogicLayer_Game::sub_A1D400(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u8    a6
+      +5    u8    a17
+      +6    u8    a18
+      +7    u16   v26
+      +9    u16   v23
+      +11   u16   v21
+      +13   u16   v27
+      +15   u16   v25
+      +17   u16   v28
+      +19   u16   v22
+      +21   u16   v24
+      +23   u8    a2
+      +24   u8    a3
+      +25   u8    a4
+      +26   u8    a5
+      +27   u8    a6
+      +28   u8    a17
+      +29   u8    a18
+      +30   f32   *(float *)&a7
+      +34   f32   *(float *)&a9
+      +38   f32   *(float *)&a10
+      +42   f32   *(float *)&a11
+      +46   f32   *(float *)&a12
+      +50   f32   *(float *)&a13
+      +54   f32   *(float *)&a14
+      +58   f32   *(float *)&a15
+      +62   u8    a16
+      => payload 63 bytes (hdr 5 => total 68)
+
+=== OP 1009  (2 site(s))
+  @00994570 _DWORD *__thiscall CLogicLayer_GamePractice::sub_994570(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u8    a6
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   u8    a5
+      +13   u8    a6
+      +14   f32   *(float *)&a7
+      +18   f32   *(float *)&a9
+      => payload 22 bytes (hdr 5 => total 27)
+  @00A24B60 _DWORD *__thiscall CLogicLayer_Game::sub_A24B60(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u8    a6
+      +5    u16   v13
+      +7    u16   v12
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   u8    a5
+      +13   u8    a6
+      +14   f32   *(float *)&a7
+      +18   f32   *(float *)&a9
+      => payload 22 bytes (hdr 5 => total 27)
+
+=== OP 1011  (2 site(s))
+  @00991ED0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991ED0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v16
+      +6    u16   v14
+      +8    u16   v13
+      +10   u16   v17
+      +12   u16   v15
+      +14   u8    a2
+      +15   u8    a3
+      +16   u8    a4
+      +17   u8    a5
+      +18   f32   *(float *)&a6
+      +22   f32   *(float *)&a8
+      +26   f32   *(float *)&a9
+      +30   f32   *(float *)&a10
+      +34   f32   *(float *)&a11
+      => payload 38 bytes (hdr 5 => total 43)
+  @00A1E200 _DWORD *__thiscall CLogicLayer_Game::sub_A1E200(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v17
+      +6    u16   v15
+      +8    u16   v14
+      +10   u16   v18
+      +12   u16   v16
+      +14   u8    a2
+      +15   u8    a3
+      +16   u8    a4
+      +17   u8    a5
+      +18   f32   *(float *)&a6
+      +22   f32   *(float *)&a8
+      +26   f32   *(float *)&a9
+      +30   f32   *(float *)&a10
+      +34   f32   *(float *)&a11
+      => payload 38 bytes (hdr 5 => total 43)
+
+=== OP 1012  (2 site(s))
+  @00992870 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992870(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v12
+      +6    u16   v11
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      +20   u8    a9
+      => payload 21 bytes (hdr 5 => total 26)
+  @00A20020 _DWORD *__thiscall CLogicLayer_Game::sub_A20020(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v13
+      +6    u16   v12
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      +20   u8    a9
+      => payload 21 bytes (hdr 5 => total 26)
+
+=== OP 1013  (2 site(s))
+  @009912B0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9912B0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v11
+      +6    u16   v10
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      => payload 20 bytes (hdr 5 => total 25)
+  @00A1B740 _DWORD *__thiscall CLogicLayer_Game::sub_A1B740(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v12
+      +6    u16   v11
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      => payload 20 bytes (hdr 5 => total 25)
+
+=== OP 1015  (2 site(s))
+  @00994730 _DWORD *__thiscall CLogicLayer_GamePractice::sub_994730(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v10
+      +5    u16   v9
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      => payload 18 bytes (hdr 5 => total 23)
+  @00A24EF0 _DWORD *__thiscall CLogicLayer_Game::sub_A24EF0(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v11
+      +5    u16   v10
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      => payload 18 bytes (hdr 5 => total 23)
+
+=== OP 1016  (2 site(s))
+  @00992460 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992460(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v16
+      +6    u16   v15
+      +8    u16   v14
+      +10   u8    a2
+      +11   u8    a3
+      +12   u8    a4
+      +13   u8    a5
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      +26   u32   a10
+      +30   u8    a11
+      +31   u8    a12
+      => payload 32 bytes (hdr 5 => total 37)
+  @00A1ECE0 _DWORD *__thiscall CLogicLayer_Game::sub_A1ECE0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v18
+      +6    u16   v17
+      +8    u16   v16
+      +10   u8    a2
+      +11   u8    a3
+      +12   u8    a4
+      +13   u8    a5
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      +26   u32   a10
+      +30   u8    a11
+      +31   u8    a12
+      => payload 32 bytes (hdr 5 => total 37)
+
+=== OP 1017  (2 site(s))
+  @00992130 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992130(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v21
+      +6    u16   v18
+      +8    u16   v23
+      +10   u16   v24
+      +12   u16   v20
+      +14   u16   v17
+      +16   u16   v22
+      +18   u16   v19
+      +20   u8    a2
+      +21   u8    a3
+      +22   u8    a4
+      +23   u8    a5
+      +24   f32   *(float *)&a6
+      +28   f32   *(float *)&a8
+      +32   f32   a9
+      +36   f32   a10
+      +40   f32   a11
+      +44   f32   a12
+      +48   f32   a13
+      +52   f32   a14
+      +56   u8    a15
+      => payload 57 bytes (hdr 5 => total 62)
+  @00A1E6A0 _DWORD *__thiscall CLogicLayer_Game::sub_A1E6A0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v22
+      +6    u16   v19
+      +8    u16   v24
+      +10   u16   v25
+      +12   u16   v21
+      +14   u16   v18
+      +16   u16   v23
+      +18   u16   v20
+      +20   u8    a2
+      +21   u8    a3
+      +22   u8    a4
+      +23   u8    a5
+      +24   f32   *(float *)&a6
+      +28   f32   *(float *)&a8
+      +32   f32   *(float *)&a9
+      +36   f32   *(float *)&a10
+      +40   f32   *(float *)&a11
+      +44   f32   *(float *)&a12
+      +48   f32   *(float *)&a13
+      +52   f32   *(float *)&a14
+      +56   u8    a15
+      => payload 57 bytes (hdr 5 => total 62)
+
+=== OP 1018  (1 site(s))
+  @00A1F5A0 _DWORD *__thiscall CLogicLayer_Game::sub_A1F5A0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a14
+      +4    u16   v25
+      +6    u16   v24
+      +8    u16   v23
+      +10   u16   v22
+      +12   u16   v21
+      +14   u16   v20
+      +16   u16   v19
+      +18   u16   v18
+      +20   u16   v26
+      +22   u8    a2
+      +23   u8    a3
+      +24   u8    a4
+      +25   u8    a14
+      +26   f32   *(float *)&a5
+      +30   f32   *(float *)&a7
+      +34   f32   *(float *)&a8
+      +38   f32   *(float *)&a9
+      +42   f32   *(float *)&a10
+      +46   f32   *(float *)&a11
+      +50   f32   *(float *)&a12
+      +54   f32   *(float *)&a13
+      +58   f32   *(float *)&a15
+      => payload 62 bytes (hdr 5 => total 67)
+
+=== OP 1019  (2 site(s))
+  @009926B0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9926B0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v11
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      +18   u8    a8
+      +19   u8    a9
+      => payload 20 bytes (hdr 5 => total 25)
+  @00A1FC90 _DWORD *__thiscall CLogicLayer_Game::sub_A1FC90(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      +18   u8    a8
+      +19   u8    a9
+      => payload 20 bytes (hdr 5 => total 25)
+
+=== OP 1020  (2 site(s))
+  @00992A30 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992A30(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      +24   u8    a9
+      => payload 25 bytes (hdr 5 => total 30)
+  @00A203B0 _DWORD *__thiscall CLogicLayer_Game::sub_A203B0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v14
+      +5    u16   v13
+      +7    u16   v12
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      +24   u8    a9
+      => payload 25 bytes (hdr 5 => total 30)
+
+=== OP 1021  (2 site(s))
+  @00992C10 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992C10(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v17
+      +6    u16   v16
+      +8    u16   v15
+      +10   u16   v14
+      +12   u16   v18
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      +26   f32   *(float *)&a11
+      +30   f32   *(float *)&a12
+      => payload 34 bytes (hdr 5 => total 39)
+  @00A20760 void __thiscall CLogicLayer_Game::sub_A20760(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v17
+      +6    u16   v16
+      +8    u16   v15
+      +10   u16   v14
+      +12   u16   v18
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      +26   f32   *(float *)&a11
+      +30   f32   *(float *)&a12
+      => payload 34 bytes (hdr 5 => total 39)
+
+=== OP 1022  (2 site(s))
+  @00992E80 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992E80(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a5
+      +2    u8    a3
+      +3    u8    a4
+      +4    u16   v13
+      +6    u16   v12
+      +8    u16   v11
+      +10   u8    a2
+      +11   u8    a5
+      +12   u8    a3
+      +13   u8    a4
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      => payload 26 bytes (hdr 5 => total 31)
+  @00A20C80 _DWORD *__thiscall CLogicLayer_Game::sub_A20C80(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a5
+      +2    u8    a3
+      +3    u8    a4
+      +4    u16   v14
+      +6    u16   v13
+      +8    u16   v12
+      +10   u8    a2
+      +11   u8    a5
+      +12   u8    a3
+      +13   u8    a4
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      => payload 26 bytes (hdr 5 => total 31)
+
+=== OP 1023  (3 site(s))
+  @00993060 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993060(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v11
+      +7    u16   v10
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+  @00993220 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993220(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v11
+      +7    u16   v10
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+  @00A21030 _DWORD *__thiscall CLogicLayer_Game::sub_A21030(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+
+=== OP 1024  (1 site(s))
+  @00A213A0 _DWORD *__thiscall CLogicLayer_Game::sub_A213A0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+
+=== OP 1025  (2 site(s))
+  @009935A0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9935A0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v11
+      +6    u16   v10
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      => payload 20 bytes (hdr 5 => total 25)
+  @00A21A80 _DWORD *__thiscall CLogicLayer_Game::sub_A21A80(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v12
+      +6    u16   v11
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      => payload 20 bytes (hdr 5 => total 25)
+
+=== OP 1026  (2 site(s))
+  @009938E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9938E0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v11
+      +7    u16   v10
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+  @00A220C0 _DWORD *__thiscall CLogicLayer_Game::sub_A220C0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+
+=== OP 1027  (2 site(s))
+  @00993AA0 _DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v10
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+  @00A225E0 _DWORD *__thiscall CLogicLayer_Game::sub_A225E0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v15
+      +5    u16   v12
+      +7    u16   v13
+      +9    u16   v14
+      +11   u8    a2
+      +12   u8    a3
+      +13   u8    a4
+      +14   f32   *(float *)&a5
+      +18   f32   *(float *)&a7
+      +22   f32   *(float *)&a8
+      +26   f32   *(float *)&a9
+      => payload 30 bytes (hdr 5 => total 35)
+
+=== OP 1028  (2 site(s))
+  @00991160 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991160(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v10
+      +5    u16   v9
+      +7    f32   *(float *)&a5
+      +11   f32   *(float *)&a7
+      => payload 15 bytes (hdr 5 => total 20)
+  @00A1B470 _DWORD *__thiscall CLogicLayer_Game::sub_A1B470(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v11
+      +5    u16   v10
+      +7    f32   *(float *)&a5
+      +11   f32   *(float *)&a7
+      => payload 15 bytes (hdr 5 => total 20)
+
+=== OP 1029  (2 site(s))
+  @009919E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9919E0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u32   a2
+      +4    u32   a3
+      +8    u32   a4
+      +12   f32   a5
+      +16   f32   a6
+      +20   f32   a7
+      => payload 24 bytes (hdr 5 => total 29)
+  @00A1D220 _DWORD *__thiscall CLogicLayer_Game::sub_A1D220(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u32   (int)ExecutingProxy
+      +4    u32   a3
+      +8    u32   a4
+      +12   f32   a5
+      +16   f32   a6
+      +20   f32   a7
+      => payload 24 bytes (hdr 5 => total 29)
+
+=== OP 1030  (2 site(s))
+  @009916E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9916E0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u32   a2
+      +4    u32   a3
+      +8    f32   a4
+      +12   f32   a5
+      +16   f32   a6
+      +20   f32   a7
+      +24   f32   a8
+      +28   f32   a9
+      => payload 32 bytes (hdr 5 => total 37)
+  @00A1C340 _DWORD *__thiscall CLogicLayer_Game::sub_A1C340(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u32   (int)ExecutingProxy
+      +4    u32   a3
+      +8    f32   a4
+      +12   f32   a5
+      +16   f32   a6
+      +20   f32   a7
+      +24   f32   a8
+      +28   f32   a9
+      => payload 32 bytes (hdr 5 => total 37)
+
+=== OP 1031  (2 site(s))
+  @00993C60 _DWORD *__thiscall sub_993C60(_DWORD **this, int a2, int a3, char a4, int a5, int a6, int a7, int a8, char a9)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v11
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      +18   u8    a8
+      +19   u8    a9
+      +20   u32   0
+      => payload 24 bytes (hdr 5 => total 29)
+  @00A23920 _DWORD *__thiscall CLogicLayer_Game::sub_A23920(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    (char)ExecutingProxy
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v14
+      +5    u16   v13
+      +7    u8    (char)ExecutingProxy
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      +18   u8    a8
+      +19   u8    a9
+      +20   u32   v17
+      +24   u32   a10
+      => payload 28 bytes (hdr 5 => total 33)
+
+=== OP 1032  (2 site(s))
+  @00993E70 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993E70(_DWORD **this, char a2, char a3)
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+  @00A23D60 _DWORD *__thiscall CLogicLayer_Game::sub_A23D60(_DWORD **this, int a2, char a3)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 1033  (2 site(s))
+  @00993F20 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993F20(_DWORD **this, char a2, int a3, int a4, int a5, int a6)
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u16   v10
+      +3    u16   v9
+      +5    u16   v8
+      +7    u8    a2
+      +8    f32   *(float *)&a3
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a6
+      => payload 20 bytes (hdr 5 => total 25)
+  @00A23EE0 _DWORD *__thiscall CLogicLayer_Game::sub_A23EE0(_DWORD **this, int a2, int a3, int a4, int a5, int a6)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u16   v11
+      +3    u16   v10
+      +5    u16   v9
+      +7    u8    a2
+      +8    f32   *(float *)&a3
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a6
+      => payload 20 bytes (hdr 5 => total 25)
+
+=== OP 1034  (2 site(s))
+  @00991800 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991800(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      +24   u8    a9
+      => payload 25 bytes (hdr 5 => total 30)
+  @00A1C570 _DWORD *__thiscall CLogicLayer_Game::sub_A1C570(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v14
+      +5    u16   v13
+      +7    u16   v12
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      +24   u8    a9
+      => payload 25 bytes (hdr 5 => total 30)
+
+=== OP 1035  (2 site(s))
+  @00990E30 _DWORD *__thiscall CLogicLayer_GamePractice::sub_990E30(_DWORD **this, char a2, char a3)
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+  @00A1AE70 _DWORD *__thiscall CLogicLayer_Game::sub_A1AE70(_DWORD **this, int a2, char a3)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 1036  (1 site(s))
+  @00A1AAD0 void __thiscall sub_A1AAD0(int this, float a2)
+      +0    u32   *(_DWORD *)i
+      +4    f32   *v3
+      +8    f32   *(float *)(v4 + 4)
+      +12   f32   *(float *)(v5 + 8)
+      +16   f32   *v6
+      +20   f32   *(float *)(v7 + 4)
+      +24   f32   *(float *)(v8 + 8)
+      => payload 28 bytes (hdr 5 => total 33)
+
+=== OP 1037  (1 site(s))
+  @00A2FC90 _BYTE *__thiscall CLogicLayer_Game::sub_A2FC90(int this, int a2, int a3, int a4)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 1038  (1 site(s))
+  @00A1D070 _DWORD *__thiscall sub_A1D070(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)
+      +0    u8    ExecutingProxy
+      +1    u8    a2
+      +2    u8    a3
+      +3    f32   a4
+      +7    f32   a6
+      +11   f32   a7
+      => payload 15 bytes (hdr 5 => total 20)
+
+=== OP 1039  (1 site(s))
+  @00A22430 _DWORD *__thiscall sub_A22430(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)
+      +0    u8    ExecutingProxy
+      +1    u8    a2
+      +2    u8    a3
+      +3    f32   a4
+      +7    f32   a6
+      +11   f32   a7
+      => payload 15 bytes (hdr 5 => total 20)
+
+=== OP 1040  (2 site(s))
+  @009933E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9933E0(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v12
+      +5    u16   v11
+      +7    u16   v10
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+  @00A21710 _DWORD *__thiscall CLogicLayer_Game::sub_A21710(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u16   v11
+      +9    u8    a2
+      +10   u8    a3
+      +11   u8    a4
+      +12   f32   *(float *)&a5
+      +16   f32   *(float *)&a7
+      +20   f32   *(float *)&a8
+      => payload 24 bytes (hdr 5 => total 29)
+
+=== OP 1041  (1 site(s))
+  @00A1BA90 _DWORD *__thiscall CLogicLayer_Game::sub_A1BA90(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v11
+      +5    u16   v10
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      => payload 18 bytes (hdr 5 => total 23)
+
+=== OP 1042  (1 site(s))
+  @00A1DB00 _DWORD *__thiscall CLogicLayer_Game::sub_A1DB00(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    ExecutingProxy
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v14
+      +6    u16   v12
+      +8    u16   v13
+      +10   u8    ExecutingProxy
+      +11   u8    a3
+      +12   u8    a4
+      +13   u8    a5
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      => payload 26 bytes (hdr 5 => total 31)
+
+=== OP 1043  (2 site(s))
+  @00993740 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993740(
+      // virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v11
+      +6    u16   v10
+      +8    u8    a2
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      => payload 20 bytes (hdr 5 => total 25)
+  @00A21DD0 _DWORD *__thiscall CLogicLayer_Game::sub_A21DD0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLa
+      +0    u8    ExecutingProxy
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v12
+      +6    u16   v11
+      +8    u8    ExecutingProxy
+      +9    u8    a3
+      +10   u8    a4
+      +11   u8    a5
+      +12   f32   *(float *)&a6
+      +16   f32   *(float *)&a8
+      => payload 20 bytes (hdr 5 => total 25)
+
+=== OP 1044  (1 site(s))
+  @00A1DEB0 _DWORD *__thiscall CLogicLayer_Game::sub_A1DEB0(
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    ExecutingProxy
+      +1    u8    a3
+      +2    u8    a4
+      +3    u8    a5
+      +4    u16   v14
+      +6    u16   v12
+      +8    u16   v13
+      +10   u8    ExecutingProxy
+      +11   u8    a3
+      +12   u8    a4
+      +13   u8    a5
+      +14   f32   *(float *)&a6
+      +18   f32   *(float *)&a8
+      +22   f32   *(float *)&a9
+      => payload 26 bytes (hdr 5 => total 31)
+
+=== OP 1045  (1 site(s))
+  @00A38DF0 _DWORD *__thiscall CLogicLayer_Game::sub_A38DF0(_DWORD **this, char a2, char a3)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 1046  (1 site(s))
+  @00A38ED0 _DWORD *__thiscall CLogicLayer_Game::sub_A38ED0(_DWORD **this, char a2, char a3)
+      // virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 1047  (1 site(s))
+  @00A40FE0 _DWORD *__thiscall sub_A40FE0(_DWORD **this, char a2, char a3)
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 1060  (1 site(s))
+  @00A1CF10 _DWORD *__thiscall sub_A1CF10(_DWORD **this, int a2, char a3, char a4, float a5)
+      +0    u8    ExecutingProxy
+      +1    u8    a3
+      +2    u8    a4
+      +3    f32   a5
+      => payload 7 bytes (hdr 5 => total 12)
+
+=== OP 1101  (1 site(s))
+  @00A30000 _DWORD *sub_A30000()
+      +0    u32   dword_11B6D08
+      +4    u32   v2
+      +8    blob  dword_11B6CEC
+      +8    u32   dword_11B6CFC
+      +12   u32   dword_11B6C7C
+      +16   u32   dword_11B6D00
+      +20   u32   dword_11B6D04
+      +24   f32   flt_11B6D0C
+      +28   u32   dword_11B6E04
+      +32   u32   v1
+      +36   blob  (void *)dword_11B6D14[3 * i]
+      +36   u32   dword_11B6C80
+      => payload 40 bytes (hdr 5 => total 45)
+
+=== OP 1102  (1 site(s))
+  @00A30250 _DWORD *__thiscall sub_A30250(_DWORD **this, struct Concurrency::details::UMSThreadProxy *ExecutingProxy)
+      +0    u32   (int)ExecutingProxy
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 1103  (1 site(s))
+  @00A2FF60 _DWORD *__thiscall sub_A2FF60(_DWORD **this)
+      +0    u32   dword_11B6CFC
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 1230  (1 site(s))
+  @00A38CA0 _DWORD *__thiscall sub_A38CA0(_DWORD **this, char a2)
+      +0    u8    a2
+      => payload 1 bytes (hdr 5 => total 6)
+
+=== OP 1231  (1 site(s))
+  @00A4CEE0 _DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)
+      +0    u8    v4
+      => payload 1 bytes (hdr 5 => total 6)
+
+=== OP 1240  (1 site(s))
+  @00A39400 _DWORD *__thiscall sub_A39400(_DWORD **this, char a2, char a3, char a4)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      => payload 3 bytes (hdr 5 => total 8)
+
+=== OP 1241  (1 site(s))
+  @00A4D080 _DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)
+      +0    u8    v6
+      +1    u8    v5
+      +2    u8    v4
+      => payload 3 bytes (hdr 5 => total 8)
+
+=== OP 1242  (1 site(s))
+  @00A1F1B0 _DWORD *__thiscall sub_A1F1B0(
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      +3    u16   v13
+      +5    u16   v12
+      +7    u8    a2
+      +8    u8    a3
+      +9    u8    a4
+      +10   f32   *(float *)&a5
+      +14   f32   *(float *)&a7
+      +18   u32   a8
+      +22   u8    a9
+      +23   u8    a10
+      => payload 24 bytes (hdr 5 => total 29)
+
+=== OP 1243  (1 site(s))
+  @00A1F4E0 _DWORD *__thiscall sub_A1F4E0(_DWORD **this, char a2, char a3, char a4)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    a4
+      => payload 3 bytes (hdr 5 => total 8)
+
+=== OP 1244  (2 site(s))
+  @00A15380 _DWORD *__thiscall sub_A15380(_DWORD **this, char a2, char a3)
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+  @00A4C900 _DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 1245  (1 site(s))
+  @00A154C0 _DWORD *__thiscall sub_A154C0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 1300  (2 site(s))
+  @00A1C920 int __thiscall sub_A1C920(_DWORD **this)
+      +0    u8    v9
+      +1    u8    v8
+      +2    u8    **(_BYTE **)(i + 12)
+      +3    u8    v5
+      => payload 4 bytes (hdr 5 => total 9)
+  @00A4D770 void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)
+      +0    u8    v18
+      +1    u8    v20
+      +2    u8    v7
+      +3    u8    v8
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 1301  (1 site(s))
+  @009948B0 _DWORD *__thiscall sub_9948B0(_DWORD **this, char a2)
+      +0    u8    a2
+      => payload 1 bytes (hdr 5 => total 6)
+
+=== OP 1304  (1 site(s))
+  @00A38D40 _DWORD *__thiscall sub_A38D40(_DWORD **this, char a2, char a3)
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 1305  (1 site(s))
+  @00A4CFA0 _DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)
+      +0    u8    v4
+      +1    u8    v6
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 5011  (1 site(s))
+  @00A58CC0 _DWORD *__thiscall sub_A58CC0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 5013  (1 site(s))
+  @00A58D50 _DWORD *__thiscall sub_A58D50(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 5014  (1 site(s))
+  @00A387D0 _DWORD *__thiscall sub_A387D0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 5015  (1 site(s))
+  @00A38860 _DWORD *__thiscall sub_A38860(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6500  (1 site(s))
+  @00A4BC00 _DWORD *__thiscall sub_A4BC00(
+      +0    u32   a2
+      +4    u32   a3
+      +8    f32   a4
+      +12   f32   a5
+      +16   f32   a6
+      +20   f32   a7
+      +24   f32   a8
+      +28   f32   a9
+      +32   f32   a10
+      => payload 36 bytes (hdr 5 => total 41)
+
+=== OP 6501  (1 site(s))
+  @00A4BB00 _DWORD *__thiscall sub_A4BB00(_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8)
+      +0    u32   a2
+      +4    u32   a3
+      +8    f32   a4
+      +12   f32   a5
+      +16   f32   a6
+      +20   u32   a7
+      +24   u8    a8
+      => payload 25 bytes (hdr 5 => total 30)
+
+=== OP 6600  (1 site(s))
+  @00A46110 _DWORD *__thiscall sub_A46110(int this, unsigned int a2)
+      +0    u32   a2
+      +4    u32   v28
+      +8    u32   v29
+      +12   u32   v31
+      => payload 16 bytes (hdr 5 => total 21)
+
+=== OP 6601  (1 site(s))
+  @00A468A0 _DWORD *__thiscall sub_A468A0(int this, unsigned int a2)
+      +0    u32   a2
+      +4    u32   v26
+      +8    u32   v2
+      +12   u32   *i
+      +16   u32   v31
+      +20   u32   v21
+      +24   u32   0
+      +28   u32   v27++
+      +32   u32   v24++
+      +36   u32   *(_DWORD *)(this + 256)
+      +40   u32   v10
+      +44   u32   v9
+      => payload 48 bytes (hdr 5 => total 53)
+
+=== OP 6602  (1 site(s))
+  @00A47220 _DWORD *__thiscall sub_A47220(_DWORD *this)
+      +0    u32   v4
+      +4    u32   v3
+      +8    u32   dword_11B6078
+      +12   f32   v5
+      => payload 16 bytes (hdr 5 => total 21)
+
+=== OP 6603  (1 site(s))
+  @00A47360 _DWORD *__thiscall sub_A47360(int this, char a2, char a3, char a4, char a5)
+      +0    u8    a2
+      +1    u8    v15
+      +2    u8    0
+      +3    u8    v17
+      +4    u8    1
+      +5    u8    v19
+      +6    u8    a4
+      +7    u8    a5
+      => payload 8 bytes (hdr 5 => total 13)
+
+=== OP 6604  (1 site(s))
+  @00A476A0 _DWORD *__thiscall sub_A476A0(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6605  (1 site(s))
+  @00A477E0 _DWORD *__thiscall sub_A477E0(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6606  (1 site(s))
+  @00A479D0 _DWORD *__thiscall sub_A479D0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6607  (1 site(s))
+  @00A47CA0 _DWORD *__thiscall sub_A47CA0(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6608  (1 site(s))
+  @00A47DD0 _DWORD *__thiscall sub_A47DD0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6609  (1 site(s))
+  @00A47F10 _DWORD *__thiscall sub_A47F10(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6610  (1 site(s))
+  @00A47740 _DWORD *__thiscall sub_A47740(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6611  (1 site(s))
+  @00A47180 _DWORD *__thiscall sub_A47180(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6612  (2 site(s))
+  @00A37CD0 _DWORD *__thiscall sub_A37CD0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+  @00A48700 _DWORD *__thiscall sub_A48700(_DWORD **this, int a2)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6613  (1 site(s))
+  @00A37DF0 _DWORD *__thiscall sub_A37DF0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6614  (1 site(s))
+  @00A47A60 _DWORD *__thiscall sub_A47A60(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6615  (1 site(s))
+  @00A47AF0 _DWORD *__thiscall sub_A47AF0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6617  (1 site(s))
+  @00A47920 _DWORD *__thiscall sub_A47920(_DWORD **this, int a2, int a3)
+      +0    u32   a2
+      +4    u32   a3
+      => payload 8 bytes (hdr 5 => total 13)
+
+=== OP 6618  (1 site(s))
+  @00A47C10 _DWORD *__thiscall sub_A47C10(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6619  (2 site(s))
+  @00A37C40 _DWORD *__thiscall sub_A37C40(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+  @00A46070 _DWORD *__thiscall sub_A46070(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6620  (1 site(s))
+  @00981440 _DWORD *__thiscall sub_981440(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6621  (1 site(s))
+  @00981580 _DWORD *__thiscall sub_981580(_DWORD **this, int a2, int a3)
+      +0    u32   *(_DWORD *)(a2 + 4 * i)
+      +4    u32   *(_DWORD *)(a3 + 4 * i)
+      => payload 8 bytes (hdr 5 => total 13)
+
+=== OP 6622  (1 site(s))
+  @00981670 _DWORD *__thiscall sub_981670(int this, int a2)
+      +0    u32   v4
+      +4    u32   a2
+      => payload 8 bytes (hdr 5 => total 13)
+
+=== OP 6623  (1 site(s))
+  @00A388F0 _DWORD *__thiscall sub_A388F0(_DWORD **this, unsigned __int8 a2, int a3)
+      +0    u32   a3
+      +4    u32   a2
+      => payload 8 bytes (hdr 5 => total 13)
+
+=== OP 6625  (2 site(s))
+  @00A37D60 _DWORD *__thiscall sub_A37D60(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+  @00A48660 _DWORD *__thiscall sub_A48660(_DWORD **this, int a2)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6627  (1 site(s))
+  @00A15550 _DWORD *__thiscall sub_A15550(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6628  (1 site(s))
+  @00A155E0 _DWORD *__thiscall sub_A155E0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6629  (2 site(s))
+  @00A4A9B0 void __thiscall sub_A4A9B0(int this, float a2)
+      => payload 0 bytes (hdr 5 => total 5)
+  @00A4CAD0 _DWORD *__thiscall sub_A4CAD0(int this, int a2)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6630  (1 site(s))
+  @00A47B80 _DWORD *__thiscall sub_A47B80(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6631  (1 site(s))
+  @00A47880 _DWORD *__thiscall sub_A47880(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6632  (1 site(s))
+  @009814E0 _DWORD *__thiscall sub_9814E0(_DWORD **this, int a2)
+      +0    u32   a2
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6633  (1 site(s))
+  @009848B0 _DWORD *__thiscall sub_9848B0(_DWORD **this, char a2, char *a3)
+      +0    u8    a2
+      +1    u8    a3[20]
+      +2    blob  a3 + 1
+      +2    u8    a3[24]
+      +3    u8    a3[16]
+      => payload 4 bytes (hdr 5 => total 9)
+
+=== OP 6640  (1 site(s))
+  @00A47D40 _DWORD *__thiscall sub_A47D40(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6660  (1 site(s))
+  @00A15430 _DWORD *__thiscall sub_A15430(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6661  (1 site(s))
+  @00A4C9B0 _DWORD *__thiscall sub_A4C9B0(int this, int a2)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6662  (1 site(s))
+  @00A152F0 _DWORD *__thiscall sub_A152F0(_DWORD **this)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 6702  (1 site(s))
+  @00A37650 _DWORD *__thiscall sub_A37650(int this, char a2, char a3, int a4)
+      +0    u8    a2
+      +1    u8    a3
+      +2    u8    v8
+      +3    u8    v9
+      +4    u32   a4
+      => payload 8 bytes (hdr 5 => total 13)
+
+=== OP 6703  (1 site(s))
+  @00A37780 _DWORD *__thiscall sub_A37780(_DWORD **this, char a2, char a3)
+      +0    u8    a2
+      +1    u8    a3
+      => payload 2 bytes (hdr 5 => total 7)
+
+=== OP 6704  (2 site(s))
+  @00A378D0 char *__thiscall sub_A378D0(int this, int a2)
+      +0    u8    *v6
+      +1    u8    *((_BYTE *)v8 + 20)
+      +2    u8    *((_BYTE *)v8 + 16)
+      +3    u32   v8[172]
+      +7    blob  (char *)v8 + 1
+      => payload 7 bytes (hdr 5 => total 12)
+  @00A37AD0 _DWORD *__thiscall sub_A37AD0(_DWORD **this, int a2)
+      +0    u8    v5
+      +1    u8    *((_BYTE *)v7 + 20)
+      +2    u8    *((_BYTE *)v7 + 16)
+      +3    u32   v7[172]
+      +7    blob  (char *)v7 + 1
+      => payload 7 bytes (hdr 5 => total 12)
+
+=== OP 6705  (1 site(s))
+  @00A37830 _DWORD *__thiscall sub_A37830(_DWORD **this, char a2)
+      +0    u8    a2
+      => payload 1 bytes (hdr 5 => total 6)
+
+=== OP 6708  (1 site(s))
+  @00A15760 void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)
+      // virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)
+      => payload 0 bytes (hdr 5 => total 5)
+
+=== OP 20005  (2 site(s))
+  @00A15760 void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)
+      // virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)
+      +0    u32   TickCount
+      => payload 4 bytes (hdr 5 => total 9)
+  @00A4CDC0 _DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)
+      +0    u32   v6
+      +4    u32   v5
+      => payload 8 bytes (hdr 5 => total 13)

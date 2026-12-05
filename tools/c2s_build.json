@@ -1,0 +1,7387 @@
+[
+ {
+  "op": 6620,
+  "addr": "00981440",
+  "fn": "_DWORD *__thiscall sub_981440(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6632,
+  "addr": "009814E0",
+  "fn": "_DWORD *__thiscall sub_9814E0(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6621,
+  "addr": "00981580",
+  "fn": "_DWORD *__thiscall sub_981580(_DWORD **this, int a2, int a3)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "*(_DWORD *)(a2 + 4 * i)",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "*(_DWORD *)(a3 + 4 * i)",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6622,
+  "addr": "00981670",
+  "fn": "_DWORD *__thiscall sub_981670(int this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v4",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6633,
+  "addr": "009848B0",
+  "fn": "_DWORD *__thiscall sub_9848B0(_DWORD **this, char a2, char *a3)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3[20]",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3[24]",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3[16]",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1035,
+  "addr": "00990E30",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1000,
+  "addr": "00990EE0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1001,
+  "addr": "00990FD0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1028,
+  "addr": "00991160",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v9",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1013,
+  "addr": "009912B0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1007,
+  "addr": "00991450",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a11",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a12",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a13",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a14",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a15",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1030,
+  "addr": "009916E0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1034,
+  "addr": "00991800",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1029,
+  "addr": "009919E0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1008,
+  "addr": "00991AE0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a17",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a18",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v25",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v26",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v27",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a17",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a18",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a14",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a15",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a16",
+    "reader": "sub_C6F8C0"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1011,
+  "addr": "00991ED0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v16",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v15",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1017,
+  "addr": "00992130",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a14",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a15",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1016,
+  "addr": "00992460",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v16",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v15",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a11",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a12",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1019,
+  "addr": "009926B0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a8",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1012,
+  "addr": "00992870",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1020,
+  "addr": "00992A30",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1021,
+  "addr": "00992C10",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v16",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v15",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1022,
+  "addr": "00992E80",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1023,
+  "addr": "00993060",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1023,
+  "addr": "00993220",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1040,
+  "addr": "009933E0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1025,
+  "addr": "009935A0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1043,
+  "addr": "00993740",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1026,
+  "addr": "009938E0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1027,
+  "addr": "00993AA0",
+  "fn": "_DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1031,
+  "addr": "00993C60",
+  "fn": "_DWORD *__thiscall sub_993C60(_DWORD **this, int a2, int a3, char a4, int a5, int a6, int a7, int a8, char a9)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a8",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "0",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1032,
+  "addr": "00993E70",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F8C0"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1033,
+  "addr": "00993F20",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v9",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v8",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a3",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1003,
+  "addr": "009940A0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v25",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a14",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a15",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a16",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1004,
+  "addr": "009943F0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v9",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1009,
+  "addr": "00994570",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1015,
+  "addr": "00994730",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, C",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v9",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1301,
+  "addr": "009948B0",
+  "fn": "_DWORD *__thiscall sub_9948B0(_DWORD **this, char a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6662,
+  "addr": "00A152F0",
+  "fn": "_DWORD *__thiscall sub_A152F0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 1244,
+  "addr": "00A15380",
+  "fn": "_DWORD *__thiscall sub_A15380(_DWORD **this, char a2, char a3)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6660,
+  "addr": "00A15430",
+  "fn": "_DWORD *__thiscall sub_A15430(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 1245,
+  "addr": "00A154C0",
+  "fn": "_DWORD *__thiscall sub_A154C0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 6627,
+  "addr": "00A15550",
+  "fn": "_DWORD *__thiscall sub_A15550(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 6628,
+  "addr": "00A155E0",
+  "fn": "_DWORD *__thiscall sub_A155E0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 20005,
+  "addr": "00A15760",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "TickCount",
+    "reader": "sub_C6F800"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6708,
+  "addr": "00A15760",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)",
+  "fields": [],
+  "send": "sub_A39B30"
+ },
+ {
+  "op": 1036,
+  "addr": "00A1AAD0",
+  "fn": "void __thiscall sub_A1AAD0(int this, float a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "*(_DWORD *)i",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*v3",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)(v4 + 4)",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)(v5 + 8)",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*v6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)(v7 + 4)",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)(v8 + 8)",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1035,
+  "addr": "00A1AE70",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1000,
+  "addr": "00A1AFF0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "(int)ExecutingProxy",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1001,
+  "addr": "00A1B160",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1028,
+  "addr": "00A1B470",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1013,
+  "addr": "00A1B740",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1041,
+  "addr": "00A1BA90",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1007,
+  "addr": "00A1BDA0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a11",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a12",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a13",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a14",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a15",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1030,
+  "addr": "00A1C340",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "(int)ExecutingProxy",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1034,
+  "addr": "00A1C570",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1300,
+  "addr": "00A1C920",
+  "fn": "int __thiscall sub_A1C920(_DWORD **this)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v9",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v8",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "**(_BYTE **)(i + 12)",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v5",
+    "reader": "sub_C6F8C0"
+   }
+  ],
+  "send": "sub_C6F8C0"
+ },
+ {
+  "op": 1060,
+  "addr": "00A1CF10",
+  "fn": "// bad sp value at call has been detected, the output may be wrong!",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1038,
+  "addr": "00A1D070",
+  "fn": "// bad sp value at call has been detected, the output may be wrong!",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1029,
+  "addr": "00A1D220",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "(int)ExecutingProxy",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1008,
+  "addr": "00A1D400",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a17",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a18",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v26",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v27",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v25",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v28",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a17",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a18",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a14",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a15",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a16",
+    "reader": "sub_C6F8C0"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1042,
+  "addr": "00A1DB00",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1044,
+  "addr": "00A1DEB0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1011,
+  "addr": "00A1E200",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v15",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v16",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1017,
+  "addr": "00A1E6A0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v25",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a14",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a15",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1016,
+  "addr": "00A1ECE0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v16",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a11",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a12",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1242,
+  "addr": "00A1F1B0",
+  "fn": "_DWORD *__thiscall sub_A1F1B0(",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a8",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a10",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1243,
+  "addr": "00A1F4E0",
+  "fn": "_DWORD *__thiscall sub_A1F4E0(_DWORD **this, char a2, char a3, char a4)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1018,
+  "addr": "00A1F5A0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a14",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v25",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v26",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a14",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a15",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1019,
+  "addr": "00A1FC90",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a8",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1012,
+  "addr": "00A20020",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1020,
+  "addr": "00A203B0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1021,
+  "addr": "00A20760",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v17",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v16",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v15",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v18",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1022,
+  "addr": "00A20C80",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1023,
+  "addr": "00A21030",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1024,
+  "addr": "00A213A0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1040,
+  "addr": "00A21710",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1025,
+  "addr": "00A21A80",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1043,
+  "addr": "00A21DD0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1026,
+  "addr": "00A220C0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1039,
+  "addr": "00A22430",
+  "fn": "// bad sp value at call has been detected, the output may be wrong!",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1027,
+  "addr": "00A225E0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v15",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1031,
+  "addr": "00A23920",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "(char)ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v14",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "(char)ExecutingProxy",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a8",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a9",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v17",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1032,
+  "addr": "00A23D60",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F8C0"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1033,
+  "addr": "00A23EE0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v9",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a3",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a6",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1003,
+  "addr": "00A241D0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v25",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v22",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v21",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v23",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v19",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v20",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v26",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v24",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a10",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a11",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a12",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a13",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a14",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a15",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a16",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1004,
+  "addr": "00A24850",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1009,
+  "addr": "00A24B60",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v13",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v12",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a9",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1015,
+  "addr": "00A24EF0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v11",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u16",
+    "sz": 2,
+    "arg": "v10",
+    "reader": "sub_C6F5C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "*(float *)&a7",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1037,
+  "addr": "00A2FC90",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 1103,
+  "addr": "00A2FF60",
+  "fn": "_DWORD *__thiscall sub_A2FF60(_DWORD **this)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6CFC",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 1101,
+  "addr": "00A30000",
+  "fn": "_DWORD *sub_A30000()",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6D08",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v2",
+    "reader": "sub_C6F740"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6CFC",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6C7C",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6D00",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6D04",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "flt_11B6D0C",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6E04",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v1",
+    "reader": "sub_C6F740"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6C80",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1102,
+  "addr": "00A30250",
+  "fn": "_DWORD *__thiscall sub_A30250(_DWORD **this, struct Concurrency::details::UMSThreadProxy *ExecutingProxy)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "(int)ExecutingProxy",
+    "reader": "sub_C6F800"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6702,
+  "addr": "00A37650",
+  "fn": "_DWORD *__thiscall sub_A37650(int this, char a2, char a3, int a4)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v8",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v9",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6703,
+  "addr": "00A37780",
+  "fn": "_DWORD *__thiscall sub_A37780(_DWORD **this, char a2, char a3)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6705,
+  "addr": "00A37830",
+  "fn": "_DWORD *__thiscall sub_A37830(_DWORD **this, char a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6704,
+  "addr": "00A378D0",
+  "fn": "char *__thiscall sub_A378D0(int this, int a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "*v6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "*((_BYTE *)v8 + 20)",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "*((_BYTE *)v8 + 16)",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v8[172]",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6704,
+  "addr": "00A37AD0",
+  "fn": "// bad sp value at call has been detected, the output may be wrong!",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "*((_BYTE *)v7 + 20)",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "*((_BYTE *)v7 + 16)",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v7[172]",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6619,
+  "addr": "00A37C40",
+  "fn": "_DWORD *__thiscall sub_A37C40(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 6612,
+  "addr": "00A37CD0",
+  "fn": "_DWORD *__thiscall sub_A37CD0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 6625,
+  "addr": "00A37D60",
+  "fn": "_DWORD *__thiscall sub_A37D60(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 6613,
+  "addr": "00A37DF0",
+  "fn": "_DWORD *__thiscall sub_A37DF0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 5014,
+  "addr": "00A387D0",
+  "fn": "_DWORD *__thiscall sub_A387D0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 5015,
+  "addr": "00A38860",
+  "fn": "_DWORD *__thiscall sub_A38860(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A1A8D0"
+ },
+ {
+  "op": 6623,
+  "addr": "00A388F0",
+  "fn": "_DWORD *__thiscall sub_A388F0(_DWORD **this, unsigned __int8 a2, int a3)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1230,
+  "addr": "00A38CA0",
+  "fn": "_DWORD *__thiscall sub_A38CA0(_DWORD **this, char a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1304,
+  "addr": "00A38D40",
+  "fn": "_DWORD *__thiscall sub_A38D40(_DWORD **this, char a2, char a3)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1045,
+  "addr": "00A38DF0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1046,
+  "addr": "00A38ED0",
+  "fn": "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Gam",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1240,
+  "addr": "00A39400",
+  "fn": "_DWORD *__thiscall sub_A39400(_DWORD **this, char a2, char a3, char a4)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1047,
+  "addr": "00A40FE0",
+  "fn": "_DWORD *__thiscall sub_A40FE0(_DWORD **this, char a2, char a3)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a3",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6619,
+  "addr": "00A46070",
+  "fn": "_DWORD *__thiscall sub_A46070(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6600,
+  "addr": "00A46110",
+  "fn": "_DWORD *__thiscall sub_A46110(int this, unsigned int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v28",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v29",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v31",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6601,
+  "addr": "00A468A0",
+  "fn": "_DWORD *__thiscall sub_A468A0(int this, unsigned int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v26",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v2",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "*i",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v31",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v21",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "0",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v27++",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v24++",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "*(_DWORD *)(this + 256)",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v10",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v9",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6611,
+  "addr": "00A47180",
+  "fn": "_DWORD *__thiscall sub_A47180(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6602,
+  "addr": "00A47220",
+  "fn": "_DWORD *__thiscall sub_A47220(_DWORD *this)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v4",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v3",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "dword_11B6078",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "v5",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6603,
+  "addr": "00A47360",
+  "fn": "_DWORD *__thiscall sub_A47360(int this, char a2, char a3, char a4, char a5)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a2",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v15",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "0",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v17",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "1",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v19",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a5",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 6604,
+  "addr": "00A476A0",
+  "fn": "_DWORD *__thiscall sub_A476A0(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6610,
+  "addr": "00A47740",
+  "fn": "_DWORD *__thiscall sub_A47740(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6605,
+  "addr": "00A477E0",
+  "fn": "_DWORD *__thiscall sub_A477E0(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6631,
+  "addr": "00A47880",
+  "fn": "_DWORD *__thiscall sub_A47880(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6617,
+  "addr": "00A47920",
+  "fn": "_DWORD *__thiscall sub_A47920(_DWORD **this, int a2, int a3)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6606,
+  "addr": "00A479D0",
+  "fn": "_DWORD *__thiscall sub_A479D0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6614,
+  "addr": "00A47A60",
+  "fn": "_DWORD *__thiscall sub_A47A60(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6615,
+  "addr": "00A47AF0",
+  "fn": "_DWORD *__thiscall sub_A47AF0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6630,
+  "addr": "00A47B80",
+  "fn": "_DWORD *__thiscall sub_A47B80(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6618,
+  "addr": "00A47C10",
+  "fn": "_DWORD *__thiscall sub_A47C10(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6607,
+  "addr": "00A47CA0",
+  "fn": "_DWORD *__thiscall sub_A47CA0(_DWORD **this, int a2)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F780"
+   }
+  ],
+  "send": "sub_C6F780"
+ },
+ {
+  "op": 6640,
+  "addr": "00A47D40",
+  "fn": "_DWORD *__thiscall sub_A47D40(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6608,
+  "addr": "00A47DD0",
+  "fn": "_DWORD *__thiscall sub_A47DD0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6609,
+  "addr": "00A47F10",
+  "fn": "_DWORD *__thiscall sub_A47F10(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6625,
+  "addr": "00A48660",
+  "fn": "_DWORD *__thiscall sub_A48660(_DWORD **this, int a2)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6612,
+  "addr": "00A48700",
+  "fn": "_DWORD *__thiscall sub_A48700(_DWORD **this, int a2)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6629,
+  "addr": "00A4A9B0",
+  "fn": "void __thiscall sub_A4A9B0(int this, float a2)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6501,
+  "addr": "00A4BB00",
+  "fn": "_DWORD *__thiscall sub_A4BB00(_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "a8",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 6500,
+  "addr": "00A4BC00",
+  "fn": "_DWORD *__thiscall sub_A4BC00(",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a2",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "a3",
+    "reader": "sub_C6F780"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a4",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a5",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a6",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a7",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a8",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a9",
+    "reader": "sub_C6F880"
+   },
+   {
+    "t": "f32",
+    "sz": 4,
+    "arg": "a10",
+    "reader": "sub_C6F880"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1244,
+  "addr": "00A4C900",
+  "fn": "_DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)",
+  "fields": [],
+  "send": null
+ },
+ {
+  "op": 6661,
+  "addr": "00A4C9B0",
+  "fn": "_DWORD *__thiscall sub_A4C9B0(int this, int a2)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 6629,
+  "addr": "00A4CAD0",
+  "fn": "_DWORD *__thiscall sub_A4CAD0(int this, int a2)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 20005,
+  "addr": "00A4CDC0",
+  "fn": "_DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)",
+  "fields": [
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v6",
+    "reader": "sub_C6F800"
+   },
+   {
+    "t": "u32",
+    "sz": 4,
+    "arg": "v5",
+    "reader": "sub_C6F800"
+   }
+  ],
+  "send": "sub_C6F800"
+ },
+ {
+  "op": 1231,
+  "addr": "00A4CEE0",
+  "fn": "_DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v4",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1305,
+  "addr": "00A4CFA0",
+  "fn": "_DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v4",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v6",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1241,
+  "addr": "00A4D080",
+  "fn": "_DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v6",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v5",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v4",
+    "reader": "sub_C6F680"
+   }
+  ],
+  "send": "sub_C6F680"
+ },
+ {
+  "op": 1300,
+  "addr": "00A4D770",
+  "fn": "void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)",
+  "fields": [
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v18",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v20",
+    "reader": "sub_C6F680"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v7",
+    "reader": "sub_C6F8C0"
+   },
+   {
+    "t": "u8",
+    "sz": 1,
+    "arg": "v8",
+    "reader": "sub_C6F8C0"
+   }
+  ],
+  "send": "sub_C6F8C0"
+ },
+ {
+  "op": 5011,
+  "addr": "00A58CC0",
+  "fn": "_DWORD *__thiscall sub_A58CC0(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ },
+ {
+  "op": 5013,
+  "addr": "00A58D50",
+  "fn": "_DWORD *__thiscall sub_A58D50(_DWORD **this)",
+  "fields": [],
+  "send": "sub_A57890"
+ }
+]

@@ -1,0 +1,888 @@
+[
+ {
+  "op": 6620,
+  "addr": "00981440",
+  "fn": "_DWORD *__thiscall sub_981440(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6632,
+  "addr": "009814E0",
+  "fn": "_DWORD *__thiscall sub_9814E0(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6621,
+  "addr": "00981580",
+  "fn": "_DWORD *__thiscall sub_981580(_DWORD **this, int a2, int a3)",
+  "strs": []
+ },
+ {
+  "op": 6622,
+  "addr": "00981670",
+  "fn": "_DWORD *__thiscall sub_981670(int this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6633,
+  "addr": "009848B0",
+  "fn": "_DWORD *__thiscall sub_9848B0(_DWORD **this, char a2, char *a3)",
+  "strs": []
+ },
+ {
+  "op": 1035,
+  "addr": "00990E30",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990E30(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1000,
+  "addr": "00990EE0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990EE0(_DWORD **this, int a2, float a3, float a4, float a5, i",
+  "strs": []
+ },
+ {
+  "op": 1001,
+  "addr": "00990FD0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990FD0(",
+  "strs": []
+ },
+ {
+  "op": 1028,
+  "addr": "00991160",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991160(",
+  "strs": []
+ },
+ {
+  "op": 1013,
+  "addr": "009912B0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9912B0(",
+  "strs": []
+ },
+ {
+  "op": 1007,
+  "addr": "00991450",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991450(",
+  "strs": []
+ },
+ {
+  "op": 1030,
+  "addr": "009916E0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9916E0(",
+  "strs": []
+ },
+ {
+  "op": 1034,
+  "addr": "00991800",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991800(",
+  "strs": []
+ },
+ {
+  "op": 1029,
+  "addr": "009919E0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9919E0(",
+  "strs": []
+ },
+ {
+  "op": 1008,
+  "addr": "00991AE0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991AE0(",
+  "strs": []
+ },
+ {
+  "op": 1011,
+  "addr": "00991ED0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991ED0(",
+  "strs": []
+ },
+ {
+  "op": 1017,
+  "addr": "00992130",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992130(",
+  "strs": []
+ },
+ {
+  "op": 1016,
+  "addr": "00992460",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992460(",
+  "strs": []
+ },
+ {
+  "op": 1019,
+  "addr": "009926B0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9926B0(",
+  "strs": []
+ },
+ {
+  "op": 1012,
+  "addr": "00992870",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992870(",
+  "strs": []
+ },
+ {
+  "op": 1020,
+  "addr": "00992A30",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992A30(",
+  "strs": []
+ },
+ {
+  "op": 1021,
+  "addr": "00992C10",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992C10(",
+  "strs": []
+ },
+ {
+  "op": 1022,
+  "addr": "00992E80",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992E80(",
+  "strs": []
+ },
+ {
+  "op": 1023,
+  "addr": "00993060",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993060(",
+  "strs": []
+ },
+ {
+  "op": 1023,
+  "addr": "00993220",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993220(",
+  "strs": []
+ },
+ {
+  "op": 1040,
+  "addr": "009933E0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9933E0(",
+  "strs": []
+ },
+ {
+  "op": 1025,
+  "addr": "009935A0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9935A0(",
+  "strs": []
+ },
+ {
+  "op": 1043,
+  "addr": "00993740",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993740(",
+  "strs": []
+ },
+ {
+  "op": 1026,
+  "addr": "009938E0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9938E0(",
+  "strs": []
+ },
+ {
+  "op": 1027,
+  "addr": "00993AA0",
+  "fn": "_DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)",
+  "strs": []
+ },
+ {
+  "op": 1031,
+  "addr": "00993C60",
+  "fn": "_DWORD *__thiscall sub_993C60(_DWORD **this, int a2, int a3, char a4, int a5, int a6, int a7, int a8, char a9)",
+  "strs": []
+ },
+ {
+  "op": 1032,
+  "addr": "00993E70",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993E70(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1033,
+  "addr": "00993F20",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993F20(_DWORD **this, char a2, int a3, int a4, int a5, int a6",
+  "strs": []
+ },
+ {
+  "op": 1003,
+  "addr": "009940A0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9940A0(",
+  "strs": []
+ },
+ {
+  "op": 1004,
+  "addr": "009943F0",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9943F0(",
+  "strs": []
+ },
+ {
+  "op": 1009,
+  "addr": "00994570",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_994570(",
+  "strs": []
+ },
+ {
+  "op": 1015,
+  "addr": "00994730",
+  "fn": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_994730(",
+  "strs": []
+ },
+ {
+  "op": 1301,
+  "addr": "009948B0",
+  "fn": "_DWORD *__thiscall sub_9948B0(_DWORD **this, char a2)",
+  "strs": []
+ },
+ {
+  "op": 6662,
+  "addr": "00A152F0",
+  "fn": "_DWORD *__thiscall sub_A152F0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 1244,
+  "addr": "00A15380",
+  "fn": "_DWORD *__thiscall sub_A15380(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 6660,
+  "addr": "00A15430",
+  "fn": "_DWORD *__thiscall sub_A15430(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 1245,
+  "addr": "00A154C0",
+  "fn": "_DWORD *__thiscall sub_A154C0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6627,
+  "addr": "00A15550",
+  "fn": "_DWORD *__thiscall sub_A15550(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6628,
+  "addr": "00A155E0",
+  "fn": "_DWORD *__thiscall sub_A155E0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 20005,
+  "addr": "00A15760",
+  "fn": "void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)",
+  "strs": [
+   "USEBALL",
+   "LOSEBALL",
+   "USEBALL_PASS",
+   "USEBALL_SHOOT"
+  ]
+ },
+ {
+  "op": 6708,
+  "addr": "00A15760",
+  "fn": "void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)",
+  "strs": [
+   "USEBALL",
+   "LOSEBALL",
+   "USEBALL_PASS",
+   "USEBALL_SHOOT"
+  ]
+ },
+ {
+  "op": 1036,
+  "addr": "00A1AAD0",
+  "fn": "void __thiscall sub_A1AAD0(int this, float a2)",
+  "strs": []
+ },
+ {
+  "op": 1035,
+  "addr": "00A1AE70",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1AE70(_DWORD **this, int a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1000,
+  "addr": "00A1AFF0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1AFF0(",
+  "strs": []
+ },
+ {
+  "op": 1001,
+  "addr": "00A1B160",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B160(",
+  "strs": []
+ },
+ {
+  "op": 1028,
+  "addr": "00A1B470",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B470(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a",
+  "strs": []
+ },
+ {
+  "op": 1013,
+  "addr": "00A1B740",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B740(",
+  "strs": []
+ },
+ {
+  "op": 1041,
+  "addr": "00A1BA90",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1BA90(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a",
+  "strs": []
+ },
+ {
+  "op": 1007,
+  "addr": "00A1BDA0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1BDA0(",
+  "strs": []
+ },
+ {
+  "op": 1030,
+  "addr": "00A1C340",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1C340(",
+  "strs": []
+ },
+ {
+  "op": 1034,
+  "addr": "00A1C570",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1C570(",
+  "strs": []
+ },
+ {
+  "op": 1300,
+  "addr": "00A1C920",
+  "fn": "int __thiscall sub_A1C920(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 1060,
+  "addr": "00A1CF10",
+  "fn": "_DWORD *__thiscall sub_A1CF10(_DWORD **this, int a2, char a3, char a4, float a5)",
+  "strs": []
+ },
+ {
+  "op": 1038,
+  "addr": "00A1D070",
+  "fn": "_DWORD *__thiscall sub_A1D070(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)",
+  "strs": []
+ },
+ {
+  "op": 1029,
+  "addr": "00A1D220",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1D220(",
+  "strs": []
+ },
+ {
+  "op": 1008,
+  "addr": "00A1D400",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1D400(",
+  "strs": []
+ },
+ {
+  "op": 1042,
+  "addr": "00A1DB00",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1DB00(",
+  "strs": []
+ },
+ {
+  "op": 1044,
+  "addr": "00A1DEB0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1DEB0(",
+  "strs": []
+ },
+ {
+  "op": 1011,
+  "addr": "00A1E200",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1E200(",
+  "strs": []
+ },
+ {
+  "op": 1017,
+  "addr": "00A1E6A0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1E6A0(",
+  "strs": []
+ },
+ {
+  "op": 1016,
+  "addr": "00A1ECE0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1ECE0(",
+  "strs": []
+ },
+ {
+  "op": 1242,
+  "addr": "00A1F1B0",
+  "fn": "_DWORD *__thiscall sub_A1F1B0(",
+  "strs": []
+ },
+ {
+  "op": 1243,
+  "addr": "00A1F4E0",
+  "fn": "_DWORD *__thiscall sub_A1F4E0(_DWORD **this, char a2, char a3, char a4)",
+  "strs": []
+ },
+ {
+  "op": 1018,
+  "addr": "00A1F5A0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1F5A0(",
+  "strs": []
+ },
+ {
+  "op": 1019,
+  "addr": "00A1FC90",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A1FC90(",
+  "strs": []
+ },
+ {
+  "op": 1012,
+  "addr": "00A20020",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A20020(",
+  "strs": []
+ },
+ {
+  "op": 1020,
+  "addr": "00A203B0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A203B0(",
+  "strs": []
+ },
+ {
+  "op": 1021,
+  "addr": "00A20760",
+  "fn": "void __thiscall CLogicLayer_Game::sub_A20760(",
+  "strs": []
+ },
+ {
+  "op": 1022,
+  "addr": "00A20C80",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A20C80(",
+  "strs": []
+ },
+ {
+  "op": 1023,
+  "addr": "00A21030",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A21030(",
+  "strs": []
+ },
+ {
+  "op": 1024,
+  "addr": "00A213A0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A213A0(",
+  "strs": []
+ },
+ {
+  "op": 1040,
+  "addr": "00A21710",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A21710(",
+  "strs": []
+ },
+ {
+  "op": 1025,
+  "addr": "00A21A80",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A21A80(",
+  "strs": []
+ },
+ {
+  "op": 1043,
+  "addr": "00A21DD0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A21DD0(",
+  "strs": []
+ },
+ {
+  "op": 1026,
+  "addr": "00A220C0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A220C0(",
+  "strs": []
+ },
+ {
+  "op": 1039,
+  "addr": "00A22430",
+  "fn": "_DWORD *__thiscall sub_A22430(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)",
+  "strs": []
+ },
+ {
+  "op": 1027,
+  "addr": "00A225E0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A225E0(",
+  "strs": []
+ },
+ {
+  "op": 1031,
+  "addr": "00A23920",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A23920(",
+  "strs": []
+ },
+ {
+  "op": 1032,
+  "addr": "00A23D60",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A23D60(_DWORD **this, int a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1033,
+  "addr": "00A23EE0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A23EE0(_DWORD **this, int a2, int a3, int a4, int a5, int a6)",
+  "strs": []
+ },
+ {
+  "op": 1003,
+  "addr": "00A241D0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A241D0(",
+  "strs": []
+ },
+ {
+  "op": 1004,
+  "addr": "00A24850",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A24850(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a",
+  "strs": []
+ },
+ {
+  "op": 1009,
+  "addr": "00A24B60",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A24B60(",
+  "strs": []
+ },
+ {
+  "op": 1015,
+  "addr": "00A24EF0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A24EF0(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a",
+  "strs": []
+ },
+ {
+  "op": 1037,
+  "addr": "00A2FC90",
+  "fn": "_BYTE *__thiscall CLogicLayer_Game::sub_A2FC90(int this, int a2, int a3, int a4)",
+  "strs": []
+ },
+ {
+  "op": 1103,
+  "addr": "00A2FF60",
+  "fn": "_DWORD *__thiscall sub_A2FF60(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 1101,
+  "addr": "00A30000",
+  "fn": "_DWORD *sub_A30000()",
+  "strs": []
+ },
+ {
+  "op": 1102,
+  "addr": "00A30250",
+  "fn": "_DWORD *__thiscall sub_A30250(_DWORD **this, struct Concurrency::details::UMSThreadProxy *ExecutingProxy)",
+  "strs": []
+ },
+ {
+  "op": 6702,
+  "addr": "00A37650",
+  "fn": "_DWORD *__thiscall sub_A37650(int this, char a2, char a3, int a4)",
+  "strs": []
+ },
+ {
+  "op": 6703,
+  "addr": "00A37780",
+  "fn": "_DWORD *__thiscall sub_A37780(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 6705,
+  "addr": "00A37830",
+  "fn": "_DWORD *__thiscall sub_A37830(_DWORD **this, char a2)",
+  "strs": []
+ },
+ {
+  "op": 6704,
+  "addr": "00A378D0",
+  "fn": "char *__thiscall sub_A378D0(int this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6704,
+  "addr": "00A37AD0",
+  "fn": "_DWORD *__thiscall sub_A37AD0(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6619,
+  "addr": "00A37C40",
+  "fn": "_DWORD *__thiscall sub_A37C40(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6612,
+  "addr": "00A37CD0",
+  "fn": "_DWORD *__thiscall sub_A37CD0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6625,
+  "addr": "00A37D60",
+  "fn": "_DWORD *__thiscall sub_A37D60(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6613,
+  "addr": "00A37DF0",
+  "fn": "_DWORD *__thiscall sub_A37DF0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 5014,
+  "addr": "00A387D0",
+  "fn": "_DWORD *__thiscall sub_A387D0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 5015,
+  "addr": "00A38860",
+  "fn": "_DWORD *__thiscall sub_A38860(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6623,
+  "addr": "00A388F0",
+  "fn": "_DWORD *__thiscall sub_A388F0(_DWORD **this, unsigned __int8 a2, int a3)",
+  "strs": []
+ },
+ {
+  "op": 1230,
+  "addr": "00A38CA0",
+  "fn": "_DWORD *__thiscall sub_A38CA0(_DWORD **this, char a2)",
+  "strs": []
+ },
+ {
+  "op": 1304,
+  "addr": "00A38D40",
+  "fn": "_DWORD *__thiscall sub_A38D40(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1045,
+  "addr": "00A38DF0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A38DF0(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1046,
+  "addr": "00A38ED0",
+  "fn": "_DWORD *__thiscall CLogicLayer_Game::sub_A38ED0(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 1240,
+  "addr": "00A39400",
+  "fn": "_DWORD *__thiscall sub_A39400(_DWORD **this, char a2, char a3, char a4)",
+  "strs": []
+ },
+ {
+  "op": 1047,
+  "addr": "00A40FE0",
+  "fn": "_DWORD *__thiscall sub_A40FE0(_DWORD **this, char a2, char a3)",
+  "strs": []
+ },
+ {
+  "op": 6619,
+  "addr": "00A46070",
+  "fn": "_DWORD *__thiscall sub_A46070(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6600,
+  "addr": "00A46110",
+  "fn": "_DWORD *__thiscall sub_A46110(int this, unsigned int a2)",
+  "strs": []
+ },
+ {
+  "op": 6601,
+  "addr": "00A468A0",
+  "fn": "_DWORD *__thiscall sub_A468A0(int this, unsigned int a2)",
+  "strs": []
+ },
+ {
+  "op": 6611,
+  "addr": "00A47180",
+  "fn": "_DWORD *__thiscall sub_A47180(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6602,
+  "addr": "00A47220",
+  "fn": "_DWORD *__thiscall sub_A47220(_DWORD *this)",
+  "strs": []
+ },
+ {
+  "op": 6603,
+  "addr": "00A47360",
+  "fn": "_DWORD *__thiscall sub_A47360(int this, char a2, char a3, char a4, char a5)",
+  "strs": []
+ },
+ {
+  "op": 6604,
+  "addr": "00A476A0",
+  "fn": "_DWORD *__thiscall sub_A476A0(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6610,
+  "addr": "00A47740",
+  "fn": "_DWORD *__thiscall sub_A47740(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6605,
+  "addr": "00A477E0",
+  "fn": "_DWORD *__thiscall sub_A477E0(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6631,
+  "addr": "00A47880",
+  "fn": "_DWORD *__thiscall sub_A47880(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6617,
+  "addr": "00A47920",
+  "fn": "_DWORD *__thiscall sub_A47920(_DWORD **this, int a2, int a3)",
+  "strs": []
+ },
+ {
+  "op": 6606,
+  "addr": "00A479D0",
+  "fn": "_DWORD *__thiscall sub_A479D0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6614,
+  "addr": "00A47A60",
+  "fn": "_DWORD *__thiscall sub_A47A60(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6615,
+  "addr": "00A47AF0",
+  "fn": "_DWORD *__thiscall sub_A47AF0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6630,
+  "addr": "00A47B80",
+  "fn": "_DWORD *__thiscall sub_A47B80(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6618,
+  "addr": "00A47C10",
+  "fn": "_DWORD *__thiscall sub_A47C10(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6607,
+  "addr": "00A47CA0",
+  "fn": "_DWORD *__thiscall sub_A47CA0(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6640,
+  "addr": "00A47D40",
+  "fn": "_DWORD *__thiscall sub_A47D40(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6608,
+  "addr": "00A47DD0",
+  "fn": "_DWORD *__thiscall sub_A47DD0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6609,
+  "addr": "00A47F10",
+  "fn": "_DWORD *__thiscall sub_A47F10(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 6625,
+  "addr": "00A48660",
+  "fn": "_DWORD *__thiscall sub_A48660(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6612,
+  "addr": "00A48700",
+  "fn": "_DWORD *__thiscall sub_A48700(_DWORD **this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6629,
+  "addr": "00A4A9B0",
+  "fn": "void __thiscall sub_A4A9B0(int this, float a2)",
+  "strs": []
+ },
+ {
+  "op": 6501,
+  "addr": "00A4BB00",
+  "fn": "_DWORD *__thiscall sub_A4BB00(_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8)",
+  "strs": []
+ },
+ {
+  "op": 6500,
+  "addr": "00A4BC00",
+  "fn": "_DWORD *__thiscall sub_A4BC00(",
+  "strs": []
+ },
+ {
+  "op": 1244,
+  "addr": "00A4C900",
+  "fn": "_DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)",
+  "strs": []
+ },
+ {
+  "op": 6661,
+  "addr": "00A4C9B0",
+  "fn": "_DWORD *__thiscall sub_A4C9B0(int this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 6629,
+  "addr": "00A4CAD0",
+  "fn": "_DWORD *__thiscall sub_A4CAD0(int this, int a2)",
+  "strs": []
+ },
+ {
+  "op": 20005,
+  "addr": "00A4CDC0",
+  "fn": "_DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)",
+  "strs": []
+ },
+ {
+  "op": 1231,
+  "addr": "00A4CEE0",
+  "fn": "_DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)",
+  "strs": []
+ },
+ {
+  "op": 1305,
+  "addr": "00A4CFA0",
+  "fn": "_DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)",
+  "strs": []
+ },
+ {
+  "op": 1241,
+  "addr": "00A4D080",
+  "fn": "_DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)",
+  "strs": []
+ },
+ {
+  "op": 1300,
+  "addr": "00A4D770",
+  "fn": "void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)",
+  "strs": []
+ },
+ {
+  "op": 5011,
+  "addr": "00A58CC0",
+  "fn": "_DWORD *__thiscall sub_A58CC0(_DWORD **this)",
+  "strs": []
+ },
+ {
+  "op": 5013,
+  "addr": "00A58D50",
+  "fn": "_DWORD *__thiscall sub_A58D50(_DWORD **this)",
+  "strs": []
+ }
+]

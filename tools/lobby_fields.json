@@ -1,0 +1,860 @@
+{
+ "1024": {
+  "addr": "00A71AC0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A71AC0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_NET_003",
+   "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+   "%s : LogicLayer Process_UserCertResult2 TCPClientDisconnected!"
+  ]
+ },
+ "5002": {
+  "addr": "00A68840",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A68840(_DWORD **this, int a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "5552": {
+  "addr": "00A68700",
+  "var": "a3",
+  "fn": "int __thiscall sub_A68700(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "5562": {
+  "addr": "00A687F0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A687F0(_DWORD **this, int a2, int *a3, unsigned __int16 a4)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6007": {
+  "addr": "00A6C920",
+  "var": "a3",
+  "fn": "char __thiscall sub_A6C920(_DWORD **this, int *a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6009": {
+  "addr": "00A72440",
+  "var": "a3",
+  "fn": "char *__thiscall sub_A72440(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_LEAGUE_012",
+   "T_MSG_LEAGUE_020",
+   "T_MSG_LEAGUE_019",
+   "T_MSG_LEAGUE_018",
+   "T_MSG_LEAGUE_017",
+   "T_MSG_LEAGUE_016",
+   "T_MSG_LEAGUE_015",
+   "T_MSG_CLUB_041"
+  ]
+ },
+ "6039": {
+  "addr": "00A6C560",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6C560(_DWORD **this, _BYTE *a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_007"
+  ]
+ },
+ "6077": {
+  "addr": "00A65CA0",
+  "var": "a3",
+  "fn": "void *__thiscall sub_A65CA0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6082": {
+  "addr": "00A72F90",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A72F90(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_NET_009",
+   "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+   "%s : Process_EnterChannel TCPClientDisconnected!"
+  ]
+ },
+ "6122": {
+  "addr": "00A71A60",
+  "var": "a3",
+  "fn": "int __thiscall sub_A71A60(_DWORD **this, int a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6140": {
+  "addr": "00A65D30",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A65D30(void *this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2514",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2535",
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2629"
+  ]
+ },
+ "6301": {
+  "addr": "00A73C50",
+  "var": "a3",
+  "fn": "char __thiscall sub_A73C50(_DWORD **this, _BYTE *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6302": {
+  "addr": "00A73E00",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A73E00(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6311": {
+  "addr": "00A65C40",
+  "var": "a3",
+  "fn": "int __thiscall sub_A65C40(_DWORD **this, int a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6331": {
+  "addr": "00A66810",
+  "var": "a3",
+  "fn": "int __thiscall sub_A66810(_DWORD **this, char *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_002",
+   "T_MSG_FRIEND_024",
+   "T_MSG_FRIEND_035",
+   "T_MSG_FRIEND_004"
+  ]
+ },
+ "6336": {
+  "addr": "00A665F0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A665F0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_005"
+  ]
+ },
+ "6340": {
+  "addr": "00A665A0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A665A0(_DWORD **this, int a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "6344": {
+  "addr": "00A672D0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A672D0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_028"
+  ]
+ },
+ "6346": {
+  "addr": "00A679D0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A679D0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_030"
+  ]
+ },
+ "6348": {
+  "addr": "00A670C0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A670C0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_032"
+  ]
+ },
+ "6350": {
+  "addr": "00A677C0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A677C0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_FRIEND_034"
+  ]
+ },
+ "6381": {
+  "addr": "00A67EC0",
+  "var": "a3",
+  "fn": "void __thiscall sub_A67EC0(_DWORD **this, int a2, _WORD *a3, int a4)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_HS_030"
+  ]
+ },
+ "6383": {
+  "addr": "00A68290",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A68290(_DWORD **this, int a2, int a3, int a4)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_HS_023",
+   "T_MSG_HS_024",
+   "T_MSG_HS_025",
+   "T_MSG_HS_036"
+  ]
+ },
+ "6390": {
+  "addr": "00A68380",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A68380(_BYTE *this, int a2, int a3, int a4)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_HS_023",
+   "T_MSG_HS_024",
+   "T_MSG_HS_026",
+   "T_MSG_HS_025"
+  ]
+ },
+ "6392": {
+  "addr": "00A685E0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A685E0(_BYTE *this, int a2, int a3, int a4)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_HS_013"
+  ]
+ },
+ "7420": {
+  "addr": "00A6C3C0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6C3C0(_DWORD **this, int a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "7422": {
+  "addr": "00A6C490",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6C490(_DWORD **this, int a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "8072": {
+  "addr": "00A74120",
+  "var": "a3",
+  "fn": "char *__thiscall sub_A74120(_DWORD **this, __int128 *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "8304": {
+  "addr": "00A73FE0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A73FE0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9101": {
+  "addr": "00A65B80",
+  "var": "a3",
+  "fn": "void __thiscall sub_A65B80(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9111": {
+  "addr": "00A6A040",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A6A040(void *this, char *a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "szGameID: %s\\n",
+   "iMiniGameAvatarState: %d\\n",
+   "iTeamIDNumber: %d\\n",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3606",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3840",
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3849"
+  ]
+ },
+ "9120": {
+  "addr": "00A69E60",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A69E60(int this, char *a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9132": {
+  "addr": "00A6C9E0",
+  "var": "a3",
+  "fn": "void __thiscall sub_A6C9E0(_DWORD **this, char *a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9135": {
+  "addr": "00A6D4D0",
+  "var": "a3",
+  "fn": "char __thiscall sub_A6D4D0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9136": {
+  "addr": "00A6D750",
+  "var": "a3",
+  "fn": "void __thiscall sub_A6D750(_DWORD **this, _BYTE *a2, unsigned __int16 a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9141": {
+  "addr": "00A6E4D0",
+  "var": "a3",
+  "fn": "char __thiscall sub_A6E4D0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9142": {
+  "addr": "00A71950",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A71950(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9143": {
+  "addr": "00A71550",
+  "var": "a3",
+  "fn": "int __thiscall sub_A71550(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "ProcessTCPPacket_NPCMoveEnd  iNPCID:%d Rotate:%f\\n"
+  ]
+ },
+ "9147": {
+  "addr": "00A6E770",
+  "var": "a3",
+  "fn": "void __thiscall sub_A6E770(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9157": {
+  "addr": "00A68BA0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A68BA0(_DWORD **this, char *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_CHAT_001",
+   "(%s>%s:) %s"
+  ]
+ },
+ "9158": {
+  "addr": "00A68E50",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A68E50(_DWORD **this, char *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "(%s>%s:) %s"
+  ]
+ },
+ "9161": {
+  "addr": "00A713A0",
+  "var": "a3",
+  "fn": "char __thiscall sub_A713A0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9171": {
+  "addr": "00A695A0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A695A0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9177": {
+  "addr": "00A697B0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A697B0(_DWORD **this, _DWORD *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9191": {
+  "addr": "00A72240",
+  "var": "a3",
+  "fn": "int __thiscall sub_A72240(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9230": {
+  "addr": "00A64E90",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A64E90(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_016",
+   "T_MSG_VL_MINIGAME_006",
+   "T_MSG_VL_MINIGAME_017",
+   "T_MSG_VL_MINIGAME_018"
+  ]
+ },
+ "9233": {
+  "addr": "00A64710",
+  "var": "a3",
+  "fn": "unsigned __int8 *__thiscall sub_A64710(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_004",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_007",
+   "T_MSG_VL_MINIGAME_054",
+   "T_MSG_VL_MINIGAME_013",
+   "T_MSG_VL_MINIGAME_016"
+  ]
+ },
+ "9235": {
+  "addr": "00A65900",
+  "var": "a3",
+  "fn": "_DWORD **__thiscall sub_A65900(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_005"
+  ]
+ },
+ "9237": {
+  "addr": "00A65600",
+  "var": "a3",
+  "fn": "_DWORD **__thiscall sub_A65600(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_004",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_007"
+  ]
+ },
+ "9239": {
+  "addr": "00A65220",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A65220(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_010"
+  ]
+ },
+ "9240": {
+  "addr": "00A65470",
+  "var": "a3",
+  "fn": "int __thiscall sub_A65470(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9242": {
+  "addr": "00A64670",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A64670(_DWORD **this, __int16 *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_002"
+  ]
+ },
+ "9250": {
+  "addr": "00A652C0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A652C0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "ChangeState: %d\\n",
+   ">> minigame end <<\\n"
+  ]
+ },
+ "9254": {
+  "addr": "00A64480",
+  "var": "a3",
+  "fn": "void __thiscall sub_A64480(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_002",
+   "call_endgame"
+  ]
+ },
+ "9256": {
+  "addr": "00A65B60",
+  "var": "a3",
+  "fn": "_BYTE *__thiscall sub_A65B60(_BYTE *this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9259": {
+  "addr": "00A642D0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A642D0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "StageInfo:iMyMiniGameState %d iCurUserNum %d\\n",
+   "iMyMiniGameState %d \\n"
+  ]
+ },
+ "9261": {
+  "addr": "00A62C20",
+  "var": "a3",
+  "fn": "int __thiscall sub_A62C20(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9263": {
+  "addr": "00A62DB0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A62DB0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "Touch: %s, Caught: %s \\n"
+  ]
+ },
+ "9265": {
+  "addr": "00A62D50",
+  "var": "a3",
+  "fn": "int __thiscall sub_A62D50(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9267": {
+  "addr": "00A6DB20",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6DB20(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9269": {
+  "addr": "00A62B70",
+  "var": "a3",
+  "fn": "int __thiscall sub_A62B70(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "Runaway_Result: %d \\n"
+  ]
+ },
+ "9271": {
+  "addr": "00A63450",
+  "var": "a3",
+  "fn": "void __thiscall sub_A63450(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9273": {
+  "addr": "00A63410",
+  "var": "a2",
+  "fn": "int __stdcall sub_A63410(int a1, int a2)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9310": {
+  "addr": "00A63EB0",
+  "var": "a3",
+  "fn": "void __thiscall sub_A63EB0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "RoundDetailState: %d\\n"
+  ]
+ },
+ "9311": {
+  "addr": "00A64160",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A64160(_DWORD **this, _DWORD *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "%d.%s"
+  ]
+ },
+ "9312": {
+  "addr": "00A63D90",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A63D90(_DWORD **this, char *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "Answer O\\n",
+   "Answer X\\n"
+  ]
+ },
+ "9313": {
+  "addr": "00A64010",
+  "var": "a3",
+  "fn": "void __thiscall sub_A64010(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "QuestionResult  iResult : %d  iResultType: %d  \\n"
+  ]
+ },
+ "9314": {
+  "addr": "00A63F70",
+  "var": "a3",
+  "fn": "float *__thiscall sub_A63F70(_DWORD **this, unsigned int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9316": {
+  "addr": "00A63880",
+  "var": "a3",
+  "fn": "int __thiscall sub_A63880(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9317": {
+  "addr": "00A63930",
+  "var": "a3",
+  "fn": "int __thiscall sub_A63930(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9318": {
+  "addr": "00A635B0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A635B0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_016",
+   "T_MSG_VL_MINIGAME_017",
+   "T_MSG_VL_MINIGAME_018",
+   "T_MSG_VL_MINIGAME_031",
+   "T_MSG_VL_MINIGAME_032"
+  ]
+ },
+ "9322": {
+  "addr": "00A6D930",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6D930(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9326": {
+  "addr": "00A6DC20",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6DC20(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9327": {
+  "addr": "00A6D6C0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6D6C0(_DWORD **this, float *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9330": {
+  "addr": "00A62EB0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A62EB0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9332": {
+  "addr": "00A63340",
+  "var": "a3",
+  "fn": "int __thiscall sub_A63340(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9334": {
+  "addr": "00A62F60",
+  "var": "a3",
+  "fn": "void __thiscall sub_A62F60(_DWORD **this, _DWORD *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "CaughtCount total : %d, now : %d \\n",
+   "minigame_runaway_touch_succeed",
+   "minigame_runaway_touch_fail",
+   "call_mg_good",
+   "call_mg_nice",
+   "call_mg_excellent"
+  ]
+ },
+ "9338": {
+  "addr": "00A6DD90",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A6DD90(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterChangeTeam"
+  ]
+ },
+ "9346": {
+  "addr": "00A639D0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A639D0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_REWORD_02",
+   "T_MSG_VL_MINIGAME_REWORD_03",
+   "T_MSG_VL_MINIGAME_REWORD_01"
+  ]
+ },
+ "9348": {
+  "addr": "00A63C70",
+  "var": "a3",
+  "fn": "int __thiscall sub_A63C70(_DWORD **this, _DWORD *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_VL_MINIGAME_REWORD_04"
+  ]
+ },
+ "9350": {
+  "addr": "00A62A40",
+  "var": "a3",
+  "fn": "void __thiscall sub_A62A40(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9351": {
+  "addr": "00A62AC0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A62AC0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "9352": {
+  "addr": "00A625E0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A625E0(_DWORD **this, _DWORD *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_INFO_DATA_028",
+   "T_INFO_DATA_299",
+   "T_INFO_DATA_510",
+   "T_MSG_VL_MINIGAME_REWORD_06",
+   "T_MSG_VL_MINIGAME_REWORD_05"
+  ]
+ },
+ "15008": {
+  "addr": "00A6F3E0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6F3E0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "15012": {
+  "addr": "00A6FAA0",
+  "var": "a3",
+  "fn": "_DWORD *__thiscall sub_A6FAA0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "T_MSG_QUEST_12"
+  ]
+ },
+ "15014": {
+  "addr": "00A6EDE0",
+  "var": "a3",
+  "fn": "void __thiscall sub_A6EDE0(_DWORD **this, _WORD *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "15016": {
+  "addr": "00A6EBF0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A6EBF0(_DWORD **this, int a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": []
+ },
+ "15021": {
+  "addr": "00A701B0",
+  "var": "a3",
+  "fn": "int __thiscall sub_A701B0(_DWORD **this, int *a2, int a3)",
+  "fields": [],
+  "size": 0,
+  "strs": [
+   "[cheat] Quest Cheat Failed!!",
+   "[cheat] Quest Cheat OK!!"
+  ]
+ }
+}

@@ -1,0 +1,1072 @@
+{
+ "8304": {
+  "handler": "sub_A73FE0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A73FE0"
+ },
+ "8306": {
+  "handler": ""
+ },
+ "8309": {
+  "handler": ""
+ },
+ "8362": {
+  "handler": ""
+ },
+ "8363": {
+  "handler": ""
+ },
+ "8365": {
+  "handler": ""
+ },
+ "8367": {
+  "handler": ""
+ },
+ "8370": {
+  "handler": ""
+ },
+ "8372": {
+  "handler": ""
+ },
+ "8373": {
+  "handler": ""
+ },
+ "8375": {
+  "handler": ""
+ },
+ "8377": {
+  "handler": ""
+ },
+ "8378": {
+  "handler": ""
+ },
+ "8381": {
+  "handler": ""
+ },
+ "8385": {
+  "handler": ""
+ },
+ "8387": {
+  "handler": ""
+ },
+ "8388": {
+  "handler": ""
+ },
+ "8390": {
+  "handler": ""
+ },
+ "8392": {
+  "handler": ""
+ },
+ "8394": {
+  "handler": ""
+ },
+ "8395": {
+  "handler": ""
+ },
+ "8397": {
+  "handler": ""
+ },
+ "8398": {
+  "handler": ""
+ },
+ "8399": {
+  "handler": ""
+ },
+ "8400": {
+  "handler": ""
+ },
+ "8401": {
+  "handler": ""
+ },
+ "8403": {
+  "handler": ""
+ },
+ "8404": {
+  "handler": ""
+ },
+ "8407": {
+  "handler": ""
+ },
+ "8410": {
+  "handler": ""
+ },
+ "8413": {
+  "handler": ""
+ },
+ "8414": {
+  "handler": ""
+ },
+ "8417": {
+  "handler": ""
+ },
+ "8418": {
+  "handler": ""
+ },
+ "8419": {
+  "handler": ""
+ },
+ "8421": {
+  "handler": ""
+ },
+ "8422": {
+  "handler": ""
+ },
+ "8424": {
+  "handler": ""
+ },
+ "8426": {
+  "handler": ""
+ },
+ "8430": {
+  "handler": ""
+ },
+ "8431": {
+  "handler": ""
+ },
+ "8432": {
+  "handler": ""
+ },
+ "8450": {
+  "handler": ""
+ },
+ "8496": {
+  "handler": ""
+ },
+ "8551": {
+  "handler": "goto LABEL_133;"
+ },
+ "8610": {
+  "handler": ""
+ },
+ "8613": {
+  "handler": ""
+ },
+ "8614": {
+  "handler": ""
+ },
+ "8615": {
+  "handler": ""
+ },
+ "8701": {
+  "handler": ""
+ },
+ "8703": {
+  "handler": ""
+ },
+ "8711": {
+  "handler": ""
+ },
+ "8713": {
+  "handler": ""
+ },
+ "8725": {
+  "handler": ""
+ },
+ "8727": {
+  "handler": ""
+ },
+ "8760": {
+  "handler": "goto LABEL_133;"
+ },
+ "9111": {
+  "handler": "sub_A6A040((void *)this, (char *)Src, v5);",
+  "reads": [],
+  "strs": [
+   "szGameID: %s\\n",
+   "iMiniGameAvatarState: %d\\n",
+   "iTeamIDNumber: %d\\n",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3606",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3840",
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3849"
+  ],
+  "addr": "00A6A040"
+ },
+ "9120": {
+  "handler": "sub_A69E60(this, (char *)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A69E60"
+ },
+ "9132": {
+  "handler": "sub_A6C9E0((_DWORD **)this, (char *)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6C9E0"
+ },
+ "9135": {
+  "handler": "sub_A6D4D0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6D4D0"
+ },
+ "9136": {
+  "handler": "sub_A6D750((_DWORD **)this, Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6D750"
+ },
+ "9141": {
+  "handler": "sub_A6E4D0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6E4D0"
+ },
+ "9142": {
+  "handler": "sub_A71950((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A71950"
+ },
+ "9143": {
+  "handler": "sub_A71550((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "ProcessTCPPacket_NPCMoveEnd  iNPCID:%d Rotate:%f\\n"
+  ],
+  "addr": "00A71550"
+ },
+ "9147": {
+  "handler": "sub_A6E770((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6E770"
+ },
+ "9157": {
+  "handler": "sub_A68BA0((_DWORD **)this, (char *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_CHAT_001",
+   "(%s>%s:) %s"
+  ],
+  "addr": "00A68BA0"
+ },
+ "9158": {
+  "handler": "sub_A68E50((_DWORD **)this, (char *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "(%s>%s:) %s"
+  ],
+  "addr": "00A68E50"
+ },
+ "9161": {
+  "handler": "sub_A713A0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A713A0"
+ },
+ "9171": {
+  "handler": "sub_A695A0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A695A0"
+ },
+ "9177": {
+  "handler": "sub_A697B0((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A697B0"
+ },
+ "9181": {
+  "handler": ""
+ },
+ "9185": {
+  "handler": ""
+ },
+ "9195": {
+  "handler": ""
+ },
+ "9199": {
+  "handler": ""
+ },
+ "9201": {
+  "handler": ""
+ },
+ "9211": {
+  "handler": ""
+ },
+ "9301": {
+  "handler": ""
+ },
+ "9303": {
+  "handler": ""
+ },
+ "9363": {
+  "handler": ""
+ },
+ "9365": {
+  "handler": ""
+ },
+ "9366": {
+  "handler": "goto LABEL_133;"
+ },
+ "9191": {
+  "handler": "sub_A72240((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A72240"
+ },
+ "9230": {
+  "handler": "sub_A64E90((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_016",
+   "T_MSG_VL_MINIGAME_006",
+   "T_MSG_VL_MINIGAME_017",
+   "T_MSG_VL_MINIGAME_006",
+   "T_MSG_VL_MINIGAME_018",
+   "T_MSG_VL_MINIGAME_006"
+  ],
+  "addr": "00A64E90"
+ },
+ "9233": {
+  "handler": "sub_A64710((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_004",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_007",
+   "T_MSG_VL_MINIGAME_054",
+   "T_MSG_VL_MINIGAME_013",
+   "T_MSG_VL_MINIGAME_016"
+  ],
+  "addr": "00A64710"
+ },
+ "9235": {
+  "handler": "sub_A65900((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_005"
+  ],
+  "addr": "00A65900"
+ },
+ "9237": {
+  "handler": "sub_A65600((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_004",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_007"
+  ],
+  "addr": "00A65600"
+ },
+ "9239": {
+  "handler": "sub_A65220((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_010"
+  ],
+  "addr": "00A65220"
+ },
+ "9240": {
+  "handler": "sub_A65470((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A65470"
+ },
+ "9242": {
+  "handler": "sub_A64670((_DWORD **)this, (__int16 *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_002"
+  ],
+  "addr": "00A64670"
+ },
+ "9250": {
+  "handler": "sub_A652C0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "ChangeState: %d\\n",
+   ">> minigame end <<\\n"
+  ],
+  "addr": "00A652C0"
+ },
+ "9254": {
+  "handler": "sub_A64480((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_002",
+   "call_endgame"
+  ],
+  "addr": "00A64480"
+ },
+ "9256": {
+  "handler": "sub_A65B60((_BYTE *)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A65B60"
+ },
+ "9259": {
+  "handler": "sub_A642D0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "StageInfo:iMyMiniGameState %d iCurUserNum %d\\n",
+   "iMyMiniGameState %d \\n"
+  ],
+  "addr": "00A642D0"
+ },
+ "9261": {
+  "handler": "sub_A62C20((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A62C20"
+ },
+ "9263": {
+  "handler": "sub_A62DB0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "Touch: %s, Caught: %s \\n"
+  ],
+  "addr": "00A62DB0"
+ },
+ "9265": {
+  "handler": "sub_A62D50((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A62D50"
+ },
+ "9267": {
+  "handler": "sub_A6DB20((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6DB20"
+ },
+ "9269": {
+  "handler": "sub_A62B70((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "Runaway_Result: %d \\n"
+  ],
+  "addr": "00A62B70"
+ },
+ "9271": {
+  "handler": "sub_A63450((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A63450"
+ },
+ "9273": {
+  "handler": "sub_A63410((int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A63410"
+ },
+ "9310": {
+  "handler": "sub_A63EB0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "RoundDetailState: %d\\n"
+  ],
+  "addr": "00A63EB0"
+ },
+ "9311": {
+  "handler": "sub_A64160((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A64160"
+ },
+ "9312": {
+  "handler": "sub_A63D90((_DWORD **)this, (char *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "Answer O\\n",
+   "Answer X\\n"
+  ],
+  "addr": "00A63D90"
+ },
+ "9313": {
+  "handler": "sub_A64010((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "QuestionResult  iResult : %d  iResultType: %d  \\n"
+  ],
+  "addr": "00A64010"
+ },
+ "9314": {
+  "handler": "sub_A63F70((_DWORD **)this, (unsigned int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A63F70"
+ },
+ "9316": {
+  "handler": "sub_A63880((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A63880"
+ },
+ "9317": {
+  "handler": "sub_A63930((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A63930"
+ },
+ "9318": {
+  "handler": "sub_A635B0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_016",
+   "T_MSG_VL_MINIGAME_017",
+   "T_MSG_VL_MINIGAME_018",
+   "T_MSG_VL_MINIGAME_031",
+   "T_MSG_VL_MINIGAME_032"
+  ],
+  "addr": "00A635B0"
+ },
+ "9322": {
+  "handler": "sub_A6D930((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6D930"
+ },
+ "9326": {
+  "handler": "sub_A6DC20((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6DC20"
+ },
+ "9327": {
+  "handler": "sub_A6D6C0((_DWORD **)this, (float *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6D6C0"
+ },
+ "9330": {
+  "handler": "sub_A62EB0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A62EB0"
+ },
+ "9332": {
+  "handler": "sub_A63340((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A63340"
+ },
+ "9334": {
+  "handler": "sub_A62F60((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "CaughtCount total : %d, now : %d \\n",
+   "minigame_runaway_touch_succeed",
+   "minigame_runaway_touch_fail",
+   "call_mg_good",
+   "call_mg_nice",
+   "call_mg_excellent"
+  ],
+  "addr": "00A62F60"
+ },
+ "9338": {
+  "handler": "sub_A6DD90((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterChangeTeam"
+  ],
+  "addr": "00A6DD90"
+ },
+ "9346": {
+  "handler": "sub_A639D0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_REWORD_02",
+   "T_MSG_VL_MINIGAME_REWORD_03",
+   "T_MSG_VL_MINIGAME_REWORD_01"
+  ],
+  "addr": "00A639D0"
+ },
+ "9348": {
+  "handler": "sub_A63C70((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_VL_MINIGAME_REWORD_04"
+  ],
+  "addr": "00A63C70"
+ },
+ "9350": {
+  "handler": "sub_A62A40((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A62A40"
+ },
+ "9351": {
+  "handler": "sub_A62AC0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A62AC0"
+ },
+ "9352": {
+  "handler": "sub_A625E0((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_INFO_DATA_028",
+   "T_INFO_DATA_299",
+   "T_INFO_DATA_510",
+   "T_MSG_VL_MINIGAME_REWORD_06",
+   "T_MSG_VL_MINIGAME_REWORD_05"
+  ],
+  "addr": "00A625E0"
+ },
+ "32108": {
+  "handler": ""
+ },
+ "32110": {
+  "handler": ""
+ },
+ "32112": {
+  "handler": ""
+ },
+ "32114": {
+  "handler": "goto LABEL_133;"
+ },
+ "15010": {
+  "handler": "goto LABEL_96;"
+ },
+ "15012": {
+  "handler": "sub_A6FAA0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_QUEST_12"
+  ],
+  "addr": "00A6FAA0"
+ },
+ "15014": {
+  "handler": "sub_A6EDE0((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6EDE0"
+ },
+ "15016": {
+  "handler": "sub_A6EBF0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6EBF0"
+ },
+ "8006": {
+  "handler": ""
+ },
+ "8008": {
+  "handler": ""
+ },
+ "8010": {
+  "handler": ""
+ },
+ "8014": {
+  "handler": ""
+ },
+ "8017": {
+  "handler": ""
+ },
+ "8020": {
+  "handler": ""
+ },
+ "8024": {
+  "handler": ""
+ },
+ "8028": {
+  "handler": ""
+ },
+ "8066": {
+  "handler": "goto LABEL_133;"
+ },
+ "8072": {
+  "handler": "sub_A74120((_DWORD **)this, (__int128 *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A74120"
+ },
+ "7301": {
+  "handler": ""
+ },
+ "7304": {
+  "handler": "goto LABEL_133;"
+ },
+ "7420": {
+  "handler": "sub_A6C3C0((_DWORD **)this, (int)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6C3C0"
+ },
+ "7422": {
+  "handler": "sub_A6C490((_DWORD **)this, (int)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6C490"
+ },
+ "7018": {
+  "handler": ""
+ },
+ "7025": {
+  "handler": ""
+ },
+ "7092": {
+  "handler": ""
+ },
+ "7094": {
+  "handler": ""
+ },
+ "7095": {
+  "handler": ""
+ },
+ "7097": {
+  "handler": ""
+ },
+ "7108": {
+  "handler": ""
+ },
+ "7112": {
+  "handler": "goto LABEL_133;"
+ },
+ "6753": {
+  "handler": ""
+ },
+ "6757": {
+  "handler": ""
+ },
+ "6758": {
+  "handler": ""
+ },
+ "6760": {
+  "handler": ""
+ },
+ "6762": {
+  "handler": ""
+ },
+ "6763": {
+  "handler": ""
+ },
+ "6803": {
+  "handler": ""
+ },
+ "6807": {
+  "handler": ""
+ },
+ "6827": {
+  "handler": ""
+ },
+ "6828": {
+  "handler": "goto LABEL_133;"
+ },
+ "6301": {
+  "handler": "sub_A73C50((_DWORD **)this, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A73C50"
+ },
+ "6302": {
+  "handler": "sub_A73E00((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A73E00"
+ },
+ "6311": {
+  "handler": "sub_A65C40((_DWORD **)this, (int)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A65C40"
+ },
+ "6331": {
+  "handler": "sub_A66810((_DWORD **)this, (char *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_002",
+   "T_MSG_FRIEND_024",
+   "T_MSG_FRIEND_035",
+   "T_MSG_FRIEND_004"
+  ],
+  "addr": "00A66810"
+ },
+ "6336": {
+  "handler": "sub_A665F0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_005"
+  ],
+  "addr": "00A665F0"
+ },
+ "6340": {
+  "handler": "sub_A665A0((_DWORD **)this, (int)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A665A0"
+ },
+ "6344": {
+  "handler": "sub_A672D0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_028"
+  ],
+  "addr": "00A672D0"
+ },
+ "6346": {
+  "handler": "sub_A679D0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_030"
+  ],
+  "addr": "00A679D0"
+ },
+ "6348": {
+  "handler": "sub_A670C0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_032"
+  ],
+  "addr": "00A670C0"
+ },
+ "6350": {
+  "handler": "sub_A677C0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_034"
+  ],
+  "addr": "00A677C0"
+ },
+ "6381": {
+  "handler": "sub_A67EC0((_DWORD **)this, 6381, Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_HS_030"
+  ],
+  "addr": "00A67EC0"
+ },
+ "6383": {
+  "handler": "sub_A68290((_DWORD **)this, 6383, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_HS_023",
+   "T_MSG_HS_024",
+   "T_MSG_HS_025",
+   "T_MSG_HS_036"
+  ],
+  "addr": "00A68290"
+ },
+ "6390": {
+  "handler": "sub_A68380((_BYTE *)this, 6390, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_HS_023",
+   "T_MSG_HS_024",
+   "T_MSG_HS_026",
+   "T_MSG_HS_025"
+  ],
+  "addr": "00A68380"
+ },
+ "6392": {
+  "handler": "sub_A685E0((_BYTE *)this, 6392, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_HS_013"
+  ],
+  "addr": "00A685E0"
+ },
+ "6009": {
+  "handler": "sub_A72440((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_LEAGUE_012",
+   "T_MSG_LEAGUE_020",
+   "T_MSG_LEAGUE_019",
+   "T_MSG_LEAGUE_018",
+   "T_MSG_LEAGUE_017",
+   "T_MSG_LEAGUE_016",
+   "T_MSG_LEAGUE_015",
+   "T_MSG_CLUB_041"
+  ],
+  "addr": "00A72440"
+ },
+ "6017": {
+  "handler": ""
+ },
+ "6025": {
+  "handler": ""
+ },
+ "6026": {
+  "handler": ""
+ },
+ "6030": {
+  "handler": ""
+ },
+ "6033": {
+  "handler": ""
+ },
+ "6041": {
+  "handler": ""
+ },
+ "6047": {
+  "handler": ""
+ },
+ "6054": {
+  "handler": ""
+ },
+ "6055": {
+  "handler": ""
+ },
+ "6056": {
+  "handler": ""
+ },
+ "6057": {
+  "handler": ""
+ },
+ "6076": {
+  "handler": ""
+ },
+ "6084": {
+  "handler": ""
+ },
+ "6110": {
+  "handler": ""
+ },
+ "6132": {
+  "handler": ""
+ },
+ "6142": {
+  "handler": ""
+ },
+ "6144": {
+  "handler": ""
+ },
+ "6146": {
+  "handler": ""
+ },
+ "6171": {
+  "handler": ""
+ },
+ "6186": {
+  "handler": ""
+ },
+ "6222": {
+  "handler": "goto LABEL_133;"
+ },
+ "6039": {
+  "handler": "sub_A6C560((_DWORD **)this, Src, v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_FRIEND_007"
+  ],
+  "addr": "00A6C560"
+ },
+ "6077": {
+  "handler": "sub_A65CA0((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A65CA0"
+ },
+ "6082": {
+  "handler": "sub_A72F90((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_NET_009",
+   "T_MSG_NET_009",
+   "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+   "%s : Process_EnterChannel TCPClientDisconnected!"
+  ],
+  "addr": "00A72F90"
+ },
+ "6122": {
+  "handler": "sub_A71A60((_DWORD **)this, (int)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A71A60"
+ },
+ "6140": {
+  "handler": "sub_A65D30((void *)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2514",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2535",
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2629"
+  ],
+  "addr": "00A65D30"
+ },
+ "5314": {
+  "handler": ""
+ },
+ "5317": {
+  "handler": "goto LABEL_133;"
+ },
+ "5552": {
+  "handler": "sub_A68700((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A68700"
+ },
+ "5562": {
+  "handler": "sub_A687F0((_DWORD **)this, 5562, (int *)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A687F0"
+ },
+ "5002": {
+  "handler": "sub_A68840((_DWORD **)this, (int)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A68840"
+ },
+ "5032": {
+  "handler": ""
+ },
+ "5034": {
+  "handler": ""
+ },
+ "5046": {
+  "handler": ""
+ },
+ "5051": {
+  "handler": "goto LABEL_133;"
+ },
+ "9101": {
+  "handler": "sub_A65B80((_DWORD **)this, (int)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A65B80"
+ },
+ "15021": {
+  "handler": "sub_A701B0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "[cheat] Quest Cheat Failed!!",
+   "[cheat] Quest Cheat OK!!"
+  ],
+  "addr": "00A701B0"
+ },
+ "15008": {
+  "handler": "sub_A6F3E0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6F3E0"
+ },
+ "6300": {
+  "handler": "goto LABEL_133;"
+ },
+ "6007": {
+  "handler": "sub_A6C920((_DWORD **)this, (int *)Src, v5);",
+  "reads": [],
+  "strs": [],
+  "addr": "00A6C920"
+ },
+ "4014": {
+  "handler": "goto LABEL_133;"
+ },
+ "1024": {
+  "handler": "sub_A71AC0((_DWORD **)this, (int *)Src, (unsigned __int16)v5);",
+  "reads": [],
+  "strs": [
+   "T_MSG_NET_003",
+   "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+   "%s : LogicLayer Process_UserCertResult2 TCPClientDisconnected!"
+  ],
+  "addr": "00A71AC0"
+ }
+}

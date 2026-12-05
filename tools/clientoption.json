@@ -1,0 +1,837 @@
+{
+ "options": [
+  {
+   "global": "0x11b67f0",
+   "key": "m_Client_pak_use",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9da5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b67f4",
+   "key": "m_bIsTestOptionEabled",
+   "section": "CLIENTOPTION",
+   "site": "0x5c8fcb",
+   "consistent": true
+  },
+  {
+   "global": "0x11b67f8",
+   "key": "m_bIsAdvertisementEnabled",
+   "section": "CLIENTOPTION",
+   "site": "0x5c8fea",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6800",
+   "key": "m_bIsEchoPacketEnabled",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9d86",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6804",
+   "key": "m_b3SecViolation",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9e63",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6814",
+   "key": "m_Airball",
+   "section": "CLIENTOPTION",
+   "site": "0x5c900a",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6818",
+   "key": "m_Bandwidthcheck",
+   "section": "CLIENTOPTION",
+   "site": "0x5c902a",
+   "consistent": true
+  },
+  {
+   "global": "0x11b681c",
+   "key": "m_Bannermode",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9049",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6820",
+   "key": "m_Basicskillslotextension",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9069",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6824",
+   "key": "m_Belittlenormalchat",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9089",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6828",
+   "key": "m_Blockeddunklocusmod",
+   "section": "CLIENTOPTION",
+   "site": "0x5c90a8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b682c",
+   "key": "m_Blockedshootlocusmod",
+   "section": "CLIENTOPTION",
+   "site": "0x5c90c8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6830",
+   "key": "m_Clubbutton",
+   "section": "CLIENTOPTION",
+   "site": "0x5c90e8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6834",
+   "key": "m_Decreasenicepassprob",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9107",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6838",
+   "key": "m_Dreamaifile",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9127",
+   "consistent": true
+  },
+  {
+   "global": "0x11b683c",
+   "key": "m_Driveinteamcheck",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9147",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6840",
+   "key": "m_Extendroompositionset",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9166",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6844",
+   "key": "m_Hsserverinterlock",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9186",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6848",
+   "key": "m_Hsupdateex",
+   "section": "CLIENTOPTION",
+   "site": "0x5c91a6",
+   "consistent": true
+  },
+  {
+   "global": "0x11b684c",
+   "key": "m_Hsconfignouse",
+   "section": "CLIENTOPTION",
+   "site": "0x5c91c5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6850",
+   "key": "m_Ingameadvantage",
+   "section": "CLIENTOPTION",
+   "site": "0x5c91e5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6854",
+   "key": "m_Instanttournament",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9205",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6858",
+   "key": "m_Interceptloseballevent",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9224",
+   "consistent": true
+  },
+  {
+   "global": "0x11b685c",
+   "key": "m_Intro",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9244",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6860",
+   "key": "m_Korlogic",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9264",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6864",
+   "key": "m_Koreafatigue",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9283",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6868",
+   "key": "m_Levelemblem",
+   "section": "CLIENTOPTION",
+   "site": "0x5c92a3",
+   "consistent": true
+  },
+  {
+   "global": "0x11b686c",
+   "key": "m_Matchmaking",
+   "section": "CLIENTOPTION",
+   "site": "0x5c92c3",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6870",
+   "key": "m_Maxshootprob",
+   "section": "CLIENTOPTION",
+   "site": "0x5c92e2",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6874",
+   "key": "m_Newusersupport",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9302",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6878",
+   "key": "m_Reverseepisode",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9322",
+   "consistent": true
+  },
+  {
+   "global": "0x11b687c",
+   "key": "m_Observer",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9341",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6880",
+   "key": "m_Quickjoin",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9361",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6884",
+   "key": "m_Shout",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9381",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6888",
+   "key": "m_Specialcharleveldivision",
+   "section": "CLIENTOPTION",
+   "site": "0x5c93a0",
+   "consistent": true
+  },
+  {
+   "global": "0x11b688c",
+   "key": "m_Specialsoundoff",
+   "section": "CLIENTOPTION",
+   "site": "0x5c93c0",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6890",
+   "key": "m_Useresultex",
+   "section": "CLIENTOPTION",
+   "site": "0x5c93e0",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6894",
+   "key": "m_Veil",
+   "section": "CLIENTOPTION",
+   "site": "0x5c93ff",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6898",
+   "key": "m_Windowfullmodequickchange",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9b0c",
+   "consistent": true
+  },
+  {
+   "global": "0x11b689c",
+   "key": "m_Wintertest",
+   "section": "CLIENTOPTION",
+   "site": "0x5c941f",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68a0",
+   "key": "m_Wondergirls",
+   "section": "CLIENTOPTION",
+   "site": "0x5c943f",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68a4",
+   "key": "m_Runandgun",
+   "section": "CLIENTOPTION",
+   "site": "0x5c945e",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68a8",
+   "key": "m_Sosimblock",
+   "section": "CLIENTOPTION",
+   "site": "0x5c947e",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68ac",
+   "key": "m_Banneduserchat",
+   "section": "CLIENTOPTION",
+   "site": "0x5c949e",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68b0",
+   "key": "m_Billingerror",
+   "section": "CLIENTOPTION",
+   "site": "0x5c94bd",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68b4",
+   "key": "m_Cashbuttonoff",
+   "section": "CLIENTOPTION",
+   "site": "0x5c94dd",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68b8",
+   "key": "m_Channellistpage",
+   "section": "CLIENTOPTION",
+   "site": "0x5c94fd",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68bc",
+   "key": "m_Characterlock",
+   "section": "CLIENTOPTION",
+   "site": "0x5c951c",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68c0",
+   "key": "m_Chatclipboard",
+   "section": "CLIENTOPTION",
+   "site": "0x5c953c",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68c4",
+   "key": "m_Chinabalance",
+   "section": "CLIENTOPTION",
+   "site": "0x5c955c",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68c8",
+   "key": "m_Chinafatigue",
+   "section": "CLIENTOPTION",
+   "site": "0x5c957b",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68cc",
+   "key": "m_Chinalogic",
+   "section": "CLIENTOPTION",
+   "site": "0x5c959b",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68d0",
+   "key": "m_Chinarookie",
+   "section": "CLIENTOPTION",
+   "site": "0x5c95bb",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68d4",
+   "key": "m_Chinashout",
+   "section": "CLIENTOPTION",
+   "site": "0x5c95da",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68d8",
+   "key": "m_Chinabugfixlogic",
+   "section": "CLIENTOPTION",
+   "site": "0x5c95fa",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68dc",
+   "key": "m_Chnppladidas",
+   "section": "CLIENTOPTION",
+   "site": "0x5c961a",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68e0",
+   "key": "m_Clubleagueresult",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9639",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68e4",
+   "key": "m_Createcharlevel",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9659",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68e8",
+   "key": "m_Edittextbox",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9679",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68ec",
+   "key": "m_Gmfunction",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9698",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68f0",
+   "key": "m_Hackshielduserutil",
+   "section": "CLIENTOPTION",
+   "site": "0x5c96b8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68f4",
+   "key": "m_Hidecash",
+   "section": "CLIENTOPTION",
+   "site": "0x5c96d8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68f8",
+   "key": "m_Hidepbuttonincharinfo",
+   "section": "CLIENTOPTION",
+   "site": "0x5c96f7",
+   "consistent": true
+  },
+  {
+   "global": "0x11b68fc",
+   "key": "m_Itemlock",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9717",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6900",
+   "key": "m_Pauseitem",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9737",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6904",
+   "key": "m_Privateroomview",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9756",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6908",
+   "key": "m_Publisher",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9776",
+   "consistent": true
+  },
+  {
+   "global": "0x11b690c",
+   "key": "m_Readybutton",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9796",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6910",
+   "key": "m_Specialteam",
+   "section": "CLIENTOPTION",
+   "site": "0x5c97b5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6914",
+   "key": "m_Statnum12",
+   "section": "CLIENTOPTION",
+   "site": "0x5c97d5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6918",
+   "key": "m_Versioncheck",
+   "section": "CLIENTOPTION",
+   "site": "0x5c97f5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b691c",
+   "key": "m_3pointshootprob",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9814",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6920",
+   "key": "m_Collisionslowcheck",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9834",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6924",
+   "key": "m_Courticoninvisible",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9854",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6928",
+   "key": "m_Lagpivotend",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9873",
+   "consistent": true
+  },
+  {
+   "global": "0x11b692c",
+   "key": "m_Macrochatforcash",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9893",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6930",
+   "key": "m_Taiwanbalance",
+   "section": "CLIENTOPTION",
+   "site": "0x5c98b3",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6934",
+   "key": "m_Taiwandivanim",
+   "section": "CLIENTOPTION",
+   "site": "0x5c98d2",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6938",
+   "key": "m_Cashchargeweblink",
+   "section": "CLIENTOPTION",
+   "site": "0x5c98f2",
+   "consistent": true
+  },
+  {
+   "global": "0x11b693c",
+   "key": "m_Defaultwindowmode",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9912",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6940",
+   "key": "m_Gacha",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9931",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6944",
+   "key": "m_Removeclubtatoopoint",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9951",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6948",
+   "key": "m_Weblogin",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9971",
+   "consistent": true
+  },
+  {
+   "global": "0x11b694c",
+   "key": "m_Extendplaybgm",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9990",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6950",
+   "key": "m_Fullcourtchange",
+   "section": "CLIENTOPTION",
+   "site": "0x5c99b0",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6954",
+   "key": "m_Skillslot10addbugbix",
+   "section": "CLIENTOPTION",
+   "site": "0x5c99d0",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6958",
+   "key": "m_Thailoading",
+   "section": "CLIENTOPTION",
+   "site": "0x5c99ef",
+   "consistent": true
+  },
+  {
+   "global": "0x11b695c",
+   "key": "m_Thairesultppl",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9a0f",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6960",
+   "key": "m_Clubbuttonoff",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9a2f",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6964",
+   "key": "m_Clubresourceoff",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9a4e",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6968",
+   "key": "m_Eportscardoff",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9a6e",
+   "consistent": true
+  },
+  {
+   "global": "0x11b696c",
+   "key": "m_Udpsizepacking",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9a8e",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6970",
+   "key": "m_Onemanteam",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9aad",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6974",
+   "key": "m_SequentPopup",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9acd",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6978",
+   "key": "m_EmoticonDefaultOn",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9aed",
+   "consistent": true
+  },
+  {
+   "global": "0x11b697c",
+   "key": "m_AlphabetUse",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9b6b",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6980",
+   "key": "m_ChinaBackground",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9b2c",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6984",
+   "key": "m_ChinaMDHackProtect",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9b4c",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6988",
+   "key": "m_StealCompetitionLoseBallEvent",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9b8b",
+   "consistent": true
+  },
+  {
+   "global": "0x11b698c",
+   "key": "m_LowJumpRebound",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9bab",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6990",
+   "key": "m_Interceptloseballevent2",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9bca",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6994",
+   "key": "m_TwoStepModify",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9bea",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6998",
+   "key": "m_TurnAroundFadeAwayModify",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9c0a",
+   "consistent": true
+  },
+  {
+   "global": "0x11b699c",
+   "key": "m_DoubleClutch2Modify",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9c29",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69a0",
+   "key": "m_TipInModify",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9c49",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69a4",
+   "key": "m_PowerForwardBalance",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9c69",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69a8",
+   "key": "m_Replay",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9c88",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69ac",
+   "key": "m_KBLCharacter",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9ca8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69b0",
+   "key": "m_LogicTestMode",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9cc8",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69b4",
+   "key": "m_FullObserver",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9ce7",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69b8",
+   "key": "m_NewBMVIP",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9d07",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69bc",
+   "key": "m_RankingResetItem",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9d27",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69c4",
+   "key": "m_ShoutLengthLimitBugFix",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9d46",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69c8",
+   "key": "m_JapanIdolTeam",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9d66",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69d4",
+   "key": "m_GamemodeUnion",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9e04",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69e0",
+   "key": "m_CrashReport_use",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9dc5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69e4",
+   "key": "m_release_complex_operation",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9e24",
+   "consistent": true
+  },
+  {
+   "global": "0x11b69e8",
+   "key": "m_hackShield_off",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9de5",
+   "consistent": true
+  },
+  {
+   "global": "0x11b6a00",
+   "key": "m_DivideAnimation",
+   "section": "CLIENTOPTION",
+   "site": "0x5c9e44",
+   "consistent": true
+  }
+ ]
+}

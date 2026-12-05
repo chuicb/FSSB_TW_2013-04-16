@@ -1,0 +1,2275 @@
+{
+ "1024": {
+  "addr": "00A71AC0",
+  "strs": [
+   "T_MSG_NET_003",
+   "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+   "%s : LogicLayer Process_UserCertResult2 TCPClientDisconnected!"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v30 = *a2;"
+   }
+  ]
+ },
+ "5002": {
+  "addr": "00A68840",
+  "strs": [],
+  "fields": [
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "15"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "strlen(Destination) + 1"
+   }
+  ]
+ },
+ "5552": {
+  "addr": "00A68700",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v5 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v6 = a2[1];"
+   }
+  ]
+ },
+ "5562": {
+  "addr": "00A687F0",
+  "strs": [],
+  "fields": []
+ },
+ "6007": {
+  "addr": "00A6C920",
+  "strs": [],
+  "fields": []
+ },
+ "6009": {
+  "addr": "00A72440",
+  "strs": [
+   "T_MSG_LEAGUE_012",
+   "T_MSG_LEAGUE_020",
+   "T_MSG_LEAGUE_019",
+   "T_MSG_LEAGUE_018"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v100 = *a2;"
+   },
+   {
+    "off": 39,
+    "size": 201,
+    "kind": "blob",
+    "depth": 3,
+    "src": "memcpy(v89, Src, 0xC9u);"
+   },
+   {
+    "off": 240,
+    "size": 1,
+    "kind": "read",
+    "depth": 4,
+    "src": "v84 = *(char **)Src;"
+   },
+   {
+    "off": 244,
+    "size": 1,
+    "kind": "read",
+    "depth": 4,
+    "src": "v85 = *(char **)Src;"
+   }
+  ]
+ },
+ "6039": {
+  "addr": "00A6C560",
+  "strs": [
+   "T_MSG_FRIEND_007"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v23 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v17 = *(_WORD *)Src;"
+   }
+  ]
+ },
+ "6077": {
+  "addr": "00A65CA0",
+  "strs": [],
+  "fields": []
+ },
+ "6082": {
+  "addr": "00A72F90",
+  "strs": [
+   "T_MSG_NET_009",
+   "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+   "%s : Process_EnterChannel TCPClientDisconnected!"
+  ],
+  "fields": []
+ },
+ "6122": {
+  "addr": "00A71A60",
+  "strs": [],
+  "fields": []
+ },
+ "6140": {
+  "addr": "00A65D30",
+  "strs": [
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2514",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2535",
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::Process_ChangeItemInfoApply"
+  ],
+  "fields": [
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v66 = *(_DWORD *)(a2 + 4);"
+   },
+   {
+    "off": 23,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v67 = *(_DWORD *)(a2 + 23);"
+   },
+   {
+    "off": 27,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v68 = *(_DWORD *)(a2 + 27);"
+   },
+   {
+    "off": 31,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v65 = *(_DWORD *)(a2 + 31);"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "4"
+   }
+  ]
+ },
+ "6301": {
+  "addr": "00A73C50",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v16 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 0,
+    "kind": "loop[v16]",
+    "depth": 1,
+    "src": "for ( i = 0; i < v16; ++i )"
+   },
+   {
+    "off": 1,
+    "size": 1,
+    "kind": "read",
+    "depth": 2,
+    "src": "v12 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 2,
+    "size": 1,
+    "kind": "read",
+    "depth": 2,
+    "src": "v14 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 3,
+    "size": 15,
+    "kind": "blob",
+    "depth": 2,
+    "src": "memcpy(Source, Src, 0xFu);"
+   },
+   {
+    "off": 18,
+    "size": 21,
+    "kind": "blob",
+    "depth": 2,
+    "src": "memcpy(v9, Src, 0x15u);"
+   },
+   {
+    "off": 39,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v10 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "6302": {
+  "addr": "00A73E00",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v16 = *a2;"
+   },
+   {
+    "off": 5,
+    "size": 0,
+    "kind": "loop[v17]",
+    "depth": 3,
+    "src": "for ( i = 0; i < v17; ++i )"
+   },
+   {
+    "off": 5,
+    "size": 1,
+    "kind": "read",
+    "depth": 4,
+    "src": "v11 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 6,
+    "size": 1,
+    "kind": "read",
+    "depth": 4,
+    "src": "v14 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 7,
+    "size": 15,
+    "kind": "blob",
+    "depth": 4,
+    "src": "memcpy(Source, Src, 0xFu);"
+   },
+   {
+    "off": 22,
+    "size": 21,
+    "kind": "blob",
+    "depth": 4,
+    "src": "memcpy(v12, Src, 0x15u);"
+   },
+   {
+    "off": 43,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "v9 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "6311": {
+  "addr": "00A65C40",
+  "strs": [],
+  "fields": []
+ },
+ "6331": {
+  "addr": "00A66810",
+  "strs": [
+   "T_MSG_FRIEND_002",
+   "T_MSG_FRIEND_024",
+   "T_MSG_FRIEND_035",
+   "T_MSG_FRIEND_004"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v62 = *a2;"
+   },
+   {
+    "off": 16,
+    "size": 1,
+    "kind": "read",
+    "depth": 3,
+    "src": "v55 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 17,
+    "size": 1,
+    "kind": "read",
+    "depth": 3,
+    "src": "v59 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 18,
+    "size": 1,
+    "kind": "read",
+    "depth": 3,
+    "src": "v54 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 19,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v58 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 23,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v61 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "6336": {
+  "addr": "00A665F0",
+  "strs": [
+   "T_MSG_FRIEND_005"
+  ],
+  "fields": []
+ },
+ "6340": {
+  "addr": "00A665A0",
+  "strs": [],
+  "fields": []
+ },
+ "6344": {
+  "addr": "00A672D0",
+  "strs": [
+   "T_MSG_FRIEND_028"
+  ],
+  "fields": [
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "1"
+   }
+  ]
+ },
+ "6346": {
+  "addr": "00A679D0",
+  "strs": [
+   "T_MSG_FRIEND_030"
+  ],
+  "fields": [
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "1"
+   }
+  ]
+ },
+ "6348": {
+  "addr": "00A670C0",
+  "strs": [
+   "T_MSG_FRIEND_032"
+  ],
+  "fields": []
+ },
+ "6350": {
+  "addr": "00A677C0",
+  "strs": [
+   "T_MSG_FRIEND_034"
+  ],
+  "fields": []
+ },
+ "6381": {
+  "addr": "00A67EC0",
+  "strs": [
+   "T_MSG_HS_030"
+  ],
+  "fields": [
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "v29"
+   }
+  ]
+ },
+ "6383": {
+  "addr": "00A68290",
+  "strs": [
+   "T_MSG_HS_023",
+   "T_MSG_HS_024",
+   "T_MSG_HS_025",
+   "T_MSG_HS_036"
+  ],
+  "fields": []
+ },
+ "6390": {
+  "addr": "00A68380",
+  "strs": [
+   "T_MSG_HS_023",
+   "T_MSG_HS_024",
+   "T_MSG_HS_026",
+   "T_MSG_HS_025"
+  ],
+  "fields": []
+ },
+ "6392": {
+  "addr": "00A685E0",
+  "strs": [
+   "T_MSG_HS_013"
+  ],
+  "fields": []
+ },
+ "7420": {
+  "addr": "00A6C3C0",
+  "strs": [],
+  "fields": []
+ },
+ "7422": {
+  "addr": "00A6C490",
+  "strs": [],
+  "fields": []
+ },
+ "8072": {
+  "addr": "00A74120",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "Source = *a2;"
+   }
+  ]
+ },
+ "8304": {
+  "addr": "00A73FE0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v5 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v6 = a2[1];"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "result = a2[2];"
+   }
+  ]
+ },
+ "9101": {
+  "addr": "00A65B80",
+  "strs": [],
+  "fields": [
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v6 = *(_DWORD *)(a2 + 4);"
+   }
+  ]
+ },
+ "9111": {
+  "addr": "00A6A040",
+  "strs": [
+   "szGameID: %s\\n",
+   "iMiniGameAvatarState: %d\\n",
+   "iTeamIDNumber: %d\\n",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3606"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v144 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v133 = *(void **)Src;"
+   },
+   {
+    "off": 5,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v152 = *(void **)Src;"
+   },
+   {
+    "off": 9,
+    "size": 15,
+    "kind": "blob",
+    "depth": 1,
+    "src": "memcpy(Str2, Src, 0xFu);"
+   },
+   {
+    "off": 24,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v153 = *(void **)Src;"
+   },
+   {
+    "off": 28,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v154 = *(void **)Src;"
+   },
+   {
+    "off": 32,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v150 = *(void **)Src;"
+   },
+   {
+    "off": 36,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v145 = *(void **)Src;"
+   },
+   {
+    "off": 40,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v162 = *(void **)Src;"
+   },
+   {
+    "off": 44,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v151 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 48,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v134 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 52,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v156 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 56,
+    "size": 0,
+    "kind": "loop[v156]",
+    "depth": 1,
+    "src": "for ( j = 0; j < v156; ++j )"
+   },
+   {
+    "off": 56,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v120 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 60,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v147 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 64,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v157 = *(int ***)Src;"
+   },
+   {
+    "off": 68,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v136 = *(float *)Src;"
+   },
+   {
+    "off": 72,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v137 = *(float *)Src;"
+   },
+   {
+    "off": 76,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v138 = *(float *)Src;"
+   },
+   {
+    "off": 80,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v132 = *(void **)Src;"
+   },
+   {
+    "off": 84,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v160 = *(float *)Src;"
+   },
+   {
+    "off": 88,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v161 = *(void **)Src;"
+   },
+   {
+    "off": 92,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v158 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "9120": {
+  "addr": "00A69E60",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v15 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v13 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "9132": {
+  "addr": "00A6C9E0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v23 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v17 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 5,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v19 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 9,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v20 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 13,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v21 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 17,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v16 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 21,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v26 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 25,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v27 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 29,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v18 = *(_BYTE *)Src;"
+   },
+   {
+    "off": 30,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v25 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 34,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v24 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "9135": {
+  "addr": "00A6D4D0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v9 = *a2;"
+   }
+  ]
+ },
+ "9136": {
+  "addr": "00A6D750",
+  "strs": [],
+  "fields": []
+ },
+ "9141": {
+  "addr": "00A6E4D0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v9 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v13 = a2[1];"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v14 = a2[2];"
+   },
+   {
+    "off": 12,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v10 = a2[3];"
+   },
+   {
+    "off": 16,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v12 = a2[4];"
+   },
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v7 = *a2;"
+   }
+  ]
+ },
+ "9142": {
+  "addr": "00A71950",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v6 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v9 = a2[1];"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v10 = a2[2];"
+   },
+   {
+    "off": 12,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v4 = a2[3];"
+   },
+   {
+    "off": 16,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v5 = a2[4];"
+   }
+  ]
+ },
+ "9143": {
+  "addr": "00A71550",
+  "strs": [
+   "ProcessTCPPacket_NPCMoveEnd  iNPCID:%d Rotate:%f\\n"
+  ],
+  "fields": [
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v6 = *(float *)(a2 + 4);"
+   }
+  ]
+ },
+ "9147": {
+  "addr": "00A6E770",
+  "strs": [],
+  "fields": [
+   {
+    "off": 1,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v9 = *(_DWORD *)(a2 + 1);"
+   },
+   {
+    "off": 5,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v10 = *(_DWORD *)(a2 + 5);"
+   }
+  ]
+ },
+ "9157": {
+  "addr": "00A68BA0",
+  "strs": [
+   "T_MSG_CHAT_001",
+   "(%s>%s:) %s"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v24 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v26 = *(_DWORD *)(a2 + 1);"
+   },
+   {
+    "off": 20,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v27[3] = *(const void **)Src;"
+   },
+   {
+    "off": 24,
+    "size": 0,
+    "kind": "cstr",
+    "depth": 2,
+    "src": "strcpy(Destination, (const char *)Src);"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "strlen(Destination) + 1"
+   }
+  ]
+ },
+ "9158": {
+  "addr": "00A68E50",
+  "strs": [
+   "(%s>%s:) %s"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v19 = *a2;"
+   },
+   {
+    "off": 20,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "strlen(Destination) + 1"
+   }
+  ]
+ },
+ "9161": {
+  "addr": "00A713A0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v10 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v7 = a2[1];"
+   }
+  ]
+ },
+ "9171": {
+  "addr": "00A695A0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v11 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 0,
+    "kind": "loop[v11]",
+    "depth": 1,
+    "src": "for ( i = 0; i < v11; ++i )"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v12 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "Size = *(_DWORD *)Src;"
+   },
+   {
+    "off": 12,
+    "size": 0,
+    "kind": "blob?",
+    "depth": 2,
+    "src": "memcpy(Source, Src, Size);"
+   },
+   {
+    "off": 12,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "Size"
+   }
+  ]
+ },
+ "9177": {
+  "addr": "00A697B0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v34 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 0,
+    "kind": "loop[v34]",
+    "depth": 1,
+    "src": "for ( i = 0; i < v34; ++i )"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v35 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v36 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 12,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "Size = *(_DWORD *)Src;"
+   },
+   {
+    "off": 16,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "Size"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 3,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 1,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   },
+   {
+    "off": null,
+    "size": 0,
+    "kind": "advance",
+    "depth": 2,
+    "src": "4"
+   }
+  ]
+ },
+ "9191": {
+  "addr": "00A72240",
+  "strs": [],
+  "fields": []
+ },
+ "9230": {
+  "addr": "00A64E90",
+  "strs": [
+   "T_MSG_VL_MINIGAME_016",
+   "T_MSG_VL_MINIGAME_006",
+   "T_MSG_VL_MINIGAME_017",
+   "T_MSG_VL_MINIGAME_018"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v39 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 2,
+    "kind": "read",
+    "depth": 1,
+    "src": "v38 = *(_WORD *)Src;"
+   }
+  ]
+ },
+ "9233": {
+  "addr": "00A64710",
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_004",
+   "T_MSG_VL_MINIGAME_009"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v73 = *a2;"
+   }
+  ]
+ },
+ "9235": {
+  "addr": "00A65900",
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_009",
+   "T_MSG_VL_MINIGAME_005"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v25 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v24 = *(_WORD *)Src;"
+   }
+  ]
+ },
+ "9237": {
+  "addr": "00A65600",
+  "strs": [
+   "T_MSG_VL_MINIGAME_014",
+   "T_MSG_VL_MINIGAME_012",
+   "T_MSG_VL_MINIGAME_004",
+   "T_MSG_VL_MINIGAME_009"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v28 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v27 = *(_WORD *)Src;"
+   }
+  ]
+ },
+ "9239": {
+  "addr": "00A65220",
+  "strs": [
+   "T_MSG_VL_MINIGAME_010"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v14 = *a2;"
+   }
+  ]
+ },
+ "9240": {
+  "addr": "00A65470",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v12 = *a2;"
+   }
+  ]
+ },
+ "9242": {
+  "addr": "00A64670",
+  "strs": [
+   "T_MSG_VL_MINIGAME_002"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v15 = *a2;"
+   }
+  ]
+ },
+ "9250": {
+  "addr": "00A652C0",
+  "strs": [
+   "ChangeState: %d\\n",
+   ">> minigame end <<\\n"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v10 = *a2;"
+   }
+  ]
+ },
+ "9254": {
+  "addr": "00A64480",
+  "strs": [
+   "T_MSG_VL_MINIGAME_002",
+   "call_endgame"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v25 = *a2;"
+   }
+  ]
+ },
+ "9256": {
+  "addr": "00A65B60",
+  "strs": [],
+  "fields": []
+ },
+ "9259": {
+  "addr": "00A642D0",
+  "strs": [
+   "StageInfo:iMyMiniGameState %d iCurUserNum %d\\n",
+   "iMyMiniGameState %d \\n"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v10 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v11 = a2[1];"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v13 = a2[2];"
+   }
+  ]
+ },
+ "9261": {
+  "addr": "00A62C20",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v11 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 1,
+    "kind": "read",
+    "depth": 2,
+    "src": "v7 = *(char **)Src;"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v10 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 12,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v8 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 16,
+    "size": 15,
+    "kind": "blob",
+    "depth": 2,
+    "src": "memcpy(Str, Src, 0xFu);"
+   }
+  ]
+ },
+ "9263": {
+  "addr": "00A62DB0",
+  "strs": [
+   "Touch: %s, Caught: %s \\n"
+  ],
+  "fields": [
+   {
+    "off": 30,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v9 = *(_DWORD *)(a2 + 30);"
+   }
+  ]
+ },
+ "9265": {
+  "addr": "00A62D50",
+  "strs": [],
+  "fields": []
+ },
+ "9267": {
+  "addr": "00A6DB20",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v11 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v13 = a2[1];"
+   }
+  ]
+ },
+ "9269": {
+  "addr": "00A62B70",
+  "strs": [
+   "Runaway_Result: %d \\n"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v8 = *a2;"
+   }
+  ]
+ },
+ "9271": {
+  "addr": "00A63450",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v5 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "if ( a2[1] != 0 )"
+   }
+  ]
+ },
+ "9273": {
+  "addr": "00A63410",
+  "strs": [],
+  "fields": []
+ },
+ "9310": {
+  "addr": "00A63EB0",
+  "strs": [
+   "RoundDetailState: %d\\n"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v7 = *a2;"
+   }
+  ]
+ },
+ "9311": {
+  "addr": "00A64160",
+  "strs": [
+   "%d.%s"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "*(_DWORD *)v14 = *a2;"
+   }
+  ]
+ },
+ "9312": {
+  "addr": "00A63D90",
+  "strs": [
+   "Answer O\\n",
+   "Answer X\\n"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v9 = *a2;"
+   }
+  ]
+ },
+ "9313": {
+  "addr": "00A64010",
+  "strs": [
+   "QuestionResult  iResult : %d  iResultType: %d  \\n"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v9 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v8 = a2[1];"
+   }
+  ]
+ },
+ "9314": {
+  "addr": "00A63F70",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v8 = *a2;"
+   }
+  ]
+ },
+ "9316": {
+  "addr": "00A63880",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v6 = *a2;"
+   }
+  ]
+ },
+ "9317": {
+  "addr": "00A63930",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v6 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v7 = a2[1];"
+   }
+  ]
+ },
+ "9318": {
+  "addr": "00A635B0",
+  "strs": [
+   "T_MSG_VL_MINIGAME_016",
+   "T_MSG_VL_MINIGAME_017",
+   "T_MSG_VL_MINIGAME_018",
+   "T_MSG_VL_MINIGAME_031"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v28 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v29 = a2[1];"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v30 = a2[2];"
+   },
+   {
+    "off": 12,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v27 = a2[3];"
+   }
+  ]
+ },
+ "9322": {
+  "addr": "00A6D930",
+  "strs": [],
+  "fields": []
+ },
+ "9326": {
+  "addr": "00A6DC20",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v15 = *a2;"
+   }
+  ]
+ },
+ "9327": {
+  "addr": "00A6D6C0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 1,
+    "src": "v6 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 1,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v5 = a2[1];"
+   }
+  ]
+ },
+ "9330": {
+  "addr": "00A62EB0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v6 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v7 = a2[1];"
+   }
+  ]
+ },
+ "9332": {
+  "addr": "00A63340",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v6 = *a2;"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v7 = a2[2];"
+   }
+  ]
+ },
+ "9334": {
+  "addr": "00A62F60",
+  "strs": [
+   "CaughtCount total : %d, now : %d \\n",
+   "minigame_runaway_touch_succeed",
+   "minigame_runaway_touch_fail",
+   "call_mg_good"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v39 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v38 = a2[1];"
+   }
+  ]
+ },
+ "9338": {
+  "addr": "00A6DD90",
+  "strs": [
+   "LogicLayer_VSLobby.cpp",
+   "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterChangeTeam"
+  ],
+  "fields": [
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read-abs",
+    "depth": 1,
+    "src": "v62 = *(_DWORD *)(a2 + 4);"
+   }
+  ]
+ },
+ "9346": {
+  "addr": "00A639D0",
+  "strs": [
+   "T_MSG_VL_MINIGAME_REWORD_02",
+   "T_MSG_VL_MINIGAME_REWORD_03",
+   "T_MSG_VL_MINIGAME_REWORD_01"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v22 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v20 = a2[1];"
+   }
+  ]
+ },
+ "9348": {
+  "addr": "00A63C70",
+  "strs": [
+   "T_MSG_VL_MINIGAME_REWORD_04"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v11 = *a2;"
+   }
+  ]
+ },
+ "9350": {
+  "addr": "00A62A40",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v4 = *a2;"
+   }
+  ]
+ },
+ "9351": {
+  "addr": "00A62AC0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v7 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v6 = a2[1];"
+   },
+   {
+    "off": 8,
+    "size": 4,
+    "kind": "read[]",
+    "depth": 1,
+    "src": "v8 = a2[2];"
+   }
+  ]
+ },
+ "9352": {
+  "addr": "00A625E0",
+  "strs": [
+   "T_INFO_DATA_028",
+   "T_INFO_DATA_299",
+   "T_INFO_DATA_510",
+   "T_MSG_VL_MINIGAME_REWORD_06"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v34 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 0,
+    "kind": "loop[v38]",
+    "depth": 1,
+    "src": "for ( i = 0; i < v38; ++i )"
+   },
+   {
+    "off": 4,
+    "size": 15,
+    "kind": "blob",
+    "depth": 2,
+    "src": "memcpy(Source, Src, 0xFu);"
+   },
+   {
+    "off": 19,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v36 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 23,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v51 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "15008": {
+  "addr": "00A6F3E0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v47 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v40 = *(_WORD *)Src;"
+   },
+   {
+    "off": 6,
+    "size": 4,
+    "kind": "read",
+    "depth": 2,
+    "src": "v41 = *(_DWORD **)Src;"
+   },
+   {
+    "off": 10,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v44 = *(_WORD *)Src;"
+   },
+   {
+    "off": 12,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v43 = *(_WORD *)Src;"
+   },
+   {
+    "off": 14,
+    "size": 0,
+    "kind": "loop[v43]",
+    "depth": 2,
+    "src": "for ( i = 0; i < v43; ++i )"
+   },
+   {
+    "off": 14,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v38 = *(_WORD *)Src;"
+   },
+   {
+    "off": 16,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v35 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 20,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v37 = *(float *)Src;"
+   },
+   {
+    "off": 24,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v34 = *(float *)Src;"
+   },
+   {
+    "off": 28,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v46 = *(_WORD *)Src;"
+   },
+   {
+    "off": 30,
+    "size": 0,
+    "kind": "loop[v46]",
+    "depth": 2,
+    "src": "for ( j = 0; j < v46; ++j )"
+   },
+   {
+    "off": 30,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v28 = *(_WORD *)Src;"
+   },
+   {
+    "off": 32,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v31 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 36,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v29 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 40,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v32 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "15012": {
+  "addr": "00A6FAA0",
+  "strs": [
+   "T_MSG_QUEST_12"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v34 = *a2;"
+   },
+   {
+    "off": 4,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v30 = *(_WORD *)Src;"
+   },
+   {
+    "off": 6,
+    "size": 1,
+    "kind": "read",
+    "depth": 2,
+    "src": "v31 = *(char **)Src;"
+   },
+   {
+    "off": 10,
+    "size": 2,
+    "kind": "read",
+    "depth": 2,
+    "src": "v32 = *(_WORD *)Src;"
+   },
+   {
+    "off": 12,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v29 = *(_WORD *)Src;"
+   },
+   {
+    "off": 14,
+    "size": 0,
+    "kind": "loop[v29]",
+    "depth": 3,
+    "src": "for ( i = 0; i < v29; ++i )"
+   },
+   {
+    "off": 14,
+    "size": 2,
+    "kind": "read",
+    "depth": 4,
+    "src": "v21 = *(_WORD *)Src;"
+   },
+   {
+    "off": 16,
+    "size": 1,
+    "kind": "read",
+    "depth": 4,
+    "src": "v25 = *(char **)Src;"
+   },
+   {
+    "off": 20,
+    "size": 1,
+    "kind": "read",
+    "depth": 4,
+    "src": "v23 = *(char **)Src;"
+   },
+   {
+    "off": 24,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "v22 = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "15014": {
+  "addr": "00A6EDE0",
+  "strs": [],
+  "fields": [
+   {
+    "off": 0,
+    "size": 1,
+    "kind": "read",
+    "depth": 2,
+    "src": "v43 = *a2;"
+   },
+   {
+    "off": 1,
+    "size": 0,
+    "kind": "loop[v43]",
+    "depth": 2,
+    "src": "for ( i = 0; i < v43; ++i )"
+   },
+   {
+    "off": 1,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v36 = *(_WORD *)Src;"
+   },
+   {
+    "off": 3,
+    "size": 4,
+    "kind": "read",
+    "depth": 3,
+    "src": "v37 = *(_DWORD *)Src;"
+   },
+   {
+    "off": 7,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v40 = *(_WORD *)Src;"
+   },
+   {
+    "off": 9,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v39 = *(_WORD *)Src;"
+   },
+   {
+    "off": 11,
+    "size": 0,
+    "kind": "loop[v39]",
+    "depth": 3,
+    "src": "for ( j = 0; j < v39; ++j )"
+   },
+   {
+    "off": 11,
+    "size": 2,
+    "kind": "read",
+    "depth": 4,
+    "src": "*((_WORD *)v9 + 2) = *(_WORD *)Src;"
+   },
+   {
+    "off": 13,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "v34[2] = *(_DWORD *)Src;"
+   },
+   {
+    "off": 17,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "v34[3] = *(_DWORD *)Src;"
+   },
+   {
+    "off": 21,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "v34[6] = *(_DWORD *)Src;"
+   },
+   {
+    "off": 25,
+    "size": 2,
+    "kind": "read",
+    "depth": 3,
+    "src": "v41 = *(_WORD *)Src;"
+   },
+   {
+    "off": 27,
+    "size": 0,
+    "kind": "loop[v41]",
+    "depth": 3,
+    "src": "for ( k = 0; k < v41; ++k )"
+   },
+   {
+    "off": 27,
+    "size": 2,
+    "kind": "read",
+    "depth": 4,
+    "src": "*v8 = *(_WORD *)Src;"
+   },
+   {
+    "off": 29,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "*((_DWORD *)v32 + 1) = *(_DWORD *)Src;"
+   },
+   {
+    "off": 33,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "*((_DWORD *)v32 + 2) = *(_DWORD *)Src;"
+   },
+   {
+    "off": 37,
+    "size": 4,
+    "kind": "read",
+    "depth": 4,
+    "src": "*((_DWORD *)v32 + 3) = *(_DWORD *)Src;"
+   }
+  ]
+ },
+ "15016": {
+  "addr": "00A6EBF0",
+  "strs": [],
+  "fields": []
+ },
+ "15021": {
+  "addr": "00A701B0",
+  "strs": [
+   "[cheat] Quest Cheat Failed!!",
+   "[cheat] Quest Cheat OK!!"
+  ],
+  "fields": [
+   {
+    "off": 0,
+    "size": 4,
+    "kind": "read",
+    "depth": 1,
+    "src": "v5 = *a2;"
+   }
+  ]
+ }
+}

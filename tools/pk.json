@@ -1,0 +1,6595 @@
+{
+ "send": [
+  {
+   "f": "00981440",
+   "name": "_DWORD *__thiscall sub_981440(_DWORD **this, int a2)",
+   "op": 6620,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "009814E0",
+   "name": "_DWORD *__thiscall sub_9814E0(_DWORD **this, int a2)",
+   "op": 6632,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00981580",
+   "name": "_DWORD *__thiscall sub_981580(_DWORD **this, int a2, int a3)",
+   "op": 6621,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "*(_DWORD *)(a2 + 4 * i)"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "*(_DWORD *)(a3 + 4 * i)"
+    }
+   ]
+  },
+  {
+   "f": "00981670",
+   "name": "_DWORD *__thiscall sub_981670(int this, int a2)",
+   "op": 6622,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v4"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "009848B0",
+   "name": "_DWORD *__thiscall sub_9848B0(_DWORD **this, char a2, char *a3)",
+   "op": 6633,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3[20]"
+    },
+    {
+     "t": "blob",
+     "sz": 0,
+     "val": "a3 + 1"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3[24]"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3[16]"
+    }
+   ]
+  },
+  {
+   "f": "00990E30",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990E30(_DWORD **this, char a2, char a3)",
+   "op": 1035,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00990EE0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990EE0(_DWORD **this, int a2, float a3, float a4, float a5, int a6)",
+   "op": 1000,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    }
+   ]
+  },
+  {
+   "f": "00990FD0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990FD0(",
+   "op": 1001,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00991160",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991160(",
+   "op": 1028,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "009912B0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9912B0(",
+   "op": 1013,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00991450",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991450(",
+   "op": 1007,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a13"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a14"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a15"
+    }
+   ]
+  },
+  {
+   "f": "009916E0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9916E0(",
+   "op": 1030,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00991800",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991800(",
+   "op": 1034,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "009919E0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9919E0(",
+   "op": 1029,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    }
+   ]
+  },
+  {
+   "f": "00991AE0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991AE0(",
+   "op": 1008,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a17"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v25"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v26"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v27"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a17"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a18"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a14"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a15"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a16"
+    }
+   ]
+  },
+  {
+   "f": "00991ED0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991ED0(",
+   "op": 1011,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v16"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v15"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    }
+   ]
+  },
+  {
+   "f": "00992130",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992130(",
+   "op": 1017,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a14"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a15"
+    }
+   ]
+  },
+  {
+   "f": "00992460",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992460(",
+   "op": 1016,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v16"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v15"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a12"
+    }
+   ]
+  },
+  {
+   "f": "009926B0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9926B0(",
+   "op": 1019,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00992870",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992870(",
+   "op": 1012,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00992A30",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992A30(",
+   "op": 1020,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00992C10",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992C10(",
+   "op": 1021,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v16"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v15"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    }
+   ]
+  },
+  {
+   "f": "00992E80",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992E80(",
+   "op": 1022,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00993060",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993060(",
+   "op": 1023,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00993220",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993220(",
+   "op": 1023,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "009933E0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9933E0(",
+   "op": 1040,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "009935A0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9935A0(",
+   "op": 1025,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00993740",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993740(",
+   "op": 1043,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "009938E0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9938E0(",
+   "op": 1026,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00993AA0",
+   "name": "_DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)",
+   "op": 1027,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00993C60",
+   "name": "_DWORD *__thiscall sub_993C60(_DWORD **this, int a2, int a3, char a4, int a5, int a6, int a7, int a8, char a9)",
+   "op": 1031,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "0"
+    }
+   ]
+  },
+  {
+   "f": "00993E70",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993E70(_DWORD **this, char a2, char a3)",
+   "op": 1032,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00993F20",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993F20(_DWORD **this, char a2, int a3, int a4, int a5, int a6)",
+   "op": 1033,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v9"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    }
+   ]
+  },
+  {
+   "f": "009940A0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9940A0(",
+   "op": 1003,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v25"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a14"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a15"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a16"
+    }
+   ]
+  },
+  {
+   "f": "009943F0",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9943F0(",
+   "op": 1004,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v9"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "00994570",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_994570(",
+   "op": 1009,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00994730",
+   "name": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_994730(",
+   "op": 1015,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v9"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "009948B0",
+   "name": "_DWORD *__thiscall sub_9948B0(_DWORD **this, char a2)",
+   "op": 1301,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A152F0",
+   "name": "_DWORD *__thiscall sub_A152F0(_DWORD **this)",
+   "op": 6662,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A15380",
+   "name": "_DWORD *__thiscall sub_A15380(_DWORD **this, char a2, char a3)",
+   "op": 1244,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A15430",
+   "name": "_DWORD *__thiscall sub_A15430(_DWORD **this)",
+   "op": 6660,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A154C0",
+   "name": "_DWORD *__thiscall sub_A154C0(_DWORD **this)",
+   "op": 1245,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A15550",
+   "name": "_DWORD *__thiscall sub_A15550(_DWORD **this)",
+   "op": 6627,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A155E0",
+   "name": "_DWORD *__thiscall sub_A155E0(_DWORD **this)",
+   "op": 6628,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A15760",
+   "name": "void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)",
+   "op": 20005,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "TickCount"
+    }
+   ]
+  },
+  {
+   "f": "00A15760",
+   "name": "void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)",
+   "op": 6708,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": []
+  },
+  {
+   "f": "00A1AAD0",
+   "name": "void __thiscall sub_A1AAD0(int this, float a2)",
+   "op": 1036,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "*(_DWORD *)i"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*v3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)(v4 + 4)"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)(v5 + 8)"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*v6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)(v7 + 4)"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)(v8 + 8)"
+    }
+   ]
+  },
+  {
+   "f": "00A1AE70",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1AE70(_DWORD **this, int a2, char a3)",
+   "op": 1035,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A1AFF0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1AFF0(",
+   "op": 1000,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "(int)ExecutingProxy"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    }
+   ]
+  },
+  {
+   "f": "00A1B160",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B160(",
+   "op": 1001,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00A1B470",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B470(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+   "op": 1028,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "00A1B740",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B740(",
+   "op": 1013,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A1BA90",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1BA90(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+   "op": 1041,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "00A1BDA0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1BDA0(",
+   "op": 1007,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a13"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a14"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a15"
+    }
+   ]
+  },
+  {
+   "f": "00A1C340",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1C340(",
+   "op": 1030,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "(int)ExecutingProxy"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00A1C570",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1C570(",
+   "op": 1034,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00A1C920",
+   "name": "int __thiscall sub_A1C920(_DWORD **this)",
+   "op": 1300,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v9"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "**(_BYTE **)(i + 12)"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v5"
+    }
+   ]
+  },
+  {
+   "f": "00A1CF10",
+   "name": "_DWORD *__thiscall sub_A1CF10(_DWORD **this, int a2, char a3, char a4, float a5)",
+   "op": 1060,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    }
+   ]
+  },
+  {
+   "f": "00A1D070",
+   "name": "_DWORD *__thiscall sub_A1D070(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)",
+   "op": 1038,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    }
+   ]
+  },
+  {
+   "f": "00A1D220",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1D220(",
+   "op": 1029,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "(int)ExecutingProxy"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    }
+   ]
+  },
+  {
+   "f": "00A1D400",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1D400(",
+   "op": 1008,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a17"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v26"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v27"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v25"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v28"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a17"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a18"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a14"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a15"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a16"
+    }
+   ]
+  },
+  {
+   "f": "00A1DB00",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1DB00(",
+   "op": 1042,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00A1DEB0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1DEB0(",
+   "op": 1044,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00A1E200",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1E200(",
+   "op": 1011,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v15"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v16"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    }
+   ]
+  },
+  {
+   "f": "00A1E6A0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1E6A0(",
+   "op": 1017,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v25"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a14"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a15"
+    }
+   ]
+  },
+  {
+   "f": "00A1ECE0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1ECE0(",
+   "op": 1016,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v16"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a12"
+    }
+   ]
+  },
+  {
+   "f": "00A1F1B0",
+   "name": "_DWORD *__thiscall sub_A1F1B0(",
+   "op": 1242,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a10"
+    }
+   ]
+  },
+  {
+   "f": "00A1F4E0",
+   "name": "_DWORD *__thiscall sub_A1F4E0(_DWORD **this, char a2, char a3, char a4)",
+   "op": 1243,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    }
+   ]
+  },
+  {
+   "f": "00A1F5A0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1F5A0(",
+   "op": 1018,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v25"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v26"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a14"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a15"
+    }
+   ]
+  },
+  {
+   "f": "00A1FC90",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A1FC90(",
+   "op": 1019,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00A20020",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A20020(",
+   "op": 1012,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00A203B0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A203B0(",
+   "op": 1020,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    }
+   ]
+  },
+  {
+   "f": "00A20760",
+   "name": "void __thiscall CLogicLayer_Game::sub_A20760(",
+   "op": 1021,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v17"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v16"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v15"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v18"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    }
+   ]
+  },
+  {
+   "f": "00A20C80",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A20C80(",
+   "op": 1022,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00A21030",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A21030(",
+   "op": 1023,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A213A0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A213A0(",
+   "op": 1024,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A21710",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A21710(",
+   "op": 1040,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A21A80",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A21A80(",
+   "op": 1025,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A21DD0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A21DD0(",
+   "op": 1043,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A220C0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A220C0(",
+   "op": 1026,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    }
+   ]
+  },
+  {
+   "f": "00A22430",
+   "name": "_DWORD *__thiscall sub_A22430(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)",
+   "op": 1039,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    }
+   ]
+  },
+  {
+   "f": "00A225E0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A225E0(",
+   "op": 1027,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v15"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00A23920",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A23920(",
+   "op": 1031,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "(char)ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v14"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "(char)ExecutingProxy"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v17"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a10"
+    }
+   ]
+  },
+  {
+   "f": "00A23D60",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A23D60(_DWORD **this, int a2, char a3)",
+   "op": 1032,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A23EE0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A23EE0(_DWORD **this, int a2, int a3, int a4, int a5, int a6)",
+   "op": 1033,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v9"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a6"
+    }
+   ]
+  },
+  {
+   "f": "00A241D0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A241D0(",
+   "op": 1003,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v25"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v22"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v21"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v23"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v19"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v20"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v26"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v24"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a12"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a13"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a14"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a15"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a16"
+    }
+   ]
+  },
+  {
+   "f": "00A24850",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A24850(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+   "op": 1004,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "00A24B60",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A24B60(",
+   "op": 1009,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v13"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a9"
+    }
+   ]
+  },
+  {
+   "f": "00A24EF0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A24EF0(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+   "op": 1015,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v11"
+    },
+    {
+     "t": "u16",
+     "sz": 2,
+     "val": "v10"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "*(float *)&a7"
+    }
+   ]
+  },
+  {
+   "f": "00A2FC90",
+   "name": "_BYTE *__thiscall CLogicLayer_Game::sub_A2FC90(int this, int a2, int a3, int a4)",
+   "op": 1037,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": []
+  },
+  {
+   "f": "00A2FF60",
+   "name": "_DWORD *__thiscall sub_A2FF60(_DWORD **this)",
+   "op": 1103,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6CFC"
+    }
+   ]
+  },
+  {
+   "f": "00A30000",
+   "name": "_DWORD *sub_A30000()",
+   "op": 1101,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6D08"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v2"
+    },
+    {
+     "t": "blob",
+     "sz": 0,
+     "val": "dword_11B6CEC"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6CFC"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6C7C"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6D00"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6D04"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "flt_11B6D0C"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6E04"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v1"
+    },
+    {
+     "t": "blob",
+     "sz": 0,
+     "val": "(void *)dword_11B6D14[3 * i]"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6C80"
+    }
+   ]
+  },
+  {
+   "f": "00A30250",
+   "name": "_DWORD *__thiscall sub_A30250(_DWORD **this, struct Concurrency::details::UMSThreadProxy *ExecutingProxy)",
+   "op": 1102,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "(int)ExecutingProxy"
+    }
+   ]
+  },
+  {
+   "f": "00A37650",
+   "name": "_DWORD *__thiscall sub_A37650(int this, char a2, char a3, int a4)",
+   "op": 6702,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v9"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a4"
+    }
+   ]
+  },
+  {
+   "f": "00A37780",
+   "name": "_DWORD *__thiscall sub_A37780(_DWORD **this, char a2, char a3)",
+   "op": 6703,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A37830",
+   "name": "_DWORD *__thiscall sub_A37830(_DWORD **this, char a2)",
+   "op": 6705,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A378D0",
+   "name": "char *__thiscall sub_A378D0(int this, int a2)",
+   "op": 6704,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "*v6"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "*((_BYTE *)v8 + 20)"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "*((_BYTE *)v8 + 16)"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v8[172]"
+    },
+    {
+     "t": "blob",
+     "sz": 0,
+     "val": "(char *)v8 + 1"
+    }
+   ]
+  },
+  {
+   "f": "00A37AD0",
+   "name": "_DWORD *__thiscall sub_A37AD0(_DWORD **this, int a2)",
+   "op": 6704,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "*((_BYTE *)v7 + 20)"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "*((_BYTE *)v7 + 16)"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v7[172]"
+    },
+    {
+     "t": "blob",
+     "sz": 0,
+     "val": "(char *)v7 + 1"
+    }
+   ]
+  },
+  {
+   "f": "00A37C40",
+   "name": "_DWORD *__thiscall sub_A37C40(_DWORD **this)",
+   "op": 6619,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A37CD0",
+   "name": "_DWORD *__thiscall sub_A37CD0(_DWORD **this)",
+   "op": 6612,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A37D60",
+   "name": "_DWORD *__thiscall sub_A37D60(_DWORD **this)",
+   "op": 6625,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A37DF0",
+   "name": "_DWORD *__thiscall sub_A37DF0(_DWORD **this)",
+   "op": 6613,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A387D0",
+   "name": "_DWORD *__thiscall sub_A387D0(_DWORD **this)",
+   "op": 5014,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A38860",
+   "name": "_DWORD *__thiscall sub_A38860(_DWORD **this)",
+   "op": 5015,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A388F0",
+   "name": "_DWORD *__thiscall sub_A388F0(_DWORD **this, unsigned __int8 a2, int a3)",
+   "op": 6623,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A38CA0",
+   "name": "_DWORD *__thiscall sub_A38CA0(_DWORD **this, char a2)",
+   "op": 1230,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A38D40",
+   "name": "_DWORD *__thiscall sub_A38D40(_DWORD **this, char a2, char a3)",
+   "op": 1304,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A38DF0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A38DF0(_DWORD **this, char a2, char a3)",
+   "op": 1045,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A38ED0",
+   "name": "_DWORD *__thiscall CLogicLayer_Game::sub_A38ED0(_DWORD **this, char a2, char a3)",
+   "op": 1046,
+   "cm": [
+    "// [PyClassInformer] virtual method of CLogicLayer_GamePlayGround (CLogicLayer_GamePlayGround: CLogicLayer_Game, CLogicLayer); virtual method of CLogicLayer_GamePractice (CLogicLayer_GamePractice: CLogicLayer_Game, CLogicLayer, CLogicLayer_PracticeValue); virtual method of CLogicLayer_Game (CLogicLayer_Game: CLogicLayer)"
+   ],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A39400",
+   "name": "_DWORD *__thiscall sub_A39400(_DWORD **this, char a2, char a3, char a4)",
+   "op": 1240,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    }
+   ]
+  },
+  {
+   "f": "00A40FE0",
+   "name": "_DWORD *__thiscall sub_A40FE0(_DWORD **this, char a2, char a3)",
+   "op": 1047,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A46070",
+   "name": "_DWORD *__thiscall sub_A46070(_DWORD **this, int a2)",
+   "op": 6619,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A46110",
+   "name": "_DWORD *__thiscall sub_A46110(int this, unsigned int a2)",
+   "op": 6600,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v28"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v29"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v31"
+    }
+   ]
+  },
+  {
+   "f": "00A468A0",
+   "name": "_DWORD *__thiscall sub_A468A0(int this, unsigned int a2)",
+   "op": 6601,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v26"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "*i"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v31"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v21"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "0"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v27++"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v24++"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "*(_DWORD *)(this + 256)"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v10"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v9"
+    }
+   ]
+  },
+  {
+   "f": "00A47180",
+   "name": "_DWORD *__thiscall sub_A47180(_DWORD **this, int a2)",
+   "op": 6611,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A47220",
+   "name": "_DWORD *__thiscall sub_A47220(_DWORD *this)",
+   "op": 6602,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v4"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v3"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "dword_11B6078"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "v5"
+    }
+   ]
+  },
+  {
+   "f": "00A47360",
+   "name": "_DWORD *__thiscall sub_A47360(int this, char a2, char a3, char a4, char a5)",
+   "op": 6603,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a2"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v15"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "0"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v17"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "1"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v19"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a5"
+    }
+   ]
+  },
+  {
+   "f": "00A476A0",
+   "name": "_DWORD *__thiscall sub_A476A0(_DWORD **this, int a2)",
+   "op": 6604,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A47740",
+   "name": "_DWORD *__thiscall sub_A47740(_DWORD **this, int a2)",
+   "op": 6610,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A477E0",
+   "name": "_DWORD *__thiscall sub_A477E0(_DWORD **this, int a2)",
+   "op": 6605,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A47880",
+   "name": "_DWORD *__thiscall sub_A47880(_DWORD **this, int a2)",
+   "op": 6631,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A47920",
+   "name": "_DWORD *__thiscall sub_A47920(_DWORD **this, int a2, int a3)",
+   "op": 6617,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    }
+   ]
+  },
+  {
+   "f": "00A479D0",
+   "name": "_DWORD *__thiscall sub_A479D0(_DWORD **this)",
+   "op": 6606,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47A60",
+   "name": "_DWORD *__thiscall sub_A47A60(_DWORD **this)",
+   "op": 6614,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47AF0",
+   "name": "_DWORD *__thiscall sub_A47AF0(_DWORD **this)",
+   "op": 6615,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47B80",
+   "name": "_DWORD *__thiscall sub_A47B80(_DWORD **this)",
+   "op": 6630,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47C10",
+   "name": "_DWORD *__thiscall sub_A47C10(_DWORD **this)",
+   "op": 6618,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47CA0",
+   "name": "_DWORD *__thiscall sub_A47CA0(_DWORD **this, int a2)",
+   "op": 6607,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    }
+   ]
+  },
+  {
+   "f": "00A47D40",
+   "name": "_DWORD *__thiscall sub_A47D40(_DWORD **this)",
+   "op": 6640,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47DD0",
+   "name": "_DWORD *__thiscall sub_A47DD0(_DWORD **this)",
+   "op": 6608,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A47F10",
+   "name": "_DWORD *__thiscall sub_A47F10(_DWORD **this)",
+   "op": 6609,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A48660",
+   "name": "_DWORD *__thiscall sub_A48660(_DWORD **this, int a2)",
+   "op": 6625,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A48700",
+   "name": "_DWORD *__thiscall sub_A48700(_DWORD **this, int a2)",
+   "op": 6612,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A4A9B0",
+   "name": "void __thiscall sub_A4A9B0(int this, float a2)",
+   "op": 6629,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A4BB00",
+   "name": "_DWORD *__thiscall sub_A4BB00(_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8)",
+   "op": 6501,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a7"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "a8"
+    }
+   ]
+  },
+  {
+   "f": "00A4BC00",
+   "name": "_DWORD *__thiscall sub_A4BC00(",
+   "op": 6500,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a2"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "a3"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a4"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a5"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a8"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "val": "a10"
+    }
+   ]
+  },
+  {
+   "f": "00A4C900",
+   "name": "_DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)",
+   "op": 1244,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A4C9B0",
+   "name": "_DWORD *__thiscall sub_A4C9B0(int this, int a2)",
+   "op": 6661,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A4CAD0",
+   "name": "_DWORD *__thiscall sub_A4CAD0(int this, int a2)",
+   "op": 6629,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A4CDC0",
+   "name": "_DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)",
+   "op": 20005,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v6"
+    },
+    {
+     "t": "u32",
+     "sz": 4,
+     "val": "v5"
+    }
+   ]
+  },
+  {
+   "f": "00A4CEE0",
+   "name": "_DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)",
+   "op": 1231,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v4"
+    }
+   ]
+  },
+  {
+   "f": "00A4CFA0",
+   "name": "_DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)",
+   "op": 1305,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v4"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v6"
+    }
+   ]
+  },
+  {
+   "f": "00A4D080",
+   "name": "_DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)",
+   "op": 1241,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v6"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v4"
+    }
+   ]
+  },
+  {
+   "f": "00A4D770",
+   "name": "void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)",
+   "op": 1300,
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v18"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v20"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v7"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "val": "v8"
+    }
+   ]
+  },
+  {
+   "f": "00A58CC0",
+   "name": "_DWORD *__thiscall sub_A58CC0(_DWORD **this)",
+   "op": 5011,
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A58D50",
+   "name": "_DWORD *__thiscall sub_A58D50(_DWORD **this)",
+   "op": 5013,
+   "cm": [],
+   "seq": []
+  }
+ ],
+ "recv": [
+  {
+   "f": "00A4BDA0",
+   "name": "_DWORD *__cdecl sub_A4BDA0(unsigned __int16 *a1)",
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A57890",
+   "name": "void __thiscall sub_A57890(_DWORD **this, unsigned __int16 *a2, int a3)",
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00A57890",
+   "name": "void __thiscall sub_A57890(_DWORD **this, unsigned __int16 *a2, int a3)",
+   "cm": [],
+   "seq": []
+  },
+  {
+   "f": "00B0E060",
+   "name": "int __thiscall sub_B0E060(char *this, unsigned __int16 *a2)",
+   "cm": [],
+   "seq": [
+    {
+     "t": "u8",
+     "sz": 1,
+     "var": "&v8"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "var": "&v5"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "var": "&v12"
+    },
+    {
+     "t": "u8",
+     "sz": 1,
+     "var": "&v9"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "var": "&v6"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "var": "&v7"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "var": "&v10"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "var": "&v11"
+    },
+    {
+     "t": "f32",
+     "sz": 4,
+     "var": "&v13"
+    }
+   ]
+  },
+  {
+   "f": "00C6EE00",
+   "name": "_DWORD *__thiscall CPacketDecomposer::possible_ctor_or_dtor_1(_DWORD *this, unsigned __int16 *a2)",
+   "cm": [
+    "// [PyClassInformer] possible constructor/destructor of CPacketDecomposer"
+   ],
+   "seq": []
+  }
+ ]
+}

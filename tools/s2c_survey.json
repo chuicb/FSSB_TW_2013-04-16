@@ -1,0 +1,1292 @@
+{
+ "lobby": {
+  "1024": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A71AC0"
+   ],
+   "addr": "00A71AC0",
+   "strs": [
+    "T_MSG_NET_003",
+    "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+    "%s : LogicLayer Process_UserCertResult2 TCPClientDisconnected!"
+   ],
+   "fwd_ui": false
+  },
+  "5002": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A68840",
+    "sub_8A9930"
+   ],
+   "addr": "00A68840",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "5552": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A68700"
+   ],
+   "addr": "00A68700",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "5562": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 1,
+   "forward": [
+    "sub_A687F0",
+    "sub_5F15E0"
+   ],
+   "addr": "00A687F0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6007": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6C920",
+    "sub_633310",
+    "sub_A996D0"
+   ],
+   "addr": "00A6C920",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6009": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A72440"
+   ],
+   "addr": "00A72440",
+   "strs": [
+    "T_MSG_LEAGUE_012",
+    "T_MSG_LEAGUE_020",
+    "T_MSG_LEAGUE_019",
+    "T_MSG_LEAGUE_018"
+   ],
+   "fwd_ui": false
+  },
+  "6039": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6C560"
+   ],
+   "addr": "00A6C560",
+   "strs": [
+    "T_MSG_FRIEND_007"
+   ],
+   "fwd_ui": false
+  },
+  "6077": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65CA0"
+   ],
+   "addr": "00A65CA0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6082": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A72F90"
+   ],
+   "addr": "00A72F90",
+   "strs": [
+    "T_MSG_NET_009",
+    "%04u_%02u_%02u_%02u_%02u_%02u_LogOut.log",
+    "%s : Process_EnterChannel TCPClientDisconnected!"
+   ],
+   "fwd_ui": false
+  },
+  "6122": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A71A60"
+   ],
+   "addr": "00A71A60",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6140": {
+   "payload_param": "a2",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65D30"
+   ],
+   "addr": "00A65D30",
+   "strs": [
+    "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2514",
+    "CLogicLayer_VSLobby::Process_ChangeItemInfoApply:2535",
+    "LogicLayer_VSLobby.cpp",
+    "CLogicLayer_VSLobby::Process_ChangeItemInfoApply"
+   ],
+   "fwd_ui": false
+  },
+  "6301": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A73C50"
+   ],
+   "addr": "00A73C50",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6302": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A73E00"
+   ],
+   "addr": "00A73E00",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6311": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65C40"
+   ],
+   "addr": "00A65C40",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6331": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A66810"
+   ],
+   "addr": "00A66810",
+   "strs": [
+    "T_MSG_FRIEND_002",
+    "T_MSG_FRIEND_024",
+    "T_MSG_FRIEND_035",
+    "T_MSG_FRIEND_004"
+   ],
+   "fwd_ui": false
+  },
+  "6336": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A665F0"
+   ],
+   "addr": "00A665F0",
+   "strs": [
+    "T_MSG_FRIEND_005"
+   ],
+   "fwd_ui": false
+  },
+  "6340": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A665A0",
+    "sub_A93EC0"
+   ],
+   "addr": "00A665A0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "6344": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A672D0"
+   ],
+   "addr": "00A672D0",
+   "strs": [
+    "T_MSG_FRIEND_028"
+   ],
+   "fwd_ui": false
+  },
+  "6346": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A679D0"
+   ],
+   "addr": "00A679D0",
+   "strs": [
+    "T_MSG_FRIEND_030"
+   ],
+   "fwd_ui": false
+  },
+  "6348": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A670C0"
+   ],
+   "addr": "00A670C0",
+   "strs": [
+    "T_MSG_FRIEND_032"
+   ],
+   "fwd_ui": false
+  },
+  "6350": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A677C0"
+   ],
+   "addr": "00A677C0",
+   "strs": [
+    "T_MSG_FRIEND_034"
+   ],
+   "fwd_ui": false
+  },
+  "6381": {
+   "payload_param": "a3",
+   "ptype": "_WORD",
+   "fields": [],
+   "size": 0,
+   "dwords": 1,
+   "forward": [
+    "sub_A67EC0"
+   ],
+   "addr": "00A67EC0",
+   "strs": [
+    "T_MSG_HS_030"
+   ],
+   "fwd_ui": false
+  },
+  "6383": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A68290"
+   ],
+   "addr": "00A68290",
+   "strs": [
+    "T_MSG_HS_023",
+    "T_MSG_HS_024",
+    "T_MSG_HS_025",
+    "T_MSG_HS_036"
+   ],
+   "fwd_ui": false
+  },
+  "6390": {
+   "payload_param": "a2",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A68380"
+   ],
+   "addr": "00A68380",
+   "strs": [
+    "T_MSG_HS_023",
+    "T_MSG_HS_024",
+    "T_MSG_HS_026",
+    "T_MSG_HS_025"
+   ],
+   "fwd_ui": false
+  },
+  "6392": {
+   "payload_param": "a2",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A685E0"
+   ],
+   "addr": "00A685E0",
+   "strs": [
+    "T_MSG_HS_013"
+   ],
+   "fwd_ui": false
+  },
+  "7420": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6C3C0"
+   ],
+   "addr": "00A6C3C0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "7422": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6C490"
+   ],
+   "addr": "00A6C490",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "8072": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A74120"
+   ],
+   "addr": "00A74120",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "8304": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A73FE0"
+   ],
+   "addr": "00A73FE0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9101": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65B80"
+   ],
+   "addr": "00A65B80",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9111": {
+   "payload_param": "a2",
+   "ptype": "char",
+   "fields": [],
+   "size": 0,
+   "dwords": 1,
+   "forward": [
+    "sub_A6A040"
+   ],
+   "addr": "00A6A040",
+   "strs": [
+    "szGameID: %s\\n",
+    "iMiniGameAvatarState: %d\\n",
+    "iTeamIDNumber: %d\\n",
+    "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterInfo:3606"
+   ],
+   "fwd_ui": false
+  },
+  "9120": {
+   "payload_param": "a2",
+   "ptype": "char",
+   "fields": [],
+   "size": 0,
+   "dwords": 1,
+   "forward": [
+    "sub_A69E60"
+   ],
+   "addr": "00A69E60",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9132": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6C9E0",
+    "sub_A71630"
+   ],
+   "addr": "00A6C9E0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9135": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6D4D0"
+   ],
+   "addr": "00A6D4D0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9136": {
+   "payload_param": "a3",
+   "ptype": "unsigned __int16",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6D750",
+    "sub_A70710"
+   ],
+   "addr": "00A6D750",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9141": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6E4D0"
+   ],
+   "addr": "00A6E4D0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9142": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A71950"
+   ],
+   "addr": "00A71950",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9143": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A71550"
+   ],
+   "addr": "00A71550",
+   "strs": [
+    "ProcessTCPPacket_NPCMoveEnd  iNPCID:%d Rotate:%f\\n"
+   ],
+   "fwd_ui": false
+  },
+  "9147": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6E770"
+   ],
+   "addr": "00A6E770",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9157": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A68BA0"
+   ],
+   "addr": "00A68BA0",
+   "strs": [
+    "T_MSG_CHAT_001",
+    "(%s>%s:) %s"
+   ],
+   "fwd_ui": false
+  },
+  "9158": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A68E50"
+   ],
+   "addr": "00A68E50",
+   "strs": [
+    "(%s>%s:) %s"
+   ],
+   "fwd_ui": false
+  },
+  "9161": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A713A0"
+   ],
+   "addr": "00A713A0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9171": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A695A0"
+   ],
+   "addr": "00A695A0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9177": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A697B0"
+   ],
+   "addr": "00A697B0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9191": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A72240"
+   ],
+   "addr": "00A72240",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9230": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A64E90"
+   ],
+   "addr": "00A64E90",
+   "strs": [
+    "T_MSG_VL_MINIGAME_016",
+    "T_MSG_VL_MINIGAME_006",
+    "T_MSG_VL_MINIGAME_017",
+    "T_MSG_VL_MINIGAME_018"
+   ],
+   "fwd_ui": false
+  },
+  "9233": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A64710"
+   ],
+   "addr": "00A64710",
+   "strs": [
+    "T_MSG_VL_MINIGAME_014",
+    "T_MSG_VL_MINIGAME_012",
+    "T_MSG_VL_MINIGAME_004",
+    "T_MSG_VL_MINIGAME_009"
+   ],
+   "fwd_ui": false
+  },
+  "9235": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65900"
+   ],
+   "addr": "00A65900",
+   "strs": [
+    "T_MSG_VL_MINIGAME_014",
+    "T_MSG_VL_MINIGAME_012",
+    "T_MSG_VL_MINIGAME_009",
+    "T_MSG_VL_MINIGAME_005"
+   ],
+   "fwd_ui": false
+  },
+  "9237": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65600"
+   ],
+   "addr": "00A65600",
+   "strs": [
+    "T_MSG_VL_MINIGAME_014",
+    "T_MSG_VL_MINIGAME_012",
+    "T_MSG_VL_MINIGAME_004",
+    "T_MSG_VL_MINIGAME_009"
+   ],
+   "fwd_ui": false
+  },
+  "9239": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65220"
+   ],
+   "addr": "00A65220",
+   "strs": [
+    "T_MSG_VL_MINIGAME_010"
+   ],
+   "fwd_ui": false
+  },
+  "9240": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65470"
+   ],
+   "addr": "00A65470",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9242": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A64670"
+   ],
+   "addr": "00A64670",
+   "strs": [
+    "T_MSG_VL_MINIGAME_002"
+   ],
+   "fwd_ui": false
+  },
+  "9250": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A652C0"
+   ],
+   "addr": "00A652C0",
+   "strs": [
+    "ChangeState: %d\\n",
+    ">> minigame end <<\\n"
+   ],
+   "fwd_ui": false
+  },
+  "9254": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A64480"
+   ],
+   "addr": "00A64480",
+   "strs": [
+    "T_MSG_VL_MINIGAME_002",
+    "call_endgame"
+   ],
+   "fwd_ui": false
+  },
+  "9256": {
+   "payload_param": "a2",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A65B60"
+   ],
+   "addr": "00A65B60",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9259": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A642D0"
+   ],
+   "addr": "00A642D0",
+   "strs": [
+    "StageInfo:iMyMiniGameState %d iCurUserNum %d\\n",
+    "iMyMiniGameState %d \\n"
+   ],
+   "fwd_ui": false
+  },
+  "9261": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62C20"
+   ],
+   "addr": "00A62C20",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9263": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62DB0"
+   ],
+   "addr": "00A62DB0",
+   "strs": [
+    "Touch: %s, Caught: %s \\n"
+   ],
+   "fwd_ui": false
+  },
+  "9265": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62D50"
+   ],
+   "addr": "00A62D50",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9267": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6DB20"
+   ],
+   "addr": "00A6DB20",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9269": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62B70"
+   ],
+   "addr": "00A62B70",
+   "strs": [
+    "Runaway_Result: %d \\n"
+   ],
+   "fwd_ui": false
+  },
+  "9271": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63450"
+   ],
+   "addr": "00A63450",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9273": {
+   "payload_param": "a2",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63410"
+   ],
+   "addr": "00A63410",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9310": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63EB0"
+   ],
+   "addr": "00A63EB0",
+   "strs": [
+    "RoundDetailState: %d\\n"
+   ],
+   "fwd_ui": false
+  },
+  "9311": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A64160"
+   ],
+   "addr": "00A64160",
+   "strs": [
+    "%d.%s"
+   ],
+   "fwd_ui": false
+  },
+  "9312": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63D90"
+   ],
+   "addr": "00A63D90",
+   "strs": [
+    "Answer O\\n",
+    "Answer X\\n"
+   ],
+   "fwd_ui": false
+  },
+  "9313": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A64010"
+   ],
+   "addr": "00A64010",
+   "strs": [
+    "QuestionResult  iResult : %d  iResultType: %d  \\n"
+   ],
+   "fwd_ui": false
+  },
+  "9314": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63F70"
+   ],
+   "addr": "00A63F70",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9316": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63880"
+   ],
+   "addr": "00A63880",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9317": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63930"
+   ],
+   "addr": "00A63930",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9318": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A635B0"
+   ],
+   "addr": "00A635B0",
+   "strs": [
+    "T_MSG_VL_MINIGAME_016",
+    "T_MSG_VL_MINIGAME_017",
+    "T_MSG_VL_MINIGAME_018",
+    "T_MSG_VL_MINIGAME_031"
+   ],
+   "fwd_ui": false
+  },
+  "9322": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6D930"
+   ],
+   "addr": "00A6D930",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9326": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6DC20"
+   ],
+   "addr": "00A6DC20",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9327": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6D6C0"
+   ],
+   "addr": "00A6D6C0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9330": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62EB0"
+   ],
+   "addr": "00A62EB0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9332": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63340"
+   ],
+   "addr": "00A63340",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9334": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62F60"
+   ],
+   "addr": "00A62F60",
+   "strs": [
+    "CaughtCount total : %d, now : %d \\n",
+    "minigame_runaway_touch_succeed",
+    "minigame_runaway_touch_fail",
+    "call_mg_good"
+   ],
+   "fwd_ui": false
+  },
+  "9338": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6DD90"
+   ],
+   "addr": "00A6DD90",
+   "strs": [
+    "LogicLayer_VSLobby.cpp",
+    "CLogicLayer_VSLobby::ProcessTCPPacket_CharacterChangeTeam"
+   ],
+   "fwd_ui": false
+  },
+  "9346": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A639D0"
+   ],
+   "addr": "00A639D0",
+   "strs": [
+    "T_MSG_VL_MINIGAME_REWORD_02",
+    "T_MSG_VL_MINIGAME_REWORD_03",
+    "T_MSG_VL_MINIGAME_REWORD_01"
+   ],
+   "fwd_ui": false
+  },
+  "9348": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A63C70"
+   ],
+   "addr": "00A63C70",
+   "strs": [
+    "T_MSG_VL_MINIGAME_REWORD_04"
+   ],
+   "fwd_ui": false
+  },
+  "9350": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62A40"
+   ],
+   "addr": "00A62A40",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9351": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A62AC0"
+   ],
+   "addr": "00A62AC0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "9352": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A625E0"
+   ],
+   "addr": "00A625E0",
+   "strs": [
+    "T_INFO_DATA_028",
+    "T_INFO_DATA_299",
+    "T_INFO_DATA_510",
+    "T_MSG_VL_MINIGAME_REWORD_06"
+   ],
+   "fwd_ui": false
+  },
+  "15008": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6F3E0"
+   ],
+   "addr": "00A6F3E0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "15012": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6FAA0"
+   ],
+   "addr": "00A6FAA0",
+   "strs": [
+    "T_MSG_QUEST_12"
+   ],
+   "fwd_ui": false
+  },
+  "15014": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6EDE0"
+   ],
+   "addr": "00A6EDE0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "15016": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A6EBF0"
+   ],
+   "addr": "00A6EBF0",
+   "strs": [],
+   "fwd_ui": false
+  },
+  "15021": {
+   "payload_param": "a3",
+   "ptype": "int",
+   "fields": [],
+   "size": 0,
+   "dwords": 0,
+   "forward": [
+    "sub_A701B0"
+   ],
+   "addr": "00A701B0",
+   "strs": [
+    "[cheat] Quest Cheat Failed!!",
+    "[cheat] Quest Cheat OK!!"
+   ],
+   "fwd_ui": false
+  }
+ },
+ "game": {}
+}

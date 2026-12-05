@@ -1,0 +1,2425 @@
+{
+ "5318": {
+  "cls": [],
+  "fn": "int sub_44AD60()",
+  "n": 1
+ },
+ "6357": {
+  "cls": [
+   "CInterfaceLayer_PopupRandomCard"
+  ],
+  "fn": "int __thiscall sub_44C5E0(int this, int a2, int a3, int a4)",
+  "n": 2
+ },
+ "6073": {
+  "cls": [
+   "CInterfaceLayer_Item",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SpecialClothesShop"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_RandomCardShop::sub_456890(int this, char *Str1, int a3)",
+  "n": 7
+ },
+ "6101": {
+  "cls": [
+   "CInterfaceLayer_CoachCardShop",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyCoachCard",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SkillShop",
+   "CInterfaceLayer_SpecialClothesShop"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_RandomCardShop::sub_457080(_DWORD **this, char *Str1, int a3)",
+  "n": 16
+ },
+ "6061": {
+  "cls": [
+   "CInterfaceLayer_CoachCardShop",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyCoachCard",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SkillShop",
+   "CInterfaceLayer_SpecialClothesShop"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_RandomCardShop::sub_457080(_DWORD **this, char *Str1, int a3)",
+  "n": 16
+ },
+ "6151": {
+  "cls": [
+   "CInterfaceLayer_ClubList",
+   "CInterfaceLayer_ClubManage",
+   "CInterfaceLayer_CoachCardShop",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyClub",
+   "CInterfaceLayer_MyCoachCard",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_MySpecialTeam",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SkillShop",
+   "CInterfaceLayer_SpecialClothesShop",
+   "CInterfaceLayer_SpecialTeamList"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_RandomCardShop::sub_457080(_DWORD **this, char *Str1, int a3)",
+  "n": 14
+ },
+ "6411": {
+  "cls": [
+   "CInterfaceLayer_CoachCardShop",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyCoachCard",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SkillShop",
+   "CInterfaceLayer_SpecialClothesShop"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_RandomCardShop::sub_457080(_DWORD **this, char *Str1, int a3)",
+  "n": 10
+ },
+ "6766": {
+  "cls": [
+   "CInterfaceLayer_CoachCardShop",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyCoachCard",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SkillShop"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_RandomCardShop::sub_457080(_DWORD **this, char *Str1, int a3)",
+  "n": 8
+ },
+ "6812": {
+  "cls": [
+   "CInterfaceLayer_ClubLobby",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_RandomCardShop",
+   "CInterfaceLayer_SkillShop",
+   "CInterfaceLayer_SpecialClothesShop"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_RandomCardShop::sub_457080(_DWORD **this, char *Str1, int a3)",
+  "n": 8
+ },
+ "6353": {
+  "cls": [],
+  "fn": "int __thiscall sub_4592C0(_DWORD *this)",
+  "n": 2
+ },
+ "6355": {
+  "cls": [],
+  "fn": "int sub_4593D0()",
+  "n": 1
+ },
+ "6359": {
+  "cls": [],
+  "fn": "int sub_459490()",
+  "n": 1
+ },
+ "6038": {
+  "cls": [
+   "CInterfaceLayer_ClubLobby",
+   "CInterfaceLayer_Lobby",
+   "CInterfaceLayer_MyClub",
+   "CInterfaceLayer_PopupFriend",
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_Tournament",
+   "CInterfaceLayer_VSLobby",
+   "CInterfaceLayer_VSLobbyFriendList"
+  ],
+  "fn": "int __stdcall sub_45A560(char *Source, __int16 Src, int a3, int a4)",
+  "n": 27
+ },
+ "6069": {
+  "cls": [
+   "CInterfaceLayer_Channel",
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_PopupPresent",
+   "CInterfaceLayer_PopupPresentMultiStatItem",
+   "CRandomCardSlot"
+  ],
+  "fn": "int __stdcall sub_45AF10(int a1)",
+  "n": 30
+ },
+ "6330": {
+  "cls": [],
+  "fn": "int __thiscall sub_45B170(char *this, char *a2, int a3)",
+  "n": 18
+ },
+ "6343": {
+  "cls": [],
+  "fn": "int __thiscall sub_45B170(char *this, char *a2, int a3)",
+  "n": 18
+ },
+ "6345": {
+  "cls": [],
+  "fn": "int __thiscall sub_45B170(char *this, char *a2, int a3)",
+  "n": 18
+ },
+ "6095": {
+  "cls": [
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_SpecialClothesShop"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_SpecialClothesShop::sub_45F6D0(int *this, int a2)",
+  "n": 2
+ },
+ "6768": {
+  "cls": [],
+  "fn": "int sub_460D20()",
+  "n": 1
+ },
+ "6774": {
+  "cls": [],
+  "fn": "int __thiscall sub_465000(_DWORD *this, int *a2, int a3)",
+  "n": 2
+ },
+ "6778": {
+  "cls": [],
+  "fn": "int __stdcall sub_469860(int Src, int a2)",
+  "n": 1
+ },
+ "6780": {
+  "cls": [],
+  "fn": "int sub_46AD10()",
+  "n": 1
+ },
+ "15003": {
+  "cls": [
+   "CFrameTask",
+   "CInterfaceLayer_Popup"
+  ],
+  "fn": "int __thiscall CFrameTask::sub_597000(int this, int a2, unsigned int a3, int a4, int a5)",
+  "n": 5
+ },
+ "4001": {
+  "cls": [
+   "CInterfaceLayer_GamePlayGround"
+  ],
+  "fn": "int __stdcall sub_5E0FA0(int Src)",
+  "n": 4
+ },
+ "8007": {
+  "cls": [],
+  "fn": "int sub_5E10A0()",
+  "n": 4
+ },
+ "8371": {
+  "cls": [],
+  "fn": "int sub_5E1180()",
+  "n": 2
+ },
+ "20000": {
+  "cls": [
+   "CInterfaceLayer"
+  ],
+  "fn": "int __thiscall CInterfaceLayer::sub_5E77E0(int this, float a2)",
+  "n": 1
+ },
+ "5031": {
+  "cls": [],
+  "fn": "int __thiscall sub_5E8BC0(_DWORD **this, char *Source, int Src)",
+  "n": 1
+ },
+ "5001": {
+  "cls": [
+   "CInterfaceLayer_Game"
+  ],
+  "fn": "int __stdcall sub_5E8D70(int Src, char *Source, void *a3)",
+  "n": 8
+ },
+ "8078": {
+  "cls": [],
+  "fn": "int __thiscall sub_5E8F20(_DWORD **this, char *Source)",
+  "n": 1
+ },
+ "5033": {
+  "cls": [
+   "CInterfaceLayer_Game"
+  ],
+  "fn": "int __stdcall sub_5E9060(int Src)",
+  "n": 4
+ },
+ "6121": {
+  "cls": [],
+  "fn": "char __thiscall sub_5E9130(_DWORD **this)",
+  "n": 2
+ },
+ "6221": {
+  "cls": [],
+  "fn": "int sub_5E9460()",
+  "n": 1
+ },
+ "6081": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_5E9510(_DWORD **this, int *a2, int a3)",
+  "n": 1
+ },
+ "6200": {
+  "cls": [],
+  "fn": "int sub_5EC450()",
+  "n": 3
+ },
+ "7012": {
+  "cls": [],
+  "fn": "int sub_5EC500()",
+  "n": 3
+ },
+ "6876": {
+  "cls": [],
+  "fn": "int sub_5EDB80()",
+  "n": 1
+ },
+ "6761": {
+  "cls": [],
+  "fn": "int __stdcall sub_5EE0F0(void *Src, int a2)",
+  "n": 1
+ },
+ "8724": {
+  "cls": [],
+  "fn": "int __stdcall sub_5EE370(char Src)",
+  "n": 1
+ },
+ "8726": {
+  "cls": [],
+  "fn": "int __stdcall sub_5EE620(char Src)",
+  "n": 1
+ },
+ "15004": {
+  "cls": [],
+  "fn": "void sub_5F4750()",
+  "n": 1
+ },
+ "15009": {
+  "cls": [],
+  "fn": "void __stdcall sub_5F4A70(__int16 Src, int a2)",
+  "n": 1
+ },
+ "15015": {
+  "cls": [],
+  "fn": "void __thiscall sub_5F4B70(_DWORD **this)",
+  "n": 2
+ },
+ "6078": {
+  "cls": [],
+  "fn": "int __thiscall sub_5F5210(_DWORD **this)",
+  "n": 1
+ },
+ "1003": {
+  "cls": [],
+  "fn": "int __thiscall sub_5F5330(_DWORD **this, char a2)",
+  "n": 9
+ },
+ "1023": {
+  "cls": [],
+  "fn": "int __thiscall sub_5F5330(_DWORD **this, char a2)",
+  "n": 9
+ },
+ "10021": {
+  "cls": [],
+  "fn": "void __thiscall sub_5F6290(_DWORD **this, char *Source)",
+  "n": 1
+ },
+ "8380": {
+  "cls": [],
+  "fn": "int sub_5F9870()",
+  "n": 1
+ },
+ "1031": {
+  "cls": [],
+  "fn": "int __thiscall sub_5FC500(_DWORD **this)",
+  "n": 3
+ },
+ "9300": {
+  "cls": [],
+  "fn": "void sub_5FCAE0()",
+  "n": 1
+ },
+ "9302": {
+  "cls": [],
+  "fn": "void __thiscall sub_5FD010(_DWORD **this, const char *a2)",
+  "n": 1
+ },
+ "6750": {
+  "cls": [],
+  "fn": "int sub_5FD4F0()",
+  "n": 1
+ },
+ "6752": {
+  "cls": [],
+  "fn": "int __stdcall sub_5FD8A0(void *Src)",
+  "n": 1
+ },
+ "6756": {
+  "cls": [],
+  "fn": "int __stdcall sub_5FDA90(int Src)",
+  "n": 1
+ },
+ "8379": {
+  "cls": [],
+  "fn": "int __stdcall sub_600210(int Src, int a2, void *a3)",
+  "n": 1
+ },
+ "9184": {
+  "cls": [],
+  "fn": "int __thiscall sub_600E80(_DWORD **this, int Src, int a3)",
+  "n": 1
+ },
+ "8804": {
+  "cls": [
+   "CInterfaceLayer"
+  ],
+  "fn": "int __stdcall CInterfaceLayer::sub_602B50(int Src, int a2)",
+  "n": 1
+ },
+ "1504": {
+  "cls": [],
+  "fn": "int sub_602FC0()",
+  "n": 1
+ },
+ "9444": {
+  "cls": [
+   "CInterfaceLayer",
+   "CInterfaceLayer_Lobby",
+   "CInterfaceLayer_Popup"
+  ],
+  "fn": "char __thiscall CInterfaceLayer::sub_603290(_DWORD **this)",
+  "n": 4
+ },
+ "6495": {
+  "cls": [],
+  "fn": "int __thiscall sub_606C70(_DWORD **this)",
+  "n": 1
+ },
+ "3003": {
+  "cls": [
+   "CInterfaceLayer_Invite"
+  ],
+  "fn": "int sub_60A9C0()",
+  "n": 6
+ },
+ "7105": {
+  "cls": [],
+  "fn": "int sub_60AA90()",
+  "n": 3
+ },
+ "6486": {
+  "cls": [],
+  "fn": "int __thiscall sub_60AD60(_DWORD *this, int a2)",
+  "n": 3
+ },
+ "5509": {
+  "cls": [
+   "CInterfaceLayer_AllUserPaper"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_AllUserPaper::sub_6111E0(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6393": {
+  "cls": [],
+  "fn": "int __thiscall sub_615380(_DWORD *this, int a2)",
+  "n": 1
+ },
+ "6211": {
+  "cls": [
+   "CInterfaceLayer_Channel"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Channel::sub_618C30(_DWORD **this, int a2, int *a3, int a4)",
+  "n": 1
+ },
+ "8314": {
+  "cls": [
+   "CInterfaceLayer_Channel"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Channel::sub_618C30(_DWORD **this, int a2, int *a3, int a4)",
+  "n": 1
+ },
+ "8317": {
+  "cls": [],
+  "fn": "int sub_61B150()",
+  "n": 1
+ },
+ "8305": {
+  "cls": [],
+  "fn": "int __stdcall sub_61E1F0(int Src)",
+  "n": 1
+ },
+ "6134": {
+  "cls": [],
+  "fn": "int sub_61E480()",
+  "n": 1
+ },
+ "6099": {
+  "cls": [],
+  "fn": "int __thiscall sub_61E7A0(_DWORD *this, int Src)",
+  "n": 1
+ },
+ "8307": {
+  "cls": [
+   "CInterfaceLayer_PopupCash"
+  ],
+  "fn": "_DWORD *__thiscall sub_622260(int *this, int *a2, int a3)",
+  "n": 2
+ },
+ "8740": {
+  "cls": [],
+  "fn": "int sub_623310()",
+  "n": 1
+ },
+ "6008": {
+  "cls": [],
+  "fn": "int __stdcall sub_6233C0(int Src)",
+  "n": 2
+ },
+ "6010": {
+  "cls": [],
+  "fn": "int __stdcall sub_623930(int Src)",
+  "n": 4
+ },
+ "8038": {
+  "cls": [],
+  "fn": "int __stdcall sub_623B20(void *Src)",
+  "n": 1
+ },
+ "8040": {
+  "cls": [],
+  "fn": "int sub_623BF0()",
+  "n": 1
+ },
+ "8310": {
+  "cls": [],
+  "fn": "int __thiscall sub_623CA0(_DWORD **this)",
+  "n": 1
+ },
+ "6205": {
+  "cls": [
+   "CInterfaceLayer_PopupCreate"
+  ],
+  "fn": "int __stdcall sub_623E10(__int16 Src)",
+  "n": 3
+ },
+ "8504": {
+  "cls": [],
+  "fn": "int sub_623EE0()",
+  "n": 1
+ },
+ "6385": {
+  "cls": [],
+  "fn": "int sub_624070()",
+  "n": 5
+ },
+ "5201": {
+  "cls": [],
+  "fn": "int sub_6245F0()",
+  "n": 1
+ },
+ "3503": {
+  "cls": [],
+  "fn": "int __stdcall sub_6254E0(int Src)",
+  "n": 2
+ },
+ "3505": {
+  "cls": [],
+  "fn": "int __stdcall sub_6255B0(int Src)",
+  "n": 4
+ },
+ "8353": {
+  "cls": [],
+  "fn": "int sub_625FE0()",
+  "n": 1
+ },
+ "15401": {
+  "cls": [],
+  "fn": "int __thiscall sub_6316D0(_DWORD **this)",
+  "n": 1
+ },
+ "6452": {
+  "cls": [
+   "CInterfaceLayer_ClubList",
+   "CInterfaceLayer_MyClub"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_ClubList::sub_634CD0(int this, int a2, char *a3, unsigned __int16 a4",
+  "n": 2
+ },
+ "6444": {
+  "cls": [
+   "CInterfaceLayer_ClubList"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_ClubList::sub_634CD0(int this, int a2, char *a3, unsigned __int16 a4",
+  "n": 1
+ },
+ "6413": {
+  "cls": [
+   "CInterfaceLayer_ClubList",
+   "CInterfaceLayer_ClubManage",
+   "CInterfaceLayer_MyClub",
+   "CInterfaceLayer_PopupRename"
+  ],
+  "fn": "int __thiscall CInterfaceLayer_ClubList::sub_636530(_DWORD **this, const void *a2, unsigned __int16 ",
+  "n": 8
+ },
+ "6487": {
+  "cls": [],
+  "fn": "int __thiscall sub_6367C0(_DWORD *this)",
+  "n": 1
+ },
+ "6456": {
+  "cls": [],
+  "fn": "int sub_6368A0()",
+  "n": 3
+ },
+ "6167": {
+  "cls": [
+   "CInterfaceLayer_ClubLobby",
+   "CInterfaceLayer_Lobby"
+  ],
+  "fn": "_DWORD *__thiscall sub_6383C0(_DWORD *this, _BYTE *a2, int a3)",
+  "n": 3
+ },
+ "6440": {
+  "cls": [],
+  "fn": "int __thiscall sub_639970(_DWORD *this, char a2, char *Str)",
+  "n": 1
+ },
+ "6507": {
+  "cls": [],
+  "fn": "int sub_639AE0()",
+  "n": 1
+ },
+ "6445": {
+  "cls": [],
+  "fn": "int __stdcall sub_639B90(int a1)",
+  "n": 3
+ },
+ "6510": {
+  "cls": [],
+  "fn": "int sub_63AE10()",
+  "n": 1
+ },
+ "6067": {
+  "cls": [],
+  "fn": "int __stdcall sub_643C50(int Src, int a2, int a3)",
+  "n": 4
+ },
+ "8019": {
+  "cls": [],
+  "fn": "int __thiscall sub_645A70(_DWORD **this, void *Src, void *a3, __int16 a4, void *a5, int a6, char a7,",
+  "n": 3
+ },
+ "8005": {
+  "cls": [],
+  "fn": "int __stdcall sub_645C50(int a1, int a2, int a3)",
+  "n": 8
+ },
+ "6739": {
+  "cls": [],
+  "fn": "int sub_6461D0()",
+  "n": 2
+ },
+ "6044": {
+  "cls": [],
+  "fn": "void __thiscall sub_646280(int this, int Src, int a3)",
+  "n": 2
+ },
+ "7107": {
+  "cls": [
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "int __stdcall sub_647E30(int a1, int a2, int Src)",
+  "n": 5
+ },
+ "8029": {
+  "cls": [],
+  "fn": "int __thiscall sub_647F20(_DWORD *this, int a2)",
+  "n": 2
+ },
+ "3460": {
+  "cls": [],
+  "fn": "void sub_648260()",
+  "n": 3
+ },
+ "3007": {
+  "cls": [],
+  "fn": "int __stdcall sub_648920(int a1, int Src, int a3, int a4)",
+  "n": 7
+ },
+ "3005": {
+  "cls": [],
+  "fn": "int __stdcall sub_655180(void *a1, void *a2, int a3, int a4)",
+  "n": 3
+ },
+ "7103": {
+  "cls": [],
+  "fn": "int __thiscall sub_656CC0(_DWORD **this)",
+  "n": 17
+ },
+ "6335": {
+  "cls": [],
+  "fn": "int __thiscall sub_657690(char *this, char *a2, int a3)",
+  "n": 6
+ },
+ "6347": {
+  "cls": [],
+  "fn": "int __thiscall sub_657690(char *this, char *a2, int a3)",
+  "n": 6
+ },
+ "6349": {
+  "cls": [],
+  "fn": "int __thiscall sub_657690(char *this, char *a2, int a3)",
+  "n": 6
+ },
+ "6503": {
+  "cls": [],
+  "fn": "int __stdcall sub_65C220(char Src)",
+  "n": 3
+ },
+ "6310": {
+  "cls": [
+   "CInterfaceLayer_PopupPaper"
+  ],
+  "fn": "int __thiscall sub_65C2F0(_DWORD **this, char *a2, int a3)",
+  "n": 3
+ },
+ "6428": {
+  "cls": [
+   "CInterfaceLayer_Dropdown",
+   "CInterfacePopupSelect"
+  ],
+  "fn": "int __stdcall sub_65E250(void *a1)",
+  "n": 10
+ },
+ "6426": {
+  "cls": [],
+  "fn": "int __stdcall sub_65E460(char Src)",
+  "n": 2
+ },
+ "6501": {
+  "cls": [],
+  "fn": "int sub_65E530()",
+  "n": 1
+ },
+ "6201": {
+  "cls": [
+   "CInterfaceLayer_CreateChar_2",
+   "CInterfaceLayer_CreateChar_Special2"
+  ],
+  "fn": "unsigned __int8 *__thiscall CInterfaceLayer_CreateChar_2::sub_663280(unsigned __int8 *this, char *St",
+  "n": 3
+ },
+ "8036": {
+  "cls": [],
+  "fn": "int __thiscall sub_664590(unsigned __int8 *this, int a2, int a3, int a4, int a5)",
+  "n": 5
+ },
+ "8053": {
+  "cls": [],
+  "fn": "int sub_667F80()",
+  "n": 1
+ },
+ "8716": {
+  "cls": [],
+  "fn": "int __stdcall sub_668030(__int16 Src)",
+  "n": 1
+ },
+ "8051": {
+  "cls": [],
+  "fn": "int __thiscall sub_668100(_WORD *this, __int16 Src)",
+  "n": 1
+ },
+ "8043": {
+  "cls": [],
+  "fn": "int __thiscall sub_668200(int this, void *a2)",
+  "n": 7
+ },
+ "5041": {
+  "cls": [],
+  "fn": "int sub_68E700()",
+  "n": 2
+ },
+ "2": {
+  "cls": [
+   "CInterfaceLayer_Game"
+  ],
+  "fn": "int __thiscall CInterfaceLayer_Game::sub_693B40(_DWORD *this, int a2, unsigned int a3, int a4, int a",
+  "n": 1
+ },
+ "4129": {
+  "cls": [
+   "CInterfaceLayer_Game"
+  ],
+  "fn": "int __thiscall CInterfaceLayer_Game::sub_693B40(_DWORD *this, int a2, unsigned int a3, int a4, int a",
+  "n": 1
+ },
+ "7101": {
+  "cls": [
+   "CInterfaceLayer_Game",
+   "CInterfaceLayer_GamePractice"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Game::sub_69FDA0(int this, char *Str1, int a3)",
+  "n": 3
+ },
+ "8057": {
+  "cls": [
+   "CInterfaceLayer_Game",
+   "CInterfaceLayer_GamePlayGround"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Game::sub_69FDA0(int this, char *Str1, int a3)",
+  "n": 2
+ },
+ "8063": {
+  "cls": [
+   "CInterfaceLayer_Game"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Game::sub_69FDA0(int this, char *Str1, int a3)",
+  "n": 2
+ },
+ "7074": {
+  "cls": [
+   "CInterfaceLayer_Game"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Game::sub_69FDA0(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "8500": {
+  "cls": [],
+  "fn": "_BYTE *__thiscall sub_6A9340(int this, int Src, void *a3)",
+  "n": 1
+ },
+ "8100": {
+  "cls": [
+   "CInterfaceLayer_IDCheck",
+   "CInterfaceLayer_PopupRenameConfirm"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_IDCheck::sub_6AD420(int this, int a2)",
+  "n": 3
+ },
+ "10010": {
+  "cls": [
+   "CInterfaceLayer_IDCheck",
+   "CInterfaceLayer_PopupRenameConfirm"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_IDCheck::sub_6AD7E0(int this, int a2, _DWORD *a3, int a4)",
+  "n": 2
+ },
+ "4003": {
+  "cls": [
+   "CInterfaceLayer_Invite",
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_Invite::sub_6B2D10(int this, int a2, Concurrency::details::Schedu",
+  "n": 4
+ },
+ "6351": {
+  "cls": [
+   "CInterfaceLayer_ItemPopup"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_ItemPopup::sub_6BCD20(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6065": {
+  "cls": [
+   "CInterfaceLayer_ItemPopup",
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_ItemPopup::sub_6BCD20(_DWORD **this, char *Str1, int a3)",
+  "n": 5
+ },
+ "6361": {
+  "cls": [
+   "CInterfaceLayer_ItemPopup"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_ItemPopup::sub_6BCD20(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6079": {
+  "cls": [],
+  "fn": "_DWORD **__thiscall sub_6CA430(_DWORD **this, int *a2, int a3)",
+  "n": 3
+ },
+ "6735": {
+  "cls": [
+   "CInterfaceLayer_ItemShop",
+   "CInterfaceLayer_Lobby",
+   "CInterfaceLayer_MyItemShop",
+   "CInterfaceLayer_MySkillShop",
+   "CInterfaceLayer_SkillShop"
+  ],
+  "fn": "_DWORD **__thiscall CInterfaceLayer_ItemShop::sub_6D2230(_DWORD **this, char *Str1, int a3)",
+  "n": 5
+ },
+ "6764": {
+  "cls": [
+   "CInterfaceLayer_ItemShop"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_ItemShop::sub_6D43B0(",
+  "n": 2
+ },
+ "6012": {
+  "cls": [],
+  "fn": "int __stdcall sub_6DB7A0(int Src)",
+  "n": 5
+ },
+ "6063": {
+  "cls": [],
+  "fn": "int sub_6DB870()",
+  "n": 3
+ },
+ "6031": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_6E9BA0(_DWORD **this)",
+  "n": 3
+ },
+ "9210": {
+  "cls": [
+   "CInterfaceLayer_Loading"
+  ],
+  "fn": "int __thiscall CInterfaceLayer_Loading::sub_6EAD60(int this, int a2)",
+  "n": 1
+ },
+ "7303": {
+  "cls": [
+   "CInterfaceLayer_Loading"
+  ],
+  "fn": "int __fastcall CInterfaceLayer_Loading::sub_6EB7A0(int *a1, int a2, int a3, int a4, int a5)",
+  "n": 1
+ },
+ "7415": {
+  "cls": [
+   "CInterfaceLayer_Lobby"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_Lobby::sub_6EE640(char *this, int a2)",
+  "n": 1
+ },
+ "8800": {
+  "cls": [
+   "CInterfaceLayer_Episode"
+  ],
+  "fn": "int __stdcall sub_6F2A40(char Src)",
+  "n": 2
+ },
+ "8412": {
+  "cls": [],
+  "fn": "int sub_6F6B20()",
+  "n": 2
+ },
+ "5507": {
+  "cls": [
+   "CInterfaceLayer_Lobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Lobby::sub_702D30(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "5505": {
+  "cls": [
+   "CInterfaceLayer_Lobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Lobby::sub_702D30(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "5503": {
+  "cls": [
+   "CInterfaceLayer_Lobby",
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Lobby::sub_702D30(_DWORD **this, char *Str1, int a3)",
+  "n": 3
+ },
+ "40002": {
+  "cls": [
+   "CInterfaceLayer_Lobby",
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Lobby::sub_702D30(_DWORD **this, char *Str1, int a3)",
+  "n": 2
+ },
+ "3450": {
+  "cls": [],
+  "fn": "void __stdcall sub_709BA0(char Src)",
+  "n": 1
+ },
+ "6016": {
+  "cls": [],
+  "fn": "int sub_711D60()",
+  "n": 1
+ },
+ "7076": {
+  "cls": [],
+  "fn": "int __stdcall sub_712000(char *Source)",
+  "n": 1
+ },
+ "6006": {
+  "cls": [],
+  "fn": "int sub_7120E0()",
+  "n": 1
+ },
+ "8080": {
+  "cls": [],
+  "fn": "void __thiscall sub_712E00(_DWORD *this, int Src)",
+  "n": 1
+ },
+ "8082": {
+  "cls": [],
+  "fn": "void __thiscall sub_712E00(_DWORD *this, int Src)",
+  "n": 1
+ },
+ "8065": {
+  "cls": [
+   "CInterfaceLayer_TournamentMatchList"
+  ],
+  "fn": "void __thiscall sub_712F50(_DWORD **this, int a2)",
+  "n": 4
+ },
+ "3001": {
+  "cls": [],
+  "fn": "int __thiscall sub_713560(int this, int a2, int a3, int a4)",
+  "n": 2
+ },
+ "8001": {
+  "cls": [],
+  "fn": "void __thiscall sub_714170(int this, int a2, int a3, int a4)",
+  "n": 2
+ },
+ "5316": {
+  "cls": [],
+  "fn": "int sub_714D50()",
+  "n": 2
+ },
+ "5315": {
+  "cls": [],
+  "fn": "int sub_714E00()",
+  "n": 2
+ },
+ "8618": {
+  "cls": [],
+  "fn": "int __stdcall sub_715560(int a1)",
+  "n": 1
+ },
+ "32101": {
+  "cls": [],
+  "fn": "int __stdcall sub_722AF0(int *a1, int a2)",
+  "n": 4
+ },
+ "6895": {
+  "cls": [],
+  "fn": "int sub_7252D0()",
+  "n": 4
+ },
+ "7099": {
+  "cls": [],
+  "fn": "int __thiscall sub_725840(_DWORD **this, __int16 a2)",
+  "n": 3
+ },
+ "3407": {
+  "cls": [],
+  "fn": "char __usercall sub_727FB0@<al>(char *a1@<ecx>, int a2@<edi>)",
+  "n": 2
+ },
+ "15001": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_728EC0(int this)",
+  "n": 1
+ },
+ "20002": {
+  "cls": [],
+  "fn": "void __thiscall sub_72C230(_DWORD **this, int a2, int a3)",
+  "n": 1
+ },
+ "6165": {
+  "cls": [
+   "CInterfaceLayer_MyClub"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyClub::sub_72E480(_DWORD *this, int a2)",
+  "n": 1
+ },
+ "6460": {
+  "cls": [],
+  "fn": "int __stdcall sub_7337C0(char a1)",
+  "n": 1
+ },
+ "6505": {
+  "cls": [
+   "CInterfaceLayer_MyClub"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_MyClub::sub_733B00(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6462": {
+  "cls": [
+   "CInterfaceLayer_MyClub"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyClub::sub_735DE0(_DWORD **this, char *Str1, int a3)",
+  "n": 2
+ },
+ "6472": {
+  "cls": [
+   "CInterfaceLayer_MyClub"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyClub::sub_735DE0(_DWORD **this, char *Str1, int a3)",
+  "n": 2
+ },
+ "6213": {
+  "cls": [
+   "CInterfaceLayer_MyItemShop"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyItemShop::sub_73F650(int this, int a2, char *a3, unsigned __int16 ",
+  "n": 1
+ },
+ "6149": {
+  "cls": [],
+  "fn": "BOOL __thiscall sub_745EF0(_DWORD **this, int a2)",
+  "n": 1
+ },
+ "5043": {
+  "cls": [
+   "CInterfaceLayer_MyItemShop"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyItemShop::sub_746100(_DWORD **this, char *Str1, _DWORD *a3)",
+  "n": 1
+ },
+ "7087": {
+  "cls": [
+   "CInterfaceLayer_MyItemShop"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyItemShop::sub_746100(_DWORD **this, char *Str1, _DWORD *a3)",
+  "n": 1
+ },
+ "6125": {
+  "cls": [
+   "CInterfaceLayer_MyItemShop"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_MyItemShop::sub_746100(_DWORD **this, char *Str1, _DWORD *a3)",
+  "n": 2
+ },
+ "7085": {
+  "cls": [],
+  "fn": "int sub_74BF90()",
+  "n": 1
+ },
+ "5060": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "int __thiscall sub_74EDD0(int this, int a2)",
+  "n": 5
+ },
+ "6127": {
+  "cls": [],
+  "fn": "int __thiscall sub_751F10(int this, int *a2, int a3)",
+  "n": 1
+ },
+ "6129": {
+  "cls": [],
+  "fn": "int __thiscall sub_751F10(int this, int *a2, int a3)",
+  "n": 1
+ },
+ "6123": {
+  "cls": [],
+  "fn": "int __thiscall sub_751F10(int this, int *a2, int a3)",
+  "n": 1
+ },
+ "7083": {
+  "cls": [],
+  "fn": "int __stdcall sub_754550(int Src, int a2, _DWORD *a3)",
+  "n": 1
+ },
+ "6103": {
+  "cls": [],
+  "fn": "int sub_763C20()",
+  "n": 2
+ },
+ "6113": {
+  "cls": [],
+  "fn": "int __stdcall sub_763D00(int Src)",
+  "n": 2
+ },
+ "6115": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "int __stdcall sub_763DD0(int Src)",
+  "n": 3
+ },
+ "6117": {
+  "cls": [],
+  "fn": "int __thiscall sub_766960(_DWORD *this, int a2)",
+  "n": 1
+ },
+ "6119": {
+  "cls": [],
+  "fn": "void __thiscall sub_766A90(_DWORD *this, int a2)",
+  "n": 2
+ },
+ "6886": {
+  "cls": [],
+  "fn": "int sub_767860()",
+  "n": 1
+ },
+ "6888": {
+  "cls": [],
+  "fn": "int sub_767AA0()",
+  "n": 1
+ },
+ "6890": {
+  "cls": [],
+  "fn": "int sub_767D60()",
+  "n": 1
+ },
+ "6892": {
+  "cls": [],
+  "fn": "int __thiscall sub_769B10(_DWORD *this, int a2, int a3, char a4)",
+  "n": 1
+ },
+ "6897": {
+  "cls": [],
+  "fn": "int sub_76A2A0()",
+  "n": 1
+ },
+ "6721": {
+  "cls": [],
+  "fn": "int sub_76D1A0()",
+  "n": 1
+ },
+ "6737": {
+  "cls": [],
+  "fn": "int sub_76D250()",
+  "n": 1
+ },
+ "6719": {
+  "cls": [],
+  "fn": "int __thiscall sub_76D300(_DWORD **this, int a2)",
+  "n": 1
+ },
+ "6723": {
+  "cls": [],
+  "fn": "int __stdcall sub_76D410(int Src)",
+  "n": 1
+ },
+ "6709": {
+  "cls": [],
+  "fn": "int __stdcall sub_76D5F0(void *Src)",
+  "n": 1
+ },
+ "6707": {
+  "cls": [],
+  "fn": "int sub_76D6C0()",
+  "n": 1
+ },
+ "6717": {
+  "cls": [],
+  "fn": "int __stdcall sub_76D770(char Src)",
+  "n": 1
+ },
+ "6741": {
+  "cls": [
+   "CInterfaceLayer_MySpecialTeam",
+   "CInterfaceLayer_SpecialTeamList"
+  ],
+  "fn": "unsigned int __thiscall CInterfaceLayer_MySpecialTeam::sub_76D940(int this, char *Str1, int a3)",
+  "n": 5
+ },
+ "7111": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_77DBF0(_DWORD *this, char *Str1, int a3)",
+  "n": 1
+ },
+ "8027": {
+  "cls": [
+   "CInterfaceLayer_PopCmpt",
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "float *__thiscall CInterfaceLayer_PopCmpt::sub_781AF0(int this, float a2)",
+  "n": 6
+ },
+ "6492": {
+  "cls": [
+   "CInterfaceLayer_PopupCash"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_PopupCash::sub_78EA10(int this, char *Str1, int a3)",
+  "n": 2
+ },
+ "6512": {
+  "cls": [
+   "CInterfaceLayer_PopupClub"
+  ],
+  "fn": "char *__thiscall CInterfaceLayer_PopupClub::sub_790960(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6514": {
+  "cls": [
+   "CInterfaceLayer_PopupClub"
+  ],
+  "fn": "char *__thiscall CInterfaceLayer_PopupClub::sub_790960(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6450": {
+  "cls": [
+   "CInterfaceLayer_PopupClub"
+  ],
+  "fn": "char *__thiscall CInterfaceLayer_PopupClub::sub_790960(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6829": {
+  "cls": [],
+  "fn": "int sub_794A70()",
+  "n": 1
+ },
+ "6307": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_PopupMailBox::sub_7AB0D0(char *this, int a2, int *a3, int a4)",
+  "n": 5
+ },
+ "6316": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_PopupMailBox::sub_7AB0D0(char *this, int a2, int *a3, int a4)",
+  "n": 4
+ },
+ "6729": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "int __thiscall CInterfaceLayer_PopupMailBox::sub_7AE380(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6309": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "int __thiscall CInterfaceLayer_PopupMailBox::sub_7AE380(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6727": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "char *__thiscall CInterfaceLayer_PopupMailBox::sub_7B0350(",
+  "n": 1
+ },
+ "6305": {
+  "cls": [
+   "CInterfaceLayer_PopupMailBox"
+  ],
+  "fn": "char *__thiscall CInterfaceLayer_PopupMailBox::sub_7B0350(",
+  "n": 1
+ },
+ "6093": {
+  "cls": [],
+  "fn": "int __thiscall sub_7BF320(int this)",
+  "n": 1
+ },
+ "8102": {
+  "cls": [
+   "CInterfaceLayer_PopupRename"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_PopupRename::sub_7C2B00(char *this, char *Str1, int a3)",
+  "n": 1
+ },
+ "10012": {
+  "cls": [
+   "CInterfaceLayer_PopupRename"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_PopupRename::sub_7C2B00(char *this, char *Str1, int a3)",
+  "n": 1
+ },
+ "10014": {
+  "cls": [
+   "CInterfaceLayer_PopupRenameConfirm"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_PopupRenameConfirm::sub_7C4670(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "8104": {
+  "cls": [
+   "CInterfaceLayer_PopupRenameConfirm"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_PopupRenameConfirm::sub_7C4670(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6713": {
+  "cls": [],
+  "fn": "int sub_7CF470()",
+  "n": 1
+ },
+ "6715": {
+  "cls": [],
+  "fn": "void __thiscall sub_7CF520(_DWORD *this)",
+  "n": 1
+ },
+ "7202": {
+  "cls": [
+   "CInterfaceLayer_Position"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_Position::sub_7D0730(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6159": {
+  "cls": [],
+  "fn": "int sub_7D4E90()",
+  "n": 1
+ },
+ "6157": {
+  "cls": [
+   "CFullCourt",
+   "CHalfCourt",
+   "CShowTime",
+   "CTournamentCourt"
+  ],
+  "fn": "int __stdcall sub_7D4F70(void *a1)",
+  "n": 5
+ },
+ "6161": {
+  "cls": [],
+  "fn": "int __stdcall sub_7D9860(int Src, int a2, int a3)",
+  "n": 1
+ },
+ "6163": {
+  "cls": [],
+  "fn": "int __stdcall sub_7D9950(void *Src)",
+  "n": 1
+ },
+ "6731": {
+  "cls": [],
+  "fn": "int __stdcall sub_7D9A20(int Src, int a2, int a3)",
+  "n": 1
+ },
+ "6733": {
+  "cls": [],
+  "fn": "int __stdcall sub_7D9B30(void *Src)",
+  "n": 1
+ },
+ "6153": {
+  "cls": [
+   "CFullCourt",
+   "CHalfCourt",
+   "CShowTime",
+   "CTournamentCourt"
+  ],
+  "fn": "int __thiscall CHalfCourt::sub_7DEBA0(int *this)",
+  "n": 4
+ },
+ "8438": {
+  "cls": [
+   "CFullCourt",
+   "CHalfCourt",
+   "CShowTime",
+   "CTournamentCourt"
+  ],
+  "fn": "int __thiscall CHalfCourt::sub_7DEE10(int *this, void *Src)",
+  "n": 4
+ },
+ "6058": {
+  "cls": [
+   "CInterfaceLayer_Result"
+  ],
+  "fn": "int __stdcall CInterfaceLayer_Result::sub_7F7BF0(char *Str1, int a2)",
+  "n": 1
+ },
+ "7093": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_808DB0(int this, float a2)",
+  "n": 8
+ },
+ "6018": {
+  "cls": [],
+  "fn": "int sub_811900()",
+  "n": 2
+ },
+ "8013": {
+  "cls": [],
+  "fn": "int __stdcall sub_8119E0(int Src)",
+  "n": 1
+ },
+ "8600": {
+  "cls": [],
+  "fn": "int sub_811AB0()",
+  "n": 2
+ },
+ "8750": {
+  "cls": [],
+  "fn": "int __thiscall sub_811BF0(_BYTE *this, int a2)",
+  "n": 1
+ },
+ "8700": {
+  "cls": [],
+  "fn": "int __stdcall sub_811D50(__int16 Src)",
+  "n": 2
+ },
+ "6034": {
+  "cls": [],
+  "fn": "int sub_811E20()",
+  "n": 2
+ },
+ "8023": {
+  "cls": [],
+  "fn": "int sub_811F00()",
+  "n": 2
+ },
+ "7302": {
+  "cls": [],
+  "fn": "int sub_811FE0()",
+  "n": 2
+ },
+ "6020": {
+  "cls": [],
+  "fn": "int __stdcall sub_8120C0(int Src)",
+  "n": 1
+ },
+ "15301": {
+  "cls": [],
+  "fn": "int sub_812190()",
+  "n": 1
+ },
+ "6022": {
+  "cls": [],
+  "fn": "int __stdcall sub_812240(char a1)",
+  "n": 4
+ },
+ "6046": {
+  "cls": [],
+  "fn": "int __stdcall sub_812240(char a1)",
+  "n": 2
+ },
+ "6032": {
+  "cls": [],
+  "fn": "int __stdcall sub_8126A0(int a1)",
+  "n": 3
+ },
+ "6053": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_Room::sub_81BD40(_DWORD *this, char *Str1, int a3)",
+  "n": 2
+ },
+ "6175": {
+  "cls": [
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_Room::sub_81BD40(_DWORD *this, char *Str1, int a3)",
+  "n": 1
+ },
+ "6173": {
+  "cls": [
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_Room::sub_81BD40(_DWORD *this, char *Str1, int a3)",
+  "n": 1
+ },
+ "8009": {
+  "cls": [
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_823C60(int this, char *Str1, int a3)",
+  "n": 1
+ },
+ "8702": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_823C60(int this, char *Str1, int a3)",
+  "n": 2
+ },
+ "8011": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_823C60(int this, char *Str1, int a3)",
+  "n": 3
+ },
+ "6141": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_823C60(int this, char *Str1, int a3)",
+  "n": 4
+ },
+ "8710": {
+  "cls": [],
+  "fn": "int __thiscall sub_82D530(int this, int a2, char a3)",
+  "n": 2
+ },
+ "6040": {
+  "cls": [],
+  "fn": "int __stdcall sub_82DAF0(int Src)",
+  "n": 1
+ },
+ "6143": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_82DBC0(_DWORD **this, int a2, char *a3, unsigned __int16 a",
+  "n": 4
+ },
+ "6147": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_82DBC0(_DWORD **this, int a2, char *a3, unsigned __int16 a",
+  "n": 3
+ },
+ "6133": {
+  "cls": [
+   "CInterfaceLayer_Room",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_82DBC0(_DWORD **this, int a2, char *a3, unsigned __int16 a",
+  "n": 2
+ },
+ "8076": {
+  "cls": [
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_82DBC0(_DWORD **this, int a2, char *a3, unsigned __int16 a",
+  "n": 1
+ },
+ "7091": {
+  "cls": [
+   "CInterfaceLayer_Room"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_Room::sub_82DBC0(_DWORD **this, int a2, char *a3, unsigned __int16 a",
+  "n": 1
+ },
+ "4005": {
+  "cls": [],
+  "fn": "int __stdcall sub_830090(char *Source)",
+  "n": 2
+ },
+ "8003": {
+  "cls": [],
+  "fn": "int __thiscall sub_830360(_DWORD *this, int a2, int a3, int a4)",
+  "n": 1
+ },
+ "8074": {
+  "cls": [],
+  "fn": "int sub_8305F0()",
+  "n": 1
+ },
+ "6185": {
+  "cls": [],
+  "fn": "int __stdcall sub_837080(__int16 Src, __int16 a2)",
+  "n": 2
+ },
+ "6089": {
+  "cls": [],
+  "fn": "int __thiscall sub_83B7C0(_DWORD *this, int Src)",
+  "n": 1
+ },
+ "6131": {
+  "cls": [],
+  "fn": "int __stdcall sub_83BCF0(char *Source)",
+  "n": 1
+ },
+ "32103": {
+  "cls": [],
+  "fn": "char __thiscall sub_83D320(void *this, int *a2, int a3)",
+  "n": 3
+ },
+ "32107": {
+  "cls": [],
+  "fn": "int __thiscall sub_83D520(_DWORD **this, int *a2, int a3)",
+  "n": 3
+ },
+ "32109": {
+  "cls": [],
+  "fn": "char __stdcall sub_83DB10(int *a1, int a2)",
+  "n": 3
+ },
+ "32113": {
+  "cls": [],
+  "fn": "char __thiscall sub_83E120(_DWORD **this, int *a2, int a3)",
+  "n": 3
+ },
+ "32115": {
+  "cls": [],
+  "fn": "char __thiscall sub_83E6C0(void *this, int *a2, int a3)",
+  "n": 3
+ },
+ "7096": {
+  "cls": [],
+  "fn": "int sub_83F2F0()",
+  "n": 2
+ },
+ "6105": {
+  "cls": [],
+  "fn": "int __stdcall sub_85A640(int Src, int a2)",
+  "n": 1
+ },
+ "6107": {
+  "cls": [],
+  "fn": "int __stdcall sub_85A730(int Src, int a2, int a3)",
+  "n": 1
+ },
+ "6880": {
+  "cls": [],
+  "fn": "int sub_861140()",
+  "n": 1
+ },
+ "6882": {
+  "cls": [],
+  "fn": "int __thiscall sub_8628E0(_DWORD *this, int a2, int a3)",
+  "n": 1
+ },
+ "6884": {
+  "cls": [],
+  "fn": "int __stdcall sub_862FC0(int Src, int a2)",
+  "n": 1
+ },
+ "6701": {
+  "cls": [],
+  "fn": "int __stdcall sub_865950(char Src, char *Str)",
+  "n": 1
+ },
+ "6703": {
+  "cls": [],
+  "fn": "int __stdcall sub_865AD0(int Src)",
+  "n": 1
+ },
+ "6705": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_868BF0(_DWORD **this, char *Str)",
+  "n": 1
+ },
+ "8508": {
+  "cls": [],
+  "fn": "int __thiscall sub_898FA0(int *this)",
+  "n": 1
+ },
+ "8506": {
+  "cls": [],
+  "fn": "int __stdcall sub_899130(int Src)",
+  "n": 1
+ },
+ "8502": {
+  "cls": [],
+  "fn": "int sub_899200()",
+  "n": 1
+ },
+ "8415": {
+  "cls": [],
+  "fn": "int __thiscall sub_89CC50(_DWORD *this)",
+  "n": 1
+ },
+ "3015": {
+  "cls": [],
+  "fn": "int __thiscall sub_89E960(_DWORD *this, int Src)",
+  "n": 1
+ },
+ "8376": {
+  "cls": [],
+  "fn": "int __stdcall sub_8A0F10(void *a1, int Src)",
+  "n": 1
+ },
+ "8386": {
+  "cls": [],
+  "fn": "int __thiscall sub_8A15F0(int *this)",
+  "n": 1
+ },
+ "8393": {
+  "cls": [
+   "CInterfaceLayer_PopupJoinTournament"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_PopupJoinTournament::sub_8A1750(_DWORD **this, char *Str1, int a3",
+  "n": 1
+ },
+ "8402": {
+  "cls": [],
+  "fn": "int __stdcall sub_8A1C70(char *Str)",
+  "n": 1
+ },
+ "8368": {
+  "cls": [
+   "CInterfaceLayer_Tournament"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_Tournament::sub_8A4E30(",
+  "n": 1
+ },
+ "8360": {
+  "cls": [],
+  "fn": "int __thiscall sub_8A9FA0(int this, int a2)",
+  "n": 1
+ },
+ "8361": {
+  "cls": [],
+  "fn": "int __thiscall sub_8AA4A0(int this, int a2, int a3)",
+  "n": 1
+ },
+ "8369": {
+  "cls": [
+   "Concurrency"
+  ],
+  "fn": "int __thiscall sub_8AB0C0(Concurrency::details::SchedulerProxy **this, int a2, void *a3)",
+  "n": 1
+ },
+ "8366": {
+  "cls": [],
+  "fn": "int __thiscall sub_8AB390(int this, int Src)",
+  "n": 1
+ },
+ "8384": {
+  "cls": [],
+  "fn": "int __stdcall sub_8ABA70(int Src)",
+  "n": 1
+ },
+ "8389": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_8ABBC0(const char ****this)",
+  "n": 1
+ },
+ "8391": {
+  "cls": [],
+  "fn": "int __thiscall sub_8ABF60(const char ****this)",
+  "n": 1
+ },
+ "8396": {
+  "cls": [],
+  "fn": "int __thiscall sub_8AC1C0(_DWORD *this)",
+  "n": 1
+ },
+ "8374": {
+  "cls": [],
+  "fn": "int sub_8AC390()",
+  "n": 1
+ },
+ "8411": {
+  "cls": [],
+  "fn": "int sub_8AD8F0()",
+  "n": 1
+ },
+ "8409": {
+  "cls": [],
+  "fn": "int sub_8AE1A0()",
+  "n": 1
+ },
+ "8406": {
+  "cls": [],
+  "fn": "int sub_8AE4B0()",
+  "n": 1
+ },
+ "8423": {
+  "cls": [],
+  "fn": "int __thiscall sub_8B4850(_DWORD *this, int Src)",
+  "n": 1
+ },
+ "8425": {
+  "cls": [],
+  "fn": "int sub_8B49C0()",
+  "n": 1
+ },
+ "8616": {
+  "cls": [
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_TournamentMatchList::sub_8B50F0(int **this, int a2)",
+  "n": 3
+ },
+ "8617": {
+  "cls": [
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_TournamentMatchList::sub_8B50F0(int **this, int a2)",
+  "n": 3
+ },
+ "6145": {
+  "cls": [
+   "CInterfaceLayer_TOTournamentWholeList",
+   "CInterfaceLayer_TournamentMatchList",
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_TournamentMatchList::sub_8B8760(_DWORD **this, char *Str1, int a3",
+  "n": 3
+ },
+ "6387": {
+  "cls": [],
+  "fn": "void __stdcall sub_8D04B0(_DWORD **a1)",
+  "n": 2
+ },
+ "6382": {
+  "cls": [],
+  "fn": "void __stdcall sub_8D04B0(_DWORD **a1)",
+  "n": 2
+ },
+ "6800": {
+  "cls": [],
+  "fn": "void __thiscall sub_8D7980(_BYTE *this, int *a2, int a3)",
+  "n": 1
+ },
+ "6804": {
+  "cls": [],
+  "fn": "int sub_8DD9D0()",
+  "n": 1
+ },
+ "6806": {
+  "cls": [],
+  "fn": "int sub_8DDA80()",
+  "n": 3
+ },
+ "6830": {
+  "cls": [],
+  "fn": "int sub_8DDB30()",
+  "n": 2
+ },
+ "6820": {
+  "cls": [],
+  "fn": "int __thiscall sub_8E4CD0(_DWORD *this, char *a2, int a3)",
+  "n": 1
+ },
+ "6826": {
+  "cls": [
+   "CInterfaceLayer_MyCoachCard"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_MyCoachCard::sub_8E5F70(_DWORD **this, char *Str1, _DWORD *a3)",
+  "n": 1
+ },
+ "6802": {
+  "cls": [],
+  "fn": "int __stdcall sub_8EB350(int a1, int Src)",
+  "n": 2
+ },
+ "6810": {
+  "cls": [],
+  "fn": "int sub_8EB520()",
+  "n": 1
+ },
+ "6814": {
+  "cls": [],
+  "fn": "int __stdcall sub_8ED1B0(int Src, int a2)",
+  "n": 2
+ },
+ "6818": {
+  "cls": [],
+  "fn": "int __stdcall sub_8ED2A0(int Src, int a2)",
+  "n": 1
+ },
+ "6822": {
+  "cls": [],
+  "fn": "int __stdcall sub_8ED390(int Src, int a2)",
+  "n": 2
+ },
+ "6824": {
+  "cls": [],
+  "fn": "int __stdcall sub_8ED480(int Src, int a2)",
+  "n": 1
+ },
+ "6808": {
+  "cls": [],
+  "fn": "int sub_8ED570()",
+  "n": 1
+ },
+ "6816": {
+  "cls": [],
+  "fn": "_DWORD *__thiscall sub_8ED620(int this)",
+  "n": 1
+ },
+ "3509": {
+  "cls": [],
+  "fn": "int sub_8FB730()",
+  "n": 1
+ },
+ "3511": {
+  "cls": [],
+  "fn": "int sub_8FB7E0()",
+  "n": 1
+ },
+ "3507": {
+  "cls": [],
+  "fn": "int __stdcall sub_8FB890(int a1)",
+  "n": 1
+ },
+ "3501": {
+  "cls": [
+   "CInterfaceLayer_PopupGroupbattleInfo"
+  ],
+  "fn": "int __stdcall sub_901440(int a1)",
+  "n": 2
+ },
+ "8436": {
+  "cls": [],
+  "fn": "int __stdcall sub_901540(int Src)",
+  "n": 1
+ },
+ "9232": {
+  "cls": [
+   "CInterfaceLayer_VSLobbyMiniGame"
+  ],
+  "fn": "void __thiscall sub_913250(int this)",
+  "n": 3
+ },
+ "8261": {
+  "cls": [],
+  "fn": "int __stdcall sub_92B560(int Src)",
+  "n": 1
+ },
+ "6035": {
+  "cls": [],
+  "fn": "int __stdcall sub_935240(int Src, int a2, int a3)",
+  "n": 1
+ },
+ "8802": {
+  "cls": [
+   "CInterfaceLayer_GamePractice",
+   "CInterfaceLayer_Room_AI"
+  ],
+  "fn": "void __thiscall CInterfaceLayer_GamePractice::sub_942570(int this, char *Str1, int a3)",
+  "n": 6
+ },
+ "8203": {
+  "cls": [],
+  "fn": "int __thiscall sub_94E010(_DWORD **this)",
+  "n": 1
+ },
+ "8251": {
+  "cls": [
+   "CInterfaceLayer_Room_AI",
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_Room_AI::sub_951DD0(int **this, int a2)",
+  "n": 2
+ },
+ "8221": {
+  "cls": [
+   "CInterfaceLayer_Room_AI"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_Room_AI::sub_951DD0(int **this, int a2)",
+  "n": 1
+ },
+ "8201": {
+  "cls": [
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "int __stdcall sub_95CF00(char Src, char a2)",
+  "n": 2
+ },
+ "6197": {
+  "cls": [
+   "CLogicLayer_Game",
+   "CLogicLayer_GamePlayGround",
+   "CLogicLayer_GamePractice",
+   "CLogicLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CLogicLayer_GamePlayGround::sub_979240(int this, float a2)",
+  "n": 4
+ },
+ "8213": {
+  "cls": [],
+  "fn": "int __thiscall sub_998DE0(int this, int a2, char a3)",
+  "n": 1
+ },
+ "8263": {
+  "cls": [],
+  "fn": "int __thiscall sub_99F5A0(_DWORD *this, char a2)",
+  "n": 1
+ },
+ "7014": {
+  "cls": [
+   "CLogicLayer_Game",
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "int __thiscall CLogicLayer_GamePractice::sub_9A77B0(int this, int Src)",
+  "n": 2
+ },
+ "7028": {
+  "cls": [
+   "CLogicLayer_Game",
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "int __thiscall CLogicLayer_GamePractice::sub_9A7910(int this)",
+  "n": 2
+ },
+ "7030": {
+  "cls": [
+   "CLogicLayer_Game",
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "int __thiscall CLogicLayer_GamePractice::sub_9A7A10(int this, int a2)",
+  "n": 2
+ },
+ "7034": {
+  "cls": [
+   "CLogicLayer_Game",
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "int __thiscall CLogicLayer_GamePractice::sub_9A7B40(int this)",
+  "n": 2
+ },
+ "7032": {
+  "cls": [
+   "CLogicLayer_Game",
+   "CLogicLayer_GamePractice"
+  ],
+  "fn": "int __thiscall CLogicLayer_GamePractice::sub_9A7C40(int this)",
+  "n": 2
+ },
+ "7072": {
+  "cls": [],
+  "fn": "int __thiscall sub_A2A940(_DWORD **this, int a2, int a3, int a4)",
+  "n": 1
+ },
+ "6024": {
+  "cls": [],
+  "fn": "int sub_A2AF90()",
+  "n": 1
+ },
+ "32117": {
+  "cls": [],
+  "fn": "int __stdcall sub_A2B040(int Src, int a2, int a3)",
+  "n": 1
+ },
+ "7006": {
+  "cls": [],
+  "fn": "int __thiscall sub_A2B150(_QWORD *this)",
+  "n": 1
+ },
+ "7008": {
+  "cls": [],
+  "fn": "int sub_A2B250()",
+  "n": 1
+ },
+ "7010": {
+  "cls": [],
+  "fn": "int __stdcall sub_A2B300(int Src, int a2)",
+  "n": 1
+ },
+ "7004": {
+  "cls": [],
+  "fn": "int __stdcall sub_A2B570(int Src, int a2)",
+  "n": 1
+ },
+ "7051": {
+  "cls": [],
+  "fn": "int sub_A2B660()",
+  "n": 2
+ },
+ "7900": {
+  "cls": [],
+  "fn": "void __thiscall sub_A2B7F0(_DWORD **this)",
+  "n": 1
+ },
+ "6029": {
+  "cls": [],
+  "fn": "int __thiscall sub_A2BCC0(_DWORD **this, int Src)",
+  "n": 1
+ },
+ "7069": {
+  "cls": [],
+  "fn": "int __thiscall sub_A2BDE0(_DWORD **this)",
+  "n": 2
+ },
+ "7070": {
+  "cls": [
+   "CLogicLayer_Game"
+  ],
+  "fn": "int __thiscall CLogicLayer_Game::sub_A2C000(_DWORD **this, int Src, int a3, int a4)",
+  "n": 1
+ },
+ "7029": {
+  "cls": [],
+  "fn": "int __thiscall sub_A2C280(_DWORD **this)",
+  "n": 1
+ },
+ "7036": {
+  "cls": [
+   "CLogicLayer_Game"
+  ],
+  "fn": "int __thiscall CLogicLayer_Game::sub_A2C5F0(_DWORD **this)",
+  "n": 1
+ },
+ "4015": {
+  "cls": [],
+  "fn": "int __thiscall sub_A2C7F0(_DWORD **this)",
+  "n": 1
+ },
+ "6384": {
+  "cls": [],
+  "fn": "void __stdcall sub_A2F2D0(_DWORD **a1)",
+  "n": 1
+ },
+ "7064": {
+  "cls": [],
+  "fn": "int sub_A31370()",
+  "n": 1
+ },
+ "7065": {
+  "cls": [],
+  "fn": "void __thiscall sub_A31450(_DWORD **this, int Src)",
+  "n": 1
+ },
+ "7098": {
+  "cls": [],
+  "fn": "int __thiscall sub_A31600(_DWORD **this, int Src, int a3)",
+  "n": 1
+ },
+ "8499": {
+  "cls": [],
+  "fn": "char *__thiscall sub_A37200(int this, int a2)",
+  "n": 1
+ },
+ "6085": {
+  "cls": [],
+  "fn": "int sub_A48800()",
+  "n": 1
+ },
+ "7003": {
+  "cls": [],
+  "fn": "int sub_A488F0()",
+  "n": 1
+ },
+ "6028": {
+  "cls": [],
+  "fn": "int __thiscall sub_A489A0(_DWORD **this, int Src, int a3, int a4)",
+  "n": 1
+ },
+ "7067": {
+  "cls": [],
+  "fn": "int __stdcall sub_A48CA0(int Src)",
+  "n": 1
+ },
+ "4017": {
+  "cls": [],
+  "fn": "int __thiscall sub_A48D70(_DWORD **this, int a2)",
+  "n": 1
+ },
+ "4131": {
+  "cls": [
+   "CLogicLayer_Host"
+  ],
+  "fn": "void __thiscall CLogicLayer_Host::sub_A48EB0(int this, int a2)",
+  "n": 1
+ },
+ "8255": {
+  "cls": [],
+  "fn": "int __stdcall sub_A57EE0(char Src, char a2, char a3)",
+  "n": 1
+ },
+ "9257": {
+  "cls": [
+   "CLogicLayer_VSLobby"
+  ],
+  "fn": "void __thiscall CLogicLayer_VSLobby::sub_A5E4E0(int this, float a2)",
+  "n": 1
+ },
+ "9270": {
+  "cls": [],
+  "fn": "int __stdcall sub_A634E0(int Src)",
+  "n": 1
+ },
+ "9156": {
+  "cls": [],
+  "fn": "int __stdcall sub_A690C0(void *Src, char *Source)",
+  "n": 1
+ },
+ "9100": {
+  "cls": [],
+  "fn": "int sub_A69440()",
+  "n": 2
+ },
+ "9102": {
+  "cls": [],
+  "fn": "int sub_A694F0()",
+  "n": 1
+ },
+ "9220": {
+  "cls": [],
+  "fn": "int __thiscall sub_A69BF0(_DWORD **this)",
+  "n": 1
+ },
+ "9110": {
+  "cls": [],
+  "fn": "int __stdcall sub_A6B630(int Src)",
+  "n": 1
+ },
+ "9130": {
+  "cls": [],
+  "fn": "int __thiscall sub_A6CEE0(",
+  "n": 1
+ },
+ "9340": {
+  "cls": [],
+  "fn": "int __thiscall sub_A6D360(float *this)",
+  "n": 1
+ },
+ "9134": {
+  "cls": [],
+  "fn": "int __stdcall sub_A6D5F0(int Src)",
+  "n": 1
+ },
+ "9320": {
+  "cls": [],
+  "fn": "int sub_A6D880()",
+  "n": 1
+ },
+ "9323": {
+  "cls": [],
+  "fn": "int sub_A6DA70()",
+  "n": 1
+ },
+ "9140": {
+  "cls": [],
+  "fn": "int __stdcall sub_A6E610(int a1, unsigned __int8 a2, int a3, unsigned __int8 a4)",
+  "n": 1
+ },
+ "9146": {
+  "cls": [],
+  "fn": "int __stdcall sub_A6E860(int Src, int a2)",
+  "n": 1
+ },
+ "15013": {
+  "cls": [],
+  "fn": "int __stdcall sub_A6F310(int Src)",
+  "n": 1
+ },
+ "15007": {
+  "cls": [],
+  "fn": "int __thiscall sub_A6F920(_DWORD **this, __int16 Src, int a3)",
+  "n": 1
+ },
+ "15011": {
+  "cls": [],
+  "fn": "int __thiscall sub_A6FEF0(_DWORD **this, __int16 Src, int a3)",
+  "n": 1
+ },
+ "15017": {
+  "cls": [],
+  "fn": "int __stdcall sub_A700C0(__int16 Src, int a2)",
+  "n": 1
+ },
+ "15019": {
+  "cls": [],
+  "fn": "_BYTE *__stdcall sub_A70250(char *Str)",
+  "n": 1
+ },
+ "15020": {
+  "cls": [],
+  "fn": "_BYTE *__stdcall sub_A70250(char *Str)",
+  "n": 1
+ },
+ "15018": {
+  "cls": [],
+  "fn": "_BYTE *__stdcall sub_A70250(char *Str)",
+  "n": 1
+ },
+ "9160": {
+  "cls": [],
+  "fn": "int __stdcall sub_A71480(int Src)",
+  "n": 1
+ },
+ "9190": {
+  "cls": [],
+  "fn": "int __thiscall sub_A722D0(_DWORD **this, int Src)",
+  "n": 1
+ },
+ "9180": {
+  "cls": [],
+  "fn": "int sub_A7B7F0()",
+  "n": 1
+ },
+ "9226": {
+  "cls": [],
+  "fn": "int sub_A8A510()",
+  "n": 1
+ },
+ "12001": {
+  "cls": [
+   "CInterfaceLayer_VSLobby"
+  ],
+  "fn": "char __thiscall CInterfaceLayer_VSLobby::sub_A95C90(_DWORD *this, char *Str1, int a3)",
+  "n": 2
+ },
+ "9198": {
+  "cls": [],
+  "fn": "int __thiscall sub_A999D0(_DWORD **this, int a2)",
+  "n": 1
+ },
+ "9194": {
+  "cls": [],
+  "fn": "int __stdcall sub_AAD040(int Src)",
+  "n": 1
+ },
+ "9200": {
+  "cls": [],
+  "fn": "int __thiscall sub_AAD6A0(int this)",
+  "n": 1
+ },
+ "9176": {
+  "cls": [],
+  "fn": "int sub_AAD7C0()",
+  "n": 1
+ },
+ "9170": {
+  "cls": [],
+  "fn": "int sub_AAD870()",
+  "n": 1
+ },
+ "9362": {
+  "cls": [],
+  "fn": "int __thiscall sub_AB20C0(_DWORD **this)",
+  "n": 1
+ },
+ "9319": {
+  "cls": [],
+  "fn": "int __stdcall sub_ADE6E0(int a1, int a2)",
+  "n": 1
+ },
+ "9238": {
+  "cls": [],
+  "fn": "int sub_AE5710()",
+  "n": 1
+ },
+ "9236": {
+  "cls": [],
+  "fn": "int sub_AE57C0()",
+  "n": 1
+ },
+ "9234": {
+  "cls": [],
+  "fn": "int __stdcall sub_AE5870(int Src)",
+  "n": 1
+ },
+ "9315": {
+  "cls": [
+   "CInterfaceLayer_VSLobbyMiniGame"
+  ],
+  "fn": "_DWORD *__thiscall CInterfaceLayer_VSLobbyMiniGame::sub_AE59F0(_DWORD **this, char *Str1, int a3)",
+  "n": 1
+ },
+ "40001": {
+  "cls": [],
+  "fn": "int __stdcall sub_AE7560(int a1)",
+  "n": 11
+ },
+ "8061": {
+  "cls": [],
+  "fn": "int __thiscall sub_B0B290(int this)",
+  "n": 1
+ }
+}

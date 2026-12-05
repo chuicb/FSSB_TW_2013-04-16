@@ -1,0 +1,1444 @@
+### OP 1000
+  00990EE0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_990EE0(_DWORD **this, int a2, float a3, float a4, float a5, int a6)
+     u32  a2
+     u32  a6
+     f32  a3
+     f32  a4
+     f32  a5
+     total 20
+  00A1AFF0 _DWORD *__thiscall CLogicLayer_Game::sub_A1AFF0(
+     u32  (int)ExecutingProxy
+     u32  a6
+     f32  a3
+     f32  a4
+     f32  a5
+     total 20
+### OP 1001
+  00990FD0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_990FD0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v11
+     u16  v13
+     u16  v12
+     f32  *(float *)&a6
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     total 21
+  00A1B160 _DWORD *__thiscall CLogicLayer_Game::sub_A1B160(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v14
+     u16  v13
+     f32  *(float *)&a6
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     total 21
+### OP 1003
+  009940A0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9940A0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u16  v24
+     u16  v21
+     u16  v20
+     u16  v22
+     u16  v18
+     u16  v19
+     u16  v25
+     u16  v23
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     f32  *(float *)&a13
+     f32  *(float *)&a14
+     f32  *(float *)&a15
+     u8   a16
+     total 59
+  00A241D0 _DWORD *__thiscall CLogicLayer_Game::sub_A241D0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u16  v25
+     u16  v22
+     u16  v21
+     u16  v23
+     u16  v19
+     u16  v20
+     u16  v26
+     u16  v24
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     f32  *(float *)&a13
+     f32  *(float *)&a14
+     f32  *(float *)&a15
+     u8   a16
+     total 59
+### OP 1004
+  009943F0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9943F0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v10
+     u16  v9
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 18
+  00A24850 _DWORD *__thiscall CLogicLayer_Game::sub_A24850(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 18
+### OP 1007
+  00991450 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991450(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v19
+     u16  v18
+     u16  v17
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     u32  a10
+     u8   a11
+     u8   a12
+     u8   a13
+     u8   a14
+     u8   a15
+     total 33
+  00A1BDA0 _DWORD *__thiscall CLogicLayer_Game::sub_A1BDA0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v21
+     u16  v20
+     u16  v19
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     u32  a10
+     u8   a11
+     u8   a12
+     u8   a13
+     u8   a14
+     u8   a15
+     total 33
+### OP 1008
+  00991AE0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991AE0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u8   a17
+     u8   a18
+     u16  v25
+     u16  v22
+     u16  v20
+     u16  v26
+     u16  v24
+     u16  v27
+     u16  v21
+     u16  v23
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u8   a17
+     u8   a18
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     f32  *(float *)&a13
+     f32  *(float *)&a14
+     f32  *(float *)&a15
+     u8   a16
+     total 63
+  00A1D400 _DWORD *__thiscall CLogicLayer_Game::sub_A1D400(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u8   a17
+     u8   a18
+     u16  v26
+     u16  v23
+     u16  v21
+     u16  v27
+     u16  v25
+     u16  v28
+     u16  v22
+     u16  v24
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u8   a17
+     u8   a18
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     f32  *(float *)&a13
+     f32  *(float *)&a14
+     f32  *(float *)&a15
+     u8   a16
+     total 63
+### OP 1009
+  00994570 _DWORD *__thiscall CLogicLayer_GamePractice::sub_994570(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     total 22
+  00A24B60 _DWORD *__thiscall CLogicLayer_Game::sub_A24B60(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u8   a6
+     f32  *(float *)&a7
+     f32  *(float *)&a9
+     total 22
+### OP 1011
+  00991ED0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991ED0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v16
+     u16  v14
+     u16  v13
+     u16  v17
+     u16  v15
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     total 38
+  00A1E200 _DWORD *__thiscall CLogicLayer_Game::sub_A1E200(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v17
+     u16  v15
+     u16  v14
+     u16  v18
+     u16  v16
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     total 38
+### OP 1012
+  00992870 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992870(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     u8   a9
+     total 21
+  00A20020 _DWORD *__thiscall CLogicLayer_Game::sub_A20020(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     u8   a9
+     total 21
+### OP 1013
+  009912B0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9912B0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     total 20
+  00A1B740 _DWORD *__thiscall CLogicLayer_Game::sub_A1B740(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     total 20
+### OP 1015
+  00994730 _DWORD *__thiscall CLogicLayer_GamePractice::sub_994730(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v10
+     u16  v9
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 18
+  00A24EF0 _DWORD *__thiscall CLogicLayer_Game::sub_A24EF0(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 18
+### OP 1016
+  00992460 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992460(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v16
+     u16  v15
+     u16  v14
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     u32  a10
+     u8   a11
+     u8   a12
+     total 32
+  00A1ECE0 _DWORD *__thiscall CLogicLayer_Game::sub_A1ECE0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v18
+     u16  v17
+     u16  v16
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     u32  a10
+     u8   a11
+     u8   a12
+     total 32
+### OP 1017
+  00992130 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992130(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v21
+     u16  v18
+     u16  v23
+     u16  v24
+     u16  v20
+     u16  v17
+     u16  v22
+     u16  v19
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  a9
+     f32  a10
+     f32  a11
+     f32  a12
+     f32  a13
+     f32  a14
+     u8   a15
+     total 57
+  00A1E6A0 _DWORD *__thiscall CLogicLayer_Game::sub_A1E6A0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v22
+     u16  v19
+     u16  v24
+     u16  v25
+     u16  v21
+     u16  v18
+     u16  v23
+     u16  v20
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     f32  *(float *)&a13
+     f32  *(float *)&a14
+     u8   a15
+     total 57
+### OP 1018
+  00A1F5A0 _DWORD *__thiscall CLogicLayer_Game::sub_A1F5A0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a14
+     u16  v25
+     u16  v24
+     u16  v23
+     u16  v22
+     u16  v21
+     u16  v20
+     u16  v19
+     u16  v18
+     u16  v26
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a14
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     f32  *(float *)&a10
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     f32  *(float *)&a13
+     f32  *(float *)&a15
+     total 62
+### OP 1019
+  009926B0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9926B0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     u8   a8
+     u8   a9
+     total 20
+  00A1FC90 _DWORD *__thiscall CLogicLayer_Game::sub_A1FC90(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     u8   a8
+     u8   a9
+     total 20
+### OP 1020
+  00992A30 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992A30(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     u8   a9
+     total 25
+  00A203B0 _DWORD *__thiscall CLogicLayer_Game::sub_A203B0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v14
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     u8   a9
+     total 25
+### OP 1021
+  00992C10 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992C10(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v17
+     u16  v16
+     u16  v15
+     u16  v14
+     u16  v18
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     total 34
+  00A20760 void __thiscall CLogicLayer_Game::sub_A20760(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v17
+     u16  v16
+     u16  v15
+     u16  v14
+     u16  v18
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     f32  *(float *)&a11
+     f32  *(float *)&a12
+     total 34
+### OP 1022
+  00992E80 _DWORD *__thiscall CLogicLayer_GamePractice::sub_992E80(
+     u8   a2
+     u8   a5
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a5
+     u8   a3
+     u8   a4
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     total 26
+  00A20C80 _DWORD *__thiscall CLogicLayer_Game::sub_A20C80(
+     u8   a2
+     u8   a5
+     u8   a3
+     u8   a4
+     u16  v14
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a5
+     u8   a3
+     u8   a4
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     total 26
+### OP 1023
+  00993060 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993060(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+  00993220 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993220(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+  00A21030 _DWORD *__thiscall CLogicLayer_Game::sub_A21030(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+### OP 1024
+  00A213A0 _DWORD *__thiscall CLogicLayer_Game::sub_A213A0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+### OP 1025
+  009935A0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9935A0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     total 20
+  00A21A80 _DWORD *__thiscall CLogicLayer_Game::sub_A21A80(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     total 20
+### OP 1026
+  009938E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9938E0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+  00A220C0 _DWORD *__thiscall CLogicLayer_Game::sub_A220C0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+### OP 1027
+  00993AA0 _DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v10
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+  00A225E0 _DWORD *__thiscall CLogicLayer_Game::sub_A225E0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v15
+     u16  v12
+     u16  v13
+     u16  v14
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     total 30
+### OP 1028
+  00991160 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991160(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v10
+     u16  v9
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 15
+  00A1B470 _DWORD *__thiscall CLogicLayer_Game::sub_A1B470(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v11
+     u16  v10
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 15
+### OP 1029
+  009919E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9919E0(
+     u32  a2
+     u32  a3
+     u32  a4
+     f32  a5
+     f32  a6
+     f32  a7
+     total 24
+  00A1D220 _DWORD *__thiscall CLogicLayer_Game::sub_A1D220(
+     u32  (int)ExecutingProxy
+     u32  a3
+     u32  a4
+     f32  a5
+     f32  a6
+     f32  a7
+     total 24
+### OP 1030
+  009916E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9916E0(
+     u32  a2
+     u32  a3
+     f32  a4
+     f32  a5
+     f32  a6
+     f32  a7
+     f32  a8
+     f32  a9
+     total 32
+  00A1C340 _DWORD *__thiscall CLogicLayer_Game::sub_A1C340(
+     u32  (int)ExecutingProxy
+     u32  a3
+     f32  a4
+     f32  a5
+     f32  a6
+     f32  a7
+     f32  a8
+     f32  a9
+     total 32
+### OP 1031
+  00993C60 _DWORD *__thiscall sub_993C60(_DWORD **this, int a2, int a3, char a4, int a5, int a6, int a7, int a8, char a9)
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     u8   a8
+     u8   a9
+     u32  0
+     total 24
+  00A23920 _DWORD *__thiscall CLogicLayer_Game::sub_A23920(
+     u8   (char)ExecutingProxy
+     u8   a3
+     u8   a4
+     u16  v14
+     u16  v13
+     u8   (char)ExecutingProxy
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     u8   a8
+     u8   a9
+     u32  v17
+     u32  a10
+     total 28
+### OP 1032
+  00993E70 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993E70(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+  00A23D60 _DWORD *__thiscall CLogicLayer_Game::sub_A23D60(_DWORD **this, int a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 1033
+  00993F20 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993F20(_DWORD **this, char a2, int a3, int a4, int a5, int a6)
+     u8   a2
+     u16  v10
+     u16  v9
+     u16  v8
+     u8   a2
+     f32  *(float *)&a3
+     f32  *(float *)&a5
+     f32  *(float *)&a6
+     total 20
+  00A23EE0 _DWORD *__thiscall CLogicLayer_Game::sub_A23EE0(_DWORD **this, int a2, int a3, int a4, int a5, int a6)
+     u8   a2
+     u16  v11
+     u16  v10
+     u16  v9
+     u8   a2
+     f32  *(float *)&a3
+     f32  *(float *)&a5
+     f32  *(float *)&a6
+     total 20
+### OP 1034
+  00991800 _DWORD *__thiscall CLogicLayer_GamePractice::sub_991800(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     u8   a9
+     total 25
+  00A1C570 _DWORD *__thiscall CLogicLayer_Game::sub_A1C570(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v14
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     u8   a9
+     total 25
+### OP 1035
+  00990E30 _DWORD *__thiscall CLogicLayer_GamePractice::sub_990E30(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+  00A1AE70 _DWORD *__thiscall CLogicLayer_Game::sub_A1AE70(_DWORD **this, int a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 1036
+  00A1AAD0 void __thiscall sub_A1AAD0(int this, float a2)
+     u32  *(_DWORD *)i
+     f32  *v3
+     f32  *(float *)(v4 + 4)
+     f32  *(float *)(v5 + 8)
+     f32  *v6
+     f32  *(float *)(v7 + 4)
+     f32  *(float *)(v8 + 8)
+     total 28
+### OP 1037
+  00A2FC90 _BYTE *__thiscall CLogicLayer_Game::sub_A2FC90(int this, int a2, int a3, int a4)
+     total 0
+### OP 1038
+  00A1D070 _DWORD *__thiscall sub_A1D070(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)
+     u8   ExecutingProxy
+     u8   a2
+     u8   a3
+     f32  a4
+     f32  a6
+     f32  a7
+     total 15
+### OP 1039
+  00A22430 _DWORD *__thiscall sub_A22430(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)
+     u8   ExecutingProxy
+     u8   a2
+     u8   a3
+     f32  a4
+     f32  a6
+     f32  a7
+     total 15
+### OP 1040
+  009933E0 _DWORD *__thiscall CLogicLayer_GamePractice::sub_9933E0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v12
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+  00A21710 _DWORD *__thiscall CLogicLayer_Game::sub_A21710(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u16  v11
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     f32  *(float *)&a8
+     total 24
+### OP 1041
+  00A1BA90 _DWORD *__thiscall CLogicLayer_Game::sub_A1BA90(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     total 18
+### OP 1042
+  00A1DB00 _DWORD *__thiscall CLogicLayer_Game::sub_A1DB00(
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v14
+     u16  v12
+     u16  v13
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     total 26
+### OP 1043
+  00993740 _DWORD *__thiscall CLogicLayer_GamePractice::sub_993740(
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v11
+     u16  v10
+     u8   a2
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     total 20
+  00A21DD0 _DWORD *__thiscall CLogicLayer_Game::sub_A21DD0(
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v12
+     u16  v11
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     total 20
+### OP 1044
+  00A1DEB0 _DWORD *__thiscall CLogicLayer_Game::sub_A1DEB0(
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     u8   a5
+     u16  v14
+     u16  v12
+     u16  v13
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     u8   a5
+     f32  *(float *)&a6
+     f32  *(float *)&a8
+     f32  *(float *)&a9
+     total 26
+### OP 1045
+  00A38DF0 _DWORD *__thiscall CLogicLayer_Game::sub_A38DF0(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 1046
+  00A38ED0 _DWORD *__thiscall CLogicLayer_Game::sub_A38ED0(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 1047
+  00A40FE0 _DWORD *__thiscall sub_A40FE0(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 1060
+  00A1CF10 _DWORD *__thiscall sub_A1CF10(_DWORD **this, int a2, char a3, char a4, float a5)
+     u8   ExecutingProxy
+     u8   a3
+     u8   a4
+     f32  a5
+     total 7
+### OP 1101
+  00A30000 _DWORD *sub_A30000()
+     u32  dword_11B6D08
+     u32  v2
+     blob dword_11B6CEC
+     u32  dword_11B6CFC
+     u32  dword_11B6C7C
+     u32  dword_11B6D00
+     u32  dword_11B6D04
+     f32  flt_11B6D0C
+     u32  dword_11B6E04
+     u32  v1
+     blob (void *)dword_11B6D14[3 * i]
+     u32  dword_11B6C80
+     total 40
+### OP 1102
+  00A30250 _DWORD *__thiscall sub_A30250(_DWORD **this, struct Concurrency::details::UMSThreadProxy *ExecutingProxy)
+     u32  (int)ExecutingProxy
+     total 4
+### OP 1103
+  00A2FF60 _DWORD *__thiscall sub_A2FF60(_DWORD **this)
+     u32  dword_11B6CFC
+     total 4
+### OP 1230
+  00A38CA0 _DWORD *__thiscall sub_A38CA0(_DWORD **this, char a2)
+     u8   a2
+     total 1
+### OP 1231
+  00A4CEE0 _DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)
+     u8   v4
+     total 1
+### OP 1240
+  00A39400 _DWORD *__thiscall sub_A39400(_DWORD **this, char a2, char a3, char a4)
+     u8   a2
+     u8   a3
+     u8   a4
+     total 3
+### OP 1241
+  00A4D080 _DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)
+     u8   v6
+     u8   v5
+     u8   v4
+     total 3
+### OP 1242
+  00A1F1B0 _DWORD *__thiscall sub_A1F1B0(
+     u8   a2
+     u8   a3
+     u8   a4
+     u16  v13
+     u16  v12
+     u8   a2
+     u8   a3
+     u8   a4
+     f32  *(float *)&a5
+     f32  *(float *)&a7
+     u32  a8
+     u8   a9
+     u8   a10
+     total 24
+### OP 1243
+  00A1F4E0 _DWORD *__thiscall sub_A1F4E0(_DWORD **this, char a2, char a3, char a4)
+     u8   a2
+     u8   a3
+     u8   a4
+     total 3
+### OP 1244
+  00A15380 _DWORD *__thiscall sub_A15380(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+  00A4C900 _DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)
+     total 0
+### OP 1245
+  00A154C0 _DWORD *__thiscall sub_A154C0(_DWORD **this)
+     total 0
+### OP 1300
+  00A1C920 int __thiscall sub_A1C920(_DWORD **this)
+     u8   v9
+     u8   v8
+     u8   **(_BYTE **)(i + 12)
+     u8   v5
+     total 4
+  00A4D770 void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)
+     u8   v18
+     u8   v20
+     u8   v7
+     u8   v8
+     total 4
+### OP 1301
+  009948B0 _DWORD *__thiscall sub_9948B0(_DWORD **this, char a2)
+     u8   a2
+     total 1
+### OP 1304
+  00A38D40 _DWORD *__thiscall sub_A38D40(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 1305
+  00A4CFA0 _DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)
+     u8   v4
+     u8   v6
+     total 2
+### OP 5011
+  00A58CC0 _DWORD *__thiscall sub_A58CC0(_DWORD **this)
+     total 0
+### OP 5013
+  00A58D50 _DWORD *__thiscall sub_A58D50(_DWORD **this)
+     total 0
+### OP 5014
+  00A387D0 _DWORD *__thiscall sub_A387D0(_DWORD **this)
+     total 0
+### OP 5015
+  00A38860 _DWORD *__thiscall sub_A38860(_DWORD **this)
+     total 0
+### OP 6500
+  00A4BC00 _DWORD *__thiscall sub_A4BC00(
+     u32  a2
+     u32  a3
+     f32  a4
+     f32  a5
+     f32  a6
+     f32  a7
+     f32  a8
+     f32  a9
+     f32  a10
+     total 36
+### OP 6501
+  00A4BB00 _DWORD *__thiscall sub_A4BB00(_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8)
+     u32  a2
+     u32  a3
+     f32  a4
+     f32  a5
+     f32  a6
+     u32  a7
+     u8   a8
+     total 25
+### OP 6600
+  00A46110 _DWORD *__thiscall sub_A46110(int this, unsigned int a2)
+     u32  a2
+     u32  v28
+     u32  v29
+     u32  v31
+     total 16
+### OP 6601
+  00A468A0 _DWORD *__thiscall sub_A468A0(int this, unsigned int a2)
+     u32  a2
+     u32  v26
+     u32  v2
+     u32  *i
+     u32  v31
+     u32  v21
+     u32  0
+     u32  v27++
+     u32  v24++
+     u32  *(_DWORD *)(this + 256)
+     u32  v10
+     u32  v9
+     total 48
+### OP 6602
+  00A47220 _DWORD *__thiscall sub_A47220(_DWORD *this)
+     u32  v4
+     u32  v3
+     u32  dword_11B6078
+     f32  v5
+     total 16
+### OP 6603
+  00A47360 _DWORD *__thiscall sub_A47360(int this, char a2, char a3, char a4, char a5)
+     u8   a2
+     u8   v15
+     u8   0
+     u8   v17
+     u8   1
+     u8   v19
+     u8   a4
+     u8   a5
+     total 8
+### OP 6604
+  00A476A0 _DWORD *__thiscall sub_A476A0(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6605
+  00A477E0 _DWORD *__thiscall sub_A477E0(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6606
+  00A479D0 _DWORD *__thiscall sub_A479D0(_DWORD **this)
+     total 0
+### OP 6607
+  00A47CA0 _DWORD *__thiscall sub_A47CA0(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6608
+  00A47DD0 _DWORD *__thiscall sub_A47DD0(_DWORD **this)
+     total 0
+### OP 6609
+  00A47F10 _DWORD *__thiscall sub_A47F10(_DWORD **this)
+     total 0
+### OP 6610
+  00A47740 _DWORD *__thiscall sub_A47740(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6611
+  00A47180 _DWORD *__thiscall sub_A47180(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6612
+  00A37CD0 _DWORD *__thiscall sub_A37CD0(_DWORD **this)
+     total 0
+  00A48700 _DWORD *__thiscall sub_A48700(_DWORD **this, int a2)
+     total 0
+### OP 6613
+  00A37DF0 _DWORD *__thiscall sub_A37DF0(_DWORD **this)
+     total 0
+### OP 6614
+  00A47A60 _DWORD *__thiscall sub_A47A60(_DWORD **this)
+     total 0
+### OP 6615
+  00A47AF0 _DWORD *__thiscall sub_A47AF0(_DWORD **this)
+     total 0
+### OP 6617
+  00A47920 _DWORD *__thiscall sub_A47920(_DWORD **this, int a2, int a3)
+     u32  a2
+     u32  a3
+     total 8
+### OP 6618
+  00A47C10 _DWORD *__thiscall sub_A47C10(_DWORD **this)
+     total 0
+### OP 6619
+  00A37C40 _DWORD *__thiscall sub_A37C40(_DWORD **this)
+     total 0
+  00A46070 _DWORD *__thiscall sub_A46070(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6620
+  00981440 _DWORD *__thiscall sub_981440(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6621
+  00981580 _DWORD *__thiscall sub_981580(_DWORD **this, int a2, int a3)
+     u32  *(_DWORD *)(a2 + 4 * i)
+     u32  *(_DWORD *)(a3 + 4 * i)
+     total 8
+### OP 6622
+  00981670 _DWORD *__thiscall sub_981670(int this, int a2)
+     u32  v4
+     u32  a2
+     total 8
+### OP 6623
+  00A388F0 _DWORD *__thiscall sub_A388F0(_DWORD **this, unsigned __int8 a2, int a3)
+     u32  a3
+     u32  a2
+     total 8
+### OP 6625
+  00A37D60 _DWORD *__thiscall sub_A37D60(_DWORD **this)
+     total 0
+  00A48660 _DWORD *__thiscall sub_A48660(_DWORD **this, int a2)
+     total 0
+### OP 6627
+  00A15550 _DWORD *__thiscall sub_A15550(_DWORD **this)
+     total 0
+### OP 6628
+  00A155E0 _DWORD *__thiscall sub_A155E0(_DWORD **this)
+     total 0
+### OP 6629
+  00A4A9B0 void __thiscall sub_A4A9B0(int this, float a2)
+     total 0
+  00A4CAD0 _DWORD *__thiscall sub_A4CAD0(int this, int a2)
+     total 0
+### OP 6630
+  00A47B80 _DWORD *__thiscall sub_A47B80(_DWORD **this)
+     total 0
+### OP 6631
+  00A47880 _DWORD *__thiscall sub_A47880(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6632
+  009814E0 _DWORD *__thiscall sub_9814E0(_DWORD **this, int a2)
+     u32  a2
+     total 4
+### OP 6633
+  009848B0 _DWORD *__thiscall sub_9848B0(_DWORD **this, char a2, char *a3)
+     u8   a2
+     u8   a3[20]
+     blob a3 + 1
+     u8   a3[24]
+     u8   a3[16]
+     total 4
+### OP 6640
+  00A47D40 _DWORD *__thiscall sub_A47D40(_DWORD **this)
+     total 0
+### OP 6660
+  00A15430 _DWORD *__thiscall sub_A15430(_DWORD **this)
+     total 0
+### OP 6661
+  00A4C9B0 _DWORD *__thiscall sub_A4C9B0(int this, int a2)
+     total 0
+### OP 6662
+  00A152F0 _DWORD *__thiscall sub_A152F0(_DWORD **this)
+     total 0
+### OP 6702
+  00A37650 _DWORD *__thiscall sub_A37650(int this, char a2, char a3, int a4)
+     u8   a2
+     u8   a3
+     u8   v8
+     u8   v9
+     u32  a4
+     total 8
+### OP 6703
+  00A37780 _DWORD *__thiscall sub_A37780(_DWORD **this, char a2, char a3)
+     u8   a2
+     u8   a3
+     total 2
+### OP 6704
+  00A378D0 char *__thiscall sub_A378D0(int this, int a2)
+     u8   *v6
+     u8   *((_BYTE *)v8 + 20)
+     u8   *((_BYTE *)v8 + 16)
+     u32  v8[172]
+     blob (char *)v8 + 1
+     total 7
+  00A37AD0 _DWORD *__thiscall sub_A37AD0(_DWORD **this, int a2)
+     u8   v5
+     u8   *((_BYTE *)v7 + 20)
+     u8   *((_BYTE *)v7 + 16)
+     u32  v7[172]
+     blob (char *)v7 + 1
+     total 7
+### OP 6705
+  00A37830 _DWORD *__thiscall sub_A37830(_DWORD **this, char a2)
+     u8   a2
+     total 1
+### OP 6708
+  00A15760 void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)
+     total 0
+### OP 20005
+  00A15760 void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)
+     u32  TickCount
+     total 4
+  00A4CDC0 _DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)
+     u32  v6
+     u32  v5
+     total 8
