@@ -222,9 +222,16 @@ int __thiscall sub_5FFB60(_DWORD **this, int a2, unsigned __int16 a3)
 
 ### 下一步
 
-1. 把 `sub_6EDE30` / `sub_6ED5D0` 對回封包 id（大廳玩家資訊）。
-2. 反推大廳進入時**有沒有** client → server 的「我進來了」封包。
-3. 從 §7.5 的子介面編號（23/28/99/100）反查每個 id 真正的 payload 格式。
+> 部分已由第八章完成，見 `analysis/08_part7_ui_interfaces.md`。
+
+1. ~~找大廳玩家資訊的 handler~~ → **6077 = `sub_71A0B0`，格式已由機器碼驗證**
+   （SP = payload[4]、BP = payload[8]）。★ 注意：`sub_6EDE30` 猜錯了，
+   它是羣體戰面板，不是玩家資訊。
+2. 反推大廳進入時**有沒有** client → server 的「我進來了」封包。（未解）
+3. 子介面編號已對回類別（第八章 108 項表）：23 / 28 / 99 / 100 都是
+   `CGUIContainer`，真正的畫面層是 **28 = `CInterfaceLayer_UserList`**、
+   **32 = `CInterfaceLayer_UserInfo`**。這兩個的 payload 仍未展開。
+4. 玩家**名字**的 setter 仍未定位（6077 只有 SP/BP/champion count）。
 
 ---
 

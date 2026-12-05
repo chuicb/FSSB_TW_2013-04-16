@@ -7,27 +7,32 @@ events* on the client, and neither of the two lobby dispatchers has a case for
 them, so a server sending them gets silently dropped.
 
 What the client does accept after the handshake is any id in
-`fssb.lobby_ids.ALL`.  The packet that carries the player's own record is not
-known yet; until it is, this module keeps its behaviour honest:
+`fssb.lobby_ids.ALL`.  Of those, only 6077 has a confirmed meaning so far
+(it fills text_lobby_userinfo_sp / _bp, analysis/08 §8.3), so that is the only
+packet this module pushes.  Everything else stays unimplemented on purpose
+rather than guessed at.
 
-    handshake done -> mark the session LOGGED_IN and record what the client sent
+    handshake done -> AWAIT_LOGIN
+    3005 received  -> LOGGED_IN, then push 6077
 
-Nothing is pushed speculatively.  `EXPECTED` documents the ids a real server
-would have to send, so the gap stays visible instead of being papered over.
-
-See analysis/06_login_flow.md and analysis/07_receive_dispatch.md.
+See analysis/06_login_flow.md, analysis/07_receive_dispatch.md and
+analysis/08_part7_ui_interfaces.md.
 """
 import logging
 
 from fssb import lobby_ids
 from fssb.login import describe, parse as parse_login
+from fssb import player_stats
+from fssb.player_stats import Stats as PlayerStats
+from fssb.player_stats import build as build_stats
 
 log = logging.getLogger('fssb.session')
 
 ID_LOGIN = 3005
 
 # Ids this module *used* to push and now deliberately does not.  Kept so the
-# comments above and the tests agree on what was rejected.
+# comments above and the tests agree on what was rejected.  (1101 moved to
+# player_info.py; it is a P2P in-game packet, not a lobby one.)
 REJECTED = {
     10007: 'in-process UI flag on the client; the lobby dispatchers have no case',
     10032: 'in-process UI switch; same',
@@ -58,6 +63,16 @@ def handle_login(conn, pkt):
         conn.player_name = lg.account
     conn.state = 'LOGGED_IN'
     log.info('%s: login recorded for %r', conn.peer, conn.player_name)
+
+    # The one lobby packet whose meaning is confirmed (analysis/08 §8.3):
+    # 6077 fills text_lobby_userinfo_sp / _bp.  Everything else is still
+    # unknown, so this is the only thing we push.
+    #
+    # NB: `conn.stats` is the transport's counter dict, so the player's
+    # score line gets its own name.
+    line = getattr(conn, 'player_stats', None) or PlayerStats(sp=0, bp=0)
+    conn.send_packet(player_stats.ID, build_stats(line))
+    log.info('%s: sent 6077 sp=%d bp=%d', conn.peer, line.sp, line.bp)
 
 
 def handlers():

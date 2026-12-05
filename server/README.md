@@ -89,7 +89,9 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | 3005 登入包（74 bytes、兩個變體） | ✅ 與真實機器碼逐位元組相同 |
 | 1101 玩家記錄（P2P 格式） | ✅ 與真實 composer 相同 |
 | 大廳派發 id 表 | ✅ 151 個，由機器碼跳表解出 |
-| 主動推送大廳封包 | ⬜ 尚未——見下 |
+| 6077 大廳 SP/BP 更新 | ✅ 格式由 unicorn 跑真實 `sub_71A0B0` 驗證 |
+| 客戶端 108 個 UI 介面 → 類別名 | ✅ `fssb/interfaces.py`（生成檔） |
+| 玩家**名字** / 玩家列表同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
 
@@ -97,12 +99,20 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 第 7 章把兩層大廳派發器（`sub_5ECE70` / `sub_6F4690`）的跳表解出來後發現
 **這兩個 id 都不在表裡**——它們在客戶端只是本地 UI 事件，不是網路封包。
 
-所以 `lobby/session.py` 現在只做兩件事：
+所以 `lobby/session.py` 現在做三件事：
 1. 握手完成後把狀態設成 `AWAIT_LOGIN`
 2. 收到 3005 後記錄帳號，狀態設成 `LOGGED_IN`
+3. **送 6077**（`sp` / `bp`）——這是唯一有機器碼驗證過語意的大廳封包
 
-**不送任何猜測性的封包。** 要往前推，得先知道大廳第一個必要封包是哪一個
-（`analysis/07_receive_dispatch.md` §7.6 有下一步）。
+```python
+# 6077 payload：3 個 u32
+u32 pad   # 沒人讀
+u32 sp    # -> text_lobby_userinfo_sp
+u32 bp    # -> text_lobby_userinfo_bp
+```
+
+其他一律不送。`analysis/08_part7_ui_interfaces.md` 有完整推導，
+`analysis/verify_6077.py` 可以重跑驗證。
 
 ### 新增的檔案
 
@@ -113,10 +123,17 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | `lobby/session.py` | 連線生命週期 |
 | `tests/test_login.py` | 真實 socket 走完握手 → 3005 |
 | `tests/test_login_flow.py` | unicorn 跑真實機器碼比對 3005 |
+| `fssb/player_stats.py` | 6077 的 build / parse / describe |
+| `fssb/interfaces.py` | 108 個 UI 介面 id → 類別名（生成檔） |
 
-### 重新生成 lobby_ids.py
+### 重新生成生成檔
 
 ```sh
-python3 analysis/dispatch_table.py 5ECE70
+python3 analysis/dispatch_table.py 5ECE70      # -> lobby_ids.py 的一半
 python3 analysis/dispatch_table.py 6F4690
+python3 analysis/interface_factory.py          # -> interface_factory.json
+python3 analysis/verify_6077.py                # -> 6077 格式驗證
 ```
+
+> `interface_factory.json` → `server/fssb/interfaces.py` 目前是手動貼上的；
+> 若要重生成，改欄位後執行 `analysis/interface_factory.py` 再同步 `LAYERS`。

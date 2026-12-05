@@ -1,0 +1,758 @@
+[
+ {
+  "id": 0,
+  "size": 480,
+  "ctor": "0x727040",
+  "vtable": "0x10949ec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 1,
+  "size": 7748,
+  "ctor": "0x612090",
+  "vtable": "0x1089bc4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 2,
+  "size": 892,
+  "ctor": "0x6ed1d0",
+  "vtable": "0x1093684",
+  "class": "CInterfaceLayer_Lobby"
+ },
+ {
+  "id": 3,
+  "size": 2256,
+  "ctor": "0x805290",
+  "vtable": "0x109f1cc",
+  "class": "CInterfaceLayer_Room"
+ },
+ {
+  "id": 4,
+  "size": 268,
+  "ctor": "0x6e7540",
+  "vtable": "0x1093074",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 5,
+  "size": 2000,
+  "ctor": "0x6858f0",
+  "vtable": "0x108eefc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 6,
+  "size": 328,
+  "ctor": "0x774560",
+  "vtable": "0x1096b14",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 7,
+  "size": 2708,
+  "ctor": "0x7d0a30",
+  "vtable": "0x109cddc",
+  "class": "CInterfaceLayer_Rank"
+ },
+ {
+  "id": 8,
+  "size": 280,
+  "ctor": "0x65f060",
+  "vtable": "0x108c864",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 9,
+  "size": 720,
+  "ctor": "0x660420",
+  "vtable": "0x108ca8c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 10,
+  "size": 664,
+  "ctor": "0x666dc0",
+  "vtable": "0x108d464",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 11,
+  "size": 536,
+  "ctor": "0x670890",
+  "vtable": "0x108df24",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 12,
+  "size": 380,
+  "ctor": "0x8974f0",
+  "vtable": "0x10a42f4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 13,
+  "size": 1860,
+  "ctor": "0x7f1820",
+  "vtable": "0x109e324",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 14,
+  "size": 220,
+  "ctor": "0x611a00",
+  "vtable": "0x10899ec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 15,
+  "size": 5312,
+  "ctor": "0x6c7880",
+  "vtable": "0x109257c",
+  "class": "CInterfaceLayer_ItemShop"
+ },
+ {
+  "id": 16,
+  "size": 1340,
+  "ctor": "0x73d1e0",
+  "vtable": "0x109542c",
+  "class": "CInterfaceLayer_MyItemShop"
+ },
+ {
+  "id": 17,
+  "size": 2540,
+  "ctor": "0x6b4e70",
+  "vtable": "0x1091dd4",
+  "class": "CInterfaceLayer_ItemPopup"
+ },
+ {
+  "id": 18,
+  "size": 364,
+  "ctor": "0x845600",
+  "vtable": "0x10a1144",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 19,
+  "size": 1100,
+  "ctor": "0x782140",
+  "vtable": "0x109812c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 20,
+  "size": 1792,
+  "ctor": "0x8516a0",
+  "vtable": "0x10a19ac",
+  "class": "CInterfaceLayer_SkillShop"
+ },
+ {
+  "id": 21,
+  "size": 1304,
+  "ctor": "0x776520",
+  "vtable": "0x1096e54",
+  "class": "CInterfaceLayer_Option"
+ },
+ {
+  "id": 22,
+  "size": 280,
+  "ctor": "0x88f1c0",
+  "vtable": "0x10a3604",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 23,
+  "size": 240,
+  "ctor": "0x6b19f0",
+  "vtable": "0x1091b0c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 24,
+  "size": 316,
+  "ctor": "0x89e290",
+  "vtable": "0x10a4ad4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 25,
+  "size": 196,
+  "ctor": "0x7d0210",
+  "vtable": "0x109cc24",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 26,
+  "size": 252,
+  "ctor": "0x7813a0",
+  "vtable": "0x1097eec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 27,
+  "size": 29788,
+  "ctor": "0x755910",
+  "vtable": "0x1095d54",
+  "class": "CInterfaceLayer_MySkillShop"
+ },
+ {
+  "id": 28,
+  "size": 288,
+  "ctor": "0x887df0",
+  "vtable": "0x10a3444",
+  "class": "CInterfaceLayer_UserList"
+ },
+ {
+  "id": 29,
+  "size": 1316,
+  "ctor": "0x890d10",
+  "vtable": "0x10a398c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 30,
+  "size": 1136,
+  "ctor": "0x794e80",
+  "vtable": "0x10995e4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 31,
+  "size": 1220,
+  "ctor": "0x7ccf70",
+  "vtable": "0x109c874",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 32,
+  "size": 1248,
+  "ctor": "0x86b000",
+  "vtable": "0x10a230c",
+  "class": "CInterfaceLayer_UserInfo"
+ },
+ {
+  "id": 33,
+  "size": 200,
+  "ctor": "0x7a01a0",
+  "vtable": "0x109a6cc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 34,
+  "size": 204,
+  "ctor": "0x7b6820",
+  "vtable": "0x109b79c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 35,
+  "size": 1576,
+  "ctor": "0x7b7ab0",
+  "vtable": "0x109b984",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 36,
+  "size": 1200,
+  "ctor": "0x7aafa0",
+  "vtable": "0x109af34",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 37,
+  "size": 264,
+  "ctor": "0x78dcd0",
+  "vtable": "0x1098a3c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 38,
+  "size": 212,
+  "ctor": "0x896d50",
+  "vtable": "0x10a4064",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 39,
+  "size": 196,
+  "ctor": "0x7b3d70",
+  "vtable": "0x109b34c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 40,
+  "size": 244,
+  "ctor": "0x7c2370",
+  "vtable": "0x109c054",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 41,
+  "size": 744,
+  "ctor": "0x7c3c30",
+  "vtable": "0x109c2fc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 42,
+  "size": 232,
+  "ctor": "0x6ad360",
+  "vtable": "0x1091724",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 43,
+  "size": 424,
+  "ctor": "0x633710",
+  "vtable": "0x108b02c",
+  "class": "CInterfaceLayer_ClubList"
+ },
+ {
+  "id": 44,
+  "size": 676,
+  "ctor": "0x72e270",
+  "vtable": "0x1094fc4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 45,
+  "size": 448,
+  "ctor": "0x78f2b0",
+  "vtable": "0x1098c2c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 46,
+  "size": 192,
+  "ctor": "0x7bf450",
+  "vtable": "0x109bc6c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 47,
+  "size": 340,
+  "ctor": "0x65a0b0",
+  "vtable": "0x108c564",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 48,
+  "size": 232,
+  "ctor": "0x8901b0",
+  "vtable": "0x10a37a4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 49,
+  "size": 572,
+  "ctor": "0x84d170",
+  "vtable": "0x10a179c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 50,
+  "size": 264,
+  "ctor": "0x678620",
+  "vtable": "0x108e15c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 51,
+  "size": 320,
+  "ctor": "0x630f00",
+  "vtable": "0x108acb4",
+  "class": "CInterfaceLayer_ChannelList"
+ },
+ {
+  "id": 52,
+  "size": 3200,
+  "ctor": "0x9377d0",
+  "vtable": "0x10aafac",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 53,
+  "size": 1380,
+  "ctor": "0x950a30",
+  "vtable": "0x10ac48c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 54,
+  "size": 1112,
+  "ctor": "0x94e950",
+  "vtable": "0x10ac164",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 55,
+  "size": 1864,
+  "ctor": "0x94f3d0",
+  "vtable": "0x10ac2bc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 56,
+  "size": 476,
+  "ctor": "0x92af60",
+  "vtable": "0x10aa3ec",
+  "class": "CInterfaceLayer_Episode"
+ },
+ {
+  "id": 57,
+  "size": 680,
+  "ctor": "0x641320",
+  "vtable": "0x108b924",
+  "class": "CInterfaceLayer_ClubLobby"
+ },
+ {
+  "id": 58,
+  "size": 264,
+  "ctor": "0x6070a0",
+  "vtable": "0x108911c",
+  "class": "CInterfaceLayer_UserListClub"
+ },
+ {
+  "id": 59,
+  "size": 224,
+  "ctor": "0x605a60",
+  "vtable": "0x1088ebc",
+  "class": "CInterfaceLayer_MatchRecord"
+ },
+ {
+  "id": 60,
+  "size": 2136,
+  "ctor": "0x9319e0",
+  "vtable": "0x10aa964",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 61,
+  "size": 528,
+  "ctor": "0x780120",
+  "vtable": "0x1097c14",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 62,
+  "size": 2508,
+  "ctor": "0xa7e180",
+  "vtable": "0x10b2524",
+  "class": "CInterfaceLayer_VSLobby"
+ },
+ {
+  "id": 63,
+  "size": 300,
+  "ctor": "0xa7b3e0",
+  "vtable": "0x10b234c",
+  "class": "CInterfaceLayer_VisualLobbyList"
+ },
+ {
+  "id": 64,
+  "size": 200,
+  "ctor": "0xab6140",
+  "vtable": "0x10b40ec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 65,
+  "size": 480,
+  "ctor": "0xae0cd0",
+  "vtable": "0x10b569c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 66,
+  "size": 364,
+  "ctor": "0xad9670",
+  "vtable": "0x10b4ecc",
+  "class": "CInterfaceLayer_Mission"
+ },
+ {
+  "id": 67,
+  "size": 220,
+  "ctor": "0x7bea40",
+  "vtable": "0x109bb0c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 68,
+  "size": 656,
+  "ctor": "0x7a0fa0",
+  "vtable": "0x109a87c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 69,
+  "size": 420,
+  "ctor": "0x7a8910",
+  "vtable": "0x109aa94",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 70,
+  "size": 1292,
+  "ctor": "0x7c4d90",
+  "vtable": "0x109c4c4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 71,
+  "size": 380,
+  "ctor": "0x7926a0",
+  "vtable": "0x1098fbc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 72,
+  "size": 648,
+  "ctor": "0x7bf8e0",
+  "vtable": "0x109bddc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 73,
+  "size": 488,
+  "ctor": "0x865180",
+  "vtable": "0x10a1f94",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 74,
+  "size": 496,
+  "ctor": "0x76c450",
+  "vtable": "0x109652c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 75,
+  "size": 336,
+  "ctor": "0x7cec00",
+  "vtable": "0x109c9f4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 76,
+  "size": 588,
+  "ctor": "0x8a30c0",
+  "vtable": "0x10a52cc",
+  "class": "CInterfaceLayer_Tournament"
+ },
+ {
+  "id": 77,
+  "size": 344,
+  "ctor": "0x8b5080",
+  "vtable": "0x10a67e4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 78,
+  "size": 704,
+  "ctor": "0x8c6710",
+  "vtable": "0x10a6eec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 79,
+  "size": 216,
+  "ctor": "0x7aa490",
+  "vtable": "0x109acdc",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 80,
+  "size": 1132,
+  "ctor": "0x7ebd40",
+  "vtable": "0x109dbb4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 81,
+  "size": 208,
+  "ctor": "0x630770",
+  "vtable": "0x108ab3c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 82,
+  "size": 236,
+  "ctor": "0x7b4850",
+  "vtable": "0x109b574",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 83,
+  "size": 188,
+  "ctor": "0x611040",
+  "vtable": "0x1089824",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 84,
+  "size": 304,
+  "ctor": "0x8a00e0",
+  "vtable": "0x10a4c1c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 85,
+  "size": 212,
+  "ctor": "0x89cb50",
+  "vtable": "0x10a4714",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 86,
+  "size": 196,
+  "ctor": "0x8a2190",
+  "vtable": "0x10a4f5c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 87,
+  "size": 236,
+  "ctor": "0x8a2950",
+  "vtable": "0x10a5124",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 88,
+  "size": 9616,
+  "ctor": "0x450380",
+  "vtable": "0x107abe4",
+  "class": "CInterfaceLayer_RandomCardShop"
+ },
+ {
+  "id": 89,
+  "size": 284,
+  "ctor": "0x44ed80",
+  "vtable": "0x107a96c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 90,
+  "size": 2884,
+  "ctor": "0x45ef80",
+  "vtable": "0x107bd54",
+  "class": "CInterfaceLayer_SpecialClothesShop"
+ },
+ {
+  "id": 91,
+  "size": 1304,
+  "ctor": "0x46e1c0",
+  "vtable": "0x107cc3c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 92,
+  "size": 4640,
+  "ctor": "0x8d6380",
+  "vtable": "0x10a761c",
+  "class": "CInterfaceLayer_CoachCardShop"
+ },
+ {
+  "id": 93,
+  "size": 732,
+  "ctor": "0x8e2f50",
+  "vtable": "0x10a79a4",
+  "class": "CInterfaceLayer_MyCoachCard"
+ },
+ {
+  "id": 94,
+  "size": 320,
+  "ctor": "0x8f1570",
+  "vtable": "0x10a7c44",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 95,
+  "size": 812,
+  "ctor": "0x8d3ab0",
+  "vtable": "0x10a73a4",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 96,
+  "size": 304,
+  "ctor": "0x793610",
+  "vtable": "0x109925c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 97,
+  "size": 200,
+  "ctor": "0x8f75f0",
+  "vtable": "0x10a7f94",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 98,
+  "size": 252,
+  "ctor": "0x89dbd0",
+  "vtable": "0x10a492c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 99,
+  "size": 276,
+  "ctor": "0x901bc0",
+  "vtable": "0x10a88ec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 100,
+  "size": 288,
+  "ctor": "0x8fcbb0",
+  "vtable": "0x10a8744",
+  "class": "CInterfaceLayer_GroupBattleList"
+ },
+ {
+  "id": 101,
+  "size": 2668,
+  "ctor": "0xafdf30",
+  "vtable": "0x10b699c",
+  "class": "CInterfaceLayer_PopupBuyMultiStatItem"
+ },
+ {
+  "id": 102,
+  "size": 1704,
+  "ctor": "0xb04520",
+  "vtable": "0x10b6c5c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 103,
+  "size": 244,
+  "ctor": "0x470ce0",
+  "vtable": "0x107cf5c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 104,
+  "size": 196,
+  "ctor": "0x474140",
+  "vtable": "0x107d17c",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 105,
+  "size": 224,
+  "ctor": "0x449120",
+  "vtable": "0x107a0fc",
+  "class": "CInterfaceLayer_GroupBattleResult"
+ },
+ {
+  "id": 106,
+  "size": 280,
+  "ctor": "0x448030",
+  "vtable": "0x1079eec",
+  "class": "CGUIContainer"
+ },
+ {
+  "id": 107,
+  "size": 392,
+  "ctor": "0x44b690",
+  "vtable": "0x107a524",
+  "class": "CGUIContainer"
+ }
+]

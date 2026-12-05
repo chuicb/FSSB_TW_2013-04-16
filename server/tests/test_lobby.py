@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, 'server')
 sys.path.insert(0, 'analysis')
 
-from fssb import ids
+from fssb import ids, lobby_ids
 from fssb.coder import BareCoder
 from fssb.packet import build_game_packet, parse_game_packet
 from fssb.player_info import parse as parse_player
@@ -130,7 +130,58 @@ def sub_ec(info):
     return build(parse(build(info)))
 
 
+def test_player_stats():
+    """6077 - the lobby SP/BP update (analysis/08 §8.3)."""
+    from fssb import player_stats
+
+    print()
+    print('=== 6077: lobby SP/BP ===')
+    check('payload is 12 bytes', len(player_stats.build(player_stats.Stats())) == 12)
+    st = player_stats.Stats(sp=1234, bp=5678)
+    raw = player_stats.build(st)
+    check('sp lands at offset 4', struct.unpack_from('<I', raw, 4)[0] == 1234)
+    check('bp lands at offset 8', struct.unpack_from('<I', raw, 8)[0] == 5678)
+    check('round-trips', player_stats.parse(raw) == st,
+          repr(player_stats.parse(raw)))
+    check('rejects a short payload', player_stats.parse(b'\0' * 8) is None)
+    check('6077 is in the decoded lobby table', 6077 in lobby_ids.ALL)
+    check('sp/bp must fit in u32',
+          raises(lambda: player_stats.build(player_stats.Stats(sp=-1))))
+
+
+def test_interfaces():
+    """The 108-entry interface factory (analysis/08 §8.2)."""
+    from fssb import interfaces
+
+    print()
+    print('=== interface factory: 108 UI layers ===')
+    check('108 layers', len(interfaces.LAYERS) == 108, str(len(interfaces.LAYERS)))
+    check('ids are 0..107', sorted(interfaces.LAYERS) == list(range(108)))
+    check('2 is the lobby', interfaces.name_of(2) == 'CInterfaceLayer_Lobby',
+          interfaces.name_of(2))
+    check('28 is the player list',
+          interfaces.name_of(28) == 'CInterfaceLayer_UserList')
+    check('32 is the player info panel',
+          interfaces.name_of(32) == 'CInterfaceLayer_UserInfo')
+    check('lobby is 0x37C bytes', interfaces.size_of(2) == 0x37C)
+    check('28 named screens', sum(interfaces.is_screen(i) for i in interfaces.LAYERS) == 28,
+          str(sum(interfaces.is_screen(i) for i in interfaces.LAYERS)))
+    check('widgets are not screens', not interfaces.is_screen(0))
+    check('out of range is None', interfaces.name_of(108) is None)
+
+
+def raises(fn):
+    try:
+        fn()
+    except Exception:
+        return True
+    return False
+
+
 def main():
+    test_player_stats()
+    test_interfaces()
+    print()
     asyncio.run(scenario())
     print('\n%s' % ('ALL PASS' if not fail else 'FAILURES: %s' % fail))
     return 1 if fail else 0

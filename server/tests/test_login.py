@@ -132,12 +132,18 @@ async def scenario():
         check('3005 is 74 bytes', len(raw) == 74, '(%d)' % len(raw))
         await c.send_packet(3005, raw)
 
-        # the server should now push nothing at all
+        # the server pushes exactly one thing: 6077, the lobby SP/BP update
+        got = await c.recv_packet(timeout=1.0)
+        check('server pushes 6077 after 3005',
+              got is not None and got[1] == 6077, repr(got and got[1]))
+        from fssb import player_stats
+        st = player_stats.parse(got[2]) if got else None
+        check('6077 payload decodes', st is not None, repr(got and got[2].hex(' ')))
         try:
-            got = await c.recv_packet(timeout=0.4)
+            extra = await c.recv_packet(timeout=0.4)
         except asyncio.TimeoutError:
-            got = None
-        check('server pushes nothing after 3005', got is None, repr(got))
+            extra = None
+        check('and nothing else', extra is None, repr(extra))
 
         print('=== variant B (74-byte login) ===')
         lg1 = Login(account='acct2', password='pw2', variant=1,
@@ -145,11 +151,9 @@ async def scenario():
         raw1 = build_login(lg1)
         check('variant B is 74 bytes', len(raw1) == 74, '(%d)' % len(raw1))
         await c.send_packet(3005, raw1)
-        try:
-            got = await c.recv_packet(timeout=0.4)
-        except asyncio.TimeoutError:
-            got = None
-        check('server accepts variant B quietly', got is None, repr(got))
+        got = await c.recv_packet(timeout=1.0)
+        check('variant B also gets 6077',
+              got is not None and got[1] == 6077, repr(got and got[1]))
 
         check('the session moved to LOGGED_IN',
               captured.text() == ['LOGGED_IN'], repr(captured.text()))

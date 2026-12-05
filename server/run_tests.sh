@@ -26,6 +26,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== login 3005 vs real machine code ==="
     python3 server/tests/test_login_flow.py
+    echo
+    echo "=== 6077 field mapping vs real machine code ==="
+    python3 analysis/verify_6077.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi
