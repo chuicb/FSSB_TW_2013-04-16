@@ -123,7 +123,11 @@ class Coder:
         return (ln + 8) & 0xffff
 
     def decode(self, ring, tail, body_len):
-        """sub_C78740(ring, tail, body_len, &num, body_out) -> (num, body) or (None, -1)"""
+        """sub_C78740(ring, tail, body_len, &num, body_out) -> (num, body).
+
+        `num` is None when the tag check fails; `body` is None in bare mode
+        (where nothing is encrypted and the caller keeps its own copy).
+        """
         if self.getd(8) == 0:
             return (ring[(tail+4) & 0x7fff] | (ring[(tail+5) & 0x7fff] << 8)), None
         hdr = bytes(ring[(tail+i) & 0x7fff] for i in range(8))
@@ -151,7 +155,7 @@ class Coder:
         self.setw(0x76, (self.getw(0x76) + self.getw(0x10e)) & 0xffff); self.setw(0x10e, (self.getw(0x10e)+1) & 0xffff)
         self.setb(0x78, (self.getb(0x78) + self.getb(0x114)) & 0xff); self.setb(0x114, (self.getb(0x114)+1) & 0xff)
         self.setd(0x84, (self.getd(0x84) + self.getd(0x118)) & 0xffffffff); self.setd(0x118, (self.getd(0x118)+1) & 0xffffffff)
-        return (num, bytes(out)), 1
+        return num, bytes(out)
 
 # ============================================================================
 # Server-side coder.
