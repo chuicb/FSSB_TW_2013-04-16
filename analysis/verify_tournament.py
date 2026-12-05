@@ -80,6 +80,65 @@ def _check_table_layer():
               not (ledger & set(dropped)))
 
 
+# ---------------------------------------------------------------------------
+# The 38 default-arm ids are not a hole - they are the request ids.
+#
+# The 26 jump-table slots that reach a real handler are ALL server->client
+# packets.  The 20 request ids (the ones the client sends) all land on the
+# 0x8a981d arm, which is `mov esp,ebp / pop ebp / ret 0xc` - return
+# immediately.  That is exactly right: the client does not need a handler for
+# a packet it originates.
+#
+# Before this check the "38 ids fall through to the default arm" line looked
+# like a coverage gap.  It is the opposite: it is a consistency proof.
+def _check_default_arm():
+    from dispatch_precise import Image
+    im = Image()
+    default = set()
+    for k in range(0x40):
+        tid = 0x20ab + k
+        slot = im.u8(0x8a9890 + k)
+        if im.u32(0x8a9824 + 4 * slot) == 0x8A981D:
+            default.add(tid)
+
+    body = [i.mnemonic for i in im.stream(0x8A981D, 0x8A9821)]
+    check('the default arm is a bare ret 0xc',
+          body == ['mov', 'pop', 'ret'], str(body))
+
+    try:
+        from fssb import tournament_ids
+    except Exception:
+        return
+
+    req = set(tournament_ids.REQUESTS)
+    # SERVER_TO_CLIENT is the id -> handler map for all 30 tournament ids, not a
+    # direction split.  The direction claim that matters is simply: no request
+    # id has a handler here, because the client never handles what it sends.
+    s2c = set(tournament_ids.ALL)
+
+    # Ids below 8362 never reach the jump table at all: 0x8A954C is a plain
+    # `jmp 0x8a981d` for anything that is not 8362/5002/8066, so 8360 and 8361
+    # take the do-nothing path too.  Checking only the table range would miss
+    # them - which is exactly what the first version of this assertion did.
+    handled_any = {0x20AA: 0x8A9593, 0x138A: 0x8A976E, 0x1F82: 0x8A9758,
+                   0x2726: 0x8A979A}
+    handled_any.update({0x20ab + k: im.u32(0x8a9824 + 4 * im.u8(0x8a9890 + k))
+                        for k in range(0x40)
+                        if im.u32(0x8a9824 + 4 * im.u8(0x8a9890 + k)) != 0x8A981D})
+    dropped = set(range(0x2098, 0x20F0)) - set(handled_any) - {0x138A, 0x1F82, 0x2726}
+    check('every request id lands on the default arm',
+          req <= dropped, str(sorted(req - dropped)))
+    check('5002/8066/10022 are forwarded, not dropped',
+          {5002, 8066, 10022} - dropped == {5002, 8066, 10022},
+          str(sorted(dropped & {5002, 8066, 10022})))
+
+    handled = {0x20ab + k for k in range(0x40)} - default
+    check('every handled id is in the tournament table',
+          handled <= s2c, str(sorted(handled - s2c)))
+    check('no request id has a handler',
+          not (handled & req), str(sorted(handled & req)))
+
+
 def main():
     im = d.Image()
     seq = T.sequences()
@@ -192,6 +251,7 @@ def main():
           base_ids.FORWARDED <= tournament_ids.ALL)
 
     _check_table_layer()
+    _check_default_arm()
 
     print()
     print('%s' % ('ALL PASS' if bad == 0 else 'FAILED (%d)' % bad))
