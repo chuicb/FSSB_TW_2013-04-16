@@ -97,6 +97,8 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | **3450 3002 的單 byte 回應** | ✅ `sub_709BA0` 唯一呼叫者在 3002 尾端 |
 | **3451 / 3461 查詢答案（5 bytes）** | ✅ `sub_709B10` / `sub_709C90` |
 | **45 個內聯 arm 全解** | ✅ `analysis/inline_cases.py` 遞迴下降 |
+| **3006 / 3008 房間狀態與錯誤** | ✅ `sub_707E00` / `sub_7083E0` |
+| **3012 單一房間詳情（3 種 layout）** | ✅ `sub_70CD10` |
 | 玩家列表（介面 28）同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
@@ -208,6 +210,8 @@ view state 2 / 6 / 10 會隱藏 `button_room_prev` / `button_room_next`——
 | `fssb/player_record.py` | 6011 的 build / parse / describe |
 | `fssb/lobby_entry.py` | 6167 / 7415 的模型 |
 | `fssb/room_list.py` | 3002 的 build / parse / describe |
+| `fssb/room_status.py` | 3006 / 3008 的狀態與錯誤碼 |
+| `fssb/room_detail.py` | 3012 的三種 layout |
 | `fssb/player_stats.py` | 6077 的 build / parse / describe |
 | `fssb/interfaces.py` | 108 個 UI 介面 id → 類別名（生成檔） |
 
@@ -223,6 +227,18 @@ python3 analysis/verify_6011.py             # -> 6011 格式驗證
 python3 analysis/verify_3002.py             # -> 3002 選擇器驗證
 python3 analysis/inline_cases.py            # -> 45 個內聯 arm
 ```
+
+房間畫面的三支封包：
+
+```
+3006  12 B   mode, arg, code           code 決定子畫面（this+1228）
+3008  16 B   mode, arg, code, status   status!=0 才顯示訊息
+             status==1 && code==-1     = 進入房間
+3012  23/63B v21=0/2 短版, v21=1 完整房間記錄（33B 名稱 + 5 組配對）
+```
+
+`3006` 和 `3008` 共用 `-20` / `-21` / `-31` 三個訊息碼。推導見
+`analysis/13_room_status.md`。
 
 > `dispatch_table.py` 只解跳表；`sub_6F4690` / `sub_5ECE70` 還有一批
 > 內聯 `case 0xNNNNu:` arm（分別 21 / 43 個），由

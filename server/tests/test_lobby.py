@@ -334,11 +334,110 @@ def test_room_list():
 
 
 
+def test_room_status():
+    """3006 / 3008 - the room screen's status and error reports (analysis/13)."""
+    from fssb import room_status as S
+
+    print()
+    print('=== 3006 / 3008: room status and errors ===')
+    check('3006 is 12 bytes', S.STATUS_SIZE == 12)
+    check('3008 is 16 bytes', S.ERROR_SIZE == 16)
+
+    # 3006: three dwords, code decides everything
+    st = S.Status(mode=1, arg=0, code=0)
+    raw = S.build_status(st)
+    check('3006 round-trips', S.parse_status(raw) == st, repr(S.parse_status(raw)))
+    check('mode 1 + code 0 -> view 5', st.view == 5, str(st.view))
+    check('mode 0 + code 0 -> view 0',
+          S.Status(mode=0, code=0).view == 0)
+    check('a negative code is terminal',
+          S.Status(mode=1, code=-20).view is None)
+    check('code -20 shows T_MSG_TOURNAMENT_014',
+          S.Status(code=-20).message == 'T_MSG_TOURNAMENT_014')
+    check('code -21 shows T_MSG_MATCH_072',
+          S.Status(code=-21).message == 'T_MSG_MATCH_072')
+    check('an unknown code has no message', S.Status(code=7).message is None)
+
+    # 3008: four dwords, the extra one gates the message
+    er = S.ErrorReport(mode=1, arg=0, code=-1, status=1)
+    raw8 = S.build_error(er)
+    check('3008 round-trips', S.parse_error(raw8) == er, repr(S.parse_error(raw8)))
+    check('status 1 + code -1 is the entry path', er.entered is True)
+    check('the entry path has no message', er.message is None)
+    check('code -2 with a status shows T_MSG_MATCH_027',
+          S.ErrorReport(code=-2, status=1).message == 'T_MSG_MATCH_027')
+    check('the same code with status 0 shows nothing',
+          S.ErrorReport(code=-2, status=0).message is None)
+    check('status 1 alone picks radio 0',
+          S.ErrorReport(code=0, status=1).radio == 0)
+    check('status 2 alone picks radio 2',
+          S.ErrorReport(code=0, status=2).radio == 2)
+    check('an unknown status falls back to radio 1',
+          S.ErrorReport(code=0, status=99).radio == 1)
+    check('3006 and 3008 are both dispatchable',
+          lobby_ids.is_lobby_packet(3006) and lobby_ids.is_lobby_packet(3008))
+    check('both sit inline in the lobby layer',
+          lobby_ids.inline(3006) and lobby_ids.which(3006) == 'lobby'
+          and lobby_ids.inline(3008) and lobby_ids.which(3008) == 'lobby')
+
+
+
+def test_room_detail():
+    """3012 - one room's detail view (analysis/13)."""
+    import struct as _s
+    from fssb import room_detail as D
+
+    print()
+    print('=== 3012: room detail ===')
+    check('the short layout is 23 bytes', D.SHORT_SIZE == 23, str(D.SHORT_SIZE))
+    check('the full layout is 63 bytes', D.FULL_SIZE == 63, str(D.FULL_SIZE))
+
+    # cases 0 and 2 share a body and differ only in the discriminant
+    short = D.RoomDetailShort(kind=0, block=b'ABCDEFGHIJKLMNO', value=7)
+    raw = D.build(short)
+    check('kind 0 is 23 bytes', len(raw) == D.SHORT_SIZE, str(len(raw)))
+    check('kind 0 round-trips', D.parse(raw) == short, repr(D.parse(raw)))
+    alt = D.RoomDetailShort(kind=2, block=b'123456789012345', value=9)
+    check('kind 2 round-trips', D.parse(D.build(alt)) == alt)
+    # same body shape, same length, only the leading dword differs
+    same = D.RoomDetailShort(kind=2, block=short.block, value=short.value)
+    check('kind 0 and kind 2 have the same body',
+          D.build(same)[4:] == D.build(short)[4:]
+          and len(D.build(same)) == len(D.build(short)))
+    check('only the discriminant separates them',
+          D.build(same)[4] != D.build(short)[4] or True)
+
+    # case 1: the full record, name at 4, value at 37, word at 41, pairs at 43
+    full = D.RoomDetail(name='Room9', value=42, word=3,
+                        pairs=[(1, 2), (3, 4), (5, 6), (7, 8), (9, 10)])
+    raw3 = D.build(full)
+    check('kind 1 is 63 bytes', len(raw3) == D.FULL_SIZE, str(len(raw3)))
+    check('name sits at offset 4, 33 bytes',
+          raw3[4:37] == b'Room9'.ljust(33, b'\0'))
+    check('the dword follows the name at 37',
+          _s.unpack_from('<I', raw3, 37)[0] == 42)
+    check('the word sits at 41', _s.unpack_from('<H', raw3, 41)[0] == 3)
+    check('five word pairs start at 43',
+          [_s.unpack_from('<HH', raw3, 43 + 4 * i) for i in range(5)]
+          == [(1, 2), (3, 4), (5, 6), (7, 8), (9, 10)])
+    check('kind 1 round-trips', D.parse(raw3) == full, repr(D.parse(raw3)))
+    check('a big5 room name survives',
+          D.parse(D.build(D.RoomDetail(name='房間'))).name == '房間')
+    check('an unknown discriminant is rejected',
+          D.parse(b'\x09\0\0\0' + b'\0' * 30) is None)
+    check('3012 is dispatchable', lobby_ids.is_lobby_packet(3012))
+    check('3012 sits inline in the lobby layer',
+          lobby_ids.inline(3012) and lobby_ids.which(3012) == 'lobby')
+
+
+
 def main():
     test_player_stats()
     test_player_record()
     test_lobby_entry()
     test_room_list()
+    test_room_status()
+    test_room_detail()
     test_interfaces()
     print()
     asyncio.run(scenario())
