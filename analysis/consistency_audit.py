@@ -124,6 +124,9 @@ def main():
         ('ROOM_ALL', len(room_ids.ALL)),
         ('BASE_COMMON_ALL', len(base_common_ids.ALL)),
         ('MY_SPECIAL_TEAM_IDS', len(mst['active_ids'])),
+        # 84, not 214 or 217.  214 is the printed case-label count, 217 the
+        # number of ids with a slot; but 126 of the 210 slots share the
+        # fallback arm, so only 84 have a handler of their own.
         ('VS_LOBBY_IDS', len(vsl['active_ids'])),
     ):
         same(name, [('ids.ts', ts_set_size(name)), ('oracle', oracle)])
@@ -170,15 +173,25 @@ def main():
     for _tag, _model, _want in (
         ('TCP.Lobby', set(lobby_ids.ALL_SET), 96),
         ('TCP.Room', set(room_ids.ALL), 107),
-        ('TCP.VSLobby', set(vsl['active_ids']), 214),
+        ('TCP.VSLobby', set(vsl['active_ids']), 84),
         ('TCP.BaseCommon', set(base_common_ids.ALL), 61),
     ):
+        _listed = {_p['id'] for _p in _db
+                   if any(_r['disp'] == _tag for _r in _p['s2c_receivers'])}
+        # `listed` counts every id the dispatcher recognises; `handled` counts
+        # the ones whose arm actually calls something.  VSLobby is the only
+        # place they differ - it is the only table with a shared fallback arm,
+        # 126 of its 210 jump-table slots point at 0xA61942.
         _got = {_p['id'] for _p in _db
-                if any(_r['disp'] == _tag for _r in _p['s2c_receivers'])}
-        same('%s ids == the model' % _tag,
+                if any(_r['disp'] == _tag and _r.get('handles')
+                       for _r in _p['s2c_receivers'])}
+        same('%s handled ids == the model' % _tag,
              [('db', len(_got)), ('model', _want)])
-        same('%s set (not just count)' % _tag, [
+        same('%s handled set (not just count)' % _tag, [
             ('db_only', len(_got - _model)), ('model_only', len(_model - _got))])
+        if _tag == 'TCP.VSLobby':
+            differs('VSLobby recognises more than it handles',
+                    [('listed', len(_listed)), ('handled', len(_got))])
 
     print('=' * 70)
     if bad:

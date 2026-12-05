@@ -9,12 +9,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A25200"
+    "handler": "sub_A25200",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -30,7 +32,8 @@
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6DEA20"
+    "handler": "sub_6DEA20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -53,7 +56,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A245B0"
+    "handler": "sub_A245B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -69,7 +73,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A24A60"
+    "handler": "sub_A24A60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -85,7 +90,8 @@
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6CC630"
+    "handler": "sub_6CC630",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -101,7 +107,8 @@
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6DEA20"
+    "handler": "sub_6DEA20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -117,7 +124,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1C150"
+    "handler": "sub_A1C150",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -133,7 +141,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1D820"
+    "handler": "sub_A1D820",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -149,12 +158,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A24DB0"
+    "handler": "sub_A24DB0",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6DEA20"
+    "handler": "sub_6DEA20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -170,7 +181,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1E4E0"
+    "handler": "sub_A1E4E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -186,7 +198,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A20270"
+    "handler": "sub_A20270",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -202,7 +215,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1B970"
+    "handler": "sub_A1B970",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -218,7 +232,8 @@
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6E0E60"
+    "handler": "sub_6E0E60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -234,7 +249,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A25100"
+    "handler": "sub_A25100",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -250,7 +266,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1F000"
+    "handler": "sub_A1F000",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -266,12 +283,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1EA60"
+    "handler": "sub_A1EA60",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_7B7A60"
+    "handler": "sub_7B7A60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -287,12 +306,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1FA00"
+    "handler": "sub_A1FA00",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_7B7A60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -308,7 +329,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1FEE0"
+    "handler": "sub_A1FEE0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -324,7 +346,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A20610"
+    "handler": "sub_A20610",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -340,7 +363,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A20AF0"
+    "handler": "sub_A20AF0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -356,12 +380,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A20EE0"
+    "handler": "sub_A20EE0",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_C6E600"
+    "handler": "sub_C6E600",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -377,12 +403,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A21270"
+    "handler": "sub_A21270",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6CC740"
+    "handler": "sub_6CC740",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -398,12 +426,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A215E0"
+    "handler": "sub_A215E0",
+    "handles": true
    },
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "sub_6CA250"
+    "handler": "sub_6CA250",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -419,7 +449,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A21CB0"
+    "handler": "sub_A21CB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -435,7 +466,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A22300"
+    "handler": "sub_A22300",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -451,7 +483,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A22860"
+    "handler": "sub_A22860",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -467,7 +500,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1B640"
+    "handler": "sub_A1B640",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -483,7 +517,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1D3A0"
+    "handler": "sub_A1D3A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -499,7 +534,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1C4F0"
+    "handler": "sub_A1C4F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -515,7 +551,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A23BE0"
+    "handler": "sub_A23BE0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -531,7 +568,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A23EA0"
+    "handler": "sub_A23EA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -547,7 +585,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A240E0"
+    "handler": "sub_A240E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -563,7 +602,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1C7D0"
+    "handler": "sub_A1C7D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -579,7 +619,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1AFB0"
+    "handler": "sub_A1AFB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -595,7 +636,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1D1A0"
+    "handler": "sub_A1D1A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -611,7 +653,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A22560"
+    "handler": "sub_A22560",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -627,7 +670,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A21950"
+    "handler": "sub_A21950",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -643,7 +687,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1BCA0"
+    "handler": "sub_A1BCA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -659,7 +704,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1DD10"
+    "handler": "sub_A1DD10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -675,7 +721,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A21FA0"
+    "handler": "sub_A21FA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -691,7 +738,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1E0C0"
+    "handler": "sub_A1E0C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -707,7 +755,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1DE50"
+    "handler": "sub_A1DE50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -723,7 +772,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A38F80"
+    "handler": "sub_A38F80",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -739,7 +789,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A41090"
+    "handler": "sub_A41090",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -755,7 +806,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1D010"
+    "handler": "sub_A1D010",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -771,7 +823,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -787,7 +840,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -803,7 +857,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -819,7 +874,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -835,7 +891,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -851,7 +908,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -867,7 +925,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -883,7 +942,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -899,7 +959,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "sub_A371B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -915,7 +976,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A37510"
+    "handler": "sub_A37510",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -931,7 +993,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A360C0"
+    "handler": "sub_A360C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -947,7 +1010,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -963,7 +1027,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -979,7 +1044,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A36E80"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -995,7 +1061,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A36E80"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -1011,7 +1078,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A36E80"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -1027,7 +1095,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A36E80"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -1043,7 +1112,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A36E80"
+    "handler": "sub_A36E80",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1059,7 +1129,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A31C90"
+    "handler": "sub_A31C90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1075,7 +1146,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A364C0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -1091,7 +1163,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A364C0"
+    "handler": "sub_A364C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1107,7 +1180,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A36F70"
+    "handler": "sub_A36F70",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1123,7 +1197,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A37200"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -1139,7 +1214,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A37200"
+    "handler": "sub_A37200",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1155,7 +1231,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A29E20"
+    "handler": "sub_A29E20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1171,7 +1248,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_C6F260"
+    "handler": "sub_C6F260",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1187,7 +1265,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A31A50"
+    "handler": "sub_A31A50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1203,7 +1282,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A3A220"
+    "handler": "sub_A3A220",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1219,7 +1299,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A39030"
+    "handler": "sub_A39030",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1235,7 +1316,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A394C0"
+    "handler": "sub_A394C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1251,7 +1333,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A1F390"
+    "handler": "sub_A1F390",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -1267,7 +1350,8 @@
    {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -1344,7 +1428,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4E430"
+    "handler": "sub_A4E430",
+    "handles": true
    }
   ],
   "tx_size": 20,
@@ -1453,12 +1538,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1B370"
+    "handler": "sub_A1B370",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4E620"
+    "handler": "sub_A4E620",
+    "handles": true
    }
   ],
   "tx_size": 21,
@@ -1636,12 +1723,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A245B0"
+    "handler": "sub_A245B0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4ECB0"
+    "handler": "sub_A4ECB0",
+    "handles": true
    }
   ],
   "tx_size": 21,
@@ -1718,22 +1807,26 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A24A60"
+    "handler": "sub_A24A60",
+    "handles": true
    },
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_707910"
+    "handler": "sub_707910",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4F3E0"
+    "handler": "sub_A4F3E0",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F0CD0"
+    "handler": "sub_5F0CD0",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -1818,12 +1911,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1C150"
+    "handler": "sub_A1C150",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4F950"
+    "handler": "sub_A4F950",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -1980,12 +2075,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1D820"
+    "handler": "sub_A1D820",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A50180"
+    "handler": "sub_A50180",
+    "handles": true
    }
   ],
   "tx_size": 23,
@@ -2078,12 +2175,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A24DB0"
+    "handler": "sub_A24DB0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A50C40"
+    "handler": "sub_A50C40",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -2192,12 +2291,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1E4E0"
+    "handler": "sub_A1E4E0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A512D0"
+    "handler": "sub_A512D0",
+    "handles": true
    }
   ],
   "tx_size": 14,
@@ -2282,12 +2383,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A20270"
+    "handler": "sub_A20270",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A52810"
+    "handler": "sub_A52810",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -2372,12 +2475,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1B970"
+    "handler": "sub_A1B970",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A56980"
+    "handler": "sub_A56980",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -2454,12 +2559,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A25100"
+    "handler": "sub_A25100",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A57590"
+    "handler": "sub_A57590",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -2552,12 +2659,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1F000"
+    "handler": "sub_A1F000",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A55C20"
+    "handler": "sub_A55C20",
+    "handles": true
    }
   ],
   "tx_size": 10,
@@ -2690,12 +2799,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1EA60"
+    "handler": "sub_A1EA60",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A56210"
+    "handler": "sub_A56210",
+    "handles": true
    }
   ],
   "tx_size": 20,
@@ -2826,12 +2937,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1FA00"
+    "handler": "sub_A1FA00",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A51AC0"
+    "handler": "sub_A51AC0",
+    "handles": true
    }
   ],
   "tx_size": 62,
@@ -2908,12 +3021,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1FEE0"
+    "handler": "sub_A1FEE0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A52CC0"
+    "handler": "sub_A52CC0",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -2998,12 +3113,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A20610"
+    "handler": "sub_A20610",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A52FA0"
+    "handler": "sub_A52FA0",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -3152,12 +3269,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A20AF0"
+    "handler": "sub_A20AF0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A556D0"
+    "handler": "sub_A556D0",
+    "handles": true
    }
   ],
   "tx_size": 34,
@@ -3250,12 +3369,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A20EE0"
+    "handler": "sub_A20EE0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A53220"
+    "handler": "sub_A53220",
+    "handles": true
    }
   ],
   "tx_size": 10,
@@ -3411,12 +3532,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A21270"
+    "handler": "sub_A21270",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A534A0"
+    "handler": "sub_A534A0",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -3467,12 +3590,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A215E0"
+    "handler": "sub_A215E0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A536E0"
+    "handler": "sub_A536E0",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -3557,12 +3682,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A21CB0"
+    "handler": "sub_A21CB0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A53B60"
+    "handler": "sub_A53B60",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -3647,12 +3774,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A22300"
+    "handler": "sub_A22300",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A54090"
+    "handler": "sub_A54090",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -3741,12 +3870,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A22860"
+    "handler": "sub_A22860",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A542D0"
+    "handler": "sub_A542D0",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -3823,12 +3954,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1B640"
+    "handler": "sub_A1B640",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4E9A0"
+    "handler": "sub_A4E9A0",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -3913,7 +4046,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1D3A0"
+    "handler": "sub_A1D3A0",
+    "handles": true
    }
   ],
   "tx_size": 24,
@@ -4014,7 +4148,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1C4F0"
+    "handler": "sub_A1C4F0",
+    "handles": true
    }
   ],
   "tx_size": 32,
@@ -4110,12 +4245,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A23BE0"
+    "handler": "sub_A23BE0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A54CB0"
+    "handler": "sub_A54CB0",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -4168,12 +4305,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A23EA0"
+    "handler": "sub_A23EA0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A54FB0"
+    "handler": "sub_A54FB0",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -4242,12 +4381,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A240E0"
+    "handler": "sub_A240E0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A55090"
+    "handler": "sub_A55090",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -4332,12 +4473,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1C7D0"
+    "handler": "sub_A1C7D0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A55450"
+    "handler": "sub_A55450",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -4390,12 +4533,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1AFB0"
+    "handler": "sub_A1AFB0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A55250"
+    "handler": "sub_A55250",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -4515,12 +4660,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1D1A0"
+    "handler": "sub_A1D1A0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CB90"
+    "handler": "sub_A4CB90",
+    "handles": true
    }
   ],
   "tx_size": 15,
@@ -4571,12 +4718,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A22560"
+    "handler": "sub_A22560",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4C790"
+    "handler": "sub_A4C790",
+    "handles": true
    }
   ],
   "tx_size": 15,
@@ -4661,12 +4810,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A21950"
+    "handler": "sub_A21950",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A53920"
+    "handler": "sub_A53920",
+    "handles": true
    }
   ],
   "tx_size": 9,
@@ -4713,12 +4864,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1BCA0"
+    "handler": "sub_A1BCA0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A57020"
+    "handler": "sub_A57020",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -4773,12 +4926,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1DD10"
+    "handler": "sub_A1DD10",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A54550"
+    "handler": "sub_A54550",
+    "handles": true
    }
   ],
   "tx_size": 10,
@@ -4863,12 +5018,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A21FA0"
+    "handler": "sub_A21FA0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A53E50"
+    "handler": "sub_A53E50",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -4923,12 +5080,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1E0C0"
+    "handler": "sub_A1E0C0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A54A30"
+    "handler": "sub_A54A30",
+    "handles": true
    }
   ],
   "tx_size": 10,
@@ -4963,12 +5122,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1DE50"
+    "handler": "sub_A1DE50",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A547D0"
+    "handler": "sub_A547D0",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -5003,12 +5164,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A38F80"
+    "handler": "sub_A38F80",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A54900"
+    "handler": "sub_A54900",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -5043,7 +5206,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A59970"
+    "handler": "sub_A59970",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -5086,7 +5250,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A55330"
+    "handler": "sub_A55330",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -5161,12 +5326,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_97EB90"
+    "handler": "sub_97EB90",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4DA90"
+    "handler": "sub_A4DA90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5197,12 +5364,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A30B50"
+    "handler": "sub_A30B50",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4E2A0"
+    "handler": "sub_A4E2A0",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -5233,12 +5402,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_97F360"
+    "handler": "sub_97F360",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4DEE0"
+    "handler": "sub_A4DEE0",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -5254,7 +5425,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A572F0"
+    "handler": "sub_A572F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5285,7 +5457,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CEE0"
+    "handler": "sub_A4CEE0",
+    "handles": true
    }
   ],
   "tx_size": 1,
@@ -5301,7 +5474,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A39030"
+    "handler": "sub_A39030",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5340,7 +5514,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4D080"
+    "handler": "sub_A4D080",
+    "handles": true
    }
   ],
   "tx_size": 3,
@@ -5356,7 +5531,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A394C0"
+    "handler": "sub_A394C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5403,12 +5579,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A1F390"
+    "handler": "sub_A1F390",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4D190"
+    "handler": "sub_A4D190",
+    "handles": true
    }
   ],
   "tx_size": 7,
@@ -5447,7 +5625,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4D450"
+    "handler": "sub_A4D450",
+    "handles": true
    }
   ],
   "tx_size": 3,
@@ -5482,7 +5661,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4C900"
+    "handler": "sub_A4C900",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -5508,7 +5688,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CA70"
+    "handler": "sub_A4CA70",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -5551,7 +5732,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4D770"
+    "handler": "sub_A4D770",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -5582,7 +5764,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A487C0"
+    "handler": "sub_A487C0",
+    "handles": true
    }
   ],
   "tx_size": 1,
@@ -5598,7 +5781,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F5080"
+    "handler": "sub_5F5080",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5633,7 +5817,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CFA0"
+    "handler": "sub_A4CFA0",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -5649,12 +5834,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A391E0"
+    "handler": "sub_A391E0",
+    "handles": true
    },
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A391E0"
+    "handler": "sub_A391E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5670,17 +5857,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_723EA0"
+    "handler": "sub_723EA0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_841350"
+    "handler": "sub_841350",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_602840"
+    "handler": "sub_602840",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5696,7 +5886,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_602DA0"
+    "handler": "sub_602DA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5712,7 +5903,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_602ED0"
+    "handler": "sub_602ED0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5768,7 +5960,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_709E00"
+    "handler": "sub_709E00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5831,12 +6024,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5FFB60"
+    "handler": "sub_5FFB60",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_5FFB60"
+    "handler": "sub_5FFB60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5881,7 +6076,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_707E00"
+    "handler": "sub_707E00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5944,7 +6140,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7083E0"
+    "handler": "sub_7083E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5960,7 +6157,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70CD10"
+    "handler": "sub_70CD10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -5993,7 +6191,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F640"
+    "handler": "sub_80F640",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6049,7 +6248,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_709B10"
+    "handler": "sub_709B10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6094,12 +6294,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_709C90"
+    "handler": "sub_709C90",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83F3E0"
+    "handler": "sub_83F3E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6138,7 +6340,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_722FD0"
+    "handler": "sub_722FD0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6212,7 +6415,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_722EF0"
+    "handler": "sub_722EF0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6279,17 +6483,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70D480"
+    "handler": "sub_70D480",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_840F60"
+    "handler": "sub_840F60",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EDA10"
+    "handler": "sub_5EDA10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6305,7 +6512,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_602980"
+    "handler": "sub_602980",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6356,7 +6564,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81AE40"
+    "handler": "sub_81AE40",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6430,7 +6639,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8306A0"
+    "handler": "sub_8306A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6446,12 +6656,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_812930"
+    "handler": "sub_812930",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6467,7 +6679,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8239F0"
+    "handler": "sub_8239F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6598,17 +6811,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70C350"
+    "handler": "sub_70C350",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_819DD0"
+    "handler": "sub_819DD0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68840"
+    "handler": "sub_A68840",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6634,7 +6850,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A38620"
+    "handler": "sub_A38620",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -6660,7 +6877,8 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A38700"
+    "handler": "sub_A38700",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -6686,7 +6904,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A58DE0"
+    "handler": "sub_A58DE0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -6712,7 +6931,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A58E00"
+    "handler": "sub_A58E00",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -6745,12 +6965,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A71AC0",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F1FE0"
+    "handler": "sub_5F1FE0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6801,12 +7023,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A71AC0",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F6620"
+    "handler": "sub_5F6620",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6845,7 +7069,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F75C0"
+    "handler": "sub_6F75C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6878,12 +7103,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A71AC0",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F0990"
+    "handler": "sub_5F0990",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6899,12 +7126,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A71AC0",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F0610"
+    "handler": "sub_5F0610",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6961,7 +7190,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F3E0"
+    "handler": "sub_80F3E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -6994,17 +7224,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70D1A0"
+    "handler": "vslot+48",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_813C60"
+    "handler": "vslot+48",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F1330"
+    "handler": "sub_5F1330",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7020,7 +7253,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F4CC0"
+    "handler": "sub_5F4CC0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7036,7 +7270,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F50A0"
+    "handler": "sub_5F50A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7052,12 +7287,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68700"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_601480"
+    "handler": "sub_601480",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7119,12 +7356,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70D1A0"
+    "handler": "sub_70D1A0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68700"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -7158,7 +7397,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_723040"
+    "handler": "sub_723040",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7203,12 +7443,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5F5F60"
+    "handler": "sub_5F5F60",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F5F60"
+    "handler": "sub_5F5F60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7241,7 +7483,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_722670"
+    "handler": "sub_722670",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7274,7 +7517,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_722530"
+    "handler": "sub_722530",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7307,7 +7551,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7223F0"
+    "handler": "sub_7223F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7323,12 +7568,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68700"
+    "handler": "sub_A68700",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5E7E20"
+    "handler": "sub_5E7E20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7344,12 +7591,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A687F0"
+    "handler": "sub_A687F0",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F15E0"
+    "handler": "sub_5F15E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7405,7 +7654,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72440"
+    "handler": "sub_A72440",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7456,7 +7706,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70D5E0"
+    "handler": "sub_70D5E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7530,17 +7781,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_813C60"
+    "handler": "sub_813C60",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -7596,7 +7850,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80E3B0"
+    "handler": "sub_80E3B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7664,12 +7919,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_818590"
+    "handler": "sub_818590",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -7685,12 +7942,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80EEF0"
+    "handler": "sub_80EEF0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -7740,17 +7999,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_816B00"
+    "handler": "sub_816B00",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -7824,12 +8086,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_819BF0"
+    "handler": "sub_819BF0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -7932,17 +8196,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7188B0"
+    "handler": "sub_7188B0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81B900"
+    "handler": "sub_81B900",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "sub_A6C560",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -7975,17 +8242,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F74F0"
+    "handler": "sub_6F74F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81BAC0"
+    "handler": "sub_81BAC0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -8024,7 +8294,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70B630"
+    "handler": "sub_70B630",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8063,12 +8334,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_819600"
+    "handler": "sub_819600",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -8107,12 +8380,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836CC0"
+    "handler": "sub_836CC0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -8128,12 +8403,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80EB90"
+    "handler": "sub_80EB90",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -8149,12 +8426,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5ECBA0"
+    "handler": "sub_5ECBA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8170,7 +8449,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -8250,7 +8530,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70B860"
+    "handler": "sub_70B860",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8371,7 +8652,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_718D10"
+    "handler": "sub_718D10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8481,12 +8763,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_817690"
+    "handler": "sub_817690",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -8502,17 +8786,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71A0B0"
+    "handler": "sub_71A0B0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65CA0"
+    "handler": "sub_A65CA0",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F5110"
+    "handler": "sub_5F5110",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8591,7 +8878,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72F90"
+    "handler": "sub_A72F90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8607,22 +8895,26 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70BE00"
+    "handler": "vslot+49",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823BA0"
+    "handler": "vslot+49",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F4120"
+    "handler": "vslot+49",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8655,7 +8947,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823BA0"
+    "handler": "sub_823BA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8688,7 +8981,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823C00"
+    "handler": "sub_823C00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8808,7 +9102,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70BE00"
+    "handler": "sub_70BE00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -8881,12 +9176,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F4120"
+    "handler": "sub_5F4120",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9017,17 +9314,20 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80EF80"
+    "handler": "sub_80EF80",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A71A60"
+    "handler": "sub_A71A60",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5E9510"
+    "handler": "sub_5E9510",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9134,12 +9434,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83BDF0"
+    "handler": "sub_83BDF0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -9195,7 +9497,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65D30"
+    "handler": "sub_A65D30",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9246,12 +9549,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81ADD0"
+    "handler": "sub_81ADD0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -9302,12 +9607,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83C210"
+    "handler": "sub_83C210",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -9352,12 +9659,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83BC90"
+    "handler": "sub_83BC90",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -9466,7 +9775,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70B6E0"
+    "handler": "sub_70B6E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9655,7 +9965,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7209B0"
+    "handler": "sub_7209B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9671,7 +9982,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -9687,12 +9999,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71B940"
+    "handler": "sub_71B940",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_821FC0"
+    "handler": "sub_821FC0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9725,7 +10039,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83B980"
+    "handler": "sub_83B980",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9758,7 +10073,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83BB30"
+    "handler": "sub_83BB30",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9797,12 +10113,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81AA60"
+    "handler": "sub_81AA60",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -9853,7 +10171,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_842490"
+    "handler": "sub_842490",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -9990,7 +10309,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F7560"
+    "handler": "sub_6F7560",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10023,7 +10343,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C560"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -10039,7 +10360,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FC870"
+    "handler": "sub_5FC870",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10055,12 +10377,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71D350"
+    "handler": "sub_71D350",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "sub_A73C50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10076,12 +10400,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71E030"
+    "handler": "sub_71E030",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73E00"
+    "handler": "sub_A73E00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10114,12 +10440,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71D6D0"
+    "handler": "sub_71D6D0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_822FB0"
+    "handler": "sub_822FB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10176,12 +10504,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71E220"
+    "handler": "sub_71E220",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823930"
+    "handler": "sub_823930",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10243,17 +10573,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71DB70"
+    "handler": "sub_71DB70",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823470"
+    "handler": "sub_823470",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65C40"
+    "handler": "sub_A65C40",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10269,12 +10602,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71DBD0"
+    "handler": "sub_71DBD0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8234D0"
+    "handler": "sub_8234D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10290,7 +10625,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEA30"
+    "handler": "sub_5EEA30",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10341,12 +10677,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71E280"
+    "handler": "sub_71E280",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823990"
+    "handler": "sub_823990",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10409,17 +10747,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71B070"
+    "handler": "sub_71B070",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_822640"
+    "handler": "sub_822640",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A66810"
+    "handler": "sub_A66810",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10482,17 +10823,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71C020"
+    "handler": "sub_71C020",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_822D80"
+    "handler": "sub_822D80",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A665F0"
+    "handler": "sub_A665F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10508,17 +10852,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71BAF0"
+    "handler": "sub_71BAF0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_822160"
+    "handler": "sub_822160",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A665A0"
+    "handler": "sub_A665A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10534,12 +10881,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71BFC0"
+    "handler": "sub_71BFC0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823B40"
+    "handler": "sub_823B40",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10602,17 +10951,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71C480"
+    "handler": "sub_71C480",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_839F30"
+    "handler": "sub_839F30",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A672D0"
+    "handler": "sub_A672D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10675,17 +11027,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71CDC0"
+    "handler": "sub_71CDC0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83A6A0"
+    "handler": "sub_83A6A0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A679D0"
+    "handler": "sub_A679D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10748,17 +11103,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71C250"
+    "handler": "sub_71C250",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_839D00"
+    "handler": "sub_839D00",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A670C0"
+    "handler": "sub_A670C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10821,17 +11179,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71CB90"
+    "handler": "sub_71CB90",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83A470"
+    "handler": "sub_83A470",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A677C0"
+    "handler": "sub_A677C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10864,7 +11225,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5E9320"
+    "handler": "sub_5E9320",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10903,7 +11265,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F5F90"
+    "handler": "sub_6F5F90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -10993,12 +11356,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A67EC0"
+    "handler": "sub_A67EC0",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F8090"
+    "handler": "sub_5F8090",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11037,12 +11402,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68290"
+    "handler": "sub_A68290",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F8190"
+    "handler": "sub_5F8190",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11139,7 +11506,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68380"
+    "handler": "sub_A68380",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11155,7 +11523,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A685E0"
+    "handler": "sub_A685E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11235,7 +11604,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70C050"
+    "handler": "sub_70C050",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11298,7 +11668,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71DE10"
+    "handler": "vslot+44",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11314,7 +11685,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71DE10"
+    "handler": "vslot+45",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -11728,12 +12100,14 @@
    {
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A25270"
+    "handler": "sub_A25270",
+    "handles": true
    },
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A25270"
+    "handler": "sub_A25270",
+    "handles": true
    }
   ],
   "tx_size": 36,
@@ -11795,7 +12169,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A25200"
+    "handler": "sub_A25200",
+    "handles": true
    }
   ],
   "tx_size": 25,
@@ -12021,7 +12396,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "vslot+372"
+    "handler": "vslot+93",
+    "handles": true
    }
   ],
   "tx_size": 48,
@@ -12064,7 +12440,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "vslot+376"
+    "handler": "vslot+94",
+    "handles": true
    }
   ],
   "tx_size": 16,
@@ -12123,7 +12500,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "vslot+384"
+    "handler": "vslot+96",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -12154,7 +12532,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "vslot+97",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -12185,7 +12564,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "vslot+98",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -12211,7 +12591,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "vslot+102",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12242,7 +12623,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "vslot+105",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -12268,7 +12650,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A371B0"
+    "handler": "sub_A371B0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12294,7 +12677,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_A37510"
+    "handler": "sub_A37510",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12379,7 +12763,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A48700"
+    "handler": "sub_A48700",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12405,7 +12790,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A487A0"
+    "handler": "sub_A487A0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12534,7 +12920,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A485D0"
+    "handler": "sub_A485D0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12565,12 +12952,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_981F00"
+    "handler": "sub_981F00",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A57FF0"
+    "handler": "sub_A57FF0",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -12605,12 +12994,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_981850"
+    "handler": "sub_981850",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A58460"
+    "handler": "sub_A58460",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -12645,12 +13036,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_9817C0"
+    "handler": "sub_9817C0",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A58580"
+    "handler": "sub_A58580",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -12714,7 +13107,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A48660"
+    "handler": "sub_A48660",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12740,7 +13134,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CAA0"
+    "handler": "sub_A4CAA0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12766,7 +13161,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CAD0"
+    "handler": "sub_A4CAD0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -12871,12 +13267,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_981F70"
+    "handler": "sub_981F70",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A58360"
+    "handler": "sub_A58360",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -12923,12 +13321,14 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_932D70"
+    "handler": "sub_932D70",
+    "handles": true
    },
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A580D0"
+    "handler": "sub_A580D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -12974,7 +13374,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4C9B0"
+    "handler": "sub_A4C9B0",
+    "handles": true
    }
   ],
   "tx_size": 0,
@@ -13078,7 +13479,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A481F0"
+    "handler": "sub_A481F0",
+    "handles": true
    }
   ],
   "tx_size": 8,
@@ -13120,7 +13522,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A47FA0"
+    "handler": "sub_A47FA0",
+    "handles": true
    }
   ],
   "tx_size": 2,
@@ -13197,7 +13600,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A480B0"
+    "handler": "sub_A480B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13235,7 +13639,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A48180"
+    "handler": "sub_A48180",
+    "handles": true
    }
   ],
   "tx_size": 1,
@@ -13251,7 +13656,8 @@
    {
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
-    "handler": "sub_C6F260"
+    "handler": "sub_C6F260",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13301,12 +13707,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71DE10"
+    "handler": "sub_71DE10",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823710"
+    "handler": "sub_823710",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13424,7 +13832,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71D510"
+    "handler": "sub_71D510",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13457,12 +13866,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71D730"
+    "handler": "sub_71D730",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823010"
+    "handler": "sub_823010",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13495,12 +13906,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71D790"
+    "handler": "sub_71D790",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_823070"
+    "handler": "sub_823070",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13591,7 +14004,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70C1D0"
+    "handler": "sub_70C1D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13647,7 +14061,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_720C40"
+    "handler": "sub_720C40",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13721,7 +14136,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FD5A0"
+    "handler": "sub_5FD5A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13754,12 +14170,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FD970"
+    "handler": "sub_5FD970",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13792,12 +14210,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FDB60"
+    "handler": "sub_5FDB60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13813,12 +14233,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EDC50"
+    "handler": "sub_5EDC50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13834,12 +14256,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EDFA0"
+    "handler": "sub_5EDFA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13872,12 +14296,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EE1E0"
+    "handler": "sub_5EE1E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -13893,12 +14319,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80E780"
+    "handler": "sub_80E780",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -13984,7 +14412,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_725010"
+    "handler": "sub_725010",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14017,7 +14446,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_725140"
+    "handler": "sub_725140",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14130,12 +14560,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_840E80"
+    "handler": "sub_840E80",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -14197,12 +14629,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_840EF0"
+    "handler": "sub_840EF0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -14299,7 +14733,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F5E40"
+    "handler": "sub_6F5E40",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14446,7 +14881,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -14462,7 +14898,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73C50"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -14518,12 +14955,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8168C0"
+    "handler": "sub_8168C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14556,7 +14995,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EDC30"
+    "handler": "sub_5EDC30",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14726,12 +15166,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_843240"
+    "handler": "sub_843240",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14764,7 +15206,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FE6A0"
+    "handler": "sub_5FE6A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -14917,12 +15360,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_817470"
+    "handler": "sub_817470",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -14938,12 +15383,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_817990"
+    "handler": "sub_817990",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15250,7 +15697,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F7270"
+    "handler": "sub_6F7270",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -15334,12 +15782,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81EAC0"
+    "handler": "sub_81EAC0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15402,12 +15852,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81E9D0"
+    "handler": "sub_81E9D0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15423,7 +15875,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15462,12 +15915,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83F3A0"
+    "handler": "sub_83F3A0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15529,12 +15984,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_725AF0"
+    "handler": "sub_725AF0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_843AA0"
+    "handler": "sub_843AA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -15569,12 +16026,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_725D10"
+    "handler": "sub_725D10",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_843900"
+    "handler": "sub_843900",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -15707,12 +16166,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71A320"
+    "handler": "sub_71A320",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15745,17 +16206,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_779C80"
+    "handler": "sub_779C80",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_779C80"
+    "handler": "sub_779C80",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15771,7 +16235,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7112E0"
+    "handler": "sub_7112E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -15804,17 +16269,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_835420"
+    "handler": "sub_835420",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C3C0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15870,12 +16338,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_835F40"
+    "handler": "sub_835F40",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C3C0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -15908,17 +16378,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70CB90"
+    "handler": "sub_70CB90",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81AC50"
+    "handler": "sub_81AC50",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C3C0"
+    "handler": "sub_A6C3C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -15934,17 +16407,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_70CC50"
+    "handler": "sub_70CC50",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81AD10"
+    "handler": "sub_81AD10",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C490"
+    "handler": "sub_A6C490",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16000,7 +16476,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_719430"
+    "handler": "sub_719430",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16033,7 +16510,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_834150"
+    "handler": "sub_834150",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16096,12 +16574,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_708AE0"
+    "handler": "sub_708AE0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16152,12 +16632,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81AE40"
+    "handler": "sub_81AE40",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16190,12 +16672,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8350E0"
+    "handler": "sub_8350E0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16240,7 +16724,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836890"
+    "handler": "sub_836890",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16273,12 +16758,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_834A90"
+    "handler": "sub_834A90",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16294,12 +16781,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_835400"
+    "handler": "sub_835400",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16344,12 +16833,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_708170"
+    "handler": "sub_708170",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16388,12 +16879,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8132F0"
+    "handler": "sub_8132F0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16456,12 +16949,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_81ECC0"
+    "handler": "sub_81ECC0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16622,7 +17117,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83CF10"
+    "handler": "sub_83CF10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16672,7 +17168,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F530"
+    "handler": "sub_80F530",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16711,7 +17208,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F490"
+    "handler": "sub_80F490",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16802,12 +17300,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_709670"
+    "handler": "sub_709670",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -16823,12 +17323,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_68E9F0"
+    "handler": "sub_68E9F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_818590"
+    "handler": "sub_818590",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16844,12 +17346,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83CFA0"
+    "handler": "sub_83CFA0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A74120"
+    "handler": "sub_A74120",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16865,7 +17369,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83E8D0"
+    "handler": "sub_83E8D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16898,7 +17403,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83E990"
+    "handler": "sub_83E990",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16931,7 +17437,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83EDE0"
+    "handler": "sub_83EDE0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16964,7 +17471,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83F090"
+    "handler": "sub_83F090",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -16997,7 +17505,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7075E0"
+    "handler": "sub_7075E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17030,7 +17539,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_707630"
+    "handler": "sub_707630",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17149,7 +17659,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F6790"
+    "handler": "sub_6F6790",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17256,7 +17767,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F6660"
+    "handler": "sub_6F6660",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17289,17 +17801,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F67F0"
+    "handler": "sub_6F67F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80EC60"
+    "handler": "sub_80EC60",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EE800"
+    "handler": "sub_5EE800",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17315,7 +17830,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F6790"
+    "handler": "vslot+56",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17331,7 +17847,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEFA0"
+    "handler": "unknown_libname_180",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17347,12 +17864,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A73FE0"
+    "handler": "sub_A73FE0",
+    "handles": true
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEFA0"
+    "handler": "sub_5EEFA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17385,12 +17904,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EF0F0"
+    "handler": "sub_5EF0F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17429,12 +17950,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FE0C0"
+    "handler": "sub_5FE0C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17467,7 +17990,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EDAC0"
+    "handler": "sub_5EDAC0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17500,7 +18024,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80EA90"
+    "handler": "sub_80EA90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17533,7 +18058,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EECB0"
+    "handler": "sub_5EECB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17549,7 +18075,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEF70"
+    "handler": "sub_5EEF70",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -17616,7 +18143,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17632,7 +18160,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17648,7 +18177,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17681,7 +18211,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17731,7 +18262,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17770,7 +18302,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17786,7 +18319,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17819,7 +18353,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17852,7 +18387,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17868,7 +18404,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17918,7 +18455,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17951,7 +18489,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -17984,7 +18523,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18000,7 +18540,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18033,7 +18574,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18066,7 +18608,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18099,7 +18642,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18115,7 +18659,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18148,7 +18693,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18164,7 +18710,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18180,7 +18727,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18196,7 +18744,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18212,7 +18761,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18245,7 +18795,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18261,7 +18812,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18294,7 +18846,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18310,7 +18863,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_834E10"
+    "handler": "sub_834E10",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18343,7 +18897,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18399,7 +18954,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18415,7 +18971,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18448,7 +19005,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18464,7 +19022,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18480,7 +19039,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18496,7 +19056,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18512,7 +19073,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18545,7 +19107,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18578,7 +19141,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18594,7 +19158,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18610,7 +19175,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18626,7 +19192,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18659,7 +19226,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7230B0"
+    "handler": "sub_7230B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18710,7 +19278,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18726,12 +19295,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F5C0"
+    "handler": "sub_80F5C0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18747,7 +19318,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEEE0"
+    "handler": "sub_5EEEE0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18763,7 +19335,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEDF0"
+    "handler": "sub_5EEDF0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18803,7 +19376,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EEC50"
+    "handler": "sub_5EEC50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18887,12 +19461,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B80"
+    "handler": "sub_A65B80",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EE900"
+    "handler": "sub_5EE900",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18931,7 +19507,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_834B00"
+    "handler": "sub_834B00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -18947,12 +19524,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_834F10"
+    "handler": "sub_834F10",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18968,12 +19547,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_721D10"
+    "handler": "sub_721D10",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -18989,7 +19570,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -19005,7 +19587,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -19096,7 +19679,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_721470"
+    "handler": "sub_721470",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19135,12 +19719,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F340"
+    "handler": "sub_80F340",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -19179,12 +19765,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F370"
+    "handler": "sub_80F370",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -19223,12 +19811,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_80F040"
+    "handler": "sub_80F040",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -19244,12 +19834,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F0850"
+    "handler": "sub_5F0850",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19282,7 +19874,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F51B0"
+    "handler": "sub_5F51B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19315,12 +19908,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EE440"
+    "handler": "sub_5EE440",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19353,12 +19948,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5EE6F0"
+    "handler": "sub_5EE6F0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19408,7 +20005,8 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_811D00"
+    "handler": "sub_811D00",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19424,7 +20022,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -19463,7 +20062,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F6450"
+    "handler": "sub_6F6450",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19543,7 +20143,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FBEB0"
+    "handler": "vslot+9",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19616,7 +20217,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6A040"
+    "handler": "sub_A6A040",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19632,7 +20234,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A69E60"
+    "handler": "sub_A69E60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19665,7 +20268,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6C9E0"
+    "handler": "sub_A6C9E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19698,7 +20302,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6D4D0"
+    "handler": "sub_A6D4D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19714,7 +20319,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6D750"
+    "handler": "sub_A6D750",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19747,7 +20353,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6E4D0"
+    "handler": "sub_A6E4D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19763,7 +20370,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A71950"
+    "handler": "sub_A71950",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19779,7 +20387,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A71550"
+    "handler": "sub_A71550",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19812,7 +20421,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6E770"
+    "handler": "sub_A6E770",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19845,7 +20455,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68BA0"
+    "handler": "sub_A68BA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19861,7 +20472,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A68E50"
+    "handler": "sub_A68E50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19894,7 +20506,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A713A0"
+    "handler": "sub_A713A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19927,7 +20540,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A695A0"
+    "handler": "sub_A695A0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19960,7 +20574,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A697B0"
+    "handler": "sub_A697B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -19993,7 +20608,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20026,7 +20642,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20059,7 +20676,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "sub_A72240",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20092,7 +20710,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20125,7 +20744,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20158,7 +20778,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20191,7 +20812,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20241,7 +20863,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A64E90"
+    "handler": "sub_A64E90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20286,7 +20909,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A64710"
+    "handler": "sub_A64710",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20319,7 +20943,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65900"
+    "handler": "sub_A65900",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20352,7 +20977,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65600"
+    "handler": "sub_A65600",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20385,7 +21011,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65220"
+    "handler": "sub_A65220",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20401,7 +21028,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65470"
+    "handler": "sub_A65470",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20417,7 +21045,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A64670"
+    "handler": "sub_A64670",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20433,7 +21062,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A652C0"
+    "handler": "sub_A652C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20449,7 +21079,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A64480"
+    "handler": "sub_A64480",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20465,7 +21096,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A65B60"
+    "handler": "sub_A65B60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20498,7 +21130,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A642D0"
+    "handler": "sub_A642D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20514,7 +21147,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62C20"
+    "handler": "sub_A62C20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20530,7 +21164,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62DB0"
+    "handler": "sub_A62DB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20546,7 +21181,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62D50"
+    "handler": "sub_A62D50",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20562,7 +21198,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6DB20"
+    "handler": "sub_A6DB20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20578,7 +21215,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62B70"
+    "handler": "sub_A62B70",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20611,7 +21249,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63450"
+    "handler": "sub_A63450",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20627,7 +21266,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63410"
+    "handler": "sub_A63410",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20660,17 +21300,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5FCCF0"
+    "handler": "sub_5FCCF0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_5FCCF0"
+    "handler": "sub_5FCCF0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20703,17 +21346,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5FD2F0"
+    "handler": "sub_5FD2F0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_5FD2F0"
+    "handler": "sub_5FD2F0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -20729,7 +21375,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63EB0"
+    "handler": "sub_A63EB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20745,7 +21392,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A64160"
+    "handler": "sub_A64160",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20761,7 +21409,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63D90"
+    "handler": "sub_A63D90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20777,7 +21426,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A64010"
+    "handler": "sub_A64010",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20793,7 +21443,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63F70"
+    "handler": "sub_A63F70",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20826,7 +21477,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63880"
+    "handler": "sub_A63880",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20842,7 +21494,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63930"
+    "handler": "sub_A63930",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20858,7 +21511,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A635B0"
+    "handler": "sub_A635B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20908,7 +21562,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6D930"
+    "handler": "sub_A6D930",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20941,7 +21596,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6DC20"
+    "handler": "sub_A6DC20",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20957,7 +21613,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6D6C0"
+    "handler": "sub_A6D6C0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20973,7 +21630,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62EB0"
+    "handler": "sub_A62EB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -20989,7 +21647,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63340"
+    "handler": "sub_A63340",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21005,7 +21664,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62F60"
+    "handler": "sub_A62F60",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21021,7 +21681,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6DD90"
+    "handler": "sub_A6DD90",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21054,7 +21715,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A639D0"
+    "handler": "sub_A639D0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21070,7 +21732,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A63C70"
+    "handler": "sub_A63C70",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21086,7 +21749,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62A40"
+    "handler": "sub_A62A40",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21102,7 +21766,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A62AC0"
+    "handler": "sub_A62AC0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21118,7 +21783,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A625E0"
+    "handler": "sub_A625E0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21151,7 +21817,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -21167,7 +21834,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -21183,12 +21851,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A72240"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FBEB0"
+    "handler": "sub_5FBEB0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21239,7 +21909,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5FF820"
+    "handler": "sub_5FF820",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21255,7 +21926,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_602930"
+    "handler": "sub_602930",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21345,12 +22017,14 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_721150"
+    "handler": "sub_721150",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83BEF0"
+    "handler": "sub_83BEF0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21366,7 +22040,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F1830"
+    "handler": "sub_5F1830",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21382,7 +22057,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F1BF0"
+    "handler": "sub_5F1BF0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21496,7 +22172,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F4290"
+    "handler": "sub_5F4290",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21512,7 +22189,8 @@
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F4800"
+    "handler": "sub_5F4800",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21562,12 +22240,14 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6FAA0"
+    "handler": "inline",
+    "handles": false
    },
    {
     "disp": "TCP.BaseCommon",
     "desc": "CInterfaceLayer::sub_5ECE70",
-    "handler": "sub_5F4970"
+    "handler": "sub_5F4970",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21600,7 +22280,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6FAA0"
+    "handler": "sub_A6FAA0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21633,7 +22314,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6EDE0"
+    "handler": "sub_A6EDE0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21672,7 +22354,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A6EBF0"
+    "handler": "sub_A6EBF0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21790,7 +22473,8 @@
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A723B0"
+    "handler": "sub_A723B0",
+    "handles": true
    }
   ],
   "tx_size": null,
@@ -21855,7 +22539,8 @@
    {
     "disp": "P2P.Host",
     "desc": "IFSP2PNetEventHandler::OnReceive",
-    "handler": "sub_A4CDC0"
+    "handler": "sub_A4CDC0",
+    "handles": true
    }
   ],
   "tx_size": 4,
@@ -21871,17 +22556,20 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_722AF0"
+    "handler": "sub_722AF0",
+    "handles": true
    },
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83D060"
+    "handler": "sub_83D060",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A701B0"
+    "handler": "sub_A701B0",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -21932,12 +22620,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83D320"
+    "handler": "sub_83D320",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A701B0"
+    "handler": "sub_A701B0",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -21982,12 +22672,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83D520"
+    "handler": "sub_83D520",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A701B0"
+    "handler": "sub_A701B0",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -22032,12 +22724,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83DB10"
+    "handler": "sub_83DB10",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A723B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -22082,12 +22776,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83DC70"
+    "handler": "sub_83DC70",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A723B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -22103,12 +22799,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83E120"
+    "handler": "sub_83E120",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A723B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -22153,12 +22851,14 @@
    {
     "disp": "TCP.Room",
     "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83E6C0"
+    "handler": "sub_83E6C0",
+    "handles": true
    },
    {
     "disp": "TCP.VSLobby",
     "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A723B0"
+    "handler": "inline",
+    "handles": false
    }
   ],
   "tx_size": null,
@@ -22220,7 +22920,8 @@
    {
     "disp": "TCP.Lobby",
     "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_AE7110"
+    "handler": "sub_AE7110",
+    "handles": true
    }
   ],
   "tx_size": null,

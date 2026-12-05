@@ -599,6 +599,56 @@ base_common 那 52 個「只在本表」的 id 之一。
 3514, 5202, 5504, 6077, 6084, 8280`（與 `ROOM_ALL` 交集 6 個）。這些都是
 預期行為。
 
+## 17.4c 「被列舉」不等於「被處理」—— 本專案反覆踩的坑
+
+五個派發器的 case 數與真正有 handler 的 id 數，**沒有一個是相同的**：
+
+| 派發器 | 位址 | case 標籤 | 跳表 slot | **有 handler** |
+|---|---|---|---|---|
+| Lobby | `sub_6F4690` | 84 + 12 `a2==` | 48 | **96** |
+| Room | `sub_80D250` | 107 | 74 | **107** |
+| BaseCommon（層一） | `sub_5ECE70` | 55 + 6 `a2==` | 23 | **61** |
+| MySpecialTeam | `sub_771450` | 282 | 22 | **22** |
+| VSLobby | `sub_A60CD0` | 214 | 210 | **84** |
+
+### 三種「沒有 handler」的形狀
+
+1. **`goto LABEL_n;`** —— 被認出來只為了跳過。VSLobby 的
+   `32100/32102/32106` 就是 `goto LABEL_133`。
+2. **共用 fallback arm** —— VSLobby 的 13 個跳表裡，**126 個 slot 指向同一個
+   `0xA61942`**。那個 arm 有動作（呼叫三個虛擬方法），但它是「這 id 不屬於
+   任何專屬 case」的通用路徑，不是「這 id 被特別處理」。
+3. **`return result;`** —— MySpecialTeam 的 260 個標籤共用這一句。
+
+> ⚠ 判準不能是「這個 arm 有沒有做事」——`0xA61942` 有事做。判準是
+> **多少 id 落在同一個 arm 上**：fallback 吸走整個範圍的補集，真 case 最多
+> 幾個。`analyse_big_tables.py` 用的就是這個。
+
+### VSLobby 的三個數字
+
+```
+214   反編譯印出的 case 標籤
+217   有跳表 slot 或 inline je 到達的 id
+ 84   有專屬 handler 的 id        ← 伺服器要的
+```
+
+`210 + 7 = 217`：210 個 slot 加 7 個 inline `je`。其中 6 個（`1024, 1032,
+6007, 9101, 15008, 15021`）在原始碼裡出現兩次 —— 一次是 `cmp/jg` 的二分搜尋
+探測、一次是 `cmp/je` 的 case —— Hex-Rays 把 `je` 那個 arm 併進鄰居，沒印
+標籤，但它們各自呼叫不同的 `sub_`，是真的。反過來，`32100/32102/32106` 印了
+標籤卻是 `goto`，要扣掉。`214 - 3 + 6 = 217`。
+
+再扣掉 126 個落在 fallback 的 slot、18 個落在 fallback 的 inline，剩 84。
+
+### `sub_771450` 的 282 → 22
+
+282 個 case 標籤，**260 個共用一句 `return result;`**，只有 22 個有真
+handler。兩個跳表（base 6172 / 6710）給出的正是那 22 個。
+
+> 帳本舊記的「282 labels → 24 arms」在數字上對，但**意義是誤導的**：它讓人
+> 以為有 24 個 handler。實際是 22 個 handler + 1 個 `return result;` 桶 +
+> 1 個 `default`。
+
 ### ★ 第 9 個錯誤：`packet_db.json` 的 `TCP.VSLobby` receiver 是小 id
 
 `packet_db.json` 記錄 `TCP.VSLobby` 收 `[0, 1, 2, 3, 4, 5, 6, 7, 8, 12, ...]`

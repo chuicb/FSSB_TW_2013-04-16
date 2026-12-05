@@ -72,15 +72,21 @@ test('MySpecialTeam contributes 9 ids nothing else had', () => {
 // real (sub_5ECE70 has three jump tables), and 11 of the ids it brought in
 // were previously counted as newly-discovered VSLobby ids, so the honest
 // number is now 85.  Asserting 96 here would pin a stale baseline.
-test('VSLobby exposes all 214 ids and 85 are new', () => {
+// Three counts, three meanings.  214 is the number of case labels Hex-Rays
+// printed; 217 ids have a jump-table slot or an inline `je` reaching them; but
+// 126 of the 210 slots point at the shared fallback 0xA61942, so only 84 ids
+// have a handler of their own.  84 is the number a server cares about.
+// See analysis/analyse_big_tables.py and analysis/extract_arms.py.
+test('VSLobby routes 217 ids and handles 84', () => {
   const a = byAddr('00A60CD0');
   assert.equal(a.case_labels, 214);
-  assert.equal(ids.VS_LOBBY_IDS.size, 214);
+  // active_arms lives in switch_arms.json; ids.ts carries the 84 ids.
+  assert.equal(ids.VS_LOBBY_IDS.size, 84);
   assert.deepEqual(
     [...ids.VS_LOBBY_IDS].sort((x, y) => x - y),
     [...a.active_ids].sort((x, y) => x - y),
   );
-  assert.equal(ids.VS_LOBBY_IDS_NEW.size, 85);
+  assert.equal(ids.VS_LOBBY_IDS_NEW.size, 61);
   for (const id of ids.VS_LOBBY_IDS_NEW) {
     assert.equal(ids.VS_LOBBY_IDS.has(id), true, `${id} must be in the full set`);
   }

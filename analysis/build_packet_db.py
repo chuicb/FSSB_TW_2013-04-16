@@ -139,18 +139,69 @@ for tag, (addr, desc) in DISPATCHERS.items():
     # NB: do not name this loop variable `raw` - `raw` is the module-level
     # dict of opaque sends built above, and shadowing it here silently turned
     # the merge step's raw.get(pid) into a string method.
+    # Bound each arm's body at the next case label.  A fixed 500-character
+    # window runs straight into the neighbouring case and borrows its handler:
+    # the 21-id group `6017/6025/6026/6030/...` is `goto LABEL_133` and does
+    # nothing, but the window reached `case 6039: sub_A6C560(...)` and every
+    # one of those 21 ids was credited with sub_A6C560.  That is how VSLobby
+    # came to look like it handled 156 ids when 84 is the real figure.
+    arm_ends = sorted(a[1] for a in arms) + [len(b)]
+    # NB: do NOT name this `starts`.  `starts` is the module-level list of
+    # function markers that body() indexes into; shadowing it here meant the
+    # second dispatcher in the loop got a body() that indexed a list of arm
+    # offsets with a function index.  Same class of bug as `raw` below.
+    label_ends = sorted(a[1] for a in arms)
+
+    # `case A: case B: sub_X();` puts the call after B, not after A.  Taking
+    # the body from each label's own end left every label but the last with an
+    # empty tail - which is how 4002 and 6025 lost the handler they share with
+    # 8008 and 8070.  Group the labels first, then read one body per group.
+    groups, cur = [], [label_ends[0]]
+    for a, c in zip(label_ends, label_ends[1:]):
+        if b[a:c].strip().startswith('case'):
+            cur.append(c)
+        else:
+            groups.append(cur)
+            cur = [c]
+    groups.append(cur)
+
+    body_of = {}
+    for g in groups:
+        g_end = g[-1]
+        nxt = next(e for e in arm_ends if e > g_end)
+        for e in g:
+            body_of[e] = b[g_end:nxt]
+
     for tok, end in sorted(arms, key=lambda x: x[1]):
         v = int(tok, 16) if str(tok).lower().startswith('0x') else int(tok)
-        tail = b[end:end+500]
-        # the first thing the case does
+        tail = body_of.get(end, '')
+        # Four shapes do the work, and all four count:
+        #   sub_XXXXXX(...)                 a plain function
+        #   (*this)[n](...)                 a virtual call, slot index form
+        #   (*(_DWORD *)this + N)           the same thing, byte-offset form
+        #                                   (N/4 is the slot; 5202 uses 192 = 48)
+        #   unknown_libname_NNN(...)        a library routine (8302 uses one)
         tgt = re.search(r'(sub_[A-F0-9]{6})\s*\(', tail)
-        vs  = re.search(r'\+\s*(\d+)\s*\)\)\(\s*this', tail)
+        vs  = (re.search(r'\(\*this\)\[(\d+)\]', tail)
+               or re.search(r'\(\*\(_DWORD \*\)this \+ (\d+)\)', tail))
+        lib = re.search(r'(unknown_libname_\d+)\s*\(', tail)
         if tgt:   handler = tgt.group(1)
-        elif vs:  handler = 'vslot+%s' % vs.group(1)
+        elif vs:
+            n = int(vs.group(1))
+            handler = 'vslot+%s' % (n // 4 if n >= 4 and n % 4 == 0 else n)
+        elif lib: handler = lib.group(1)
         else:     handler = 'inline'
+        # An id can be recognised only so that it can be ignored.  An arm that
+        # is `goto LABEL_133;` calls nothing, and the regexes above would still
+        # match whatever label it jumps to, so look at the head first.
+        head = ' '.join(tail.split())[:60]
+        inert = (head.startswith('goto ') or head.startswith('return')
+                 or head.startswith('break;'))
+        handles = handler != 'inline' and not inert
         lst = recv.setdefault(v, [])
         if not any(x['disp'] == tag for x in lst):
-            lst.append(dict(disp=tag, desc=desc, handler=handler))
+            lst.append(dict(disp=tag, desc=desc, handler=handler,
+                            handles=handles))
 
 # ---------------------------------------------------------------- merge
 allids = sorted(set(recv) | set(send) | set(raw))
