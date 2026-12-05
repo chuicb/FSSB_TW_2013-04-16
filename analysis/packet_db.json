@@ -12,24 +12,9 @@
     "handler": "sub_A25200"
    },
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71EE40"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836260"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A860C0"
    }
   ],
   "tx_size": null,
@@ -43,24 +28,9 @@
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7121C0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_8125D0"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_6DEA20"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_5E9130"
    }
   ],
   "tx_size": null,
@@ -84,21 +54,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A245B0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7127C0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836260"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AAE300"
    }
   ],
   "tx_size": null,
@@ -115,21 +70,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A24A60"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_712AE0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_42FF80"
    }
   ],
   "tx_size": null,
@@ -143,24 +83,9 @@
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_6CC630"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AACE60"
    }
   ],
   "tx_size": null,
@@ -174,24 +99,9 @@
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_712AE0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_6DEA20"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AAD920"
    }
   ],
   "tx_size": null,
@@ -208,21 +118,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1C150"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A937C0"
    }
   ],
   "tx_size": null,
@@ -239,21 +134,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1D820"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71F390"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
    }
   ],
   "tx_size": null,
@@ -272,40 +152,9 @@
     "handler": "sub_A24DB0"
    },
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71F390"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_6DEA20"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
- },
- {
-  "id": 9,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "s2c_receivers": [
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
    }
   ],
   "tx_size": null,
@@ -322,11 +171,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1E4E0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_706C00"
    }
   ],
   "tx_size": null,
@@ -343,11 +187,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A20270"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_706E70"
    }
   ],
   "tx_size": null,
@@ -364,21 +203,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1B970"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F2B10"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83ABD0"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A94AF0"
    }
   ],
   "tx_size": null,
@@ -392,24 +216,9 @@
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F2F90"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83B070"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_6E0E60"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A945F0"
    }
   ],
   "tx_size": null,
@@ -426,21 +235,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A25100"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F3270"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83B330"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A948B0"
    }
   ],
   "tx_size": null,
@@ -457,21 +251,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1F000"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F34B0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_83B570"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A943A0"
    }
   ],
   "tx_size": null,
@@ -488,16 +267,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1EA60"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7B7A60"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_7B7A60"
    },
    {
     "disp": "TCP.ItemShop",
@@ -521,16 +290,6 @@
     "handler": "sub_A1FA00"
    },
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_7B7A60"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "inline"
@@ -550,11 +309,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1FEE0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5E9130"
    }
   ],
   "tx_size": null,
@@ -587,21 +341,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A20AF0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "inline"
    }
   ],
   "tx_size": null,
@@ -620,24 +359,9 @@
     "handler": "sub_A20EE0"
    },
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7131B0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_5A8980"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_C6E600"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_5A8980"
    }
   ],
   "tx_size": null,
@@ -654,11 +378,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A21270"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836BF0"
    },
    {
     "disp": "TCP.ItemShop",
@@ -682,11 +401,6 @@
     "handler": "sub_A215E0"
    },
    {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836BF0"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
     "handler": "sub_6CA250"
@@ -706,16 +420,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A21CB0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AAC7D0"
    }
   ],
   "tx_size": null,
@@ -732,11 +436,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A22300"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "inline"
    }
   ],
   "tx_size": null,
@@ -753,21 +452,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A22860"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7076C0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_C6E600"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_C6E600"
    }
   ],
   "tx_size": null,
@@ -784,11 +468,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1B640"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_C6E600"
    }
   ],
   "tx_size": null,
@@ -805,16 +484,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1D3A0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_C6E600"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_C6E600"
    }
   ],
   "tx_size": null,
@@ -847,11 +516,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A23BE0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_C6E600"
    }
   ],
   "tx_size": null,
@@ -868,11 +532,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A23EA0"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_C6E600"
    }
   ],
   "tx_size": null,
@@ -889,16 +548,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A240E0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71F390"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836BF0"
    }
   ],
   "tx_size": null,
@@ -931,53 +580,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1AFB0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_712AE0"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
- },
- {
-  "id": 35,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "s2c_receivers": [
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_712AE0"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AAD920"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
- },
- {
-  "id": 36,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "s2c_receivers": [
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F6BE0"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A99290"
    }
   ],
   "tx_size": null,
@@ -994,16 +596,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1D1A0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6FE0D0"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AB21A0"
    }
   ],
   "tx_size": null,
@@ -1020,11 +612,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A22560"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6FE7A0"
    }
   ],
   "tx_size": null,
@@ -1041,11 +628,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A21950"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
    }
   ],
   "tx_size": null,
@@ -1078,21 +660,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1DD10"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_42FF80"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_42FF80"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_42FF80"
    }
   ],
   "tx_size": null,
@@ -1109,11 +676,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A21FA0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F0C70"
    }
   ],
   "tx_size": null,
@@ -1130,11 +692,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1E0C0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_7131B0"
    }
   ],
   "tx_size": null,
@@ -1151,11 +708,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A1DE50"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_6F7140"
    }
   ],
   "tx_size": null,
@@ -1172,16 +724,6 @@
     "disp": "TCP.Game",
     "desc": "CLogicLayer_Game::OnReceivePacket",
     "handler": "sub_A38F80"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_725840"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AB4AA0"
    }
   ],
   "tx_size": null,
@@ -1716,27 +1258,6 @@
   "payload_model": null
  },
  {
-  "id": 900,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "s2c_receivers": [
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5E9130"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_5E9130"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
- },
- {
   "id": 999,
   "direction": "S->C",
   "c2s_composers": [],
@@ -1744,18 +1265,8 @@
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
     "disp": "TCP.ItemShop",
     "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
     "handler": "inline"
    }
   ],
@@ -2208,6 +1719,11 @@
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
     "handler": "sub_A24A60"
+   },
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_707910"
    },
    {
     "disp": "P2P.Host",
@@ -3632,16 +3148,6 @@
     "disp": "TCP.GamePlayGround",
     "desc": "CLogicLayer_GamePlayGround::OnReceivePacket",
     "handler": "sub_A20AF0"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_5FD010"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_5FD010"
    },
    {
     "disp": "P2P.Host",
@@ -6134,6 +5640,27 @@
   "payload_model": null
  },
  {
+  "id": 1501,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_723EA0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_841350"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 1504,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6172,6 +5699,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 3002,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_709E00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 3003,
@@ -6221,6 +5764,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 3004,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_5FFB60"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_5FFB60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 3005,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6248,6 +5812,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 3006,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_707E00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 3007,
@@ -6297,6 +5877,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 3008,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7083E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 3012,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70CD10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 3015,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6314,32 +5926,16 @@
   "payload_model": "opaque-blob"
  },
  {
-  "id": 3107,
+  "id": 3052,
   "direction": "S->C",
   "c2s_composers": [],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_712F50"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
- },
- {
-  "id": 3108,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "s2c_receivers": [
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_713080"
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F640"
    }
   ],
   "tx_size": null,
@@ -6386,6 +5982,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 3451,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_709B10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 3460,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6415,6 +6027,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 3461,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_709C90"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83F3E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 3501,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6436,6 +6069,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 3502,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_722FD0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 3503,
@@ -6496,6 +6145,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 3506,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_722EF0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 3507,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6547,6 +6212,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 3514,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70D480"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_840F60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 4001,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6580,6 +6266,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 4002,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81AE40"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 4003,
@@ -6638,6 +6340,59 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 4006,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_8306A0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 4010,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_812930"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 4014,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_8239F0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 4015,
@@ -6753,6 +6508,32 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 5002,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70C350"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_819DD0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68840"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 5011,
@@ -6876,6 +6657,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5032,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5033,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6911,6 +6708,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5034,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5041,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6934,6 +6747,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5042,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F75C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5043,
   "direction": "C->S",
   "c2s_composers": [],
@@ -6949,6 +6778,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 5046,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 5051,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 5060,
@@ -6992,6 +6853,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5061,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F3E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5201,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7007,6 +6884,43 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 5202,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70D1A0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_813C60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 5314,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68700"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 5315,
@@ -7055,6 +6969,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5317,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70D1A0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68700"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5318,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7071,6 +7006,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 5319,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_723040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 5503,
@@ -7102,6 +7053,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5504,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_5F5F60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5505,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7117,6 +7084,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 5506,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_722670"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 5507,
@@ -7136,6 +7119,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 5508,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_722530"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 5509,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7151,6 +7150,54 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 5510,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7223F0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 5552,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68700"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 5562,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A687F0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6006,
@@ -7193,6 +7240,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6009,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72440"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6010,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7226,6 +7289,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6011,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70D5E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6012,
@@ -7286,6 +7365,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6017,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_813C60"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6018,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7324,6 +7429,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6021,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80E3B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6022,
@@ -7378,6 +7499,48 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6025,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_818590"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6026,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80EEF0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6028,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7410,6 +7573,32 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6030,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_816B00"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6031,
@@ -7468,6 +7657,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6033,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_819BF0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6034,
@@ -7557,6 +7767,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6039,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7188B0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81B900"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6040,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7572,6 +7808,32 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6041,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F74F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81BAC0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6044,
@@ -7597,6 +7859,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6045,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70B630"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6046,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7620,6 +7898,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6047,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_819600"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6053,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7641,6 +7940,80 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6054,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_836CC0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6055,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80EB90"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6056,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6057,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6058,
@@ -7705,6 +8078,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6062,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70B860"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6063,
@@ -7812,6 +8201,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6068,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_718D10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6069,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7906,6 +8311,48 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6076,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_817690"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6077,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71A0B0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65CA0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6078,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7969,6 +8416,48 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6082,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72F90"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6084,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70BE00"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823BA0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6085,
   "direction": "C->S",
   "c2s_composers": [],
@@ -7986,6 +8475,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6087,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823BA0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6089,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8001,6 +8506,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6090,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823C00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6093,
@@ -8107,6 +8628,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6102,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70BE00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6103,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8162,6 +8699,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6110,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6113,
@@ -8279,6 +8832,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6122,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80EF80"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A71A60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6123,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8370,6 +8944,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6132,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83BDF0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6133,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8410,6 +9005,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6140,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65D30"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6141,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8443,6 +9054,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6142,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81ADD0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6143,
@@ -8480,6 +9112,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6144,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83C210"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6145,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8507,6 +9160,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6146,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83BC90"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6147,
@@ -8600,6 +9274,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6152,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70B6E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6153,
@@ -8775,6 +9465,59 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6168,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7209B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6171,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6172,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71B940"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_821FC0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6173,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8792,6 +9535,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6174,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83B980"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6175,
   "direction": "C->S",
   "c2s_composers": [],
@@ -8807,6 +9566,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6176,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83BB30"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6185,
@@ -8830,6 +9605,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6186,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81AA60"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6197,
@@ -8865,6 +9661,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6199,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_842490"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6200,
@@ -8988,6 +9800,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6220,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F7560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6221,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9005,6 +9833,64 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6222,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C560"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6301,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71D350"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6302,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71E030"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73E00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6305,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9020,6 +9906,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6306,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71D6D0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_822FB0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6307,
@@ -9061,6 +9968,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6308,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71E220"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823930"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6309,
@@ -9109,6 +10037,53 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6311,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71DB70"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823470"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65C40"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6314,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71DBD0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_8234D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6316,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9142,6 +10117,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6317,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71E280"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823990"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6330,
@@ -9191,6 +10187,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6331,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71B070"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_822640"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A66810"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6335,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9236,6 +10258,79 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6336,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71C020"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_822D80"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A665F0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6340,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71BAF0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_822160"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A665A0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6341,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71BFC0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823B40"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6343,
@@ -9285,6 +10380,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6344,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71C480"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_839F30"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A672D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6345,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9330,6 +10451,32 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6346,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71CDC0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83A6A0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A679D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6347,
@@ -9379,6 +10526,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6348,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71C250"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_839D00"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A670C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6349,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9426,6 +10599,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6350,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71CB90"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83A470"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A677C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6351,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9464,6 +10663,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6354,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F5F90"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6355,
@@ -9540,6 +10755,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6381,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A67EC0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6382,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9561,6 +10792,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6383,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68290"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6384,
@@ -9644,6 +10891,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6390,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68380"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6392,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A685E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6393,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9708,6 +10987,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6412,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70C050"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6413,
   "direction": "C->S",
   "c2s_composers": [],
@@ -9753,6 +11048,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6420,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71DE10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6421,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71DE10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6426,
@@ -11726,6 +13053,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6712,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71DE10"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823710"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6713,
   "direction": "C->S",
   "c2s_composers": [],
@@ -11828,6 +13176,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6726,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71D510"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6727,
   "direction": "C->S",
   "c2s_composers": [],
@@ -11845,6 +13209,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6728,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71D730"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823010"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6729,
   "direction": "C->S",
   "c2s_composers": [],
@@ -11860,6 +13245,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6730,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71D790"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_823070"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6731,
@@ -11937,6 +13343,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6736,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70C1D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6737,
   "direction": "C->S",
   "c2s_composers": [],
@@ -11975,6 +13397,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6740,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_720C40"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6741,
@@ -12052,6 +13490,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6753,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6756,
   "direction": "C->S",
   "c2s_composers": [],
@@ -12069,6 +13523,54 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6757,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6758,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6760,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6761,
   "direction": "C->S",
   "c2s_composers": [],
@@ -12084,6 +13586,43 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6762,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6763,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80E780"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6764,
@@ -12156,6 +13695,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6767,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_725010"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6768,
   "direction": "C->S",
   "c2s_composers": [],
@@ -12171,6 +13726,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6773,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_725140"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6774,
@@ -12270,6 +13841,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6803,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_840E80"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6804,
   "direction": "C->S",
   "c2s_composers": [],
@@ -12314,6 +13906,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6807,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_840EF0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6808,
@@ -12395,6 +14008,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6813,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F5E40"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6814,
@@ -12528,6 +14157,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6827,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 6828,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73C50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6829,
   "direction": "C->S",
   "c2s_composers": [],
@@ -12566,6 +14227,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 6835,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_8168C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 6876,
@@ -12739,6 +14421,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 6896,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_843240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 6897,
   "direction": "C->S",
   "c2s_composers": [],
@@ -12891,6 +14594,48 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 7018,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_817470"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 7025,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_817990"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 7028,
@@ -13184,6 +14929,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7077,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F7270"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7083,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13252,6 +15013,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7092,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81EAC0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7093,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13299,6 +15081,43 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7094,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81E9D0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 7095,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7096,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13320,6 +15139,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 7097,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83F3A0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 7098,
@@ -13368,8 +15208,29 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7100,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_725AF0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_843AA0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7101,
-  "direction": "C->S",
+  "direction": "C->S/S->C",
   "c2s_composers": [],
   "c2s_blob": [
    {
@@ -13392,7 +15253,18 @@
    }
   ],
   "n_blob_sends": 3,
-  "s2c_receivers": [],
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_725D10"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_843900"
+   }
+  ],
   "tx_size": null,
   "payload_model": "opaque-blob"
  },
@@ -13514,6 +15386,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7108,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_71A320"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7111,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13531,6 +15424,48 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7112,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_779C80"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_779C80"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 7201,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7112E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7202,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13546,6 +15481,32 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 7301,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_835420"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C3C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 7302,
@@ -13588,6 +15549,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 7304,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_835F40"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C3C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 7415,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13603,6 +15585,58 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 7420,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70CB90"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81AC50"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C3C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 7422,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_70CC50"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81AD10"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C490"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 7900,
@@ -13645,6 +15679,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8002,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_719430"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8003,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13660,6 +15710,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8004,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_834150"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8005,
@@ -13709,6 +15775,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8006,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_708AE0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8007,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13744,6 +15831,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8008,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81AE40"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8009,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13759,6 +15867,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8010,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_8350E0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8011,
@@ -13790,6 +15919,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8012,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_836890"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8013,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13805,6 +15950,48 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8014,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_834A90"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8017,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_835400"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8019,
@@ -13836,6 +16023,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8020,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_708170"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8023,
   "direction": "C->S",
   "c2s_composers": [],
@@ -13857,6 +16065,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8024,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_8132F0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8027,
@@ -13904,6 +16133,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8028,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_81ECC0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8029,
@@ -14051,6 +16301,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8050,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83CF10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8051,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14085,6 +16351,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8056,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F530"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8057,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14106,6 +16388,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8060,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F490"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8061,
@@ -14183,6 +16481,85 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8066,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_709670"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8070,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_68E9F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_818590"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8072,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83CFA0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A74120"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8073,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83E8D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8074,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14198,6 +16575,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8075,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83E990"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8076,
@@ -14217,6 +16610,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8077,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83EDE0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8078,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14232,6 +16641,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8079,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83F090"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8080,
@@ -14251,6 +16676,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8081,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7075E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8082,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14266,6 +16707,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8083,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_707630"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8100,
@@ -14371,6 +16828,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8212,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F6790"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8213,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14462,6 +16935,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8262,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F6660"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8263,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14479,6 +16968,59 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8280,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F67F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80EC60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8281,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F6790"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8304,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A73FE0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8305,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14494,6 +17036,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8306,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8307,
@@ -14517,6 +17075,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8309,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8310,
@@ -14551,6 +17125,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8316,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80EA90"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8317,
@@ -14621,6 +17211,54 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8362,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8363,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8365,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8366,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14636,6 +17274,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8367,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8368,
@@ -14672,6 +17326,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8370,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8371,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14695,6 +17365,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8372,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8373,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8374,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14712,6 +17414,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8375,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8376,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14727,6 +17445,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8377,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8378,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8379,
@@ -14763,6 +17513,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8381,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8384,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14778,6 +17544,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8385,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8386,
@@ -14797,6 +17579,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8387,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8388,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8389,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14812,6 +17626,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8390,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8391,
@@ -14831,6 +17661,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8392,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8393,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14846,6 +17692,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8394,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8395,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8396,
@@ -14865,6 +17743,86 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8397,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8398,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8399,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8400,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8401,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8402,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14880,6 +17838,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8403,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8404,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8406,
@@ -14899,6 +17889,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8407,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8408,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_834E10"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8409,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14914,6 +17936,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8410,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8411,
@@ -14956,6 +17994,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8413,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8414,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8415,
   "direction": "C->S",
   "c2s_composers": [],
@@ -14971,6 +18041,86 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8417,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8418,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8419,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8421,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8422,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8423,
@@ -14990,6 +18140,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8424,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8425,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15007,6 +18173,70 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8426,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8430,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8431,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8432,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8436,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15022,6 +18252,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8437,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_7230B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8438,
@@ -15057,6 +18303,43 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8450,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8496,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F5C0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8499,
@@ -15161,6 +18444,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8551,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B80"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8600,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15182,6 +18481,96 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8601,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_834B00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8610,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_834F10"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8613,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_721D10"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8614,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8615,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8616,
@@ -15259,6 +18648,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8619,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_721470"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8700,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15280,6 +18685,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8701,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F340"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "inline"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8702,
@@ -15305,6 +18731,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8703,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F370"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8710,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15326,6 +18773,43 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8711,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_80F040"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8713,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8716,
@@ -15362,6 +18846,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8725,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8726,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15377,6 +18877,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8727,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8740,
@@ -15413,6 +18929,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 8751,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_811D00"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 8760,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 8800,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15434,6 +18982,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 8801,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_6F6450"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 8802,
@@ -15557,6 +19121,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9111,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6A040"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9120,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A69E60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9130,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15572,6 +19168,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9132,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6C9E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9134,
@@ -15591,6 +19203,38 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9135,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6D4D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9136,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6D750"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9140,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15606,6 +19250,54 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9141,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6E4D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9142,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A71950"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9143,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A71550"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9146,
@@ -15625,6 +19317,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9147,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6E770"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9156,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15640,6 +19348,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9157,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68BA0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9158,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A68E50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9160,
@@ -15659,6 +19399,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9161,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A713A0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9170,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15674,6 +19430,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9171,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A695A0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9176,
@@ -15693,6 +19465,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9177,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A697B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9180,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15708,6 +19496,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9181,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9184,
@@ -15727,6 +19531,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9185,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9190,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15742,6 +19562,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9191,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9194,
@@ -15761,6 +19597,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9195,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9198,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15776,6 +19628,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9199,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9200,
@@ -15795,6 +19663,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9201,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9210,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15810,6 +19694,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9211,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9220,
@@ -15846,6 +19746,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9230,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A64E90"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9232,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15875,6 +19791,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9233,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A64710"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9234,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15890,6 +19822,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9235,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65900"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9236,
@@ -15909,6 +19857,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9237,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65600"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9238,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15924,6 +19888,102 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9239,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65220"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9240,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65470"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9242,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A64670"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9250,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A652C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9254,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A64480"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9256,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A65B60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9257,
@@ -15943,6 +20003,102 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9259,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A642D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9261,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62C20"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9263,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62DB0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9265,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62D50"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9267,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6DB20"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9269,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62B70"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9270,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15958,6 +20114,38 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9271,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63450"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9273,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63410"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9300,
@@ -15977,6 +20165,32 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9301,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_5FCCF0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_5FCCF0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9302,
   "direction": "C->S",
   "c2s_composers": [],
@@ -15994,6 +20208,112 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9303,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_5FD2F0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_5FD2F0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9310,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63EB0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9311,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A64160"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9312,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63D90"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9313,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A64010"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9314,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63F70"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9315,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16009,6 +20329,54 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9316,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63880"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9317,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63930"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9318,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A635B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9319,
@@ -16045,6 +20413,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9322,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6D930"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9323,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16060,6 +20444,102 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9326,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6DC20"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9327,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6D6C0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9330,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62EB0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9332,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63340"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9334,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62F60"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9338,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6DD90"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9340,
@@ -16079,6 +20559,86 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 9346,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A639D0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9348,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A63C70"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9350,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62A40"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9351,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A62AC0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9352,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A625E0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 9362,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16094,6 +20654,54 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 9363,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9365,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 9366,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A72240"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 9444,
@@ -16129,22 +20737,6 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
- },
- {
-  "id": 10007,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "s2c_receivers": [
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AAD6A0"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
  },
  {
   "id": 10010,
@@ -16221,16 +20813,21 @@
   "payload_model": "opaque-blob"
  },
  {
-  "id": 10030,
+  "id": 10022,
   "direction": "S->C",
   "c2s_composers": [],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [
    {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_AAD6A0"
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_721150"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83BEF0"
    }
   ],
   "tx_size": null,
@@ -16369,6 +20966,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 15010,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6FAA0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 15011,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16386,6 +20999,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 15012,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6FAA0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 15013,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16401,6 +21030,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 15014,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6EDE0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 15015,
@@ -16424,6 +21069,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 15016,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A6EBF0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 15017,
@@ -16528,6 +21189,22 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 15402,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A723B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 20000,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16593,6 +21270,32 @@
   "payload_model": "composer-fields"
  },
  {
+  "id": 32100,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_722AF0"
+   },
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83D060"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A701B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 32101,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16628,6 +21331,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 32102,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83D320"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A701B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 32103,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16655,6 +21379,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 32106,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83D520"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A701B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 32107,
@@ -16686,6 +21431,27 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 32108,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83DB10"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A723B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 32109,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16715,6 +21481,48 @@
   "payload_model": "opaque-blob"
  },
  {
+  "id": 32110,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83DC70"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A723B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
+  "id": 32112,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83E120"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A723B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
+ },
+ {
   "id": 32113,
   "direction": "C->S",
   "c2s_composers": [],
@@ -16742,6 +21550,27 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 32114,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Room",
+    "desc": "CInterfaceLayer_Room::OnReceivePacket",
+    "handler": "sub_83E6C0"
+   },
+   {
+    "disp": "TCP.VSLobby",
+    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
+    "handler": "sub_A723B0"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 32115,
@@ -16788,6 +21617,22 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
+ },
+ {
+  "id": 40000,
+  "direction": "S->C",
+  "c2s_composers": [],
+  "c2s_blob": [],
+  "n_blob_sends": 0,
+  "s2c_receivers": [
+   {
+    "disp": "TCP.Lobby",
+    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
+    "handler": "sub_AE7110"
+   }
+  ],
+  "tx_size": null,
+  "payload_model": null
  },
  {
   "id": 40001,

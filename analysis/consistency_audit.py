@@ -160,6 +160,25 @@ def main():
         ('labels', mst['case_labels']), ('arms', mst['arms'])])
     print()
 
+
+    # ---------------------------------------------------------- 7. packet_db
+    print()
+    print('7. packet_db receivers point at the real dispatch functions')
+    _db = json.load(open('analysis/packet_db.json'))
+    # slot 43 is the receive path.  Slot 40 would give 84 / 107 / 31 here -
+    # exactly the numbers this audit exists to stop from coming back.
+    for _tag, _model, _want in (
+        ('TCP.Lobby', set(lobby_ids.ALL_SET), 96),
+        ('TCP.Room', set(room_ids.ALL), 107),
+        ('TCP.VSLobby', set(vsl['active_ids']), 214),
+    ):
+        _got = {_p['id'] for _p in _db
+                if any(_r['disp'] == _tag for _r in _p['s2c_receivers'])}
+        same('%s ids == the model' % _tag,
+             [('db', len(_got)), ('model', _want)])
+        same('%s set (not just count)' % _tag, [
+            ('db_only', len(_got - _model)), ('model_only', len(_model - _got))])
+
     print('=' * 70)
     if bad:
         print('FAILED (%d disagreement(s))' % bad)

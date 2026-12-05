@@ -103,21 +103,41 @@ for m in re.finditer(r'\bsub_C6E650\(\s*(\d+)\s*,\s*(\d+)\s*,([^;{}]*)\)', src):
     dead.setdefault(ch, []).append(dict(caller='%08X' % func_at_line(line), field16=f16))
 
 # ---------------------------------------------------------------- B: receivers
+# The receive path is vfn[43] - see 17_packet_semantics.md section 17.8-1.
+# This table used to point at vtable slot 40 (0x6F1310, 0x82DBC0, 0xA91D30),
+# which is a *different* virtual method: slot 40 takes an int and sees 41/31
+# ids, slot 43 takes a u16 and sees 96/107.  Every 's2c_receiver' derived from
+# it was therefore attributed to the wrong function, which is why ids.S2C came
+# out as {1,2,3,...} - values slot 40 happens to compare against - instead of
+# real packet ids.  Slot 43 targets come from verify_slot43.py.
 DISPATCHERS = {
     'TCP.Game':           (0xA25300, 'CLogicLayer_Game::OnReceivePacket'),
     'TCP.GamePlayGround': (0x979E30, 'CLogicLayer_GamePlayGround::OnReceivePacket'),
-    'TCP.Lobby':          (0x6F1310, 'CInterfaceLayer_Lobby::OnReceivePacket'),
-    'TCP.Room':           (0x82DBC0, 'CInterfaceLayer_Room::OnReceivePacket'),
+    'TCP.Lobby':          (0x6F4690, 'CInterfaceLayer_Lobby::OnReceivePacket'),
+    'TCP.Room':           (0x80D250, 'CInterfaceLayer_Room::OnReceivePacket'),
     'TCP.ItemShop':       (0x6C9C10, 'CInterfaceLayer_ItemShop::OnReceivePacket'),
-    'TCP.VSLobby':        (0xA91D30, 'CInterfaceLayer_VSLobby::OnReceivePacket'),
+    'TCP.VSLobby':        (0xA60CD0, 'CInterfaceLayer_VSLobby::OnReceivePacket'),
     'P2P.Host':           (0xA4BE60, 'IFSP2PNetEventHandler::OnReceive'),
 }
 recv = {}
 for tag, (addr, desc) in DISPATCHERS.items():
     b = body(addr)
-    for m in re.finditer(r'\bcase (0x[0-9A-Fa-f]+|\d+)u?:', b):
-        v = int(m.group(1), 16) if m.group(1).lower().startswith('0x') else int(m.group(1))
-        tail = b[m.end():m.end()+500]
+    # Two shapes carry ids: `case N:` labels, and - only in the lobby layer -
+    # twelve `a2 == N` binary-search arms that the compiler emitted for the
+    # sparse tail (3451, 3461, 3502, 5002, ...).  Matching only case labels
+    # loses exactly those twelve, which is why TCP.Lobby came out at 84
+    # instead of 96.
+    arms = []
+    for m in re.finditer(r'\bcase\s+(0[xX][0-9A-Fa-f]+|\d+)u?\s*:', b):
+        arms.append((m.group(1), m.end()))
+    for m in re.finditer(r'a2 == (\d+)', b):
+        arms.append((m.group(1), m.end()))
+    # NB: do not name this loop variable `raw` - `raw` is the module-level
+    # dict of opaque sends built above, and shadowing it here silently turned
+    # the merge step's raw.get(pid) into a string method.
+    for tok, end in sorted(arms, key=lambda x: x[1]):
+        v = int(tok, 16) if str(tok).lower().startswith('0x') else int(tok)
+        tail = b[end:end+500]
         # the first thing the case does
         tgt = re.search(r'(sub_[A-F0-9]{6})\s*\(', tail)
         vs  = re.search(r'\+\s*(\d+)\s*\)\)\(\s*this', tail)
