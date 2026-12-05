@@ -73,6 +73,24 @@ def table_ids(im, tables, default):
     return out
 
 
+def next_function(addr, src='FreeStyleU_DEVM.exe.c'):
+    """First `//----- (XXXXXXXX)` after `addr` in the decompilation.
+
+    The function bounds used to be hand-guessed constants (0x6F6000 for lobby,
+    0x80F000 for room).  They happened to be clean, but guessing is not a
+    method: if a neighbouring function had ever compared the same immediates
+    the inline scan would have silently imported foreign ids.  Bounds now come
+    from the decompiler's own function listing.
+    """
+    import re
+    txt = open(src, encoding='utf-8', errors='replace').read()
+    best = None
+    for m in re.finditer(r'//----- \(([0-9A-F]{8})\)', txt):
+        a = int(m.group(1), 16)
+        if a > addr and (best is None or a < best):
+            best = a
+    return best
+
 def inline_ids(im, lo, hi):
     """ids from `cmp [ebp-0x10], imm` immediately followed by `je`."""
     ins = list(im.stream(lo, hi))
@@ -100,7 +118,7 @@ def main():
 
     print('=== lobby sub_6F4690 ===')
     lt = table_ids(im, LOBBY_TABLES, LOBBY_DEFAULT)
-    li = inline_ids(im, 0x6F4690, 0x6F6000)
+    li = inline_ids(im, 0x6F4690, next_function(0x6F4690))
     check('48 ids come from jump tables', len(lt) == 48, str(len(lt)))
     check('48 ids come from inline je', len(li) == 48, str(len(li)))
     check('the two sets are disjoint', not (set(lt) & set(li)),
@@ -111,7 +129,7 @@ def main():
     print()
     print('=== room sub_80D250 ===')
     rt = table_ids(im, ROOM_TABLES, ROOM_DEFAULT)
-    ri = inline_ids(im, 0x80D250, 0x80F000)
+    ri = inline_ids(im, 0x80D250, next_function(0x80D250))
     check('74 ids come from jump tables', len(rt) == 74, str(len(rt)))
     check('33 ids come from inline je', len(ri) == 33, str(len(ri)))
     check('the two sets are disjoint', not (set(rt) & set(ri)),

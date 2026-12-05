@@ -278,6 +278,25 @@ void CInterfaceLayer_X::sub_XXXXXXXX(int this, __int16 id, void *buf, __int16 le
 
 ---
 
+## 17.4b 傳輸層常數一覽（重寫時直接照抄）
+
+| 名稱 | 值 | 說明 |
+|---|---|---|
+| `TCP_CONNECT` | **10** | 客戶端連上即送，`len=0` |
+| `KEY_EXCHANGE` | **11** | 伺服器送 16 bytes；客戶端回 #12 |
+| `KEY_CONFIRM` | **12** | 客戶端送，`len=0` |
+| `CHANNEL_GAME` | **32118**（`0x7D76`） | 遊戲資料通道 |
+| `MAX_FRAME` | `0x8000` | 環形緩衝上限（`sub_C71FA0` 的 `0x8000 - v3`） |
+| `MAX_GAME_PACKET` | `0x4000` | 5-byte 標頭的長度上限 |
+| 心跳 id | **20000** | 20 秒一次，`len=0`，`sub_5E77E0` 就地處理 |
+| #11 payload 下限 | **16** | `ProcessCoderPacket` 檢查 `usPacketLen < 16` 就拒絕 |
+| skey ^ 常數 | `0x4538A4F9` | 寫在 payload+3 |
+| ckey ^ 常數 | `0x177F4ED2` | 寫在 payload+7 |
+
+> ⚠ `CHANNEL_GAME = 32118` 不是打錯。`13` 是介面編號附近的值，看起來
+> 合理；真值是 `0x7D76`。弄錯會讓**每個 framed 封包都無法解析**，而其他
+> 測試照樣全綠（本專案真的發生過）。
+
 ## 17.5 三層 id 空間的正式定義
 
 | 名稱 | 定義 | 數量 | 用途 |

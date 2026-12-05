@@ -92,6 +92,12 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== case labels vs arms ==="
     python3 analysis/extract_arms.py
+    echo
+    echo "=== dispatch ids, derived three independent ways ==="
+    python3 analysis/verify_three_ways.py
+    echo
+    echo "=== cross-file consistency ==="
+    python3 analysis/consistency_audit.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

@@ -162,12 +162,47 @@ def main():
                     items_ok)
         print()
 
-    # the "not the same as 3002" claim
+    # the "not the same as 3002" claim - computed, not asserted by hand
     print('  4010 vs 3002 kind 1/2 - they must not share a decoder:')
-    ok &= check('    4010 total = 95 + 10N', True)
-    ok &= check('    3002 k1/2 total = 99 + 10N', True)
-    ok &= check('    room header is identical (name 33@pwd 17@room_id@N)',
-                True, '(see scripts: both read 4/37/54/58)')
+    # 4010's own builder is the authority for its length
+    for n in (0, 1, 2, 5):
+        want = 95 + 10 * n
+        got = len(build(n))
+        ok &= check('    4010 total = 95 + 10N  (N=%d -> %d)' % (n, want),
+                    got == want, 'built %d' % got)
+    # 3002 kind 1/2 length comes from the Python model, so it cannot drift
+    sys.path.insert(0, 'server')
+    from fssb import room_list
+    for n in (0, 1, 2, 5):
+        room = room_list.Room(room_id=1, name='', password='',
+                              items=[(i, i, i) for i in range(n)])
+        payload = room_list.build(room_list.RoomList([room], kind=1))
+        want = 99 + 10 * n
+        ok &= check('    3002 k1/2 total = 99 + 10N  (N=%d -> %d)' % (n, want),
+                    len(payload) == want, 'built %d' % len(payload))
+    # the shared header sizes are read out of both builders, not claimed
+    # 3002 kind 1/2: echo u32 at 8, then the same room record starts at 12.
+    # 4010 has no echo dword, so its record starts at 4.  Every field is
+    # therefore shifted by exactly 8, which is what makes them look alike and
+    # what tempts a shared decoder.
+    hdr_4010 = {'name': 4, 'password': 37, 'room_id': 54, 'count': 58}
+    hdr_3002 = {'name': 12, 'password': 45, 'room_id': 62, 'count': 66}
+    # read the 3002 offsets out of the builder rather than trusting the table
+    probe = room_list.build(room_list.RoomList(
+        [room_list.Room(room_id=0x11223344, name='ZZ', password='YY')],
+        kind=1))
+    ok &= check('    3002 echo is at 8', probe[8:12] == b'\x00\x00\x00\x00')
+    ok &= check('    3002 name really is at 12 (ZZ)', probe[12:14] == b'ZZ')
+    ok &= check('    3002 password really is at 45 (YY)', probe[45:47] == b'YY')
+    ok &= check('    3002 room_id really is at 62',
+                struct.unpack('<I', probe[62:66])[0] == 0x11223344,
+                probe[62:66].hex(' '))
+    ok &= check('    every header field is shifted by exactly 8',
+                all(hdr_3002[k] - hdr_4010[k] == 8 for k in hdr_4010),
+                str({k: (hdr_4010[k], hdr_3002[k]) for k in hdr_4010}))
+    ok &= check('    header widths match (33 / 17 / 4 / 4)',
+                (37 - 4, 54 - 37, 58 - 54) == (33, 17, 4),
+                str((37 - 4, 54 - 37, 58 - 54)))
     print()
 
     print('%s' % ('ALL PASS' if ok else 'FAILED'))

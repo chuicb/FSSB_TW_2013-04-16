@@ -66,7 +66,7 @@
 | 層 | 函式 | id 數 | 說明 |
 |---|---|---|---|
 | **基類** | `CInterfaceLayer::sub_5EB290` | **22** | 19 自己處理 ＋ **3** 轉給介面 76（5002/8066/10022） |
-| 大廳 | `sub_6F4690` | **96** | `CInterfaceLayer_Lobby`（vtable `0x1093730`） |
+| 大廳 | `sub_6F4690` | **96** | `CInterfaceLayer_Lobby`（vtable `0x1093684`，`[43]` = `0x1093730` → `sub_6F4690`） |
 | **房間** | **`sub_80D250`** | **107** | `CInterfaceLayer_Room` 虛方法 |
 | 大廳（舊） | `sub_5ECE70` | ? | 另一條路徑，未解 |
 | **錦標賽** | **`sub_8A9510`** | **30** | 介面 76 的虛方法（vtable +0xAC），已解 → §5c |
@@ -789,7 +789,7 @@ arm，而是基類這一層的 vtable 轉呼叫** —— `VT[n]` 是
 
 | 層 | 派發函式 | id 數 | 物件 |
 |---|---|---|---|
-| **大廳層** | `sub_6F4690` | **96** | `CInterfaceLayer_Lobby`（vtable `0x1093730`） |
+| **大廳層** | `sub_6F4690` | **96** | `CInterfaceLayer_Lobby`（vtable `0x1093684`，`[43]` = `0x1093730` → `sub_6F4690`） |
 | **房間層** | `sub_80D250` | **107** | `CInterfaceLayer_Room`（vtable 槽） |
 
 `sub_80D250` 是 `CInterfaceLayer_Room` 的虛方法，按 `a2`（封包 id）分派。
