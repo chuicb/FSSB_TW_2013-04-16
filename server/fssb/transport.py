@@ -14,7 +14,7 @@ import asyncio
 import logging
 import struct
 
-from . import ids
+from . import codec, ids, schemas
 from .coder import BareCoder, ServerCoder
 from .packet import build_game_packet, parse_game_packet
 
@@ -107,6 +107,7 @@ class Connection(object):
         self.peer = writer.get_extra_info('peername')
         self.handlers = handlers or {}
         self.game_id = None
+        self.player_name = 'Player'
         self.stats = {'frames_in': 0, 'frames_out': 0, 'packets_in': 0,
                       'packets_out': 0, 'unknown': 0}
 
@@ -120,6 +121,14 @@ class Connection(object):
         pkt = build_game_packet(pid, payload)
         self._write(ids.CHANNEL_GAME, pkt)
         self.stats['packets_out'] += 1
+
+    def send_fields(self, pid, values, variant='plain'):
+        """Send a packet whose payload is built from the schema table.
+
+        Raises SchemaError when the id has no usable schema, so a typo cannot
+        silently emit an empty packet.
+        """
+        self.send_packet(pid, codec.encode(pid, values, variant))
 
     # --------------------------------------------------------------- handshake
     def _on_connect_request(self, body):
@@ -153,8 +162,15 @@ class Connection(object):
         handler = self.handlers.get(pkt.id)
         if handler is None:
             self.stats['unknown'] += 1
-            log.debug('%s: unhandled packet id=%d (%d bytes)',
-                      self.peer, pkt.id, len(pkt.payload))
+            # we do not act on it, but validate when a schema exists: a size
+            # mismatch means our table is wrong, which is worth knowing early
+            if pkt.id in schemas.INCOMING:
+                if not codec.decode_ok(pkt.id, pkt.payload, incoming=True):
+                    log.debug('%s: id=%d payload does not match schema (%d bytes)',
+                              self.peer, pkt.id, len(pkt.payload))
+            else:
+                log.debug('%s: unhandled packet id=%d (%d bytes)',
+                          self.peer, pkt.id, len(pkt.payload))
             return
         handler(self, pkt)
 

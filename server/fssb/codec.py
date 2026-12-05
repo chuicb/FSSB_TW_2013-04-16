@@ -137,6 +137,21 @@ def fixed_size(pid, variant='plain'):
     return sum(SIZE[t] for t in sc)
 
 
+def decode_ok(pid, payload, incoming=False):
+    """True when `payload` matches the known schema for that direction.
+
+    Returns None when the layout contains a variable-length field (we cannot
+    judge a size then).
+    """
+    spec = (schemas.INCOMING if incoming else schemas.OUTGOING).get(pid)
+    if spec is None:
+        return False
+    sc = spec['script']
+    if any(t in ('bytes', 'nbytes') for t in sc):
+        return None
+    return len(payload) == sum(SIZE[t] for t in sc)
+
+
 def fits(pid, payload):
     """True when `payload` parses cleanly against the known schema."""
     try:

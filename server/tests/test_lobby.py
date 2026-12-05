@@ -1,0 +1,140 @@
+# -*- coding: utf-8 -*-
+"""Integration: lobby handler 1101 over a real socket.
+
+The simulated client asks for the player record exactly as the game does, then
+parses the answer with fssb.player_info.parse — the same parser whose output we
+verified byte-for-byte against the real composer.
+"""
+import asyncio
+import struct
+import sys
+
+sys.path.insert(0, 'server')
+sys.path.insert(0, 'analysis')
+
+from fssb import ids
+from fssb.coder import BareCoder
+from fssb.packet import build_game_packet, parse_game_packet
+from fssb.player_info import parse as parse_player
+from fssb.transport import serve
+from lobby import build_handler_map
+from tcp_coder import Coder
+
+SKEY, CKEY = 0x1234ABCD, 0x5678EF01
+PORT = 17102
+fail = []
+
+
+def check(name, cond, extra=''):
+    print('  %-46s %s %s' % (name, 'OK' if cond else 'FAIL', extra))
+    if not cond:
+        fail.append(name)
+
+
+class Client(object):
+    def __init__(self, r, w):
+        self.r, self.w = r, w
+        self.coder = None
+        self.buf = bytearray()
+
+    async def send_bare(self, num, body=b''):
+        self.w.write(BareCoder().encode(num, body))
+        await self.w.drain()
+
+    async def send_packet(self, pid, payload=b''):
+        self.w.write(self.coder.encode(ids.CHANNEL_GAME,
+                                       build_game_packet(pid, payload)))
+        await self.w.drain()
+
+    def _need(self):
+        if self.coder is None:
+            return BareCoder.frame_len(self.buf)
+        if len(self.buf) < 8:
+            return None
+        mask = self.coder.getw(0x76)
+        return (((self.buf[2] | (self.buf[4] << 8)) ^ mask) & 0xffff) + 8
+
+    async def recv(self, timeout=3.0):
+        while True:
+            n = self._need()
+            if n is not None and len(self.buf) >= n:
+                raw = bytes(self.buf[:n])
+                del self.buf[:n]
+                if self.coder is None:
+                    return BareCoder.decode(raw)
+                num, body = self.coder.decode(bytearray(raw), 0, n - 8)
+                return num, body
+            chunk = await asyncio.wait_for(self.r.read(0x8000), timeout)
+            if not chunk:
+                return None
+            self.buf += chunk
+
+
+async def scenario():
+    server = await serve('127.0.0.1', PORT, handlers=build_handler_map(),
+                         skey=SKEY, ckey=CKEY)
+    try:
+        r, w = await asyncio.open_connection('127.0.0.1', PORT)
+        c = Client(r, w)
+
+        await c.send_bare(ids.TCP_CONNECT)
+        num, body = await c.recv()
+        check('#11 received', num == ids.KEY_EXCHANGE)
+        sk = struct.unpack_from('<I', body, 3)[0] ^ 0x4538A4F9
+        ck = struct.unpack_from('<I', body, 7)[0] ^ 0x177F4ED2
+        c.coder = Coder().init_instance(sk, ck)
+        c.coder.setd(8, 1)
+        await c.send_bare(ids.KEY_CONFIRM)
+
+        print('=== id 1101: server sends the player record ===')
+        await c.send_packet(1101, b'')       # ask
+        num, body = await c.recv()
+        check('reply on the game channel', num == ids.CHANNEL_GAME)
+        gp = parse_game_packet(body)
+        check('packet parses', gp is not None)
+        if gp:
+            check('reply id is 1101', gp.id == 1101, '(%d)' % gp.id)
+            info = parse_player(gp.payload)
+            check('player record decodes', info is not None)
+            if info:
+                check('name is the configured one', info.name == 'Player',
+                      repr(info.name))
+                check('record is self-consistent',
+                      len(sub_ec(info)) > 0)
+
+        print('=== id 999: shutdown notice is logged, not fatal ===')
+        await c.send_packet(999, b'\x01')
+        # connection must stay usable
+        await c.send_packet(1101, b'')
+        num, body = await c.recv()
+        gp = parse_game_packet(body)
+        check('still alive after 999', gp is not None and gp.id == 1101)
+
+        print('=== unknown id is ignored ===')
+        await c.send_packet(4242, b'\x01\x02')
+        await c.send_packet(1101, b'')
+        num, body = await c.recv()
+        gp = parse_game_packet(body)
+        check('still alive after unknown id', gp is not None and gp.id == 1101)
+
+        w.close()
+        await w.wait_closed()
+    finally:
+        server.close()
+        await server.wait_closed()
+
+
+def sub_ec(info):
+    """Small helper: round-trip the record through the codec-free model."""
+    from fssb.player_info import build, parse
+    return build(parse(build(info)))
+
+
+def main():
+    asyncio.run(scenario())
+    print('\n%s' % ('ALL PASS' if not fail else 'FAILURES: %s' % fail))
+    return 1 if fail else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

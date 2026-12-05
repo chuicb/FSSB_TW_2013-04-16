@@ -8,6 +8,9 @@ echo
 echo "=== socket ==="
 python3 server/tests/test_socket.py
 echo
+echo "=== lobby handlers ==="
+python3 server/tests/test_lobby.py
+echo
 echo "=== codec / schemas ==="
 python3 server/tests/test_codec.py
 echo

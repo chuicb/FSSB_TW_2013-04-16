@@ -15,7 +15,8 @@ sys.path.insert(0, 'server')
 sys.path.insert(0, 'analysis')
 
 from fssb import schemas
-from fssb.codec import encode, decode, fixed_size, script, SchemaError
+from fssb.codec import (encode, decode, fixed_size, script, SchemaError,
+                        decode_ok)
 from fssb.player_info import PlayerInfo, build as model_build
 
 fail = []
@@ -91,6 +92,25 @@ def test_string_convention():
     check('payload carries the NUL', raw[8:11] == b'AB\0', raw[8:11])
 
 
+def test_incoming_fixed_width():
+    """The 76 client->server ids with a fixed layout must size-check too."""
+    print('=== incoming (client->server) fixed-width ids ===')
+    n = ok = 0
+    for pid, spec in sorted(schemas.INCOMING.items()):
+        sc = spec['script']
+        if not sc or any(t in ('bytes', 'nbytes') for t in sc):
+            continue
+        n += 1
+        raw = b''
+        for t in sc:
+            raw += {'u8': b'\x01', 'i8': b'\x01', 'u16': b'\x01\x00',
+                    'u32': b'\x01\x00\x00\x00',
+                    'f32': struct.pack('<f', 1.5)}[t]
+        if decode_ok(pid, raw, incoming=True):
+            ok += 1
+    check('%d/%d incoming ids size-check' % (ok, n), n > 0 and ok == n)
+
+
 def test_errors():
     print('=== bad input raises rather than silently truncating ===')
     try:
@@ -111,6 +131,7 @@ def main():
     test_fixed_width_bytes_are_tight()
     test_player_info_1101()
     test_string_convention()
+    test_incoming_fixed_width()
     test_errors()
     print('\n%s' % ('ALL PASS' if not fail else 'FAILURES: %s' % fail))
     return 1 if fail else 0
