@@ -220,40 +220,72 @@ UI 元素（**[A]** `sub_7AE380`）：
 
 ---
 
-## 7. 小遊戲（MiniGame，9230–9360）
+## 7. 小遊戲（MiniGame，9230–9362）★ 已還原
 
-`CInterfaceLayer_VSLobbyMiniGame` + `CLogicLayer_VSLobby`。
+`CInterfaceLayer_VSLobbyMiniGame`（UI 常常是 child 65）+ `CLogicLayer_VSLobby`。
+完整欄位表與長度在 `04-s2c-packets.md` §17。
 
-**[A] 知名字串**：
+### 7.1 玩法
+
+**[A]** 由程式內字串確定，這是**「鬼抓人 + 機智問答」**的多回合小遊戲：
+
 ```text
-call_endgame        minigame end        ChangeState: %d
-StageInfo:iMyMiniGameState %d iCurUserNum %d
-Touch: %s, Caught: %s
-Runaway_Result: %d
-RoundDetailState: %d
-Answer O / Answer X
-QuestionResult iResult:%d iResultType:%d
-CaughtCount total:%d, now:%d
-T_MSG_VL_MINIGAME_REWORD_*
+StageInfo:iMyMiniGameState %d iCurUserNum %d     ← 9259
+ChangeState: %d                                   ← 9250
+RoundDetailState: %d                              ← 9310
+Touch: %s, Caught: %s                             ← 9263
+Runaway_Result: %d                                ← 9269
+CaughtCount total : %d, now : %d                  ← 9334
+QuestionResult  iResult : %d  iResultType: %d     ← 9313
+Answer O / Answer X                               ← 9312
+T_MSG_VL_MINIGAME_002 / 004–018 / 054
+T_MSG_VL_MINIGAME_REWORD_01–04
 ```
 
-→ 這是一個**「鬼抓人 + 問答」**的迷你遊戲集合：
+### 7.2 狀態機（**[A]** 由 `sub_A74C80()` 單例的寫入點反推）
 
-| 階段 | opcode（S2C） |
-|---|---|
-| 開始 | 9242（`T_MSG_VL_MINIGAME_002`） |
-| 狀態切換 | 9250 |
-| 階段資訊 | 9259 |
-| 碰到/抓到 | 9263 |
-| 逃跑結果 | 9269 |
-| 回合細節 | 9310 |
-| 問答 / 結果 | 9312 / 9313 |
-| 捕捉計數 | 9334 |
-| 結束 | 9254 |
-| 獎勵 | 9346 / 9348 / 9352 |
+`sub_A74C80()+4` = **目前 gameID**、`+8` = **目前 stage**。
 
-C2S：**9232**（`CInterfaceLayer_VSLobbyMiniGame::sub_913250`）、**9315**、
-**9257**（`CLogicLayer_VSLobby::sub_A5E4E0` 每 frame 呼叫）。
+```text
+9256 (S2C，0 B)   客戶端 this+100 = 1
+   ↓ 下一 frame
+9257 (C2S，0 B)   「我準備好了」，送完自動清零
+   ↓
+9230 (S2C，6 B)   設定 gameID = u32@0，sub_ADFC40(gameID-1)
+9259 (S2C，12 B)  StageInfo: state@0, ?@4, iCurUserNum@8
+9261 (S2C)        名單 count × {u32,u32,u32,char[15]}
+9250 (S2C，4 B)   ChangeState
+   ↓
+9310 (S2C，4 B)   RoundDetailState → 寫 A74D10()+24
+9312 (S2C，1 B)   出題：0 = Answer X，1 = Answer O
+9313 (S2C，8 B)   QuestionResult: iResult@0, iResultType@4
+9334 (S2C，8 B)   CaughtCount: total@0, now@4
+9263 (S2C，34 B)  Touch/Caught: 兩個 char[15] + u32
+   ↓
+9346 (S2C，8 B)   獎勵：類型@0（1/2/4），數量@4
+9348 (S2C，4 B)   REWORD_04
+9254 (S2C，4 B)   0 = 清畫面、1 = 結束訊息、2 = 另一訊息
+```
+
+### 7.3 伺服器實作最小集
+
+只要實作 **9230 → 9259 → 9261 → 9250 → 9310 → 9312 → 9313 → 9334 → 9346 → 9254**
+這 10 個，客戶端就能完整跑完一輪。其餘 29 個是 UI 細節 / 除錯同步。
+
+### 7.4 C2S（**[A]**）
+
+| opcode | 長度 | 觸發 |
+|---|---:|---|
+| **9232** | 0 | 按「參加大廳迷你遊戲」（`button_minigame_join`） |
+| **9315** | 0 | 按「放棄」（`button_giveup`） |
+| **9257** | 0 | 每 frame、`this+100` 為 1 時送一次（＝準備完成） |
+| 9234 / 9270 | 4 | `u32` |
+| 9340 | 4 | `float`（秒 × 1000） |
+| 9300 | 4 | 玩家 id |
+| 9236 / 9238 / 9320 / 9323 / 9362 | 0 | — |
+
+> ⚠️ 這些 opcode **一對多**：`sub_C6E600` 的呼叫點在 `c2s_owner.json` 裡沒有類別歸屬，
+> `9232` 更同時出現在 `sub_913250`（舊 UI）與 `AE5940`/`AE59F0`（VSLobby）三個地方。
 
 ---
 

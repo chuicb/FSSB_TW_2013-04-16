@@ -33,7 +33,7 @@
 | 大廳 9111 / 9132 / 6009 / 6007 / 6140 | ✅ `[A]` 全欄位 |
 | 大廳 6082（進頻道） | ✅ `[A]` **零 payload**，觸發客戶端自行 TCP 重連 |
 | 大廳好友 7 個（6039/6331/6336/6344/6346/6348/6350） | ✅ `[A]` 全欄位 + 容器語意（`04` §6） |
-| 迷你遊戲 | 🟡 `[?]` 多數只知長度 |
+| 迷你遊戲 39 個（9230–9362） | ✅ `[A]` 全部長度 + 欄位（`04` §17） |
 
 ---
 
@@ -51,7 +51,7 @@
 | [`08-objects.md`](08-objects.md) | 關鍵 C++ 物件記憶體佈局（CInterfaceLayer、CLogicLayer、CTCPClient…） |
 | [`09-server-design.md`](09-server-design.md) | TypeScript+Bun+SQLite 伺服器架構對應 |
 | [`10-lobby-s2c.md`](10-lobby-s2c.md) | **大廳 S2C**：`sub_A60CD0` 88 個自有 opcode 的欄位表 |
-| [`12-open-questions.md`](12-open-questions.md) | **未解問題清單**（Q1–Q10；Q1/Q2/Q4/Q5/Q9/Q10 已結案） |
+| [`12-open-questions.md`](12-open-questions.md) | **未解問題清單**（Q1–Q10；Q1/Q2/Q4/Q5/Q7/Q9/Q10 已結案） |
 | [`appendix-a-addresses.md`](appendix-a-addresses.md) | 函式位址 ↔ 語意對照表（逆向索引用） |
 | [`appendix-b-opcode-handlers.md`](appendix-b-opcode-handlers.md) | `sub_A60CD0` 的 88 個自有 handler 全表（機器產出）+ 129 個轉發群組 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 文件修訂記錄（**先讀這個**，特別是 2026-12 的加密修正） |
@@ -73,6 +73,7 @@
 | `tools/lobby_fields.py` | **已作廢**（產出 0 欄位，勿再執行） |
 | `tools/s2c_survey.py` | 統計每個 S2C handler 的「消費方式」（decomposer / 指標 / 轉發）→ `s2c_survey.json` |
 | `tools/walker.py` | 重放 `Src = a2; … Src += N` 走訪，還原大廳 S2C 欄位位移 → `walker.json` |
+| `tools/mg_fields.py` | 讀 `call 0xFE0CC4` 的 `push $size`/`add $N` ，還原迷你遊戲欄位位移（walker 在此群失效） |
 | `tools/clientoption.py` | 抽出 **119 個 `CLIENTOPTION` 鍵 ↔ 全域位址**，並證明 `11B6A68` 恆為 0 → `clientoption.json` |
 | `tools/decls.json` | 59,141 筆「位址 → 函式簽章 + PyClassInformer 註解」索引 |
 | `tools/c2s_owner.json` | 410 個 C2S opcode → 發送它的 C++ 類別（系統歸屬證據） |
