@@ -210,3 +210,60 @@ PATH="$PWD/.venv/bin:$PATH" ./server/run_tests.sh
 
 **教訓寫進流程**：帳本裡每個 ✅ A 都必須指得出一個會跑的腳本，
 否則就是 B。這一條應該在 TS 重寫前對全帳本再掃一次。
+
+---
+
+## 第三輪追加之二：A 級憑證總盤點
+
+把帳本裡每一個 `✅ A` 對回它背書的腳本，逐支實跑。結果分三類：
+
+### 真的過（12 支）
+
+`verify_coder`、`verify_handshake`、`verify_6077`、`verify_6011`、
+`verify_room_packets`、`verify_4010`、`verify_tournament`、`verify_3450`、
+`verify_direction`、`verify_3002`、`verify_3002_rooms`、`verify_4002`。
+
+### 誤報（1 支）
+
+`verify_handshake` 用 `N OK / M FAIL` 結尾而非 `ALL PASS`，粗看像失敗。
+實際 5 OK / 0 FAIL。**斷言格式不統一會製造假失敗**，已記下。
+
+### 孤兒腳本（1 支，已刪）
+
+`verify_raw8.py` 一跑就 `KeyError: 'buf'`——它 hook `0xC78BA0` 等
+`sub_C72940` 呼叫，但那條路徑根本沒被走到。而且它從頭到尾只用 `print`，
+沒有 `assert`、沒有 `ALL PASS`，**本來就不是驗證腳本，是一次性探索殘留**。
+
+它不背書任何帳本聲明（§1.1 裸框靠的是 `test_socket.py` /
+`test_vs_real_client.py`），但留在 repo 裡會讓人以為它有。已刪除。
+
+### 沒有獨立腳本、但等級仍是 A 的條目
+
+以下幾條的 A 級來自 `test_socket.py` / `test_vs_real_client.py`（真實互通），
+不是單一 `verify_*.py`：
+
+- §1.1 裸框 / 加密框
+- §1.2 握手 #10 / #11 / #12
+- §3.2 kind 3 / kind 4 / 尾端行為
+
+這幾條**可以接受**，因為「與真實客戶端互通」比單向 unicorn 斷言更強。
+但帳本裡沒寫清楚憑證是哪一支，補記如下表。
+
+| 帳本條目 | 憑證 |
+|---|---|
+| §1.1 裸框 / 加密框 | `server/tests/test_socket.py`、`test_vs_real_client.py` |
+| §1.2 #10 / #11 / #12 | 同上 |
+| §3.2 kind 0 | `verify_3002.py` |
+| §3.2 kind 1/2 | `verify_3002_rooms.py` |
+| §3.2 kind 3 / 4 / 尾端 | `test_lobby.py` 的 3002 段 + `test_socket.py` |
+| §3.4 3450 / 3451 / 3461 | `verify_3450.py`、`verify_room_packets.py` |
+| §3.5 6011 | `verify_6011.py` |
+| §3.5 6077 | `verify_6077.py` |
+| §3.5b 4010 | `verify_4010.py` |
+| §3.6 3006 / 3008 / 3012 | `verify_room_packets.py` |
+| §5c 錦標賽 30 | `verify_tournament.py` |
+| §5d0 4002 / 8008 | `verify_4002.py` |
+| §3.9 方向性 | `verify_direction.py` |
+
+**原則**：A 級的定義要收緊為「有一支會跑、會 exit 非 0 的腳本，或與真實
+客戶端互通」。只有 `print` 的探索腳本不算。
