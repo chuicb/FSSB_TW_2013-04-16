@@ -270,15 +270,16 @@ def test_room_list():
     room = R.Room(room_id=7, name='RoomA', password='pw',
                   items=[(1, 2, 3), (4, 5, 6)])
     raw2 = R.build(R.RoomList([room]))
-    check('room payload is 95 + 10n',
+    check('room payload is 99 + 10n',
           len(raw2) == R.ROOM_FIXED + 2 * R.ROOM_ENTRY_SIZE, str(len(raw2)))
-    check('room id at offset 8', _s.unpack_from('<I', raw2, 8)[0] == 7)
+    # offsets verified against the real parser by analysis/verify_3002_rooms.py
+    check('echo dword at offset 8', _s.unpack_from('<I', raw2, 8)[0] == 0)
     check('room name at offset 12, 33 bytes',
           raw2[12:45] == b'RoomA'.ljust(33, b'\0'))
     check('password at offset 45, 17 bytes',
           raw2[45:62] == b'pw'.ljust(17, b'\0'))
-    check('item count follows the password',
-          _s.unpack_from('<I', raw2, 62)[0] == 2)
+    check('room id at offset 62', _s.unpack_from('<I', raw2, 62)[0] == 7)
+    check('item count at offset 66', _s.unpack_from('<I', raw2, 66)[0] == 2)
     back = R.parse(raw2)
     check('room round-trips', back is not None and back.rooms[0] == room,
           repr(back))

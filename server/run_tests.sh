@@ -47,6 +47,12 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 3450 acknowledgement vs real machine code ==="
     python3 analysis/verify_3450.py
+    echo
+    echo "=== packet direction ==="
+    python3 analysis/verify_direction.py
+    echo
+    echo "=== 3002 kind-1/2 room fields vs real machine code ==="
+    python3 analysis/verify_3002_rooms.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

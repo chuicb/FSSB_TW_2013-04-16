@@ -170,3 +170,43 @@ PATH="$PWD/.venv/bin:$PATH" ./server/run_tests.sh
 ```
 
 **沒裝依賴時後 10 節會被跳過但腳本仍 exit 0** —— 這是最容易自欺的地方。
+
+---
+
+## 第三輪追加：3002 kind 1/2 的假 A 級
+
+**這輪最有價值的發現不是新封包，是一個假的 A 級。**
+
+帳本 §3.2 一直寫著「kind 1/2 — 房間 ✅ A（6 組全驗，游標消耗精確等於長度）」。
+本輪要求「每條都回證據源覆核」，去翻對應腳本才發現：
+
+> **`verify_3002.py` 只測 kind 0。** kind 1/2 從頭到尾沒有任何腳本佐證。
+
+那個「6 組全驗」沒有可執行的來源。補寫 `analysis/verify_3002_rooms.py`
+把 builder 產生的 payload 餵進真正的 `sub_709E00`、再從 frame 讀回 `v109`，
+立刻暴露兩個 bug：
+
+| 位置 | 原本 | 機器碼實際 |
+|---|---|---|
+| `build_room` 的 `room_id` | offset 8 | **62** |
+| `ROOM_FIXED` | 95 | **99** |
+
+`build_room` 與 `parse_room` **互相自洽**，所以 round-trip 測試永遠會過，
+而 wire 佈局整個是錯的。這是最難靠自測發現的一類 bug。
+
+### 順帶學到的兩件事
+
+1. **`lea` 目標 ≠ wire 順序。** `lea` 給的是結構體欄位位移
+   （`field_42` 在 v109+168、`field_39` 在 +156），但 wire 上它們排在
+   78/82。判定 wire 順序只能看 `push size → push dst → call memcpy` 的序列。
+2. **結構體有對齊空隙。** `password` 是 17 bytes，但 `room_id` 在
+   v109+56 而非 +54——差 2 bytes padding。用「前一個欄位 + 長度」推算
+   會累積誤差。
+
+### 現況
+
+`analysis/verify_3002_rooms.py` 逐一比對 14 個欄位並斷言游標停在
+`payload + 99 + 10n`，**ALL PASS**；`run_tests.sh` 17 節全綠。
+
+**教訓寫進流程**：帳本裡每個 ✅ A 都必須指得出一個會跑的腳本，
+否則就是 B。這一條應該在 TS 重寫前對全帳本再掃一次。

@@ -85,7 +85,7 @@ NO_PAGING_VIEW = (2, 6, 10)
 HEADER_SIZE = 8
 NAME_LEN = 33
 PASSWORD_LEN = 17
-ROOM_FIXED = 95          # header + room_id + name + password + the fixed dwords
+ROOM_FIXED = 99          # mode(4) + kind(4) + the 91-byte block
 DELETE_SIZE = 12         # header + room_id
 ROOM_ENTRY_SIZE = 10     # u32 + u16 + u32
 
@@ -240,20 +240,52 @@ def parse_channel(payload):
 
 # ------------------------------------------------------------------- rooms
 def build_room(room, kind=1):
-    """Build a single-room payload (kind 1 or 2)."""
-    out = bytearray(struct.pack('<II', 0, kind))
-    out += struct.pack('<I', room.room_id)
-    out += _enc(room.name, NAME_LEN)
-    out += _enc(room.password, PASSWORD_LEN)
+    """Build a single-room payload (kind 1 or 2).
+
+    The parser at 0x70A055..0x70A28E fills v109, which lives at payload
+    offset 8 (right after the mode/kind selectors).  So an index in the ledger
+    table becomes an absolute wire offset by adding 8:
+
+        8   4   echo dword (v109[0])        ledger 0
+       12  33   name                       ledger 4
+       45  17   password                   ledger 37
+       62   4   room_id                    ledger 54
+       66   4   n                          ledger 58
+       70   4   field_16                   ledger 62
+       78   4   field_17
+       82   4   field_42
+       86   1   field_39 (low byte only)
+       87   4   field_40
+       91   4   field_41
+       95   4   field_19
+       99   2   field_18 lo
+      101   2   field_18 hi
+      103  10n  items, u32 / u16 / u32
+
+    Total 8 + 91 + 10n = 99 + 10n.
+
+    Two things were previously wrong here: room_id was written at offset 8
+    (before the name, which is where the echo dword belongs), and the fixed
+    size was 95 instead of 99.  The builder and parser agreed with each
+    other, so a round-trip test passed while the wire layout was wrong.
+    """
+    out = bytearray(struct.pack('<II', 0, kind))      # mode, kind
+    out += struct.pack('<I', 0)                       # 8  echo dword, v109[0]
+    out += _enc(room.name, NAME_LEN)                  # 12
+    out += _enc(room.password, PASSWORD_LEN)          # 45
+    out += struct.pack('<I', room.room_id)            # 62
     ex = room.extra
-    out += struct.pack('<IIII', ex.get('field_15', len(room.items)),
-                       ex.get('field_16', 0), ex.get('field_17', 0),
-                       ex.get('field_42', 0))
-    out += struct.pack('<B', ex.get('field_39', 0))
-    out += struct.pack('<III', ex.get('field_40', 0), ex.get('field_41', 0),
-                       ex.get('field_19', 0))
-    out += struct.pack('<HH', ex.get('field_18_lo', 0), ex.get('field_18_hi', 0))
-    for a, b, c in room.items:
+    out += struct.pack('<I', ex.get('field_15', len(room.items)))   # 66, n
+    out += struct.pack('<III', ex.get('field_16', 0),               # 70
+                       ex.get('field_17', 0),                       # 74
+                       ex.get('field_42', 0))                       # 78
+    out += struct.pack('<B', ex.get('field_39', 0) & 0xFF)          # 82
+    out += struct.pack('<III', ex.get('field_40', 0),               # 83
+                       ex.get('field_41', 0),                       # 87
+                       ex.get('field_19', 0))                       # 91
+    out += struct.pack('<HH', ex.get('field_18_lo', 0),             # 95
+                       ex.get('field_18_hi', 0))                    # 97
+    for a, b, c in room.items:                                      # 99
         out += struct.pack('<IHI', a, b, c)
     return bytes(out)
 
@@ -264,14 +296,15 @@ def parse_room(payload):
     mode, kind = struct.unpack_from('<II', payload, 0)
     if kind not in (KIND_ROOM, 2):
         return None
-    room_id = struct.unpack_from('<I', payload, 8)[0]
     name = _dec(payload[12:12 + NAME_LEN])
     password = _dec(payload[45:45 + PASSWORD_LEN])
-    f15, f16, f17, f42 = struct.unpack_from('<IIII', payload, 62)
-    f39 = payload[78]
-    f40, f41, f19 = struct.unpack_from('<III', payload, 79)
-    lo, hi = struct.unpack_from('<HH', payload, 91)
-    n = f15
+    room_id = struct.unpack_from('<I', payload, 62)[0]
+    n = struct.unpack_from('<I', payload, 66)[0]
+    f16, f17, f42 = struct.unpack_from('<III', payload, 70)
+    f39 = payload[82]
+    f40, f41, f19 = struct.unpack_from('<III', payload, 83)
+    lo, hi = struct.unpack_from('<HH', payload, 95)
+    f15 = n
     need = ROOM_FIXED + ROOM_ENTRY_SIZE * n
     if len(payload) < need:
         return None
