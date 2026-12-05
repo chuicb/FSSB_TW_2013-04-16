@@ -35,6 +35,12 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 3002 channel selectors vs real machine code ==="
     python3 analysis/verify_3002.py
+    echo
+    echo "=== 4010 in-room player list vs real machine code ==="
+    python3 analysis/verify_4010.py
+    echo
+    echo "=== room-layer dispatch table ==="
+    python3 server/tests/test_room_ids.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

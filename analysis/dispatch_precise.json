@@ -91,9 +91,10 @@
  },
  "4010": {
   "arm": "0x6f5025",
-  "handler": "sub_68E9F0",
+  "handler": "sub_B0CDE0",
   "how": "inline",
-  "vslot": null
+  "vslot": null,
+  "note": "singleton getter skipped; handler is the call after sub_68E9F0"
  },
  "5002": {
   "arm": "0x6f4bc3",
@@ -157,9 +158,10 @@
  },
  "6017": {
   "arm": "0x6f5001",
-  "handler": "sub_68E9F0",
+  "handler": "sub_B0BE80",
   "how": "table",
-  "vslot": null
+  "vslot": null,
+  "note": "singleton getter skipped; handler is the call after sub_68E9F0"
  },
  "6030": {
   "arm": "0x6f509b",
@@ -415,9 +417,10 @@
  },
  "6896": {
   "arm": "0x6f5049",
-  "handler": "sub_68E9F0",
+  "handler": "sub_B0E380",
   "how": "table",
-  "vslot": null
+  "vslot": null,
+  "note": "singleton getter skipped; handler is the call after sub_68E9F0"
  },
  "7077": {
   "arm": "0x6f51e5",
@@ -457,9 +460,10 @@
  },
  "7301": {
   "arm": "0x6f5169",
-  "handler": "sub_68E9F0",
+  "handler": "sub_B0D220",
   "how": "inline",
-  "vslot": null
+  "vslot": null,
+  "note": "singleton getter skipped; handler is the call after sub_68E9F0"
  },
  "7420": {
   "arm": "0x6f4e9b",
@@ -499,9 +503,10 @@
  },
  "8070": {
   "arm": "0x6f506d",
-  "handler": "sub_68E9F0",
+  "handler": "sub_B0DE60",
   "how": "table",
-  "vslot": null
+  "vslot": null,
+  "note": "singleton getter skipped; handler is the call after sub_68E9F0"
  },
  "8081": {
   "arm": "0x6f51b9",

@@ -99,7 +99,8 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | **96 個派發 id 全解（修正）** | ✅ byte 重映射表，見 `analysis/15` |
 | **3006 / 3008 房間狀態與錯誤** | ✅ `sub_707E00` / `sub_7083E0` |
 | **3012 單一房間詳情（3 種 layout）** | ✅ `sub_70CD10` |
-| 玩家列表（介面 28）同步 | ⬜ 尚未定位 |
+| **4010 房間內玩家列表（介面 28）** | ✅ unicorn 跑真實 `sub_812930`，95+10N bytes |
+| **房間層 107 個派發 id** | ✅ `fssb/room_ids.py`，見 `analysis/room_dispatch.json` |
 
 ### 為什麼伺服器現在「握手完就不說話」
 
@@ -227,6 +228,7 @@ python3 analysis/verify_6011.py             # -> 6011 格式驗證
 python3 analysis/verify_3002.py             # -> 3002 選擇器驗證
 python3 analysis/dispatch_precise.py        # -> 96 個 id（權威）
 python3 analysis/build_precise_ids.py       # -> 重新產生 lobby_ids.py
+python3 analysis/verify_4010.py             # -> 4010 格式驗證
 ```
 
 > **⚠ 派發數是 96，不是 158。** `sub_6F4690` 的跳表是 **byte 重映射**：
@@ -236,6 +238,25 @@ python3 analysis/build_precise_ids.py       # -> 重新產生 lobby_ids.py
 >
 > 已實作的封包（6011/6077/3002/6167/7415/3450）**不受影響**，
 > 因為它們的 handler 都是靠 unicorn 執行驗證獨立確認的。
+
+### ⚠ 派發其實有兩層
+
+`sub_6F4690` **只是大廳層**。房間層是另一個 switch：
+`CInterfaceLayer_Room::sub_80D250`，**107 個 id**。
+
+**43 個 id 同時出現在兩層，其中 40 個在兩層指向不同的 handler。**
+例如 4010 在大廳層是 `sub_B0CDE0`、在房間層是 `sub_812930`（房間內玩家列表）。
+所以路由不能只看 id，必須知道玩家目前在哪一層。
+
+| 層 | 模組 | id 數 |
+|---|---|---|
+| 大廳 | `fssb/lobby_ids.py` | 96 |
+| 房間 | `fssb/room_ids.py` | 107 |
+
+> 另外修掉一個舊錯誤：`lobby_ids.py` 曾有 5 個 id（4010/6017/6896/7301/8070）
+> 的 handler 被寫成 `sub_68E9F0`。那是**單例 getter**，不是 handler——
+> 舊掃描取了 arm 裡第一個 `call`，而這 5 個 arm 都是先取單例再呼叫。
+> 現已跳過 getter，改取它之後的 `call`。
 
 房間畫面的三支封包：
 

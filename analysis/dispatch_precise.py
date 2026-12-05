@@ -178,13 +178,36 @@ def inline_arms(image, lo, hi):
     return out
 
 
+#: Functions that only hand back a global singleton.  Five lobby arms call one
+#: of these first, then call the real handler on the returned object:
+#:
+#:     call 0x68E9F0            ; observer system singleton
+#:     mov  ecx, eax
+#:     call 0xB0BE80            ; <- the actual handler
+#:
+#: Taking the first call target labels those five arms `sub_68E9F0`, which is a
+#: getter shared by all of them - clearly wrong, and it is what `lobby_ids.py`
+#: shipped with before this was noticed.
+SINGLETON_GETTERS = frozenset([0x68E9F0])
+
+
 def handler_at(image, arm, limit=0x40):
-    """Direct call target, or None when the arm dispatches through a vtable."""
+    """Direct call target, or None when the arm dispatches through a vtable.
+
+    Singleton getters are skipped: the handler is the call that follows one.
+    """
+    seen_getter = False
     for ins in linear(image, arm, arm + limit):
         if ins.mnemonic == 'call' and ins.op_str.startswith('0x'):
-            return int(ins.op_str, 16)
+            target = int(ins.op_str, 16)
+            if target in SINGLETON_GETTERS:
+                seen_getter = True
+                continue
+            return target
         if ins.mnemonic in ('jmp', 'ret'):
             return None
+        if seen_getter and ins.mnemonic == 'push':
+            continue
     return None
 
 
