@@ -59,6 +59,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 4002/8008 leave-room mode fork vs real machine code ==="
     python3 analysis/verify_4002.py
+    echo
+    echo "=== 8280/8408 payloadless room exits ==="
+    python3 analysis/verify_room_exit.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi
