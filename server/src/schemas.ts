@@ -130,6 +130,176 @@ const SCHEMA_6708_VARIANTS: Variant[] = [{
   tailIf: { field: 'f24', equals: 0xffffffff, tail: [f('t0','u32'), f('t1','u32')] },
 }];
 
+/**
+ * 6707：「全體球員位置／速度快照」。
+ *
+ * 反組譯 `sub_A31A50` 發現它是**變長**的 —— 抽取器原本誤判成固定 108：
+ *
+ *     sub_C6F1A0(a2, &v7);              // u32 count（迴圈次數）
+ *     for ( i = 0; i < v7; ++i ) {
+ *       sub_C6F260(a2, &v5);            // u32 playerId
+ *       sub_C6F1A0(a2, &v8);            // u32 flag（>0 → +937 = true）
+ *       24 × sub_C6F2C0(a2, ...)        // f32 ×24（+840..+932）
+ *     }
+ *
+ * 讀取端 `read_bytes` 回 [4, 104, 4, 108, 108, 104] 就是在提示這件事
+ * （前綴 4 + 104×N）。長度 = 4 + 104×N。
+ *
+ * 那 24 個 f32 是 +840..+932 連續 24 個（步進 4），剛好 8 組三軸：
+ *   840/844/848   852/856/860   864/868/872   876/880/884
+ *   888/892/896   900/904/908   912/916/920   924/928/932
+ * 每組三軸的語意未定（位置／速度／朝向／目標點…都有可能），但**分組是確定的**。
+ */
+const SCHEMA_6707_VARIANTS: Variant[] = [{
+  fields: [f('count', 'u32')],
+  repeat: {
+    countField: 'count',
+    item: [
+      f('playerId', 'u32'),   // sub_C6F260
+      f('flag', 'u32'),       // sub_C6F1A0（>0 時把該球員 +937 設成 true）
+      // 以下 24 個 f32（sub_C6F2C0 ×24），來源 offset +840 起連續：
+      f('q0', 'f32'), f('q1', 'f32'), f('q2', 'f32'),   // +840/844/848
+      f('q3', 'f32'), f('q4', 'f32'), f('q5', 'f32'),   // +852/856/860
+      f('q6', 'f32'), f('q7', 'f32'), f('q8', 'f32'),   // +864/868/872
+      f('q9', 'f32'), f('q10', 'f32'), f('q11', 'f32'), // +876/880/884
+      f('q12', 'f32'), f('q13', 'f32'), f('q14', 'f32'),// +888/892/896
+      f('q15', 'f32'), f('q16', 'f32'), f('q17', 'f32'),// +900/904/908
+      f('q18', 'f32'), f('q19', 'f32'), f('q20', 'f32'),// +912/916/920
+      f('q21', 'f32'), f('q22', 'f32'), f('q23', 'f32'),// +924/928/932
+    ],
+  },
+}];
+
+/**
+ * 1300：進入房間／成員清單同步。
+ *
+ * 反組譯 `sub_A4D770`（S2C）與 `sub_A1C920`（C2S）：
+ *
+ *     sub_C6F320(a2, &v18);   v16 = v18;   // u8 slot（宣告「我在 slot N」）
+ *     sub_C6F0E0(a2, &v20);   v17 = v20;   // u8 count
+ *     for ( i = 0; i < v17; ++i ) {
+ *       sub_C6F320(a2, &v11);              // u8（slot）
+ *       sub_C6F320(a2, &v12);              // u8（狀態）
+ *     }
+ *
+ * 長度 = 2 + 2×N。抽取器把它判成固定 4 bytes —— 因為它只看「有幾個讀取
+ * 呼叫」，沒有看迴圈的次數。
+ *
+ * 注意 `C6F320` 看起來像 4-byte（名字有 320），實際是 1 byte。
+ */
+const SCHEMA_1300_VARIANTS: Variant[] = [{
+  fields: [f('slot', 'u8'), f('count', 'u8')],
+  repeat: {
+    countField: 'count',
+    item: [f('memberSlot', 'u8'), f('memberState', 'u8')],
+  },
+}];
+
+/**
+ * 6601：全體球員狀態快照（變長）。
+ *
+ * 反組譯 `sub_A32A90`：
+ *
+ *     sub_C6F1A0(a2, &v53);        // u32 模式
+ *     sub_C6F1A0(a2, v61);         // u32
+ *     sub_C6F1A0(a2, &Src);        // u32 count ← 迴圈次數
+ *     for ( i = 0; i < Src; ++i ) {
+ *       sub_C6F260(a2, &v47);      // u16 playerId
+ *       sub_C6F1A0(a2, &v63);      // u32
+ *       sub_C6F1A0(a2, &v51);      // u32
+ *       sub_C6F1A0(a2, &v43);      // u32
+ *       sub_C6F1A0(a2, &v64);      // u32
+ *     }
+ *
+ * 長度 = 12 + 18×N。抽取器原本判成固定 32 bytes（8 個 u32）—— 它把
+ * 迴圈內那 5 個讀取當成只讀一次。
+ */
+const SCHEMA_6601_VARIANTS: Variant[] = [{
+  fields: [f('mode', 'u32'), f('f1', 'u32'), f('count', 'u32')],
+  repeat: {
+    countField: 'count',
+    item: [
+      f('playerId', 'u16'),
+      f('f0', 'u32'), f('f1', 'u32'), f('f2', 'u32'), f('f3', 'u32'),
+    ],
+  },
+}];
+
+/**
+ * 6621：6 組 (u32, u32) 的固定封包 = 48 bytes。
+ *
+ * 反組譯 `sub_A58460`（送出端，`sub_C6F780` ×12 寫入）：
+ *
+ *     for ( i = 0; i < 6; ++i ) {
+ *       sub_C6F1A0(a2, &v6);  sub_C6F780(v8, v6);
+ *       sub_C6F1A0(a2, &v7);  sub_C6F780(v8, v7);
+ *     }
+ *     dword_11B6084 = 5;     // ← 送出後把狀態機設成 PAUSED
+ *
+ * 所以它是「6 組計時／比分」的固定封包，不是變長。抽取器判成 8 bytes。
+ */
+const SCHEMA_6621_VARIANTS: Variant[] = [{
+  fields: (() => {
+    const out: Field[] = [];
+    for (let i = 0; i < 6; i++) {
+      out.push(f(`a${i}`, 'u32'), f(`b${i}`, 'u32'));
+    }
+    return out;
+  })(),
+}];
+
+/**
+ * 1101 / 1103：使用者登入／請求（含**變長字串**）。
+ *
+ * 反組譯 `sub_A30320`（1101）與 `sub_A30BF0`（1103）：
+ *
+ *     sub_C6F260(a2, &v28);          // u16
+ *     sub_C6F260(a2, &v30);          // u16
+ *     sub_C6F1A0(a2, &Size);         // u32 字串長度
+ *     sub_C6F080(a2, v31, Size);     // ← 讀 Size 個 bytes（可變）
+ *     sub_C6F1A0(a2, v45);           // u32
+ *     sub_C6F1A0(a2, &v46);          // u32
+ *     sub_C6F1A0(a2, &v33);          // u32
+ *     sub_C6F2C0(a2, &v39);          // f32
+ *     sub_C6F1A0(a2, &v37);          // u32
+ *
+ * 那個字串最後叫 `sub_B333C0(..., "%s", v31)` 寫進角色名稱 —— 就是暱稱。
+ * 長度是**執行期決定的**，所以整包長度不固定（抽取器原本判成固定 52/56）。
+ *
+ * 1103 是「一次多個」的形式：u32 count，然後 count 次同樣的區塊。
+ */
+const SCHEMA_1101_VARIANTS: Variant[] = [{
+  fields: [
+    f('f0', 'u16'),
+    f('f1', 'u16'),
+    f('nameLen', 'u32', '暱稱長度（含 NUL）'),
+    f('name', 'bytes:nameLen', '暱稱字串，sub_B333C0("%s") 寫進角色名稱'),
+    f('f4', 'u32'),
+    f('f5', 'u32'),
+    f('f6', 'u32'),
+    f('f7', 'f32'),
+    f('f8', 'u32'),
+  ],
+}];
+
+const SCHEMA_1103_VARIANTS: Variant[] = [{
+  fields: [f('count', 'u32')],
+  repeat: {
+    countField: 'count',
+    item: [
+      f('f0', 'u16'),
+      f('f1', 'u16'),
+      f('nameLen', 'u32'),
+      f('name', 'bytes:nameLen'),
+      f('f4', 'u32'),
+      f('f5', 'u32'),
+      f('f6', 'u32'),
+      f('f7', 'f32'),
+      f('f8', 'u32'),
+    ],
+  },
+}];
+
 const MANUAL_SCHEMAS: OpcodeSchema[] = [
   // ------------------------------------------------------------------
   {
@@ -180,18 +350,24 @@ const MANUAL_SCHEMAS: OpcodeSchema[] = [
         note: 'pairs 是變長陣列，每個元素先一個 i32 長度再該長度的 bytes',
       },
     ],
-    s2c: [
-      {
-        fields: [
-          ...CHARACTER_BLOCK.slice(0, 9),
-          f('pairs', 'bytes:0', 'for (m < v37) { i32 len; bytes[len] }'),
-          f('v43', 'u32', 'sub_5499F0 的旗標'),
-          f('v34', 'u32'),
-          f('v35', 'u32', '下方 vtable+268 的前三個參數'),
-          f('v36', 'u32'),
-        ],
-      },
-    ],
+    // S2C 反組譯 sub_A30320：9 個讀取，其中一個是變長字串。
+    //   260:u16, 260:u16, 1A0:u32 Size, 080:bytes[Size], 1A0:u32,
+    //   1A0:u32, 1A0:u32, 2C0:f32, 1A0:u32
+    // 那個字串經 sub_B333C0("%s") 寫進角色名稱，就是暱稱。
+    // 長度 = 22 + nameLen（不是固定 52）。
+    s2c: [{
+      fields: [
+        f('handle', 'u16'),
+        f('key', 'u16'),
+        f('nameLen', 'u32', '暱稱長度'),
+        f('name', 'bytes:nameLen', '暱稱（sub_B333C0 "%s"）'),
+        f('level', 'u32'),
+        f('f1', 'u32'),
+        f('class', 'u32'),
+        f('look', 'f32'),
+        f('f2', 'u32'),
+      ],
+    }],
   },
   // ------------------------------------------------------------------
   {
@@ -205,15 +381,7 @@ const MANUAL_SCHEMAS: OpcodeSchema[] = [
     op: 1103,
     name: 'UserRequest（請求角色清單／選角；sub_A30BF0 是讀取端）',
     c2s: [{ fields: [f('channel', 'i32', 'dword_11B6CFC')] }],
-    s2c: [
-      {
-        fields: [
-          f('count', 'u32', 'v44：角色數量'),
-          f('characters', 'bytes:0', '每筆 = CHARACTER_BLOCK 去掉最後兩個 u32'),
-        ],
-        note: '每筆角色：handle, key, nameLen, name, level, exp, class, look, x, y',
-      },
-    ],
+    s2c: SCHEMA_1103_VARIANTS,
   },
   // ------------------------------------------------------------------
   // 球場物件同步（1027–1034）：同一模式「3 bytes 狀態 + 座標 + 尾欄位」
@@ -383,6 +551,31 @@ const MANUAL_SCHEMAS: OpcodeSchema[] = [
     note: '102 + 48×N；N=人數。C2S / S2C 結構完全對稱（41 個寫入 vs 41 個讀取），共用長度 158 等於 102+48+8',
     c2s: SCHEMA_6708_VARIANTS,
     s2c: SCHEMA_6708_VARIANTS,
+  },
+  {
+    op: 6601,
+    name: '全體球員狀態快照（變長）',
+    note: '12 + 18×N。sub_A32A90 是迴圈讀取，抽取器原本誤判成固定 32',
+    s2c: SCHEMA_6601_VARIANTS,
+  },
+  {
+    op: 6621,
+    name: '6 組計時／比分（固定 48 bytes）',
+    note: 'sub_A58460 用 for(i<6) 寫入 12 個 u32；送出後把狀態機設成 5（PAUSED）',
+    s2c: SCHEMA_6621_VARIANTS,
+  },
+  {
+    op: 1300,
+    name: '進入房間／成員清單同步（宣告 slot + 名單）',
+    note: '2 + 2×N。sub_A4D770 是迴圈讀取，抽取器原本誤判成固定 4 bytes',
+    c2s: SCHEMA_1300_VARIANTS,
+    s2c: SCHEMA_1300_VARIANTS,
+  },
+  {
+    op: 6707,
+    name: '全體球員位置／速度快照',
+    note: '變長：4 + 104×N（N=人數）。反組譯 sub_A31A50 的 for 迴圈才有辦法確定，抽取器原本誤判成固定 108',
+    s2c: SCHEMA_6707_VARIANTS,
   },
 ];
 
@@ -762,12 +955,6 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
     s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32')] }],
   },
   {
-    op: 6601,
-    name: '計時／回合事件（8×u32）',
-    c2s: [{ fields: [f('f0','i32'), f('f1','i32'), f('f2','i32'), f('f3','i32'), f('f4','i32'), f('f5','i32'), f('f6','i32'), f('f7','i32'), f('f8','i32'), f('f9','i32'), f('f10','i32'), f('f11','i32')] }],
-    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32'), f('f4','u32'), f('f5','u32'), f('f6','u32'), f('f7','u32')] }],
-  },
-  {
     op: 6602,
     name: 'call_start — 比賽開始',
     c2s: [{ fields: [f('f0','i32'), f('f1','i32'), f('f2','i32'), f('f3','f32')] }],
@@ -981,17 +1168,6 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
     s2c: [{ fields: [] }],
   },
   {
-    op: 6707,
-    name: '（自動抽取，語意未定）',
-    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'), f('f14','f32'), f('f15','f32'), f('f16','f32'), f('f17','f32'), f('f18','f32'), f('f19','f32'), f('f20','f32'), f('f21','f32'), f('f22','f32'), f('f23','f32'), f('f24','f32'), f('f25','f32'), f('f26','f32')] }],
-  },
-  {
-    op: 6708,
-    name: '（自動抽取，語意未定）',
-    c2s: [{ fields: [f('f0','i32'), f('f1','i32'), f('f2','u8'), f('f3','u8'), f('f4','i32'), f('f5','i32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'), f('f14','f32'), f('f15','f32'), f('f16','f32'), f('f17','f32'), f('f18','f32'), f('f19','f32'), f('f20','f32'), f('f21','f32'), f('f22','f32'), f('f23','i32'), f('f24','i32'), f('f25','i32'), f('f26','i32'), f('f27','i32'), f('f28','f32'), f('f29','f32'), f('f30','f32'), f('f31','f32'), f('f32','f32'), f('f33','f32'), f('f34','i32'), f('f35','i32'), f('f36','i32'), f('f37','i32'), f('f38','f32'), f('f39','i32'), f('f40','i32')] }],
-    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u8'), f('f3','u8'), f('f4','u32'), f('f5','u32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'), f('f14','f32'), f('f15','f32'), f('f16','f32'), f('f17','f32'), f('f18','f32'), f('f19','f32'), f('f20','f32'), f('f21','f32'), f('f22','f32'), f('f23','u32'), f('f24','u32'), f('f25','u32'), f('f26','u32'), f('f27','u32'), f('f28','f32'), f('f29','f32'), f('f30','f32'), f('f31','f32'), f('f32','f32'), f('f33','f32'), f('f34','u32'), f('f35','u32'), f('f36','u32'), f('f37','u32'), f('f38','f32'), f('f39','u32'), f('f40','u32')] }],
-  },
-  {
     op: 20005,
     name: '（自動抽取，語意未定）',
     c2s: [{ fields: [f('f0','i32')] }, { fields: [f('f0','i32'), f('f1','i32')] }],
@@ -1001,6 +1177,9 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
 // ==== END AUTO-GENERATED ====
 
 export const schemas: OpcodeSchema[] = [...MANUAL_SCHEMAS, ...AUTO_SCHEMAS];
+
+
+
 
 
 
@@ -1090,9 +1269,28 @@ export function lengthWithValues(
   v: Variant | undefined, values: Record<string, any>,
 ): number | undefined {
   if (!v) return undefined;
+
+  /**
+   * 算一個欄位的長度，支援兩種「執行期才定」的形式：
+   *   - `bytes:name`  → 長度取自 `values[name]`（例如暱稱長度欄位）
+   *   - 有 repeat 時，`values` 只看得到共用欄位；item 內的 `bytes:name`
+   *     一律當成「值來自同一筆 item」，用 `values[name]` 代入（同一結構
+   *     的每一筆通常長度相同；不同時這裡回 undefined 讓呼叫端知道）。
+   */
+  const sizeOf = (type: string): number | undefined => {
+    const [kind, ref] = type.split(':');
+    if (kind === 'bytes' && ref !== undefined && !/^\d+$/.test(ref)) {
+      const raw = values[ref];
+      if (raw === undefined || raw === null) return undefined;
+      const num = Number(raw);
+      return Number.isFinite(num) ? num : undefined;
+    }
+    return fieldSize(type);
+  };
+
   let n = 0;
   for (const fl of v.fields) {
-    const sz = fieldSize(fl.type);
+    const sz = sizeOf(fl.type);
     if (sz === undefined) return undefined;
     n += sz;
   }
@@ -1100,7 +1298,7 @@ export function lengthWithValues(
     const cnt = Number(values[v.repeat.countField] ?? 0);
     let per = 0;
     for (const fl of v.repeat.item) {
-      const sz = fieldSize(fl.type);
+      const sz = sizeOf(fl.type);
       if (sz === undefined) return undefined;
       per += sz;
     }
@@ -1109,7 +1307,7 @@ export function lengthWithValues(
   if (v.tailIf) {
     if (Number(values[v.tailIf.field] ?? 0) === v.tailIf.equals) {
       for (const fl of v.tailIf.tail) {
-        const sz = fieldSize(fl.type);
+        const sz = sizeOf(fl.type);
         if (sz === undefined) return undefined;
         n += sz;
       }

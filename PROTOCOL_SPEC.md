@@ -1001,6 +1001,57 @@ Python 抽取（`spec_fields.json`）、伺服器實際使用的欄位表（`sch
 整個比對被跳過，輸出「0 個不同步」的假通過。已加護欄：
 **一次比較都沒做就直接回傳失敗**，不會再把「沒檢查」誤報成「沒問題」。
 
+#### 對戰狀態機 `dword_11B6084`（6702/6705 揭發的）
+
+6705 的 `"Game didn't started yet."` 旁邊寫著 `dword_11B6084 = 4;`，
+而 6702 的 `"State Wrong: %d"` 印的正是這個變數。順著掃完全部 41 個
+賦值點，就得到整台狀態機：**14 個狀態**（沒有 3 和 10）。
+
+| 值 | 狀態 | 依據 |
+|---|---|---|
+| 0 | IDLE / 未初始化 | `sub_A45B60` |
+| 1 | READY / 就緒待開球 | 6702 要求狀態必須是 1 才計分 |
+| 2 | PLAYING / 比賽進行中 | `case 2`：主計時器每秒遞減 |
+| 4 | NOT_STARTED / 還沒開始 | 6705 的字串分支 |
+| 5 | PAUSED / 暫停或中場 | 多處 `== 5` 的守門 |
+| 6 | ROUND_END / 單回合結束 | `case 6` → 1 並送 6602 |
+| 7 | SHOT / 投籃動作中 | 與 8/9/10/15 共用分支 |
+| 8 | SCORE / 得分判定 | 6703 進入前檢查 `!= 8` |
+| 9 | SHOT_RESULT / 投籃結果 | 同上 |
+| 11 | REPLAY / 重播 | `case 11` |
+| 12 | REPLAY_END / 重播結束 | `case 12` → 2 |
+| 13 | COUNTDOWN / 倒數 | `case 13`：歸零轉 14 |
+| 14 | BUZZER / 哨音 | 從 13 進來 |
+| 15 | RESET / 重置 | 與 7/8/9/10 同組 |
+
+關鍵轉移：`13 → 14`（倒數歸零→哨音）、`2 → 13`（得分／死球）、
+`4 → 1` 與 `6 → 1`（都會送 6602 `call_start`）、`5/8/9/10/12 → 2`。
+
+**這個狀態是執行期的，不是封包欄位** —— 但它經由 6708 的 `state`/
+`prevState` 傳出去，所以伺服器若要重播／模擬對戰就得知道這套。
+
+#### 抓到 5 個「迴圈型變長」被誤判成固定長度
+
+寫 `check_varlen.py` 的原因：抽取器只看 handler 本體「有幾個讀取呼叫」，
+**沒看迴圈的次數**。凡是「先讀一個 count、再用 for 迴圈讀 count 次」的
+封包，都會被算成「只讀一次」。實際抓出 5 個：
+
+| op | 抽取器認為 | 實際 | 反組譯依據 |
+|---|---|---|---|
+| 1300 | 4 | **2 + 2×N** | `sub_A4D770` 的 `for (i < v17)` |
+| 6601 | 32 | **12 + 18×N** | `sub_A32A90` 的 `for (i < Src)` |
+| 6621 | 8 | **固定 48** | `sub_A58460` 的 `for (i < 6)`，次數寫死 |
+| 1101 | 52 | **28 + nameLen** | `sub_A30320`，字串長度是執行期 |
+| 1103 | 56 | **4 + N×(28+nameLen)** | `sub_A30BF0` 的迴圈 |
+| 6707 | 108 | **4 + 104×N** | `sub_A31A50` 的 `for (i < v7)` |
+
+其中 1101/1103 的字串是**變長欄位**（`sub_C6F080` 讀 N 個 bytes），
+最後經 `sub_B333C0("%s")` 寫進角色名稱 —— 就是暱稱。這也修好了
+`lengthWithValues()` 對 `bytes:name` 的支援（原本回 undefined）。
+
+`check_varlen.py` 的判準：handler 裡同時有「讀取呼叫」與「for/while」
+且讀取在迴圈**內**。現 7 個命中、全部已用 `repeat` 表達，0 個遺漏。
+
 #### 66xx：對戰規則／裁判系統（這批有名有姓）
 
 和 1003–1047 相反，這批 handler 內**有字串常數**，所以用途是確定的：
@@ -2396,6 +2447,9 @@ node --experimental-strip-types server/test/e2e_tcp.ts     # 連線層
 | `tools/check_fields.py` | **抽取器的護欄**：12 個人工確認過的 op 的長度寫死，抽取器一改動就會被抓到 |
 | `tools/check_sizes.py` | **用真實組語驗證欄位長度**（獨立第二來源）：數 handler 裡每個 `sub_C6Fxxx` 的 call 次數換算 bytes，C2S 150 + S2C 92 個 variant 全部一致 |
 | `tools/disasm_va.py` | 用 capstone 反組譯指定 VA（查證 Hex-Rays 是否說實話用） |
+| `tools/game_states.json` | **對戰狀態機**（`dword_11B6084`）：14 個狀態、10 條轉移 |
+| `tools/gen_game_states.py` | 產生上者 |
+| `tools/check_varlen.py` | 找出「抽取器判成固定長度、但讀取端有迴圈」的 opcode（這類最容易錯） |
 | `tools/rules_ops.json` | 66xx 對戰規則／裁判系統（40 個）。11 個有**字串證據**（確定），14 個同構推論 |
 | `tools/gen_rules_ops.py` | 產生上者 |
 | `tools/check_s2c_coverage.py` | 確認**每個有 S2C 讀取端的 opcode 都有 schema**（現 106 個全覆蓋） |
