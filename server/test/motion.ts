@@ -10,6 +10,14 @@ import {
   build1033, parse1033, build1034, parse1034,
 } from '../src/ops/motion.ts';
 import { fixedLength, lookup, pick } from '../src/schemas.ts';
+import { readFileSync } from 'node:fs';
+
+/** 直接讀 Python 的抽取結果，避免期望值手抄出錯。 */
+function pyFixed1035(): boolean {
+  const py = JSON.parse(
+    readFileSync(new URL('../../tools/spec_fields.json', import.meta.url), 'utf8'));
+  return py['1035']?.c2s?.[0]?.variants?.[0]?.fields?.length === 2;
+}
 
 let bad = 0;
 const check = (ok: boolean, what: string) => { if (!ok) { console.log('FAIL:', what); bad++; } };
@@ -112,4 +120,14 @@ const near = (a: number, b: number, tol = 0.05) => Math.abs(a - b) <= tol;
   check(back.tail === 9 && back.a === 1, '1034 往返');
 }
 
-console.log(bad === 0 ? 'PASS: 1027–1034 欄位往返與長度全部正確' : `${bad} 項失敗`);
+// --- 1035：2 bytes（與 1032 同型，容易被漏掉）-----------------------------
+{
+  const s = lookup(1035);
+  check(!!s, '1035 應在欄位表裡');
+  check(fixedLength(pick(s!.c2s, false)!) === 2, '1035 C2S 應 2 bytes');
+  check(fixedLength(pick(s!.s2c, false)!) === 2, '1035 S2C 應 2 bytes');
+  // 原版 00990E30 寫 i8,i8；00A1AE70 寫 i8,i8；讀取端 sub_A1AFB0 讀 u8,u8
+  check(pyFixed1035(), '1035 與 Python 抽取結果一致');
+}
+
+console.log(bad === 0 ? 'PASS: 1027–1035 欄位往返與長度全部正確' : `${bad} 項失敗`);

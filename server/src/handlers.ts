@@ -14,6 +14,7 @@ import { getAccount, selected } from './gamedata.ts';
 import { settings } from './settings.ts';
 import { relay, roomOf } from './rooms.ts';
 import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
+import { readFileSync } from 'node:fs';
 
 export { Reader, Writer };
 
@@ -87,39 +88,63 @@ dispatch.set(1103, (ctx) => {
   ctx.reply(1103, buildUserListS2C(acc.characters, settings.compressBattle));
 });
 
-// ---- 1027–1034：球場物件同步（解析 → 重組 → 廣播）---------------------
-// 原版對這組的處理模板（例如 1027 的 `sub_A5xxxx`）是：
-//   解析欄位 → 用「同一個 opcode」重新組包 → sub_A57890 送給房間其他玩家。
-// 這裡照做，但有一個關鍵差異要處理：
+// ---- 位置／狀態同步：依原版派發表決定誰要轉發 ---------------------------
+// `tools/relay_ops.json` 是由 `tools/gen_relay.py` 從反編譯碼算出來的：
+// 走訪 `00A4BE60`（收包派發表）每個 case 的處理函式，看它有沒有呼叫
+// `sub_A57890`（送給房間其他玩家）。
 //
-//   **1027 的 C2S 可能是 3 座標（練習版 9/15 bytes），S2C 一律 4 座標**
-//   （11/19 bytes）。所以必須用「S2C 的欄位表」重組，不能原樣轉發。
-const MOTION_OPS = [1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034];
-for (const op of MOTION_OPS) {
-  dispatch.set(op, (ctx) => {
-    const rx = schema(op, 'c2s')
-      ?? (settings.compressBattle ? pick(lookup(op)?.s2c, true) : pick(lookup(op)?.s2c, false));
-    const tx = schema(op, 's2c') ?? rx;
-    const fixed = (v: Variant | undefined) => (v ? fixedLength(v) : undefined);
+// 這份清單推翻了一個原本很容易犯的錯：**不是「有 handler 就轉發」**。
+//   - 1029 / 1030 在派發表裡**完全沒有 case** → 原版直接丟棄
+//   - 1000、1243–1245、1301、5014–5015、6613、6619、6627、6702–6705、
+//     20005 有 handler 但不轉發（只改本機狀態或做判定）
+//   - 1035 也是轉發的一員（與 1032 同型的兩位元組封包），先前漏掉了
+const RELAY_OPS: number[] = JSON.parse(
+  readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8')).relay;
 
-    if (process.env.LOG !== '0') {
-      const note = fixed(rx);
-      console.log(`[${op}] ${ctx.conn.sid} len=${ctx.payload.length}` +
-        (note !== undefined ? ` (期望 ${note})` : '') +
-        (note !== undefined && note !== ctx.payload.length ? ' <-- 長度不符！' : ''));
-    }
+/** 原版明確丟棄、或只改本機狀態不轉發的 opcode（用來避免「靜默丟棄」）。 */
+const DROP_OPS: number[] = JSON.parse(
+  readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8')).drop;
+
+// 注意：1101/1102/1103 雖然也在原版的轉發清單裡（原版會把角色資料再丟給
+// 房間），但本伺服器對這三個有專門的實作，所以不能覆蓋掉。
+for (const op of RELAY_OPS) {
+  if (dispatch.has(op)) continue;
+  dispatch.set(op, (ctx) => {
+    const s = lookup(op);
+    if (!s) return;
+
+    const rx = schema(op, 'c2s') ?? schema(op, 's2c');
+    const tx = schema(op, 's2c') ?? rx;
     if (!rx || !tx) return;
 
-    const room = roomOf(ctx.conn.sid);
-    if (!room) {
-      // 還沒加入房間：原版此時也不會轉發（沒有收件者）
-      return;
+    if (process.env.LOG !== '0') {
+      const want = fixedLength(rx);
+      console.log(`[${op}] ${ctx.conn.sid} len=${ctx.payload.length}` +
+        (want !== undefined ? ` (期望 ${want})` : '') +
+        (want !== undefined && want !== ctx.payload.length ? ' <-- 長度不符！' : ''));
     }
+
+    const room = roomOf(ctx.conn.sid);
+    // 沒有房間就沒有收件者：原版此時也只是改完本機狀態就結束
+    if (!room) return;
+
     try {
       const { sent } = relay(room, ctx.conn.sid, op, ctx.payload, rx, tx);
       if (process.env.LOG !== '0' && sent) console.log(`[${op}]   → 房間 ${room.id} 廣播 ${sent} 人`);
     } catch (e) {
+      // 含變長欄位（bytes/str）的 opcode 目前不做重組，稍後補
       console.log(`! [${op}] 廣播失敗：${(e as Error).message}`);
+    }
+  });
+}
+
+// 只改本機狀態、不轉發的 opcode 也要掛 handler，否則會被記成「未實作」。
+// 這批的 C2S 通常是要寫進房間狀態的（例如 1301 開始比賽），先記錄下來。
+for (const op of DROP_OPS) {
+  if (dispatch.has(op)) continue;
+  dispatch.set(op, (ctx) => {
+    if (process.env.LOG !== '0') {
+      console.log(`[${op}] ${ctx.conn.sid} len=${ctx.payload.length}（原版不轉發，僅改本機狀態）`);
     }
   });
 }

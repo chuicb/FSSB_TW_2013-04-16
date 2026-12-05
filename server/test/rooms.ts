@@ -12,6 +12,7 @@ import { lookup, pick } from '../src/schemas.ts';
 import { Reader } from '../src/codec.ts';
 import { build1027, parse1027 } from '../src/ops/motion.ts';
 import { settings } from '../src/settings.ts';
+import { readFileSync } from 'node:fs';
 
 let bad = 0;
 const check = (ok: boolean, what: string) => { if (!ok) { console.log('FAIL:', what); bad++; } };
@@ -102,12 +103,40 @@ function fakeMember(sid: string, box: Got[]) {
   check(payload.length === 11, `1028 長度不變（實得 ${payload.length}）`);
 }
 
-// ---- 5. 沒有房間時 relay 不應被呼叫（handlers 端負責判斷）-------------
+// ---- 5. 派發表：哪些 opcode 該轉發、哪些該丟棄 -------------------------
+{
+  const py = JSON.parse(
+    readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8'));
+  const d = await import('../src/handlers.ts');
+
+  // 原版 00A4BE60 完全沒有 1029/1030 的 case → 伺服器不該註冊 handler
+  check(!d.dispatch.has(1029), '1029 原版不處理，不應註冊 handler');
+  check(!d.dispatch.has(1030), '1030 原版不處理，不應註冊 handler');
+  check(!py.relay.includes(1029) && !py.drop.includes(1029), '1029 不在派發表裡');
+
+  // 1035 是轉發的一員（與 1032 同型），先前漏掉
+  check(py.relay.includes(1035), '1035 應在轉發清單');
+  check(d.dispatch.has(1035), '1035 應註冊 handler');
+
+  // 有 handler 但不轉發的那批也要有 handler，不能落到「未實作」
+  for (const op of py.drop) {
+    check(d.dispatch.has(op), `不轉發的 ${op} 仍應有 handler`);
+  }
+
+  // 轉發清單裡的每個 op（除了 1101–1103 的特製實作）都應有 handler
+  for (const op of py.relay) {
+    check(d.dispatch.has(op), `轉發的 ${op} 應有 handler`);
+  }
+
+  check(py.relay.length + py.drop.length === 72, `派發表應 72 項（實得 ${py.relay.length + py.drop.length}）`);
+}
+
+// ---- 6. 沒有房間時 relay 不應被呼叫（handlers 端負責判斷）-------------
 {
   check(roomOf('不存在的sid') === undefined, '未加入房間回 undefined');
 }
 
-// ---- 6. 一個成員離開後就不再收到廣播 ----------------------------------
+// ---- 7. 一個成員離開後就不再收到廣播 ----------------------------------
 {
   const room = createRoom();
   const a: Got[] = [], b: Got[] = [];

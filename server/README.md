@@ -36,7 +36,7 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 | `test/vectors.json` | 由原版二進位產生的固定向量（`python3 ../tools/gen_vectors.py` 重生） |
 | `test/schemas.ts` | 欄位表長度 + 與 `tools/spec_fields.json` 交叉比對 |
 | `test/motion.ts` | 1027–1034 欄位往返與長度 |
-| `test/rooms.ts` | 房間廣播與 1027 格式升級 |
+| `test/rooms.ts` | 房間廣播、1027 格式升級、轉發清單一致性 |
 | `test/e2e_room.ts` | 真 TCP：兩人房間的 1027 廣播 |
 
 ## 三個實作互為驗證
@@ -55,7 +55,7 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 - **1101** UserLogin → 回單一角色資料
 - **1103** UserRequest → 回角色清單
 - **1102** UserLogout
-- **1027–1034** 物件同步封包：解析、組包與**房間內廣播**都已實作
+- **1027–1035** 物件同步封包：解析、組包與**房間內廣播**都已實作
 
 ### 廣播為什麼不是「原樣轉發」
 
@@ -75,6 +75,23 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 `relay()` 因此會用**接收端**的欄位表重組，缺的欄位補 0。
 
 `server/test/e2e_room.ts` 就是驗這件事：A 送 15 bytes，B 收到 19 bytes。
+
+### 哪些 opcode 轉發、哪些丟棄
+
+不是「有欄位表就轉發」。`tools/gen_relay.py` 走訪 `00A4BE60`（收包派發表）
+每個 case 的處理函式，看它有沒有呼叫 `sub_A57890`，結果在
+`tools/relay_ops.json`：**57 轉發 / 15 不轉發**。
+
+- **1029、1030 在派發表裡完全沒有 case** → 原版直接丟棄，本伺服器也不註冊
+  handler。這兩個 opcode 只出現在客戶端的 S2C 派發表 `sub_A25300`，以及
+  寫入端 `sub_A1D220` / `sub_9919E0`，是「伺服器→客戶端」方向的封包。
+- **1035** 是物件同步家族的第九個成員（與 1032 同型的兩位元組封包），
+  先前漏掉，已補上。
+- 1000、1243–1245、1301、5014–5015、6613、6619、6627、6702–6705、20005
+  有 handler 但**不轉發**（只改本機狀態或做判定）。
+
+`server/test/rooms.ts` 會拿 `relay_ops.json` 驗證 handler 註冊情形，
+所以清單一改，測試就會抓到不一致。
 
 ### 測試房間
 

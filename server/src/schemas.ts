@@ -225,7 +225,14 @@ export const schemas: OpcodeSchema[] = [
       { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('tail','u8')] },
       { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('tail','u8')] },
     ],
+  },  // 1035：兩個位元組（對戰切換系），與 1032 同型但數值語意不同
+  {
+    op: 1035,
+    name: '物件狀態切換（兩位元組，1035）',
+    c2s: [{ fields: [f('a','u8'), f('b','u8')] }],
+    s2c: [{ fields: [f('a','u8'), f('b','u8')] }],
   },
+
 ];
 
 /** 取某個 opcode 的欄位描述；找不到回 undefined。 */
