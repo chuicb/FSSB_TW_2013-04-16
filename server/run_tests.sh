@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run every server test. The third one needs unicorn + the game exe.
+# Run every server test. The unicorn ones need the game exe + unicorn + pefile.
 set -e
 cd "$(dirname "$0")/.."
 echo "=== protocol (no socket) ==="
@@ -14,12 +14,18 @@ echo
 echo "=== codec / schemas ==="
 python3 server/tests/test_codec.py
 echo
+echo "=== login session (3005) ==="
+python3 server/tests/test_login.py
+echo
 if python3 -c 'import unicorn' 2>/dev/null; then
     echo "=== vs real client (unicorn) ==="
     python3 server/tests/test_vs_real_client.py
     echo
     echo "=== player info 1101 vs real composer ==="
     python3 server/tests/test_player_info.py
+    echo
+    echo "=== login 3005 vs real machine code ==="
+    python3 server/tests/test_login_flow.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

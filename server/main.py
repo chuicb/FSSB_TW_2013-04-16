@@ -22,7 +22,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fssb.transport import serve, DEFAULT_SKEY, DEFAULT_CKEY
-from lobby import build_handler_map
+from lobby import build_handler_map, on_ready
 
 
 def main():
@@ -52,7 +52,7 @@ def main():
     asyncio.set_event_loop(loop)
     srv = loop.run_until_complete(
         serve(args.host, args.port, handlers=handlers,
-              skey=args.skey, ckey=args.ckey))
+              skey=args.skey, ckey=args.ckey, on_ready=on_ready))
     try:
         loop.run_forever()
     except KeyboardInterrupt:

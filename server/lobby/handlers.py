@@ -25,6 +25,8 @@ import struct
 from fssb import ids
 from fssb.player_info import PlayerInfo, build as build_player_info
 
+from . import session
+
 log = logging.getLogger('fssb.lobby')
 
 DEFAULT_NAME = 'Player'
@@ -98,9 +100,15 @@ ROOM = {}
 
 # --------------------------------------------------------------- registration
 def build_handler_map(extra=None):
-    """Merge lobby + room handlers; explicit handlers always win."""
+    """Merge room + lobby + session handlers; explicit handlers always win."""
     m = dict(ROOM)
     m.update(LOBBY)
+    m.update(session.handlers())
     if extra:
         m.update(extra)
     return m
+
+
+def on_ready(conn):
+    """Drive the post-handshake sequence (see lobby/session.py)."""
+    session.on_ready(conn)

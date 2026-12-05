@@ -78,3 +78,45 @@ started.
 python3 analysis/find_pairs.py        # composer/reader pairs -> analysis/pairs.json
 python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 ```
+
+---
+
+## 目前狀態（第 7 章之後）
+
+| 能力 | 狀態 |
+|---|---|
+| TCP 握手 #10 → #11 → #12 | ✅ 與真實客戶端雙向驗證 |
+| 3005 登入包（74 bytes、兩個變體） | ✅ 與真實機器碼逐位元組相同 |
+| 1101 玩家記錄（P2P 格式） | ✅ 與真實 composer 相同 |
+| 大廳派發 id 表 | ✅ 151 個，由機器碼跳表解出 |
+| 主動推送大廳封包 | ⬜ 尚未——見下 |
+
+### 為什麼伺服器現在「握手完就不說話」
+
+第 6 章假設可以送 `10007`（就緒）與 `10032`（進大廳）把客戶端推進大廳。
+第 7 章把兩層大廳派發器（`sub_5ECE70` / `sub_6F4690`）的跳表解出來後發現
+**這兩個 id 都不在表裡**——它們在客戶端只是本地 UI 事件，不是網路封包。
+
+所以 `lobby/session.py` 現在只做兩件事：
+1. 握手完成後把狀態設成 `AWAIT_LOGIN`
+2. 收到 3005 後記錄帳號，狀態設成 `LOGGED_IN`
+
+**不送任何猜測性的封包。** 要往前推，得先知道大廳第一個必要封包是哪一個
+（`analysis/07_receive_dispatch.md` §7.6 有下一步）。
+
+### 新增的檔案
+
+| 路徑 | 內容 |
+|---|---|
+| `fssb/login.py` | 3005 的 build / parse / describe |
+| `fssb/lobby_ids.py` | 151 個大廳可派發 id（生成檔） |
+| `lobby/session.py` | 連線生命週期 |
+| `tests/test_login.py` | 真實 socket 走完握手 → 3005 |
+| `tests/test_login_flow.py` | unicorn 跑真實機器碼比對 3005 |
+
+### 重新生成 lobby_ids.py
+
+```sh
+python3 analysis/dispatch_table.py 5ECE70
+python3 analysis/dispatch_table.py 6F4690
+```

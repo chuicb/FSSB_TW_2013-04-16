@@ -97,7 +97,7 @@ class Connection(object):
     """Protocol state machine for one client."""
 
     def __init__(self, reader, writer, skey=DEFAULT_SKEY, ckey=DEFAULT_CKEY,
-                 handlers=None):
+                 handlers=None, on_ready=None):
         self.reader = reader
         self.writer = writer
         self.skey = skey
@@ -108,6 +108,7 @@ class Connection(object):
         self.handlers = handlers or {}
         self.game_id = None
         self.player_name = 'Player'
+        self.on_ready = on_ready  # callable(conn), invoked after the handshake
         self.stats = {'frames_in': 0, 'frames_out': 0, 'packets_in': 0,
                       'packets_out': 0, 'unknown': 0}
 
@@ -152,6 +153,11 @@ class Connection(object):
         self.framer.set_coder(ServerCoder(self.skey, self.ckey))
         self.state = 'GAME'
         log.info('%s: handshake complete, entering framed mode', self.peer)
+        if self.on_ready is not None:
+            try:
+                self.on_ready(self)
+            except Exception:
+                log.exception('%s: on_ready failed', self.peer)
 
     # ------------------------------------------------------------ game packets
     def _on_game_frame(self, body):
@@ -183,8 +189,10 @@ class Connection(object):
         elif num == ids.KEY_EXCHANGE:
             raise ProtocolError('client sent #11; direction reversed')
         elif num == ids.CHANNEL_GAME:
-            if self.state != 'GAME':
-                raise ProtocolError('game frame in state %s' % self.state)
+            # ★ `state` tracks the application phase (GAME / AWAIT_LOGIN / ...);
+            #   what matters for framing is that the coder is switched on.
+            if not self.framer.coder.framing:
+                raise ProtocolError('game frame before the key exchange')
             self._on_game_frame(body)
         else:
             log.warning('%s: unexpected transport num %d (%d bytes)',
@@ -211,12 +219,13 @@ class Connection(object):
 
 
 async def serve(host='0.0.0.0', port=10001, handlers=None, skey=DEFAULT_SKEY,
-                ckey=DEFAULT_CKEY):
+                ckey=DEFAULT_CKEY, on_ready=None):
     """Start the listener.  Returns the asyncio Server."""
     handlers = handlers or {}
 
     async def on_client(reader, writer):
-        conn = Connection(reader, writer, skey=skey, ckey=ckey, handlers=handlers)
+        conn = Connection(reader, writer, skey=skey, ckey=ckey,
+                          handlers=handlers, on_ready=on_ready)
         log.info('client connected: %s', conn.peer)
         await conn.run()
 
