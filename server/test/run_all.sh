@@ -10,6 +10,8 @@ echo "== 組語交叉驗證（獨立第二來源）"
 python3 tools/check_sizes.py
 echo "== 三方一致性（Python 抽取 ↔ TS 欄位表 ↔ 組語）"
 python3 tools/check_consistency.py
+echo "== 對戰動作座標結構（2D pin 驗證）"
+python3 tools/check_battle_ops.py
 echo "== C2S 覆蓋率（客戶端會送的都要有 handler）"
 python3 tools/check_c2s_coverage.py
 echo "== 金鑰推導"

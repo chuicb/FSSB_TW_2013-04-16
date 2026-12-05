@@ -1,0 +1,458 @@
+{
+ "1000": {
+  "calls": [],
+  "handler": "sub_A4E430",
+  "helpers": {},
+  "strings": []
+ },
+ "1001": {
+  "calls": [],
+  "handler": "sub_A4E620",
+  "helpers": {},
+  "strings": []
+ },
+ "1003": {
+  "calls": [],
+  "handler": "sub_A4ECB0",
+  "helpers": {},
+  "strings": []
+ },
+ "1004": {
+  "calls": [],
+  "handler": "sub_A4F3E0",
+  "helpers": {},
+  "strings": []
+ },
+ "1007": {
+  "calls": [],
+  "handler": "sub_A4F950",
+  "helpers": {},
+  "strings": []
+ },
+ "1008": {
+  "calls": [],
+  "handler": "sub_A50180",
+  "helpers": {},
+  "strings": []
+ },
+ "1009": {
+  "calls": [],
+  "handler": "sub_A50C40",
+  "helpers": {},
+  "strings": []
+ },
+ "1011": {
+  "calls": [],
+  "handler": "sub_A512D0",
+  "helpers": {},
+  "strings": []
+ },
+ "1012": {
+  "calls": [],
+  "handler": "sub_A52810",
+  "helpers": {},
+  "strings": []
+ },
+ "1013": {
+  "calls": [],
+  "handler": "sub_A56980",
+  "helpers": {},
+  "strings": []
+ },
+ "1015": {
+  "calls": [],
+  "handler": "sub_A57590",
+  "helpers": {},
+  "strings": []
+ },
+ "1016": {
+  "calls": [],
+  "handler": "sub_A55C20",
+  "helpers": {},
+  "strings": []
+ },
+ "1017": {
+  "calls": [],
+  "handler": "sub_A56210",
+  "helpers": {},
+  "strings": []
+ },
+ "1018": {
+  "calls": [],
+  "handler": "sub_A51AC0",
+  "helpers": {},
+  "strings": []
+ },
+ "1019": {
+  "calls": [],
+  "handler": "sub_A52CC0",
+  "helpers": {},
+  "strings": []
+ },
+ "1020": {
+  "calls": [],
+  "handler": "sub_A52FA0",
+  "helpers": {},
+  "strings": []
+ },
+ "1021": {
+  "calls": [],
+  "handler": "sub_A556D0",
+  "helpers": {},
+  "strings": []
+ },
+ "1022": {
+  "calls": [],
+  "handler": "sub_A53220",
+  "helpers": {},
+  "strings": []
+ },
+ "1023": {
+  "calls": [],
+  "handler": "sub_A534A0",
+  "helpers": {},
+  "strings": []
+ },
+ "1024": {
+  "calls": [],
+  "handler": "sub_A536E0",
+  "helpers": {},
+  "strings": []
+ },
+ "1025": {
+  "calls": [],
+  "handler": "sub_A53B60",
+  "helpers": {},
+  "strings": []
+ },
+ "1026": {
+  "calls": [],
+  "handler": "sub_A54090",
+  "helpers": {},
+  "strings": []
+ },
+ "1027": {
+  "calls": [],
+  "handler": "sub_A542D0",
+  "helpers": {},
+  "strings": []
+ },
+ "1028": {
+  "calls": [],
+  "handler": "sub_A4E9A0",
+  "helpers": {},
+  "strings": []
+ },
+ "1031": {
+  "calls": [],
+  "handler": "sub_A54CB0",
+  "helpers": {},
+  "strings": []
+ },
+ "1032": {
+  "calls": [],
+  "handler": "sub_A54FB0",
+  "helpers": {},
+  "strings": []
+ },
+ "1033": {
+  "calls": [],
+  "handler": "sub_A55090",
+  "helpers": {},
+  "strings": []
+ },
+ "1034": {
+  "calls": [],
+  "handler": "sub_A55450",
+  "helpers": {},
+  "strings": []
+ },
+ "1035": {
+  "calls": [],
+  "handler": "sub_A55250",
+  "helpers": {},
+  "strings": []
+ },
+ "1038": {
+  "calls": [],
+  "handler": "sub_A4CB90",
+  "helpers": {},
+  "strings": []
+ },
+ "1039": {
+  "calls": [],
+  "handler": "sub_A4C790",
+  "helpers": {},
+  "strings": []
+ },
+ "1040": {
+  "calls": [],
+  "handler": "sub_A53920",
+  "helpers": {},
+  "strings": []
+ },
+ "1041": {
+  "calls": [],
+  "handler": "sub_A57020",
+  "helpers": {},
+  "strings": []
+ },
+ "1042": {
+  "calls": [],
+  "handler": "sub_A54550",
+  "helpers": {},
+  "strings": []
+ },
+ "1043": {
+  "calls": [],
+  "handler": "sub_A53E50",
+  "helpers": {},
+  "strings": []
+ },
+ "1044": {
+  "calls": [],
+  "handler": "sub_A54A30",
+  "helpers": {},
+  "strings": []
+ },
+ "1045": {
+  "calls": [],
+  "handler": "sub_A547D0",
+  "helpers": {},
+  "strings": []
+ },
+ "1046": {
+  "calls": [],
+  "handler": "sub_A54900",
+  "helpers": {},
+  "strings": []
+ },
+ "1047": {
+  "calls": [],
+  "handler": "sub_A59970",
+  "helpers": {},
+  "strings": []
+ },
+ "1060": {
+  "calls": [],
+  "handler": "sub_A55330",
+  "helpers": {},
+  "strings": []
+ },
+ "1101": {
+  "calls": [
+   "sub_A5ABF0"
+  ],
+  "handler": "sub_A4DA90",
+  "helpers": {
+   "sub_A5ABF0": [
+    "yunno",
+    "mongdal"
+   ]
+  },
+  "strings": []
+ },
+ "1102": {
+  "calls": [],
+  "handler": "sub_A4E2A0",
+  "helpers": {},
+  "strings": []
+ },
+ "1103": {
+  "calls": [],
+  "handler": "sub_A4DEE0",
+  "helpers": {},
+  "strings": []
+ },
+ "1200": {
+  "calls": [],
+  "handler": "sub_A572F0",
+  "helpers": {},
+  "strings": []
+ },
+ "1230": {
+  "calls": [],
+  "handler": "sub_A4CEE0",
+  "helpers": {},
+  "strings": []
+ },
+ "1240": {
+  "calls": [],
+  "handler": "sub_A4D080",
+  "helpers": {},
+  "strings": []
+ },
+ "1242": {
+  "calls": [],
+  "handler": "sub_A4D190",
+  "helpers": {},
+  "strings": []
+ },
+ "1243": {
+  "calls": [],
+  "handler": "sub_A4D450",
+  "helpers": {},
+  "strings": []
+ },
+ "1244": {
+  "calls": [],
+  "handler": "sub_A4C900",
+  "helpers": {},
+  "strings": []
+ },
+ "1245": {
+  "calls": [],
+  "handler": "sub_A4CA70",
+  "helpers": {},
+  "strings": []
+ },
+ "1300": {
+  "calls": [],
+  "handler": "sub_A4D770",
+  "helpers": {},
+  "strings": []
+ },
+ "1301": {
+  "calls": [],
+  "handler": "sub_A487C0",
+  "helpers": {},
+  "strings": []
+ },
+ "1304": {
+  "calls": [],
+  "handler": "sub_A4CFA0",
+  "helpers": {},
+  "strings": []
+ },
+ "20005": {
+  "calls": [],
+  "handler": "sub_A4CDC0",
+  "helpers": {},
+  "strings": []
+ },
+ "5014": {
+  "calls": [],
+  "handler": "sub_A58DE0",
+  "helpers": {},
+  "strings": []
+ },
+ "5015": {
+  "calls": [],
+  "handler": "sub_A58E00",
+  "helpers": {},
+  "strings": []
+ },
+ "6612": {
+  "calls": [],
+  "handler": "sub_A48700",
+  "helpers": {},
+  "strings": []
+ },
+ "6613": {
+  "calls": [],
+  "handler": "sub_A487A0",
+  "helpers": {},
+  "strings": []
+ },
+ "6619": {
+  "calls": [],
+  "handler": "sub_A485D0",
+  "helpers": {},
+  "strings": []
+ },
+ "6620": {
+  "calls": [],
+  "handler": "sub_A57FF0",
+  "helpers": {},
+  "strings": []
+ },
+ "6621": {
+  "calls": [],
+  "handler": "sub_A58460",
+  "helpers": {},
+  "strings": []
+ },
+ "6622": {
+  "calls": [],
+  "handler": "sub_A58580",
+  "helpers": {},
+  "strings": []
+ },
+ "6625": {
+  "calls": [],
+  "handler": "sub_A48660",
+  "helpers": {},
+  "strings": []
+ },
+ "6627": {
+  "calls": [],
+  "handler": "sub_A4CAA0",
+  "helpers": {},
+  "strings": []
+ },
+ "6628": {
+  "calls": [],
+  "handler": "sub_A4CAD0",
+  "helpers": {},
+  "strings": []
+ },
+ "6632": {
+  "calls": [],
+  "handler": "sub_A58360",
+  "helpers": {},
+  "strings": []
+ },
+ "6633": {
+  "calls": [
+   "sub_A5ABF0"
+  ],
+  "handler": "sub_A580D0",
+  "helpers": {
+   "sub_A5ABF0": [
+    "yunno",
+    "mongdal"
+   ]
+  },
+  "strings": []
+ },
+ "6660": {
+  "calls": [],
+  "handler": "sub_A4C9B0",
+  "helpers": {},
+  "strings": []
+ },
+ "6702": {
+  "calls": [],
+  "handler": "sub_A481F0",
+  "helpers": {},
+  "strings": [
+   "Home: %d , Away: %d!!",
+   "Ready LoseBall",
+   "State Wrong: %d",
+   "Time Wrong: %d"
+  ]
+ },
+ "6703": {
+  "calls": [],
+  "handler": "sub_A47FA0",
+  "helpers": {},
+  "strings": [
+   "Goal Blocked..!!",
+   "Goal Reqest..!!"
+  ]
+ },
+ "6704": {
+  "calls": [],
+  "handler": "sub_A480B0",
+  "helpers": {},
+  "strings": []
+ },
+ "6705": {
+  "calls": [],
+  "handler": "sub_A48180",
+  "helpers": {},
+  "strings": [
+   "Game didn't started yet."
+  ]
+ }
+}

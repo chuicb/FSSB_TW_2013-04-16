@@ -1,0 +1,362 @@
+{
+ "1003": {
+  "compressed_len": 22,
+  "coord_count": 8,
+  "kind": "8 個座標（多點資料）",
+  "raw_len": 38,
+  "senders": [
+   "009940A0",
+   "00A241D0"
+  ],
+  "u32_count": 0,
+  "u8_count": 6
+ },
+ "1004": {
+  "compressed_len": 7,
+  "coord_count": 2,
+  "handler": "sub_A24A60",
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "note": "同 1009，2 座標 + a5[1] = 0",
+  "raw_len": 11,
+  "senders": [
+   "009943F0",
+   "00A24850"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1007": {
+  "compressed_len": 18,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 24,
+  "senders": [
+   "00991450",
+   "00A1BDA0"
+  ],
+  "u32_count": 1,
+  "u8_count": 8
+ },
+ "1008": {
+  "compressed_len": 24,
+  "coord_count": 8,
+  "kind": "8 個座標（多點資料）",
+  "raw_len": 40,
+  "senders": [
+   "00991AE0",
+   "00A1D400"
+  ],
+  "u32_count": 0,
+  "u8_count": 8
+ },
+ "1009": {
+  "compressed_len": 9,
+  "coord_count": 2,
+  "handler": "sub_A24DB0",
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "note": "讀取端只讀 2 個座標並把 a7[1] 寫 0 → 2D 事件位置",
+  "raw_len": 13,
+  "senders": [
+   "00994570",
+   "00A24B60"
+  ],
+  "u32_count": 0,
+  "u8_count": 5
+ },
+ "1011": {
+  "compressed_len": 14,
+  "coord_count": 5,
+  "kind": "5 個座標（多點資料）",
+  "raw_len": 24,
+  "senders": [
+   "00991ED0",
+   "00A1E200"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1012": {
+  "compressed_len": 9,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 13,
+  "senders": [
+   "00992870",
+   "00A20020"
+  ],
+  "u32_count": 0,
+  "u8_count": 5
+ },
+ "1013": {
+  "compressed_len": 8,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 12,
+  "senders": [
+   "009912B0",
+   "00A1B740"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1015": {
+  "compressed_len": 7,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 11,
+  "senders": [
+   "00994730",
+   "00A24EF0"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1016": {
+  "compressed_len": 16,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 22,
+  "senders": [
+   "00992460",
+   "00A1ECE0"
+  ],
+  "u32_count": 1,
+  "u8_count": 6
+ },
+ "1017": {
+  "compressed_len": 21,
+  "coord_count": 8,
+  "kind": "8 個座標（多點資料）",
+  "raw_len": 37,
+  "senders": [
+   "00992130",
+   "00A1E6A0"
+  ],
+  "u32_count": 0,
+  "u8_count": 5
+ },
+ "1018": {
+  "compressed_len": 22,
+  "coord_count": 9,
+  "kind": "9 個座標（多點資料）",
+  "raw_len": 40,
+  "senders": [
+   "00A1F5A0"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1019": {
+  "compressed_len": 9,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 13,
+  "senders": [
+   "009926B0",
+   "00A1FC90"
+  ],
+  "u32_count": 0,
+  "u8_count": 5
+ },
+ "1020": {
+  "compressed_len": 10,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 16,
+  "senders": [
+   "00992A30",
+   "00A203B0"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1021": {
+  "compressed_len": 14,
+  "coord_count": 5,
+  "kind": "5 個座標（多點資料）",
+  "raw_len": 24,
+  "senders": [
+   "00992C10",
+   "00A20760"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1022": {
+  "compressed_len": 10,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 16,
+  "senders": [
+   "00992E80",
+   "00A20C80"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1023": {
+  "compressed_len": 9,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 15,
+  "senders": [
+   "00993060",
+   "00993220",
+   "00A21030"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1024": {
+  "compressed_len": 9,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 15,
+  "senders": [
+   "00A213A0"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1025": {
+  "compressed_len": 8,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 12,
+  "senders": [
+   "009935A0",
+   "00A21A80"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1026": {
+  "compressed_len": 9,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 15,
+  "senders": [
+   "009938E0",
+   "00A220C0"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1038": {
+  "compressed_len": 15,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 15,
+  "senders": [
+   "00A1D070"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1039": {
+  "compressed_len": 15,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 15,
+  "senders": [
+   "00A22430"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1040": {
+  "compressed_len": 9,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 15,
+  "senders": [
+   "009933E0",
+   "00A21710"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1041": {
+  "compressed_len": 7,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 11,
+  "senders": [
+   "00A1BA90"
+  ],
+  "u32_count": 0,
+  "u8_count": 3
+ },
+ "1042": {
+  "compressed_len": 10,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 16,
+  "senders": [
+   "00A1DB00"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1043": {
+  "compressed_len": 8,
+  "coord_count": 2,
+  "kind": "2D 位置（x, z；y 恆 0）",
+  "raw_len": 12,
+  "senders": [
+   "00993740",
+   "00A21DD0"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1044": {
+  "compressed_len": 10,
+  "coord_count": 3,
+  "kind": "2D 位置 + 1 個額外浮點",
+  "raw_len": 16,
+  "senders": [
+   "00A1DEB0"
+  ],
+  "u32_count": 0,
+  "u8_count": 4
+ },
+ "1045": {
+  "compressed_len": 2,
+  "coord_count": 0,
+  "handler": "sub_A1DE50",
+  "kind": "純事件（無座標）",
+  "note": "u8×2，第二個是玩家 id",
+  "raw_len": 2,
+  "senders": [
+   "00A38DF0"
+  ],
+  "u32_count": 0,
+  "u8_count": 2
+ },
+ "1046": {
+  "compressed_len": 2,
+  "coord_count": 0,
+  "kind": "純事件（無座標）",
+  "note": "u8×2，同 1045/1047 家族",
+  "raw_len": 2,
+  "senders": [
+   "00A38ED0"
+  ],
+  "u32_count": 0,
+  "u8_count": 2
+ },
+ "1047": {
+  "compressed_len": 2,
+  "coord_count": 0,
+  "handler": "sub_A41090",
+  "kind": "純事件（無座標）",
+  "note": "u8×2；第二個 u8 拿去 sub_581290 查玩家",
+  "raw_len": 2,
+  "senders": [
+   "00A40FE0"
+  ],
+  "u32_count": 0,
+  "u8_count": 2
+ }
+}

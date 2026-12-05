@@ -20,9 +20,13 @@ SIZE = {'i8': 1, 'u8': 1, 'i16': 2, 'u16': 2, 'i32': 4, 'u32': 4, 'f32': 4,
 RD = {'sub_C6F0E0': 'u8', 'sub_C6F320': 'u8', 'sub_C6F140': 'u16',
       'sub_C6F1A0': 'u32', 'sub_C6F200': 'u32', 'sub_C6F260': 'u32',
       'sub_C6F2C0': 'f32', 'sub_C6F080': 'bytes', 'sub_C6F3B0': 'guid16'}
-WR = {'sub_C6F530': 'bytes', 'sub_C6F580': 'u16', 'sub_C6F5C0': 'i16',
-      'sub_C6F600': 'i16', 'sub_C6F640': 'i8', 'sub_C6F680': 'i8',
-      'sub_C6F8C0': 'i8', 'sub_C6F6C0': 'u32', 'sub_C6F700': 'u32',
+WR = {'sub_C6F530': 'bytes', 'sub_C6F580': 'u16', 'sub_C6F5C0': 'u16',
+      # 注意：這些寫入函式在組語裡只有「寫幾個 byte」，**不區分有號/無號**
+      # （sub_C6F680 / sub_C6F8C0 都是 `mov byte ptr`）。先前標成 i8 是臆測，
+      # 已改成 u8 —— 網路協定的 id / 狀態欄位幾乎都是無號。
+      # 同理 sub_C6F5C0 / sub_C6F600 是 word，標成 i16 也只是「暫定」。
+      'sub_C6F600': 'u16', 'sub_C6F640': 'u8', 'sub_C6F680': 'u8',
+      'sub_C6F8C0': 'u8', 'sub_C6F6C0': 'u32', 'sub_C6F700': 'u32',
       'sub_C6F740': 'i32', 'sub_C6F780': 'i32', 'sub_C6F7C0': 'u32',
       'sub_C6F800': 'i32', 'sub_C6F840': 'f32', 'sub_C6F880': 'f32',
       'sub_C6F4C0': None}

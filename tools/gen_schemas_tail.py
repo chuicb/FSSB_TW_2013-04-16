@@ -10,7 +10,8 @@
 
 用法：python3 tools/gen_schemas_tail.py   （會就地改寫 schemas.ts 的標記區塊）
 """
-import json, os, re, sys
+import json
+import os, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -105,6 +106,14 @@ def ts_variants(vs):
     return '[' + ', '.join(parts) + ']'
 
 
+BATTLE = {}
+try:
+    BATTLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        'battle_ops.json')))
+except FileNotFoundError:
+    pass
+
+
 def main():
     targets = sorted(set(RELAY['relay'] + RELAY['drop']) - HANDWRITTEN)
     lines = [BEGIN,
@@ -125,7 +134,12 @@ def main():
         made.append(op)
         lines.append(f'  {{')
         lines.append(f'    op: {op},')
-        lines.append(f"    name: '（自動抽取，語意未定）',")
+        # 如果有結構描述（battle_ops.json），就用它取代「語意未定」
+        bop = BATTLE.get(str(op))
+        if bop:
+            lines.append(f"    name: '{bop['kind']}（對戰動作，語意未定）',")
+        else:
+            lines.append(f"    name: '（自動抽取，語意未定）',")
         if c:
             lines.append(f'    c2s: {ts_variants(c)},')
         if s:
