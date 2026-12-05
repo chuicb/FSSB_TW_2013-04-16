@@ -68,6 +68,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== vtable arms 6420-6423 resolve to UI operations ==="
     python3 analysis/verify_vtable_arms.py
+    echo
+    echo "=== base-layer arms: payload bytes read ==="
+    python3 analysis/verify_base_arms.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi
