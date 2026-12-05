@@ -121,6 +121,37 @@ def main():
     parts.append('')
     parts.append(ts_set('LOBBY_INLINE_ONLY', set(lobby_ids.INLINE_LAYER) - set(lobby_ids.HANDLERS),
                         '/** Reached through an inline `je`, no handler symbol. */'))
+    # --- interfaces discovered in round 5 (analysis/17 section 17.12) ----
+    # These are arm-level results: only ids whose arm actually dispatches
+    # somewhere are listed.  MySpecialTeam's 282 case labels collapse to 22
+    # arms, so a label-count list would be 260 entries of noise.
+    import json as _json
+    try:
+        arms = {r['addr']: r for r in
+                _json.load(open('analysis/switch_arms.json'))}
+    except (OSError, ValueError):
+        arms = {}
+
+    known = (set(lobby_ids.ALL_SET) | set(room_ids.ALL) | set(base_ids.ALL)
+             | set(base_common_ids.ALL)
+             | set(tournament_ids.SERVER_TO_CLIENT))
+    for addr, const, doc in (
+        ('00771450', 'MY_SPECIAL_TEAM_IDS',
+         '/** MySpecialTeam ids with a real handler (22 of 282 case labels). */'),
+        ('00A60CD0', 'VS_LOBBY_IDS',
+         '/** VSLobby ids that reach a handler (all 214; 96 were unknown before). */'),
+    ):
+        r = arms.get(addr)
+        if not r:
+            parts.append('export const %s: ReadonlySet<number> = new Set();' % const)
+            continue
+        ids_ = sorted(r['active_ids'])
+        parts.append(ts_set(const, set(ids_), doc))
+        parts.append('/** Of those, not present in any table before round 5. */')
+        parts.append(ts_set(const + '_NEW', set(ids_) - known,
+                            '/** %s: %d ids newly discovered. */'
+                            % (const, len(set(ids_) - known))))
+        parts.append('')
     parts.append(footer())
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -340,11 +340,16 @@ void CInterfaceLayer_X::sub_XXXXXXXX(int this, __int16 id, void *buf, __int16 le
 
 ## 17.8 仍未解的問題（誠實清單）
 
-1. ★ **`usPacketNum != 11` 的封包如何到達介面層**。這是最大的缺口。
-   `ProcessCoderPacket` 只處理 11 並對其他回傳 0，但客戶端實際能收
-   遊戲封包。中間那條路徑尚未找到。（§17.5）
-2. **`sub_771450` 的 282 個 case 屬於哪一層**（§17.3）。
-3. **`sub_A60CD0` 的 214 個 case**（5002–32114）同樣未分類。
+1. ~~**`usPacketNum != 11` 的封包如何到達介面層**~~ **已解，見 §17.11。**
+   答案：`ProcessCoderPacket` 根本不是遊戲封包的路徑，它只管握手。
+   遊戲封包走 `CInterfaceLayer::sub_5E77E0` → `sub_5ECE70` +
+   `vfn[43]`。
+2. ~~**`sub_771450` 的 282 個 case 屬於哪一層**~~ **已解，見 §17.12。**
+   `CInterfaceLayer_MySpecialTeam::OnReceivePacket`。但 282 個 case 只有
+   **24 個 arm**，其中 239 個 id 共用一個空 arm。
+3. ~~**`sub_A60CD0` 的 214 個 case**~~ **已解，見 §17.12。**
+   `CInterfaceLayer_VSLobby`。214 個 id 都有 handler，其中 96 個是舊表
+   完全沒有的。
 4. **`sub_C6E600` 410 個 id 中，哪些真的會被送出**。有 946 個呼叫點，
    但不知道執行期實際觸發哪些。
 5. **`ids.S2C` (175) 的來源不明**。`server/tools/gen_ids.py` 已不存在，
@@ -378,6 +383,9 @@ void CInterfaceLayer_X::sub_XXXXXXXX(int this, __int16 id, void *buf, __int16 le
 | `analysis/packet_coverage.json` | 逐 id 證據盤點 |
 | `analysis/verify_init_constants.py` | 59 個 coder 常量對拍 |
 | `analysis/verify_send_api.py` | 送包 API 佈局對拍 |
+| `analysis/verify_slot43.py` | 收包路徑 = vfn[43]，slot 40 不同 |
+| `analysis/extract_arms.py` | case 標籤 vs arm，fall-through 量化 |
+| `analysis/switch_arms.json` | 兩張大表的 arm 級結果 |
 | `analysis/extract_cases.py` | hex+decimal case 抽取 |
 | `analysis/coverage_audit.py` | 證據等級盤點 |
 | `analysis/packet_coverage.json` | 盤點結果（594→595 筆逐 id） |
@@ -385,3 +393,192 @@ void CInterfaceLayer_X::sub_XXXXXXXX(int this, __int16 id, void *buf, __int16 le
 | `analysis/packet_db.json` | **已修正**：595 筆，C→S 用 composer/blob，S→C 用 receiver |
 | `analysis/packet_db_before_fix.json` | 修正前快照，供對照 |
 | `analysis/dead_fixed_sends.json` | `sub_C6E650` 死碼記錄 |
+
+---
+
+## 17.11 ★ 遊戲封包的收與派發（本輪新解，關閉 §17.8-1）
+
+### 17.11.1 主迴圈
+
+```c
+int __thiscall CInterfaceLayer::sub_5E77E0(int this, float a2)
+{
+  ...
+  sub_C6E5E0();                                   // ① recv() → 環形緩衝
+  do {
+    if ( sub_C6E6A0(&v19, &v17, (char *)Src) == 0 )   // ② 解密
+      break;                                      //    v19=id v17=len Src=payload
+    if ( (unsigned __int16)v19 == 20000 ) {
+      *(_DWORD *)(this + 156) = timeGetTime();    // ③ 心跳，就地處理
+    } else {
+      *(_BYTE *)(this + 160) = 0;
+      sub_5ECE70((_DWORD **)this, v19, (__int16 *)Src, v17);   // ★ 第一層
+      (*(void (__thiscall **)(int, _DWORD, void *, _DWORD))(*(_DWORD *)this + 172))(
+          this,
+          (unsigned __int16)v19,                  // ★ 截成 u16
+          Src,
+          (unsigned __int16)v17);                 // ★ 第二層：vfn[43]
+      if ( *(_BYTE *)(this + 160) != 0 ) break;   //    handler 要求中止
+    }
+  } while ( *(_BYTE *)(this + 148) != 0 );
+  ...
+  if ( Time > *(_DWORD *)(this + 152) + 20000 ) {
+    v14 = sub_C6E600(20000, 0, v12);              // ★ 20 秒 keepalive
+    ...
+  }
+}
+```
+
+**四個硬事實**：
+
+1. `ProcessCoderPacket` **不在此路徑上**。它只在握手期由
+   `sub_C72710` 呼叫，且只認 `#11`（見 §17.1.3）。
+2. 派發有**兩層**：先 `sub_5ECE70`（層一，38 case），再 `vfn[43]`（層二，
+   介面層的 u16 派發器）。
+3. 傳給 `vfn[43]` 的 id 被 **cast 成 `unsigned __int16`**。
+4. `20000` 是心跳，繞過兩層派發，就地更新 `this+156`；且每 20 秒由
+   客戶端主動送 `sub_C6E600(20000, 0, ...)`。
+
+### 17.11.2 slot 40 與 slot 43 的分工
+
+```
+Lobby      vfn[43] = 0x6F4690  (u16 a2, 96 ids)     vfn[40] = 0x6F1310  (int a2, 41 ids)
+Room       vfn[43] = 0x80D250  (u16 a2, 107 ids)    vfn[40] = 0x82DBC0  (int a2, 31 ids)
+Tournament vfn[43] = 0x8A9510  (38 arms)
+```
+
+- **slot 43（offset +172）是收包路徑**。`sub_5E77E0` 只呼叫它。
+- **slot 40（offset +160）是另一個入口**，`sub_5E77E0` 不呼叫它。
+  它的 id 是 `int`，處理另一段 id 空間。
+
+> 這解釋了 §17.2 的謎團：`packet_db.json` 的 176 個 receiver id 混了
+> 兩個 slot，所以和只取 slot 43 的 `lobby_ids` 幾乎不重疊。
+>
+> 對伺服器的意義變得明確：**要送給客戶端的內層 packet id，必須是
+> slot 43 那組（96 / 107）**，因為那是 `sub_5E77E0` 唯一會呼叫的派發器。
+
+### 17.11.3 驗證
+
+`analysis/verify_slot43.py` —— **ALL PASS**（本輪新增），涵蓋：
+
+| 檢查 | 方法 |
+|---|---|
+| 三個 vtable 的 slot 43 指向正確函式 | 讀記憶體的 vtable 槽 |
+| slot 40 指向另一組函式 | 同上 |
+| slot 43 的 `a2` 是 `u16`、slot 40 是 `int` | 解析反編譯原型 |
+| `sub_5E77E0` 走 `vfn[43]` 且 cast 成 u16 | 大括號配對抽函式體 |
+| `ProcessCoderPacket` 只認 #11、只送 #12 | 同上 |
+
+### 17.11.4 對重寫的影響
+
+1. **心跳**：伺服器需接受 id `20000`、payload 0 bytes，並可忽略；
+   客戶端每 20 秒送一次。不回應不會斷線（沒有對應的伺服器回包）。
+2. **送包 id 白名單**：`lobby_ids` (96) ∪ `room_ids` (107) ∪
+   `tournament` (30)，這是客戶端 slot 43 會處理的集合。
+3. **`sub_5ECE70` 是層一**，38 個 case（帳本 §23）。它在介面層之前執行，
+   所以某些 id 在第一層就被吃掉，不會到 `vfn[43]`。重寫時若跳過層一，
+   行為會和真客戶端不同——但**對伺服器而言通常無害**，因為層一多是
+   更新客戶端自己的狀態（時間、旗標），不是回應伺服器。
+4. ★ **`sub_5ECE70` 的 38 個 case 中，哪些真的需要伺服器配合仍未逐一確認**。
+   目前只知道它會處理 20000 之前就被攔下的那些 id。
+
+---
+
+## 17.12 ★ `case` 標籤數 ≠ 處理數（本輪新解）
+
+`analysis/extract_arms.py` 把「case 標籤」和「實際 arm」分開統計。差別在
+fall-through：`case 8306: case 8309: case 8362: ... break;` 是一條 arm
+覆蓋多個 id，而**那些 id 的行為完全相同**。
+
+| 函式 | 所屬類別 | case 標籤 | arms | 會派發的 arm | 最大 fall-through |
+|---|---|---|---|---|---|
+| `sub_771450` | `CInterfaceLayer_MySpecialTeam` | **282** | **24** | 22 | **239 ids** |
+| `sub_A60CD0` | `CInterfaceLayer_VSLobby` | 214 | 97 | 97 | 44 ids |
+
+### `MySpecialTeam`：282 個 case 裡只有 22 個真的做事
+
+`sub_771450` 的 239 個連續 id（大部分是 6172–6742 這一段）共用一個空
+arm。它們**不是支援的封包**——客戶端收到就丟掉，和未知 id 的行為一樣。
+
+真正的 22 個 id：
+
+```
+6172, 6306, 6308, 6311, 6314, 6317, 6331, 6340, 6341, 6420,
+6710, 6712, 6714, 6716, 6718, 6720, 6722, 6724, 6728, 6730, 6738, 6742
+```
+
+其中 **9 個是舊 id 表完全沒有的**：
+
+```
+6710, 6714, 6716, 6718, 6720, 6722, 6724, 6738, 6742
+```
+
+> 這 9 個 id 先前不存在於 `lobby_ids` / `room_ids` / `base_ids` /
+> `tournament_ids` 任何一份表裡。**這是本輪新發現的真實路由。**
+
+### `VSLobby`：214 個都有 handler，96 個是新的
+
+`sub_A60CD0` 的 214 個 id 全部會呼叫東西（沒有空 arm）。與既有表的交集
+只有 118 個，**96 個是全新的**：
+
+```
+5032, 5034, 5046, 5051, 6009, 6140, 6222, 6390, 6392, 6758, 6760, 6762,
+7095, 8304, 8306, 8309, 8365, 8373, 8377, 8378, ...
+```
+
+### 大廳與房間共用 43 個 id（不是錯誤，是廣播）
+
+`LOBBY_ALL` (96) 和 `ROOM_ALL` (107) 有 **43 個交集**：
+
+```
+1501, 3004, 3461, 3514, 4010, 5002, 5202, 6017, 6030, 6039, 6041, 6084,
+6172, 6306, 6308, 6311, 6314, 6317, 6331, 6336, 6340, 6341, 6344, 6346,
+6348, 6350, 6712, 6728, 6730, 6835, 6896, 7100, 7101, 7112, 7301, 7420,
+7422, 8070, 8280, 9301, 9303, 10022, 32100
+```
+
+這是**正確的架構**：這些是跨介面廣播（聊天、系統訊息），不論玩家當時在
+大廳或房間都會被處理。`7101` 是帳本既有的「唯一雙向 id」，在兩邊都有
+handler 屬預期。
+
+> 我一開始把這個交集當成抽取錯誤，寫了「兩表必須互斥」的斷言，測試
+> 失敗才發現是架構特性。**這也是本輪的教訓之一：先問「這是不是設計
+> 如此」，再問「這是不是 bug」。**
+
+### ★ 第 9 個錯誤：`packet_db.json` 的 `TCP.VSLobby` receiver 是小 id
+
+`packet_db.json` 記錄 `TCP.VSLobby` 收 `[0, 1, 2, 3, 4, 5, 6, 7, 8, 12, ...]`
+這種值。那些**不是封包 id**——`build_packet_db.py` 在整個函式裡撈 `case`，
+把 `sub_A60CD0` 旁邊另一個 `switch (v23)`（操作 int 參數、值域 0–300 的
+分支）的 case 也混進來了。
+
+正確的做法是**只取 `switch (a2)` 那個**，因為 `a2` 才是收包 id。
+`extract_arms.py` 用的是函式體全域 `case`，對 `sub_A60CD0` 恰好正確
+（它只有一個 switch），但對 `sub_5E77E0` 周邊那些有多個 switch 的函式
+就會混。
+
+> **狀態：`packet_db.json` 的 `s2c_receivers` 欄位不可信，已在 §17.9
+> 第 9 項記錄。可靠的來源是 `switch_arms.json`（arm 級）與
+> `lobby_ids` / `room_ids`（slot 43 專用）。**
+
+---
+
+## 17.13 目前可用的權威 id 清單
+
+經過 §17.1–§17.12，**可以放心使用的**只有這幾份：
+
+| 用途 | 來源 | 數量 | 證據 |
+|---|---|---|---|
+| 客戶端送出的封包 id | `sub_C6E600` 第一參數 | 410 | A（946 呼叫點普查） |
+| 客戶端 slot 43 會處理的 id（大廳） | `sub_6F4690` | 96 | A（84 case + 12 `a2==`） |
+| 客戶端 slot 43 會處理的 id（房間） | `sub_80D250` | 107 | A（107 case） |
+| 客戶端 slot 43 會處理的 id（錦標） | `sub_8A9510` | 38 arms | A（既有 `verify_tournament.py`） |
+| MySpecialTeam 真 handler | `sub_771450` | 22 | A（arm 級，本輪） |
+| VSLobby 真 handler | `sub_A60CD0` | 214 | A（arm 級，本輪） |
+| composer 可編碼的 id | `composer_schemas.json` | 102 | A |
+
+**不可使用**：
+
+- `ids.S2C` (175) / `ids.C2S_ONLY` (419) —— 來源不明，`gen_ids.py` 已失蹤
+- `packet_db.json` 的 `s2c_receivers` —— 混了多個 switch（§17.12）
+- `sub_771450` / `sub_A60CD0` 的「case 數」282 / 214 —— 是標籤數不是處理數

@@ -86,6 +86,12 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== hex and decimal case labels both extracted ==="
     python3 analysis/extract_cases.py --check
+    echo
+    echo "=== receive path is vfn[43] ==="
+    python3 analysis/verify_slot43.py
+    echo
+    echo "=== case labels vs arms ==="
+    python3 analysis/extract_arms.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi
