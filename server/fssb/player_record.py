@@ -22,26 +22,37 @@ verified against the `memcpy` calls at 0x70D721..0x70DA3C:
 
     off  size  destination            meaning
       0    4   -                      variant tag, must be 1
-      4    4   [ebp-0x140]            unclassified
-      8    4   [ebp-0x13C]            unclassified (only low 16 bits used)
-     12    4   -                      unclassified
-     16    4   [ebp-0x2C]             unclassified
+      4    4   [ebp-0x20]             read into a local only, never stored
+      8    4   [ebp-0x140]            read into a local only
+     12    4   [ebp-0x13C]            read into a local only
+     16    4   [ebp-0x2C]             read into a local only
      20   15   v129+4057              **name**, fixed 15 bytes, NUL padded
-     35    4   v129+4236              unclassified
-     39    4   v129+4436              unclassified
-     43    4   v129+4248              unclassified
-     47    4   v129+4252              unclassified
+     35    4   v129+4236              unnamed player field
+     39    4   v129+4436              unnamed player field
+     43    4   v129+4248              unnamed player field
+     47    4   v129+4252              unnamed player field
      51    4   v128+3912 (2496)       **BP**
      55    4   v128+3916 (2500)       **SP**
-     59    4   v129+4256              unclassified
-     63    4   v129+4072              unclassified
-     67    4   v129+4076              unclassified
-      71    2   [ebp-0x138]            unclassified
-     73    2   v129+4268              unclassified
+     59    4   v129+4256              unnamed player field
+     63    4   v129+4072              **appearance id** (charactertype)
+     67    4   v129+4076              **appearance id** (skincolor)
+      71    2   [ebp-0x138]            read into a local only
+     73    2   v129+4268              unnamed player field
      75    4   count                  item list length
      79   4*n item ids               (each looked up via sub_557630; FIXED_SIZE 79)
-  79+4n   4   v194+184               unclassified
-  83+4n   4   v194+188               unclassified
+  79+4n   4   v194+184               unnamed player field
+  83+4n   4   v194+188               unnamed player field
+
+Every offset above was checked with a byte-ramp payload (payload[i] = 0x10+i):
+a byte 0xNN landing at a destination proves the source is payload[0xNN-0x10].
+That is immune to field width, unlike writing unique 32-bit markers into what
+turned out to be 16-bit slots - which produced two bogus "off by 4" readings.
+See analysis/verify_6011.py.
+
+Offsets 63 and 67 feed `sub_90CC30`, which stores them in +0x714 / +0x718.
++0x718 is only ever used to build an appearance resource path
+("customize\\item\\d%d%d.xml" / "c%d.xml"), so these two are customize
+part ids, not stats. Which part is which is inferred, not proven.
 
 The name is a **fixed 15-byte** field, not a length-prefixed string - that is
 what the machine code does (`push 0xf; ...; call memcpy`), so a longer name is
@@ -65,8 +76,8 @@ FIELDS = [
     (51, 3912, 'bp'),
     (55, 3916, 'sp'),
     (59, None, 'field_4256'),
-    (63, None, 'field_4072'),
-    (67, None, 'field_4076'),
+    (63, 4072, 'charactertype'),   # an appearance/customize part id
+    (67, 4076, 'skincolor'),       # an appearance/customize part id
 ]
 TRAILER_AFTER_COUNT = 8   # two more u32 after the item list
 

@@ -149,6 +149,90 @@ def main():
         print('  payload[%2d] -> +0x%-3X = %-8s %s'
               % (off, dst, hex(got), 'OK' if good else 'MISMATCH'))
 
+    # ---- the definitive field-source test: a byte ramp -----------------
+    # Give payload[i] the value 0x10+i for every real field position.  A byte
+    # 0xNN in a destination then means "payload[0xNN-0x10]", which works no
+    # matter how wide the destination field is.  This is the test that caught
+    # two bogus "everything is shifted by 4" readings caused by writing 32-bit
+    # unique markers into 16-bit slots.
+    print()
+    print('  byte-ramp field-source test:')
+    ramp = bytearray(len(raw))
+    struct.pack_into('<I', ramp, 0, 1)                 # variant
+    for off in (4, 8, 12, 16, 35, 39, 43, 47, 51, 55, 59, 63, 67):
+        for k in range(4):
+            ramp[off + k] = (0x10 + off + k) & 0xFF
+    for k in range(15):
+        ramp[20 + k] = (0x10 + 20 + k) & 0xFF          # name
+    for k in range(2):                                 # the two u16s
+        ramp[71 + k] = (0x10 + 71 + k) & 0xFF
+        ramp[73 + k] = (0x10 + 73 + k) & 0xFF
+    struct.pack_into('<I', ramp, 75, 0)                # N = 0
+
+    e2 = Emu()
+    mu2 = e2.mu
+    mu2.mem_write(CHKSTK, b'\xC3')
+    p2 = e2.alloc(0x8000)
+    this2 = e2.alloc(0x4000)
+    mgr2 = e2.alloc(0x100)
+    vt2 = e2.alloc(0x400)
+    g2 = e2.alloc(4)
+
+    def stub2(uc, a, size, ud):
+        sp = uc.reg_read(UC_X86_REG_ESP)
+        uc.reg_write(UC_X86_REG_EAX, p2)
+        uc.reg_write(UC_X86_REG_EIP,
+                     struct.unpack('<I', uc.mem_read(sp, 4))[0])
+        uc.reg_write(UC_X86_REG_ESP, sp + 4)
+
+    mu2.hook_add(UC_HOOK_CODE, stub2, begin=g2, end=g2)
+    mu2.mem_write(mgr2, struct.pack('<I', vt2))
+    mu2.mem_write(vt2 + 0x5C, struct.pack('<I', g2))
+    mu2.mem_write(this2 + 0x90, struct.pack('<I', mgr2))
+    pl2 = e2.alloc(0x400)
+    mu2.mem_write(pl2, bytes(ramp))
+    base2 = e2.esp0 - 0x3000
+    mu2.mem_write(base2 - 0x2A68, struct.pack('<I', this2))
+    mu2.mem_write(base2 - 0x148, struct.pack('<I', p2 + PLAYER_4056))
+    mu2.mem_write(base2 - 0x14C, struct.pack('<I', p2 + PLAYER_1416))
+    mu2.mem_write(base2 - 0x10, struct.pack('<I', pl2 + 4))
+    mu2.reg_write(UC_X86_REG_EBP, base2)
+    mu2.reg_write(UC_X86_REG_ESP, base2 - 0x100)
+    mu2.reg_write(UC_X86_REG_ECX, this2)
+    try:
+        mu2.emu_start(ENTRY, 0x11111111, count=400000)
+    except UcError:
+        pass
+
+    # (payload offset, base offset, width, label)
+    SOURCES = [
+        (35, PLAYER_4056 + 0x0B4, 4, '+0xFD8+0xB4'),
+        (39, PLAYER_4056 + 0x17C, 4, '+0xFD8+0x17C'),
+        (43, PLAYER_4056 + 0x0C0, 4, '+0xFD8+0xC0'),
+        (47, PLAYER_4056 + 0x0C4, 4, '+0xFD8+0xC4'),
+        (51, PLAYER_1416 + 0x9C0, 4, '+0x588+0x9C0  BP'),
+        (55, PLAYER_1416 + 0x9C4, 4, '+0x588+0x9C4  SP'),
+        (59, PLAYER_4056 + 0x0C8, 4, '+0xFD8+0xC8'),
+        (63, PLAYER_4056 + 0x010, 4, '+0xFD8+0x10'),
+        (67, PLAYER_4056 + 0x014, 4, '+0xFD8+0x14'),
+        (73, PLAYER_4056 + 0x0D4, 2, '+0xFD8+0xD4'),
+    ]
+    for want_off, dst, width, label in SOURCES:
+        got = bytes(mu2.mem_read(p2 + dst, width))
+        src = got[0] - 0x10
+        good = (src == want_off
+                and got == bytes((0x10 + want_off + k) & 0xFF
+                                 for k in range(width)))
+        ok &= good
+        print('    %-18s <- payload[%-2d]  %s'
+              % (label, src, 'OK' if good else 'MISMATCH want %d' % want_off))
+
+    nm = bytes(mu2.mem_read(p2 + PLAYER_4056 + 1, 15))
+    good = nm == bytes((0x10 + 20 + k) & 0xFF for k in range(15))
+    ok &= good
+    print('    %-18s <- payload[20]  %s'
+          % ('+0xFD8+1 name', 'OK' if good else 'MISMATCH'))
+
     # and the model in server/fssb/player_record.py must agree
     from fssb import player_record
     info = player_record.parse(raw)
