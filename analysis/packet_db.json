@@ -4621,14 +4621,14 @@
     "sig": "_BYTE *__thiscall CLogicLayer_Game::sub_A2FC90(int this, int a2, int a3, int a4)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -5275,67 +5275,8 @@
  },
  {
   "id": 1101,
-  "direction": "C->S/S->C",
-  "c2s_composers": [
-   {
-    "kind": "composer",
-    "addr": "00A30000",
-    "sig": "_DWORD *sub_A30000()",
-    "variant": "only",
-    "nfields": 12,
-    "size": null,
-    "fields": [
-     [
-      "u32",
-      "dword_11B6D08"
-     ],
-     [
-      "u32",
-      "v2"
-     ],
-     [
-      "bytes",
-      "dword_11B6CEC len=v2"
-     ],
-     [
-      "u32",
-      "dword_11B6CFC"
-     ],
-     [
-      "u32",
-      "dword_11B6C7C"
-     ],
-     [
-      "u32",
-      "dword_11B6D00"
-     ],
-     [
-      "u32",
-      "dword_11B6D04"
-     ],
-     [
-      "f32",
-      "flt_11B6D0C"
-     ],
-     [
-      "u32",
-      "dword_11B6E04"
-     ],
-     [
-      "u32",
-      "v1"
-     ],
-     [
-      "bytes",
-      "(void *)dword_11B6D14[3 * i] len=v1"
-     ],
-     [
-      "u32",
-      "dword_11B6C80"
-     ]
-    ]
-   }
-  ],
+  "direction": "S->C",
+  "c2s_composers": [],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [
@@ -5353,7 +5294,7 @@
    }
   ],
   "tx_size": null,
-  "payload_model": "composer-fields"
+  "payload_model": null
  },
  {
   "id": 1102,
@@ -5482,8 +5423,23 @@
  },
  {
   "id": 1231,
-  "direction": "S->C",
-  "c2s_composers": [],
+  "direction": "C->S/S->C",
+  "c2s_composers": [
+   {
+    "kind": "composer",
+    "addr": "00A4CEE0",
+    "sig": "_DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)",
+    "variant": "only",
+    "nfields": 1,
+    "size": 1,
+    "fields": [
+     [
+      "u8",
+      "v4"
+     ]
+    ]
+   }
+  ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [
@@ -5494,8 +5450,8 @@
     "handles": true
    }
   ],
-  "tx_size": null,
-  "payload_model": null
+  "tx_size": 1,
+  "payload_model": "composer-fields"
  },
  {
   "id": 1240,
@@ -5539,8 +5495,31 @@
  },
  {
   "id": 1241,
-  "direction": "S->C",
-  "c2s_composers": [],
+  "direction": "C->S/S->C",
+  "c2s_composers": [
+   {
+    "kind": "composer",
+    "addr": "00A4D080",
+    "sig": "_DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)",
+    "variant": "only",
+    "nfields": 3,
+    "size": 3,
+    "fields": [
+     [
+      "u8",
+      "v6"
+     ],
+     [
+      "u8",
+      "v5"
+     ],
+     [
+      "u8",
+      "v4"
+     ]
+    ]
+   }
+  ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [
@@ -5551,8 +5530,8 @@
     "handles": true
    }
   ],
-  "tx_size": null,
-  "payload_model": null
+  "tx_size": 3,
+  "payload_model": "composer-fields"
  },
  {
   "id": 1242,
@@ -5694,7 +5673,7 @@
     "sig": "_DWORD *__thiscall sub_A154C0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -5708,7 +5687,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -5738,6 +5717,32 @@
      [
       "u8",
       "v5"
+     ]
+    ]
+   },
+   {
+    "kind": "composer",
+    "addr": "00A4D770",
+    "sig": "void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)",
+    "variant": "only",
+    "nfields": 4,
+    "size": 4,
+    "fields": [
+     [
+      "u8",
+      "v18"
+     ],
+     [
+      "u8",
+      "v20"
+     ],
+     [
+      "u8",
+      "v7"
+     ],
+     [
+      "u8",
+      "v8"
      ]
     ]
    }
@@ -5842,8 +5847,27 @@
  },
  {
   "id": 1305,
-  "direction": "S->C",
-  "c2s_composers": [],
+  "direction": "C->S/S->C",
+  "c2s_composers": [
+   {
+    "kind": "composer",
+    "addr": "00A4CFA0",
+    "sig": "_DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)",
+    "variant": "only",
+    "nfields": 2,
+    "size": 2,
+    "fields": [
+     [
+      "u8",
+      "v4"
+     ],
+     [
+      "u8",
+      "v6"
+     ]
+    ]
+   }
+  ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [
@@ -5860,8 +5884,8 @@
     "handles": true
    }
   ],
-  "tx_size": null,
-  "payload_model": null
+  "tx_size": 2,
+  "payload_model": "composer-fields"
  },
  {
   "id": 1501,
@@ -6912,7 +6936,7 @@
     "sig": "_DWORD *__thiscall sub_A58CC0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -6926,7 +6950,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -6939,7 +6963,7 @@
     "sig": "_DWORD *__thiscall sub_A58D50(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -6953,7 +6977,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -6966,7 +6990,7 @@
     "sig": "_DWORD *__thiscall sub_A387D0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -6980,7 +7004,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -6993,7 +7017,7 @@
     "sig": "_DWORD *__thiscall sub_A38860(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -7007,7 +7031,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -12974,7 +12998,7 @@
     "sig": "_DWORD *__thiscall sub_A479D0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -12988,7 +13012,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13033,7 +13057,7 @@
     "sig": "_DWORD *__thiscall sub_A47DD0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13047,7 +13071,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13060,7 +13084,7 @@
     "sig": "_DWORD *__thiscall sub_A47F10(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13074,7 +13098,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13137,7 +13161,7 @@
     "sig": "_DWORD *__thiscall sub_A37CD0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    },
    {
@@ -13146,7 +13170,7 @@
     "sig": "_DWORD *__thiscall sub_A48700(_DWORD **this, int a2)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13160,7 +13184,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13173,7 +13197,7 @@
     "sig": "_DWORD *__thiscall sub_A37DF0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13187,7 +13211,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13200,14 +13224,14 @@
     "sig": "_DWORD *__thiscall sub_A47A60(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13220,14 +13244,14 @@
     "sig": "_DWORD *__thiscall sub_A47AF0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13269,14 +13293,14 @@
     "sig": "_DWORD *__thiscall sub_A47C10(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13289,7 +13313,7 @@
     "sig": "_DWORD *__thiscall sub_A37C40(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    },
    {
@@ -13317,7 +13341,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13481,7 +13505,7 @@
     "sig": "_DWORD *__thiscall sub_A37D60(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    },
    {
@@ -13490,7 +13514,7 @@
     "sig": "_DWORD *__thiscall sub_A48660(_DWORD **this, int a2)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13504,7 +13528,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13517,7 +13541,7 @@
     "sig": "_DWORD *__thiscall sub_A15550(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13531,7 +13555,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13544,7 +13568,7 @@
     "sig": "_DWORD *__thiscall sub_A155E0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13558,7 +13582,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13571,7 +13595,7 @@
     "sig": "void __thiscall sub_A4A9B0(int this, float a2)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    },
    {
@@ -13580,14 +13604,14 @@
     "sig": "_DWORD *__thiscall sub_A4CAD0(int this, int a2)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13600,14 +13624,14 @@
     "sig": "_DWORD *__thiscall sub_A47B80(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13737,14 +13761,14 @@
     "sig": "_DWORD *__thiscall sub_A47D40(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13757,7 +13781,7 @@
     "sig": "_DWORD *__thiscall sub_A15430(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
@@ -13771,7 +13795,7 @@
     "handles": true
    }
   ],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13784,14 +13808,14 @@
     "sig": "_DWORD *__thiscall sub_A4C9B0(int this, int a2)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {
@@ -13804,14 +13828,14 @@
     "sig": "_DWORD *__thiscall sub_A152F0(_DWORD **this)",
     "variant": "only",
     "nfields": 0,
-    "size": 0,
+    "size": null,
     "fields": []
    }
   ],
   "c2s_blob": [],
   "n_blob_sends": 0,
   "s2c_receivers": [],
-  "tx_size": 0,
+  "tx_size": null,
   "payload_model": "composer-fields"
  },
  {

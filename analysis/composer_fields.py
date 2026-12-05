@@ -68,6 +68,16 @@ for addr, _ in starts:
     m = ctor_re.search(text)
     if not m: continue
     holder, pid = m.group(1), int(m.group(2))
+    # A composer is a *sender* only if the function hands the buffer to the
+    # send path.  There are exactly two such functions, found by looking for
+    # every call that takes the composer as its second argument:
+    #     sub_A1A8D0(this, composer, 1)   107 sites
+    #     sub_A57890(this, composer, 1)    32 sites
+    # 107 + 32 = 139 = the number of senders, which is the check that the set
+    # is complete.  Testing only for sub_A1A8D0 classified 30 senders as
+    # readers and dropped the sender count to 109.
+    SEND_FNS = ('sub_A1A8D0(', 'sub_A57890(')
+    is_reader = not any(f in text for f in SEND_FNS)
     # ordered writer calls on the composer object.
     # NOTE: IDA often emits the same field TWICE (once in an `if (dword_11B6A68!=0)`
     # branch with a converted value, once in the else branch).  We split the body
@@ -100,12 +110,28 @@ for addr, _ in starts:
             k += 1
         else_pos = text.find('else', k)
         variants = [text[:else_pos], text[else_pos:]] if else_pos > 0 else [text]
-    fields = []
-    pick = 0
-    for v in variants:
-        f = seg_fields(v)
-        if f: fields = f; pick = variants.index(v); break
-    variant_name = ('if(dword_11B6A68!=0)' if pick == 0 and len(variants) > 1 else 'else') if len(variants) > 1 else 'only'
+    # Both branches matter.  A composer that writes
+    #     u8 u16 u16 u16   when dword_11B6A68 != 0   (7 bytes)
+    #     u8 f32 f32 f32   otherwise                 (13 bytes)
+    # sends two different payload layouts under one packet id, and a server
+    # that only knows the first one mis-parses every packet from a client in
+    # the other mode.  The old code kept `variants[0]` and dropped the rest.
+    branch_fields = []
+    for idx, v in enumerate(variants):
+        # an empty field list is a real outcome - some composers write nothing
+        # the extractor can see - and dropping those entries loses ids.  The
+        # first version of this patch did exactly that and 139 senders became
+        # 82.
+        f = seg_fields(v) or []
+        nm = ('if(dword_11B6A68!=0)' if idx == 0 else 'else') \
+            if len(variants) > 1 else 'only'
+        fixed = (None if (not f or any(x['t'] == 'bytes' for x in f))
+                 else sum(x['size'] for x in f))
+        branch_fields.append(dict(variant=nm, nfields=len(f), fixed_size=fixed,
+                                  fields=f))
+    fields = branch_fields[0]['fields']
+    variant_name = branch_fields[0]['variant']
+    fixed = branch_fields[0]['fixed_size']
     # signature line
     sig = ''
     for ln in b:
@@ -113,10 +139,14 @@ for addr, _ in starts:
         if t and not t.startswith('//'):
             sig = t
             break
-    # fixed size if no variable-length field
-    fixed = None if any(f['t'] == 'bytes' for f in fields) else sum(f['size'] for f in fields)
-    schemas.append(dict(addr='%08X' % addr, id=pid, sig=sig[:200], variant=variant_name,
-                        nfields=len(fields), fixed_size=fixed, fields=fields))
+    sizes = sorted({x['fixed_size'] for x in branch_fields
+                    if x['fixed_size'] is not None})
+    schemas.append(dict(addr='%08X' % addr, id=pid, is_reader=is_reader,
+                        sig=sig[:200], variant=variant_name,
+                        nfields=len(fields), fixed_size=fixed, fields=fields,
+                        variants=branch_fields,
+                        variant_sizes=sizes,
+                        size_depends_on_branch=len(sizes) > 1))
 
 schemas.sort(key=lambda d: (d['id'], d['addr']))
 json.dump(schemas, open('analysis/composer_schemas.json', 'w'), indent=1)

@@ -96,6 +96,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo "=== sub_5ECE70 layer one: 61 ids, not 38 and not 606 ==="
     python3 analysis/verify_base_common.py
     echo
+    echo "=== composer senders, branches and writer widths ==="
+    python3 analysis/verify_composer_branches.py
+    echo
     echo "=== which send sites the client can actually reach ==="
     python3 analysis/reachability.py
     echo
