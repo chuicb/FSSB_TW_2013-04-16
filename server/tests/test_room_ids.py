@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
 
-from fssb import base_ids, lobby_ids, room_ids
+from fssb import base_ids, lobby_ids, room_ids, tournament_ids
 
 
 def main():
@@ -73,6 +73,59 @@ def main():
     check('6420/6421/6422/6423 map to VT 44/45/47/46',
           [base_ids.handler(i) for i in (6420, 6421, 6422, 6423)]
           == ['VT[44]', 'VT[45]', 'VT[47]', 'VT[46]'])
+
+    # ---- the tournament layer: sub_8A9510 -------------------------------
+    print()
+    print('  tournament layer (CInterfaceLayer_Tournament::sub_8A9510):')
+    check('30 ids dispatched by sub_8A9510',
+          len(tournament_ids.ALL) == 30, str(len(tournament_ids.ALL)))
+    check('they cover every id the base layer forwards, bar one',
+          base_ids.FORWARDED - tournament_ids.ALL == tournament_ids.DROPPED,
+          str(sorted(base_ids.FORWARDED - tournament_ids.ALL)))
+    check('the one gap is 8365, dropped silently',
+          tournament_ids.DROPPED == frozenset([8365]),
+          str(sorted(tournament_ids.DROPPED)))
+
+    check('8370 -> sub_8AAC70', tournament_ids.handler(8370) == 'sub_8AAC70',
+          str(tournament_ids.handler(8370)))
+    check('8372 is a vtable slot, not a plain function',
+          tournament_ids.handler(8372) == 'VT[57]',
+          str(tournament_ids.handler(8372)))
+    # resolve VT[57] for real.  sub_8A9510 sits in slot 43 (+0xAC) of the
+    # tournament vtable - that is the slot sub_5EB9C0 calls - so the vtable
+    # base is that reference minus 43 slots, and slot 57 can then be read.
+    import struct
+    exe = os.path.join(HERE, '..', '..', 'FreeStyleU_DEVM.exe')
+    if os.path.exists(exe):
+        import pefile
+        pe = pefile.PE(exe)
+        img = pe.get_memory_mapped_image()
+        base = pe.OPTIONAL_HEADER.ImageBase
+        # the vtable stores RVAs, not VAs (dispatch_precise reads them the
+        # same way), so 0x8A9510 is stored literally as 00 95 8A 00
+        ref = img.find(struct.pack('<I', 0x8A9510))
+        vtab = (ref - 43 * 4) if ref >= 0 else None
+        slot57 = (struct.unpack_from('<I', img, vtab + 57 * 4)[0]
+                  if vtab is not None else None)
+        check('tournament vtable slot 57 is sub_8AE5E0',
+              slot57 == 0x8AE5E0, hex(slot57) if slot57 else 'not found')
+        check('slot 43 (+0xAC) is the packet dispatcher sub_8A9510',
+              vtab is not None and
+              struct.unpack_from('<I', img, vtab + 43 * 4)[0] == 0x8A9510)
+    else:
+        print('  (EXE not present, skipping vtable resolution)')
+
+    # direction: nothing here is client->server except the request ids
+    check('22 request ids', len(tournament_ids.REQUESTS) == 22,
+          str(len(tournament_ids.REQUESTS)))
+    check('no request id doubles as a server->client id',
+          not (set(tournament_ids.REQUESTS) & tournament_ids.ALL))
+    check('8369 elicits 8370',
+          tournament_ids.response_for(8369) == 8370,
+          str(tournament_ids.response_for(8369)))
+    check('8360 elicits 8362',
+          tournament_ids.response_for(8360) == 8362,
+          str(tournament_ids.response_for(8360)))
 
     only_base = [i for i in base_ids.ALL
                  if i not in lobby_ids.ALL and i not in room_ids.ALL]

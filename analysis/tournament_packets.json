@@ -1,0 +1,489 @@
+{
+ "5002": {
+  "name": "TournamentChat",
+  "tmsg": "T_MSG_CHAT_001",
+  "note": "chat line; byte at +4 is channel/type",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    1,
+    "u8",
+    "chat type"
+   ],
+   [
+    5,
+    null,
+    "bytes",
+    "chat text"
+   ]
+  ]
+ },
+ "8066": {
+  "name": "TournamentMatchInfo",
+  "tmsg": "T_MSG_MATCH_072/TOURNAMENT_014",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    8,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    12,
+    16,
+    "bytes",
+    "?"
+   ],
+   [
+    28,
+    2,
+    "u16",
+    "?"
+   ],
+   [
+    30,
+    4,
+    "u32",
+    "?"
+   ]
+  ]
+ },
+ "8362": {
+  "name": "TournamentRoomList",
+  "tmsg": "T_MSG_TOURNAMENT_001..",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "->this+332"
+   ],
+   [
+    8,
+    4,
+    "u32",
+    "->this+324"
+   ],
+   [
+    12,
+    4,
+    "u32",
+    "->this+320"
+   ],
+   [
+    16,
+    4,
+    "u32",
+    "N"
+   ],
+   [
+    20,
+    null,
+    "items",
+    "stride 12: u32|u32|u32"
+   ]
+  ]
+ },
+ "8363": {
+  "name": "TournamentRoomAdd",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "->this+332"
+   ],
+   [
+    8,
+    4,
+    "u32",
+    "N"
+   ],
+   [
+    12,
+    null,
+    "items",
+    "stride ?"
+   ]
+  ]
+ },
+ "8367": {
+  "name": "TournamentChief",
+  "tmsg": "-",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "->this+420"
+   ],
+   [
+    8,
+    4,
+    "u32",
+    "->+428?"
+   ],
+   [
+    12,
+    4,
+    "u32",
+    "M"
+   ],
+   [
+    16,
+    4,
+    "u32",
+    "->mgr+112"
+   ],
+   [
+    20,
+    4,
+    "u32",
+    "->mgr+116"
+   ],
+   [
+    24,
+    null,
+    "items",
+    "M x [u32|u32|u32|33B name|u32|u32|u32|K x [u32|15B]] then u32 tail"
+   ]
+  ]
+ },
+ "8370": {
+  "name": "TournamentEnter_Res",
+  "tmsg": "T_MSG_MATCH_045",
+  "layout": [
+   [
+    0,
+    4,
+    "i32",
+    "error (0=ok,-1,-4,-31)"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "room_id"
+   ],
+   [
+    8,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    12,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    16,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    20,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    24,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    28,
+    33,
+    "str33",
+    "tournament name"
+   ],
+   [
+    61,
+    17,
+    "str17",
+    "?"
+   ]
+  ],
+  "total": 78
+ },
+ "8375": {
+  "name": "TournamentCamp",
+  "tmsg": "T_MSG_TOURNAMENT_037/CAMPCOMPETION_001/003",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    8,
+    null,
+    "bytes",
+    "?"
+   ]
+  ]
+ },
+ "8388": {
+  "name": "TournamentNotice",
+  "tmsg": "T_MSG_TOURNAMENT_001",
+  "layout": [],
+  "note": "reads no payload"
+ },
+ "8390": {
+  "name": "TournamentRoomTitle",
+  "tmsg": "T_MSG_TOURNAMENT_002",
+  "layout": [
+   [
+    0,
+    33,
+    "str33",
+    "room title -> mgr+133"
+   ]
+  ]
+ },
+ "8392": {
+  "name": "TournamentRoomPass",
+  "tmsg": "T_MSG_TOURNAMENT_003",
+  "layout": [
+   [
+    0,
+    17,
+    "str17",
+    "room password -> mgr+168"
+   ]
+  ]
+ },
+ "8394": {
+  "name": "TournamentKick",
+  "layout": [
+   [
+    0,
+    1,
+    "u8",
+    "?"
+   ],
+   [
+    1,
+    15,
+    "str15",
+    "name"
+   ]
+  ]
+ },
+ "8398": {
+  "name": "TournamentRoomInfo",
+  "tmsg": "T_MSG_TOURNAMENT_011",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    8,
+    33,
+    "str33",
+    "room name"
+   ],
+   [
+    41,
+    null,
+    "bytes",
+    "?"
+   ]
+  ]
+ },
+ "8399": {
+  "name": "TournamentUserList",
+  "tmsg": "T_MSG_TOURNAMENT_012/019",
+  "layout": [
+   [
+    0,
+    15,
+    "str15",
+    "?"
+   ]
+  ]
+ },
+ "8410": {
+  "name": "TournamentRanking",
+  "layout": [
+   [
+    0,
+    33,
+    "str33",
+    "?"
+   ],
+   [
+    33,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    37,
+    null,
+    "items",
+    "?"
+   ]
+  ]
+ },
+ "8414": {
+  "name": "TournamentBroadcast",
+  "tmsg": "T_MSG_TOURNAMENT_028/029",
+  "layout": [
+   [
+    0,
+    33,
+    "str33",
+    "name"
+   ]
+  ]
+ },
+ "8422": {
+  "name": "TournamentRoomSettings",
+  "tmsg": "T_MSG_TOURNAMENT_045",
+  "layout": [
+   [
+    0,
+    15,
+    "str15",
+    "a"
+   ],
+   [
+    15,
+    15,
+    "str15",
+    "b"
+   ],
+   [
+    30,
+    15,
+    "str15",
+    "c"
+   ],
+   [
+    45,
+    null,
+    "bytes",
+    "?"
+   ]
+  ]
+ },
+ "10022": {
+  "name": "Shout",
+  "tmsg": "T_MSG_SHOUT_002/004/017",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    4,
+    4,
+    "u32",
+    "?"
+   ],
+   [
+    8,
+    null,
+    "bytes",
+    "text"
+   ]
+  ]
+ },
+ "8385": {
+  "name": "(pure-notify)",
+  "layout": [],
+  "note": "no payload read; builds chat text from local state"
+ },
+ "8416": {
+  "name": "(pure-notify)",
+  "layout": [],
+  "note": "no payload read; builds chat text from local state"
+ },
+ "8417": {
+  "name": "(pure-notify)",
+  "layout": [],
+  "note": "no payload read; builds chat text from local state"
+ },
+ "8418": {
+  "name": "(pure-notify)",
+  "layout": [],
+  "note": "no payload read; builds chat text from local state"
+ },
+ "8421": {
+  "name": "(pure-notify)",
+  "layout": [],
+  "note": "no payload read; builds chat text from local state"
+ },
+ "8372": {
+  "name": "TournamentLeave/End",
+  "tmsg": "-",
+  "handler": "sub_8AE5E0 (vtable +0xE4 = VT[57])",
+  "layout": [
+   [
+    0,
+    4,
+    "u32",
+    "mode: 0 = leave/end, runs sub_8A32C0 cleanup"
+   ]
+  ]
+ }
+}
