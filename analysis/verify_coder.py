@@ -50,3 +50,9 @@ for t in range(N):
         print('C->S FAIL t=%d' % t, None if res is None else (res[0], res[1].hex())); break
     good2 += 1
 print('C->S : %d/%d packets decoded by the server model' % (good2, N))
+
+if good == N and good2 == N:
+    print('ALL PASS')
+    sys.exit(0)
+print('FAILED')
+sys.exit(1)

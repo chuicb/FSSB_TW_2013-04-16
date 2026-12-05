@@ -51,6 +51,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo "=== packet direction ==="
     python3 analysis/verify_direction.py
     echo
+    echo "=== 600/600 packets through the real coder ==="
+    python3 analysis/verify_coder.py
+    echo
     echo "=== 3002 kind-1/2 room fields vs real machine code ==="
     python3 analysis/verify_3002_rooms.py
     echo

@@ -33,13 +33,15 @@
 | 6..7 | 2 | payload 長度（LE u16） |
 | 8.. | n | payload |
 
-驗證：`coder.py` 與真實客戶端互通（`test_socket.py`、`test_vs_real_client.py`）。
+驗證：`test_socket.py`、`test_vs_real_client.py`（真實互通）；
+`analysis/verify_coder.py` 300/300 進真實 `DecodePacket` 也全過。
 
 **加密框（Framed）** ✅ A
 
 - 8 bytes 編碼標頭 + XOR 過的 body
 - C→S 長度：`((buf[7] | buf[4] << 8) ^ k) & 0xFFFF`
-- 驗算：`analysis/verify_coder.py` 600/600 全中
+- 驗算：`analysis/verify_coder.py` S→C 300/300（真實客戶端 `DecodePacket`）
+  ＋ C→S 300/300（真實 `EncodePacket` → 伺服器模型），會 `exit 1`。
 
 ### 1.2 握手
 
