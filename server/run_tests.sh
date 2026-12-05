@@ -62,6 +62,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 8280/8408 payloadless room exits ==="
     python3 analysis/verify_room_exit.py
+    echo
+    echo "=== lobby 96 / room 107: tables + inline arms ==="
+    python3 analysis/verify_table_sizes.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi
