@@ -3,6 +3,8 @@
  *   node --experimental-strip-types server/test/schemas.ts
  */
 import { fixedLength, lookup, pick } from '../src/schemas.ts';
+import { schemas } from '../src/schemas.ts';
+import { readFileSync } from 'node:fs';
 import { Reader, Writer } from '../src/codec.ts';
 import { encodeHalf, decodeHalf } from '../src/half.ts';
 
@@ -41,5 +43,49 @@ check(fixedLength(pick(lookup(1103)!.c2s, false)) === 4, '1103 C2S 應為 4 byte
 
 // 5. 1101 C2S：可變長（含 bytes），fixedLength 應回 undefined
 check(fixedLength(pick(lookup(1101)!.c2s, false)) === undefined, '1101 C2S 應為變長');
+
+// 6. 跨檔案一致性：TS 欄位表算出的固定長度，必須等於 Python 抽取結果
+//    （tools/spec_fields.json）。這是唯一能保證兩邊不會各自走偏的方法。
+type PyField = [string, string];
+interface PyVariant { cond: string | null; fields: PyField[] }
+interface PyEntry { op: number; c2s?: { func: string; variants: PyVariant[] }[] }
+const SIZE: Record<string, number> = { i8: 1, u8: 1, i16: 2, u16: 2, i32: 4, u32: 4, f32: 4, bytes: 0 };
+const py: Record<string, PyEntry> = JSON.parse(
+  readFileSync(new URL('../../tools/spec_fields.json', import.meta.url), 'utf8'));
+
+function pyFixed(fields: PyField[]): number | undefined {
+  let n = 0;
+  for (const [t] of fields) {
+    if (SIZE[t] === undefined || SIZE[t] === 0) return undefined;
+    n += SIZE[t];
+  }
+  return n;
+}
+
+let compared = 0;
+for (const s of schemas) {
+  const entry = py[String(s.op)];
+  if (!entry?.c2s?.length) continue;
+  // 同一個 op 可能有多個 C2S 寫入端（練習版／對戰版），長度可能不同；
+  // 只要 TS 的長度命中其中任何一個就算一致。
+  const accepted = new Set<number>();
+  for (const site of entry.c2s) {
+    for (const v of site.variants) {
+      const n = pyFixed(v.fields);
+      if (n !== undefined) accepted.add(n);
+    }
+  }
+  if (accepted.size === 0) continue;             // 全是變長，跳過
+  for (const c of [true, false]) {
+    const mine = fixedLength(pick(s.c2s, c));
+    if (mine === undefined) continue;
+    compared++;
+    if (!accepted.has(mine)) {
+      console.log(`FAIL: op ${s.op} compressed=${c} TS=${mine} 允許=${[...accepted].join('/')}`);
+      bad++;
+    }
+  }
+}
+console.log(`  跨檔案比對 ${compared} 組固定長度`);
 
 console.log(bad === 0 ? 'PASS: 欄位表與 spec 長度一致' : `${bad} 項不符`);

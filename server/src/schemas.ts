@@ -141,6 +141,91 @@ export const schemas: OpcodeSchema[] = [
       },
     ],
   },
+  // ------------------------------------------------------------------
+  // 球場物件同步（1027–1034）：同一模式「3 bytes 狀態 + 座標 + 尾欄位」
+  // ------------------------------------------------------------------
+  {
+    op: 1027,
+    name: '物件位置同步（三／四軸）',
+    // C2S：練習版 00993AA0 送 3 軸（9/15），對戰版 00A225E0 送 4 軸（11/19）。
+    // S2C：sub_A22860 一律讀 4 軸（11/19）。w 為第 4 個座標。
+    c2s: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('w','half')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('w','f32')] },
+    ],
+    s2c: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('w','half')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('w','f32')] },
+    ],
+  },
+  {
+    op: 1028,
+    name: '物件位置同步（雙軸）',
+    c2s: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32')] },
+    ],
+    s2c: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32')] },
+    ],
+  },
+  {
+    op: 1029,
+    name: '物件速度／向量（不受壓縮影響）',
+    c2s: [{ fields: [f('a','u32'), f('b','u32'), f('c','u32'), f('x','f32'), f('y','f32'), f('z','f32')] }],
+    s2c: [{ fields: [f('a','u32'), f('b','u32'), f('c','u32'), f('x','f32'), f('y','f32'), f('z','f32')] }],
+  },
+  {
+    op: 1030,
+    name: '物件運動參數（不受壓縮影響）',
+    c2s: [{ fields: [f('a','u32'), f('b','u32'), f('f0','f32'), f('f1','f32'), f('f2','f32'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+    s2c: [{ fields: [f('a','u32'), f('b','u32'), f('f0','f32'), f('f1','f32'), f('f2','f32'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+  },
+  {
+    op: 1031,
+    name: '物件位置 + 旗標',
+    // 注意：客戶端（00993C60）只寫到 n1，總長 13 / 17 bytes；
+    // 對戰版 00A23920 多一個 n2，但那是伺服器→客戶端的方向（S2C 17 / 21）。
+    c2s: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('f1','u8'), f('f2','u8'), f('n1','i32')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('f1','u8'), f('f2','u8'), f('n1','i32')] },
+    ],
+    s2c: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('f1','u8'), f('f2','u8'), f('n1','i32'), f('n2','i32')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('f1','u8'), f('f2','u8'), f('n1','i32'), f('n2','i32')] },
+    ],
+  },
+  {
+    op: 1032,
+    name: '物件狀態切換（兩位元組）',
+    c2s: [{ fields: [f('a','u8'), f('b','i8')] }],
+    s2c: [{ fields: [f('a','u8'), f('b','i8')] }],
+  },
+  {
+    op: 1033,
+    name: '物件位置（單一位元組 + 三軸）',
+    c2s: [
+      { compressed: true, fields: [f('a','u8'), f('x','half'), f('y','half'), f('z','half')] },
+      { compressed: false, fields: [f('a','u8'), f('x','f32'), f('y','f32'), f('z','f32')] },
+    ],
+    s2c: [
+      { compressed: true, fields: [f('a','u8'), f('x','half'), f('y','half'), f('z','half')] },
+      { compressed: false, fields: [f('a','u8'), f('x','f32'), f('y','f32'), f('z','f32')] },
+    ],
+  },
+  {
+    op: 1034,
+    name: '物件位置 + 尾旗標',
+    c2s: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('tail','u8')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('tail','u8')] },
+    ],
+    s2c: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('tail','u8')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('tail','u8')] },
+    ],
+  },
 ];
 
 /** 取某個 opcode 的欄位描述；找不到回 undefined。 */

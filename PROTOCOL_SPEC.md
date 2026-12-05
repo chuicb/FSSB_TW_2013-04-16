@@ -373,7 +373,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 
 | opcode | S2C handler | 語意字串 | C2S 欄位 | S2C 欄位 |
 |---:|---|---|---|---|
-| **1000** | `sub_A4E430` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 |
+| **1000** | `sub_A4E430` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 | `@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 |
 | **1001** | `sub_A1B370` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 |
 | **1003** | `sub_A245B0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int8 `@5` int16 `@7` int16 `@9` int16 `@11` int16 `@13` int16 `@15` int16 `@17` int16 `@19` int16 `@21` int8 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint16 `@7` uint16 `@9` uint16 `@11` uint16 `@13` uint16 `@15` uint16 `@17` uint16 `@19` uint16 `@21` uint8 |
 | **1004** | `sub_A24A60` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 |
@@ -397,8 +397,8 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **1026** | `sub_A22300` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 |
 | **1027** | `sub_A22860` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 `@9` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 `@9` uint16 |
 | **1028** | `sub_A1B640` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 |
-| **1029** | `sub_A1D3A0` |  | `@0` int32 `@4` int32 `@8` int32 `@12` float32 `@16` float32 `@20` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 |
-| **1030** | `sub_A1C4F0` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 |
+| **1029** | `sub_A1D3A0` |  | `@0` int32 `@4` int32 `@8` int32 `@12` float32 `@16` float32 `@20` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 |
+| **1030** | `sub_A1C4F0` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 | `@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 |
 | **1031** | `sub_A23BE0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int8 `@8` int8 `@9` int32 `@13` int32 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint8 `@8` uint8 `@9` uint32 `@13` uint32 |
 | **1032** | `sub_A23EA0` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
 | **1033** | `sub_A240E0` |  | `@0` int8 `@1` int16 `@3` int16 `@5` int16 **(壓縮關)** | `@0` uint8 `@1` uint16 `@3` uint16 `@5` uint16 |
@@ -406,8 +406,8 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **1035** | `sub_A1AFB0` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
 | **1036** | `—` |  | `@0` int32 `@4` float32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 | — |
 | **1037** | `—` |  |  | — |
-| **1038** | `sub_A1D1A0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 |
-| **1039** | `sub_A22560` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 |
+| **1038** | `sub_A1D1A0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 |
+| **1039** | `sub_A22560` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 |
 | **1040** | `sub_A21950` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 |
 | **1041** | `sub_A1BCA0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 |
 | **1042** | `sub_A1DD10` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 |
@@ -416,11 +416,11 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **1045** | `sub_A1DE50` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
 | **1046** | `sub_A38F80` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
 | **1047** | `sub_A41090` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
-| **1060** | `sub_A1D010` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 |
-| **1101** | `sub_A30320` | LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserLogin | `@0` int32 `@4` int32 `bytes` `int32` `int32` `int32` `int32` `float32` `int32` `int32` `bytes` `int32` | `@0` uint32 `@4` uint32 `@8` uint32 `bytes` `uint32` `uint32` `uint32` `uint32` `uint32` `uint32` `bytes` `uint32` `uint32` `uint32` `uint32` |
+| **1060** | `sub_A1D010` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 |
+| **1101** | `sub_A30320` | LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserLogin | `@0` int32 `@4` int32 `bytes` `int32` `int32` `int32` `int32` `float32` `int32` `int32` `bytes` `int32` | `@0` uint32 `@4` uint32 `@8` uint32 `bytes` `uint32` `uint32` `uint32` `float32` `uint32` `uint32` `bytes` `uint32` `float32` `float32` `float32` |
 | **1102** | `sub_A30B50` | CLogicLayer_Game::ProcessPacket_UserLogout | `@0` int32 | `@0` uint32 |
-| **1103** | `sub_A30BF0` | LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserRequest | `@0` int32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `bytes` `uint32` `uint32` `uint32` `uint32` `uint32` `uint32` `bytes` `uint32` `uint32` `uint32` `uint32` |
-| **1200** | `sub_A572F0` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 `@32` uint32 `@36` uint32 |
+| **1103** | `sub_A30BF0` | LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserRequest | `@0` int32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `bytes` `uint32` `uint32` `uint32` `float32` `uint32` `uint32` `bytes` `uint32` `float32` `float32` `float32` |
+| **1200** | `sub_A572F0` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 |
 | **1230** | `sub_A4CEE0` |  | `@0` int8 | `@0` uint8 |
 | **1231** | `sub_A39030` |  | `@0` int8 | `@0` uint8 |
 | **1240** | `sub_A4D080` |  | `@0` int8 `@1` int8 `@2` int8 | `@0` uint8 `@1` uint8 `@2` uint8 |
@@ -437,11 +437,11 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **5013** | `sub_A38700` |  |  |  |
 | **5014** | `sub_A58DE0` |  |  |  |
 | **5015** | `sub_A58E00` |  |  |  |
-| **6500** | `sub_A25270` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 |
-| **6501** | `sub_A25200` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` int32 `@24` int8 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint8 |
+| **6500** | `sub_A25270` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 | `@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 |
+| **6501** | `sub_A25200` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` int32 `@24` int8 | `@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 `@20` uint8 `@21` uint8 |
 | **6600** | `sub_A31CB0` |  | `@0` int32 `@4` int32 `@8` int32 `@12` int32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 |
 | **6601** | `sub_A32A90` |  | `@0` int32 `@4` int32 `@8` int32 `@12` int32 `@16` int32 `@20` int32 `@24` int32 `@28` int32 `@32` int32 `@36` int32 `@40` int32 `@44` int32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 |
-| **6602** | `sub_A35060` | call_event_xmas / call_start | `@0` int32 `@4` int32 `@8` int32 `@12` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 |
+| **6602** | `sub_A35060` | call_event_xmas / call_start | `@0` int32 `@4` int32 `@8` int32 `@12` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 |
 | **6603** | `sub_A35800` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int8 `@5` int8 `@6` int8 `@7` int8 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint8 `@6` uint8 `@7` uint8 |
 | **6604** | `sub_A35DF0` |  | `@0` int32 | `@0` uint32 |
 | **6605** | `sub_A361A0` |  | `@0` int32 | `@0` uint32 |
@@ -458,7 +458,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **6616** | `sub_A36680` |  | — | `@0` uint32 `@4` uint32 |
 | **6617** | `sub_A36280` |  | `@0` int32 `@4` int32 | `@0` uint32 `@4` uint32 |
 | **6618** | `sub_A36E80` | call_violation_backcourt |  |  |
-| **6619** | `sub_A31C90` |  |  |  |
+| **6619** | `sub_A31C90` |  |  | `@0` uint32 |
 | **6620** | `sub_A57FF0` |  | `@0` int32 | `@0` uint32 |
 | **6621** | `sub_A58460` |  | `@0` int32 `@4` int32 | `@0` uint32 `@4` uint32 |
 | **6622** | `sub_A58580` |  | `@0` int32 `@4` int32 | `@0` uint32 `@4` uint32 |
@@ -480,19 +480,20 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **6704** | `sub_A480B0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int32 `bytes` | `@0` uint8 `@1` uint8 `@2` uint8 |
 | **6705** | `sub_A48180` | Game didn't started yet. | `@0` int8 | `@0` uint8 |
 | **6706** | `sub_C6F260` |  | — |  |
-| **6707** | `sub_A31A50` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 `@32` uint32 `@36` uint32 `@40` uint32 `@44` uint32 `@48` uint32 `@52` uint32 `@56` uint32 `@60` uint32 `@64` uint32 `@68` uint32 `@72` uint32 `@76` uint32 `@80` uint32 `@84` uint32 `@88` uint32 `@92` uint32 `@96` uint32 `@100` uint32 `@104` uint32 |
-| **6708** | `sub_A3A220` |  | `@0` int32 | `@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` uint32 `@22` uint32 `@26` uint32 `@30` uint32 `@34` uint32 `@38` uint32 `@42` uint32 `@46` uint32 `@50` uint32 `@54` uint32 `@58` uint32 `@62` uint32 `@66` uint32 `@70` uint32 `@74` uint32 `@78` uint32 `@82` uint32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` uint32 `@110` uint32 `@114` uint32 `@118` uint32 `@122` uint32 `@126` uint32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` uint32 `@150` uint32 `@154` uint32 |
+| **6707** | `sub_A31A50` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 `@40` float32 `@44` float32 `@48` float32 `@52` float32 `@56` float32 `@60` float32 `@64` float32 `@68` float32 `@72` float32 `@76` float32 `@80` float32 `@84` float32 `@88` float32 `@92` float32 `@96` float32 `@100` float32 `@104` float32 |
+| **6708** | `sub_A3A220` |  | `@0` int32 | `@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` float32 `@150` uint32 `@154` uint32 |
 | **20005** | `sub_A4CDC0` |  | `@0` int32 | `@0` uint32 |
 
 
 ### 4.1 已知的欄位數不對稱
 
-少數 opcode 的 C2S 與 S2C 欄位數不同，原因分三類：
+少數 opcode 的 C2S 與 S2C 欄位數不同，原因分四類：
 
 | 類型 | 說明 | 例子 |
 |---|---|---|
-| 真正不對稱 | 伺服器多送或少收欄位（客戶端 composer 本來就比較少） | 1029、1030、6500、6501、6601、6704 |
-| 條件分支 | handler 內有 `if`／`else`，抽取時把兩支合併計數 | 1031、1042、1044、6704 |
+| 真正不對稱 | 伺服器多送或少收欄位（客戶端 composer 本來就比較少） | 6601、6704、6619 |
+| 條件分支 | handler 內有 `if`／`else`，抽取時把兩支合併計數 | 1031、1042、1044 |
+| 多個寫入端 | 練習版與對戰版各有一份 composer，欄位數不同 | 1027（3 軸 / 4 軸）、1031（`i32`×1 / ×2） |
 | 變長欄位 | 含 `bytes` 或 `for` 迴圈，長度由先前欄位決定 | 1101、1103、6708、6320 |
 
 其中 **1101（UserLogin）** 特別值得注意：S2C 讀 15 個欄位，
@@ -519,7 +520,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
   - 一般：`@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 （固定 20 bytes）
   - 條件：`if ( *(_BYTE *)(v10 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v9 + 40) + 1384) != 0 )`
 - **S2C** `sub_A4E430`：`_DWORD *this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 （固定 20 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 （固定 20 bytes）
   - 條件：`if ( v10 != 0 && v10 < *(this + 10) )`；`else`；`if ( v11 != 0 )`；`if ( v13[0] != 0 )`
 
 ### 1001
@@ -567,7 +568,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v16 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v15 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1B370`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, int a5, float *a6, float *a7, int a8, int a9`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1003
 
@@ -580,7 +581,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v28 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v27 + 40) + 1384) != 0 )`
 - **S2C** `sub_A245B0`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint16 `@7` uint16 `@9` uint16 `@11` uint16 `@13` uint16 `@15` uint16 `@17` uint16 `@19` uint16 `@21` uint8 （固定 22 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint32 `@9` uint32 `@13` uint32 `@17` uint32 `@21` uint32 `@25` uint32 `@29` uint32 `@33` uint32 `@37` uint8 （固定 38 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` float32 `@9` float32 `@13` float32 `@17` float32 `@21` float32 `@25` float32 `@29` float32 `@33` float32 `@37` uint8 （固定 38 bytes）
 
 ### 1004
 
@@ -593,7 +594,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v13 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v12 + 40) + 1384) != 0 )`
 - **S2C** `sub_A24A60`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 （固定 7 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 （固定 11 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 （固定 11 bytes）
 
 ### 1007
 
@@ -606,7 +607,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v23 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v22 + 40) + 1384) != 0 )`；`if ( *(_DWORD *)(sub_549CA0() + 4) != 0 )`；`if ( *(_DWORD *)(this + 868) > 4u )`
 - **S2C** `sub_A1C150`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 `@9` uint32 `@13` uint8 `@14` uint8 `@15` uint8 `@16` uint8 `@17` uint8 （固定 18 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 `@15` uint32 `@19` uint8 `@20` uint8 `@21` uint8 `@22` uint8 `@23` uint8 （固定 24 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 `@15` uint32 `@19` uint8 `@20` uint8 `@21` uint8 `@22` uint8 `@23` uint8 （固定 24 bytes）
 
 ### 1008
 
@@ -620,7 +621,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v30 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v29 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1D820`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint8 `@6` uint8 `@7` uint16 `@9` uint16 `@11` uint16 `@13` uint16 `@15` uint16 `@17` uint16 `@19` uint16 `@21` uint16 `@23` uint8 （固定 24 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint8 `@6` uint8 `@7` uint32 `@11` uint32 `@15` uint32 `@19` uint32 `@23` uint32 `@27` uint32 `@31` uint32 `@35` uint32 `@39` uint8 （固定 40 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint8 `@6` uint8 `@7` float32 `@11` float32 `@15` float32 `@19` float32 `@23` float32 `@27` float32 `@31` float32 `@35` float32 `@39` uint8 （固定 40 bytes）
 
 ### 1009
 
@@ -633,7 +634,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A24DB0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, _DWORD *a6, float *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint16 `@7` uint16 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint32 `@9` uint32 （固定 13 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` float32 `@9` float32 （固定 13 bytes）
 
 ### 1011
 
@@ -646,7 +647,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v20 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v19 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1E4E0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6, float *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 `@12` uint16 （固定 14 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 （固定 24 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 （固定 24 bytes）
 
 ### 1012
 
@@ -659,7 +660,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A20270`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6, _DWORD *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint8 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint8 （固定 13 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` uint8 （固定 13 bytes）
 
 ### 1013
 
@@ -672,7 +673,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v14 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v13 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1B970`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 （固定 12 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 （固定 12 bytes）
 
 ### 1015
 
@@ -685,7 +686,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v13 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v12 + 40) + 1384) != 0 )`
 - **S2C** `sub_A25100`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 （固定 7 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 （固定 11 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 （固定 11 bytes）
 
 ### 1016
 
@@ -698,7 +699,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v20 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v19 + 40) + 1384) != 0 )`；`if ( *(_DWORD *)(sub_549CA0() + 4) != 0 )`
 - **S2C** `sub_A1F000`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint32 `@14` uint8 `@15` uint8 （固定 16 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint8 `@21` uint8 （固定 22 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 `@16` uint32 `@20` uint8 `@21` uint8 （固定 22 bytes）
 
 ### 1017
 
@@ -711,7 +712,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v27 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v26 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1EA60`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 `@12` uint16 `@14` uint16 `@16` uint16 `@18` uint16 `@20` uint8 （固定 21 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 `@32` uint32 `@36` uint8 （固定 37 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` uint8 （固定 37 bytes）
 
 ### 1018
 
@@ -721,7 +722,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v28 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v27 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1FA00`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 `@12` uint16 `@14` uint16 `@16` uint16 `@18` uint16 `@20` uint16 （固定 22 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 `@32` uint32 `@36` uint32 （固定 40 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 （固定 40 bytes）
 
 ### 1019
 
@@ -734,7 +735,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1FEE0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6, _DWORD *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint8 `@8` uint8 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint8 `@12` uint8 （固定 13 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` uint8 `@12` uint8 （固定 13 bytes）
 
 ### 1020
 
@@ -747,7 +748,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v16 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v15 + 40) + 1384) != 0 )`
 - **S2C** `sub_A20610`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, _DWORD *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 `@9` uint8 （固定 10 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 `@15` uint8 （固定 16 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 `@15` uint8 （固定 16 bytes）
 
 ### 1021
 
@@ -760,7 +761,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( dword_11B6A8C == 0 )`；`if ( a5 == 25 || a5 == 30 )`；`if ( *(unsigned __int8 *)(this + 1264) == a5 )`；`if ( *(float *)(this + 1260) <= 0.10000000149011612 )`
 - **S2C** `sub_A20AF0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, float *a6, float *a7, float *a8`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 `@12` uint16 （固定 14 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 （固定 24 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 （固定 24 bytes）
 
 ### 1022
 
@@ -773,7 +774,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v16 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v15 + 40) + 1384) != 0 )`
 - **S2C** `sub_A20EE0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, float *a6, float *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 （固定 10 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 （固定 16 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 
 ### 1023
 
@@ -789,7 +790,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A21270`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1024
 
@@ -799,7 +800,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A215E0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1025
 
@@ -812,7 +813,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v14 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v13 + 40) + 1384) != 0 )`
 - **S2C** `sub_A21CB0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 （固定 12 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 （固定 12 bytes）
 
 ### 1026
 
@@ -825,9 +826,40 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A22300`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1027
+
+**物件位置同步（三／四軸）**。1027–1034 是同一組「球場物件每幀同步」封包，
+共用同一個模式：**3 bytes 狀態 + 座標 + 尾欄位**，座標一律受
+`dword_11B696C`（客戶端）／`dword_11B6A68`（伺服器）壓縮開關影響，
+且**每個 handler 都寫死 `a5[1] = 0.0f` ⇒ z 恆為 0**。
+
+| op | C2S 寫入端 | 壓縮開 | 壓縮關 | 說明 |
+|---|---|---:|---:|---|
+| 1027 | `00993AA0`（練習）/ `00A225E0`（對戰） | 9 / 11 | 15 / 19 | 3 狀態 + 3 或 4 座標 |
+| 1028 | `00991160`（練習）/ `00A1B470`（對戰） | 7 | 11 | 3 狀態 + 2 座標 |
+| 1029 | `009919E0`（練習）/ `00A1D220`（對戰） | 24 | 24 | `u32×3 + f32×3`，**不走壓縮** |
+| 1030 | `009916E0`（練習）/ `00A1C340`（對戰） | 32 | 32 | `u32×2 + f32×6`，**不走壓縮** |
+| 1031 | `00993C60`（練習）/ `00A23920`（對戰） | 13 / 17 | 17 / 21 | 位置 + 2 旗標 + `i32` |
+| 1032 | `00993E70`（練習）/ `00A23D60`（對戰） | 2 | 2 | 僅 `u8` + `i8` |
+| 1033 | `00993F20`（練習）/ `00A23EE0`（對戰） | 7 | 13 | `u8` + 3 座標 |
+| 1034 | `00991800`（練習）/ `00A1C570`（對戰） | 10 | 16 | 3 狀態 + 3 座標 + 尾 `u8` |
+
+**1027 的座標數依模式而定**：練習版 `00993AA0` 送 3 個座標
+（9 / 15 bytes），對戰版 `00A225E0` 送 4 個（`a5,a7,a8,a9`，
+11 / 19 bytes）；讀取端 `sub_A22860` 一律讀 4 個，其中第 2 個
+寫進 `a5[2]`、第 3／4 個寫進 `a6`/`a7`，最後 `a5[1] = 0.0`。
+所以伺服器送出的 1027 請用 4 座標格式。
+
+**1031 的 C2S／S2C 長度不同**：`00993C60`（客戶端）只寫到 `@9 int32`
+（13 / 17 bytes），`00A23920`（對戰版）多一個 `@13 / @17 int32`
+（17 / 21 bytes），讀取端 `sub_A23BE0` 也是讀到第二個 `int32`。
+伺服器的 `build1031` 以 `n2` 是否提供來決定送哪一種。
+
+可執行實作：`server/src/ops/motion.ts`（`build1027` … `build1034`、
+`parse1027` … `parse1034`），測試 `server/test/motion.ts`。
+
 
 - **C2S** `00993AA0`：`_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8`
   - 壓縮開：`@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 （固定 9 bytes）
@@ -838,7 +870,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v17 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v16 + 40) + 1384) != 0 )`
 - **S2C** `sub_A22860`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, float *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 `@9` uint16 （固定 11 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 `@15` uint32 （固定 19 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 `@15` float32 （固定 19 bytes）
 
 ### 1028
 
@@ -851,9 +883,19 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v13 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v12 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1B640`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 （固定 7 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 （固定 11 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 （固定 11 bytes）
 
 ### 1029
+
+**物件速度／朝向向量**。`u32 a, u32 b, u32 c` + `f32 ×3`，固定 24 bytes，
+**完全不受 `dword_11B6A68` 影響**（沒有 half-float 壓縮）。
+
+寫入端兩份（`009919E0` 練習版、`00A1D220` 對戰版）欄位完全相同，
+讀取端 `sub_A1D3A0` 也是 6 個欄位。前 3 個 `u32` 是 handle／物件 ID，
+後 3 個 `f32` 是方向向量分量。
+
+可執行實作：`server/src/ops/motion.ts` 的 `build1029` / `parse1029`。
+
 
 - **C2S** `009919E0`：``
   - 一般：`@0` int32 `@4` int32 `@8` int32 `@12` float32 `@16` float32 `@20` float32 （固定 24 bytes）
@@ -861,9 +903,19 @@ a7[1] = 0.0;            // z 固定為 0
   - 一般：`@0` int32 `@4` int32 `@8` int32 `@12` float32 `@16` float32 `@20` float32 （固定 24 bytes）
   - 條件：`if ( *(_BYTE *)(v11 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v10 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1D3A0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 （固定 20 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 （固定 24 bytes）
 
 ### 1030
+
+**物件運動參數**（速度、加速度、旋轉）。`u32 a, u32 b` + `f32 ×6`，
+固定 32 bytes，同樣**不受壓縮開關影響**。
+
+寫入端 `009916E0`（練習版）／`00A1C340`（對戰版），讀取端 `sub_A1C4F0`。
+因為 `sub_C6F1A0`（u32）是第二個欄位，而 `sub_C6F260`（u32）是第一個，
+兩者不可互換。
+
+可執行實作：`server/src/ops/motion.ts` 的 `build1030` / `parse1030`。
+
 
 - **C2S** `009916E0`：``
   - 一般：`@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 （固定 32 bytes）
@@ -871,7 +923,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 一般：`@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 （固定 32 bytes）
   - 條件：`if ( *(_BYTE *)(v13 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v12 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1C4F0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 （固定 28 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 （固定 32 bytes）
 
 ### 1031
 
@@ -884,7 +936,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v16 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v15 + 40) + 1384) != 0 )`
 - **S2C** `sub_A23BE0`：``
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint8 `@8` uint8 `@9` uint32 `@13` uint32 （固定 17 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint8 `@12` uint8 `@13` uint32 `@17` uint32 （固定 21 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` uint8 `@12` uint8 `@13` uint32 `@17` uint32 （固定 21 bytes）
 
 ### 1032
 
@@ -907,7 +959,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v13 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v12 + 40) + 1384) != 0 )`
 - **S2C** `sub_A240E0`：`_DWORD *a1, unsigned __int8 *a2, float *a3, float *a4`
   - 壓縮開：`@0` uint8 `@1` uint16 `@3` uint16 `@5` uint16 （固定 7 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint32 `@5` uint32 `@9` uint32 （固定 13 bytes）
+  - 壓縮關：`@0` uint8 `@1` float32 `@5` float32 `@9` float32 （固定 13 bytes）
 
 ### 1034
 
@@ -920,7 +972,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v16 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v15 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1C7D0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, _DWORD *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 `@9` uint8 （固定 10 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 `@15` uint8 （固定 16 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 `@15` uint8 （固定 16 bytes）
 
 ### 1035
 
@@ -949,14 +1001,14 @@ a7[1] = 0.0;            // z 固定為 0
 - **C2S** `00A1D070`：`_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7`
   - 一般：`@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 - **S2C** `sub_A1D1A0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6`
-  - 一般：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 一般：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1039
 
 - **C2S** `00A22430`：`_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7`
   - 一般：`@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 - **S2C** `sub_A22560`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6`
-  - 一般：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 一般：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1040
 
@@ -969,7 +1021,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v15 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v14 + 40) + 1384) != 0 )`
 - **S2C** `sub_A21950`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 （固定 9 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 （固定 15 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 （固定 15 bytes）
 
 ### 1041
 
@@ -979,7 +1031,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 條件：`if ( *(_BYTE *)(v13 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v12 + 40) + 1384) != 0 )`
 - **S2C** `sub_A1BCA0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 （固定 7 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 （固定 11 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 （固定 11 bytes）
 
 ### 1042
 
@@ -988,7 +1040,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 壓縮關：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 - **S2C** `sub_A1DD10`：`_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 （固定 16 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 
 ### 1043
 
@@ -1000,7 +1052,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 壓縮關：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` float32 `@8` float32 （固定 12 bytes）
 - **S2C** `sub_A21FA0`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 （固定 12 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 （固定 12 bytes）
 
 ### 1044
 
@@ -1009,7 +1061,7 @@ a7[1] = 0.0;            // z 固定為 0
   - 壓縮關：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 - **S2C** `sub_A1E0C0`：`_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint32 `@8` uint32 `@12` uint32 （固定 16 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 
 ### 1045
 
@@ -1039,7 +1091,7 @@ a7[1] = 0.0;            // z 固定為 0
 - **C2S** `00A1CF10`：`_DWORD **this, int a2, char a3, char a4, float a5`
   - 一般：`@0` int8 `@1` int8 `@2` int8 `@3` float32 （固定 7 bytes）
 - **S2C** `sub_A1D010`：`_DWORD *a1, _DWORD *a2, char *a3, int a4, _DWORD *a5`
-  - 一般：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 （固定 7 bytes）
+  - 一般：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 （固定 7 bytes）
 
 ### 1101 — LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserLogin
 
@@ -1093,7 +1145,7 @@ sub_C6F2C0(a2, &v34);  sub_C6F2C0(a2, &v35);  sub_C6F2C0(a2, &v36);
   - 一般：`@0` int32 `@4` int32 `bytes` `int32` `int32` `int32` `int32` `float32` `int32` `int32` `bytes` `int32`
   - 條件：`if ( dword_11B6CF0 != 0 )`；`else`；`for ( i = 0; i < dword_11B6E04; ++i )`；`if ( dword_11B6D14[3 * i + 1] != 0 )`
 - **S2C** `sub_A30320`：`int *this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `bytes` `uint32` `uint32` `uint32` `uint32` `uint32` `uint32` `bytes` `uint32` `uint32` `uint32` `uint32`
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `bytes` `uint32` `uint32` `uint32` `float32` `uint32` `uint32` `bytes` `uint32` `float32` `float32` `float32`
   - 條件：`for ( i = 0; i < 14; ++i )`；`for ( j = 0; j < 64; ++j )`；`for ( k = 0; k < 84; ++k )`；`if ( dword_11B6CF8 == -1 )`
 
 ### 1102 — CLogicLayer_Game::ProcessPacket_UserLogout
@@ -1132,14 +1184,14 @@ for ( i = 0; i < v44; ++i ) {
 - **C2S** `00A2FF60`：`_DWORD **this`
   - 一般：`@0` int32 （固定 4 bytes）
 - **S2C** `sub_A30BF0`：`int *this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `bytes` `uint32` `uint32` `uint32` `uint32` `uint32` `uint32` `bytes` `uint32` `uint32` `uint32` `uint32`
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `bytes` `uint32` `uint32` `uint32` `float32` `uint32` `uint32` `bytes` `uint32` `float32` `float32` `float32`
   - 條件：`for ( i = 0; i < v44; ++i )`；`for ( j = 0; j < 14; ++j )`；`if ( dword_11B6C70 != 0 )`；`if ( v25[8] != 0 )`
 
 ### 1200
 
 - **C2S**：（client 不發送此 opcode）
 - **S2C** `sub_A572F0`：`int this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 `@32` uint32 `@36` uint32 （固定 40 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 （固定 40 bytes）
   - 條件：`if ( *(_DWORD *)(this + 1552) == 2 )`；`else`；`if ( *(_DWORD *)(this + 1552) == 3 )`；`if ( v6 != 0 && v6 < *(_DWORD *)(this + 40) )`
 
 ### 1230
@@ -1179,7 +1231,7 @@ for ( i = 0; i < v44; ++i ) {
   - 壓縮關：`@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` int32 `@15` int8 `@16` int8 （固定 17 bytes）
 - **S2C** `sub_A1F390`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6, _DWORD *a7, _DWORD *a8`
   - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint32 `@11` uint8 `@12` uint8 （固定 13 bytes）
-  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint32 `@7` uint32 `@11` uint32 `@15` uint8 `@16` uint8 （固定 17 bytes）
+  - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` uint32 `@15` uint8 `@16` uint8 （固定 17 bytes）
 
 ### 1243
 
@@ -1274,14 +1326,14 @@ for ( i = 0; i < v44; ++i ) {
 - **C2S** `00A4BC00`：``
   - 一般：`@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 （固定 36 bytes）
 - **S2C** `sub_A25270`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5, _DWORD *a6`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 （固定 32 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 （固定 36 bytes）
 
 ### 6501
 
 - **C2S** `00A4BB00`：`_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8`
   - 一般：`@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 `@20` int32 `@24` int8 （固定 25 bytes）
 - **S2C** `sub_A25200`：`_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, _BYTE *a6`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint8 （固定 21 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 `@20` uint8 `@21` uint8 （固定 22 bytes）
 
 ### 6600
 
@@ -1307,7 +1359,7 @@ for ( i = 0; i < v44; ++i ) {
   - 一般：`@0` int32 `@4` int32 `@8` int32 `@12` float32 （固定 16 bytes）
   - 條件：`if ( v3 == 0 )`
 - **S2C** `sub_A35060`：`_DWORD *this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 （固定 16 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 （固定 16 bytes）
   - 條件：`if ( v52 != -1 )`；`if ( sub_5D8AC0(v3) )`；`if ( *((_BYTE *)v26 + 840) != 0 || sub_A3DD80((_DWORD **)v26) == 0 )`；`if ( *((_BYTE *)v26 + 864) != 0 )`
 
 ### 6603
@@ -1441,7 +1493,7 @@ for ( i = 0; i < v44; ++i ) {
 - **C2S** `00A46070`：`_DWORD **this, int a2`
   - 一般：`@0` int32 （固定 4 bytes）
 - **S2C** `sub_A31C90`：`_DWORD *a1`
-  - 一般：
+  - 一般：`@0` uint32 （固定 4 bytes）
 
 ### 6620
 
@@ -1614,7 +1666,7 @@ for ( i = 0; i < v44; ++i ) {
 
 - **C2S**：（client 不發送此 opcode）
 - **S2C** `sub_A31A50`：`_DWORD **this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` uint32 `@24` uint32 `@28` uint32 `@32` uint32 `@36` uint32 `@40` uint32 `@44` uint32 `@48` uint32 `@52` uint32 `@56` uint32 `@60` uint32 `@64` uint32 `@68` uint32 `@72` uint32 `@76` uint32 `@80` uint32 `@84` uint32 `@88` uint32 `@92` uint32 `@96` uint32 `@100` uint32 `@104` uint32 （固定 108 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 `@40` float32 `@44` float32 `@48` float32 `@52` float32 `@56` float32 `@60` float32 `@64` float32 `@68` float32 `@72` float32 `@76` float32 `@80` float32 `@84` float32 `@88` float32 `@92` float32 `@96` float32 `@100` float32 `@104` float32 （固定 108 bytes）
   - 條件：`for ( i = 0; ; ++i )`；`if ( i >= v7 )`
 
 ### 6708
@@ -1623,7 +1675,7 @@ for ( i = 0; i < v44; ++i ) {
   - 一般：`@0` int32 （固定 4 bytes）
   - 條件：`if ( dword_11B6A8C != 0 )`；`if ( *(_DWORD *)((*(int (__thiscall **)(_DWORD))(**(_DWORD **)(a1 + 884) + 92))(*(_DWORD *)(a1 + 884`；`else`；`if ( *(_DWORD *)((*(int (__thiscall **)(_DWORD))(**(_DWORD **)(a1 + 884) + 92))(*(_DWORD *)(a1 + 884`
 - **S2C** `sub_A3A220`：`int this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` uint32 `@22` uint32 `@26` uint32 `@30` uint32 `@34` uint32 `@38` uint32 `@42` uint32 `@46` uint32 `@50` uint32 `@54` uint32 `@58` uint32 `@62` uint32 `@66` uint32 `@70` uint32 `@74` uint32 `@78` uint32 `@82` uint32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` uint32 `@110` uint32 `@114` uint32 `@118` uint32 `@122` uint32 `@126` uint32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` uint32 `@150` uint32 `@154` uint32 （固定 158 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` float32 `@150` uint32 `@154` uint32 （固定 158 bytes）
   - 條件：`if ( *(_BYTE *)(this + 973) != 1 )`；`for ( i = 0; i < v50; ++i )`；`if ( v16 != 0 && *(_DWORD *)(v16 + 40) != 0 )`；`if ( dword_11B6A6C != 0 )`
 
 ### 20005
@@ -1862,6 +1914,9 @@ server/
   src/gamedata.ts  最小記憶體資料層（帳號／角色）
   test/handshake.ts      握手 + 多封包 + 交錯往返
   test/half.ts           half-float 位元一致性（53 組）
+  test/schemas.ts        欄位表長度 + 與 Python 抽取結果交叉比對
+  src/ops/motion.ts      球場物件同步 1027–1034 的組包／解析
+  test/motion.ts         1027–1034 欄位往返與長度
   test/login.ts          1101 / 1103 往返
   test/e2e_login.ts      真 TCP：握手 → 1101 → 1103
   test/run_all.sh        全部測試
@@ -1870,7 +1925,7 @@ server/
 ```
 
 ```bash
-bash server/test/run_all.sh        # 全套 8 項測試
+bash server/test/run_all.sh        # 全套（10 個測試段，全綠）
 PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 ```
 
@@ -1897,12 +1952,13 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 | 項目 | 狀態 | 說明 |
 |---|---|---|
 | 傳輸層（framing／加解密／握手） | **完成** | 三份實作互驗，位元一致 |
-| opcode 欄位表（110 個） | **完成（靜態抽取）** | 見 §5；長度以 C2S 為準，§4.1 有不對稱說明 |
+| opcode 欄位表（110 個） | **完成（靜態抽取）** | 見 §5；C2S/S2C 分別抽取，§4.1 列出不對稱處 |
 | half-float 座標壓縮 | **完成** | bias 7、截斷式；53 組值位元一致 |
 | 欄位編解碼層（Reader/Writer） | **完成** | 支援變長欄位與壓縮切換 |
 | 登入鏈 1101 / 1103 | **完成** | 真 TCP 端到端通過 |
+| 物件同步 1027–1034 | **欄位完成** | 組包／解析往返通過；尚未接上廣播 |
 | 其餘 opcode 語意 | 部分 | 只有少數 op 有 handler 字串佐證（如 66xx 的違規訊息） |
-| 遊戲邏輯（房間、對戰、物理） | 未開始 | 需要 `server/src/handlers.ts` 逐 op 實作 |
+| 遊戲邏輯（房間、對戰、物理） | 未開始 | 1027–1034 目前只解析與記錄，未做房間內廣播 |
 | 資料表（角色／道具／技能） | 未開始 | `*.pak` 為客戶端資源，需另做解包 |
 | `dword_11B6A68` / `dword_11B696C` | 未定位 | 壓縮開關；多次搜尋無賦值點，推測由設定檔載入 |
 
@@ -1910,8 +1966,10 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 
 1. **登入鏈**：1001（大廳）→ 1101（UserLogin）→ 1103（UserRequest）。
    這三個 opcode 通了，客戶端才會進到角色選單。
-2. **房間鏈**：1027/1029/1030/1031（房間建立與加入）→ 1300/1301（開始）
-3. **對戰**：6500/6501（球權）→ 66xx（事件）→ 6702–6708（判定）
+2. **物件同步**：1027–1034 欄位已定（`server/src/ops/motion.ts`），
+   下一步是把 1027/1028/1033/1034 的 payload 原樣廣播給同房間其他玩家。
+3. **房間鏈**：1200 系列（建立與加入）→ 1300/1301（開始）
+4. **對戰**：6500/6501（球權）→ 66xx（事件）→ 6702–6708（判定）
 
 ### 8.2 驗證方式
 
@@ -1938,7 +1996,7 @@ node --experimental-strip-types server/test/e2e_tcp.ts     # 連線層
 | `tools/coder_difftest.py` | 與原版逐位元對照（60 組單封包 + 11 包連續） |
 | `tools/gen_vectors.py` | 由原版二進位產生 `server/test/vectors.json` |
 | `server/` | 可執行的最小伺服器（TS，Node/Bun 皆可） |
-| `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json` |
+| `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json`。`return sub_C6F2C0(...)` 這種「直接 return」的讀取也算一筆；`sub_C6F2C0` 在讀取端是 f32（座標），不是 u32 |
 | `tools/gen_spec_md.py` | 產生本文件 |
 | `tools/dispatch_final.json` | 派發表原始資料 |
 | `tools/appendix_ops.md` | 逐 op 完整欄位序（附原始碼片段） |

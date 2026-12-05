@@ -9,7 +9,7 @@
 import type { Socket } from 'node:net';
 import type { Coder } from './coder.ts';
 import { Reader, Writer } from './codec.ts';
-import { lookup, pick, type Variant } from './schemas.ts';
+import { fixedLength, lookup, pick, type Variant } from './schemas.ts';
 import { getAccount, selected } from './gamedata.ts';
 import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
 
@@ -88,3 +88,20 @@ dispatch.set(1103, (ctx) => {
   console.log(`[1103] ${ctx.conn.sid} 請求角色清單（channel=${channel}）`);
   ctx.reply(1103, buildUserListS2C(acc.characters, settings.compressBattle));
 });
+
+// ---- 1027–1034：球場物件同步 -------------------------------------------
+// 這組是「每幀級」的高頻封包，伺服器目前只解析並記錄，之後要做
+// 廣播就把 payload 原樣轉給同房間的其他玩家（欄位不需重組）。
+const MOTION_OPS = [1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034];
+for (const op of MOTION_OPS) {
+  dispatch.set(op, (ctx) => {
+    const v = schema(op, 'c2s');
+    const compressed = v?.compressed ?? (v ? settings.compressBattle : false);
+    const fixed = v ? fixedLength(v) : undefined;
+    if (process.env.LOG !== '0') {
+      console.log(`[${op}] ${ctx.conn.sid} len=${ctx.payload.length}` +
+        (fixed !== undefined ? ` (期望 ${fixed})` : '') +
+        (fixed !== undefined && fixed !== ctx.payload.length ? ' <-- 長度不符！' : ''));
+    }
+  });
+}

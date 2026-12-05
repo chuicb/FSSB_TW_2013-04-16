@@ -19,7 +19,7 @@ SIZE = {'i8': 1, 'u8': 1, 'i16': 2, 'u16': 2, 'i32': 4, 'u32': 4, 'f32': 4,
 
 RD = {'sub_C6F0E0': 'u8', 'sub_C6F320': 'u8', 'sub_C6F140': 'u16',
       'sub_C6F1A0': 'u32', 'sub_C6F200': 'u32', 'sub_C6F260': 'u32',
-      'sub_C6F2C0': 'u32', 'sub_C6F080': 'bytes', 'sub_C6F3B0': 'guid16'}
+      'sub_C6F2C0': 'f32', 'sub_C6F080': 'bytes', 'sub_C6F3B0': 'guid16'}
 WR = {'sub_C6F530': 'bytes', 'sub_C6F580': 'u16', 'sub_C6F5C0': 'i16',
       'sub_C6F600': 'i16', 'sub_C6F640': 'i8', 'sub_C6F680': 'i8',
       'sub_C6F8C0': 'i8', 'sub_C6F6C0': 'u32', 'sub_C6F700': 'u32',
@@ -54,7 +54,7 @@ def parse_body(addr, prim_map, loop_call):
     recs = []
     loop_stack = []
     alt = '|'.join(list(prim_map) + [loop_call])
-    rx = re.compile(r'^(?:.*?=\s*)?(' + alt + r')\s*\((.*)$')
+    rx = re.compile(r'^(?:(?:.*?=\s*)|(?:return\s+))?(' + alt + r')\s*\((.*)$')
     for k in range(a + 1, b):
         raw = LINES[k]
         st = raw.strip()
