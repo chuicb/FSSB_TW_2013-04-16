@@ -1,42 +1,5 @@
 [
  {
-  "id": 0,
-  "direction": "S->C",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "c2s_fixed10": [],
-  "s2c_receivers": [
-   {
-    "disp": "TCP.Game",
-    "desc": "CLogicLayer_Game::OnReceivePacket",
-    "handler": "sub_A25200"
-   },
-   {
-    "disp": "TCP.Lobby",
-    "desc": "CInterfaceLayer_Lobby::OnReceivePacket",
-    "handler": "sub_71EE40"
-   },
-   {
-    "disp": "TCP.Room",
-    "desc": "CInterfaceLayer_Room::OnReceivePacket",
-    "handler": "sub_836260"
-   },
-   {
-    "disp": "TCP.ItemShop",
-    "desc": "CInterfaceLayer_ItemShop::OnReceivePacket",
-    "handler": "inline"
-   },
-   {
-    "disp": "TCP.VSLobby",
-    "desc": "CInterfaceLayer_VSLobby::OnReceivePacket",
-    "handler": "sub_A860C0"
-   }
-  ],
-  "tx_size": null,
-  "payload_model": null
- },
- {
   "id": 1,
   "direction": "S->C",
   "c2s_composers": [],
@@ -17380,34 +17343,6 @@
   "s2c_receivers": [],
   "tx_size": null,
   "payload_model": "opaque-blob"
- },
- {
-  "id": 32118,
-  "direction": "?",
-  "c2s_composers": [],
-  "c2s_blob": [],
-  "n_blob_sends": 0,
-  "c2s_fixed10": [
-   {
-    "caller": "0044AD60",
-    "field16": 5318
-   },
-   {
-    "caller": "0044C5E0",
-    "field16": 6357
-   },
-   {
-    "caller": "0044F1D0",
-    "field16": 6357
-   },
-   {
-    "caller": "00456890",
-    "field16": 6073
-   }
-  ],
-  "s2c_receivers": [],
-  "tx_size": null,
-  "payload_model": "u16+u32+u32 (dead)"
  },
  {
   "id": 40001,
