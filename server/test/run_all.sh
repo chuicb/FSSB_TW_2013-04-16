@@ -14,7 +14,7 @@ echo "== C2S 覆蓋率（客戶端會送的都要有 handler）"
 python3 tools/check_c2s_coverage.py
 echo "== 金鑰推導"
 node --experimental-strip-types tools/coder_ts_check.ts
-for t in half schemas motion rooms login handshake coder_vectors gap_ops e2e_tcp e2e_login e2e_room; do
+for t in half schemas motion rooms lobby_room login handshake coder_vectors gap_ops e2e_tcp e2e_login e2e_room e2e_lobby; do
   echo "== server/test/$t.ts"
   node --experimental-strip-types "server/test/$t.ts"
 done

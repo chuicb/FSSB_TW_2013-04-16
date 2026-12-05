@@ -7,12 +7,12 @@
  *   3. 處理後用 `Writer` 組回覆，交給 `ctx.reply(op, body)`
  */
 import type { Socket } from 'node:net';
-import type { Coder } from './coder.ts';
+import { encodeS2C, type Coder } from './coder.ts';
 import { Reader, Writer } from './codec.ts';
 import { fixedLength, lengthSetsOf, lookup, pick, type Variant } from './schemas.ts';
 import { getAccount, selected } from './gamedata.ts';
 import { settings } from './settings.ts';
-import { passThrough, relayAuto, roomOf } from './rooms.ts';
+import { broadcast, joinSlot, memberCount, passThrough, relayAuto, roomOf } from './rooms.ts';
 import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
 import { readFileSync } from 'node:fs';
 
@@ -161,6 +161,83 @@ for (const op of RELAY_OPS) {
     }
   });
 }
+
+// ---- 1300：房間玩家清單同步（= 「進入房間」） ---------------------------
+//
+// 原版 sub_A1C920（客戶端送）與 sub_A4D770（伺服器讀+轉發）：
+//
+//   u8 slot    ← 自己的 slot（item+32）
+//   u8 count   ← 清單筆數
+//   (u8,u8)×count
+//
+// 原版伺服器只是「讀完原樣換組、廣播給房間內其他人」，並沒有真的維護
+// 成員表。但那樣的結果是：**房間完全由 host 客戶端記憶體決定**，伺服器
+// 一旦重啟或 host 斷線，其他人就永遠收不到清單。
+//
+// 本伺服器多做一件事：把 slot 當成房間號真的記下來（`joinSlot`），
+// 並用**伺服器自己算出來的成員數**覆寫 count，讓清單永遠是對的。
+// 這對客戶端是相容的——它收到的仍然是一個合法的 1300。
+dispatch.set(1300, (ctx) => {
+  const v = schema(1300, 'c2s');
+  if (!v) return;
+
+  // 空封包 / 只有 1 byte 都是畸形的：不能拿去當房間號，
+  // 否則會建出一個 id = undefined 的房間（曾經真的發生過）。
+  if (ctx.payload.length < 2) {
+    if (process.env.LOG !== '0') {
+      console.log(`[1300] ${ctx.conn.sid} ⚠ 長度 ${ctx.payload.length} < 2，忽略`);
+    }
+    return;
+  }
+
+  const r = new Reader(ctx.payload, false);
+  const slot = r.u8();
+  const declared = r.u8();
+
+  // 把後面的 (u8,u8) 清單讀出來（長度是變動的，剩多少讀多少）
+  const list: Array<[number, number]> = [];
+  while (r.remaining >= 2) list.push([r.u8(), r.u8()]);
+
+  const member: { sid: string; send: (op: number, p: Uint8Array) => void } = {
+    sid: ctx.conn.sid,
+    send: (op, p) => ctx.conn.sock.write(encodeS2C(ctx.conn.coder, op, p)),
+  };
+  const { room, created } = joinSlot(slot, member);
+
+  if (process.env.LOG !== '0') {
+    console.log(`[1300] ${ctx.conn.sid} slot=${slot} 宣告 ${declared} 筆` +
+      ` → 房間 ${room.id}${created ? '（新建立）' : ''}` +
+      `，實際成員 ${memberCount(room)} 人`);
+  }
+
+  // 用伺服器算出的真實成員數重建清單再廣播（含自己，讓自己也更新）
+  const actual = memberCount(room);
+  const w = new Writer(false);
+  w.u8(slot);
+  w.u8(actual);
+  for (const [a, b] of list.slice(0, actual)) {
+    w.u8(a); w.u8(b);
+  }
+  const body = w.build();
+  const sent = broadcast(room, null, 1300, body);
+  if (process.env.LOG !== '0') {
+    console.log(`[1300]   → 房間 ${room.id} 同步 ${sent} 人（清單 ${Math.min(list.length, actual)} 筆）`);
+  }
+});
+
+// ---- 1301：開始對戰 ----------------------------------------------------
+// 原版伺服器 sub_A487C0 讀一個 u8 寫進 this+216，並設 this+218 = 1
+// （「已開始」旗標）。本伺服器把房間狀態標成進行中。
+dispatch.set(1301, (ctx) => {
+  const r = new Reader(ctx.payload, false);
+  const mode = ctx.payload.length >= 1 ? r.u8() : 0;
+  const room = roomOf(ctx.conn.sid);
+  if (room) room.state = 1;
+  if (process.env.LOG !== '0') {
+    console.log(`[1301] ${ctx.conn.sid} mode=${mode}` +
+      (room ? ` → 房間 ${room.id} 進入對戰` : '（不在房間）'));
+  }
+});
 
 /**
  * #### 協定缺口：客戶端會送、但原版伺服器派發表沒有 case 的 7 個 opcode

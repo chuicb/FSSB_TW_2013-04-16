@@ -71,6 +71,49 @@ export function getRoom(id: number): Room | undefined {
   return rooms.get(id);
 }
 
+/* ------------------------------------------------------------------ *
+ * slot 制房間：對應原版 1300 的語意
+ * ------------------------------------------------------------------ */
+
+/** sid → 自己的 slot（= 房間號） */
+const slotOfSid = new Map<string, number>();
+
+/**
+ * 加入 slot 編號 `slot` 的房間（不存在就建立）。
+ *
+ * 這是原版 1300 的伺服器行為：客戶端宣告「我在 slot N」，
+ * 同一個 N 的玩家就在同一個房間裡。回傳房間與是否為新建立。
+ */
+export function joinSlot(slot: number, m: Member): { room: Room; created: boolean } {
+  const created = !rooms.has(slot);
+  let room = rooms.get(slot);
+  if (!room) {
+    room = { id: slot, members: new Map(), state: 0 };
+    rooms.set(slot, room);
+    if (slot >= nextRoomId) nextRoomId = slot + 1;
+  }
+  const prev = slotOfSid.get(m.sid);
+  if (prev !== undefined && prev !== slot) {
+    const old = rooms.get(prev);
+    old?.members.delete(m.sid);
+    if (old && old.members.size === 0) rooms.delete(prev);
+  }
+  room.members.set(m.sid, m);
+  where.set(m.sid, slot);
+  slotOfSid.set(m.sid, slot);
+  return { room, created };
+}
+
+/** 這個 sid 宣告的 slot（還沒宣告就回 undefined）。 */
+export function slotOf(sid: string): number | undefined {
+  return slotOfSid.get(sid);
+}
+
+/** 房間內的成員數（原版 1300 的 `count` 欄位）。 */
+export function memberCount(room: Room): number {
+  return room.members.size;
+}
+
 export function roomOf(sid: string): Room | undefined {
   const id = where.get(sid);
   return id === undefined ? undefined : rooms.get(id);
@@ -89,6 +132,7 @@ export function join(roomId: number, m: Member): Room {
 
 export function leave(sid: string): Room | undefined {
   const r = roomOf(sid);
+  slotOfSid.delete(sid);
   if (!r) return undefined;
   r.members.delete(sid);
   where.delete(sid);
@@ -97,21 +141,31 @@ export function leave(sid: string): Room | undefined {
 }
 
 /* ------------------------------------------------------------------ *
- * 房間生命週期：目前**沒有**由 opcode 驅動
+ * 房間生命週期：由 1300 驅動
  * ------------------------------------------------------------------ *
  *
- * 反編譯碼裡找不到明確的「建立房間／加入房間」opcode：
- *   - 1300 的 handler `sub_A4D770` 有 `for` 迴圈 + 變長欄位，行為是
- *     「同步房間內的玩家清單」而不是「建立房間」
- *   - 1230 / 1240 / 1304 都是「收 C2S → 換號轉發」（1230→1231 等）
- *   - 5011 / 6500 只出現在客戶端 S2C 派發表
+ * 原版**沒有**獨立的「建立房間／加入房間」opcode。房間是這樣形成的：
  *
- * 房間物件在原版應該是由大廳流程（`00A4BE60` 之外的樓層管理）建立，
- * 但那個流程不在本專案已反推的範圍內。所以本模組只提供 API，
- * 由呼叫端決定何時建立房間；`server.ts` 目前用 `ROOM=<id>` 環境變數
- * 讓連線自動同房（見 README），這是**測試用的替代方案**。
+ *   1. 客戶端在大廳送出 **1300**（`sub_A1C920`）：
+ *        u8 slot    ← 自己的 slot（`item+32`）
+ *        u8 count   ← 清單筆數（`sub_580B80(...) >> 1`）
+ *        (u8,u8)×count
+ *   2. 伺服器把它**原樣換組**後廣播給同一個房間的其他玩家
+ *      （`sub_A4D770`：讀完 → 組同一個 1300 → `sub_A57890(..., 1)`）
  *
- * 已知缺口記在 `tools/unrouted_ops.json` 與 PROTOCOL_SPEC.md §8。
+ * 也就是說：**玩家是「宣告自己在哪個 slot」而進入同一個房間的**，
+ * 沒有「開房」這個動作。這是 FreeStyle 這種「大廳即房間」的設計。
+ *
+ * 所以本模組的對應很直接：
+ *
+ *   - `joinSlot(n, member)`：加入 slot 編號 `n` 的房間（沒有的話就建）
+ *   - 多人可以用**同一個 slot** ＝ 同一個房間
+ *   - `server.ts` 的 `ROOM=<id>` 環境變數是**測試用**的捷徑，正式流程
+ *     應該由 1300 觸發 `joinSlot()`（見 handlers.ts 的 1300 handler）
+ *
+ * 1301（u8，伺服器 `sub_A487C0` 把值寫進 `this+216` 並設 `this+218=1`）
+ * 是「開始對戰」。5014/5015 是對戰層的放鬆／就緒握手。
+ * 詳細語意見 `tools/lobby_ops.json`。
  */
 
 /**

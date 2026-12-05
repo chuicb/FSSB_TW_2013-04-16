@@ -137,18 +137,34 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 自動產生的部分不要手改——重新跑產生器就會覆蓋。要修正抽取結果請改
 `tools/gen_spec.py`，並在 `tools/check_fields.py` 加上定點核對。
 
-### 測試房間
+### 房間：由 1300 驅動，不需要任何環境變數
 
-`ROOM=<id>` 環境變數會讓所有完成握手的連線自動加入同一個房間：
+**原版沒有「建立房間」的 opcode。** 玩家送出 **1300** 宣告「我在 slot N」，
+`slot` 就是房間號；同一個 slot 的人就在同一個房間裡。這是「大廳即房間」
+的設計，也解釋了為什麼派發表裡找不到 `create_room`。
+
+```bash
+PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
+```
+
+啟動後客戶端只要照正常流程走（login → 送 1300）就會自動進房，不需要設定
+`ROOM`。伺服器會把 slot 當房間號記下來，並用自己算的成員數重建清單再廣播。
+
+`ROOM=<id>` 仍然保留，但**只是測試捷徑**（讓沒實作 1300 的模擬客戶端也能
+同房）：
 
 ```bash
 ROOM=1 PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 ```
 
-**注意：反編譯碼裡找不到「建立／加入房間」的 opcode。** 1300 的 handler
-`sub_A4D770` 有 `for` 迴圈 + 變長欄位，行為是「同步玩家清單」；1230/1240/1304
-都是換號轉發；5011/6500 只在客戶端 S2C 派發。房間物件應該由大廳流程建立，
-但那不在已反推的範圍內。所以目前仍是測試用的替代方案。
+驗證：
+
+```bash
+node --experimental-strip-types server/test/e2e_lobby.ts
+# PASS: 1300 真的能建立／加入房間（三個玩家、兩個房間、含換房）
+```
+
+那支測試**刻意不設 `ROOM`**，並會斷言伺服器 log 裡沒有用到它。
 
 ### 1027 / 1031 的雙格式要注意
 
@@ -164,5 +180,11 @@ ROOM=1 PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 在 `src/handlers.ts` 增加 handler 即可。欄位順序查 `PROTOCOL_SPEC.md` §5，
 每個 opcode 都有 C2S/S2C 的型別序列；命名語意尚未完全逆完（§8）。
 
-下一步是房間鏈：1200 系列（建立／加入）→ 1300/1301（開始）。
-目前房間是靠 `ROOM` 環境變數手動指定，正式流程要由這些 opcode 驅動。
+已完成：房間（1300 slot 制）、開始對戰（1301）、7 個協定缺口、
+1037/6623/6662/6708 等對戰層訊息。
+
+待解：
+- 1243 / 1244 / 1245 的語意（只知道欄位形狀，不知道用途）
+- 1036 / 6708 的完整欄位（變長／Hex-Rays 輸出不可靠，需直接反組譯）
+- 對戰層的完整流程（5011 / 5013 的「放鬆／就緒」握手已解，但整場對戰
+  的狀態機還沒串起來）

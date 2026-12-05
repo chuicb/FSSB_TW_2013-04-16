@@ -1,0 +1,99 @@
+{
+ "_comment": "大廳／房間階段（1200–1300）語意。全部由送出端函式反推，並用讀取端 + 組語寬度雙向確認。",
+ "ops": {
+  "1242": {
+   "c2s_sender": "00A1F1B0",
+   "s2c_handler": "00A1F390",
+   "name": "玩家位置／狀態同步（大廳）",
+   "fields": "u8 a, u8 b, u8 c, (half x, half z | f32 x, f32 z), u32 d, u8 e, u8 f",
+   "lengths": {"compressed": 13, "raw": 17},
+   "evidence": "送出端 sub_A1F1B0 走 dword_11B6A68 分支：壓縮用 sub_C6F5C0（u16=half），關閉用 sub_C6F880（f32）。讀取端 sub_A1F390 對應 sub_C6F140（u16）/ sub_C6F2C0（f32）。",
+   "confidence": "high"
+  },
+  "1243": {
+   "c2s_sender": "00A1F4E0",
+   "name": "u8×3 請求（大廳）",
+   "fields": "u8 a, u8 b, u8 c",
+   "lengths": {"fixed": 3},
+   "evidence": "sub_A1F4E0 只有 3 個 sub_C6F680。",
+   "confidence": "medium"
+  },
+  "1244": {
+   "c2s_sender": "00A15380",
+   "name": "u8×2 請求（大廳）",
+   "fields": "u8 a, u8 b",
+   "lengths": {"fixed": 2},
+   "evidence": "sub_A15380 只有 2 個 sub_C6F680。伺服器端對應 sub_A4C900，會回送 1244。",
+   "confidence": "medium"
+  },
+  "1245": {
+   "c2s_sender": "00A154C0",
+   "name": "空請求（大廳）",
+   "fields": "（空）",
+   "lengths": {"fixed": 0},
+   "evidence": "sub_A154C0 直接組包送出，沒有任何欄位寫入。",
+   "confidence": "medium"
+  },
+  "1300": {
+   "c2s_sender": "00A1C920",
+   "s2c_handler": "00A4D770",
+   "name": "**房間玩家清單同步**",
+   "fields": "u8 slot, u8 count, (u8, u8) × count",
+   "lengths": {"formula": "2 + 2*count"},
+   "evidence": "轉發型 handler：sub_A4D770 讀 u8(v18)+u8(v20)+N×(u8,u8)，再組同一個 1300 廣播（sub_A57890 flag=1）給房間內其他人。長度隨玩家數變動，20 只是 9 人房的樣本值。",
+   "semantics": "slot = 誰的 slot；count = 清單筆數；每筆 (u8,u8) = 一個玩家的識別／狀態。",
+   "confidence": "high"
+  },
+  "1301": {
+   "c2s_sender": "009948B0",
+   "server_handler": "00A487C0",
+   "name": "對戰開始請求",
+   "fields": "u8 a",
+   "lengths": {"fixed": 1},
+   "evidence": "伺服器端 sub_A487C0 讀 u8 寫進 this+216，並設 this+218 = 1（旗標：已開始）。送出端 sub_9948B0 只寫 1 個 u8。",
+   "confidence": "high"
+  },
+  "1304": {
+   "c2s_sender": "00A38D40",
+   "name": "u8×2 請求（換號成 1305 轉發）",
+   "fields": "u8 a, u8 b",
+   "lengths": {"fixed": 2},
+   "evidence": "已在 relay_ops.json 的 remap（1304 → 1305）。",
+   "confidence": "high"
+  },
+  "1230": {
+   "c2s_sender": "00A38CA0",
+   "name": "u8 請求（換號成 1231 轉發）",
+   "fields": "u8 a",
+   "lengths": {"fixed": 1},
+   "evidence": "已在 relay_ops.json 的 remap（1230 → 1231）。",
+   "confidence": "high"
+  },
+  "1240": {
+   "c2s_sender": "00A39400",
+   "name": "u8×3 請求（換號成 1241 轉發）",
+   "fields": "u8 a, u8 b, u8 c",
+   "lengths": {"fixed": 3},
+   "evidence": "已在 relay_ops.json 的 remap（1240 → 1241）。",
+   "confidence": "high"
+  },
+  "5014": {
+   "c2s_sender": "00A387D0",
+   "server_handler": "00A58DE0",
+   "name": "請求伺服器廣播 5013",
+   "fields": "（空）",
+   "lengths": {"fixed": 0},
+   "evidence": "伺服器 sub_A58DE0 設 this+245 = 1，再呼叫 sub_A58D50 組 5013 廣播。",
+   "confidence": "high"
+  },
+  "5015": {
+   "c2s_sender": "00A38860",
+   "server_handler": "00A58E00",
+   "name": "『我方已就緒』計數器",
+   "fields": "（空）",
+   "lengths": {"fixed": 0},
+   "evidence": "伺服器 sub_A58E00 累加 this+248，等於總人數（vtable+4752）時歸零並設 this+244=1、this+245=0。客戶端在 T_MSG_RELAX_004（放鬆／就緒）時送出。",
+   "confidence": "high"
+  }
+ }
+}
