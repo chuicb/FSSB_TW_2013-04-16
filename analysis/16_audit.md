@@ -393,3 +393,25 @@ cases found: 22
 
 `run_tests.sh` **23 節全綠**。帳本裡每個 `✅ A` 都有一支會跑的腳本，
 或與真實客戶端互通。**可以開始 TS 重寫了。**
+
+---
+
+# 第四輪：TS 重寫期間發現的第五個問題
+
+移植到 TypeScript 時，`verify_3002.py`（只測 16 bytes）與帳本「view 2/10 時
+12 bytes」的描述之間有個空隙。補寫 `analysis/verify_3002_len.py` 實跑兩種長度：
+
+| view | 16 bytes | 12 bytes |
+|---|---|---|
+| 1 / 3 / 4（會讀 field） | `this+572 = 0xCAFE` ✓ | **`this+572 = 0`，不報錯** |
+| 2 / 10（不讀 field） | 0 | 0 |
+
+**`sub_709E00` 完全不檢查 payload 長度。** 短送不會失敗，只會讓欄位靜默變成
+0 —— 這比崩潰更難查。帳本原本的「⇒ 長度 16，或 view ∈ {2,10} 時 12」讀起來
+像 12 是那些 view 的必要長度，實際上是「能被接受」。
+
+**結論**：伺服器一律送 16 bytes。已同步 `server/fssb/room_list.py`、
+`analysis/14_packet_ledger.md`、`ts/src/packets/roomList.ts`，並加入
+`run_tests.sh` 第 24 節。
+
+這是「帳本寫了 A 級，但 A 級腳本只覆蓋其中一種情況」的第五個例子。

@@ -71,6 +71,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== base-layer arms: payload bytes read ==="
     python3 analysis/verify_base_arms.py
+    echo
+    echo "=== 3002 channel payload: 16 vs 12 bytes ==="
+    python3 analysis/verify_3002_len.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

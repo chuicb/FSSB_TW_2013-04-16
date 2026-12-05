@@ -22,22 +22,38 @@ Outer kind 0 (channel lists) - then `mode` picks which switch is used:
       8    4   sub          0..3, drives this+648 (the view state)
      12    4   field        this+572 (skipped for the one view state below)
 
-Outer kind 1 or 2 (rooms):
+Outer kind 1 or 2 (rooms).  v109 lives at payload offset 8, so a ledger
+index (relative to v109) becomes an absolute wire offset by adding 8:
 
-      8    4   room_id       v109[14]; the key the list is sorted/compared by
-     12   33   name          v109[1..8], fixed 33 bytes, NUL padded
-     45   17   password      v109[9..13], fixed 17 bytes, NUL padded
-     62    4   field_15      also the item count  n  (the loop below uses it)
-     66    4   field_16
-     70    4   field_17
-     74    4   field_42
-     78    1   field_39
-     79    4   field_40
-     83    4   field_41
-     87    4   field_19
-     91    2   field_18 low
-     93    2   field_18 high
-     95    4*n per-room entries:  u32 + u16 + u32  (10 bytes each)
+      8    4   echo dword    v109[0], value is ignored
+     12   33   name          v109[4], fixed 33 bytes, NUL padded
+     45   17   password      v109[37], fixed 17 bytes, NUL padded
+     62    4   room_id       v109[56]; the key the list is sorted/compared by
+     66    4   field_15      also the item count  n  (the loop below uses it)
+     70    4   field_16
+     74    4   field_17
+     78    4   field_42
+     82    1   field_39      low byte only
+     83    4   field_40
+     87    4   field_41
+     91    4   field_19
+     95    2   field_18 low
+     97    2   field_18 high
+     99  10*n per-room entries:  u32 + u16 + u32  (10 bytes each)
+
+Total = 8 + 91 + 10n = 99 + 10n.
+
+Two notes that cost real time to establish:
+
+  * The wire order is the ORDER OF THE READS, which is 4,33,17,4,4,4,4,4,
+    1,4,4,4,2,2 - NOT the order of the v109 offsets.  field_42 sits at
+    v109+168 but travels at offset 78, because the internal record groups
+    fields by type and there is 2-byte padding between password (17 bytes)
+    and room_id at v109+56.
+  * An earlier version of this module had room_id at 8 and the fixed size at
+    95.  Its own parser agreed with it, so round-trip tests passed while the
+    wire layout was wrong.  analysis/verify_3002_rooms.py runs the real
+    machine code and pins every offset.
 
 The 172-byte internal record is filled with `qmemcpy(v108 + 2, v109, 172)` and
 the list is capped at ten rooms (`if (*(this+396) > 0xA) sub_726300(...)`).
@@ -225,7 +241,14 @@ def _dec(raw):
 
 # ---------------------------------------------------------------- channels
 def build_channel(ch):
-    """Encode a kind-0 payload: mode, kind, sub, field."""
+    """Encode a kind-0 payload: mode, kind, sub, field.
+
+    Always 16 bytes, even for views 2 and 10 (sub=1).  Those views never read
+    the field, so a 12-byte payload is accepted, but nothing requires it - and
+    for the views that *do* read the field a short payload makes the handler
+    copy whatever follows into this+572 without reporting anything.  See
+    analysis/verify_3002_len.py.
+    """
     return struct.pack('<IIII', ch.mode, ch.kind, ch.sub, ch.field)
 
 

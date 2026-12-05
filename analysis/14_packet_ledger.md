@@ -224,9 +224,21 @@ payload 前兩個 dword 是**兩個選擇器**：
 | 0 | 1 | 2 | 3 | 4 |
 | 1 | 9 | 10 | 11 | 12 |
 
-⇒ 長度 **16**，或 view ∈ {2,10} 時 **12**。
+⇒ 長度 **16**；view ∈ {2,10} 時送 **12** 也**能被接受**。
 
-驗證：`analysis/verify_3002.py` ALL PASS。
+> **⚠ 「12」不是必要條件，而且縮短有風險。** 實跑 `sub_709E00` 兩種長度
+> （`analysis/verify_3002_len.py`）：
+>
+> | view | 16 bytes | 12 bytes |
+> |---|---|---|
+> | 1 / 3 / 4（會讀 field） | `this+572 = 0xCAFE` ✓ | **`this+572 = 0`，且不報錯** |
+> | 2 / 10（不讀 field） | 0 | 0 |
+>
+> **handler 完全不檢查 payload 長度**，所以短送會讓欄位靜默變成 0。
+> 伺服器**一律送 16 bytes**。
+
+驗證：`analysis/verify_3002.py`（view 對照）、`analysis/verify_3002_len.py`
+（16 vs 12 的行為差異）皆 ALL PASS。
 
 #### kind 1/2 — 房間 ✅ A（6 組全驗，游標消耗精確等於長度）
 
