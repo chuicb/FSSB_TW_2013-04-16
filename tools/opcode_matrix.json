@@ -1,0 +1,772 @@
+[
+{
+"op": 1000,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A4E430",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1001,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1B370",
+"s2c_via": "00A25300"
+},
+{
+"op": 1003,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A245B0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1004,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A24A60",
+"s2c_via": "00A25300"
+},
+{
+"op": 1007,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1C150",
+"s2c_via": "00A25300"
+},
+{
+"op": 1008,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1D820",
+"s2c_via": "00A25300"
+},
+{
+"op": 1009,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A24DB0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1011,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1E4E0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1012,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A20270",
+"s2c_via": "00A25300"
+},
+{
+"op": 1013,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1B970",
+"s2c_via": "00A25300"
+},
+{
+"op": 1015,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A25100",
+"s2c_via": "00A25300"
+},
+{
+"op": 1016,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1F000",
+"s2c_via": "00A25300"
+},
+{
+"op": 1017,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1EA60",
+"s2c_via": "00A25300"
+},
+{
+"op": 1018,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1FA00",
+"s2c_via": "00A25300"
+},
+{
+"op": 1019,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1FEE0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1020,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A20610",
+"s2c_via": "00A25300"
+},
+{
+"op": 1021,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A20AF0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1022,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A20EE0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1023,
+"c2s": 3,
+"s2c": true,
+"s2c_handler": "sub_A21270",
+"s2c_via": "00A25300"
+},
+{
+"op": 1024,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A215E0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1025,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A21CB0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1026,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A22300",
+"s2c_via": "00A25300"
+},
+{
+"op": 1027,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A22860",
+"s2c_via": "00A25300"
+},
+{
+"op": 1028,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1B640",
+"s2c_via": "00A25300"
+},
+{
+"op": 1029,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1D3A0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1030,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1C4F0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1031,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A23BE0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1032,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A23EA0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1033,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A240E0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1034,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1C7D0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1035,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A1AFB0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1036,
+"c2s": 1,
+"s2c": false,
+"s2c_handler": null,
+"s2c_via": null
+},
+{
+"op": 1037,
+"c2s": 1,
+"s2c": false,
+"s2c_handler": null,
+"s2c_via": null
+},
+{
+"op": 1038,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1D1A0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1039,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A22560",
+"s2c_via": "00A25300"
+},
+{
+"op": 1040,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A21950",
+"s2c_via": "00A25300"
+},
+{
+"op": 1041,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1BCA0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1042,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1DD10",
+"s2c_via": "00A25300"
+},
+{
+"op": 1043,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A21FA0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1044,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1E0C0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1045,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1DE50",
+"s2c_via": "00A25300"
+},
+{
+"op": 1046,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A38F80",
+"s2c_via": "00A25300"
+},
+{
+"op": 1047,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A41090",
+"s2c_via": "00A25300"
+},
+{
+"op": 1060,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1D010",
+"s2c_via": "00A25300"
+},
+{
+"op": 1101,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A30320",
+"s2c_via": "00A25300"
+},
+{
+"op": 1102,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A30B50",
+"s2c_via": "00A25300"
+},
+{
+"op": 1103,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A30BF0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1200,
+"c2s": 0,
+"s2c": true,
+"s2c_handler": "sub_A572F0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1230,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4CEE0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1231,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A39030",
+"s2c_via": "00A25300"
+},
+{
+"op": 1240,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4D080",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1241,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A394C0",
+"s2c_via": "00A25300"
+},
+{
+"op": 1242,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A1F390",
+"s2c_via": "00A25300"
+},
+{
+"op": 1243,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4D450",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1244,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A4C900",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1245,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4CA70",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1300,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A4D770",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1301,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A487C0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1304,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4CFA0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 1305,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A391E0",
+"s2c_via": "00A25300"
+},
+{
+"op": 5011,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A38620",
+"s2c_via": "00A25300"
+},
+{
+"op": 5013,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A38700",
+"s2c_via": "00A25300"
+},
+{
+"op": 5014,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A58DE0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 5015,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A58E00",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6500,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A25270",
+"s2c_via": "00A25300"
+},
+{
+"op": 6501,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A25200",
+"s2c_via": "00A25300"
+},
+{
+"op": 6600,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6601,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6602,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6603,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6604,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6605,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6606,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6607,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6608,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A371B0",
+"s2c_via": "00A25300"
+},
+{
+"op": 6609,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A37510",
+"s2c_via": "00A25300"
+},
+{
+"op": 6610,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A360C0",
+"s2c_via": "00A25300"
+},
+{
+"op": 6611,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6612,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6613,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A487A0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6614,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6615,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6616,
+"c2s": 0,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6617,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6618,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A36E80",
+"s2c_via": "00A25300"
+},
+{
+"op": 6619,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A31C90",
+"s2c_via": "00A25300"
+},
+{
+"op": 6620,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A57FF0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6621,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A58460",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6622,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A58580",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6623,
+"c2s": 1,
+"s2c": false,
+"s2c_handler": null,
+"s2c_via": null
+},
+{
+"op": 6625,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6627,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4CAA0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6628,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4CAD0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6629,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A364C0",
+"s2c_via": "00A25300"
+},
+{
+"op": 6630,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A36F70",
+"s2c_via": "00A25300"
+},
+{
+"op": 6631,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "void",
+"s2c_via": "00A25300"
+},
+{
+"op": 6632,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A58360",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6633,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A580D0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6640,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A37200",
+"s2c_via": "00A25300"
+},
+{
+"op": 6660,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A4C9B0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6661,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A29E20",
+"s2c_via": "00A25300"
+},
+{
+"op": 6662,
+"c2s": 1,
+"s2c": false,
+"s2c_handler": null,
+"s2c_via": null
+},
+{
+"op": 6702,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A481F0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6703,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A47FA0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6704,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A480B0",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6705,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A48180",
+"s2c_via": "00A4BE60"
+},
+{
+"op": 6706,
+"c2s": 0,
+"s2c": true,
+"s2c_handler": "sub_C6F260",
+"s2c_via": "00A25300"
+},
+{
+"op": 6707,
+"c2s": 0,
+"s2c": true,
+"s2c_handler": "sub_A31A50",
+"s2c_via": "00A25300"
+},
+{
+"op": 6708,
+"c2s": 1,
+"s2c": true,
+"s2c_handler": "sub_A3A220",
+"s2c_via": "00A25300"
+},
+{
+"op": 20005,
+"c2s": 2,
+"s2c": true,
+"s2c_handler": "sub_A4CDC0",
+"s2c_via": "00A4BE60"
+}
+]

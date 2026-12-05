@@ -1,0 +1,630 @@
+
+=== S2C 1000  sub_A4E430  `_DWORD *__thiscall sub_A4E430(_DWORD *this, _DWORD *a2)`
+     u32    &v6                               
+     u32    v13                               
+     u32    &v7                               
+     u32    &v8                               
+     u32    &v9                               
+     IF     if ( v10 != 0 && v10 < *(this + 10
+     IF     if ( v11 != 0 )                   
+     IF     if ( v13[0] != 0 )                
+
+=== S2C 1001  sub_A1B370  `char __stdcall sub_A1B370(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, int a5, float *a6, float *a7, int a8,`
+     u8     &v14                              
+     u8     &v16                              
+     u8     &v15                              
+     IF     if ( dword_11B696C != 0 )         
+       u16    &v10                              
+       u16    v13                               
+       u16    &v12                              
+       u32    a6                                
+       u32    a7                                
+       u32    (_DWORD *)a7 + 2                  
+
+=== S2C 1003  sub_A245B0  `_BYTE *__stdcall sub_A245B0(`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v22                              
+       u8     &v25                              
+       u8     &v24                              
+       u8     &v23                              
+       u8     &v26                              
+       u16    &v20                              
+       u16    &v17                              
+       u16    &v15                              
+       u16    &v18                              
+       u16    &v13                              
+       u16    &v14                              
+       u16    v21                               
+       u16    &v19                              
+       u8     &v27                              
+       u8     &v22                              
+       u8     &v25                              
+       u8     &v24                              
+       u8     &v23                              
+       u8     &v26                              
+       u32    a7                                
+       u32    (_DWORD *)a7 + 2                  
+       u32    a8                                
+       u32    a9                                
+       u32    a10                               
+       u32    a11                               
+       u32    (_DWORD *)a11 + 1                 
+       u32    (_DWORD *)a11 + 2                 
+       u8     &v27                              
+
+=== S2C 1004  sub_A24A60  `_BYTE *__stdcall sub_A24A60(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v9                               
+       u8     &v10                              
+       u8     &v8                               
+       u16    v7                                
+       u16    &v6                               
+       u8     &v9                               
+       u8     &v10                              
+       u8     &v8                               
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+
+=== S2C 1007  sub_A1C150  `_BYTE *__stdcall sub_A1C150(`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v22                              
+       u8     &v20                              
+       u8     &v19                              
+       u16    &v17                              
+       u16    &v16                              
+       u16    &v14                              
+       u32    a8                                
+       u8     &v25                              
+       u8     &v24                              
+       u8     &v18                              
+       u8     &v21                              
+       u8     &v23                              
+       u8     &v22                              
+       u8     &v20                              
+       u8     &v19                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a7                                
+       u32    a8                                
+       u8     &v25                              
+       u8     &v24                              
+       u8     &v18                              
+       u8     &v21                              
+       u8     &v23                              
+
+=== S2C 1008  sub_A1D820  `int __stdcall sub_A1D820(`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v22                              
+       u8     &v23                              
+       u8     &v26                              
+       u8     &v24                              
+       u8     &v29                              
+       u8     &v28                              
+       u8     &v27                              
+       u16    &v19                              
+       u16    &v16                              
+       u16    &v13                              
+       u16    &v20                              
+       u16    &v18                              
+       u16    &v21                              
+       u16    &v14                              
+       u16    &v17                              
+       u8     &v25                              
+       u8     &v22                              
+       u8     &v23                              
+       u8     &v26                              
+       u8     &v24                              
+       u8     &v29                              
+       u8     &v28                              
+       u8     &v27                              
+       u32    a7                                
+       u32    (_DWORD *)a7 + 2                  
+       u32    a8                                
+       u32    (_DWORD *)a8 + 1                  
+       u32    (_DWORD *)a8 + 2                  
+       u32    a9                                
+       u32    (_DWORD *)a9 + 1                  
+       u32    (_DWORD *)a9 + 2                  
+       u8     &v25                              
+
+=== S2C 1009  sub_A24DB0  `char __stdcall sub_A24DB0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, _DWORD *a6, float *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v10                              
+       u8     &v13                              
+       u8     &v12                              
+       u8     &v11                              
+       u8     &v14                              
+       u16    v9                                
+       u16    &v8                               
+       u8     &v10                              
+       u8     &v13                              
+       u8     &v12                              
+       u8     &v11                              
+       u8     &v14                              
+       u32    a7                                
+       u32    (_DWORD *)a7 + 2                  
+
+=== S2C 1011  sub_A1E4E0  `float *__stdcall sub_A1E4E0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6, float *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v15                              
+       u8     &v16                              
+       u8     &v14                              
+       u8     &v17                              
+       u16    &v12                              
+       u16    &v10                              
+       u16    &v8                               
+       u16    &v13                              
+       u16    &v11                              
+       u8     &v15                              
+       u8     &v16                              
+       u8     &v14                              
+       u8     &v17                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+       u32    (_DWORD *)a7 + 1                  
+       u32    (_DWORD *)a7 + 2                  
+
+=== S2C 1012  sub_A20270  `char __stdcall sub_A20270(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6, _DWORD *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v13                              
+       u8     &v14                              
+       u8     &v12                              
+       u8     &v10                              
+       u16    v9                                
+       u16    &v8                               
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v14                              
+       u8     &v12                              
+       u8     &v10                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u8     &v11                              
+
+=== S2C 1013  sub_A1B970  `float *__stdcall sub_A1B970(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v9                               
+       u8     &v11                              
+       u8     &v10                              
+       u8     &v12                              
+       u16    &v8                               
+       u16    &v7                               
+       u8     &v9                               
+       u8     &v11                              
+       u8     &v10                              
+       u8     &v12                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+
+=== S2C 1015  sub_A25100  `_BYTE *__stdcall sub_A25100(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v8                               
+       u8     &v10                              
+       u8     &v9                               
+       u16    v7                                
+       u16    &v6                               
+       u8     &v8                               
+       u8     &v10                              
+       u8     &v9                               
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+
+=== S2C 1016  sub_A1F000  `char __stdcall sub_A1F000(`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v15                              
+       u8     &v18                              
+       u8     &v16                              
+       u8     &v20                              
+       u16    v14                               
+       u16    &v13                              
+       u16    &v11                              
+       u32    a8                                
+       u8     &v19                              
+       u8     &v17                              
+       u8     &v15                              
+       u8     &v18                              
+       u8     &v16                              
+       u8     &v20                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+       u32    a8                                
+       u8     &v19                              
+       u8     &v17                              
+
+=== S2C 1017  sub_A1EA60  `char __stdcall sub_A1EA60(`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v21                              
+       u8     &v22                              
+       u8     &v20                              
+       u8     &v23                              
+       u16    &v15                              
+       u16    &v12                              
+       u16    &v17                              
+       u16    v18                               
+       u16    &v14                              
+       u16    &v10                              
+       u16    &v16                              
+       u16    &v13                              
+       u8     &v19                              
+       u8     &v21                              
+       u8     &v22                              
+       u8     &v20                              
+       u8     &v23                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+       u32    (_DWORD *)a7 + 1                  
+       u32    (_DWORD *)a7 + 2                  
+       u32    a8                                
+       u32    (_DWORD *)a8 + 1                  
+       u32    (_DWORD *)a8 + 2                  
+       u8     &v19                              
+
+=== S2C 1018  sub_A1FA00  `_DWORD *__stdcall sub_A1FA00(`
+     IF     if ( dword_11B696C != 0 )         
+       u8     &v22                              
+       u8     &v23                              
+       u8     &v21                              
+       u8     &v20                              
+       u16    &v11                              
+       u16    &v19                              
+       u16    &v15                              
+       u16    &v17                              
+       u16    &v12                              
+       u16    &v16                              
+       u16    &v10                              
+       u16    &v18                              
+       u16    &v13                              
+       u8     &v22                              
+       u8     &v23                              
+       u8     &v21                              
+       u8     &v20                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+       u32    (_DWORD *)a6 + 1                  
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+       u32    (_DWORD *)a7 + 1                  
+       u32    (_DWORD *)a7 + 2                  
+       u32    a9                                
+
+=== S2C 1019  sub_A1FEE0  `_BYTE *__stdcall sub_A1FEE0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6, _DWORD *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v10                              
+       u8     &v14                              
+       u8     &v13                              
+       u16    v9                                
+       u16    &v8                               
+       u8     &v11                              
+       u8     &v12                              
+       u8     &v10                              
+       u8     &v14                              
+       u8     &v13                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u8     &v11                              
+       u8     &v12                              
+
+=== S2C 1020  sub_A20610  `char __stdcall sub_A20610(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, _DWORD *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v13                              
+       u8     &v14                              
+       u8     &v12                              
+       u16    &v11                              
+       u16    &v10                              
+       u16    &v8                               
+       u8     &v15                              
+       u8     &v13                              
+       u8     &v14                              
+       u8     &v12                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+       u8     &v15                              
+
+=== S2C 1021  sub_A20AF0  `float *__stdcall sub_A20AF0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, float *a6, float *a7, f`
+     u8     &v16                              
+     u8     &v15                              
+     u8     &v18                              
+     u8     &v17                              
+     IF     if ( dword_11B696C != 0 )         
+       u16    &v9                               
+       u16    &v13                              
+       u16    &v14                              
+       u16    &v12                              
+       u16    &v11                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+       u32    (_DWORD *)a7 + 2                  
+       u32    a8                                
+
+=== S2C 1022  sub_A20EE0  `_DWORD *__stdcall sub_A20EE0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, float *a6, float *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v12                              
+       u8     &v13                              
+       u8     &v15                              
+       u8     &v14                              
+       u16    &v11                              
+       u16    &v10                              
+       u16    &v8                               
+       u8     &v12                              
+       u8     &v13                              
+       u8     &v15                              
+       u8     &v14                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+
+=== S2C 1023  sub_A21270  `_BYTE *__stdcall sub_A21270(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u16    v10                               
+       u16    &v9                               
+       u16    &v7                               
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+
+=== S2C 1024  sub_A215E0  `char __stdcall sub_A215E0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v12                              
+       u8     &v13                              
+       u8     &v11                              
+       u16    v10                               
+       u16    &v9                               
+       u16    &v7                               
+       u8     &v12                              
+       u8     &v13                              
+       u8     &v11                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+
+=== S2C 1025  sub_A21CB0  `float *__stdcall sub_A21CB0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v11                              
+       u8     &v12                              
+       u8     &v10                              
+       u8     &v9                               
+       u16    &v8                               
+       u16    &v7                               
+       u8     &v11                              
+       u8     &v12                              
+       u8     &v10                              
+       u8     &v9                               
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+
+=== S2C 1026  sub_A22300  `char __stdcall sub_A22300(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v12                              
+       u8     &v13                              
+       u8     &v11                              
+       u16    v10                               
+       u16    &v9                               
+       u16    &v7                               
+       u8     &v12                              
+       u8     &v13                              
+       u8     &v11                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+
+=== S2C 1027  sub_A22860  `float *__stdcall sub_A22860(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, float *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v13                              
+       u8     &v14                              
+       u8     &v12                              
+       u16    v11                               
+       u16    &v8                               
+       u16    &v9                               
+       u16    &v10                              
+       u8     &v13                              
+       u8     &v14                              
+       u8     &v12                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+       u32    a7                                
+
+=== S2C 1028  sub_A1B640  `_DWORD *__stdcall sub_A1B640(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v8                               
+       u8     &v10                              
+       u8     &v9                               
+       u16    v7                                
+       u16    &v6                               
+       u8     &v8                               
+       u8     &v10                              
+       u8     &v9                               
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+
+=== S2C 1029  sub_A1D3A0  `_DWORD *__stdcall sub_A1D3A0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5)`
+     u32    a2                                
+     u32    a3                                
+     u32    a4                                
+     u32    a5                                
+     u32    a5 + 1                            
+
+=== S2C 1030  sub_A1C4F0  `_DWORD *__stdcall sub_A1C4F0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5)`
+     u32    a2                                
+     u32    a3                                
+     u32    a4                                
+     u32    a4 + 1                            
+     u32    a4 + 2                            
+     u32    a5                                
+     u32    a5 + 1                            
+
+=== S2C 1031  sub_A23BE0  `int __stdcall sub_A23BE0(`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v13                              
+       u8     &v15                              
+       u8     &v12                              
+       u16    &v11                              
+       u16    &v10                              
+       u8     &v14                              
+       u8     &v17                              
+       u32    &v16                              
+       u32    &v18                              
+       u8     &v13                              
+       u8     &v15                              
+       u8     &v12                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u8     &v14                              
+       u8     &v17                              
+       u32    &v16                              
+       u32    &v18                              
+
+=== S2C 1032  sub_A23EA0  `_DWORD *__stdcall sub_A23EA0(_DWORD *a1, _DWORD *a2, _DWORD *a3)`
+     u8     &v4                               
+     u8     &v5                               
+
+=== S2C 1033  sub_A240E0  `int __stdcall sub_A240E0(_DWORD *a1, unsigned __int8 *a2, float *a3, float *a4)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v9                               
+       u16    v8                                
+       u16    &v7                               
+       u16    &v5                               
+       u8     &v9                               
+       u32    a3                                
+       u32    (_DWORD *)a3 + 2                  
+       u32    a4                                
+
+=== S2C 1034  sub_A1C7D0  `_BYTE *__stdcall sub_A1C7D0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, _DWORD *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v12                              
+       u8     &v15                              
+       u8     &v14                              
+       u16    &v11                              
+       u16    &v10                              
+       u16    &v8                               
+       u8     &v13                              
+       u8     &v12                              
+       u8     &v15                              
+       u8     &v14                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+       u8     &v13                              
+
+=== S2C 1035  sub_A1AFB0  `_DWORD *__stdcall sub_A1AFB0(_DWORD *a1, _DWORD *a2, _DWORD *a3)`
+     u8     &v4                               
+     u8     &v5                               
+
+=== S2C 1038  sub_A1D1A0  `float *__stdcall sub_A1D1A0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6)`
+     u8     &v8                               
+     u8     &v9                               
+     u8     &v7                               
+     u32    a5                                
+     u32    (_DWORD *)a5 + 2                  
+     u32    a6                                
+
+=== S2C 1039  sub_A22560  `float *__stdcall sub_A22560(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6)`
+     u8     &v8                               
+     u8     &v9                               
+     u8     &v7                               
+     u32    a5                                
+     u32    (_DWORD *)a5 + 2                  
+     u32    a6                                
+
+=== S2C 1040  sub_A21950  `_BYTE *__stdcall sub_A21950(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u16    v10                               
+       u16    &v9                               
+       u16    &v7                               
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+       u32    a6                                
+
+=== S2C 1041  sub_A1BCA0  `_BYTE *__stdcall sub_A1BCA0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v8                               
+       u8     v10                               
+       u8     &v9                               
+       u16    &v7                               
+       u16    &v6                               
+       u8     &v8                               
+       u8     v10                               
+       u8     &v9                               
+       u32    a5                                
+       u32    (_DWORD *)a5 + 2                  
+
+=== S2C 1042  sub_A1DD10  `char __stdcall sub_A1DD10(_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v10                              
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u16    &v9                               
+       u16    v8                                
+       u8     &v10                              
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+
+=== S2C 1043  sub_A21FA0  `float *__stdcall sub_A21FA0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v11                              
+       u8     &v12                              
+       u8     &v10                              
+       u8     &v9                               
+       u16    &v8                               
+       u16    &v7                               
+       u8     &v11                              
+       u8     &v12                              
+       u8     &v10                              
+       u8     &v9                               
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+
+=== S2C 1044  sub_A1E0C0  `char __stdcall sub_A1E0C0(_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7)`
+     IF     if ( dword_11B6A68 != 0 )         
+       u8     &v10                              
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u16    &v9                               
+       u16    v8                                
+       u8     &v10                              
+       u8     &v11                              
+       u8     &v13                              
+       u8     &v12                              
+       u32    a6                                
+       u32    (_DWORD *)a6 + 2                  
+       u32    a7                                
+
+=== S2C 1045  sub_A1DE50  `int __stdcall sub_A1DE50(_DWORD *a1, _DWORD *a2, _DWORD *a3)`
+     u8     &v4                               
+     u8     &v5                               
+
+=== S2C 1046  sub_A38F80  `int *__thiscall sub_A38F80(_DWORD **this, _DWORD *a2, int *a3, int *a4)`
+     u8     &v11                              
+     u8     &v12                              
+     IF     if ( result != nullptr )          
+
+=== S2C 1047  sub_A41090  `char __thiscall sub_A41090(int this, _DWORD *a2)`
+     u8     &v12                              
+     u8     &v10                              
+     IF     if ( result == 0 )                
+     IF     if ( v12 != 0 )                   
+       IF     if ( v12 == 1 )                   

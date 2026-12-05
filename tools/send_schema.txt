@@ -1,0 +1,5871 @@
+
+=== OP 2 (1 sites) ===
+  @00693B40 L330610 sizeexpr=0, v142  fieldsTotal=0
+
+=== OP 1003 (9 sites) ===
+  @005F5330 L261551 sizeexpr=(_BYTE *)v9 - v13, v13  fieldsTotal=0
+  @00623490 L282632 sizeexpr=(_BYTE *)v9 - v13, v13  fieldsTotal=0
+  @00636F30 L292151 sizeexpr=(_BYTE *)v10 - v14, v14  fieldsTotal=0
+  @00648340 L299324 sizeexpr=(_BYTE *)v10 - v14, v14  fieldsTotal=0
+  @006883D0 L325830 sizeexpr=(_BYTE *)v9 - v13, v13  fieldsTotal=0
+  @006ADE60 L343167 sizeexpr=(_BYTE *)v10 - v14, v14  fieldsTotal=0
+  @007117B0 L386142 sizeexpr=(_BYTE *)v9 - v13, v13  fieldsTotal=0
+  @00730360 L398930 sizeexpr=(_BYTE *)v10 - v14, v14  fieldsTotal=0
+  @00A735D0 L777220 sizeexpr=(_BYTE *)v9 - v13, v13  fieldsTotal=0
+
+=== OP 1023 (9 sites) ===
+  @005F5330 L261561 sizeexpr=(_BYTE *)v9 + 21 - v13, v13  fieldsTotal=0
+  @00623490 L282642 sizeexpr=(_BYTE *)v9 + 21 - v13, v13  fieldsTotal=0
+  @00636F30 L292163 sizeexpr=(_BYTE *)v10 + 2 - v14, v14  fieldsTotal=0
+  @00648340 L299336 sizeexpr=(_BYTE *)v10 + 2 - v14, v14  fieldsTotal=0
+  @006883D0 L325840 sizeexpr=(_BYTE *)v9 + 21 - v13, v13  fieldsTotal=0
+  @006ADE60 L343179 sizeexpr=(_BYTE *)v10 + 2 - v14, v14  fieldsTotal=0
+  @007117B0 L386152 sizeexpr=(_BYTE *)v9 + 21 - v13, v13  fieldsTotal=0
+  @00730360 L398942 sizeexpr=(_BYTE *)v10 + 2 - v14, v14  fieldsTotal=0
+  @00A735D0 L777230 sizeexpr=(_BYTE *)v9 + 21 - v13, v13  fieldsTotal=0
+
+=== OP 1031 (3 sites) ===
+  @005FC500 L265185 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=12
+      +0    int          v9
+      +8028 int          v10
+      +8032 int          v11
+  @00620B10 L281425 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=12
+      +0    int          v9
+      +8028 int          v10
+      +8032 int          v11
+  @00A71F70 L776535 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=12
+      +0    int          v9
+      +8028 int          v10
+      +8032 int          v11
+
+=== OP 1504 (1 sites) ===
+  @00602FC0 L268417 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 3001 (2 sites) ===
+  @00713560 L386814 sizeexpr=(char *)(v9 + 1) - (char *)v11, v11  fieldsTotal=0
+  @00713B10 L387011 sizeexpr=(char *)(v9 + 1) - (char *)v12, v12  fieldsTotal=0
+
+=== OP 3003 (6 sites) ===
+  @0060A9C0 L271873 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @0060AD60 L271970 sizeexpr=0, v3  fieldsTotal=0
+  @006B1BC0 L344595 sizeexpr=v14 - (_BYTE *)v13, v13  fieldsTotal=0
+  @006B42A0 L345628 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8188 int          v5
+      +8192 int          Src
+      +8196 int          v7
+  @00830260 L509258 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=16
+      +0    int          v3
+      +8188 int          v4
+      +8192 int          Src
+      +8196 int          v6
+  @0088DE00 L551366 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 3005 (3 sites) ===
+  @00655180 L305115 sizeexpr=(char *)&v6 - v5, v5  fieldsTotal=18
+      +0    __int16      v6
+      +8126 int          v7
+      +8130 int          v8
+      +8134 int          v9
+      +8138 int          v10
+  @007121C0 L386314 sizeexpr=(char *)(v7 + 1) - v8, v8  fieldsTotal=0
+  @007125E0 L386373 sizeexpr=(char *)&v9 - v8, v8  fieldsTotal=10
+      +0    __int16      v9
+      +8126 int          v10
+      +8130 int          v11
+
+=== OP 3007 (7 sites) ===
+  @00648920 L299370 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=52
+      +0    int          v6
+      +8172 int          v7
+      +8176 int          v8
+      +8184 int          v9
+      +8188 _DWORD[5]    v10
+      +8208 int          v11
+      +16384 int          v12
+      +16388 int          v13
+      +16392 int          v14
+  @00648920 L299386 sizeexpr=(char *)&v11 - (char *)v10, v10  fieldsTotal=16
+      +0    int          v11
+      +8176 int          v12
+      +8180 int          v13
+      +8184 int          v14
+  @0069F880 L336187 sizeexpr=(char *)&v12 - (char *)v9, v9  fieldsTotal=24
+      +0    __int16      v12
+      +8186 int          v13
+      +8193 char         v14
+      +8194 int          v15
+      +8198 int          v16
+      +8202 int          v17
+      +8206 int          v18
+      +8213 char         v19
+  @007127C0 L386413 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=60
+      +0    int          v4
+      +8172 int          v5
+      +8176 int          v6
+      +8184 int          v7
+      +8188 _DWORD[5]    v8
+      +8208 int          v9
+      +16388 int          v10
+      +16392 int          v11
+      +16400 int          v13
+      +16404 int          v14
+      +16408 int          v15
+  @007127C0 L386430 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=24
+      +0    int          v9
+      +8180 int          v10
+      +8184 int          v11
+      +8192 int          v13
+      +8196 int          v14
+      +8200 int          v15
+  @007131B0 L386612 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=56
+      +0    int          v5
+      +8172 int          v6
+      +8176 int          v7
+      +8184 int          v8
+      +8188 _DWORD[5]    v9
+      +8208 int          v10
+      +16388 int          v11
+      +16392 int          v12
+      +16396 int          Src
+      +16400 int          v14
+  @007131B0 L386628 sizeexpr=(char *)&v10 - (char *)v9, v9  fieldsTotal=20
+      +0    int          v10
+      +8180 int          v11
+      +8184 int          v12
+      +8188 int          Src
+      +8192 int          v14
+
+=== OP 3015 (1 sites) ===
+  @0089E960 L558458 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8188 int          v5
+      +8192 int          v6
+      +8196 int          v7
+
+=== OP 3407 (1 sites) ===
+  @00727FB0 L395491 sizeexpr=v82 - (_BYTE *)&v81, &v81  fieldsTotal=8228
+      +0    int          v81
+      +4    _BYTE[8188]  v82
+      +8192 int          v83
+      +8196 int          v84
+      +8200 int          v85
+      +8204 _DWORD*      v86
+      +8208 _DWORD*      v87
+      +8212 _DWORD*      v88
+      +8216 float*       v89
+      +8220 int          v90
+      +8256 int          v93
+
+=== OP 3450 (1 sites) ===
+  @00709BA0 L382680 sizeexpr=v2 - &v1, &v1  fieldsTotal=12
+      +0    char         v1
+      +1    _BYTE[3]     v2
+      +8200 int          v3
+      +8204 int          v4
+
+=== OP 3460 (3 sites) ===
+  @00648260 L299263 sizeexpr=v1 - &v0, &v0  fieldsTotal=8208
+      +0    char         v0
+      +1    _BYTE[8199]  v1
+      +8200 int          v2
+      +8204 int          v3
+  @00709D20 L382708 sizeexpr=v1 - &v0, &v0  fieldsTotal=8208
+      +0    char         v0
+      +1    _BYTE[8199]  v1
+      +8200 int          v2
+      +8204 int          v3
+  @0083F450 L515797 sizeexpr=v1 - &v0, &v0  fieldsTotal=8208
+      +0    char         v0
+      +1    _BYTE[8199]  v1
+      +8200 int          v2
+      +8204 int          v3
+
+=== OP 3501 (2 sites) ===
+  @00901440 L603322 sizeexpr=(char *)&v4 - (char *)&v3, &v3  fieldsTotal=4
+      +0    int          v3
+  @009031D0 L604150 sizeexpr=(char *)&v16 - (char *)&v15, &v15  fieldsTotal=4
+      +0    int          v15
+
+=== OP 3503 (2 sites) ===
+  @006254E0 L283354 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @008FB9A0 L600752 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 3505 (4 sites) ===
+  @006255B0 L283374 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00722E10 L392801 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @008FB660 L600673 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00AB3770 L806100 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 3507 (1 sites) ===
+  @008FB890 L600732 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=16
+      +0    int          v3
+      +8188 int          v4
+      +8192 int          Src
+      +8196 int          v6
+
+=== OP 3509 (1 sites) ===
+  @008FB730 L600691 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 3511 (1 sites) ===
+  @008FB7E0 L600709 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 4001 (3 sites) ===
+  @005E0FA0 L250672 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=12
+      +0    int          v3
+      +8192 int          v4
+      +8196 int          v5
+  @008043B0 L490726 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=12
+      +0    int          v3
+      +8192 int          v4
+      +8196 int          v5
+  @008123D0 L496383 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 4003 (4 sites) ===
+  @006B2D10 L344932 sizeexpr=&v9 - v8, v8  fieldsTotal=17
+      +0    char         v9
+      +8185 int          v10
+      +8189 _DWORD*      v11
+      +8193 int          v12
+      +8197 _DWORD*      v13
+  @00825E40 L506129 sizeexpr=v407 - (_BYTE *)v406, v406  fieldsTotal=0
+  @0082DBC0 L508556 sizeexpr=&v127 - (char *)v126, v126  fieldsTotal=60
+      +0    char         v127
+      +8173 int          v128
+      +8177 int          v129
+      +8181 _BYTE[15]    v130
+      +8197 int          v131
+      +8205 char[16]     Format
+      +8225 int          v134
+      +8233 char[4]      v136
+      +8237 int          v137
+      +8253 int          v139
+  @00A869B0 L786054 sizeexpr=&v3 - (char *)v2, v2  fieldsTotal=9
+      +0    char         v3
+      +8181 int          v4
+      +8185 int          v5
+
+=== OP 4005 (2 sites) ===
+  @00830090 L509214 sizeexpr=&v4 - v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8185 int          v5
+      +8189 int          v6
+  @00A86800 L785990 sizeexpr=&v4 - v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8185 int          v5
+      +8189 int          v6
+
+=== OP 4015 (1 sites) ===
+  @00A2C7F0 L745267 sizeexpr=0, v2  fieldsTotal=0
+
+=== OP 4017 (1 sites) ===
+  @00A48D70 L757575 sizeexpr=&v8 - v7, v7  fieldsTotal=9
+      +0    char         v8
+      +8185 int          v9
+      +8189 int          v10
+
+=== OP 4129 (1 sites) ===
+  @00693B40 L330810 sizeexpr=0, v251  fieldsTotal=0
+
+=== OP 4131 (1 sites) ===
+  @00A48EB0 L757996 sizeexpr=0, v35  fieldsTotal=0
+
+=== OP 5001 (7 sites) ===
+  @005E8D70 L255263 sizeexpr=(_BYTE *)v5 + v7 + 1 - (_BYTE *)&v8, &v8  fieldsTotal=28
+      +0    int          v8
+      +4    _BYTE[15]    v9
+      +19   char         v10
+      +8200 int          v11
+      +8204 int          v12
+  @0069C790 L334681 sizeexpr=(char *)&v7 - (char *)v6, v6  fieldsTotal=24
+      +0    int          v7
+      +8192 int          v8
+      +8196 int          v9
+      +8200 int          v10
+      +8204 int          v11
+      +8208 int          v12
+  @006A2F30 L337683 sizeexpr=(_BYTE *)v8 + v11 + 1 - (_BYTE *)&v12, &v12  fieldsTotal=28
+      +0    int          v12
+      +4    _BYTE[15]    v13
+      +19   char         v14
+      +8196 int          v15
+      +8200 int          v16
+  @007C1FB0 L461226 sizeexpr=(_BYTE *)v5 + v7 + 1 - (_BYTE *)&v8, &v8  fieldsTotal=28
+      +0    int          v8
+      +4    _BYTE[15]    v9
+      +19   char         v10
+      +8200 int          v11
+      +8204 int          v12
+  @007F7CE0 L485837 sizeexpr=(_BYTE *)v5 + v7 + 1 - (_BYTE *)&v8, &v8  fieldsTotal=28
+      +0    int          v8
+      +4    _BYTE[15]    v9
+      +19   char         v10
+      +8200 int          v11
+      +8204 int          v12
+  @008A8EC0 L563296 sizeexpr=&v6[Size] - (_BYTE *)v5, v5  fieldsTotal=8196
+      +0    _BYTE[8188]  v6
+      +8192 int          v7
+      +8196 int          v8
+  @00A68A20 L771984 sizeexpr=&v6[v4 + 1] - (_BYTE *)v5, v5  fieldsTotal=8196
+      +0    _BYTE[8188]  v6
+      +8192 int          v7
+      +8196 int          v8
+
+=== OP 5031 (1 sites) ===
+  @005E8BC0 L255225 sizeexpr=(char *)&v8 - (char *)v7, v7  fieldsTotal=12
+      +0    int          v8
+      +8076 int          v9
+      +8080 int          v10
+
+=== OP 5033 (4 sites) ===
+  @005E9060 L255309 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00693B40 L330614 sizeexpr=v140 - v142, v142  fieldsTotal=0
+  @00693B40 L330769 sizeexpr=v264 - (_BYTE *)&v263, &v263  fieldsTotal=8224
+      +0    int          v263
+      +4    _BYTE[8188]  v264
+      +8192 int          v265
+      +8196 int          v266
+      +8200 int          v267
+      +8204 int          v268
+      +24644 int          v269
+      +24648 int          v270
+      +24660 int          v272
+      +24672 int          v273
+  @00693B40 L330783 sizeexpr=v257 - (_BYTE *)&v256, &v256  fieldsTotal=16436
+      +0    int          v256
+      +4    _BYTE[8192]  v257
+      +8196 int          v258
+      +8200 int          v259
+      +8204 int          v260
+      +8212 int          v262
+      +8216 int          v263
+      +8220 _BYTE[8188]  v264
+      +16408 int          v265
+      +16412 int          v266
+      +16416 int          v267
+      +16420 int          v268
+      +32860 int          v269
+      +32864 int          v270
+      +32876 int          v272
+      +32888 int          v273
+
+=== OP 5041 (2 sites) ===
+  @0068E700 L327933 sizeexpr=0, v1  fieldsTotal=0
+  @00721C60 L392236 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 5043 (1 sites) ===
+  @00746100 L409063 sizeexpr=0, v115  fieldsTotal=0
+
+=== OP 5060 (5 sites) ===
+  @0074EDD0 L412337 sizeexpr=(char *)&v40 - (char *)v39, v39  fieldsTotal=44
+      +0    int          v40
+      +8192 int          v41
+      +8196 int          v42
+      +8200 int          v43
+      +8204 int          v44
+      +8208 int          v45
+      +8212 int          v46
+      +8216 int          Src
+      +8220 int          v48
+      +8224 _DWORD*      v49
+      +8228 int          v50
+  @0082DBC0 L508909 sizeexpr=(char *)&v54 - (char *)v53, v53  fieldsTotal=8746
+      +0    int          v54
+      +8184 int          v55
+      +8188 int          v56
+      +8199 char         v58
+      +8204 int          v60
+      +8216 _BYTE[4]     v63
+      +8220 _WORD[2]     v64
+      +8224 int          ii
+      +8228 int          v66
+      +8232 int          n
+      +8236 int          v68
+      +8240 _BYTE[8196]  v69
+      +16436 int          v70
+      +16440 int          v71
+      +16444 _WORD[26]    v72
+      +16500 int          m
+      +16504 int          k
+      +16508 int          j
+      +16519 __int8       v78
+      +16520 _DWORD[18]   v79
+      +16592 int          v80
+      +16599 __int8       v81
+      +16600 _DWORD[18]   v82
+      +16672 __int8       v83
+      +16673 _BYTE[3]     v84
+      +24868 int[13]      v85
+      +24920 int          v86
+      +24932 int          v88
+      +24936 _BYTE[15]    v89
+      +24951 char         v90
+      +33132 int          v91
+      +33136 int          v92
+      +33140 int          v93
+      +33144 int          v94
+      +33151 char         v95
+      +33160 int          v97
+      +33168 int          v98
+      +33172 int          v99
+      +41364 int          v100
+      +41368 int          v101
+      +41375 char         v102
+      +41380 int          i
+      +41384 int          v105
+      +41388 __int16      v106
+      +41392 int          v107
+      +41396 int          v108
+      +41400 int          v109
+      +41408 char[16]     Str
+      +41424 char*        v112
+      +41428 _DWORD*      v113
+      +41436 char*        v115
+      +41440 _DWORD*      v116
+      +41444 int          v117
+      +41451 char         v118
+      +41452 char[16]     Source
+      +41468 int          v120
+      +41472 char[4]      v121
+      +41476 __int16      v122
+      +41480 int          v123
+      +41492 int          v125
+      +41496 _DWORD[4]    v126
+      +41515 char         v127
+      +49688 int          v128
+      +49692 int          v129
+      +49696 _BYTE[15]    v130
+      +49712 int          v131
+      +49720 char[16]     Format
+      +49740 int          v134
+      +49748 char[4]      v136
+      +49752 int          v137
+      +49768 int          v139
+  @008B66C0 L569714 sizeexpr=(char *)&v11 - (char *)v10, v10  fieldsTotal=8459
+      +0    int          v11
+      +8184 int          v12
+      +8188 int          v13
+      +8200 _BYTE[4]     v16
+      +8204 _WORD[2]     v17
+      +8208 int          n
+      +8212 int          v19
+      +8216 int          m
+      +8220 int          v21
+      +8224 _BYTE[8196]  v22
+      +16420 int          v23
+      +16424 int          v24
+      +16428 _WORD[26]    v25
+      +16484 int          k
+      +16488 int          j
+      +16492 int          i
+      +16503 __int8       v31
+      +16504 _DWORD[12]   v32
+      +16552 int          v33
+      +16559 __int8       v34
+      +16560 _DWORD[12]   v35
+      +16608 __int8       v36
+      +16609 _BYTE[3]     v37
+      +24804 int          v38
+      +24808 _WORD[18]    v39
+      +24848 int          v40
+      +24859 char         v42
+      +24864 int          v44
+  @008C7800 L577744 sizeexpr=(char *)&v11 - (char *)v10, v10  fieldsTotal=8459
+      +0    int          v11
+      +8184 int          v12
+      +8188 int          v13
+      +8200 _BYTE[4]     v16
+      +8204 _WORD[2]     v17
+      +8208 int          n
+      +8212 int          v19
+      +8216 int          m
+      +8220 int          v21
+      +8224 _BYTE[8196]  v22
+      +16420 int          v23
+      +16424 int          v24
+      +16428 _WORD[26]    v25
+      +16484 int          k
+      +16488 int          j
+      +16492 int          i
+      +16503 __int8       v31
+      +16504 _DWORD[12]   v32
+      +16552 int          v33
+      +16559 __int8       v34
+      +16560 _DWORD[12]   v35
+      +16608 __int8       v36
+      +16609 _BYTE[3]     v37
+      +24804 int          v38
+      +24808 _WORD[18]    v39
+      +24848 int          v40
+      +24859 char         v42
+      +24864 int          v44
+  @00A91D30 L791253 sizeexpr=(char *)&v44 - (char *)v43, v43  fieldsTotal=148
+      +0    int          v44
+      +8188 int          v45
+      +8192 int          v46
+      +8204 int          v48
+      +8208 _BYTE[15]    v49
+      +8223 char         v50
+      +16400 int          v51
+      +16404 int          v52
+      +16408 int          v53
+      +16412 int          v54
+      +16419 char         v55
+      +16424 int          v57
+      +16428 __int16      v58
+      +16432 int          v59
+      +16436 int          v60
+      +16444 int          v62
+      +16452 _BYTE[20]    v64
+      +16472 __int16      v65
+      +16479 char         v66
+      +16480 _BYTE[39]    v67
+      +16519 char         v68
+      +16520 __int16      v69
+      +16522 int          v70
+      +16526 __int16      v71
+      +16539 char         v73
+      +16544 char[4]      v75
+      +16551 char         v76
+      +16568 int          v79
+
+=== OP 5201 (1 sites) ===
+  @006245F0 L283002 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 5315 (2 sites) ===
+  @00714E00 L387380 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00AB39D0 L806164 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 5316 (2 sites) ===
+  @00714D50 L387358 sizeexpr=0, v1  fieldsTotal=0
+  @00AB3920 L806142 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 5318 (1 sites) ===
+  @0044AD60 L60048 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 5503 (3 sites) ===
+  @00702D30 L380999 sizeexpr=v473 - v472, v472  fieldsTotal=0
+  @00825E40 L506192 sizeexpr=v400 - v399, v399  fieldsTotal=0
+  @00A9C920 L796434 sizeexpr=v193 - v192, v192  fieldsTotal=0
+
+=== OP 5505 (1 sites) ===
+  @00702D30 L380486 sizeexpr=v497 - v496, v496  fieldsTotal=0
+
+=== OP 5507 (1 sites) ===
+  @00702D30 L380191 sizeexpr=0, v514  fieldsTotal=0
+
+=== OP 5509 (1 sites) ===
+  @006111E0 L274793 sizeexpr=&v34[Src + 1] - v33, v33  fieldsTotal=8451
+      +0    _BYTE[8169]  v34
+      +8169 int          v35
+      +8173 __int16      Src
+      +8177 char[264]    Str
+      +8445 int          v38
+      +8449 int          v39
+      +8453 _DWORD*      v40
+
+=== OP 6006 (1 sites) ===
+  @007120E0 L386273 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6008 (2 sites) ===
+  @006233C0 L282575 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00631400 L289653 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6010 (4 sites) ===
+  @00623930 L282665 sizeexpr=v3 - (_BYTE *)v2, v2  fieldsTotal=0
+  @00623A30 L282686 sizeexpr=v4 - (_BYTE *)v3, v3  fieldsTotal=0
+  @00631E60 L289920 sizeexpr=v4 - (_BYTE *)v3, v3  fieldsTotal=0
+  @006320D0 L289969 sizeexpr=v3 - (_BYTE *)v2, v2  fieldsTotal=0
+
+=== OP 6012 (4 sites) ===
+  @006DB7A0 L362021 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00714EF0 L387400 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @0074C180 L411329 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00AF9270 L840230 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6016 (1 sites) ===
+  @00711D60 L386194 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6018 (2 sites) ===
+  @00811900 L496095 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00AAE060 L803353 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6020 (1 sites) ===
+  @008120C0 L496300 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6022 (4 sites) ===
+  @00812240 L496348 sizeexpr=(char *)&v8 - (char *)&v7, &v7  fieldsTotal=4
+      +0    int          v7
+  @008BC4A0 L572309 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @008CC5E0 L580020 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00AADED0 L803321 sizeexpr=(char *)&v8 - (char *)&v7, &v7  fieldsTotal=4
+      +0    int          v7
+
+=== OP 6024 (1 sites) ===
+  @00A2AF90 L744680 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6028 (1 sites) ===
+  @00A489A0 L757486 sizeexpr=(char *)&v7 - (char *)v6, v6  fieldsTotal=16
+      +0    int          v7
+      +8184 int          v8
+      +8188 int          v9
+      +8192 int          v10
+
+=== OP 6029 (1 sites) ===
+  @00A2BCC0 L744997 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 6031 (3 sites) ===
+  @006E9BA0 L368718 sizeexpr=v73 - (_BYTE *)&v72, &v72  fieldsTotal=16648
+      +0    int          v72
+      +4    _BYTE[8188]  v73
+      +8192 int          v74
+      +8196 int          v75
+      +8200 char[132]    v76
+      +8332 int*         v77
+      +8336 int          v78
+      +8340 int*         i
+      +8344 int          v80
+      +8348 int[3]       v81
+      +8360 int          v82
+      +8364 int          v83
+      +8368 int          v84
+      +8372 int          v85
+      +8376 int          v86
+      +8380 int          v87
+      +8384 int          v88
+      +8388 int          v89
+      +8392 float[2]     v90
+      +8400 _BYTE[8184]  v91
+      +16584 int          v92
+      +16588 int          v93
+      +16592 int          v94
+      +16596 int          v95
+      +16600 _DWORD*      v96
+      +16604 int          v97
+      +16608 int          v98
+      +16612 char[32]     Buffer
+      +16656 int          v100
+  @008125D0 L496423 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00AAE300 L803413 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6032 (3 sites) ===
+  @008126A0 L496444 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=12
+      +0    int          v3
+      +8192 int          v4
+      +8196 int          v5
+  @008127A0 L496471 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=16
+      +0    int          v5
+      +8180 int          v6
+      +8184 int          v7
+      +8188 int          v8
+  @00A955D0 L792593 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=16
+      +0    int          v5
+      +8180 int          v6
+      +8184 int          v7
+      +8188 int          v8
+
+=== OP 6034 (2 sites) ===
+  @00811E20 L496240 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00AACCD0 L802832 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6035 (1 sites) ===
+  @00935240 L628676 sizeexpr=(char *)v5 - (char *)&v7, &v7  fieldsTotal=16
+      +0    int          v7
+      +4    int          v8
+      +8200 int          v9
+      +8204 int          v10
+
+=== OP 6038 (27 sites) ===
+  @0045A560 L66239 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00469980 L72986 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00639D30 L293356 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00645E70 L298432 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00652190 L304652 sizeexpr=v318 - (_BYTE *)v317, v317  fieldsTotal=0
+  @0065E0B0 L309214 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @006DEA20 L363459 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00702D30 L380889 sizeexpr=v484 - (_BYTE *)v483, v483  fieldsTotal=0
+  @00711E40 L386232 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00733950 L400277 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00734180 L401199 sizeexpr=v184 - (_BYTE *)v183, v183  fieldsTotal=0
+  @00751A30 L413479 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00767160 L422197 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @007A0430 L446841 sizeexpr=v18 - (_BYTE *)v17, v17  fieldsTotal=0
+  @007A0790 L446899 sizeexpr=v12 - (_BYTE *)v11, v11  fieldsTotal=0
+  @007D96B0 L472056 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00825E40 L506046 sizeexpr=v419 - (_BYTE *)v418, v418  fieldsTotal=0
+  @00836ED0 L512084 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00860990 L530375 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @008A7020 L563211 sizeexpr=v210 - (_BYTE *)v209, v209  fieldsTotal=0
+  @008DE820 L588279 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @008EEFA0 L595299 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00A85FB0 L785769 sizeexpr=v3 - (_BYTE *)v2, v2  fieldsTotal=0
+  @00A94F90 L792428 sizeexpr=v6 - (char *)&v7, &v7  fieldsTotal=31
+      +0    __int16      v7
+      +2    int          v8
+      +6    __int16      v9
+      +8196 int          v10
+      +8200 int          v11
+      +8204 char[15]     Destination
+  @00A9C920 L796312 sizeexpr=v206 - (_BYTE *)v205, v205  fieldsTotal=0
+  @00AB6500 L807553 sizeexpr=v12 - (_BYTE *)v11, v11  fieldsTotal=0
+  @00AFBBF0 L841373 sizeexpr=(char *)v4 + 15 - (char *)&v5, &v5  fieldsTotal=31
+      +0    __int16      v5
+      +2    int          v6
+      +6    __int16      v7
+      +8196 int          v8
+      +8200 int          v9
+      +8204 char[15]     Destination
+
+=== OP 6040 (1 sites) ===
+  @0082DAF0 L508292 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6044 (2 sites) ===
+  @00646280 L298516 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=20
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          i
+      +8200 _DWORD*      v7
+      +8204 int          v8
+  @00713470 L386651 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6046 (2 sites) ===
+  @00812240 L496358 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00AADED0 L803331 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6053 (2 sites) ===
+  @0081BD40 L500894 sizeexpr=(_BYTE *)v175 - v177, v177  fieldsTotal=0
+  @00A95C90 L794034 sizeexpr=v254 - v253, v253  fieldsTotal=0
+
+=== OP 6058 (1 sites) ===
+  @007F7BF0 L485794 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 6061 (14 sites) ===
+  @00463520 L70472 sizeexpr=v124 - (_BYTE *)&v123, &v123  fieldsTotal=8204
+      +0    int          v123
+      +4    _BYTE[8192]  v124
+      +8200 int          v125
+      +8204 int          v126
+  @00463520 L70503 sizeexpr=v116 - (_BYTE *)&v115, &v115  fieldsTotal=16414
+      +0    int          v115
+      +4    _BYTE[8188]  v116
+      +8192 int          v117
+      +8196 int          v118
+      +8200 __int16      v119
+      +8208 int          v121
+      +8212 int          Src
+      +8216 int          v123
+      +8220 _BYTE[8192]  v124
+      +16416 int          v125
+      +16420 int          v126
+  @00646020 L298451 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @006D2230 L357969 sizeexpr=v119 - (_BYTE *)&v118, &v118  fieldsTotal=8224
+      +0    int          v118
+      +4    _BYTE[8188]  v119
+      +8192 int          v120
+      +8196 int          v121
+      +8200 int          v122
+      +8208 int          v123
+      +8216 int          v124
+      +8220 int          v125
+      +16416 int          v126
+      +16420 _DWORD*      v127
+  @00714AC0 L387300 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00747B40 L409634 sizeexpr=v126 - (_BYTE *)&v125, &v125  fieldsTotal=8204
+      +0    int          v125
+      +4    _BYTE[8192]  v126
+      +8200 int          v127
+      +8204 int          v128
+  @00763EA0 L420948 sizeexpr=v137 - (_BYTE *)&v136, &v136  fieldsTotal=8204
+      +0    int          v136
+      +4    _BYTE[8192]  v137
+      +8200 int          v138
+      +8204 int          v139
+  @00763EA0 L420997 sizeexpr=v122 - (_BYTE *)&v121, &v121  fieldsTotal=16442
+      +0    int          v121
+      +4    _BYTE[8188]  v122
+      +8192 int          v123
+      +8196 int          v124
+      +8200 int          v125
+      +8208 int          v126
+      +8216 int          v127
+      +8220 int          v128
+      +16412 int          v129
+      +16416 int          v130
+      +16420 __int16      v131
+      +16428 int          v133
+      +16432 int          Src
+      +16436 int          v135
+      +16440 int          v136
+      +16444 _BYTE[8192]  v137
+      +24640 int          v138
+      +24644 int          v139
+  @0085B960 L528309 sizeexpr=v133 - (_BYTE *)&v132, &v132  fieldsTotal=8204
+      +0    int          v132
+      +4    _BYTE[8192]  v133
+      +8200 int          v134
+      +8204 int          v135
+  @0085B960 L528366 sizeexpr=v123 - (_BYTE *)&v122, &v122  fieldsTotal=16422
+      +0    int          v122
+      +4    _BYTE[8188]  v123
+      +8192 int          v124
+      +8196 int          v125
+      +8200 int          v126
+      +8204 __int16      v127
+      +8212 int          v129
+      +8216 int          Src
+      +8220 int          v131
+      +8224 int          v132
+      +8228 _BYTE[8192]  v133
+      +16424 int          v134
+      +16428 int          v135
+  @008DB590 L587077 sizeexpr=v129 - (_BYTE *)&v128, &v128  fieldsTotal=16416
+      +0    int          v128
+      +4    _BYTE[8188]  v129
+      +8192 int          v130
+      +8196 int          v131
+      +8200 int          v132
+      +8208 int          v134
+      +8212 int          Src
+      +8216 int          v136
+      +8220 _BYTE[8192]  v137
+      +16416 int          v138
+      +16420 int          v139
+  @008DB590 L587339 sizeexpr=v75 - (_BYTE *)&v74, &v74  fieldsTotal=59590
+      +0    int          v74
+      +4    _BYTE[8192]  v75
+      +8196 int          v76
+      +8200 int          v77
+      +8208 int          v79
+      +8212 int          v80
+      +8216 int          v81
+      +8220 _BYTE[8192]  v82
+      +16412 int          v83
+      +16416 int          v84
+      +16424 int          v86
+      +16428 int          v87
+      +16432 int          v88
+      +16436 _BYTE[8188]  v89
+      +24624 int          v90
+      +24628 int          v91
+      +24632 int          v92
+      +24636 int          v93
+      +24640 _DWORD*      v94
+      +24704 char[1028]   v96
+      +25732 char[8]      v97
+      +25744 int          v99
+      +25748 int          v100
+      +25752 int          v101
+      +25756 _BYTE[8192]  v102
+      +33948 int          v103
+      +33952 int          v104
+      +33956 __int16      v105
+      +33960 int          v106
+      +33964 _DWORD*      v107
+      +33968 int          v108
+      +33972 _DWORD*      v109
+      +33976 int          v110
+      +34040 char[512]    v112
+      +34552 char[8]      v113
+      +34560 int          v114
+      +34624 char[516]    Buffer
+      +35140 char[8]      v117
+      +35152 int          v119
+      +35156 int          v120
+      +35160 int          v121
+      +35164 _BYTE[8192]  v122
+      +43356 int          v123
+      +43360 int          v124
+      +43368 int          v126
+      +43372 int          v127
+      +43376 int          v128
+      +43380 _BYTE[8188]  v129
+      +51568 int          v130
+      +51572 int          v131
+      +51576 int          v132
+      +51584 int          v134
+      +51588 int          Src
+      +51592 int          v136
+      +51596 _BYTE[8192]  v137
+      +59792 int          v138
+      +59796 int          v139
+  @008E6D10 L591942 sizeexpr=v128 - (_BYTE *)&v127, &v127  fieldsTotal=8204
+      +0    int          v127
+      +4    _BYTE[8192]  v128
+      +8200 int          v129
+      +8204 int          v130
+  @008E6D10 L592256 sizeexpr=v74 - (_BYTE *)&v73, &v73  fieldsTotal=18798
+      +0    int          v73
+      +4    _BYTE[8192]  v74
+      +8196 int          v75
+      +8200 int          v76
+      +8204 int          v77
+      +8208 int          v78
+      +8212 int          v79
+      +8216 _DWORD*      v80
+      +8280 char[1024]   v82
+      +9304 _DWORD[40]   VersionInformation
+      +9464 char[8]      v84
+      +9472 int          v85
+      +9476 _DWORD*      v86
+      +9480 int          v87
+      +9544 char[512]    v89
+      +10056 char[8]      v90
+      +10064 int          v91
+      +10128 char[516]    Buffer
+      +10644 char[8]      v94
+      +10652 int          v95
+      +10656 _DWORD*      v96
+      +10664 int          v97
+      +10672 int          v98
+      +10676 int          v99
+      +18868 int          v100
+      +18872 _DWORD*      v101
+      +18880 int          v102
+      +18888 int          v103
+      +18892 int          v104
+      +27084 int          v105
+      +27088 _DWORD*      v106
+      +27096 int          v107
+      +27104 int          v108
+      +27108 int          v109
+      +35300 int          v110
+      +35304 _DWORD*      v111
+      +35312 int          v112
+      +35320 int          v113
+      +35324 int          v114
+      +43516 int          v115
+      +43520 _DWORD*      v116
+      +43528 int          v117
+      +43536 int          v118
+      +43540 int          v119
+      +51732 int          v120
+      +51736 _DWORD*      v121
+      +51740 __int16      v122
+      +51748 int          v124
+      +51752 int          Src
+      +51756 int          v126
+      +51760 int          v127
+      +51764 _BYTE[8192]  v128
+      +59960 int          v129
+      +59964 int          v130
+
+=== OP 6063 (3 sites) ===
+  @006DB870 L362041 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @0074C250 L411349 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00AF9340 L840250 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6065 (5 sites) ===
+  @006BCD20 L349617 sizeexpr=v226 - (_BYTE *)v225, v225  fieldsTotal=0
+  @00725140 L393765 sizeexpr=(char *)&v7 - v6, v6  fieldsTotal=20
+      +0    int          v7
+      +8188 int          v8
+      +8192 int          v9
+      +8196 int          v10
+      +8200 int          v11
+  @0074C040 L411308 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8192 int          v7
+  @007AE380 L453482 sizeexpr=v97 - (_BYTE *)v96, v96  fieldsTotal=0
+  @00AF9150 L840210 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8192 int          v7
+
+=== OP 6067 (4 sites) ===
+  @00643C50 L297550 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+  @006DB690 L362001 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+  @00711C50 L386174 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+  @00AF9040 L840186 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+
+=== OP 6069 (23 sites) ===
+  @0045AF10 L66595 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=20
+      +0    int          v3
+      +8180 int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8192 int          Src
+  @004798E0 L80550 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=208
+      +0    int          v9
+      +8180 int          v10
+      +8184 int          NumBorrowedCores
+      +8188 int          v12
+      +8192 _DWORD[45]   v13
+      +8376 int          v14
+      +8380 int          v15
+      +8388 int          Src
+  @00479E70 L80740 sizeexpr=v23 - (_BYTE *)v21, v21  fieldsTotal=0
+  @00618C30 L278594 sizeexpr=(char *)&v159 - (char *)v158, v158  fieldsTotal=32830
+      +0    int          v159
+      +8172 int          v160
+      +8176 int          v161
+      +8180 int          v162
+      +8192 _DWORD*      v165
+      +8196 _BYTE[8188]  v166
+      +16388 int          v168
+      +16392 _DWORD*      v169
+      +16396 _BYTE[8192]  v170
+      +24588 _DWORD*      v171
+      +24596 int          v173
+      +24600 _DWORD*      v174
+      +24604 _BYTE[8188]  v175
+      +32792 _DWORD*      v176
+      +32800 int          v178
+      +32804 __int16      v179
+      +32808 _WORD[3]     v180
+      +32814 _BYTE[8186]  v181
+      +41004 _DWORD*      v182
+      +41008 int          v183
+      +41012 int          v184
+      +41016 int          v185
+      +41032 int          v187
+  @00618C30 L278759 sizeexpr=(char *)&v104 - (char *)v103, v103  fieldsTotal=41250
+      +0    int          v104
+      +8168 int          v105
+      +8172 int          v106
+      +8176 int          v107
+      +8180 int          v108
+      +8187 char         v109
+      +8188 int          v110
+      +8192 int          v111
+      +8196 int          v112
+      +8200 int          v113
+      +8204 int          v114
+      +8232 int          v117
+      +8248 int          v119
+      +8252 int          v120
+      +8256 int          v121
+      +8260 int          v122
+      +8264 int          v123
+      +8268 int          v124
+      +8272 _WORD[59]    v125
+      +8390 _BYTE[8078]  v126
+      +16468 int          v127
+      +16472 int          v128
+      +16476 int          v129
+      +16480 int          v130
+      +16484 int          v131
+      +16488 int          v132
+      +16504 int          v134
+      +16508 int          v135
+      +16515 char         v136
+      +16516 int          v137
+      +16520 int          v138
+      +16536 _DWORD*      v140
+      +16540 int          v141
+      +16547 char         v142
+      +16552 int          v144
+      +16556 _BYTE[41]    v145
+      +16600 int          v146
+      +16612 _DWORD*      v148
+      +16616 _DWORD*      v149
+      +16620 int          v150
+      +16632 int          v153
+      +16640 int          v154
+      +16644 int          v155
+      +16648 int          v156
+      +16652 int          v157
+      +16656 _DWORD[6]    v158
+      +16680 int          v159
+      +24852 int          v160
+      +24856 int          v161
+      +24860 int          v162
+      +24872 _DWORD*      v165
+      +24876 _BYTE[8188]  v166
+      +33068 int          v168
+      +33072 _DWORD*      v169
+      +33076 _BYTE[8192]  v170
+      +41268 _DWORD*      v171
+      +41276 int          v173
+      +41280 _DWORD*      v174
+      +41284 _BYTE[8188]  v175
+      +49472 _DWORD*      v176
+      +49480 int          v178
+      +49484 __int16      v179
+      +49488 _WORD[3]     v180
+      +49494 _BYTE[8186]  v181
+      +57684 _DWORD*      v182
+      +57688 int          v183
+      +57692 int          v184
+      +57696 int          v185
+      +57712 int          v187
+  @006C9C10 L354518 sizeexpr=(char *)&v13 - (char *)v12, v12  fieldsTotal=84
+      +0    int          v13
+      +8188 int          v14
+      +8192 int          v15
+      +8196 int          v16
+      +8207 char         v18
+      +8212 int          v20
+      +8219 char         v21
+      +8220 char[16]     Source
+      +8236 int          v23
+      +8240 char[4]      v24
+      +8244 __int16      v25
+      +8248 int          v26
+      +8256 char[16]     Str
+      +8276 char*        v29
+      +8280 _DWORD*      v30
+      +8288 char*        v32
+      +8292 _DWORD*      v33
+  @006CC280 L355261 sizeexpr=(char *)&v9[i] - (char *)v6, v6  fieldsTotal=8306
+      +0    _DWORD[2043] v9
+      +8175 int          v10
+      +8179 int          v11
+      +8183 _DWORD[12]   v12
+      +8231 int          v13
+      +8235 int          v14
+      +8242 char         v15
+      +8243 _DWORD[15]   v16
+      +8306 char         v17
+      +8307 int          v18
+      +8311 int          v19
+  @006D0820 L357751 sizeexpr=(char *)&v102 - (char *)v101, v101  fieldsTotal=300
+      +0    int          v102
+      +8184 int          v103
+      +8188 int          v104
+      +8192 int*         v105
+      +8196 _DWORD[46]   v106
+      +8380 int          v107
+      +8384 int          v108
+      +8388 _DWORD*      v109
+      +8396 int          v110
+      +8404 int          v111
+      +8408 int          v112
+      +16600 int          v113
+      +16604 int          v114
+      +16608 int          v115
+      +16612 _DWORD*      v116
+      +16616 int          v117
+      +16620 _DWORD*      v118
+      +16624 _DWORD*      v119
+      +16628 _DWORD*      v120
+      +16632 int          v121
+      +16636 _DWORD*      v122
+      +16644 int          v123
+      +16652 int          v124
+      +16656 int          v125
+      +24852 int          v126
+      +24856 int          v127
+      +24860 int*         v128
+      +24864 int*         v129
+      +24868 int          v130
+      +24872 _DWORD*      v131
+  @006DB950 L362093 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=72
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+      +8196 int          v8
+      +8200 _DWORD[4]    v9
+      +8216 int          v10
+      +16396 int          v11
+      +16400 int          v12
+      +16404 int          v13
+      +16408 int          v14
+      +16412 int          v15
+      +16416 int          v16
+      +16420 int          v17
+      +16424 _DWORD*      i
+      +16428 int          Src
+  @006DB950 L362107 sizeexpr=(char *)&v10 - (char *)v9, v9  fieldsTotal=40
+      +0    int          v10
+      +8180 int          v11
+      +8184 int          v12
+      +8188 int          v13
+      +8192 int          v14
+      +8196 int          v15
+      +8200 int          v16
+      +8204 int          v17
+      +8208 _DWORD*      i
+      +8212 int          Src
+  @006DBC60 L362153 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=28
+      +0    int          v6
+      +8192 int          v7
+      +8196 int          v8
+      +8200 int          v9
+      +8204 int          v10
+      +8208 _DWORD*      i
+      +8212 int          Src
+  @0073F650 L405465 sizeexpr=(char *)&v17 - (char *)v16, v16  fieldsTotal=8350
+      +0    int          v17
+      +8180 int          v18
+      +8184 int          v19
+      +8188 _DWORD*      i
+      +8192 int          v21
+      +8196 int          v22
+      +8200 int          v23
+      +8204 _DWORD[2]    v24
+      +8212 int          v25
+      +8216 int          v26
+      +8228 int          v28
+      +8232 __int64      v29
+      +8240 int          v30
+      +16424 int          v31
+      +16428 int          v32
+      +16432 __int64      v33
+      +16443 char         v34
+      +16451 char         v36
+      +16456 char[16]     Str
+      +16472 char*        v39
+      +16476 _DWORD*      v40
+      +16484 char*        v42
+      +16488 _DWORD*      v43
+      +16496 _DWORD[6]    v45
+      +16523 _BYTE[8165]  v46
+      +24688 _DWORD*      v47
+      +24692 _DWORD*      v48
+      +24696 int          v49
+      +24700 int          v50
+      +24704 int          v51
+      +24711 char         v52
+      +24712 char[16]     Source
+      +24732 int          v54
+      +24736 char[4]      v55
+      +24740 __int16      v56
+      +24744 int          v57
+  @007402B0 L405532 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=21
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+      +8200 int          v7
+      +8207 char         v8
+      +8208 int          v9
+  @0074EDD0 L412311 sizeexpr=v27 - (_BYTE *)v26, v26  fieldsTotal=0
+  @0074EDD0 L412353 sizeexpr=v35 - (_BYTE *)v34, v34  fieldsTotal=0
+  @0074F3F0 L412417 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=24
+      +0    int          v6
+      +8188 int          v7
+      +8192 int          v8
+      +8196 int          v9
+      +8200 _DWORD*      i
+      +8204 int          Src
+  @007BAC50 L458417 sizeexpr=(_BYTE *)v53 - (_BYTE *)v55, v55  fieldsTotal=0
+  @00AF3DD0 L838093 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=41
+      +0    int          v6
+      +8172 int          v7
+      +8176 int          v8
+      +8180 int          v9
+      +8184 int          v10
+      +8191 char         v11
+      +8192 int          v12
+      +8196 int          v13
+      +8200 int          v14
+      +8204 int          v15
+      +8208 int          v16
+  @00AF4050 L838129 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=21
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+      +8200 int          v7
+      +8207 char         v8
+      +8208 int          v9
+  @00AFA670 L840780 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=56
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+      +8196 int          v8
+      +8200 _DWORD[2]    v9
+      +8208 int          v10
+      +16396 int          v11
+      +16400 int          v12
+      +16404 int          v13
+      +16408 int          v14
+      +16412 int          v15
+      +16416 _DWORD*      i
+      +16420 int          Src
+  @00AFA670 L840792 sizeexpr=(char *)&v10 - (char *)v9, v9  fieldsTotal=32
+      +0    int          v10
+      +8188 int          v11
+      +8192 int          v12
+      +8196 int          v13
+      +8200 int          v14
+      +8204 int          v15
+      +8208 _DWORD*      i
+      +8212 int          Src
+  @00AFA930 L840838 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=28
+      +0    int          v6
+      +8192 int          v7
+      +8196 int          v8
+      +8200 int          v9
+      +8204 int          v10
+      +8208 _DWORD*      i
+      +8212 int          Src
+  @00B07BA0 L846750 sizeexpr=(_BYTE *)v46 - (_BYTE *)v48, v48  fieldsTotal=0
+
+=== OP 6073 (4 sites) ===
+  @00462BE0 L70163 sizeexpr=(char *)&v29 - (char *)&v28, &v28  fieldsTotal=4
+      +0    int          v28
+  @006D0820 L357425 sizeexpr=(char *)&v125 - (char *)&v124, &v124  fieldsTotal=4
+      +0    int          v124
+  @006D0820 L357495 sizeexpr=(char *)&v112 - (char *)&v111, &v111  fieldsTotal=4
+      +0    int          v111
+  @00746100 L409095 sizeexpr=(char *)&v108 - (char *)&v107, &v107  fieldsTotal=4
+      +0    int          v107
+
+=== OP 6078 (1 sites) ===
+  @005F5210 L261494 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 6079 (1 sites) ===
+  @006DCC60 L362705 sizeexpr=v48 - (_BYTE *)v47, v47  fieldsTotal=0
+
+=== OP 6085 (1 sites) ===
+  @00A48800 L757439 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6089 (1 sites) ===
+  @0083B7C0 L513907 sizeexpr=(char *)&v4 - (char *)&v3, &v3  fieldsTotal=4
+      +0    int          v3
+
+=== OP 6093 (1 sites) ===
+  @007BF320 L460005 sizeexpr=&v5 - v4, v4  fieldsTotal=24
+      +0    char         v5
+      +8181 int          v6
+      +8185 int          v7
+      +8189 char[15]     Destination
+
+=== OP 6095 (2 sites) ===
+  @0045F6D0 L69142 sizeexpr=0, v104  fieldsTotal=0
+  @006C7E90 L354192 sizeexpr=0, v146  fieldsTotal=0
+
+=== OP 6099 (1 sites) ===
+  @0061E7A0 L280431 sizeexpr=(char *)&v4 - (char *)&v3, &v3  fieldsTotal=4
+      +0    int          v3
+
+=== OP 6101 (5 sites) ===
+  @006460F0 L298471 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00714C70 L387340 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00763EA0 L420970 sizeexpr=(char *)&v128 - (char *)&v127, &v127  fieldsTotal=4
+      +0    int          v127
+  @008DB590 L587052 sizeexpr=v137 - (_BYTE *)&v136, &v136  fieldsTotal=8204
+      +0    int          v136
+      +4    _BYTE[8192]  v137
+      +8200 int          v138
+      +8204 int          v139
+  @008DB590 L587094 sizeexpr=v122 - (_BYTE *)&v121, &v121  fieldsTotal=24628
+      +0    int          v121
+      +4    _BYTE[8192]  v122
+      +8196 int          v123
+      +8200 int          v124
+      +8208 int          v126
+      +8212 int          v127
+      +8216 int          v128
+      +8220 _BYTE[8188]  v129
+      +16408 int          v130
+      +16412 int          v131
+      +16416 int          v132
+      +16424 int          v134
+      +16428 int          Src
+      +16432 int          v136
+      +16436 _BYTE[8192]  v137
+      +24632 int          v138
+      +24636 int          v139
+
+=== OP 6103 (2 sites) ===
+  @00763C20 L420734 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @0085A560 L527736 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6105 (1 sites) ===
+  @0085A640 L527757 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6107 (1 sites) ===
+  @0085A730 L527779 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+
+=== OP 6113 (2 sites) ===
+  @00763D00 L420754 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @0085A840 L527797 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6115 (3 sites) ===
+  @00763DD0 L420774 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @007AE380 L453498 sizeexpr=(char *)&v91 - (char *)&v90, &v90  fieldsTotal=4
+      +0    int          v90
+  @0085A8F0 L527815 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6117 (1 sites) ===
+  @00766960 L421967 sizeexpr=(char *)&v4 - (char *)&v3, &v3  fieldsTotal=8
+      +0    __int64      v3
+
+=== OP 6119 (2 sites) ===
+  @00766A90 L421998 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=12
+      +0    int          v9
+      +8192 int          v10
+      +8196 int          v11
+  @00766A90 L422009 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=40
+      +0    int          v3
+      +8184 int          v4
+      +8188 int          v5
+      +8196 int          v6
+      +8200 int          Src
+      +8204 _DWORD[2]    v8
+      +8212 int          v9
+      +16404 int          v10
+      +16408 int          v11
+
+=== OP 6121 (1 sites) ===
+  @005E9130 L255383 sizeexpr=0, v23  fieldsTotal=0
+
+=== OP 6123 (1 sites) ===
+  @00751F10 L413661 sizeexpr=&v12 - v11, v11  fieldsTotal=78
+      +0    char         v12
+      +8177 int          v13
+      +8181 int          v14
+      +8185 char[16]     Source
+      +8205 int          v16
+      +8209 _DWORD[2]    v17
+      +8217 int          v18
+      +16401 int          v19
+      +16405 int          v20
+      +16413 int          v21
+      +16417 int          v22
+      +16421 int          v23
+      +24617 int          v24
+      +24621 int          v25
+      +24628 char         v26
+      +24629 int          v27
+      +24633 int          v28
+
+=== OP 6125 (2 sites) ===
+  @00746100 L409305 sizeexpr=v134 - (_BYTE *)&v133, &v133  fieldsTotal=16504
+      +0    int          v133
+      +4    _BYTE[8192]  v134
+      +8196 int          v135
+      +8200 int          v136
+      +8204 _DWORD*      v137
+      +8208 int          v138
+      +8212 _DWORD*      v139
+      +8216 int          v140
+      +8220 _DWORD*      v141
+      +8224 int          m
+      +8228 int          v143
+      +8232 int          ii
+      +8252 _DWORD*      v146
+      +8256 int          v147
+      +8260 _BYTE[8192]  v148
+      +16456 int*         v149
+      +16460 _DWORD*      v150
+      +16464 int          n
+      +16468 int          v152
+      +16472 _DWORD*      v153
+      +16476 _DWORD*      v154
+      +16480 _DWORD*      v155
+      +16484 int          v156
+      +16488 _DWORD*      v157
+      +16492 int          jj
+      +16496 int          v159
+      +16500 _DWORD*      v160
+      +16504 int          v161
+      +16508 int          v162
+      +16512 int          v163
+      +16516 int          v164
+      +16528 int          v165
+  @00751F10 L413620 sizeexpr=(char *)&v23 - (char *)&v22, &v22  fieldsTotal=4
+      +0    int          v22
+
+=== OP 6127 (1 sites) ===
+  @00751F10 L413609 sizeexpr=(char *)&v18 - (char *)v17, v17  fieldsTotal=41
+      +0    int          v18
+      +8184 int          v19
+      +8188 int          v20
+      +8196 int          v21
+      +8200 int          v22
+      +8204 int          v23
+      +16400 int          v24
+      +16404 int          v25
+      +16411 char         v26
+      +16412 int          v27
+      +16416 int          v28
+
+=== OP 6129 (1 sites) ===
+  @00751F10 L413642 sizeexpr=&v6 - (char *)v5, v5  fieldsTotal=110
+      +0    char         v6
+      +8177 int          v7
+      +8181 int          v8
+      +8189 int          v9
+      +8193 int          v10
+      +8197 _BYTE[15]    v11
+      +8212 char         v12
+      +16389 int          v13
+      +16393 int          v14
+      +16397 char[16]     Source
+      +16417 int          v16
+      +16421 _DWORD[2]    v17
+      +16429 int          v18
+      +24613 int          v19
+      +24617 int          v20
+      +24625 int          v21
+      +24629 int          v22
+      +24633 int          v23
+      +32829 int          v24
+      +32833 int          v25
+      +32840 char         v26
+      +32841 int          v27
+      +32845 int          v28
+
+=== OP 6131 (1 sites) ===
+  @0083BCF0 L514057 sizeexpr=&v4 - v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8185 int          v5
+      +8189 int          v6
+
+=== OP 6133 (2 sites) ===
+  @0082DBC0 L508886 sizeexpr=&v90 - v89, v89  fieldsTotal=208
+      +0    char         v90
+      +8181 int          v91
+      +8185 int          v92
+      +8189 int          v93
+      +8193 int          v94
+      +8200 char         v95
+      +8209 int          v97
+      +8217 int          v98
+      +8221 int          v99
+      +16413 int          v100
+      +16417 int          v101
+      +16424 char         v102
+      +16429 int          i
+      +16433 int          v105
+      +16437 __int16      v106
+      +16441 int          v107
+      +16445 int          v108
+      +16449 int          v109
+      +16457 char[16]     Str
+      +16473 char*        v112
+      +16477 _DWORD*      v113
+      +16485 char*        v115
+      +16489 _DWORD*      v116
+      +16493 int          v117
+      +16500 char         v118
+      +16501 char[16]     Source
+      +16517 int          v120
+      +16521 char[4]      v121
+      +16525 __int16      v122
+      +16529 int          v123
+      +16541 int          v125
+      +16545 _DWORD[4]    v126
+      +16564 char         v127
+      +24737 int          v128
+      +24741 int          v129
+      +24745 _BYTE[15]    v130
+      +24761 int          v131
+      +24769 char[16]     Format
+      +24789 int          v134
+      +24797 char[4]      v136
+      +24801 int          v137
+      +24817 int          v139
+  @00A91D30 L791238 sizeexpr=&v50 - v49, v49  fieldsTotal=117
+      +0    char         v50
+      +8177 int          v51
+      +8181 int          v52
+      +8185 int          v53
+      +8189 int          v54
+      +8196 char         v55
+      +8201 int          v57
+      +8205 __int16      v58
+      +8209 int          v59
+      +8213 int          v60
+      +8221 int          v62
+      +8229 _BYTE[20]    v64
+      +8249 __int16      v65
+      +8256 char         v66
+      +8257 _BYTE[39]    v67
+      +8296 char         v68
+      +8297 __int16      v69
+      +8299 int          v70
+      +8303 __int16      v71
+      +8316 char         v73
+      +8321 char[4]      v75
+      +8328 char         v76
+      +8345 int          v79
+
+=== OP 6134 (1 sites) ===
+  @0061E480 L280355 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6141 (3 sites) ===
+  @00823C60 L504536 sizeexpr=(char *)&v113 - (char *)&v112, &v112  fieldsTotal=4
+      +0    int          v112
+  @008C9120 L578355 sizeexpr=(char *)&v18 - (char *)&v17, &v17  fieldsTotal=4
+      +0    int          v17
+  @00A80D40 L783685 sizeexpr=(char *)&v148 - (char *)&v147, &v147  fieldsTotal=4
+      +0    int          v147
+
+=== OP 6143 (4 sites) ===
+  @0082DBC0 L508820 sizeexpr=(_BYTE *)v77 - &v83, &v83  fieldsTotal=287
+      +0    __int8       v83
+      +1    _BYTE[3]     v84
+      +8196 int[13]      v85
+      +8248 int          v86
+      +8260 int          v88
+      +8264 _BYTE[15]    v89
+      +8279 char         v90
+      +16460 int          v91
+      +16464 int          v92
+      +16468 int          v93
+      +16472 int          v94
+      +16479 char         v95
+      +16488 int          v97
+      +16496 int          v98
+      +16500 int          v99
+      +24692 int          v100
+      +24696 int          v101
+      +24703 char         v102
+      +24708 int          i
+      +24712 int          v105
+      +24716 __int16      v106
+      +24720 int          v107
+      +24724 int          v108
+      +24728 int          v109
+      +24736 char[16]     Str
+      +24752 char*        v112
+      +24756 _DWORD*      v113
+      +24764 char*        v115
+      +24768 _DWORD*      v116
+      +24772 int          v117
+      +24779 char         v118
+      +24780 char[16]     Source
+      +24796 int          v120
+      +24800 char[4]      v121
+      +24804 __int16      v122
+      +24808 int          v123
+      +24820 int          v125
+      +24824 _DWORD[4]    v126
+      +24843 char         v127
+      +33016 int          v128
+      +33020 int          v129
+      +33024 _BYTE[15]    v130
+      +33040 int          v131
+      +33048 char[16]     Format
+      +33068 int          v134
+      +33076 char[4]      v136
+      +33080 int          v137
+      +33096 int          v139
+  @008B66C0 L569655 sizeexpr=(_BYTE *)v30 - &v36, &v36  fieldsTotal=53
+      +0    __int8       v36
+      +1    _BYTE[3]     v37
+      +8196 int          v38
+      +8200 _WORD[18]    v39
+      +8240 int          v40
+      +8251 char         v42
+      +8256 int          v44
+  @008C7800 L577685 sizeexpr=(_BYTE *)v30 - &v36, &v36  fieldsTotal=53
+      +0    __int8       v36
+      +1    _BYTE[3]     v37
+      +8196 int          v38
+      +8200 _WORD[18]    v39
+      +8240 int          v40
+      +8251 char         v42
+      +8256 int          v44
+  @00AAC7D0 L802775 sizeexpr=v9 - (char *)&v15, &v15  fieldsTotal=48
+      +0    __int8       v15
+      +1    _BYTE[3]     v16
+      +8196 int          v17
+      +8200 _WORD[18]    v18
+      +8240 int          v19
+
+=== OP 6145 (2 sites) ===
+  @008C9120 L578324 sizeexpr=0, v27  fieldsTotal=0
+  @00A80D40 L783771 sizeexpr=(char *)&v135 - (char *)&v134, &v134  fieldsTotal=4
+      +0    int          v134
+
+=== OP 6147 (3 sites) ===
+  @0082DBC0 L508866 sizeexpr=(_BYTE *)v62 - v69, v69  fieldsTotal=0
+  @008B66C0 L569701 sizeexpr=(_BYTE *)v15 - v22, v22  fieldsTotal=0
+  @008C7800 L577731 sizeexpr=(_BYTE *)v15 - v22, v22  fieldsTotal=0
+
+=== OP 6149 (1 sites) ===
+  @00745EF0 L408735 sizeexpr=(char *)&v7 - (char *)&v6, &v6  fieldsTotal=4
+      +0    int          v6
+
+=== OP 6151 (4 sites) ===
+  @0065DC00 L309096 sizeexpr=(char *)&v19 - (char *)&v18, &v18  fieldsTotal=4
+      +0    int          v18
+  @007149E0 L387280 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00763EA0 L421037 sizeexpr=(char *)&v110 - (char *)&v109, &v109  fieldsTotal=4
+      +0    int          v109
+  @008DB590 L587251 sizeexpr=v102 - (_BYTE *)&v101, &v101  fieldsTotal=33910
+      +0    int          v101
+      +4    _BYTE[8192]  v102
+      +8196 int          v103
+      +8200 int          v104
+      +8204 __int16      v105
+      +8208 int          v106
+      +8212 _DWORD*      v107
+      +8216 int          v108
+      +8220 _DWORD*      v109
+      +8224 int          v110
+      +8288 char[512]    v112
+      +8800 char[8]      v113
+      +8808 int          v114
+      +8872 char[516]    Buffer
+      +9388 char[8]      v117
+      +9400 int          v119
+      +9404 int          v120
+      +9408 int          v121
+      +9412 _BYTE[8192]  v122
+      +17604 int          v123
+      +17608 int          v124
+      +17616 int          v126
+      +17620 int          v127
+      +17624 int          v128
+      +17628 _BYTE[8188]  v129
+      +25816 int          v130
+      +25820 int          v131
+      +25824 int          v132
+      +25832 int          v134
+      +25836 int          Src
+      +25840 int          v136
+      +25844 _BYTE[8192]  v137
+      +34040 int          v138
+      +34044 int          v139
+
+=== OP 6153 (4 sites) ===
+  @007DEBA0 L474323 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8180 int          Src
+      +8184 int          v6
+      +8188 int          v7
+  @007E0390 L475112 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8180 int          Src
+      +8184 int          v6
+      +8188 int          v7
+  @007E2000 L475944 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8180 int          Src
+      +8184 int          v6
+      +8188 int          v7
+  @007E4590 L477037 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8180 int          Src
+      +8184 int          v6
+      +8188 int          v7
+
+=== OP 6157 (5 sites) ===
+  @007D4F70 L469528 sizeexpr=&v3 - (char *)v2, v2  fieldsTotal=9
+      +0    char         v3
+      +8181 int          v4
+      +8185 int          v5
+  @007DED10 L474345 sizeexpr=&v4 - (char *)v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8181 int          v5
+      +8185 int          v6
+  @007E0500 L475134 sizeexpr=&v4 - (char *)v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8181 int          v5
+      +8185 int          v6
+  @007E2170 L475966 sizeexpr=&v4 - (char *)v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8181 int          v5
+      +8185 int          v6
+  @007E4700 L477059 sizeexpr=&v4 - (char *)v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8181 int          v5
+      +8185 int          v6
+
+=== OP 6159 (1 sites) ===
+  @007D4E90 L469507 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6161 (1 sites) ===
+  @007D9860 L472076 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8192 int          v6
+      +8196 int          v7
+
+=== OP 6163 (1 sites) ===
+  @007D9950 L472096 sizeexpr=v3 - v2, v2  fieldsTotal=0
+
+=== OP 6165 (1 sites) ===
+  @0072E480 L398049 sizeexpr=0, v46  fieldsTotal=0
+
+=== OP 6167 (3 sites) ===
+  @006383C0 L292674 sizeexpr=0, v24  fieldsTotal=0
+  @00641790 L296937 sizeexpr=0, v93  fieldsTotal=0
+  @006EE640 L370564 sizeexpr=0, v160  fieldsTotal=0
+
+=== OP 6173 (1 sites) ===
+  @0081BD40 L501122 sizeexpr=v143 - v142, v142  fieldsTotal=0
+
+=== OP 6175 (1 sites) ===
+  @0081BD40 L501058 sizeexpr=v134 - v133, v133  fieldsTotal=0
+
+=== OP 6185 (2 sites) ===
+  @00837080 L512104 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8196 int          v5
+      +8200 int          v6
+  @00AAF720 L804033 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8196 int          v5
+      +8200 int          v6
+
+=== OP 6197 (4 sites) ===
+  @00979240 L661792 sizeexpr=(char *)&v20 - (char *)&v19, &v19  fieldsTotal=4
+      +0    int          v19
+  @00986C80 L667285 sizeexpr=v21 - (_BYTE *)&v20, &v20  fieldsTotal=32893
+      +0    int          v20
+      +4    _BYTE[8188]  v21
+      +8192 int          v22
+      +8196 int          v23
+      +8200 int          v24
+      +8204 float        i
+      +8208 int[4105]    v26
+      +24628 int          v27
+      +24632 int          v28
+      +24636 _DWORD*      v29
+      +24644 _DWORD*      v31
+      +24648 int          v32
+      +24656 char         v34
+      +24657 _BYTE[8191]  v35
+      +32852 int          v36
+      +32859 char         Src
+      +32860 float        v38
+      +32864 int          v39
+      +32868 _BYTE[4]     v40
+      +32872 int          v41
+      +32876 int          v42
+      +32880 int          j
+      +32884 int          v44
+      +32888 int          v45
+      +32892 int*         v46
+      +32896 int          v47
+      +32900 int          v48
+      +32912 int          v49
+  @00A15760 L736139 sizeexpr=v35 - (_BYTE *)&v34, &v34  fieldsTotal=82415
+      +0    int          v34
+      +4    _BYTE[8188]  v35
+      +8192 int          v36
+      +8196 int          v37
+      +8200 char[260]    Buffer
+      +8460 int          v39
+      +8464 int          v40
+      +8472 char         v42
+      +8473 _BYTE[8195]  v43
+      +16668 int          v44
+      +16675 char         Src
+      +16676 float        k
+      +16680 int[4105]    v47
+      +33100 int          v48
+      +33104 _BYTE[4]     v49
+      +33108 int          v50
+      +33112 int          v51
+      +33116 int          j
+      +33120 _DWORD*      v53
+      +33124 int          v54
+      +33128 int          v55
+      +33132 int*         v56
+      +33136 int          v57
+      +33140 _DWORD*      v58
+      +33144 float        v59
+      +33148 int          v60
+      +33152 int          v61
+      +33160 char         v63
+      +33161 _BYTE[8191]  v64
+      +41352 int          v65
+      +41360 char         v67
+      +41361 _BYTE[8195]  v68
+      +49556 int          v69
+      +49560 __int16[8196] v70
+      +65952 _BYTE[4]     v71
+      +65956 int          v72
+      +65960 int          v73
+      +65964 int          v74
+      +65968 int          i
+      +65972 _DWORD*      v76
+      +65976 int          v77
+      +65984 _DWORD[4101] v79
+      +82388 _BYTE[4]     v80
+      +82392 int          v81
+      +82396 int          v82
+      +82400 int          m
+      +82404 int          v84
+      +82408 int          v85
+      +82416 int          v87
+      +82420 int          v88
+      +82424 int          v89
+      +82431 bool         v90
+      +82432 int          v91
+      +82439 char         v92
+      +82448 int          v93
+  @00A5E4E0 L766732 sizeexpr=v20 - (_BYTE *)&v19, &v19  fieldsTotal=16474
+      +0    int          v19
+      +4    _BYTE[8188]  v20
+      +8192 int          v21
+      +8196 int          v22
+      +8200 _BYTE*       v23
+      +8204 int          v24
+      +8208 _BYTE[8192]  v25
+      +16404 int          v26
+      +16408 int          v27
+      +16412 int          v28
+      +16416 int          v29
+      +16420 int          v30
+      +16424 int          v31
+      +16428 _BYTE[4]     v32
+      +16432 int          v33
+      +16436 int          v34
+      +16440 int          v35
+      +16444 int          v36
+      +16448 int          i
+      +16452 _DWORD*      v38
+      +16456 int          v39
+      +16460 int          v40
+      +16464 int          v41
+      +16470 char         v42
+      +16471 bool         v43
+      +16472 int*         v44
+      +16476 float*       v45
+
+=== OP 6200 (3 sites) ===
+  @005EC450 L257224 sizeexpr=0, v1  fieldsTotal=0
+  @00A2B4C0 L744799 sizeexpr=0, v1  fieldsTotal=0
+  @00A47E60 L757139 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6205 (3 sites) ===
+  @00623E10 L282772 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=2
+      +0    __int16      v2
+  @0079DD80 L445927 sizeexpr=(char *)&v6 - (char *)&v5, &v5  fieldsTotal=4
+      +0    int          v5
+  @0079DD80 L445957 sizeexpr=v14 - (_BYTE *)&v13, &v13  fieldsTotal=8204
+      +0    int          v13
+      +4    _BYTE[8192]  v14
+      +8200 int          v15
+      +8204 int          v16
+
+=== OP 6211 (1 sites) ===
+  @00618C30 L278819 sizeexpr=&v91[v4 + 1] - v94, v94  fieldsTotal=49515
+      +0    char*        v91
+      +4    char[16]     Destination
+      +20   int          v93
+      +24   _BYTE[8196]  v94
+      +8220 int          v95
+      +8224 int          v96
+      +8235 char         v98
+      +8240 _DWORD*      v100
+      +8244 _DWORD*      v101
+      +8252 int          v102
+      +8256 _DWORD[6]    v103
+      +8280 int          v104
+      +16448 int          v105
+      +16452 int          v106
+      +16456 int          v107
+      +16460 int          v108
+      +16467 char         v109
+      +16468 int          v110
+      +16472 int          v111
+      +16476 int          v112
+      +16480 int          v113
+      +16484 int          v114
+      +16512 int          v117
+      +16528 int          v119
+      +16532 int          v120
+      +16536 int          v121
+      +16540 int          v122
+      +16544 int          v123
+      +16548 int          v124
+      +16552 _WORD[59]    v125
+      +16670 _BYTE[8078]  v126
+      +24748 int          v127
+      +24752 int          v128
+      +24756 int          v129
+      +24760 int          v130
+      +24764 int          v131
+      +24768 int          v132
+      +24784 int          v134
+      +24788 int          v135
+      +24795 char         v136
+      +24796 int          v137
+      +24800 int          v138
+      +24816 _DWORD*      v140
+      +24820 int          v141
+      +24827 char         v142
+      +24832 int          v144
+      +24836 _BYTE[41]    v145
+      +24880 int          v146
+      +24892 _DWORD*      v148
+      +24896 _DWORD*      v149
+      +24900 int          v150
+      +24912 int          v153
+      +24920 int          v154
+      +24924 int          v155
+      +24928 int          v156
+      +24932 int          v157
+      +24936 _DWORD[6]    v158
+      +24960 int          v159
+      +33132 int          v160
+      +33136 int          v161
+      +33140 int          v162
+      +33152 _DWORD*      v165
+      +33156 _BYTE[8188]  v166
+      +41348 int          v168
+      +41352 _DWORD*      v169
+      +41356 _BYTE[8192]  v170
+      +49548 _DWORD*      v171
+      +49556 int          v173
+      +49560 _DWORD*      v174
+      +49564 _BYTE[8188]  v175
+      +57752 _DWORD*      v176
+      +57760 int          v178
+      +57764 __int16      v179
+      +57768 _WORD[3]     v180
+      +57774 _BYTE[8186]  v181
+      +65964 _DWORD*      v182
+      +65968 int          v183
+      +65972 int          v184
+      +65976 int          v185
+      +65992 int          v187
+
+=== OP 6213 (1 sites) ===
+  @0073F650 L405485 sizeexpr=(char *)&v30 - (char *)&v29, &v29  fieldsTotal=8
+      +0    __int64      v29
+
+=== OP 6221 (1 sites) ===
+  @005E9460 L255435 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6307 (3 sites) ===
+  @007AB0D0 L452227 sizeexpr=v169 - &v168, &v168  fieldsTotal=106
+      +0    char         v168
+      +1    _BYTE[3]     v169
+      +8196 int          v170
+      +8200 int          v171
+      +8204 int          v172
+      +8208 char*        v173
+      +8212 int          v174
+      +8216 int          v175
+      +8224 int          v177
+      +8231 __int8       v178
+      +8232 int          k
+      +8236 int          v180
+      +8243 __int8       v181
+      +8244 int          j
+      +8248 int          v183
+      +8255 __int8       v184
+      +8256 int          m
+      +8262 __int8       v186
+      +8263 __int8       v187
+      +8268 int          v189
+      +8272 int          v190
+      +8276 int          v191
+      +8280 int          v192
+      +8284 int          i
+      +8288 __int16      v194
+      +8292 int          v195
+      +8296 int          v196
+      +8304 char*        v198
+      +8308 int          v199
+      +8316 int          v201
+      +8323 __int8       v202
+      +8324 __int16      v203
+      +8336 int          v204
+  @007AE380 L453150 sizeexpr=v172 - &v171, &v171  fieldsTotal=125
+      +0    char         v171
+      +1    _BYTE[3]     v172
+      +8196 int          v173
+      +8200 int          v174
+      +8204 int          v175
+      +8208 int          NumBorrowedCores
+      +8212 char*        v177
+      +8216 int          v178
+      +8224 int          v179
+      +8231 char         Src
+      +8232 char         v181
+      +8233 _BYTE[3]     v182
+      +16428 int          v183
+      +16432 int          v184
+      +16436 int          v185
+      +16440 int          v186
+      +16444 char*        v187
+      +16448 int          v188
+      +16452 float*       v189
+      +16456 int          jj
+      +16460 char[52]     Buffer
+      +16516 _DWORD*      v192
+  @007AE380 L453562 sizeexpr=v182 - &v181, &v181  fieldsTotal=92
+      +0    char         v181
+      +1    _BYTE[3]     v182
+      +8196 int          v183
+      +8200 int          v184
+      +8204 int          v185
+      +8208 int          v186
+      +8212 char*        v187
+      +8216 int          v188
+      +8220 float*       v189
+      +8224 int          jj
+      +8228 char[52]     Buffer
+      +8284 _DWORD*      v192
+
+=== OP 6309 (1 sites) ===
+  @007AE380 L453460 sizeexpr=v106 - &v105, &v105  fieldsTotal=16746
+      +0    char         v105
+      +1    _BYTE[8195]  v106
+      +8196 int          v107
+      +8200 int          v108
+      +8204 int          v109
+      +8208 int          v110
+      +8212 int          v111
+      +8216 int          v112
+      +8222 bool         v113
+      +8223 char         v114
+      +8224 int          v115
+      +8228 int          v116
+      +8232 char*        v117
+      +8236 _BYTE*       v118
+      +8240 _BYTE[8192]  v119
+      +16432 int          v120
+      +16439 char         v121
+      +16440 char*        v122
+      +16444 int          n
+      +16452 int          v125
+      +16456 _BYTE[2]     v126
+      +16458 __int16      v127
+      +24652 int          v128
+      +24656 int          v129
+      +24660 _DWORD*      v130
+      +24667 char         v131
+      +24668 int          v132
+      +24675 char         v133
+      +24676 char*        v134
+      +24680 int          m
+      +24688 _BYTE[2]     v137
+      +24690 __int16      v138
+      +32884 int          v139
+      +32888 int          v140
+      +32892 int          k
+      +32896 int          v142
+      +32903 char         v143
+      +32904 char*        v144
+      +32908 int          j
+      +32916 int          v147
+      +32920 char         v148
+      +32921 char         v149
+      +32922 __int16      v150
+      +41112 int          v151
+      +41116 int          v152
+      +41120 char*        v153
+      +41124 int          v154
+      +41131 char         v155
+      +41132 int          ii
+      +41140 int          v158
+      +41144 _BYTE[2]     v159
+      +41146 __int16      v160
+      +49336 int          v161
+      +49340 int          v162
+      +49344 _DWORD*      v163
+      +49348 int          i
+      +49355 char         v165
+      +49356 char[54]     v166
+      +49410 __int8       v167
+      +49411 char         v168
+      +49416 int          v169
+      +49423 char         v170
+      +49424 char         v171
+      +49425 _BYTE[3]     v172
+      +57620 int          v173
+      +57624 int          v174
+      +57628 int          v175
+      +57632 int          NumBorrowedCores
+      +57636 char*        v177
+      +57640 int          v178
+      +57648 int          v179
+      +57655 char         Src
+      +57656 char         v181
+      +57657 _BYTE[3]     v182
+      +65852 int          v183
+      +65856 int          v184
+      +65860 int          v185
+      +65864 int          v186
+      +65868 char*        v187
+      +65872 int          v188
+      +65876 float*       v189
+      +65880 int          jj
+      +65884 char[52]     Buffer
+      +65940 _DWORD*      v192
+
+=== OP 6310 (3 sites) ===
+  @0065C2F0 L308532 sizeexpr=(_BYTE *)v37 - v42, v42  fieldsTotal=0
+  @00732EC0 L400086 sizeexpr=(_BYTE *)v37 - v42, v42  fieldsTotal=0
+  @007B6E10 L456955 sizeexpr=&v53[v55 + 1] - v52, v52  fieldsTotal=8508
+      +0    _BYTE[8157]  v53
+      +8157 int          v54
+      +8161 __int16      v55
+      +8165 int          v56
+      +8169 char[304]    v57
+      +8473 char[16]     Destination
+      +8493 int          v59
+      +8500 char         Src
+      +8501 int          v61
+      +8509 int          v63
+      +8513 _DWORD*      v64
+      +8517 _DWORD*      v65
+
+=== OP 6316 (4 sites) ===
+  @007AB0D0 L452287 sizeexpr=(_BYTE *)v154 - v156, v156  fieldsTotal=0
+  @007AE380 L453224 sizeexpr=(_BYTE *)v146 - &v148, &v148  fieldsTotal=236
+      +0    char         v148
+      +1    char         v149
+      +2    __int16      v150
+      +8192 int          v151
+      +8196 int          v152
+      +8200 char*        v153
+      +8204 int          v154
+      +8211 char         v155
+      +8212 int          ii
+      +8220 int          v158
+      +8224 _BYTE[2]     v159
+      +8226 __int16      v160
+      +16416 int          v161
+      +16420 int          v162
+      +16424 _DWORD*      v163
+      +16428 int          i
+      +16435 char         v165
+      +16436 char[54]     v166
+      +16490 __int8       v167
+      +16491 char         v168
+      +16496 int          v169
+      +16503 char         v170
+      +16504 char         v171
+      +16505 _BYTE[3]     v172
+      +24700 int          v173
+      +24704 int          v174
+      +24708 int          v175
+      +24712 int          NumBorrowedCores
+      +24716 char*        v177
+      +24720 int          v178
+      +24728 int          v179
+      +24735 char         Src
+      +24736 char         v181
+      +24737 _BYTE[3]     v182
+      +32932 int          v183
+      +32936 int          v184
+      +32940 int          v185
+      +32944 int          v186
+      +32948 char*        v187
+      +32952 int          v188
+      +32956 float*       v189
+      +32960 int          jj
+      +32964 char[52]     Buffer
+      +33020 _DWORD*      v192
+  @007AE380 L453319 sizeexpr=(_BYTE *)v124 - v126, v126  fieldsTotal=0
+  @007AE380 L453354 sizeexpr=(_BYTE *)v157 - v159, v159  fieldsTotal=0
+
+=== OP 6330 (18 sites) ===
+  @0045B170 L66676 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0063EEA0 L295432 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00657170 L305874 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @006E0E60 L364230 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @006F2F90 L371793 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0073BD00 L403764 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00751C30 L413538 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00767340 L422255 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @007721C0 L427695 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @007DBD40 L472867 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0083B070 L513755 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00860B40 L530424 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0086A990 L535107 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008B24D0 L567708 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008DF5E0 L588604 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008EF1A0 L595358 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00A945F0 L792205 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00AFBEC0 L841467 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+
+=== OP 6335 (6 sites) ===
+  @00657690 L305989 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @006F34B0 L371908 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @00739D00 L402846 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @0083B570 L513870 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @008B2E50 L567926 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @00A943A0 L792139 sizeexpr=v6 - v5, v5  fieldsTotal=0
+
+=== OP 6343 (18 sites) ===
+  @0045B170 L66681 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0063EEA0 L295437 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00657170 L305879 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @006E0E60 L364235 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @006F2F90 L371798 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0073BD00 L403769 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00751C30 L413543 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00767340 L422260 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @007721C0 L427700 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @007DBD40 L472872 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0083B070 L513760 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00860B40 L530429 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0086A990 L535112 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008B24D0 L567713 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008DF5E0 L588609 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008EF1A0 L595363 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00A945F0 L792210 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00AFBEC0 L841472 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+
+=== OP 6345 (18 sites) ===
+  @0045B170 L66686 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0063EEA0 L295442 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00657170 L305884 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @006E0E60 L364240 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @006F2F90 L371803 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0073BD00 L403774 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00751C30 L413548 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00767340 L422265 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @007721C0 L427705 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @007DBD40 L472877 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0083B070 L513765 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00860B40 L530434 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @0086A990 L535117 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008B24D0 L567718 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008DF5E0 L588614 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @008EF1A0 L595368 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00A945F0 L792215 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+  @00AFBEC0 L841477 sizeexpr=v7 - (bool *)&v9, &v9  fieldsTotal=17
+      +0    char         v9
+      +1    _BYTE[3]     v10
+      +8196 int          v11
+      +8203 char         v12
+      +8204 int          v13
+      +8208 int          v14
+
+=== OP 6347 (6 sites) ===
+  @00657690 L305994 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @006F34B0 L371913 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @00739D00 L402851 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @0083B570 L513875 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @008B2E50 L567931 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @00A943A0 L792144 sizeexpr=v6 - v5, v5  fieldsTotal=0
+
+=== OP 6349 (6 sites) ===
+  @00657690 L305999 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @006F34B0 L371918 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @00739D00 L402856 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @0083B570 L513880 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @008B2E50 L567936 sizeexpr=v6 - v5, v5  fieldsTotal=0
+  @00A943A0 L792149 sizeexpr=v6 - v5, v5  fieldsTotal=0
+
+=== OP 6351 (1 sites) ===
+  @006BCD20 L349599 sizeexpr=(char *)v254 - (char *)&v252, &v252  fieldsTotal=8270
+      +0    _DWORD*      v252
+      +4    _DWORD[4]    v253
+      +20   _DWORD[2046] v254
+      +8204 int          v255
+      +8208 int[4]       v256
+      +8224 _DWORD*      v257
+      +8228 int          v258
+      +8232 int          v259
+      +8236 int          v260
+      +8240 int          v261
+      +8244 int          v262
+      +8248 int          v263
+      +8255 char         v264
+      +8256 int          v265
+      +8260 _DWORD*      v266
+      +8267 bool         v267
+      +8268 _DWORD*      v268
+      +8280 int          v269
+
+=== OP 6353 (2 sites) ===
+  @004592C0 L65698 sizeexpr=v3 - &v2, &v2  fieldsTotal=13
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8199 char         Src
+      +8200 int          v5
+      +8204 int          v6
+  @00719360 L388875 sizeexpr=v3 - &v2, &v2  fieldsTotal=8208
+      +0    char         v2
+      +1    _BYTE[8199]  v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 6355 (1 sites) ===
+  @004593D0 L65716 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6357 (2 sites) ===
+  @0044C5E0 L60762 sizeexpr=(char *)&v8 - (char *)&v7, &v7  fieldsTotal=4
+      +0    int          v7
+  @0044F1D0 L61317 sizeexpr=(char *)&v13 - (char *)&v12, &v12  fieldsTotal=4
+      +0    int          v12
+
+=== OP 6359 (1 sites) ===
+  @00459490 L65741 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6361 (1 sites) ===
+  @006BCD20 L350027 sizeexpr=v135 - (_BYTE *)&v134, &v134  fieldsTotal=33901
+      +0    _DWORD*      v134
+      +4    _BYTE[8192]  v135
+      +8196 int          v136
+      +8200 int          v137
+      +8204 int          v138
+      +8208 int          i1
+      +8212 int          nn
+      +8223 char         v142
+      +8224 char         v143
+      +8225 _DWORD*      v144
+      +8229 _DWORD*      v145
+      +8233 _DWORD*      v146
+      +8237 _DWORD*      v147
+      +8241 char         v148
+      +8242 __int16      v149
+      +16420 int          v150
+      +16424 int          mm
+      +16428 int          kk
+      +16432 int*         v153
+      +16436 int          jj
+      +16440 int*         v155
+      +16444 int          ii
+      +16448 int*         v157
+      +16452 _DWORD*      v158
+      +16456 int          v159
+      +16460 int          n
+      +16464 int          m
+      +16468 __int16*     v162
+      +16472 int*         v163
+      +16476 int          v164
+      +16480 _DWORD[12]   v165
+      +16532 int          v167
+      +16536 int          v168
+      +16540 int          v169
+      +16544 _DWORD[12]   v170
+      +16592 _DWORD[12]   v171
+      +16640 _DWORD[12]   v172
+      +16688 _DWORD[2]    v173
+      +16696 _DWORD*      v174
+      +16700 char         v175
+      +16701 int          v176
+      +16705 int          v177
+      +16709 int          v178
+      +16713 _DWORD*      v179
+      +16717 char         v180
+      +16718 _BYTE[141]   v181
+      +16859 _DWORD[25]   v182
+      +16959 _DWORD*      v183
+      +16963 _DWORD*      v184
+      +16967 _DWORD[27]   v185
+      +17075 char         v186
+      +24884 int          v187
+      +24888 int          v188
+      +24892 int          v189
+      +24896 _DWORD[12]   v190
+      +24947 char         v191
+      +24948 int          v192
+      +24952 _DWORD*      v193
+      +24956 _DWORD[23]   Buffer
+      +25051 char         v195
+      +25052 int          v196
+      +25056 _DWORD*      v197
+      +25060 int*         v198
+      +25064 int*         v199
+      +25068 int*         v200
+      +25072 int          k
+      +25076 int*         v202
+      +25080 _DWORD*      v203
+      +25084 int          v204
+      +25088 int          v205
+      +25096 int          v207
+      +25100 int          v208
+      +25104 int          v209
+      +25108 int          v210
+      +25112 int          v211
+      +25116 int          v212
+      +25120 int          v213
+      +25124 int          v214
+      +25128 int          v215
+      +25132 _DWORD*      v216
+      +25136 _DWORD[3]    v217
+      +25148 _DWORD[2045] v218
+      +33328 int          v219
+      +33332 int          v220
+      +33336 int          v221
+      +33340 int          v222
+      +33348 int          v224
+      +33352 _DWORD[2]    v225
+      +33360 _BYTE[8184]  v226
+      +41544 int          v227
+      +41548 int          v228
+      +41552 int*         v229
+      +41556 int          j
+      +41560 int*         v231
+      +41564 int          i
+      +41568 int*         v233
+      +41572 _DWORD*      v234
+      +41576 int          v235
+      +41580 int*         v236
+      +41584 int*         v237
+      +41588 int          v238
+      +41592 int          Src
+      +41596 int          v240
+      +41600 int          v241
+      +41644 int          v243
+      +41648 int          v244
+      +41652 int          v245
+      +41656 int          v246
+      +41660 int          v247
+      +41664 int          v248
+      +41668 int          v249
+      +41672 int          v250
+      +41676 int          v251
+      +41680 _DWORD*      v252
+      +41684 _DWORD[4]    v253
+      +41700 _DWORD[2046] v254
+      +49884 int          v255
+      +49888 int[4]       v256
+      +49904 _DWORD*      v257
+      +49908 int          v258
+      +49912 int          v259
+      +49916 int          v260
+      +49920 int          v261
+      +49924 int          v262
+      +49928 int          v263
+      +49935 char         v264
+      +49936 int          v265
+      +49940 _DWORD*      v266
+      +49947 bool         v267
+      +49948 _DWORD*      v268
+      +49960 int          v269
+
+=== OP 6382 (2 sites) ===
+  @008D04B0 L582159 sizeexpr=&v9[v6] - (_BYTE *)&v8, &v8  fieldsTotal=2
+      +0    __int16      v8
+  @00A67EC0 L771692 sizeexpr=&v26[v23] - (_BYTE *)&v25, &v25  fieldsTotal=2
+      +0    __int16      v25
+
+=== OP 6384 (1 sites) ===
+  @00A2F2D0 L746447 sizeexpr=(char *)&v2 - (char *)v1, v1  fieldsTotal=12
+      +0    int          v2
+      +8192 int          v3
+      +8196 int          v4
+
+=== OP 6385 (5 sites) ===
+  @00624070 L282845 sizeexpr=0, v1  fieldsTotal=0
+  @006AE6E0 L343282 sizeexpr=0, v1  fieldsTotal=0
+  @0094E890 L641853 sizeexpr=0, v1  fieldsTotal=0
+  @00A73520 L777163 sizeexpr=0, v1  fieldsTotal=0
+  @00AACDB0 L802850 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6387 (2 sites) ===
+  @008D04B0 L582147 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00A67EC0 L771662 sizeexpr=v17 - (_BYTE *)&v16, &v16  fieldsTotal=17228
+      +0    int          v16
+      +4    _BYTE[8192]  v17
+      +8196 int          v18
+      +8200 int          v19
+      +8204 _DWORD*      v20
+      +8216 _BYTE[400]   v22
+      +8616 __int16      v23
+      +8628 int          v24
+      +8632 __int16      v25
+      +8634 _BYTE[8194]  v26
+      +16828 int          v27
+      +16832 _BYTE[400]   v28
+      +17232 __int16      v29
+      +17244 int          v30
+      +17248 int          v31
+      +17264 int          v33
+
+=== OP 6393 (1 sites) ===
+  @00615380 L277186 sizeexpr=v89 - (_BYTE *)v88, v88  fieldsTotal=0
+
+=== OP 6411 (4 sites) ===
+  @00714B90 L387320 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00763EA0 L421048 sizeexpr=(char *)&v105 - (char *)&v104, &v104  fieldsTotal=4
+      +0    int          v104
+  @007D66C0 L470271 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @008DB590 L587298 sizeexpr=v89 - (_BYTE *)&v88, &v88  fieldsTotal=43166
+      +0    int          v88
+      +4    _BYTE[8188]  v89
+      +8192 int          v90
+      +8196 int          v91
+      +8200 int          v92
+      +8204 int          v93
+      +8208 _DWORD*      v94
+      +8272 char[1028]   v96
+      +9300 char[8]      v97
+      +9312 int          v99
+      +9316 int          v100
+      +9320 int          v101
+      +9324 _BYTE[8192]  v102
+      +17516 int          v103
+      +17520 int          v104
+      +17524 __int16      v105
+      +17528 int          v106
+      +17532 _DWORD*      v107
+      +17536 int          v108
+      +17540 _DWORD*      v109
+      +17544 int          v110
+      +17608 char[512]    v112
+      +18120 char[8]      v113
+      +18128 int          v114
+      +18192 char[516]    Buffer
+      +18708 char[8]      v117
+      +18720 int          v119
+      +18724 int          v120
+      +18728 int          v121
+      +18732 _BYTE[8192]  v122
+      +26924 int          v123
+      +26928 int          v124
+      +26936 int          v126
+      +26940 int          v127
+      +26944 int          v128
+      +26948 _BYTE[8188]  v129
+      +35136 int          v130
+      +35140 int          v131
+      +35144 int          v132
+      +35152 int          v134
+      +35156 int          Src
+      +35160 int          v136
+      +35164 _BYTE[8192]  v137
+      +43360 int          v138
+      +43364 int          v139
+
+=== OP 6413 (8 sites) ===
+  @00636530 L291827 sizeexpr=0, v6  fieldsTotal=0
+  @0063AEC0 L293834 sizeexpr=0, v44  fieldsTotal=0
+  @0063B720 L294167 sizeexpr=0, v63  fieldsTotal=0
+  @0065B200 L307874 sizeexpr=0, v5  fieldsTotal=0
+  @0065DC00 L309121 sizeexpr=0, v11  fieldsTotal=0
+  @00733B00 L400362 sizeexpr=0, v31  fieldsTotal=0
+  @00735DE0 L401465 sizeexpr=0, v124  fieldsTotal=0
+  @007C2B00 L461711 sizeexpr=0, v32  fieldsTotal=0
+
+=== OP 6426 (2 sites) ===
+  @0065E460 L309279 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+  @00791BE0 L440489 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 6428 (10 sites) ===
+  @0065E250 L309236 sizeexpr=(char *)&v3 - v2, v2  fieldsTotal=13
+      +0    int          v3
+      +8180 int          v4
+      +8187 char         Src
+      +8188 int          v6
+  @0067B7C0 L320886 sizeexpr=(char *)&v6 - v5, v5  fieldsTotal=17
+      +0    int          v6
+      +8184 int          v7
+      +8191 char         v8
+      +8192 int          v9
+      +8196 int          v10
+  @00682290 L323406 sizeexpr=v20 - &v18, &v18  fieldsTotal=16469
+      +0    char         v18
+      +1    _BYTE[15]    v19
+      +16   _BYTE[8180]  v20
+      +8196 int          v21
+      +8200 int          v22
+      +8204 int          v23
+      +8211 char         v24
+      +8228 int          v26
+      +8232 int          v27
+      +8236 int          v28
+      +16432 _DWORD[2]    v29
+      +16440 int          v30
+      +24624 int          v31
+      +24632 _DWORD[2]    v32
+      +24640 int          v33
+      +32824 int          v34
+      +32832 _DWORD[2]    v35
+      +32840 int          v36
+      +41024 int          v37
+      +41032 _DWORD[2]    v39
+      +41040 _BYTE[8184]  v40
+      +49228 int          Src
+      +49240 int          v42
+  @00792DF0 L441038 sizeexpr=(char *)&v5 - v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+  @00893360 L553616 sizeexpr=(char *)&v6 - v5, v5  fieldsTotal=14
+      +0    int          v6
+      +8184 int          v7
+      +8191 char         v8
+      +8192 int          v9
+      +8199 char         v10
+  @00893A60 L554411 sizeexpr=v111 - v110, v110  fieldsTotal=0
+  @00893A60 L554425 sizeexpr=v105 - v104, v104  fieldsTotal=0
+  @00893A60 L554448 sizeexpr=v98 - v97, v97  fieldsTotal=0
+  @00893A60 L554462 sizeexpr=v92 - v91, v91  fieldsTotal=0
+  @00893A60 L554476 sizeexpr=v86 - v85, v85  fieldsTotal=0
+
+=== OP 6440 (1 sites) ===
+  @00639970 L293259 sizeexpr=v5 - (_BYTE *)&v7, &v7  fieldsTotal=8201
+      +0    int          v7
+      +4    char         v8
+      +5    __int8       v9
+      +6    _BYTE[8186]  v10
+      +8196 int          v11
+      +8203 __int8       v12
+      +8204 int          v13
+
+=== OP 6444 (1 sites) ===
+  @00634CD0 L291277 sizeexpr=&v33[v5 + 1] - &v32, &v32  fieldsTotal=1
+      +0    char         v32
+
+=== OP 6445 (3 sites) ===
+  @00639B90 L293300 sizeexpr=v3 - v2, v2  fieldsTotal=0
+  @0065E340 L309259 sizeexpr=v3 - v2, v2  fieldsTotal=0
+  @00733690 L400201 sizeexpr=v4 - v3, v3  fieldsTotal=0
+
+=== OP 6452 (2 sites) ===
+  @00634CD0 L291260 sizeexpr=0, v41  fieldsTotal=0
+  @007387B0 L402465 sizeexpr=0, v78  fieldsTotal=0
+
+=== OP 6456 (3 sites) ===
+  @006368A0 L291869 sizeexpr=0, v1  fieldsTotal=0
+  @00639C80 L293318 sizeexpr=0, v1  fieldsTotal=0
+  @007338A0 L400239 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6460 (1 sites) ===
+  @007337C0 L400221 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 6462 (2 sites) ===
+  @00735DE0 L401541 sizeexpr=v108 - &v107, &v107  fieldsTotal=8281
+      +0    char         v107
+      +1    _BYTE[3]     v108
+      +8196 int          v109
+      +8203 char         Src
+      +8204 int          v111
+      +8208 _DWORD*      v112
+      +8212 _DWORD*      v113
+      +8216 _DWORD*      v114
+      +8220 _DWORD*      v115
+      +8224 _DWORD*      v116
+      +8228 _DWORD*      v117
+      +8232 int          v118
+      +8236 _DWORD*      v119
+      +8240 _DWORD*      v120
+      +8244 _DWORD*      v121
+      +8248 _BYTE*       v122
+      +8252 int          v123
+      +8256 _BYTE[8192]  v124
+      +16452 int          v125
+      +16456 int          v126
+      +16460 int          v127
+      +16464 int          v128
+      +16468 _DWORD*      v129
+      +16472 int          v130
+      +16476 _DWORD*      v131
+  @007387B0 L402484 sizeexpr=&v67[v4 + 1] - v66, v66  fieldsTotal=16450
+      +0    char[8194]   v67
+      +8194 int          v68
+      +8200 char         v69
+      +8201 char         v70
+      +8202 int          v71
+      +8206 char*        Source
+      +8210 int          v73
+      +8214 int          v74
+      +8218 _DWORD*      v75
+      +8222 _BYTE*       v76
+      +8226 int          v77
+      +8230 _BYTE[8196]  v78
+      +16430 int          v79
+      +16434 int          v80
+      +16441 char         v81
+      +16449 char         v83
+      +16454 int          v85
+      +16462 int          v87
+      +16466 _DWORD*      v88
+      +16478 int          v89
+
+=== OP 6472 (2 sites) ===
+  @00735DE0 L401572 sizeexpr=&v99 - v98, v98  fieldsTotal=8315
+      +0    char         v99
+      +8189 int          v100
+      +8196 char         v101
+      +8197 int*         v102
+      +8201 int          v103
+      +8205 int          v104
+      +8209 char[12]     Destination
+      +8225 int          v106
+      +8229 char         v107
+      +8230 _BYTE[3]     v108
+      +16425 int          v109
+      +16432 char         Src
+      +16433 int          v111
+      +16437 _DWORD*      v112
+      +16441 _DWORD*      v113
+      +16445 _DWORD*      v114
+      +16449 _DWORD*      v115
+      +16453 _DWORD*      v116
+      +16457 _DWORD*      v117
+      +16461 int          v118
+      +16465 _DWORD*      v119
+      +16469 _DWORD*      v120
+      +16473 _DWORD*      v121
+      +16477 _BYTE*       v122
+      +16481 int          v123
+      +16485 _BYTE[8192]  v124
+      +24681 int          v125
+      +24685 int          v126
+      +24689 int          v127
+      +24693 int          v128
+      +24697 _DWORD*      v129
+      +24701 int          v130
+      +24705 _DWORD*      v131
+  @007387B0 L402502 sizeexpr=&v58[v5 + 1] - v57, v57  fieldsTotal=24964
+      +0    char[8190]   v58
+      +8190 int          v59
+      +8196 char         v60
+      +8197 char         v61
+      +8198 int          v62
+      +8202 char*        v63
+      +8210 int          v64
+      +8214 char[304]    Destination
+      +8518 _BYTE[2]     v66
+      +8520 char[8194]   v67
+      +16714 int          v68
+      +16720 char         v69
+      +16721 char         v70
+      +16722 int          v71
+      +16726 char*        Source
+      +16730 int          v73
+      +16734 int          v74
+      +16738 _DWORD*      v75
+      +16742 _BYTE*       v76
+      +16746 int          v77
+      +16750 _BYTE[8196]  v78
+      +24950 int          v79
+      +24954 int          v80
+      +24961 char         v81
+      +24969 char         v83
+      +24974 int          v85
+      +24982 int          v87
+      +24986 _DWORD*      v88
+      +24998 int          v89
+
+=== OP 6486 (3 sites) ===
+  @0060AD60 L271981 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+  @0076D4E0 L425146 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8188 int          v5
+      +8192 int          Src
+      +8196 int          v7
+  @0088DD00 L551327 sizeexpr=(char *)&v2 - (char *)v1, v1  fieldsTotal=16
+      +0    int          v2
+      +8188 int          v3
+      +8192 int          v4
+      +8196 int          Src
+
+=== OP 6487 (1 sites) ===
+  @006367C0 L291851 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6492 (2 sites) ===
+  @0078EA10 L439113 sizeexpr=v20 - &v19, &v19  fieldsTotal=8209
+      +0    char         v19
+      +1    _BYTE[8195]  v20
+      +8200 int          v21
+      +8207 char         Src
+      +8208 int          v23
+      +8212 _DWORD*      v24
+  @0078EA10 L439124 sizeexpr=v13 - &v12, &v12  fieldsTotal=16418
+      +0    char         v12
+      +1    _BYTE[8195]  v13
+      +8196 int          v14
+      +8203 char         v15
+      +8204 int          v16
+      +8212 int          v18
+      +8216 char         v19
+      +8217 _BYTE[8195]  v20
+      +16416 int          v21
+      +16423 char         Src
+      +16424 int          v23
+      +16428 _DWORD*      v24
+
+=== OP 6495 (1 sites) ===
+  @00606C70 L270217 sizeexpr=(char *)&v4 - (char *)&NumBorrowedCores, &NumBorrowedCores  fieldsTotal=4
+      +0    int          NumBorrowedCores
+
+=== OP 6501 (1 sites) ===
+  @0065E530 L309297 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6503 (3 sites) ===
+  @0065C220 L308376 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+  @00732DF0 L399930 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+  @00792D20 L441014 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 6507 (1 sites) ===
+  @00639AE0 L293277 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6510 (1 sites) ===
+  @0063AE10 L293736 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6512 (1 sites) ===
+  @00790960 L440213 sizeexpr=&v74 - v73, v73  fieldsTotal=34320
+      +0    char         v74
+      +8097 int          v75
+      +8101 int          v76
+      +8105 int          v77
+      +8113 int          v79
+      +8117 char[131]    v80
+      +8248 char         v81
+      +8249 _DWORD*      v82
+      +8253 _DWORD*      v83
+      +8257 char*        v84
+      +8261 char[304]    v85
+      +8565 char[8192]   v86
+      +16757 _DWORD*      v87
+      +16761 char*        v88
+      +16765 char[304]    v89
+      +17069 char[8192]   v90
+      +25261 _DWORD*      v91
+      +25265 char*        v92
+      +25269 char[304]    Source
+      +25573 char[8196]   v94
+      +33769 _DWORD*      v95
+      +33773 _DWORD*      v96
+      +33780 __int8       v97
+      +33781 char[200]    v98
+      +33985 _DWORD*      v100
+      +33989 int          v101
+      +33993 char[20]     Destination
+      +34013 char[200]    Str
+      +34213 int          v104
+      +34220 char         Src
+      +34221 _BYTE[19]    v106
+      +34240 _BYTE[8173]  v107
+      +42417 int          v108
+      +42424 __int8       v109
+      +42425 int          v110
+      +42429 char*        v111
+      +42433 int          v112
+
+=== OP 6514 (1 sites) ===
+  @00790960 L440271 sizeexpr=(char *)&v64 - v63, v63  fieldsTotal=34573
+      +0    __int16      v64
+      +8110 int          v65
+      +8114 int          v66
+      +8122 int          v68
+      +8126 char[131]    v69
+      +8257 char         v70
+      +8258 _DWORD*      v71
+      +8266 int          v72
+      +8270 _BYTE[99]    v73
+      +8369 char         v74
+      +16466 int          v75
+      +16470 int          v76
+      +16474 int          v77
+      +16482 int          v79
+      +16486 char[131]    v80
+      +16617 char         v81
+      +16618 _DWORD*      v82
+      +16622 _DWORD*      v83
+      +16626 char*        v84
+      +16630 char[304]    v85
+      +16934 char[8192]   v86
+      +25126 _DWORD*      v87
+      +25130 char*        v88
+      +25134 char[304]    v89
+      +25438 char[8192]   v90
+      +33630 _DWORD*      v91
+      +33634 char*        v92
+      +33638 char[304]    Source
+      +33942 char[8196]   v94
+      +42138 _DWORD*      v95
+      +42142 _DWORD*      v96
+      +42149 __int8       v97
+      +42150 char[200]    v98
+      +42354 _DWORD*      v100
+      +42358 int          v101
+      +42362 char[20]     Destination
+      +42382 char[200]    Str
+      +42582 int          v104
+      +42589 char         Src
+      +42590 _BYTE[19]    v106
+      +42609 _BYTE[8173]  v107
+      +50786 int          v108
+      +50793 __int8       v109
+      +50794 int          v110
+      +50798 char*        v111
+      +50802 int          v112
+
+=== OP 6701 (1 sites) ===
+  @00865950 L532746 sizeexpr=v3 - v4, v4  fieldsTotal=0
+
+=== OP 6703 (1 sites) ===
+  @00865AD0 L532768 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6707 (1 sites) ===
+  @0076D6C0 L425184 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6709 (1 sites) ===
+  @0076D5F0 L425166 sizeexpr=&v3 - v2, v2  fieldsTotal=9
+      +0    char         v3
+      +8185 int          v4
+      +8189 int          v5
+
+=== OP 6713 (1 sites) ===
+  @007CF470 L466895 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6715 (1 sites) ===
+  @007CF520 L466921 sizeexpr=&v3 - v2, v2  fieldsTotal=13
+      +0    char         v3
+      +8173 int          v4
+      +8177 int          v5
+      +8181 int          i
+
+=== OP 6717 (1 sites) ===
+  @0076D770 L425204 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 6719 (1 sites) ===
+  @0076D300 L425101 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 6721 (1 sites) ===
+  @0076D1A0 L425061 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6723 (1 sites) ===
+  @0076D410 L425121 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6729 (1 sites) ===
+  @007AE380 L453418 sizeexpr=v79 - v78, v78  fieldsTotal=0
+
+=== OP 6731 (1 sites) ===
+  @007D9A20 L472118 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+
+=== OP 6733 (1 sites) ===
+  @007D9B30 L472138 sizeexpr=(char *)&v3 - v2, v2  fieldsTotal=12
+      +0    int          v3
+      +8180 int          v4
+      +8184 int          v5
+
+=== OP 6735 (2 sites) ===
+  @006FCCB0 L376652 sizeexpr=0, v94  fieldsTotal=0
+  @00763EA0 L421294 sizeexpr=0, v78  fieldsTotal=0
+
+=== OP 6737 (1 sites) ===
+  @0076D250 L425079 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6739 (2 sites) ===
+  @006461D0 L298489 sizeexpr=0, v1  fieldsTotal=0
+  @006F3700 L371942 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6741 (5 sites) ===
+  @0076D940 L425299 sizeexpr=0, v34  fieldsTotal=0
+  @0076E490 L425663 sizeexpr=0, v24  fieldsTotal=0
+  @00772480 L427774 sizeexpr=0, v27  fieldsTotal=0
+  @00866C80 L533373 sizeexpr=0, v20  fieldsTotal=0
+  @00868D70 L534430 sizeexpr=0, v31  fieldsTotal=0
+
+=== OP 6750 (1 sites) ===
+  @005FD4F0 L265606 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6752 (1 sites) ===
+  @005FD8A0 L265681 sizeexpr=&v3 - v2, v2  fieldsTotal=9
+      +0    char         v3
+      +8185 int          v4
+      +8189 int          v5
+
+=== OP 6756 (1 sites) ===
+  @005FDA90 L265718 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 6761 (1 sites) ===
+  @005EE0F0 L257993 sizeexpr=&v4 - v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8181 int          v5
+      +8185 int          v6
+
+=== OP 6764 (2 sites) ===
+  @006D43B0 L358731 sizeexpr=0, v11  fieldsTotal=0
+  @006D43B0 L358742 sizeexpr=0, v6  fieldsTotal=0
+
+=== OP 6766 (3 sites) ===
+  @00724F30 L393703 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00763EA0 L421305 sizeexpr=(char *)&v73 - (char *)&v72, &v72  fieldsTotal=4
+      +0    int          v72
+  @008DB590 L587311 sizeexpr=v82 - (_BYTE *)&v81, &v81  fieldsTotal=51378
+      +0    int          v81
+      +4    _BYTE[8192]  v82
+      +8196 int          v83
+      +8200 int          v84
+      +8208 int          v86
+      +8212 int          v87
+      +8216 int          v88
+      +8220 _BYTE[8188]  v89
+      +16408 int          v90
+      +16412 int          v91
+      +16416 int          v92
+      +16420 int          v93
+      +16424 _DWORD*      v94
+      +16488 char[1028]   v96
+      +17516 char[8]      v97
+      +17528 int          v99
+      +17532 int          v100
+      +17536 int          v101
+      +17540 _BYTE[8192]  v102
+      +25732 int          v103
+      +25736 int          v104
+      +25740 __int16      v105
+      +25744 int          v106
+      +25748 _DWORD*      v107
+      +25752 int          v108
+      +25756 _DWORD*      v109
+      +25760 int          v110
+      +25824 char[512]    v112
+      +26336 char[8]      v113
+      +26344 int          v114
+      +26408 char[516]    Buffer
+      +26924 char[8]      v117
+      +26936 int          v119
+      +26940 int          v120
+      +26944 int          v121
+      +26948 _BYTE[8192]  v122
+      +35140 int          v123
+      +35144 int          v124
+      +35152 int          v126
+      +35156 int          v127
+      +35160 int          v128
+      +35164 _BYTE[8188]  v129
+      +43352 int          v130
+      +43356 int          v131
+      +43360 int          v132
+      +43368 int          v134
+      +43372 int          Src
+      +43376 int          v136
+      +43380 _BYTE[8192]  v137
+      +51576 int          v138
+      +51580 int          v139
+
+=== OP 6768 (1 sites) ===
+  @00460D20 L69321 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6774 (1 sites) ===
+  @00465000 L71052 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=36
+      +0    int          v6
+      +8176 int          v7
+      +8180 int          v8
+      +8184 int          v9
+      +8188 int          v10
+      +8192 char[4]      v11
+      +8196 int          v12
+      +8200 int          v13
+      +8204 char[4]      v14
+
+=== OP 6778 (1 sites) ===
+  @00469860 L72948 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8192 int          v7
+
+=== OP 6780 (1 sites) ===
+  @0046AD10 L73488 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6800 (1 sites) ===
+  @008D7980 L585548 sizeexpr=v11 - (_BYTE *)v9, v9  fieldsTotal=0
+
+=== OP 6802 (2 sites) ===
+  @008EB350 L593796 sizeexpr=v6 - (_BYTE *)&v3, &v3  fieldsTotal=21
+      +0    int          v3
+      +4    bool         v4
+      +5    int          v5
+      +9    _BYTE[3]     v6
+      +8196 int          v7
+      +8203 bool         v8
+      +8204 int          v9
+  @008F37E0 L597252 sizeexpr=v6 - (_BYTE *)&v3, &v3  fieldsTotal=21
+      +0    int          v3
+      +4    bool         v4
+      +5    int          v5
+      +9    _BYTE[3]     v6
+      +8196 int          v7
+      +8203 bool         v8
+      +8204 int          v9
+
+=== OP 6804 (1 sites) ===
+  @008DD9D0 L587875 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6806 (3 sites) ===
+  @008DDA80 L587893 sizeexpr=0, v1  fieldsTotal=0
+  @008EB470 L593814 sizeexpr=0, v1  fieldsTotal=0
+  @008F3AE0 L597312 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 6808 (1 sites) ===
+  @008ED570 L594564 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6810 (1 sites) ===
+  @008EB520 L593832 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6812 (3 sites) ===
+  @00647650 L299117 sizeexpr=0, v33  fieldsTotal=0
+  @006F5D90 L373120 sizeexpr=0, v1  fieldsTotal=0
+  @00763EA0 L421012 sizeexpr=0, v115  fieldsTotal=0
+
+=== OP 6814 (2 sites) ===
+  @008ED1B0 L594483 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+  @008F3900 L597273 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6818 (1 sites) ===
+  @008ED2A0 L594504 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6820 (1 sites) ===
+  @008E4CD0 L590951 sizeexpr=v9 - (_BYTE *)v8, v8  fieldsTotal=0
+
+=== OP 6822 (2 sites) ===
+  @008ED390 L594525 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+  @008F39F0 L597294 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6824 (1 sites) ===
+  @008ED480 L594546 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6826 (1 sites) ===
+  @008E5F70 L591707 sizeexpr=v47 - (_BYTE *)v46, v46  fieldsTotal=0
+
+=== OP 6829 (1 sites) ===
+  @00794A70 L441868 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 6830 (2 sites) ===
+  @008DDB30 L587911 sizeexpr=0, v1  fieldsTotal=0
+  @008EB5D0 L593850 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6876 (1 sites) ===
+  @005EDB80 L257803 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6880 (1 sites) ===
+  @00861140 L530561 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6882 (1 sites) ===
+  @008628E0 L531246 sizeexpr=v4 - v5, v5  fieldsTotal=0
+
+=== OP 6884 (1 sites) ===
+  @00862FC0 L531405 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 6886 (1 sites) ===
+  @00767860 L422359 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6888 (1 sites) ===
+  @00767AA0 L422415 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6890 (1 sites) ===
+  @00767D60 L422493 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6892 (1 sites) ===
+  @00769B10 L423404 sizeexpr=v7 - v9, v9  fieldsTotal=0
+
+=== OP 6895 (4 sites) ===
+  @007252D0 L393783 sizeexpr=0, v1  fieldsTotal=0
+  @00843190 L517615 sizeexpr=0, v1  fieldsTotal=0
+  @00AB4530 L806459 sizeexpr=0, v1  fieldsTotal=0
+  @00B0E2D0 L848860 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 6897 (1 sites) ===
+  @0076A2A0 L423592 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7003 (1 sites) ===
+  @00A488F0 L757458 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7004 (1 sites) ===
+  @00A2B570 L744820 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 7006 (1 sites) ===
+  @00A2B150 L744722 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=8
+      +0    __int64      v2
+
+=== OP 7008 (1 sites) ===
+  @00A2B250 L744740 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7010 (1 sites) ===
+  @00A2B300 L744761 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 7012 (3 sites) ===
+  @005EC500 L257244 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00A2B3F0 L744781 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00A48B00 L757507 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 7014 (2 sites) ===
+  @009A77B0 L679033 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+  @00A2BED0 L745050 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 7028 (2 sites) ===
+  @009A7910 L679058 sizeexpr=0, v2  fieldsTotal=0
+  @00A2C180 L745108 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 7029 (1 sites) ===
+  @00A2C280 L745133 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 7030 (2 sites) ===
+  @009A7A10 L679086 sizeexpr=(char *)&v4 - (char *)&v3, &v3  fieldsTotal=4
+      +0    int          v3
+  @00A2C380 L745163 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 7032 (2 sites) ===
+  @009A7C40 L679134 sizeexpr=0, v2  fieldsTotal=0
+  @00A2C6F0 L745245 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 7034 (2 sites) ===
+  @009A7B40 L679110 sizeexpr=0, v2  fieldsTotal=0
+  @00A2C4B0 L745193 sizeexpr=(char *)&v6 - (char *)&v5, &v5  fieldsTotal=2
+      +0    __int16      v5
+
+=== OP 7036 (1 sites) ===
+  @00A2C5F0 L745219 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 7051 (2 sites) ===
+  @00A2B660 L744840 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00A48BD0 L757527 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=2
+      +0    __int16      v2
+
+=== OP 7064 (1 sites) ===
+  @00A31370 L747322 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 7065 (1 sites) ===
+  @00A31450 L747352 sizeexpr=(char *)&v8 - (char *)v7, v7  fieldsTotal=16
+      +0    int          v8
+      +8188 int          v9
+      +8192 int          v10
+      +8196 int          v11
+
+=== OP 7067 (1 sites) ===
+  @00A48CA0 L757547 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 7069 (2 sites) ===
+  @00A2BDE0 L745022 sizeexpr=0, v3  fieldsTotal=0
+  @00A6BE80 L773536 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7070 (1 sites) ===
+  @00A2C000 L745082 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=16
+      +0    int          v9
+      +8184 int          v10
+      +8188 int          v11
+      +8192 int          v12
+
+=== OP 7072 (1 sites) ===
+  @00A2A940 L744583 sizeexpr=(_BYTE *)v13 - v21, v21  fieldsTotal=0
+
+=== OP 7074 (1 sites) ===
+  @0069FDA0 L336533 sizeexpr=0, v35  fieldsTotal=0
+
+=== OP 7076 (1 sites) ===
+  @00712000 L386253 sizeexpr=&v3 - v2, v2  fieldsTotal=24
+      +0    char         v3
+      +8181 int          v4
+      +8185 int          v5
+      +8189 char[15]     Destination
+
+=== OP 7083 (1 sites) ===
+  @00754550 L414573 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+
+=== OP 7085 (1 sites) ===
+  @0074BF90 L411282 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7087 (1 sites) ===
+  @00746100 L409205 sizeexpr=(char *)&v90 - (char *)&v89, &v89  fieldsTotal=4
+      +0    int          v89
+
+=== OP 7091 (1 sites) ===
+  @0082DBC0 L508940 sizeexpr=v39 - (_BYTE *)&v38, &v38  fieldsTotal=16987
+      +0    __int16      v38
+      +2    _BYTE[8190]  v39
+      +8192 int          v40
+      +8196 int          v41
+      +8208 int          v43
+      +8215 __int8       v44
+      +8216 int          v45
+      +8220 int          v46
+      +16408 int          v47
+      +16412 int          v48
+      +16420 int          v50
+      +16428 int          v51
+      +16436 int          v52
+      +16440 _DWORD[2]    v53
+      +16448 int          v54
+      +24632 int          v55
+      +24636 int          v56
+      +24647 char         v58
+      +24652 int          v60
+      +24664 _BYTE[4]     v63
+      +24668 _WORD[2]     v64
+      +24672 int          ii
+      +24676 int          v66
+      +24680 int          n
+      +24684 int          v68
+      +24688 _BYTE[8196]  v69
+      +32884 int          v70
+      +32888 int          v71
+      +32892 _WORD[26]    v72
+      +32948 int          m
+      +32952 int          k
+      +32956 int          j
+      +32967 __int8       v78
+      +32968 _DWORD[18]   v79
+      +33040 int          v80
+      +33047 __int8       v81
+      +33048 _DWORD[18]   v82
+      +33120 __int8       v83
+      +33121 _BYTE[3]     v84
+      +41316 int[13]      v85
+      +41368 int          v86
+      +41380 int          v88
+      +41384 _BYTE[15]    v89
+      +41399 char         v90
+      +49580 int          v91
+      +49584 int          v92
+      +49588 int          v93
+      +49592 int          v94
+      +49599 char         v95
+      +49608 int          v97
+      +49616 int          v98
+      +49620 int          v99
+      +57812 int          v100
+      +57816 int          v101
+      +57823 char         v102
+      +57828 int          i
+      +57832 int          v105
+      +57836 __int16      v106
+      +57840 int          v107
+      +57844 int          v108
+      +57848 int          v109
+      +57856 char[16]     Str
+      +57872 char*        v112
+      +57876 _DWORD*      v113
+      +57884 char*        v115
+      +57888 _DWORD*      v116
+      +57892 int          v117
+      +57899 char         v118
+      +57900 char[16]     Source
+      +57916 int          v120
+      +57920 char[4]      v121
+      +57924 __int16      v122
+      +57928 int          v123
+      +57940 int          v125
+      +57944 _DWORD[4]    v126
+      +57963 char         v127
+      +66136 int          v128
+      +66140 int          v129
+      +66144 _BYTE[15]    v130
+      +66160 int          v131
+      +66168 char[16]     Format
+      +66188 int          v134
+      +66196 char[4]      v136
+      +66200 int          v137
+      +66216 int          v139
+
+=== OP 7093 (8 sites) ===
+  @00808DB0 L492816 sizeexpr=v156 - (_BYTE *)&v155, &v155  fieldsTotal=8302
+      +0    __int16      v155
+      +2    _BYTE[8190]  v156
+      +8196 int          v157
+      +8200 __int16      Src
+      +8204 int          v159
+      +8208 float        v160
+      +8212 int          v161
+      +8216 _DWORD*      i
+      +8220 int          v163
+      +8224 int          v164
+      +8228 int          v165
+      +8232 int          v166
+      +8236 float        v167
+      +8240 int          v168
+      +8244 int          v169
+      +8248 int          v170
+      +8252 int          v171
+      +8256 int          v172
+      +8260 int          v173
+      +8264 int          v174
+      +8268 int          v175
+      +8272 int          v176
+      +8276 int          v177
+      +8280 int          v178
+      +8284 int          v179
+      +8288 int          v180
+      +8292 int          v181
+      +8296 _DWORD*      v182
+      +8300 int          v183
+      +8312 int          v184
+  @00823C60 L504132 sizeexpr=(char *)&v160 - (char *)&v159, &v159  fieldsTotal=2
+      +0    __int16      v159
+  @00823C60 L504149 sizeexpr=(char *)&v166 - (char *)&v165, &v165  fieldsTotal=2
+      +0    __int16      v165
+  @00823C60 L504170 sizeexpr=(char *)&v172 - (char *)&v171, &v171  fieldsTotal=2
+      +0    __int16      v171
+  @00823C60 L504189 sizeexpr=(char *)&v154 - (char *)&v153, &v153  fieldsTotal=2
+      +0    __int16      v153
+  @00823C60 L504207 sizeexpr=(char *)&v148 - (char *)&v147, &v147  fieldsTotal=2
+      +0    __int16      v147
+  @00A80D40 L783585 sizeexpr=v176 - (_BYTE *)&v175, &v175  fieldsTotal=8207
+      +0    __int16      v175
+      +2    _BYTE[8194]  v176
+      +8200 int          v177
+      +8204 __int16      Src
+      +8208 int          v179
+      +8215 char         v180
+  @00A80D40 L783598 sizeexpr=v169 - (_BYTE *)&v168, &v168  fieldsTotal=16417
+      +0    __int16      v168
+      +2    _BYTE[8194]  v169
+      +8196 int          v170
+      +8200 __int16      v171
+      +8204 int          v172
+      +8212 int          v174
+      +8216 __int16      v175
+      +8218 _BYTE[8194]  v176
+      +16416 int          v177
+      +16420 __int16      Src
+      +16424 int          v179
+      +16431 char         v180
+
+=== OP 7096 (2 sites) ===
+  @0083F2F0 L515763 sizeexpr=0, v1  fieldsTotal=0
+  @00AACB40 L802792 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7098 (1 sites) ===
+  @00A31600 L747376 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=20
+      +0    int          v5
+      +8192 int          v6
+      +8196 int          v7
+      +8200 int          v8
+      +8204 int          v9
+
+=== OP 7099 (3 sites) ===
+  @00725840 L394036 sizeexpr=&v14 - (char *)&v10, &v10  fieldsTotal=15
+      +0    __int16      v10
+      +2    char         v11
+      +3    __int64      v12
+      +11   int          v13
+  @00843700 L517843 sizeexpr=v8 - (_BYTE *)&v4, &v4  fieldsTotal=28
+      +0    __int16      v4
+      +2    char         v5
+      +3    __int64      v6
+      +11   __int16      v7
+      +13   _BYTE[3]     v8
+      +8196 int          v9
+      +8200 int          v10
+      +8204 int          v11
+  @00AB4AA0 L806712 sizeexpr=&v14 - (char *)&v10, &v10  fieldsTotal=15
+      +0    __int16      v10
+      +2    char         v11
+      +3    __int64      v12
+      +11   int          v13
+
+=== OP 7101 (3 sites) ===
+  @0069FDA0 L336372 sizeexpr=0, v66  fieldsTotal=0
+  @00942570 L635672 sizeexpr=0, v109  fieldsTotal=0
+  @00A2B740 L744858 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 7103 (17 sites) ===
+  @00656CC0 L305783 sizeexpr=v21 - (_BYTE *)v20, v20  fieldsTotal=0
+  @00656CC0 L305795 sizeexpr=(char *)&v15 - (char *)v14, v14  fieldsTotal=8224
+      +0    int          v15
+      +8184 int          v16
+      +8188 int          v17
+      +8196 int          v19
+      +8200 _DWORD[2]    v20
+      +8208 _BYTE[8188]  v21
+      +16400 int          v22
+      +16404 int          v23
+      +16408 int          Src
+  @00656CC0 L305810 sizeexpr=v10 - (_BYTE *)v9, v9  fieldsTotal=0
+  @00656CC0 L305819 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16452
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8196 int          v8
+      +8200 _DWORD[2]    v9
+      +8208 _BYTE[8184]  v10
+      +16392 int          v11
+      +16396 int          v12
+      +16404 int          v13
+      +16408 _DWORD[2]    v14
+      +16416 int          v15
+      +24600 int          v16
+      +24604 int          v17
+      +24612 int          v19
+      +24616 _DWORD[2]    v20
+      +24624 _BYTE[8188]  v21
+      +32816 int          v22
+      +32820 int          v23
+      +32824 int          Src
+  @00714FC0 L387444 sizeexpr=v21 - (_BYTE *)v20, v20  fieldsTotal=0
+  @00714FC0 L387456 sizeexpr=(char *)&v15 - (char *)v14, v14  fieldsTotal=8224
+      +0    int          v15
+      +8184 int          v16
+      +8188 int          v17
+      +8196 int          v19
+      +8200 _DWORD[2]    v20
+      +8208 _BYTE[8188]  v21
+      +16400 int          v22
+      +16404 int          v23
+      +16408 int          Src
+  @00714FC0 L387471 sizeexpr=v10 - (_BYTE *)v9, v9  fieldsTotal=0
+  @00714FC0 L387480 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16452
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8196 int          v8
+      +8200 _DWORD[2]    v9
+      +8208 _BYTE[8184]  v10
+      +16392 int          v11
+      +16396 int          v12
+      +16404 int          v13
+      +16408 _DWORD[2]    v14
+      +16416 int          v15
+      +24600 int          v16
+      +24604 int          v17
+      +24612 int          v19
+      +24616 _DWORD[2]    v20
+      +24624 _BYTE[8188]  v21
+      +32816 int          v22
+      +32820 int          v23
+      +32824 int          Src
+  @007790E0 L430872 sizeexpr=v42 - (_BYTE *)v41, v41  fieldsTotal=0
+  @007790E0 L430885 sizeexpr=v36 - (_BYTE *)v35, v35  fieldsTotal=0
+  @007790E0 L430900 sizeexpr=v30 - (_BYTE *)v29, v29  fieldsTotal=0
+  @007790E0 L430911 sizeexpr=v24 - (_BYTE *)v23, v23  fieldsTotal=0
+  @007790E0 L430924 sizeexpr=(char *)&v18 - (char *)v17, v17  fieldsTotal=41048
+      +0    int          v18
+      +8184 int          v19
+      +8188 int          v20
+      +8196 int          v22
+      +8200 _DWORD[2]    v23
+      +8208 _BYTE[8184]  v24
+      +16392 int          v25
+      +16396 int          v26
+      +16404 int          v28
+      +16408 _DWORD[2]    v29
+      +16416 _BYTE[8184]  v30
+      +24600 int          v31
+      +24604 int          v32
+      +24612 int          v34
+      +24616 _DWORD[2]    v35
+      +24624 _BYTE[8184]  v36
+      +32808 int          v37
+      +32812 int          v38
+      +32820 int          v40
+      +32824 _DWORD[2]    v41
+      +32832 _BYTE[8184]  v42
+      +41016 int          v43
+      +41020 int          v44
+      +41028 int          v46
+      +41032 int          v47
+      +41036 _BYTE[8192]  v48
+      +49232 int          v49
+      +49236 int          v50
+      +49240 int          v51
+      +49244 int          v52
+      +49248 int          Src
+  @00A6BF30 L773580 sizeexpr=v21 - (_BYTE *)v20, v20  fieldsTotal=0
+  @00A6BF30 L773592 sizeexpr=(char *)&v15 - (char *)v14, v14  fieldsTotal=8224
+      +0    int          v15
+      +8184 int          v16
+      +8188 int          v17
+      +8196 int          v19
+      +8200 _DWORD[2]    v20
+      +8208 _BYTE[8188]  v21
+      +16400 int          v22
+      +16404 int          v23
+      +16408 int          Src
+  @00A6BF30 L773607 sizeexpr=v10 - (_BYTE *)v9, v9  fieldsTotal=0
+  @00A6BF30 L773616 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16452
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8196 int          v8
+      +8200 _DWORD[2]    v9
+      +8208 _BYTE[8184]  v10
+      +16392 int          v11
+      +16396 int          v12
+      +16404 int          v13
+      +16408 _DWORD[2]    v14
+      +16416 int          v15
+      +24600 int          v16
+      +24604 int          v17
+      +24612 int          v19
+      +24616 _DWORD[2]    v20
+      +24624 _BYTE[8188]  v21
+      +32816 int          v22
+      +32820 int          v23
+      +32824 int          Src
+
+=== OP 7105 (3 sites) ===
+  @0060AA90 L271893 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @0088DF10 L551386 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00901610 L603363 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 7107 (5 sites) ===
+  @00647E30 L299173 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8192 int          v6
+      +8196 int          v7
+  @00654B60 L304928 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+  @00715470 L387505 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+  @00830170 L509235 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+  @00A95C90 L793962 sizeexpr=v266 - (_BYTE *)v265, v265  fieldsTotal=0
+
+=== OP 7202 (1 sites) ===
+  @007D0730 L467601 sizeexpr=v18 - (_BYTE *)&v17, &v17  fieldsTotal=8212
+      +0    int          v17
+      +4    _BYTE[8192]  v18
+      +8200 int          v19
+      +8204 int          v20
+      +8208 _DWORD*      v21
+      +8212 _DWORD*      v22
+
+=== OP 7302 (2 sites) ===
+  @00811FE0 L496280 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00AACBF0 L802812 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 7303 (1 sites) ===
+  @006EB7A0 L369085 sizeexpr=v35 - (_BYTE *)&v34, &v34  fieldsTotal=8232
+      +0    int          v34
+      +4    _BYTE[8188]  v35
+      +8196 int          v36
+      +8200 int          v37
+      +8204 float        v38
+      +8208 int          v39
+      +8212 int          v40
+      +8216 int          v41
+      +8220 int          v42
+      +8224 int          v43
+      +8228 _DWORD*      v44
+      +8236 int          v46
+
+=== OP 7415 (1 sites) ===
+  @006EE640 L370683 sizeexpr=v132 - (_BYTE *)&v131, &v131  fieldsTotal=16892
+      +0    int          v131
+      +4    _BYTE[8188]  v132
+      +8192 int          v133
+      +8196 int          v134
+      +8200 char[128]    v135
+      +8328 int          k
+      +8332 _DWORD*      v137
+      +8336 int          v138
+      +8340 int          j
+      +8344 char[132]    Buffer
+      +8476 int          i
+      +8492 int          v145
+      +8496 int          v146
+      +8504 _BYTE*       v148
+      +8508 int          v149
+      +8512 int          v150
+      +8516 _DWORD*      v151
+      +8520 int          v152
+      +8528 int          v154
+      +8532 int          v155
+      +8536 int          Src
+      +8540 float*       v157
+      +8544 char[68]     Str
+      +8612 int[3]       v159
+      +8624 _BYTE[8196]  v160
+      +16820 int          v161
+      +16824 int[2]       v162
+      +16832 int          v163
+      +16836 int          v164
+      +16840 char[44]     Destination
+      +16892 int          v167
+      +16896 int          v168
+      +16900 int          v169
+      +16904 int          v170
+      +16908 char*        v171
+      +16912 int          v172
+      +16928 int          v174
+
+=== OP 7900 (1 sites) ===
+  @00A2B7F0 L744938 sizeexpr=(char *)v5 - (char *)&v7, &v7  fieldsTotal=64
+      +0    int          v7
+      +4    int          v8
+      +8192 int          v9
+      +8196 int          v10
+      +8200 int          j
+      +8204 int          i
+      +8208 int          v13
+      +8212 int          v14
+      +8216 int          v15
+      +8220 _DWORD[4]    Src
+      +8240 int          v17
+      +8244 int          v18
+      +8248 int          v19
+
+=== OP 8001 (2 sites) ===
+  @00714170 L387181 sizeexpr=(_BYTE *)v10 - (_BYTE *)&v13, &v13  fieldsTotal=20
+      +0    int          v13
+      +4    int          v14
+      +8196 int          v15
+      +8200 int          Src
+      +8204 int          v17
+  @00A99430 L794359 sizeexpr=(char *)(v6 + 1) - (char *)&v7, &v7  fieldsTotal=0
+
+=== OP 8003 (1 sites) ===
+  @00830360 L509333 sizeexpr=(char *)(v6 + 1) - (char *)&v7, &v7  fieldsTotal=8204
+      +0    int          v7
+      +4    int          v8
+      +8    _BYTE[8184]  v9
+      +8196 int          v10
+      +8200 int          Src
+      +8204 int          v12
+
+=== OP 8005 (8 sites) ===
+  @00645C50 L298377 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=48
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+      +8196 int          v8
+      +8200 _DWORD[3]    v9
+      +8212 int          v10
+      +16400 int          v11
+      +16404 int          v12
+      +16408 int          v13
+      +16412 int          Src
+  @00645C50 L298392 sizeexpr=(char *)&v10 - (char *)v9, v9  fieldsTotal=20
+      +0    int          v10
+      +8188 int          v11
+      +8192 int          v12
+      +8196 int          v13
+      +8200 int          Src
+  @0069F880 L336169 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=58
+      +0    int          v4
+      +8184 int          v5
+      +8188 int          v6
+      +8192 int          v7
+      +8200 int          v8
+      +8208 _DWORD[3]    v9
+      +8220 char         v10
+      +8221 char         v11
+      +8222 __int16      v12
+      +16408 int          v13
+      +16415 char         v14
+      +16416 int          v15
+      +16420 int          v16
+      +16424 int          v17
+      +16428 int          v18
+      +16435 char         v19
+  @00712AE0 L386482 sizeexpr=v7 - (char *)&v8, &v8  fieldsTotal=144
+      +0    int          v8
+      +4    _BYTE[10]    v9
+      +14   __int16      v10
+      +8192 int          v11
+      +8196 int          v12
+      +8204 int          v13
+      +8208 _DWORD[2]    v14
+      +8216 int          v15
+      +16400 int          v16
+      +16404 int          v17
+      +16408 _DWORD[11]   v18
+      +16452 int          Src
+      +16456 _BYTE[44]    v20
+      +16512 int          v21
+  @00712AE0 L386495 sizeexpr=(char *)&v15 - (char *)v14, v14  fieldsTotal=108
+      +0    int          v15
+      +8184 int          v16
+      +8188 int          v17
+      +8192 _DWORD[11]   v18
+      +8236 int          Src
+      +8240 _BYTE[44]    v20
+      +8296 int          v21
+  @00AAD920 L803255 sizeexpr=v7 - (_BYTE *)&v10, &v10  fieldsTotal=189
+      +0    int          v10
+      +4    _BYTE[17]    v11
+      +21   __int64      v12
+      +8192 int          v13
+      +8196 int          v14
+      +8204 int          v15
+      +8208 _DWORD[3]    v16
+      +8220 int          v17
+      +16400 int          v18
+      +16404 int          v19
+      +16412 int          v20
+      +16416 _DWORD[3]    v21
+      +16428 int          v22
+      +24608 int          v23
+      +24612 int          v24
+      +24616 _DWORD[11]   v25
+      +24660 int          Src
+      +24664 _BYTE[44]    v27
+      +24720 int          v28
+  @00AAD920 L803269 sizeexpr=(char *)&v17 - (char *)v16, v16  fieldsTotal=136
+      +0    int          v17
+      +8180 int          v18
+      +8184 int          v19
+      +8192 int          v20
+      +8196 _DWORD[3]    v21
+      +8208 int          v22
+      +16388 int          v23
+      +16392 int          v24
+      +16396 _DWORD[11]   v25
+      +16440 int          Src
+      +16444 _BYTE[44]    v27
+      +16500 int          v28
+  @00AAD920 L803285 sizeexpr=(char *)&v22 - (char *)v21, v21  fieldsTotal=108
+      +0    int          v22
+      +8180 int          v23
+      +8184 int          v24
+      +8188 _DWORD[11]   v25
+      +8232 int          Src
+      +8236 _BYTE[44]    v27
+      +8292 int          v28
+
+=== OP 8007 (4 sites) ===
+  @005E10A0 L250692 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @008043B0 L490734 sizeexpr=(char *)&v2[1] - (char *)v2, v2  fieldsTotal=20
+      +0    _DWORD[2]    v2
+      +8    int          v3
+      +8200 int          v4
+      +8204 int          v5
+  @008124F0 L496403 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00AAE220 L803393 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 8009 (1 sites) ===
+  @00823C60 L504229 sizeexpr=(char *)&v143 - (char *)&v142, &v142  fieldsTotal=4
+      +0    int          v142
+
+=== OP 8011 (3 sites) ===
+  @00823C60 L504373 sizeexpr=(char *)&v129 - (char *)&v128, &v128  fieldsTotal=4
+      +0    int          v128
+  @0082DBC0 L508761 sizeexpr=(char *)&v99 - (char *)&v98, &v98  fieldsTotal=4
+      +0    int          v98
+  @00A80D40 L783626 sizeexpr=v158 - (_BYTE *)&v157, &v157  fieldsTotal=32829
+      +0    int          v157
+      +4    _BYTE[8188]  v158
+      +8192 int          v159
+      +8196 int          v160
+      +8200 _BYTE*       v161
+      +8204 int          v162
+      +8208 _BYTE[8192]  v163
+      +16400 int          v164
+      +16404 int          v165
+      +16412 int          v167
+      +16416 __int16      v168
+      +16418 _BYTE[8194]  v169
+      +24612 int          v170
+      +24616 __int16      v171
+      +24620 int          v172
+      +24628 int          v174
+      +24632 __int16      v175
+      +24634 _BYTE[8194]  v176
+      +32832 int          v177
+      +32836 __int16      Src
+      +32840 int          v179
+      +32847 char         v180
+
+=== OP 8013 (1 sites) ===
+  @008119E0 L496115 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 8019 (3 sites) ===
+  @00645A70 L298341 sizeexpr=(char *)(v11 + 1) - v12, v12  fieldsTotal=0
+  @00712400 L386346 sizeexpr=(char *)(v11 + 1) - v12, v12  fieldsTotal=0
+  @00AACE60 L802881 sizeexpr=(char *)(v11 + 1) - v12, v12  fieldsTotal=0
+
+=== OP 8023 (2 sites) ===
+  @00811F00 L496260 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+  @00AAE140 L803373 sizeexpr=(char *)&v2 - (char *)&v1, &v1  fieldsTotal=4
+      +0    int          v1
+
+=== OP 8027 (4 sites) ===
+  @00781AF0 L434043 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=32
+      +0    int          v6
+      +8184 int          v7
+      +8188 int          Src
+      +8192 int          v9
+      +8196 int          v10
+      +8200 _DWORD*      v11
+      +8204 float*       v12
+      +8208 float        v13
+  @00781EA0 L434134 sizeexpr=(char *)&v7 - (char *)v6, v6  fieldsTotal=24
+      +0    int          v7
+      +8184 int          v8
+      +8188 int          Src
+      +8192 int          v10
+      +8196 int          v11
+      +8200 _DWORD*      v12
+  @0081BD40 L501207 sizeexpr=v190 - (_BYTE *)v189, v189  fieldsTotal=0
+  @00823C60 L504109 sizeexpr=(char *)&v178 - (char *)&v177, &v177  fieldsTotal=4
+      +0    int          v177
+
+=== OP 8029 (2 sites) ===
+  @00647F20 L299234 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=16
+      +0    int          v6
+      +8180 int          v7
+      +8184 int          v8
+      +8188 int          v9
+  @007146F0 L387259 sizeexpr=(char *)&v7 - (char *)v6, v6  fieldsTotal=16
+      +0    int          v7
+      +8180 int          v8
+      +8184 int          v9
+      +8188 int          v10
+
+=== OP 8036 (5 sites) ===
+  @00664590 L311729 sizeexpr=(char *)&v8 - (char *)v7, v7  fieldsTotal=12
+      +0    int          v8
+      +8176 int          v9
+      +8180 int          v10
+  @00664730 L311809 sizeexpr=v10 - v9, v9  fieldsTotal=0
+  @00664CC0 L311841 sizeexpr=(char *)&v8 - (char *)&v7, &v7  fieldsTotal=4
+      +0    int          v7
+  @00664DC0 L311870 sizeexpr=(char *)&v10 - (char *)v9, v9  fieldsTotal=10
+      +0    __int16      v10
+      +8166 int          v11
+      +8170 int          v12
+  @00664FE0 L311901 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=20
+      +0    int          v6
+      +8180 int          v7
+      +8184 int          v8
+      +8188 int          Src
+      +8192 int          v10
+
+=== OP 8038 (1 sites) ===
+  @00623B20 L282706 sizeexpr=&v3 - v2, v2  fieldsTotal=9
+      +0    char         v3
+      +8185 int          v4
+      +8189 int          v5
+
+=== OP 8040 (1 sites) ===
+  @00623BF0 L282724 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8043 (7 sites) ===
+  @00668200 L313092 sizeexpr=&v6 - v5, v5  fieldsTotal=9
+      +0    char         v6
+      +8165 int          v7
+      +8169 int          v8
+  @00673AA0 L318120 sizeexpr=&v8 - v7, v7  fieldsTotal=13
+      +0    char         v8
+      +8161 int          v9
+      +8165 int          v10
+      +8169 int          v11
+  @00673C70 L318146 sizeexpr=&v8 - v7, v7  fieldsTotal=9
+      +0    char         v8
+      +8153 int          v9
+      +8157 int          v10
+  @00673E30 L318222 sizeexpr=(char *)&v10 - v9, v9  fieldsTotal=26
+      +0    __int16      v10
+      +8118 int          v11
+      +8122 int          v12
+      +8126 int          v13
+      +8130 int          v14
+      +8134 int          v15
+      +8138 int          v16
+  @006742C0 L318278 sizeexpr=&v5 - v4, v4  fieldsTotal=13
+      +0    char         v5
+      +8145 int          v6
+      +8149 int          v7
+      +8153 int          v8
+  @006745A0 L318308 sizeexpr=(char *)&v8 - (char *)&v7, &v7  fieldsTotal=4
+      +0    int          v7
+  @006760B0 L318886 sizeexpr=&v10 - v9, v9  fieldsTotal=13
+      +0    char         v10
+      +8145 int          v11
+      +8149 int          v12
+      +8153 int          v13
+
+=== OP 8051 (1 sites) ===
+  @00668100 L313065 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8196 int          v5
+      +8200 int          v6
+
+=== OP 8053 (1 sites) ===
+  @00667F80 L313024 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8057 (2 sites) ===
+  @0069FDA0 L336395 sizeexpr=0, v61  fieldsTotal=0
+  @00934870 L628574 sizeexpr=0, v23  fieldsTotal=0
+
+=== OP 8061 (1 sites) ===
+  @00B0B290 L847766 sizeexpr=(char *)&v6 - (char *)&v5[1], &v5[1]  fieldsTotal=12
+      +0    _DWORD[3]    v5
+
+=== OP 8063 (2 sites) ===
+  @0069FDA0 L336412 sizeexpr=0, v56  fieldsTotal=0
+  @00A28230 L743496 sizeexpr=0, v9  fieldsTotal=0
+
+=== OP 8065 (4 sites) ===
+  @00712F50 L386553 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8188 int          v5
+      +8192 int          v6
+      +8196 int          Src
+  @00713080 L386577 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8188 int          v5
+      +8192 int          v6
+      +8196 int          Src
+  @008AD9A0 L565426 sizeexpr=(char *)&v8 - (char *)v7, v7  fieldsTotal=20
+      +0    int          v8
+      +8192 int          v9
+      +8196 int          v10
+      +8200 int          Src
+      +8204 int          v12
+  @008B8090 L570330 sizeexpr=(char *)&v29 - (char *)v28, v28  fieldsTotal=52
+      +0    int          v29
+      +8192 int[2]       v30
+      +8200 int          v31
+      +8204 int          v32
+      +8208 int          v33
+      +8212 _DWORD*      v34
+      +8216 _DWORD*      v35
+      +8220 int          v36
+      +8224 _DWORD*      v37
+      +8228 int          v38
+      +8232 _DWORD*      v39
+      +8236 int          v40
+
+=== OP 8074 (1 sites) ===
+  @008305F0 L509350 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8076 (1 sites) ===
+  @0082DBC0 L508924 sizeexpr=(char *)&v46 - (char *)&v45, &v45  fieldsTotal=4
+      +0    int          v45
+
+=== OP 8078 (1 sites) ===
+  @005E8F20 L255289 sizeexpr=v5 - v4, v4  fieldsTotal=0
+
+=== OP 8080 (1 sites) ===
+  @00712E00 L386521 sizeexpr=v3 - (_BYTE *)&v2, &v2  fieldsTotal=8204
+      +0    int          v2
+      +4    _BYTE[8192]  v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 8082 (1 sites) ===
+  @00712E00 L386527 sizeexpr=v3 - (_BYTE *)&v2, &v2  fieldsTotal=8204
+      +0    int          v2
+      +4    _BYTE[8192]  v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 8100 (3 sites) ===
+  @006AD420 L342817 sizeexpr=0, v5  fieldsTotal=0
+  @006AD7E0 L342921 sizeexpr=0, v11  fieldsTotal=0
+  @007C4670 L462441 sizeexpr=0, v17  fieldsTotal=0
+
+=== OP 8102 (1 sites) ===
+  @007C2B00 L461640 sizeexpr=v60 - (_BYTE *)v59, v59  fieldsTotal=0
+
+=== OP 8104 (1 sites) ===
+  @007C4670 L462426 sizeexpr=v36 - (_BYTE *)v35, v35  fieldsTotal=0
+
+=== OP 8201 (2 sites) ===
+  @0095CF00 L648871 sizeexpr=(char *)&v4 - v3, v3  fieldsTotal=10
+      +0    __int16      v4
+      +8198 int          v5
+      +8202 int          v6
+  @009A7590 L678989 sizeexpr=v10 - v9, v9  fieldsTotal=0
+
+=== OP 8203 (1 sites) ===
+  @0094E010 L641643 sizeexpr=v6 - v5, v5  fieldsTotal=0
+
+=== OP 8213 (1 sites) ===
+  @00998DE0 L674876 sizeexpr=0, v158  fieldsTotal=0
+
+=== OP 8221 (1 sites) ===
+  @00951DD0 L643880 sizeexpr=0, v162  fieldsTotal=0
+
+=== OP 8251 (2 sites) ===
+  @00951DD0 L643867 sizeexpr=0, v167  fieldsTotal=0
+  @009A4BE0 L678241 sizeexpr=0, v9  fieldsTotal=0
+
+=== OP 8255 (1 sites) ===
+  @00A57EE0 L763199 sizeexpr=&v5 - v4, v4  fieldsTotal=9
+      +0    char         v5
+      +8197 int          v6
+      +8201 int          v7
+
+=== OP 8261 (1 sites) ===
+  @0092B560 L624195 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 8263 (1 sites) ===
+  @0099F5A0 L676081 sizeexpr=v6 - (_BYTE *)v4, v4  fieldsTotal=0
+
+=== OP 8305 (1 sites) ===
+  @0061E1F0 L280280 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 8307 (2 sites) ===
+  @00622260 L282197 sizeexpr=v40 - (_BYTE *)&v39, &v39  fieldsTotal=8488
+      +0    int          v39
+      +4    _BYTE[8188]  v40
+      +8192 int          v41
+      +8196 int          v42
+      +8200 int          v43
+      +8204 _DWORD*      v44
+      +8208 char[260]    Buffer
+      +8472 int          v46
+      +8476 int          v47
+      +8480 int          v48
+      +8484 int          v49
+      +8488 _DWORD*      v50
+  @0078EA10 L439132 sizeexpr=(char *)&v7 - (char *)&v6, &v6  fieldsTotal=4
+      +0    int          v6
+
+=== OP 8310 (1 sites) ===
+  @00623CA0 L282752 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 8314 (1 sites) ===
+  @00618C30 L278877 sizeexpr=v81 - (_BYTE *)&v80, &v80  fieldsTotal=57736
+      +0    int          v80
+      +4    _BYTE[8192]  v81
+      +8196 int          v82
+      +8200 int          v83
+      +8204 int          v84
+      +8212 _DWORD*      v86
+      +8216 _DWORD*      v87
+      +8223 char         v88
+      +8228 int          v90
+      +8232 char*        v91
+      +8236 char[16]     Destination
+      +8252 int          v93
+      +8256 _BYTE[8196]  v94
+      +16452 int          v95
+      +16456 int          v96
+      +16467 char         v98
+      +16472 _DWORD*      v100
+      +16476 _DWORD*      v101
+      +16484 int          v102
+      +16488 _DWORD[6]    v103
+      +16512 int          v104
+      +24680 int          v105
+      +24684 int          v106
+      +24688 int          v107
+      +24692 int          v108
+      +24699 char         v109
+      +24700 int          v110
+      +24704 int          v111
+      +24708 int          v112
+      +24712 int          v113
+      +24716 int          v114
+      +24744 int          v117
+      +24760 int          v119
+      +24764 int          v120
+      +24768 int          v121
+      +24772 int          v122
+      +24776 int          v123
+      +24780 int          v124
+      +24784 _WORD[59]    v125
+      +24902 _BYTE[8078]  v126
+      +32980 int          v127
+      +32984 int          v128
+      +32988 int          v129
+      +32992 int          v130
+      +32996 int          v131
+      +33000 int          v132
+      +33016 int          v134
+      +33020 int          v135
+      +33027 char         v136
+      +33028 int          v137
+      +33032 int          v138
+      +33048 _DWORD*      v140
+      +33052 int          v141
+      +33059 char         v142
+      +33064 int          v144
+      +33068 _BYTE[41]    v145
+      +33112 int          v146
+      +33124 _DWORD*      v148
+      +33128 _DWORD*      v149
+      +33132 int          v150
+      +33144 int          v153
+      +33152 int          v154
+      +33156 int          v155
+      +33160 int          v156
+      +33164 int          v157
+      +33168 _DWORD[6]    v158
+      +33192 int          v159
+      +41364 int          v160
+      +41368 int          v161
+      +41372 int          v162
+      +41384 _DWORD*      v165
+      +41388 _BYTE[8188]  v166
+      +49580 int          v168
+      +49584 _DWORD*      v169
+      +49588 _BYTE[8192]  v170
+      +57780 _DWORD*      v171
+      +57788 int          v173
+      +57792 _DWORD*      v174
+      +57796 _BYTE[8188]  v175
+      +65984 _DWORD*      v176
+      +65992 int          v178
+      +65996 __int16      v179
+      +66000 _WORD[3]     v180
+      +66006 _BYTE[8186]  v181
+      +74196 _DWORD*      v182
+      +74200 int          v183
+      +74204 int          v184
+      +74208 int          v185
+      +74224 int          v187
+
+=== OP 8317 (1 sites) ===
+  @0061B150 L279040 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8353 (1 sites) ===
+  @00625FE0 L283708 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8360 (1 sites) ===
+  @008A9FA0 L563813 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=12
+      +0    int          v6
+      +8184 int          v7
+      +8192 int          v9
+
+=== OP 8361 (1 sites) ===
+  @008AA4A0 L563962 sizeexpr=(char *)&v9 - (char *)v8, v8  fieldsTotal=16
+      +0    int          v9
+      +8184 int          v10
+      +8192 int          v12
+      +8196 int          v13
+
+=== OP 8366 (1 sites) ===
+  @008AB390 L564302 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8192 int          v6
+      +8196 int          v7
+
+=== OP 8369 (1 sites) ===
+  @008AB0C0 L564240 sizeexpr=v7 - (_BYTE *)v6, v6  fieldsTotal=0
+
+=== OP 8371 (2 sites) ===
+  @005E1180 L250710 sizeexpr=0, v1  fieldsTotal=0
+  @005E7720 L254576 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8374 (1 sites) ===
+  @008AC390 L564732 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8376 (1 sites) ===
+  @008A0F10 L559605 sizeexpr=&v4 - (char *)v3, v3  fieldsTotal=9
+      +0    char         v4
+      +8181 int          v5
+      +8185 int          v6
+
+=== OP 8379 (1 sites) ===
+  @00600210 L266889 sizeexpr=&v5 - (char *)v4, v4  fieldsTotal=9
+      +0    char         v5
+      +8177 int          v6
+      +8181 int          v7
+
+=== OP 8380 (1 sites) ===
+  @005F9870 L263557 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8384 (1 sites) ===
+  @008ABA70 L564457 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 8386 (1 sites) ===
+  @008A15F0 L559792 sizeexpr=v5 - v4, v4  fieldsTotal=0
+
+=== OP 8391 (1 sites) ===
+  @008ABF60 L564618 sizeexpr=v7 - v6, v6  fieldsTotal=0
+
+=== OP 8393 (1 sites) ===
+  @008A1750 L559820 sizeexpr=0, v5  fieldsTotal=0
+
+=== OP 8396 (1 sites) ===
+  @008AC1C0 L564681 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=16
+      +0    int          v4
+      +8188 int          v5
+      +8192 int          v6
+      +8196 int          Src
+
+=== OP 8402 (1 sites) ===
+  @008A1C70 L559981 sizeexpr=v7 - v6, v6  fieldsTotal=0
+
+=== OP 8406 (1 sites) ===
+  @008AE4B0 L565738 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8409 (1 sites) ===
+  @008AE1A0 L565652 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8411 (1 sites) ===
+  @008AD8F0 L565384 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8412 (2 sites) ===
+  @006F6B20 L373499 sizeexpr=0, v1  fieldsTotal=0
+  @00A8AAA0 L787899 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8415 (1 sites) ===
+  @0089CC50 L557709 sizeexpr=0, v2  fieldsTotal=0
+
+=== OP 8423 (1 sites) ===
+  @008B4850 L568809 sizeexpr=(char *)&v7 - (char *)v6, v6  fieldsTotal=16
+      +0    int          v7
+      +8184 int          v8
+      +8188 int          v9
+      +8192 int          v10
+
+=== OP 8425 (1 sites) ===
+  @008B49C0 L568827 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8436 (1 sites) ===
+  @00901540 L603343 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 8438 (4 sites) ===
+  @007DEE10 L474371 sizeexpr=&v5 - v4, v4  fieldsTotal=13
+      +0    char         v5
+      +8169 int          v6
+      +8173 int          v7
+      +8177 int          v8
+  @007E0600 L475160 sizeexpr=&v5 - v4, v4  fieldsTotal=13
+      +0    char         v5
+      +8169 int          v6
+      +8173 int          v7
+      +8177 int          v8
+  @007E2270 L475992 sizeexpr=&v5 - v4, v4  fieldsTotal=13
+      +0    char         v5
+      +8169 int          v6
+      +8173 int          v7
+      +8177 int          v8
+  @007E4800 L477085 sizeexpr=&v5 - v4, v4  fieldsTotal=13
+      +0    char         v5
+      +8169 int          v6
+      +8173 int          v7
+      +8177 int          v8
+
+=== OP 8502 (1 sites) ===
+  @00899200 L556029 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8504 (1 sites) ===
+  @00623EE0 L282790 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8506 (1 sites) ===
+  @00899130 L556011 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 8508 (1 sites) ===
+  @00898FA0 L555992 sizeexpr=v11 - v7, v7  fieldsTotal=0
+
+=== OP 8600 (2 sites) ===
+  @00811AB0 L496133 sizeexpr=0, v1  fieldsTotal=0
+  @00AAE4A0 L803454 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 8616 (3 sites) ===
+  @008B50F0 L569390 sizeexpr=0, v64  fieldsTotal=0
+  @008C6780 L577425 sizeexpr=0, v45  fieldsTotal=0
+  @00A9BC00 L795485 sizeexpr=0, v34  fieldsTotal=0
+
+=== OP 8617 (3 sites) ===
+  @008B50F0 L569403 sizeexpr=0, v59  fieldsTotal=0
+  @008C6780 L577438 sizeexpr=0, v40  fieldsTotal=0
+  @00A9BC00 L795498 sizeexpr=0, v29  fieldsTotal=0
+
+=== OP 8618 (1 sites) ===
+  @00715560 L387523 sizeexpr=0, v2  fieldsTotal=0
+
+=== OP 8700 (2 sites) ===
+  @00811D50 L496220 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=2
+      +0    __int16      v2
+  @00AAE3D0 L803433 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=2
+      +0    __int16      v2
+
+=== OP 8702 (2 sites) ===
+  @00823C60 L504336 sizeexpr=0, v134  fieldsTotal=0
+  @00A80D40 L783613 sizeexpr=0, v163  fieldsTotal=0
+
+=== OP 8710 (2 sites) ===
+  @0082D530 L508153 sizeexpr=v11 - &v10, &v10  fieldsTotal=21
+      +0    char         v10
+      +1    _BYTE[3]     v11
+      +8196 int          v12
+      +8200 int          v13
+      +8204 int          v14
+      +8211 char         Src
+      +8212 int          v16
+  @00A95760 L792647 sizeexpr=v11 - &v10, &v10  fieldsTotal=21
+      +0    char         v10
+      +1    _BYTE[3]     v11
+      +8196 int          v12
+      +8200 int          v13
+      +8204 int          v14
+      +8211 char         Src
+      +8212 int          v16
+
+=== OP 8716 (1 sites) ===
+  @00668030 L313044 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=2
+      +0    __int16      v2
+
+=== OP 8724 (1 sites) ===
+  @005EE370 L258045 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 8726 (1 sites) ===
+  @005EE620 L258122 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+
+=== OP 8740 (1 sites) ===
+  @00623310 L282555 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 8750 (1 sites) ===
+  @00811BF0 L496192 sizeexpr=v4 - &v3, &v3  fieldsTotal=13
+      +0    bool         v3
+      +1    _BYTE[3]     v4
+      +8196 int          v5
+      +8200 int          v6
+      +8207 bool         Src
+
+=== OP 8800 (2 sites) ===
+  @006F2A40 L371639 sizeexpr=v3 - &v2, &v2  fieldsTotal=12
+      +0    char         v2
+      +1    _BYTE[3]     v3
+      +8200 int          v4
+      +8204 int          v5
+  @0092D500 L625162 sizeexpr=v14 - &v13, &v13  fieldsTotal=60
+      +0    char         v13
+      +1    _BYTE[3]     v14
+      +8196 int          v15
+      +8200 int          v16
+      +8204 int*         v17
+      +8208 int          v18
+      +8212 int*         v19
+      +8216 char[16]     Buffer
+      +8236 int          i
+      +8240 int*         v22
+      +8244 int*         v23
+      +8248 _DWORD*      v24
+      +8252 _DWORD*      v25
+
+=== OP 8802 (5 sites) ===
+  @00942570 L635650 sizeexpr=0, v119  fieldsTotal=0
+  @00942570 L635661 sizeexpr=0, v114  fieldsTotal=0
+  @00942570 L635702 sizeexpr=0, v101  fieldsTotal=0
+  @00994950 L673592 sizeexpr=0, v67  fieldsTotal=0
+  @0099E700 L676051 sizeexpr=0, v22  fieldsTotal=0
+
+=== OP 8804 (1 sites) ===
+  @00602B50 L268275 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=12
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+
+=== OP 9100 (2 sites) ===
+  @00A69440 L772262 sizeexpr=0, v1  fieldsTotal=0
+  @00A71E80 L776497 sizeexpr=0, v5  fieldsTotal=0
+
+=== OP 9102 (1 sites) ===
+  @00A694F0 L772280 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9110 (1 sites) ===
+  @00A6B630 L773297 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 9130 (1 sites) ===
+  @00A6CEE0 L774092 sizeexpr=v35 - (_BYTE *)v31, v31  fieldsTotal=0
+
+=== OP 9134 (1 sites) ===
+  @00A6D5F0 L774189 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 9140 (1 sites) ===
+  @00A6E610 L774747 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=24
+      +0    int          v6
+      +8180 int          v7
+      +8184 int          v8
+      +8188 int          v9
+      +8192 int          Src
+      +8196 int          v11
+
+=== OP 9146 (1 sites) ===
+  @00A6E860 L774802 sizeexpr=(char *)&v6 - (char *)&v5, &v5  fieldsTotal=4
+      +0    int          v5
+
+=== OP 9156 (1 sites) ===
+  @00A690C0 L772197 sizeexpr=&v4[v8 + 1] - v3, v3  fieldsTotal=9209
+      +0    _BYTE[8173]  v4
+      +8173 int          v5
+      +8177 int          v6
+      +8181 char[1024]   Destination
+      +9209 int          v8
+
+=== OP 9160 (1 sites) ===
+  @00A71480 L776159 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 9170 (1 sites) ===
+  @00AAD870 L803176 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9176 (1 sites) ===
+  @00AAD7C0 L803158 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9180 (1 sites) ===
+  @00A7B7F0 L781261 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9184 (1 sites) ===
+  @00600E80 L267258 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8192 int          v6
+      +8196 int          v7
+
+=== OP 9190 (1 sites) ===
+  @00A722D0 L776572 sizeexpr=(char *)&v4 - (char *)&v3, &v3  fieldsTotal=4
+      +0    int          v3
+
+=== OP 9194 (1 sites) ===
+  @00AAD040 L802901 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 9198 (1 sites) ===
+  @00A999D0 L794466 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 9200 (1 sites) ===
+  @00AAD6A0 L803132 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 9210 (1 sites) ===
+  @006EAD60 L368971 sizeexpr=0, v24  fieldsTotal=0
+
+=== OP 9220 (1 sites) ===
+  @00A69BF0 L772552 sizeexpr=(char *)&v12 - (char *)v11, v11  fieldsTotal=24
+      +0    int          v12
+      +8180 int          v13
+      +8184 int          v14
+      +8188 float        v15
+      +8192 float        v16
+      +8196 float        v17
+
+=== OP 9226 (1 sites) ===
+  @00A8A510 L787745 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9232 (3 sites) ===
+  @00913250 L612020 sizeexpr=0, v8  fieldsTotal=0
+  @00AE5940 L832167 sizeexpr=0, v1  fieldsTotal=0
+  @00AE59F0 L832207 sizeexpr=0, v19  fieldsTotal=0
+
+=== OP 9234 (1 sites) ===
+  @00AE5870 L832149 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 9236 (1 sites) ===
+  @00AE57C0 L832129 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9238 (1 sites) ===
+  @00AE5710 L832111 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9257 (1 sites) ===
+  @00A5E4E0 L766717 sizeexpr=0, v25  fieldsTotal=0
+
+=== OP 9270 (1 sites) ===
+  @00A634E0 L768863 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 9300 (1 sites) ===
+  @005FCAE0 L265294 sizeexpr=&v2 - v1, v1  fieldsTotal=29
+      +0    char         v2
+      +8177 int          v3
+      +8181 int          v4
+      +8213 char[16]     Buffer
+      +8241 int          v7
+
+=== OP 9302 (1 sites) ===
+  @005FD010 L265495 sizeexpr=(_BYTE *)v16 - v22, v22  fieldsTotal=0
+
+=== OP 9319 (1 sites) ===
+  @00ADE6E0 L828612 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=20
+      +0    int          v4
+      +8192 int          v5
+      +8196 int          v6
+      +8200 int          v7
+      +8204 int          Src
+
+=== OP 9320 (1 sites) ===
+  @00A6D880 L774261 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9323 (1 sites) ===
+  @00A6DA70 L774324 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 9340 (1 sites) ===
+  @00A6D360 L774126 sizeexpr=(char *)&v8 - (char *)v7, v7  fieldsTotal=16
+      +0    int          v8
+      +8188 int          v9
+      +8192 int          v10
+      +8196 float        v11
+
+=== OP 9362 (1 sites) ===
+  @00AB20C0 L805291 sizeexpr=0, v3  fieldsTotal=0
+
+=== OP 9444 (4 sites) ===
+  @00603290 L268552 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+  @00725D50 L394225 sizeexpr=(char *)&v18 - (char *)&v17, &v17  fieldsTotal=4
+      +0    int          v17
+  @007856A0 L436004 sizeexpr=v89 - (_BYTE *)&v88, &v88  fieldsTotal=117302
+      +0    int          v88
+      +4    _BYTE[8188]  v89
+      +8192 int          v90
+      +8196 int          v91
+      +8200 _DWORD*      v92
+      +8264 _DWORD[40]   v94
+      +8424 char[8]      v95
+      +8432 char[1028]   Str
+      +9520 _DWORD[40]   VersionInformation
+      +9680 char[8]      v99
+      +9688 char[1028]   Buffer
+      +10720 int          v102
+      +18920 int          v104
+      +18924 _BYTE[8192]  v105
+      +27120 int          v107
+      +27124 _DWORD[2049] v108
+      +35320 int          v109
+      +35328 int          v111
+      +35332 _BYTE[8192]  v112
+      +43528 int          v114
+      +43532 _DWORD[2049] v115
+      +51728 int          v116
+      +51736 int          v118
+      +59936 int          v120
+      +68136 int          v122
+      +76336 int          v124
+      +84543 char         v126
+      +84544 char         v127
+      +84545 _BYTE[8195]  v128
+      +92740 int          v129
+      +92744 _BYTE*       v130
+      +92748 int          v131
+      +92752 _BYTE[8196]  v132
+      +100952 int          v134
+      +100956 _BYTE[8188]  v135
+      +109144 int          v136
+      +109148 int          j
+      +109152 int          i
+      +109160 bool         v140
+      +109161 _BYTE[3]     v141
+      +117352 int          v142
+      +117360 char         v144
+      +117361 _BYTE[8195]  v145
+      +125560 char         v147
+      +125561 _BYTE[8195]  v148
+      +133760 char         v150
+      +133761 _BYTE[8195]  v151
+      +141960 char         v153
+      +141961 _BYTE[8198]  v154
+      +150159 char         v155
+      +150160 int          v156
+      +150164 int          v157
+      +150168 int          v158
+      +150176 _BYTE[29]    v160
+      +150205 _BYTE[3]     v161
+      +158368 int          v162
+      +158372 _DWORD*      v163
+      +158376 int          v164
+      +158380 _DWORD*      v165
+      +158384 int          v166
+      +158388 _DWORD*      v167
+      +158396 int          v169
+      +158400 int          v170
+      +158404 _BYTE[8192]  v171
+      +166596 int          v172
+      +166600 int          v173
+      +166604 _BYTE*       v174
+      +166608 _BYTE[8192]  v175
+      +174804 int          v176
+      +174811 bool         Src
+      +174812 _DWORD*      v178
+  @00AB21A0 L805319 sizeexpr=0, v5  fieldsTotal=0
+
+=== OP 10010 (2 sites) ===
+  @006AD7E0 L342928 sizeexpr=0, v6  fieldsTotal=0
+  @007C4670 L462450 sizeexpr=v12 - v11, v11  fieldsTotal=0
+
+=== OP 10012 (1 sites) ===
+  @007C2B00 L461691 sizeexpr=v38 - v37, v37  fieldsTotal=0
+
+=== OP 10014 (1 sites) ===
+  @007C4670 L462401 sizeexpr=v30 - v29, v29  fieldsTotal=0
+
+=== OP 10021 (1 sites) ===
+  @005F6290 L262001 sizeexpr=&v18[Src + 1] - (_BYTE *)&v17, &v17  fieldsTotal=8728
+      +0    _BYTE[8192]  v18
+      +8192 int          v19
+      +8196 int          v20
+      +8204 char[512]    Destination
+      +8724 int          v24
+      +8728 int          v25
+      +8732 int          v26
+      +8756 int          v28
+
+=== OP 12001 (2 sites) ===
+  @00A95C90 L794056 sizeexpr=v222 - (_BYTE *)&v221, &v221  fieldsTotal=66526
+      +0    int          v221
+      +4    _BYTE[8192]  v222
+      +8196 int[2]       v223
+      +8204 int          v224
+      +8208 int          v225
+      +8216 int          v227
+      +8220 _DWORD[2049] v228
+      +16416 _DWORD*      v229
+      +16420 _DWORD*      v230
+      +16424 int          v231
+      +16432 int          v232
+      +16436 _DWORD[2049] v233
+      +24632 _DWORD*      v234
+      +24636 _DWORD*      v235
+      +24640 int          v236
+      +24648 int          v237
+      +24652 _DWORD[2049] v238
+      +32848 _DWORD*      v239
+      +32852 _DWORD*      v240
+      +32856 int          v241
+      +32864 int          v242
+      +32868 _DWORD[2049] v243
+      +41064 _DWORD*      v244
+      +41068 _DWORD*      v245
+      +41072 int          v246
+      +41080 int          v247
+      +41084 _DWORD[2049] v248
+      +49280 _DWORD*      v249
+      +49284 _DWORD*      v250
+      +49292 int          v252
+      +49296 _BYTE[17]    v253
+      +49313 _BYTE[8175]  v254
+      +57488 int          v255
+      +57492 int          v256
+      +57496 int          v257
+      +57500 int          v258
+      +57504 char[20]     v259
+      +57524 int          v260
+      +57528 int          v261
+      +57536 int          Src
+      +57540 int          v264
+      +57544 _DWORD[2]    v265
+      +57552 _BYTE[8188]  v266
+      +65740 int          v267
+      +65744 int          v268
+      +65748 int          v269
+      +65752 char[52]     Destination
+      +65804 int          v271
+      +65812 char*        Source
+      +65816 int          v274
+      +65836 int          v277
+      +65840 int          NumExternalThreads
+      +65844 int          v279
+      +65848 char         Str
+      +65849 int          v281
+      +65853 int          v282
+      +65857 int          v283
+      +65861 int          v284
+      +65865 int          v285
+      +65869 int          v286
+      +65873 int          v287
+      +65877 int          v288
+      +65881 int          v289
+      +65885 int          v290
+      +65896 int          v292
+      +65900 char[4]      v293
+      +65904 int          v294
+      +65908 int          v295
+      +65912 char[64]     v296
+      +65976 char         v297
+      +65977 int          v298
+      +65981 int          v299
+      +65985 int          v300
+      +65989 __int16      v301
+      +65991 char         v302
+      +65992 _DWORD*      v303
+      +65996 _DWORD*      v304
+      +66000 int          v305
+      +66004 _DWORD*      v306
+      +66008 int          v307
+      +66012 _DWORD*      v308
+      +66016 _DWORD*      v309
+      +66020 _DWORD*      v310
+      +66024 int          v311
+      +66028 _DWORD*      v312
+      +66032 char         v313
+      +66033 int          v314
+      +66037 int          v315
+      +66041 int          v316
+      +66045 int          v317
+      +66049 int          v318
+      +66053 int          v319
+      +66057 int          v320
+      +66061 __int16      v321
+      +66063 char         v322
+      +66064 int          v323
+      +66068 int          v324
+      +66072 char         v325
+      +66073 int          v326
+      +66077 int          v327
+      +66081 int          v328
+      +66085 int          v329
+      +66089 int          v330
+      +66093 int          v331
+      +66097 int          v332
+      +66101 __int16      v333
+      +66103 char         v334
+      +66104 int          v335
+      +66108 char         v336
+      +66112 char[128]    v337
+      +66240 int          v338
+      +66248 _DWORD*      v340
+      +66252 _DWORD*      v341
+      +66256 char[128]    v342
+      +66384 char[132]    v343
+      +66516 int          v344
+      +66524 int*         v346
+      +66528 int*         v347
+      +66532 int          v348
+      +66536 int          v349
+      +66540 int          v350
+      +66544 float        v351
+      +66548 float        v352
+      +66552 float        v353
+      +66556 float*       v354
+      +66560 float        v355
+      +66564 int          Value
+      +66568 char[12]     Buffer
+      +66596 _DWORD*      v359
+      +66616 _DWORD*      v361
+      +66688 int          v364
+  @00A95C90 L794080 sizeexpr=v213 - (_BYTE *)&v212, &v212  fieldsTotal=74746
+      +0    int          v212
+      +4    _BYTE[8192]  v213
+      +8196 int[2]       v214
+      +8204 int          v215
+      +8212 int          v217
+      +8216 int          v218
+      +16428 int          v220
+      +16432 int          v221
+      +16436 _BYTE[8192]  v222
+      +24628 int[2]       v223
+      +24636 int          v224
+      +24640 int          v225
+      +24648 int          v227
+      +24652 _DWORD[2049] v228
+      +32848 _DWORD*      v229
+      +32852 _DWORD*      v230
+      +32856 int          v231
+      +32864 int          v232
+      +32868 _DWORD[2049] v233
+      +41064 _DWORD*      v234
+      +41068 _DWORD*      v235
+      +41072 int          v236
+      +41080 int          v237
+      +41084 _DWORD[2049] v238
+      +49280 _DWORD*      v239
+      +49284 _DWORD*      v240
+      +49288 int          v241
+      +49296 int          v242
+      +49300 _DWORD[2049] v243
+      +57496 _DWORD*      v244
+      +57500 _DWORD*      v245
+      +57504 int          v246
+      +57512 int          v247
+      +57516 _DWORD[2049] v248
+      +65712 _DWORD*      v249
+      +65716 _DWORD*      v250
+      +65724 int          v252
+      +65728 _BYTE[17]    v253
+      +65745 _BYTE[8175]  v254
+      +73920 int          v255
+      +73924 int          v256
+      +73928 int          v257
+      +73932 int          v258
+      +73936 char[20]     v259
+      +73956 int          v260
+      +73960 int          v261
+      +73968 int          Src
+      +73972 int          v264
+      +73976 _DWORD[2]    v265
+      +73984 _BYTE[8188]  v266
+      +82172 int          v267
+      +82176 int          v268
+      +82180 int          v269
+      +82184 char[52]     Destination
+      +82236 int          v271
+      +82244 char*        Source
+      +82248 int          v274
+      +82268 int          v277
+      +82272 int          NumExternalThreads
+      +82276 int          v279
+      +82280 char         Str
+      +82281 int          v281
+      +82285 int          v282
+      +82289 int          v283
+      +82293 int          v284
+      +82297 int          v285
+      +82301 int          v286
+      +82305 int          v287
+      +82309 int          v288
+      +82313 int          v289
+      +82317 int          v290
+      +82328 int          v292
+      +82332 char[4]      v293
+      +82336 int          v294
+      +82340 int          v295
+      +82344 char[64]     v296
+      +82408 char         v297
+      +82409 int          v298
+      +82413 int          v299
+      +82417 int          v300
+      +82421 __int16      v301
+      +82423 char         v302
+      +82424 _DWORD*      v303
+      +82428 _DWORD*      v304
+      +82432 int          v305
+      +82436 _DWORD*      v306
+      +82440 int          v307
+      +82444 _DWORD*      v308
+      +82448 _DWORD*      v309
+      +82452 _DWORD*      v310
+      +82456 int          v311
+      +82460 _DWORD*      v312
+      +82464 char         v313
+      +82465 int          v314
+      +82469 int          v315
+      +82473 int          v316
+      +82477 int          v317
+      +82481 int          v318
+      +82485 int          v319
+      +82489 int          v320
+      +82493 __int16      v321
+      +82495 char         v322
+      +82496 int          v323
+      +82500 int          v324
+      +82504 char         v325
+      +82505 int          v326
+      +82509 int          v327
+      +82513 int          v328
+      +82517 int          v329
+      +82521 int          v330
+      +82525 int          v331
+      +82529 int          v332
+      +82533 __int16      v333
+      +82535 char         v334
+      +82536 int          v335
+      +82540 char         v336
+      +82544 char[128]    v337
+      +82672 int          v338
+      +82680 _DWORD*      v340
+      +82684 _DWORD*      v341
+      +82688 char[128]    v342
+      +82816 char[132]    v343
+      +82948 int          v344
+      +82956 int*         v346
+      +82960 int*         v347
+      +82964 int          v348
+      +82968 int          v349
+      +82972 int          v350
+      +82976 float        v351
+      +82980 float        v352
+      +82984 float        v353
+      +82988 float*       v354
+      +82992 float        v355
+      +82996 int          Value
+      +83000 char[12]     Buffer
+      +83028 _DWORD*      v359
+      +83048 _DWORD*      v361
+      +83120 int          v364
+
+=== OP 15001 (1 sites) ===
+  @00728EC0 L395681 sizeexpr=v12 - v11, v11  fieldsTotal=0
+
+=== OP 15003 (4 sites) ===
+  @00597000 L211500 sizeexpr=v14 - (_BYTE *)&v13, &v13  fieldsTotal=8204
+      +0    int          v13
+      +4    _BYTE[8188]  v14
+      +8196 int          v15
+      +8200 int          Src
+      +8204 int          v17
+  @00784100 L434918 sizeexpr=v15 - (_BYTE *)&v14, &v14  fieldsTotal=16424
+      +0    int          v14
+      +4    _BYTE[8192]  v15
+      +8196 int          v16
+      +8200 int          v17
+      +8204 _DWORD*      v18
+      +8212 int          Src
+      +8216 int          v21
+      +8220 _BYTE[8192]  v22
+      +16416 float*       v23
+      +16420 float        v24
+      +16424 float*       v25
+      +16428 float        v26
+  @00784100 L434945 sizeexpr=(char *)&v7 - (char *)&v6, &v6  fieldsTotal=4
+      +0    int          v6
+  @007856A0 L435607 sizeexpr=v171 - (_BYTE *)&v170, &v170  fieldsTotal=16409
+      +0    int          v170
+      +4    _BYTE[8192]  v171
+      +8196 int          v172
+      +8200 int          v173
+      +8204 _BYTE*       v174
+      +8208 _BYTE[8192]  v175
+      +16404 int          v176
+      +16411 bool         Src
+      +16412 _DWORD*      v178
+
+=== OP 15004 (1 sites) ===
+  @005F4750 L261190 sizeexpr=0, v0  fieldsTotal=0
+
+=== OP 15007 (1 sites) ===
+  @00A6F920 L775376 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=18
+      +0    __int16      v6
+      +8190 int          v7
+      +8194 int          v8
+      +8198 int          v9
+      +8202 __int8*      v10
+
+=== OP 15009 (1 sites) ===
+  @005F4A70 L261280 sizeexpr=(char *)&v3 - (char *)v2, v2  fieldsTotal=10
+      +0    __int16      v3
+      +8194 int          v4
+      +8198 int          v5
+
+=== OP 15011 (1 sites) ===
+  @00A6FEF0 L775532 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=18
+      +0    __int16      v6
+      +8190 int          v7
+      +8194 int          v8
+      +8198 int          v9
+      +8202 __int8*      v10
+
+=== OP 15013 (1 sites) ===
+  @00A6F310 L775163 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+
+=== OP 15015 (2 sites) ===
+  @005F4B70 L261311 sizeexpr=(char *)&v3 - (char *)&v2, &v2  fieldsTotal=4
+      +0    int          v2
+  @00A6ECA0 L774972 sizeexpr=(char *)&v5 - (char *)&v4, &v4  fieldsTotal=4
+      +0    int          v4
+
+=== OP 15017 (1 sites) ===
+  @00A700C0 L775565 sizeexpr=(char *)&v4 - (char *)v3, v3  fieldsTotal=10
+      +0    __int16      v4
+      +8194 int          v5
+      +8198 int          v6
+
+=== OP 15301 (1 sites) ===
+  @00812190 L496318 sizeexpr=0, v1  fieldsTotal=0
+
+=== OP 15401 (1 sites) ===
+  @006316D0 L289744 sizeexpr=v5 - v4, v4  fieldsTotal=0
+
+=== OP 20000 (1 sites) ===
+  @005E77E0 L254659 sizeexpr=0, v12  fieldsTotal=0
+
+=== OP 20002 (1 sites) ===
+  @0072C230 L396993 sizeexpr=v13 - v12, v12  fieldsTotal=0
+
+=== OP 32101 (4 sites) ===
+  @00722AF0 L392720 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+  @0083D060 L514731 sizeexpr=v29 - (_BYTE *)v28, v28  fieldsTotal=0
+  @00A29BD0 L744179 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8184 int          v6
+      +8188 int          v7
+  @00AA5670 L799672 sizeexpr=v33 - (_BYTE *)v32, v32  fieldsTotal=0
+
+=== OP 32103 (3 sites) ===
+  @0083D320 L514794 sizeexpr=v17 - (_BYTE *)&v15, &v15  fieldsTotal=26
+      +0    int          v15
+      +4    char         v16
+      +5    _BYTE[3]     v17
+      +8192 int          v18
+      +8196 int          v19
+      +8200 __int16      v20
+      +8204 int          v21
+      +8240 int          v24
+  @00AA5970 L799735 sizeexpr=v17 - (_BYTE *)&v15, &v15  fieldsTotal=26
+      +0    int          v15
+      +4    char         v16
+      +5    _BYTE[3]     v17
+      +8192 int          v18
+      +8196 int          v19
+      +8200 __int16      v20
+      +8204 int          v21
+      +8240 int          v24
+  @00AEF220 L836330 sizeexpr=v27 - (_BYTE *)&v19, &v19  fieldsTotal=8176
+      +0    int          v19
+      +4    char         v20
+      +21   __int16      v22
+      +39   __int16      v24
+      +41   int          v25
+      +45   _DWORD[2]    v26
+      +53   _BYTE[8139]  v27
+      +8192 int          v28
+      +8256 int          v31
+      +8260 int          v32
+      +8272 int          v33
+
+=== OP 32107 (3 sites) ===
+  @0083D520 L514897 sizeexpr=v17 - (_BYTE *)&v16, &v16  fieldsTotal=8260
+      +0    int          v16
+      +4    _BYTE[8188]  v17
+      +8192 int          v18
+      +8196 int          v19
+      +8272 __int16      v23
+      +8304 __int16      v25
+      +8368 __int16      v26
+      +8372 int*         v27
+      +8376 char[16]     Str
+      +8392 __int16      v29
+      +8416 int          i
+      +8420 _DWORD[4]    v32
+      +8436 int          v33
+      +8440 int          v34
+      +8456 int          v36
+  @00AA5B70 L799838 sizeexpr=v17 - (_BYTE *)&v16, &v16  fieldsTotal=8260
+      +0    int          v16
+      +4    _BYTE[8188]  v17
+      +8192 int          v18
+      +8196 int          v19
+      +8272 __int16      v23
+      +8304 __int16      v25
+      +8368 __int16      v26
+      +8372 int*         v27
+      +8376 char[16]     Str
+      +8392 __int16      v29
+      +8416 int          i
+      +8420 _DWORD[4]    v32
+      +8436 int          v33
+      +8440 int          v34
+      +8456 int          v36
+  @00AEF630 L836411 sizeexpr=(_BYTE *)v10 - (_BYTE *)v14, v14  fieldsTotal=0
+
+=== OP 32109 (3 sites) ===
+  @0083DB10 L514985 sizeexpr=(char *)&v6 - (char *)&v5, &v5  fieldsTotal=4
+      +0    int          v5
+  @00AA5F20 L799876 sizeexpr=(char *)&v6 - (char *)&v5, &v5  fieldsTotal=4
+      +0    int          v5
+  @00AEFA40 L836467 sizeexpr=(_BYTE *)v6 - (_BYTE *)v10, v10  fieldsTotal=0
+
+=== OP 32113 (3 sites) ===
+  @0083E120 L515349 sizeexpr=(char *)&v28 - (char *)v27, v27  fieldsTotal=81
+      +0    __int16      v28
+      +8186 int          v29
+      +8190 __int16      v30
+      +8194 int          v31
+      +8198 _DWORD*      v32
+      +8202 int[11]      v33
+      +8246 int          v34
+      +8253 char         v35
+      +8254 __int16      v36
+      +8258 int          v37
+      +8262 __int16      v38
+      +8266 _DWORD*      v39
+      +8302 int          v42
+  @00AA61B0 L800081 sizeexpr=(char *)&v26 - (char *)v25, v25  fieldsTotal=84
+      +0    __int16      v26
+      +8186 int          v27
+      +8190 __int16      v28
+      +8194 int          v29
+      +8198 _DWORD*      v30
+      +8202 int[11]      v31
+      +8246 int          v32
+      +8250 __int16      v33
+      +8254 int          v34
+      +8258 __int16      v35
+      +8262 int          v36
+      +8266 _DWORD*      v37
+      +8302 int          v40
+  @00AEFD10 L836496 sizeexpr=(char *)&v6 - (char *)v5, v5  fieldsTotal=18
+      +0    __int16      v6
+      +8186 int          v7
+      +8190 int          v8
+      +8194 _DWORD*      v9
+      +8206 int          v10
+
+=== OP 32115 (3 sites) ===
+  @0083E6C0 L515417 sizeexpr=(char *)&v16 - (char *)v15, v15  fieldsTotal=26
+      +0    int          v16
+      +8188 int          v17
+      +8192 int          v18
+      +8196 int          v19
+      +8200 __int16      v20
+      +8204 int          v21
+      +8240 int          v24
+  @00AA6690 L800148 sizeexpr=(char *)&v16 - (char *)v15, v15  fieldsTotal=26
+      +0    int          v16
+      +8188 int          v17
+      +8192 int          v18
+      +8196 int          v19
+      +8200 __int16      v20
+      +8204 int          v21
+      +8240 int          v24
+  @00AEFE90 L836523 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=20
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+      +8196 _DWORD*      v8
+      +8208 int          v9
+
+=== OP 32117 (1 sites) ===
+  @00A2B040 L744702 sizeexpr=(char *)&v5 - (char *)v4, v4  fieldsTotal=12
+      +0    int          v5
+      +8188 int          v6
+      +8192 int          v7
+
+=== OP 40001 (11 sites) ===
+  @00AE7560 L833100 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+  @00AE7680 L833125 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+  @00AE77A0 L833150 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+  @00AE78C0 L833175 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+  @00AE79E0 L833200 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+  @00AE7B00 L833225 sizeexpr=(char *)v2 - (char *)v1, v1  fieldsTotal=0
+  @00AE7C20 L833250 sizeexpr=(char *)v2 - (char *)v1, v1  fieldsTotal=0
+  @00AE7D40 L833275 sizeexpr=(char *)v2 - (char *)v1, v1  fieldsTotal=0
+  @00AE7E60 L833300 sizeexpr=(char *)v2 - (char *)v1, v1  fieldsTotal=0
+  @00AE7F80 L833325 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+  @00AE80A0 L833350 sizeexpr=(char *)v3 - (char *)v2, v2  fieldsTotal=0
+
+=== OP 40002 (2 sites) ===
+  @00702D30 L381034 sizeexpr=v464 - v463, v463  fieldsTotal=0
+  @00825E40 L506226 sizeexpr=v390 - v389, v389  fieldsTotal=0

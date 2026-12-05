@@ -1,0 +1,94 @@
+{
+"6702": {
+"handler": "sub_A481F0",
+"strings": [
+"State Wrong: %d",
+"Time Wrong: %d",
+"Home: %d , Away: %d!!",
+"Ready LoseBall"
+]
+},
+"6703": {
+"handler": "sub_A47FA0",
+"strings": [
+"Goal Blocked..!!",
+"Goal Reqest..!!"
+]
+},
+"6705": {
+"handler": "sub_A48180",
+"strings": [
+"Game didn't started yet."
+]
+},
+"1101": {
+"handler": "sub_A30320",
+"strings": [
+"LogicLayer_Game.cpp",
+"CLogicLayer_Game::ProcessPacket_UserLogin"
+]
+},
+"1102": {
+"handler": "sub_A30B50",
+"strings": [
+"CLogicLayer_Game::ProcessPacket_UserLogout"
+]
+},
+"1103": {
+"handler": "sub_A30BF0",
+"strings": [
+"LogicLayer_Game.cpp",
+"CLogicLayer_Game::ProcessPacket_UserRequest"
+]
+},
+"5011": {
+"handler": "sub_A38620",
+"strings": [
+"call_relax"
+]
+},
+"6602": {
+"handler": "void",
+"strings": [
+"call_event_xmas",
+"call_start"
+]
+},
+"6606": {
+"handler": "void",
+"strings": [
+"call_violation"
+]
+},
+"6614": {
+"handler": "void",
+"strings": [
+"call_violation_8sec"
+]
+},
+"6615": {
+"handler": "void",
+"strings": [
+"call_violation_5sec"
+]
+},
+"6618": {
+"handler": "sub_A36E80",
+"strings": [
+"call_violation_backcourt"
+]
+},
+"6630": {
+"handler": "sub_A36F70",
+"strings": [
+"call_violation_3sec"
+]
+},
+"6661": {
+"handler": "sub_A29E20",
+"strings": [
+"T_MSG_GIVEUP_01",
+"T_MSG_GIVEUP_02"
+]
+}
+}

@@ -1,0 +1,642 @@
+[
+{
+"case": 0,
+"base": 6501,
+"op": 6501,
+"handler": "sub_A25200",
+"str": null,
+"line": 742676
+},
+{
+"case": 99,
+"base": 6501,
+"op": 6600,
+"handler": null,
+"str": null,
+"line": 742681
+},
+{
+"case": 100,
+"base": 6501,
+"op": 6601,
+"handler": null,
+"str": null,
+"line": 742684
+},
+{
+"case": 101,
+"base": 6501,
+"op": 6602,
+"handler": null,
+"str": null,
+"line": 742687
+},
+{
+"case": 102,
+"base": 6501,
+"op": 6603,
+"handler": null,
+"str": null,
+"line": 742690
+},
+{
+"case": 103,
+"base": 6501,
+"op": 6604,
+"handler": null,
+"str": null,
+"line": 742693
+},
+{
+"case": 104,
+"base": 6501,
+"op": 6605,
+"handler": null,
+"str": null,
+"line": 742696
+},
+{
+"case": 105,
+"base": 6501,
+"op": 6606,
+"handler": null,
+"str": null,
+"line": 742699
+},
+{
+"case": 106,
+"base": 6501,
+"op": 6607,
+"handler": "sub_A371B0",
+"str": null,
+"line": 742702
+},
+{
+"case": 107,
+"base": 6501,
+"op": 6608,
+"handler": "sub_A371B0",
+"str": null,
+"line": 742705
+},
+{
+"case": 108,
+"base": 6501,
+"op": 6609,
+"handler": "sub_A37510",
+"str": null,
+"line": 742708
+},
+{
+"case": 109,
+"base": 6501,
+"op": 6610,
+"handler": "sub_A360C0",
+"str": null,
+"line": 742711
+},
+{
+"case": 110,
+"base": 6501,
+"op": 6611,
+"handler": null,
+"str": null,
+"line": 742714
+},
+{
+"case": 111,
+"base": 6501,
+"op": 6612,
+"handler": null,
+"str": null,
+"line": 742717
+},
+{
+"case": 113,
+"base": 6501,
+"op": 6614,
+"handler": null,
+"str": null,
+"line": 742720
+},
+{
+"case": 114,
+"base": 6501,
+"op": 6615,
+"handler": null,
+"str": null,
+"line": 742723
+},
+{
+"case": 115,
+"base": 6501,
+"op": 6616,
+"handler": null,
+"str": null,
+"line": 742726
+},
+{
+"case": 116,
+"base": 6501,
+"op": 6617,
+"handler": "sub_A36E80",
+"str": null,
+"line": 742729
+},
+{
+"case": 117,
+"base": 6501,
+"op": 6618,
+"handler": "sub_A36E80",
+"str": null,
+"line": 742732
+},
+{
+"case": 118,
+"base": 6501,
+"op": 6619,
+"handler": "sub_A31C90",
+"str": null,
+"line": 742735
+},
+{
+"case": 124,
+"base": 6501,
+"op": 6625,
+"handler": "sub_A364C0",
+"str": null,
+"line": 742738
+},
+{
+"case": 128,
+"base": 6501,
+"op": 6629,
+"handler": "sub_A364C0",
+"str": null,
+"line": 742741
+},
+{
+"case": 129,
+"base": 6501,
+"op": 6630,
+"handler": "sub_A36F70",
+"str": null,
+"line": 742744
+},
+{
+"case": 130,
+"base": 6501,
+"op": 6631,
+"handler": "sub_A37200",
+"str": null,
+"line": 742747
+},
+{
+"case": 139,
+"base": 6501,
+"op": 6640,
+"handler": "sub_A37200",
+"str": null,
+"line": 742750
+},
+{
+"case": 160,
+"base": 6501,
+"op": 6661,
+"handler": "sub_A29E20",
+"str": null,
+"line": 742753
+},
+{
+"case": 205,
+"base": 6501,
+"op": 6706,
+"handler": "sub_C6F260",
+"str": null,
+"line": 742756
+},
+{
+"case": 206,
+"base": 6501,
+"op": 6707,
+"handler": "sub_A31A50",
+"str": null,
+"line": 742759
+},
+{
+"case": 207,
+"base": 6501,
+"op": 6708,
+"handler": "sub_A3A220",
+"str": null,
+"line": 742762
+},
+{
+"case": 6500,
+"base": 6501,
+"op": 13001,
+"handler": "sub_A25270",
+"str": null,
+"line": 742774
+},
+{
+"case": 1305,
+"base": 6501,
+"op": 7806,
+"handler": "sub_A391E0",
+"str": null,
+"line": 742779
+},
+{
+"case": 5011,
+"base": 6501,
+"op": 11512,
+"handler": "sub_A38620",
+"str": null,
+"line": 742782
+},
+{
+"case": 5013,
+"base": 6501,
+"op": 11514,
+"handler": "sub_A38700",
+"str": null,
+"line": 742785
+},
+{
+"case": 0,
+"base": 1001,
+"op": 1001,
+"handler": "sub_A1B370",
+"str": null,
+"line": 742802
+},
+{
+"case": 2,
+"base": 1001,
+"op": 1003,
+"handler": "sub_A245B0",
+"str": null,
+"line": 742830
+},
+{
+"case": 3,
+"base": 1001,
+"op": 1004,
+"handler": "sub_A24A60",
+"str": null,
+"line": 742849
+},
+{
+"case": 6,
+"base": 1001,
+"op": 1007,
+"handler": "sub_A1C150",
+"str": null,
+"line": 742854
+},
+{
+"case": 7,
+"base": 1001,
+"op": 1008,
+"handler": "sub_A1D820",
+"str": null,
+"line": 742872
+},
+{
+"case": 8,
+"base": 1001,
+"op": 1009,
+"handler": "sub_A24DB0",
+"str": null,
+"line": 742889
+},
+{
+"case": 10,
+"base": 1001,
+"op": 1011,
+"handler": "sub_A1E4E0",
+"str": null,
+"line": 742894
+},
+{
+"case": 11,
+"base": 1001,
+"op": 1012,
+"handler": "sub_A20270",
+"str": null,
+"line": 742899
+},
+{
+"case": 12,
+"base": 1001,
+"op": 1013,
+"handler": "sub_A1B970",
+"str": null,
+"line": 742904
+},
+{
+"case": 14,
+"base": 1001,
+"op": 1015,
+"handler": "sub_A25100",
+"str": null,
+"line": 742917
+},
+{
+"case": 15,
+"base": 1001,
+"op": 1016,
+"handler": "sub_A1F000",
+"str": null,
+"line": 742922
+},
+{
+"case": 16,
+"base": 1001,
+"op": 1017,
+"handler": "sub_A1EA60",
+"str": null,
+"line": 742936
+},
+{
+"case": 17,
+"base": 1001,
+"op": 1018,
+"handler": "sub_A1FA00",
+"str": null,
+"line": 742950
+},
+{
+"case": 18,
+"base": 1001,
+"op": 1019,
+"handler": "sub_A1FEE0",
+"str": null,
+"line": 742964
+},
+{
+"case": 19,
+"base": 1001,
+"op": 1020,
+"handler": "sub_A20610",
+"str": null,
+"line": 742969
+},
+{
+"case": 20,
+"base": 1001,
+"op": 1021,
+"handler": "sub_A20AF0",
+"str": null,
+"line": 742976
+},
+{
+"case": 21,
+"base": 1001,
+"op": 1022,
+"handler": "sub_A20EE0",
+"str": null,
+"line": 742991
+},
+{
+"case": 22,
+"base": 1001,
+"op": 1023,
+"handler": "sub_A21270",
+"str": null,
+"line": 742996
+},
+{
+"case": 23,
+"base": 1001,
+"op": 1024,
+"handler": "sub_A215E0",
+"str": null,
+"line": 743001
+},
+{
+"case": 24,
+"base": 1001,
+"op": 1025,
+"handler": "sub_A21CB0",
+"str": null,
+"line": 743006
+},
+{
+"case": 25,
+"base": 1001,
+"op": 1026,
+"handler": "sub_A22300",
+"str": null,
+"line": 743011
+},
+{
+"case": 26,
+"base": 1001,
+"op": 1027,
+"handler": "sub_A22860",
+"str": null,
+"line": 743016
+},
+{
+"case": 27,
+"base": 1001,
+"op": 1028,
+"handler": "sub_A1B640",
+"str": null,
+"line": 743028
+},
+{
+"case": 28,
+"base": 1001,
+"op": 1029,
+"handler": "sub_A1D3A0",
+"str": null,
+"line": 743033
+},
+{
+"case": 29,
+"base": 1001,
+"op": 1030,
+"handler": "sub_A1C4F0",
+"str": null,
+"line": 743038
+},
+{
+"case": 30,
+"base": 1001,
+"op": 1031,
+"handler": "sub_A23BE0",
+"str": null,
+"line": 743043
+},
+{
+"case": 31,
+"base": 1001,
+"op": 1032,
+"handler": "sub_A23EA0",
+"str": null,
+"line": 743057
+},
+{
+"case": 32,
+"base": 1001,
+"op": 1033,
+"handler": "sub_A240E0",
+"str": null,
+"line": 743090
+},
+{
+"case": 33,
+"base": 1001,
+"op": 1034,
+"handler": "sub_A1C7D0",
+"str": null,
+"line": 743164
+},
+{
+"case": 34,
+"base": 1001,
+"op": 1035,
+"handler": "sub_A1AFB0",
+"str": null,
+"line": 743170
+},
+{
+"case": 37,
+"base": 1001,
+"op": 1038,
+"handler": "sub_A1D1A0",
+"str": null,
+"line": 743176
+},
+{
+"case": 38,
+"base": 1001,
+"op": 1039,
+"handler": "sub_A22560",
+"str": null,
+"line": 743181
+},
+{
+"case": 39,
+"base": 1001,
+"op": 1040,
+"handler": "sub_A21950",
+"str": null,
+"line": 743186
+},
+{
+"case": 40,
+"base": 1001,
+"op": 1041,
+"handler": "sub_A1BCA0",
+"str": null,
+"line": 743191
+},
+{
+"case": 41,
+"base": 1001,
+"op": 1042,
+"handler": "sub_A1DD10",
+"str": null,
+"line": 743195
+},
+{
+"case": 42,
+"base": 1001,
+"op": 1043,
+"handler": "sub_A21FA0",
+"str": null,
+"line": 743199
+},
+{
+"case": 43,
+"base": 1001,
+"op": 1044,
+"handler": "sub_A1E0C0",
+"str": null,
+"line": 743204
+},
+{
+"case": 44,
+"base": 1001,
+"op": 1045,
+"handler": "sub_A1DE50",
+"str": null,
+"line": 743210
+},
+{
+"case": 45,
+"base": 1001,
+"op": 1046,
+"handler": "sub_A38F80",
+"str": null,
+"line": 743293
+},
+{
+"case": 46,
+"base": 1001,
+"op": 1047,
+"handler": "sub_A41090",
+"str": null,
+"line": 743296
+},
+{
+"case": 59,
+"base": 1001,
+"op": 1060,
+"handler": "sub_A1D010",
+"str": null,
+"line": 743299
+},
+{
+"case": 100,
+"base": 1001,
+"op": 1101,
+"handler": "sub_A30320",
+"str": null,
+"line": 743312
+},
+{
+"case": 101,
+"base": 1001,
+"op": 1102,
+"handler": "sub_A30B50",
+"str": null,
+"line": 743315
+},
+{
+"case": 102,
+"base": 1001,
+"op": 1103,
+"handler": "sub_A30BF0",
+"str": null,
+"line": 743318
+},
+{
+"case": 230,
+"base": 1001,
+"op": 1231,
+"handler": "sub_A39030",
+"str": null,
+"line": 743321
+},
+{
+"case": 240,
+"base": 1001,
+"op": 1241,
+"handler": "sub_A394C0",
+"str": null,
+"line": 743324
+},
+{
+"case": 241,
+"base": 1001,
+"op": 1242,
+"handler": "sub_A1F390",
+"str": null,
+"line": 743327
+}
+]

@@ -1,0 +1,98 @@
+{
+"6600": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 368))(v33, a3);"
+},
+"6601": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 372))(v33, a3);"
+},
+"6602": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 376))(v33, a3);"
+},
+"6603": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 384))(v33, a3);"
+},
+"6604": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 388))(v33, a3);"
+},
+"6605": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 392))(v33, a3);"
+},
+"6606": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 408))(v33, a3);"
+},
+"6607": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 420))(v33, a3);"
+},
+"6611": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 380))(v33, a3);"
+},
+"6612": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 428))(v33, a3);"
+},
+"6614": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 416))(v33, a3);"
+},
+"6615": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 412))(v33, a3);"
+},
+"6616": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 400))(v33, a3);"
+},
+"6617": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 396))(v33, a3);"
+},
+"6625": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 424))(v33, a3);"
+},
+"6631": {
+"via": "00A25300",
+"handler": "void",
+"note": "virtual/internal",
+"sig": "__thiscall **)(int *, char *))(*v33 + 404))(v33, a3);"
+}
+}
