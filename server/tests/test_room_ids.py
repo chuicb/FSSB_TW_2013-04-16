@@ -62,26 +62,35 @@ def main():
     # ---- the base layer: CInterfaceLayer::sub_5EB290 --------------------
     print()
     print('  base layer (CInterfaceLayer::sub_5EB290):')
-    check('66 ids at the base layer', len(base_ids.ALL) == 66,
+    # The third audit round corrected this whole block.  sub_5EB290 is a
+    # compare tree: only the cmp immediates followed immediately by a je are
+    # cases.  Counting every cmp gave 66; the machine has 22.  Likewise only
+    # three je's reach 0x5EB860 (the block that calls sub_5EB9C0), so three
+    # ids are forwarded, not thirty.  These assertions used to lock in the
+    # wrong numbers.
+    check('22 ids at the base layer', len(base_ids.ALL) == 22,
           str(len(base_ids.ALL)))
-    check('36 handled here / 30 forwarded to interface 76',
-          (len(base_ids.HANDLERS), len(base_ids.FORWARDED)) == (36, 30),
+    check('19 handled here / 3 forwarded to interface 76',
+          (len(base_ids.HANDLERS), len(base_ids.FORWARDED)) == (19, 3),
           '%d/%d' % (len(base_ids.HANDLERS), len(base_ids.FORWARDED)))
-    check('8370 is the interface-76 creation trigger',
-          base_ids.is_forwarded(8370))
-    check('6420 is a vtable arm at THIS layer (VT[44])',
-          base_ids.handler(6420) == 'VT[44]', str(base_ids.handler(6420)))
-    check('6420/6421/6422/6423 map to VT 44/45/47/46',
+    check('the forwarded three are 5002/8066/10022',
+          base_ids.FORWARDED == frozenset([5002, 8066, 10022]),
+          str(sorted(base_ids.FORWARDED)))
+    check('8370 is NOT forwarded by the base layer',
+          not base_ids.is_forwarded(8370))
+    check('6420 dispatches through a virtual call here',
+          base_ids.handler(6420) == 'call edx', str(base_ids.handler(6420)))
+    check('6420/6421/6422/6423 all go through call edx',
           [base_ids.handler(i) for i in (6420, 6421, 6422, 6423)]
-          == ['VT[44]', 'VT[45]', 'VT[47]', 'VT[46]'])
+          == ['call edx'] * 4)
 
     # ---- the tournament layer: sub_8A9510 -------------------------------
     print()
     print('  tournament layer (CInterfaceLayer_Tournament::sub_8A9510):')
     check('30 ids dispatched by sub_8A9510',
           len(tournament_ids.ALL) == 30, str(len(tournament_ids.ALL)))
-    check('they cover every id the base layer forwards, bar one',
-          base_ids.FORWARDED - tournament_ids.ALL == tournament_ids.DROPPED,
+    check('every forwarded id is handled by the tournament layer',
+          base_ids.FORWARDED <= tournament_ids.ALL,
           str(sorted(base_ids.FORWARDED - tournament_ids.ALL)))
     check('the one gap is 8365, dropped silently',
           tournament_ids.DROPPED == frozenset([8365]),
@@ -156,7 +165,7 @@ def main():
 
     only_base = [i for i in base_ids.ALL
                  if i not in lobby_ids.ALL and i not in room_ids.ALL]
-    check('58 ids exist ONLY at the base layer', len(only_base) == 58,
+    check('15 ids exist ONLY at the base layer', len(only_base) == 15,
           str(len(only_base)))
 
     # the three tables must not be confused for each other

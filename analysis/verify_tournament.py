@@ -35,6 +35,51 @@ def check(what, cond, detail=''):
         print('  %-58s FAIL %s' % (what, detail))
 
 
+# ---------------------------------------------------------------------------
+# The dispatcher is not a chain of 30 compares.  sub_8A9510 does four explicit
+# compares (0x20aa=8362, 0x138a=5002, 0x1f82=8066, 0x2726=10022) and then a
+# jump table covering 0x20ab..0x20ea (8363..8426, 64 entries) via
+#   sub ecx,0x20ab / cmp 0x3f / movzx [edx+0x8a9890] / jmp [eax*4+0x8a9824]
+# Thirty-eight of those 64 entries point at 0x8a981d, the do-nothing arm, and
+# 8365 is one of them.  That is why the ledger's "8365 has no handler, drop it"
+# is right even though it was reached by the wrong reasoning.
+def _jump_table_ids():
+    from dispatch_precise import Image
+    im = Image()
+    handled, dropped = [], []
+    for k in range(0x40):
+        tid = 0x20ab + k
+        slot = im.u8(0x8a9890 + k)
+        tgt = im.u32(0x8a9824 + 4 * slot)
+        (dropped if tgt == 0x8A981D else handled).append(tid)
+    return handled, dropped
+
+
+def _check_table_layer():
+    handled, dropped = _jump_table_ids()
+    explicit = [0x20AA, 0x138A, 0x1F82, 0x2726]      # 8362, 5002, 8066, 10022
+
+    check('the jump table covers 64 ids (8363..8426)', len(handled) + len(dropped) == 64)
+    check('26 table entries reach a real handler', len(handled) == 26,
+          str(len(handled)))
+    check('38 table entries fall through to 0x8a981d', len(dropped) == 38,
+          str(len(dropped)))
+    check('8365 lands on the do-nothing arm', 8365 in dropped)
+
+    all_handled = set(handled) | set(explicit)
+    try:
+        from fssb import tournament_ids
+        ledger = set(tournament_ids.ALL)
+    except Exception:
+        ledger = None
+    if ledger is not None:
+        check('26 table + 4 explicit = the ledger 30',
+              len(all_handled) == 30 and all_handled == ledger,
+              '%d vs %d' % (len(all_handled), len(ledger)))
+        check('no ledger id is silently dropped',
+              not (ledger & set(dropped)))
+
+
 def main():
     im = d.Image()
     seq = T.sequences()
@@ -132,11 +177,21 @@ def main():
     print('=== the table covers what the base layer forwards ===')
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'server'))
     from fssb import base_ids, tournament_ids
-    check('sub_8A9510 has 30 cases', len(tournament_ids.ALL) == 30)
-    check('base forwards 30 ids', len(base_ids.FORWARDED) == 30)
-    check('the only uncovered id is 8365',
-          base_ids.FORWARDED - tournament_ids.ALL == frozenset([8365]),
-          str(sorted(base_ids.FORWARDED - tournament_ids.ALL)))
+    check('sub_8A9510 handles 30 ids', len(tournament_ids.ALL) == 30)
+    # Corrected in the third audit round.  sub_5EB290 is a compare tree with 22
+    # leaves; only three je's reach the block at 0x5EB860 that calls
+    # sub_5EB9C0, so only three ids are forwarded from the base layer.  An
+    # earlier version asserted 30 here, which baked a misreading of the tree
+    # into the test suite.
+    check('the base layer has 22 cases, not 66', len(base_ids.ALL) == 22,
+          str(len(base_ids.ALL)))
+    check('only three ids are forwarded to interface 76',
+          base_ids.FORWARDED == frozenset([5002, 8066, 10022]),
+          str(sorted(base_ids.FORWARDED)))
+    check('every forwarded id is a tournament id',
+          base_ids.FORWARDED <= tournament_ids.ALL)
+
+    _check_table_layer()
 
     print()
     print('%s' % ('ALL PASS' if bad == 0 else 'FAILED (%d)' % bad))
@@ -145,3 +200,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
