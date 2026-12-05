@@ -246,12 +246,22 @@ async def entry_scenario():
         await c.send_packet(lobby_entry.ID_HELLO, lobby_entry.build_hello())
         await c.send_packet(lobby_entry.ID_ENTER, lobby_entry.build_enter())
 
-        try:
-            got = await c.recv_packet(timeout=0.6)
-        except asyncio.TimeoutError:
-            got = None
-        check('neither one gets a reply', got is None,
+        # 6167 is the trigger for the room list, so exactly one 3002 comes back
+        from fssb import room_list
+        got = await c.recv_packet(timeout=1.0)
+        check('6167 triggers a 3002', got is not None and got[1] == 3002,
               repr(got and got[1]))
+        ch = room_list.parse(got[2]) if got else None
+        check('3002 decodes', ch is not None, repr(got and len(got[2])))
+        check('3002 asks for the public channel list',
+              isinstance(ch, room_list.ChannelList) and ch.view == 10,
+              repr(ch))
+        try:
+            extra = await c.recv_packet(timeout=0.5)
+        except asyncio.TimeoutError:
+            extra = None
+        check('and 7415 gets no reply', extra is None,
+              repr(extra and extra[1]))
         check('the connection survived both', not w.is_closing())
         check('state moved to IN_LOBBY',
               seen and seen[0].state == 'IN_LOBBY',

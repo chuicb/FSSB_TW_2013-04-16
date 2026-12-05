@@ -93,7 +93,8 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | 6077 大廳 SP/BP 更新 | ✅ 格式由 unicorn 跑真實 `sub_71A0B0` 驗證 |
 | 客戶端 108 個 UI 介面 → 類別名 | ✅ `fssb/interfaces.py`（生成檔） |
 | 6167 / 7415 進入大廳（客戶端主動送） | ✅ 由 `sub_6EE640` 的機器碼確認 |
-| 玩家列表 / 房間列表同步 | ⬜ 尚未定位 |
+| **3002 房間／頻道列表** | ✅ 用 unicorn 跑真實 `sub_709E00` 驗證 8 種組合 |
+| 玩家列表（介面 28）同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
 
@@ -141,7 +142,7 @@ u32 bp    # -> text_lobby_userinfo_bp
 兩者在**兩個派發器裡都沒有 case**，所以是單向的——伺服器只接受、不回覆，
 並把狀態推進到 `IN_LOBBY`。**收到 6167 之後才是開始推送大廳內容的時機。**
 
-完整流程：
+**收到 6167 之後送 3002**（頻道列表），這是第一個「回應式推送」。
 
 ```
 #10 -> #11         連線
@@ -149,8 +150,21 @@ u32 bp    # -> text_lobby_userinfo_bp
         <- 3005    帳密
 6011, 6077 ->      玩家資料
         <- 6167    我進大廳了
+3002 ->            頻道列表（view 10）
         <- 7415
 ```
+
+3002 的 payload 有兩個選擇器（`kind` 在外、`mode` 在內）：
+
+```
+u32 mode      # 只在 kind==0 用
+u32 kind      # 0=頻道, 1/2=房間, 3/4=未解
+u32 sub       # kind==0 時：mode 0 -> view 1..4，mode 1 -> view 9..12
+u32 field     # view 2 / 10 時不存在
+```
+
+房間模式（kind 1/2）是 `room_id + 33B 名稱 + 17B 密碼 + 固定欄位 + 10n 項目`，
+按 `room_id` 排序、上限 10 間。推導見 `analysis/11_room_list_3002.md`。
 
 推導見 `analysis/10_lobby_entry.md`。
 
@@ -165,6 +179,7 @@ u32 bp    # -> text_lobby_userinfo_bp
 | `tests/test_login_flow.py` | unicorn 跑真實機器碼比對 3005 |
 | `fssb/player_record.py` | 6011 的 build / parse / describe |
 | `fssb/lobby_entry.py` | 6167 / 7415 的模型 |
+| `fssb/room_list.py` | 3002 的 build / parse / describe |
 | `fssb/player_stats.py` | 6077 的 build / parse / describe |
 | `fssb/interfaces.py` | 108 個 UI 介面 id → 類別名（生成檔） |
 
@@ -177,6 +192,7 @@ python3 analysis/build_lobby_ids.py         # 補上內聯 case + 生成 lobby_i
 python3 analysis/interface_factory.py       # -> interface_factory.json
 python3 analysis/verify_6077.py             # -> 6077 格式驗證
 python3 analysis/verify_6011.py             # -> 6011 格式驗證
+python3 analysis/verify_3002.py             # -> 3002 選擇器驗證
 ```
 
 > `dispatch_table.py` 只解跳表；`sub_6F4690` / `sub_5ECE70` 還有一批

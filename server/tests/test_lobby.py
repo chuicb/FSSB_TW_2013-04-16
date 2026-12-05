@@ -243,10 +243,62 @@ def test_lobby_entry():
     check('parse_enter keeps the payload', e2.enter_payload == b'\xff' * 4)
 
 
+def test_room_list():
+    """3002 - the room list (analysis/11)."""
+    import struct as _s
+    from fssb import room_list as R
+
+    print()
+    print('=== 3002: room list ===')
+    check('header is 8 bytes', R.HEADER_SIZE == 8)
+    check('room name is 33 bytes', R.NAME_LEN == 33)
+    check('password is 17 bytes', R.PASSWORD_LEN == 17)
+
+    # kind 0: channel selectors
+    ch = R.ChannelList(kind=0, mode=1, sub=1, field=0)
+    raw = R.build(ch)
+    check('channel payload is 16 bytes', len(raw) == R.CHANNEL_SIZE, str(len(raw)))
+    check('channel round-trips', R.parse(raw) == ch, repr(R.parse(raw)))
+    check('mode 1 sub 1 -> view 10', ch.view == 10, str(ch.view))
+    check('view 10 skips the field dword', ch.field_read is False)
+    check('mode 0 sub 2 -> view 3',
+          R.ChannelList(kind=0, mode=0, sub=2).view == 3)
+    check('mode 0 sub 1 skips the field',
+          R.ChannelList(kind=0, mode=0, sub=1).field_read is False)
+
+    # kind 1: rooms
+    room = R.Room(room_id=7, name='RoomA', password='pw',
+                  items=[(1, 2, 3), (4, 5, 6)])
+    raw2 = R.build(R.RoomList([room]))
+    check('room payload is 95 + 10n',
+          len(raw2) == R.ROOM_FIXED + 2 * R.ROOM_ENTRY_SIZE, str(len(raw2)))
+    check('room id at offset 8', _s.unpack_from('<I', raw2, 8)[0] == 7)
+    check('room name at offset 12, 33 bytes',
+          raw2[12:45] == b'RoomA'.ljust(33, b'\0'))
+    check('password at offset 45, 17 bytes',
+          raw2[45:62] == b'pw'.ljust(17, b'\0'))
+    check('item count follows the password',
+          _s.unpack_from('<I', raw2, 62)[0] == 2)
+    back = R.parse(raw2)
+    check('room round-trips', back is not None and back.rooms[0] == room,
+          repr(back))
+    check('big5 room name survives',
+          R.parse(R.build(R.RoomList([R.Room(1, '房間', '')])))
+          .rooms[0].name == '房間')
+    check('an empty RoomList is rejected',
+          raises(lambda: R.build(R.RoomList([]))))
+    check('a short payload is rejected', R.parse(b'\0' * 4) is None)
+    check('3002 is dispatchable', lobby_ids.is_lobby_packet(3002))
+    check('3002 sits inline in the lobby layer',
+          lobby_ids.inline(3002) and lobby_ids.which(3002) == 'lobby')
+
+
+
 def main():
     test_player_stats()
     test_player_record()
     test_lobby_entry()
+    test_room_list()
     test_interfaces()
     print()
     asyncio.run(scenario())

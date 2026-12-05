@@ -32,6 +32,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== 6011 field mapping vs real machine code ==="
     python3 analysis/verify_6011.py
+    echo
+    echo "=== 3002 channel selectors vs real machine code ==="
+    python3 analysis/verify_3002.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

@@ -23,7 +23,7 @@ import logging
 
 from fssb import lobby_ids
 from fssb.login import describe, parse as parse_login
-from fssb import lobby_entry, player_record, player_stats
+from fssb import lobby_entry, player_record, player_stats, room_list
 from fssb.player_record import PlayerInfo
 from fssb.player_stats import Stats as PlayerStats
 from fssb.player_stats import build as build_stats
@@ -92,13 +92,26 @@ def handle_login(conn, pkt):
 
 
 def handle_hello(conn, pkt):
-    """6167 - the client announcing it is in the lobby.  It wants no answer."""
+    """6167 - the client announcing it is in the lobby.
+
+    This is the moment the lobby starts asking for content, so it is where the
+    server can push the room list (3002).  Until 6167 arrives the client is
+    still building its own view and has nothing to fill.
+    """
     log.info('%s: %s', conn.peer, lobby_entry.describe(pkt.payload,
                                                        lobby_entry.ID_HELLO))
     if conn.lobby_entry is None:
         conn.lobby_entry = lobby_entry.Entry()
     conn.lobby_entry.hello_len = len(pkt.payload)
     conn.state = 'IN_LOBBY'
+
+    # 3002, kind 0: "show the public channel list".  Mode 1 / sub 1 gives view
+    # state 10, which is the one that skips the trailing field dword - the
+    # safest shape while we have no channels to advertise.
+    chan = room_list.ChannelList(kind=room_list.KIND_CHANNEL, mode=1, sub=1)
+    conn.send_packet(room_list.ID, room_list.build(chan))
+    log.info('%s: sent %s', conn.peer, room_list.describe(
+        room_list.build(chan)))
 
 
 def handle_enter(conn, pkt):
