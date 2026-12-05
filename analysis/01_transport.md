@@ -38,7 +38,7 @@
 8-byte 標頭實測佈局（`num=0xABCD, len=2, skey=0x11223344, ckey=0x55667788`）：
 
 ```
-ed ba 44 4c 77 44 dc 75
+cd ba 44 4c 77 44 dc 75
 │  │  │  │  │  │  │  └── B7 = len_lo ^ K2
 │  │  │  │  │  │  └───── B6 = num_hi ^ K2
 │  │  │  │  │  └──────── B5 = T3

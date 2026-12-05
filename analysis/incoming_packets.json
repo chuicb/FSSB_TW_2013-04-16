@@ -1,0 +1,9207 @@
+[
+ {
+  "handler": "sub_A245B0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 2
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1003
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A245B0(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1C150",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 3
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 6
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1004
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1007
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A1C150(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A24A60",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 3
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1004
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A24A60(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1D820",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 6
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 7
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1007
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1008
+   }
+  ],
+  "sig": "int __stdcall sub_A1D820(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A24DB0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 7
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 8
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1008
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1009
+   }
+  ],
+  "sig": "char __stdcall sub_A24DB0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, _DWORD *a6, float *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1E4E0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 8
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 10
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1009
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1011
+   }
+  ],
+  "sig": "float *__stdcall sub_A1E4E0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6, float *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A20270",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 10
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 11
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1011
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1012
+   }
+  ],
+  "sig": "char __stdcall sub_A20270(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6, _DWORD *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1B970",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 11
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 12
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1012
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1013
+   }
+  ],
+  "sig": "float *__stdcall sub_A1B970(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1F000",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 14
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 15
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1015
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1016
+   }
+  ],
+  "sig": "char __stdcall sub_A1F000(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A25100",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 14
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1015
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A25100(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1EA60",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 15
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 16
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1016
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1017
+   }
+  ],
+  "sig": "char __stdcall sub_A1EA60(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1FA00",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 16
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 17
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1017
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1018
+   }
+  ],
+  "sig": "_DWORD *__stdcall sub_A1FA00(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1FEE0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 17
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 18
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1018
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1019
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A1FEE0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6, _DWORD *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A20610",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 18
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 19
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1019
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1020
+   }
+  ],
+  "sig": "char __stdcall sub_A20610(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, _DWORD *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A20AF0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 19
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 20
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1020
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1021
+   }
+  ],
+  "sig": "float *__stdcall sub_A20AF0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, float *a6, float *a7, float *a8)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A20EE0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 20
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 21
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1021
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1022
+   }
+  ],
+  "sig": "_DWORD *__stdcall sub_A20EE0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, float *a6, float *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A21270",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 21
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 22
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1022
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1023
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A21270(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A215E0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 21
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 22
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 23
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1023
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1024
+   }
+  ],
+  "sig": "char __stdcall sub_A215E0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A21CB0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 22
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 23
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 24
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1024
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1025
+   }
+  ],
+  "sig": "float *__stdcall sub_A21CB0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A22300",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 23
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 24
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 25
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1025
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1026
+   }
+  ],
+  "sig": "char __stdcall sub_A22300(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A22860",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 24
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 25
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 26
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1026
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1027
+   }
+  ],
+  "sig": "float *__stdcall sub_A22860(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, float *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1B640",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 25
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 26
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 27
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1027
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1028
+   }
+  ],
+  "sig": "_DWORD *__stdcall sub_A1B640(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A23BE0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 28
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 29
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 30
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1029
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1030
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1031
+   }
+  ],
+  "sig": "int __stdcall sub_A23BE0(",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A240E0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 32
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1033
+   }
+  ],
+  "sig": "int __stdcall sub_A240E0(_DWORD *a1, unsigned __int8 *a2, float *a3, float *a4)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1C7D0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 33
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1034
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A1C7D0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6, _DWORD *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1D1A0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 37
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1038
+   }
+  ],
+  "sig": "float *__stdcall sub_A1D1A0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A21950",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 37
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 38
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 39
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1039
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1040
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A21950(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1BCA0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 38
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 39
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 40
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1040
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1041
+   }
+  ],
+  "sig": "_BYTE *__stdcall sub_A1BCA0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1DD10",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 40
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 41
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1041
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1042
+   }
+  ],
+  "sig": "char __stdcall sub_A1DD10(_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A21FA0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 41
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 42
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1042
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1043
+   }
+  ],
+  "sig": "float *__stdcall sub_A21FA0(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, _DWORD *a5, float *a6)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1E0C0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 42
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 43
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1043
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1044
+   }
+  ],
+  "sig": "char __stdcall sub_A1E0C0(_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1D010",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 45
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 46
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 59
+   }
+  ],
+  "sig": "char __stdcall sub_A1D010(_DWORD *a1, _DWORD *a2, char *a3, int a4, _DWORD *a5)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A38F80",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 45
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1046
+   }
+  ],
+  "sig": "int *__thiscall sub_A38F80(_DWORD **this, _DWORD *a2, int *a3, int *a4)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A41090",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 45
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 46
+   }
+  ],
+  "sig": "char __thiscall sub_A41090(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A30320",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 100
+   }
+  ],
+  "sig": "void __thiscall sub_A30320(int *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A30B50",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 100
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 101
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1046
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1101
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1102
+   }
+  ],
+  "sig": "void __thiscall sub_A30B50(_DWORD *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A30BF0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 100
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 101
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 102
+   }
+  ],
+  "sig": "void __thiscall sub_A30BF0(int *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A39030",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 101
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 102
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 230
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1102
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1103
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1231
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A39030(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A394C0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 102
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 230
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 240
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1103
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1231
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1241
+   }
+  ],
+  "sig": "char __thiscall sub_A394C0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A360C0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 103
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 104
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 105
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 106
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 107
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 108
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 109
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A360C0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A31C90",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 111
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 113
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 114
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 115
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 116
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 117
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 118
+   }
+  ],
+  "sig": "_DWORD *__stdcall sub_A31C90(_DWORD *a1)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A364C0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 114
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 115
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 116
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 117
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 118
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 124
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 128
+   }
+  ],
+  "sig": "int __thiscall sub_A364C0(int this, int a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A36F70",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 118
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 124
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 128
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 129
+   }
+  ],
+  "sig": "int __thiscall sub_A36F70(_DWORD *this, int a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_C6F260",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 130
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 139
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 160
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 205
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6632
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6633
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6706
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_C6F260(_DWORD *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A31A50",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 160
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 205
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 206
+   }
+  ],
+  "sig": "int __thiscall sub_A31A50(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A3A220",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 205
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 206
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 207
+   }
+  ],
+  "sig": "int __thiscall sub_A3A220(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A25270",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 206
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 207
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1305
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6500
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 6500
+   }
+  ],
+  "sig": "_DWORD *__stdcall sub_A25270(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5, _DWORD *a6)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A1F390",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 230
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 240
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 241
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1231
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1241
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1242
+   }
+  ],
+  "sig": "char __stdcall sub_A1F390(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, float *a5, _DWORD *a6, _DWORD *a7, _DWORD *a8)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A4E430",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1000
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4E430(_DWORD *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4E620",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1000
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1001
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4E620(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A4ECB0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1000
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1001
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1003
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4ECB0(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A1B370",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1001
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 5013
+   }
+  ],
+  "sig": "char __stdcall sub_A1B370(_DWORD *a1, _DWORD *a2, _DWORD *a3, _BYTE *a4, int a5, float *a6, float *a7, int a8, int a9)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A4F3E0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1001
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1003
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1004
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4F3E0(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A4F950",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1003
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1004
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1007
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4F950(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A50180",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1004
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1007
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1008
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A50180(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A50C40",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1007
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1008
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1009
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A50C40(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A512D0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1008
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1009
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1011
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A512D0(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A52810",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1009
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1011
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1012
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A52810(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A56980",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1011
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1012
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1013
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A56980(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A57590",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1012
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1013
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1015
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A57590(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A55C20",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1013
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1015
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1016
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A55C20(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A56210",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1015
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1016
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1017
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A56210(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A51AC0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1016
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1017
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1018
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A51AC0(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A52CC0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1017
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1018
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1019
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A52CC0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A52FA0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1018
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1019
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1020
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A52FA0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A556D0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1019
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1020
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1021
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A556D0(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A53220",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1020
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1021
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1022
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A53220(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A534A0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1021
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1022
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1023
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A534A0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A536E0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1022
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1023
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1024
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A536E0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A53B60",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1023
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1024
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1025
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A53B60(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A54090",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1024
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1025
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1026
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A54090(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A542D0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1025
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1026
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1027
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A542D0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A4E9A0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1026
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1027
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1028
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4E9A0(int this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A54CB0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1027
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1028
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1031
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A54CB0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A54FB0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1028
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1031
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1032
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A54FB0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A55090",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1031
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1032
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1033
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A55090(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A55450",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1032
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1033
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1034
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A55450(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A55250",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1033
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1034
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1035
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A55250(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4CB90",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1034
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1035
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1038
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4CB90(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4C790",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1035
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1038
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1039
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4C790(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A53920",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1038
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1039
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1040
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A53920(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A57020",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1039
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1040
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1041
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A57020(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A54550",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1040
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1041
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1042
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A54550(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A53E50",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1041
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1042
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1043
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A53E50(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A54A30",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1042
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1043
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1044
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A54A30(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A547D0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1043
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1044
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1045
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A547D0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A54900",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1044
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1045
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1046
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A54900(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A59970",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1045
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1046
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1047
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A59970(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_97EB90",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1046
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1101
+   }
+  ],
+  "sig": "void __thiscall sub_97EB90(int *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A55330",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1046
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1047
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1060
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A55330(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4DA90",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1047
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1060
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1101
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4DA90(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4E2A0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1060
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1101
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1102
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4E2A0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_97F360",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1101
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1102
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1103
+   }
+  ],
+  "sig": "void __thiscall sub_97F360(int *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4DEE0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1101
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1102
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1103
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4DEE0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A572F0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1102
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1103
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1200
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A572F0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4CEE0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1103
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1200
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1230
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4D080",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1200
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1230
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1240
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4D190",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1230
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1240
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1242
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4D190(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": true,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u16",
+    "size": 2,
+    "reader": "sub_C6F140"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ]
+ },
+ {
+  "handler": "sub_A4D450",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1240
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1242
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1243
+   }
+  ],
+  "sig": "int __thiscall sub_A4D450(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4C900",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1242
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1243
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1244
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4D770",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1244
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1245
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1300
+   }
+  ],
+  "sig": "void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F320"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A487C0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1245
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1300
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1301
+   }
+  ],
+  "sig": "int __thiscall sub_A487C0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4CFA0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1300
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1301
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 1304
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A391E0",
+  "packets": [
+   {
+    "disp": "sub_A25300_Game",
+    "id": 1305
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 1305
+   },
+   {
+    "disp": "sub_A25300_Game",
+    "id": 6500
+   }
+  ],
+  "sig": "int __thiscall sub_A391E0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A25200",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6500
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6501
+   }
+  ],
+  "sig": "_DWORD *__stdcall sub_A25200(_DWORD *a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _BYTE *a5, _BYTE *a6)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "f32",
+    "size": 4,
+    "reader": "sub_C6F2C0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_981F00",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6604
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6605
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6606
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6607
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6608
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6609
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6620
+   }
+  ],
+  "sig": "int __thiscall sub_981F00(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_981850",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6609
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6620
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6621
+   }
+  ],
+  "sig": "int __thiscall sub_981850(int **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A57FF0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6613
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6619
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6620
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A57FF0(_DWORD **this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A58460",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6619
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6620
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6621
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A58460(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_9817C0",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6620
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6621
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6622
+   }
+  ],
+  "sig": "int __thiscall sub_9817C0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A58580",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6620
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6621
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6622
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A58580(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_981F70",
+  "packets": [
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6621
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6622
+   },
+   {
+    "disp": "sub_979E30_GamePlayGround",
+    "id": 6632
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_981F70(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A58360",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6627
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6628
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6632
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A58360(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A580D0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6628
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6632
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6633
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A580D0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "i8",
+    "size": 1,
+    "reader": "sub_C6F080"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A481F0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6633
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6660
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6702
+   }
+  ],
+  "sig": "void __thiscall sub_A481F0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F1A0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A47FA0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6660
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6702
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6703
+   }
+  ],
+  "sig": "int __thiscall sub_A47FA0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A480B0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6702
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6703
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6704
+   }
+  ],
+  "sig": "void __thiscall sub_A480B0(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   },
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A48180",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6703
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6704
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6705
+   }
+  ],
+  "sig": "void __thiscall sub_A48180(int this, _DWORD *a2)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u8",
+    "size": 1,
+    "reader": "sub_C6F0E0"
+   }
+  ],
+  "fields_compressed": null
+ },
+ {
+  "handler": "sub_A4CDC0",
+  "packets": [
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6704
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 6705
+   },
+   {
+    "disp": "sub_A4BE60_FSP2PNet",
+    "id": 20005
+   }
+  ],
+  "sig": "_DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)",
+  "has_coord_variant": false,
+  "fields_plain": [
+   {
+    "t": "u32",
+    "size": 4,
+    "reader": "sub_C6F260"
+   }
+  ],
+  "fields_compressed": null
+ }
+]
