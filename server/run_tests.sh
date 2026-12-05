@@ -65,6 +65,9 @@ if python3 -c 'import unicorn' 2>/dev/null; then
     echo
     echo "=== lobby 96 / room 107: tables + inline arms ==="
     python3 analysis/verify_table_sizes.py
+    echo
+    echo "=== vtable arms 6420-6423 resolve to UI operations ==="
+    python3 analysis/verify_vtable_arms.py
 else
     echo "=== vs real client: SKIPPED (pip install unicorn pefile) ==="
 fi

@@ -42,10 +42,13 @@ HANDLERS = {
     6057: 'sub_5EC5E0',
     6082: 'sub_5FC7E0',
     6171: 'call edx',
-    6420: 'call edx',
-    6421: 'call edx',
-    6422: 'call edx',
-    6423: 'call edx',
+    # These four index the layer's own vtable rather than calling a fixed
+    # function.  Slot 46/47 are shared by all three layers; the lobby overrides
+    # 44/45.  See analysis/verify_vtable_arms.py and ledger 3.7b.
+    6420: 'VT[44]',   # +0xB0
+    6421: 'VT[45]',   # +0xB4
+    6422: 'VT[47]',   # +0xBC
+    6423: 'VT[46]',   # +0xB8
     6827: 'sub_600860',
     6828: 'sub_600670',
     6894: 'sub_602D60',

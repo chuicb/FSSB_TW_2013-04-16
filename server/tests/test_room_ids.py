@@ -78,11 +78,11 @@ def main():
           str(sorted(base_ids.FORWARDED)))
     check('8370 is NOT forwarded by the base layer',
           not base_ids.is_forwarded(8370))
-    check('6420 dispatches through a virtual call here',
-          base_ids.handler(6420) == 'call edx', str(base_ids.handler(6420)))
-    check('6420/6421/6422/6423 all go through call edx',
+    check('6420 -> VT[44] (vtable +0xB0)',
+          base_ids.handler(6420) == 'VT[44]', str(base_ids.handler(6420)))
+    check('6420/6421/6422/6423 map to VT 44/45/47/46',
           [base_ids.handler(i) for i in (6420, 6421, 6422, 6423)]
-          == ['call edx'] * 4)
+          == ['VT[44]', 'VT[45]', 'VT[47]', 'VT[46]'])
 
     # ---- the tournament layer: sub_8A9510 -------------------------------
     print()
