@@ -1,0 +1,805 @@
+{
+ "1000": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00990EE0",
+   "00A1AFF0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1001": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00990FD0",
+   "00A1B160"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1003": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009940A0",
+   "00A241D0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1004": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009943F0",
+   "00A24850"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1007": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00991450",
+   "00A1BDA0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1008": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00991AE0",
+   "00A1D400"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1009": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00994570",
+   "00A24B60"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1011": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00991ED0",
+   "00A1E200"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1012": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00992870",
+   "00A20020"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1013": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009912B0",
+   "00A1B740"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1015": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00994730",
+   "00A24EF0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1016": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00992460",
+   "00A1ECE0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1017": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00992130",
+   "00A1E6A0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1018": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1F5A0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1019": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009926B0",
+   "00A1FC90"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1020": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00992A30",
+   "00A203B0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1021": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00992C10",
+   "00A20760"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1022": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00992E80",
+   "00A20C80"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1023": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00993060",
+   "00993220",
+   "00A21030"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1024": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A213A0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1025": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009935A0",
+   "00A21A80"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1026": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009938E0",
+   "00A220C0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1027": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00993AA0",
+   "00A225E0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1028": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00991160",
+   "00A1B470"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1029": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009919E0",
+   "00A1D220"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1030": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009916E0",
+   "00A1C340"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1031": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00993C60",
+   "00A23920"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1032": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00993E70",
+   "00A23D60"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1033": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00993F20",
+   "00A23EE0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1034": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00991800",
+   "00A1C570"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1035": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00990E30",
+   "00A1AE70"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1036": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A1AAD0"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1037": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A2FC90"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1038": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1D070"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1039": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A22430"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1040": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "009933E0",
+   "00A21710"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1041": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1BA90"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1042": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1DB00"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1043": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00993740",
+   "00A21DD0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1044": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1DEB0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1045": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A38DF0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1046": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A38ED0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1047": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A40FE0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1060": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1CF10"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1102": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A30250"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1103": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A2FF60"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1230": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A38CA0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1240": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A39400"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1242": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A1F1B0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1243": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A1F4E0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1244": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A15380"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1245": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A154C0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1300": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A1C920"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1301": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "009948B0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "1304": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A38D40"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "20005": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A15760"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "5014": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A387D0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "5015": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A38860"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6612": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A37CD0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6613": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A37DF0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6619": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A37C40"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6620": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00981440"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6621": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00981580"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6622": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00981670"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6623": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A388F0"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6625": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A37D60"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6627": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A15550"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6628": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A155E0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6632": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "009814E0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6633": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "009848B0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6660": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A15430"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6662": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A152F0"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6702": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A37650"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6703": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A37780"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6704": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A378D0",
+   "00A37AD0"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6705": {
+  "client_case": false,
+  "p2p_senders": [],
+  "senders": [
+   "00A37830"
+  ],
+  "server_case": true,
+  "to_p2p": false,
+  "to_server": true
+ },
+ "6708": {
+  "client_case": true,
+  "p2p_senders": [],
+  "senders": [
+   "00A15760"
+  ],
+  "server_case": false,
+  "to_p2p": false,
+  "to_server": true
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "_comment": "客戶端會送、但伺服器派發表 00A4BE60 沒有 case 的 opcode。這 7 個是協定缺口，伺服器必須有明確處理（至少不能依賴『靜默丟棄』）。",
+ "gap": {
+  "1029": {
+   "confidence": "high",
+   "fields": "u32 a, u32 b, u32 c, f32 x, f32 y, f32 z（固定 24 bytes，不走壓縮）",
+   "layer": "CLogicLayer_GamePlayGround（練習模式）",
+   "meaning": "物件速度／朝向向量。與 1030 成對。",
+   "senders": [
+    "00A1D220",
+    "009919E0"
+   ],
+   "server_action": "relay 給房間內其他人（廣播，第三參數 1）"
+  },
+  "1030": {
+   "confidence": "high",
+   "fields": "8 × u32（固定 32 bytes，不走壓縮）",
+   "layer": "CLogicLayer_GamePlayGround（練習模式）",
+   "meaning": "物件狀態陣列。",
+   "senders": [
+    "00A1C340",
+    "009916E0"
+   ],
+   "server_action": "relay"
+  },
+  "1036": {
+   "confidence": "medium",
+   "fields": "u32 id, f32 ×多個（每個玩家一組座標；數量由玩家數決定）",
+   "layer": "對戰層（CLogicLayer_GamePlayGround 的 host 分支）",
+   "meaning": "host 定期（flt_11B6058 > 0.5 秒）上報所有玩家的座標快照。",
+   "senders": [
+    "00A1AAD0"
+   ],
+   "server_action": "relay 給房間內其他人"
+  },
+  "1037": {
+   "confidence": "medium",
+   "fields": "無（空封包）",
+   "layer": "CLogicLayer_Game（虛擬方法，GamePractice/GamePlayGround 共用）",
+   "meaning": "離場／結束對戰通知（`*(this+879) != 0` 時送，之後把狀態設成 4）。",
+   "senders": [
+    "00A2FC90"
+   ],
+   "server_action": "relay，並可視為 leave 訊號"
+  },
+  "6623": {
+   "confidence": "high",
+   "fields": "u32 index, u32 mode（8 bytes；兩者都是 dword，組語已確認 sub_C6F800 與 sub_C6F780 都寫 dword ptr）",
+   "layer": "對戰層 host 分支（CLogicLayer_Game）",
+   "meaning": "玩家入替／換人。僅當 `this+878 != 0`（我是 host）且 `this+880 != 0` 時才送；呼叫端 sub_A2E2F0（mode 0）／sub_A2E430（mode 1）都先收 15-byte GUID 再用它找到玩家。",
+   "senders": [
+    "00A388F0"
+   ],
+   "server_action": "relay"
+  },
+  "6662": {
+   "confidence": "low",
+   "fields": "無（空封包）",
+   "layer": "CLogicLayer_Game",
+   "meaning": "對戰層的無參數通知（sub_6A6500 的 v14 != 4 分支會呼叫）。",
+   "senders": [
+    "00A152F0"
+   ],
+   "server_action": "relay"
+  },
+  "6708": {
+   "confidence": "low",
+   "fields": "未定（函式棧框極大，Hex-Rays 標記 bad sp value，需另行反組譯）",
+   "layer": "CLogicLayer_Game（虛擬方法）",
+   "meaning": "對戰層回報，語意未定。",
+   "senders": [
+    "00A15760"
+   ],
+   "server_action": "relay（不解析）"
+  }
+ }
+}

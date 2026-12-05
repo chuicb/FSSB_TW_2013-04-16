@@ -10,9 +10,11 @@ echo "== 組語交叉驗證（獨立第二來源）"
 python3 tools/check_sizes.py
 echo "== 三方一致性（Python 抽取 ↔ TS 欄位表 ↔ 組語）"
 python3 tools/check_consistency.py
+echo "== C2S 覆蓋率（客戶端會送的都要有 handler）"
+python3 tools/check_c2s_coverage.py
 echo "== 金鑰推導"
 node --experimental-strip-types tools/coder_ts_check.ts
-for t in half schemas motion rooms login handshake coder_vectors e2e_tcp e2e_login e2e_room; do
+for t in half schemas motion rooms login handshake coder_vectors gap_ops e2e_tcp e2e_login e2e_room; do
   echo "== server/test/$t.ts"
   node --experimental-strip-types "server/test/$t.ts"
 done

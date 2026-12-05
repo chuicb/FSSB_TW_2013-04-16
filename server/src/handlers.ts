@@ -12,7 +12,7 @@ import { Reader, Writer } from './codec.ts';
 import { fixedLength, lengthSetsOf, lookup, pick, type Variant } from './schemas.ts';
 import { getAccount, selected } from './gamedata.ts';
 import { settings } from './settings.ts';
-import { relayAuto, roomOf } from './rooms.ts';
+import { passThrough, relayAuto, roomOf } from './rooms.ts';
 import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
 import { readFileSync } from 'node:fs';
 
@@ -159,6 +159,59 @@ for (const op of RELAY_OPS) {
       const tag = outOp === op ? `${op}` : `${op}→${outOp}`;
       console.log(`[${tag}]   → 房間 ${room.id} 廣播 ${sent} 人（${mode === 'pass' ? '原樣' : '重組'}）`);
     }
+  });
+}
+
+/**
+ * #### 協定缺口：客戶端會送、但原版伺服器派發表沒有 case 的 7 個 opcode
+ *
+ * 原版的 `sub_A4BE60`（伺服器 C2S 派發表）只有 72 個 case，但客戶端
+ * 實際會送出 **77 種** opcode（`tools/gen_c2s_map.py` 掃出來的）。
+ * 差集就是這 7 個：
+ *
+ *   1029 1030 1036 1037 6623 6662 6708
+ *
+ * 這些都是**對戰層**（`CLogicLayer_Game` 系列）的訊息，走的是同一個
+ * 轉送器 `sub_A1A8D0`，與伺服器確實在處理的 1230/1304 完全一樣的
+ * 呼叫模式（`sub_A38CA0` 送 1230、`sub_A388F0` 送 6623，兩者結構相同）。
+ * 所以它們不是「客戶端不會送出」的死程式碼。
+ *
+ * 原版伺服器沒有 case 有兩種可能：(a) 原版靠 P2P 直送不經伺服器、
+ * (b) 原版就是漏了。無論哪一種，**本伺服器不該靜默丟棄** —— 客戶端
+ * 送出後會停在等待狀態。這裡一律轉發給房間內其他人，並在沒有房間
+ * 時明確記 log。
+ *
+ * 詳細分類見 `tools/gap_ops.json`。
+ */
+const GAP_OPS = [1029, 1030, 1036, 1037, 6623, 6662, 6708];
+
+for (const op of GAP_OPS) {
+  dispatch.set(op, (ctx) => {
+    const room = roomOf(ctx.conn.sid);
+    const s = lookup(op);
+
+    if (process.env.LOG !== '0') {
+      const want = s ? fixedLength(pick(s.c2s, settings.compressBattle) ?? {}) : undefined;
+      console.log(`[${op} 缺口] ${ctx.conn.sid} len=${ctx.payload.length}` +
+        (want !== undefined ? ` (期望 ${want})` : ' (變長)') +
+        (room ? ` → 房間 ${room.id}` : ' ⚠ 不在房間，無收件者'));
+    }
+
+    if (!room) return;
+
+    const rx = schema(op, 'c2s') ?? schema(op, 's2c');
+    const tx = schema(op, 's2c') ?? rx;
+    if (!rx || !tx) {
+      // 沒有欄位表就只能原樣轉發
+      const n = passThrough(room, ctx.conn.sid, op, ctx.payload);
+      if (process.env.LOG !== '0') console.log(`[${op} 缺口]   → 原樣 ${n} 人`);
+      return;
+    }
+    const { mode } = relayAuto(room, ctx.conn.sid, op, ctx.payload, rx, tx, {
+      c2s: lengthSetsOf(s!, 'c2s'),
+      s2c: lengthSetsOf(s!, 's2c'),
+    });
+    if (process.env.LOG !== '0') console.log(`[${op} 缺口]   → ${mode}`);
   });
 }
 

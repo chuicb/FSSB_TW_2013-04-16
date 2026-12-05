@@ -281,6 +281,55 @@ const MANUAL_SCHEMAS: OpcodeSchema[] = [
   },
   SCHEMA_6633,
 
+  // ==== 協定缺口：客戶端會送、但伺服器派發表 00A4BE60 沒有 case ====
+  // 來源 tools/gap_ops.json（由 tools/gen_c2s_map.py 掃出）。
+  // 這些 op 一旦被靜默丟棄，客戶端會卡在等待狀態，所以伺服器必須明確處理。
+  {
+    op: 1029,
+    name: '物件速度／朝向向量（練習模式）',
+    note: '不走 half-float 壓縮，固定 24 bytes',
+    c2s: [{ fields: [f('a','u32'), f('b','u32'), f('c','u32'), f('x','f32'), f('y','f32'), f('z','f32')] }],
+    s2c: [{ fields: [f('a','u32'), f('b','u32'), f('c','u32'), f('x','f32'), f('y','f32'), f('z','f32')] }],
+  },
+  {
+    op: 1030,
+    name: '物件狀態陣列（練習模式）',
+    note: '不走 half-float 壓縮，固定 32 bytes',
+    c2s: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32'), f('f4','u32'), f('f5','u32'), f('f6','u32'), f('f7','u32')] }],
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32'), f('f4','u32'), f('f5','u32'), f('f6','u32'), f('f7','u32')] }],
+  },
+  {
+    // sub_A1AAD0：host 每 0.5 秒把「所有玩家的座標快照」送一次。
+    // 欄位個數隨玩家數變動，所以無法給固定長度；relay 時原樣轉發。
+    op: 1036,
+    name: 'host 的玩家座標快照',
+    note: '變長（每玩家 u32 id + 3×f32）；用 bytes:rest 表達不定長度，只做原樣轉發',
+    c2s: [{ fields: [f('f0','u32'), f('rest','bytes:rest')] }],
+  },
+  {
+    op: 1037,
+    name: '離場／結束對戰通知',
+    note: '空封包；CLogicLayer_Game 在 this+879 != 0 時送出',
+    c2s: [{ fields: [] }],
+  },
+  {
+    op: 6623,
+    name: '玩家入替／換人',
+    note: '兩個欄位都是 dword（組語確認 sub_C6F800 與 sub_C6F780 都寫 4 bytes）→ 8 bytes',
+    c2s: [{ fields: [f('index','u32'), f('mode','u32')] }],
+  },
+  {
+    op: 6662,
+    name: '對戰層無參數通知',
+    note: '空封包（sub_A152F0）',
+    c2s: [{ fields: [] }],
+  },
+  {
+    op: 6708,
+    name: '對戰層回報（語意未定）',
+    note: '送出端 sub_A15760 的 Hex-Rays 輸出標記 bad sp value，長度未定 → 用 bytes:rest 表達，原樣轉發',
+    c2s: [{ fields: [f('f0','u8'), f('rest','bytes:rest')] }],
+  },
 ];
 
 

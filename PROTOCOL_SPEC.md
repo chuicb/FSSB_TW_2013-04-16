@@ -1001,6 +1001,50 @@ Python 抽取（`spec_fields.json`）、伺服器實際使用的欄位表（`sch
 整個比對被跳過，輸出「0 個不同步」的假通過。已加護欄：
 **一次比較都沒做就直接回傳失敗**，不會再把「沒檢查」誤報成「沒問題」。
 
+#### 協定缺口：客戶端會送、伺服器沒有 case 的 7 個 opcode
+
+伺服器派發表 `00A4BE60` 有 72 個 case，但客戶端實際會送出 **77 種**
+opcode。差集是這 7 個：
+
+| op | 送出端 | 欄位 | 語意 |
+|---|---|---|---|
+| 1029 | `00A1D220` / `009919E0` | `u32×3 + f32×3`（24 B，不走壓縮） | 物件速度／朝向向量 |
+| 1030 | `00A1C340` / `009916E0` | `u32×8`（32 B，不走壓縮） | 物件狀態陣列 |
+| 1036 | `00A1AAD0` | 變長（每玩家 `u32` id + `f32×3`） | host 每 0.5 秒上報全員座標快照 |
+| 1037 | `00A2FC90` | 空封包 | 離場／結束對戰 |
+| 6623 | `00A388F0` | `u32 index + u32 mode`（8 B） | 玩家入替／換人 |
+| 6662 | `00A152F0` | 空封包 | 對戰層無參數通知 |
+| 6708 | `00A15760` | 未定 | 語意未定（Hex-Rays 標記 bad sp value） |
+
+**怎麼確定它們真的會送**：這 7 個都經過同一個轉送器 `sub_A1A8D0`，
+而伺服器確實在處理的 1230（`sub_A38CA0`）與 1304（`sub_A38D40`）
+用的是**完全相同的呼叫模式**：
+
+```c
+CPacketComposer::possible_ctor_or_dtor_0(v, 1230);   // sub_A38CA0
+sub_C6F680((int)v, a2);
+sub_A1A8D0(this, v, 1);
+
+CPacketComposer::possible_ctor_or_dtor_0(v, 6623);   // sub_A388F0
+sub_C6F800((int)v, a3);
+sub_C6F780((int)v, a2);
+sub_A1A8D0(this, v, 1);
+```
+
+兩者結構一模一樣。所以 6623 不是伺服器端的死程式碼。
+
+**原版為什麼沒有 case**：有兩種可能——(a) 原版靠 P2P 直送、不經伺服器；
+(b) 原版就是漏了。無論哪一種，本伺服器都不該**靜默丟棄**：客戶端送出後
+會停在等待狀態，而且沒有任何錯誤訊息。所以這 7 個一律轉發給房間內其他人，
+並且在沒有房間時明確記 log。
+
+> 這裡修正了一個方法論錯誤。最早的掃描器用「有呼叫 `sub_A4BDA0`」當
+> 「送給伺服器」的判準，結果得到 0 個（因為 `sub_A4BDA0` 幾乎都只從
+> 轉送器 `sub_A1A8D0` 內部被呼叫）。改用「呼叫 `sub_A1A8D0`」才正確。
+
+`tools/check_c2s_coverage.py` 會在每次測試時確認這 77 個都有 handler，
+新增或修改 opcode 表時漏掉一個就會失敗。
+
 #### 6633：長度由資料內容決定
 
 `sub_9848B0`（寫）與 `sub_A580D0`（讀）都是 `if (a2 == 1)` 才帶
@@ -2159,6 +2203,10 @@ node --experimental-strip-types server/test/e2e_tcp.ts     # 連線層
 | `tools/check_fields.py` | **抽取器的護欄**：12 個人工確認過的 op 的長度寫死，抽取器一改動就會被抓到 |
 | `tools/check_sizes.py` | **用真實組語驗證欄位長度**（獨立第二來源）：數 handler 裡每個 `sub_C6Fxxx` 的 call 次數換算 bytes，C2S 150 + S2C 92 個 variant 全部一致 |
 | `tools/disasm_va.py` | 用 capstone 反組譯指定 VA（查證 Hex-Rays 是否說實話用） |
+| `tools/gen_c2s_map.py` | 掃出**客戶端真正會送給伺服器的 C2S opcode**（判準是 `sub_A1A8D0` 轉送器的呼叫點）→ `c2s_map.json`。共 77 個 |
+| `tools/gap_ops.json` | 客戶端會送、但伺服器派發表沒有 case 的 **7 個缺口**，含每個的送出端、欄位、語意與信心度 |
+| `tools/check_c2s_coverage.py` | 確認這 77 個 opcode **每一個都有 handler**（防止靜默丟棄） |
+| `tools/gen_response_map.py` | 掃出每個 C2S handler 會回送哪些 S2C opcode → `response_map.json` |
 | `tools/check_consistency.py` | **三方一致性**：Python 抽取 ↔ TS 欄位表 ↔ 組語長度。目前比較 144 組、0 個真正不同步（3 個已列理由的預期例外：1103 S2C 是變長、6633 的 15-byte GUID 在 Python 端沒長度） |
 | `tools/gen_relay.py` | 從 `00A4BE60` 算「哪些 opcode 會被轉發」與換號表 → `relay_ops.json` |
 | `tools/unrouted_ops.json` | 不在伺服器派發表的 38 個 opcode 的分類（讓 110 完全對上） |

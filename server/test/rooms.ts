@@ -109,9 +109,10 @@ function fakeMember(sid: string, box: Got[]) {
     readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8'));
   const d = await import('../src/handlers.ts');
 
-  // 原版 00A4BE60 完全沒有 1029/1030 的 case → 伺服器不該註冊 handler
-  check(!d.dispatch.has(1029), '1029 原版不處理，不應註冊 handler');
-  check(!d.dispatch.has(1030), '1030 原版不處理，不應註冊 handler');
+  // 1029/1030 原版 00A4BE60 沒有 case，但客戶端確實會送出（見下方 5c）
+  // → 伺服器**必須**有 handler，否則封包被靜默丟棄。
+  check(d.dispatch.has(1029), '1029 客戶端會送，必須有 handler');
+  check(d.dispatch.has(1030), '1030 客戶端會送，必須有 handler');
   check(!py.relay.includes(1029) && !py.drop.includes(1029), '1029 不在派發表裡');
 
   // 1035 是轉發的一員（與 1032 同型），先前漏掉
@@ -161,17 +162,36 @@ function fakeMember(sid: string, box: Got[]) {
       + un.no_case_anywhere.length;
     check(total === 110, `110 個 opcode 分類總和應為 110（實得 ${total}）`);
 
-    // 這三類「不在伺服器派發表」的 opcode 不該有 handler，否則就是我們
-    // 自作主張處理了原版不處理的封包
-    const notOurs = [
-      ...un.remap_targets, ...un.s2c_only_in_client_dispatch, ...un.no_case_anywhere,
-    ].filter((o: number) => ![1101, 1102, 1103].includes(o));
-    const wrongly = notOurs.filter((o: number) => d.dispatch.has(o));
-    check(wrongly.length === 0, `不該有 handler 卻有：${wrongly.join(',')}`);
+    // 「不在伺服器派發表」不等於「不該處理」。
+    //
+    // 判準要改成兩步：
+    //   1. 客戶端**會不會送**（tools/c2s_map.json，由 sub_A1A8D0 的
+    //      呼叫點掃出）——會送就必須有 handler，否則靜默丟棄。
+    //   2. 客戶端**不會送**、且只在客戶端 S2C 表裡出現的（5011/5013/6500），
+    //      伺服器不該主動處理 → 不該有 handler。
+    const cm = JSON.parse(
+      readFileSync(new URL('../../tools/c2s_map.json', import.meta.url), 'utf8'));
+    const clientSends = new Set(
+      Object.keys(cm).filter((k) => cm[k].to_server).map(Number));
+    const gap = JSON.parse(
+      readFileSync(new URL('../../tools/gap_ops.json', import.meta.url), 'utf8'));
+
+    // (1) 會送但原版沒 case 的，每一個都必須有 handler
+    for (const k of Object.keys(gap.gap)) {
+      const op = Number(k);
+      check(d.dispatch.has(op), `${op}（缺口 op）必須有 handler`);
+    }
+
+    // (2) 只在客戶端 S2C、客戶端不會送的 opcode，伺服器不該有 handler
+    const notSent = (un.remap_targets as number[])
+      .concat(un.s2c_only_in_client_dispatch)
+      .filter((o) => !clientSends.has(o));
+    const wrongly = notSent.filter((o) => d.dispatch.has(o));
+    check(wrongly.length === 0, `客戶端不送卻有 handler：${wrongly.join(',')}`);
 
     // 1029/1030 是最早被誤實作的一組，特別確認
-    check(un.no_case_anywhere.includes(1029), '1029 應歸類為「完全無 case」');
-    check(un.no_case_anywhere.includes(1030), '1030 應歸類為「完全無 case」');
+    check(un.no_case_anywhere.includes(1029), '1029 應歸類為「伺服器派發表無 case」');
+    check(un.no_case_anywhere.includes(1030), '1030 應歸類為「伺服器派發表無 case」');
     check(un.s2c_only_in_client_dispatch.includes(6500), '6500 應歸類為「只在客戶端 S2C」');
   }
 
