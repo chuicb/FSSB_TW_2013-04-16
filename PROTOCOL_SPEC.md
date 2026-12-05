@@ -328,27 +328,40 @@ for (i = 1; i < len+5; ++i) checksum += buf[i];
 | `dword_11B6A68` | `CLogicLayer_Game` 系列（1003/1004/1007/1008/1016…）的座標壓縮開關 |
 | `dword_11B696C` | `CLogicLayer_GamePractice` 系列（1001…）的座標壓縮開關 |
 
-兩者由 `CLIENTOPTION` INI（載入器 `sub_5C9A50`）設定。
+兩者由 `CLIENTOPTION` INI（載入器 `sub_5C9A50`）設定，**必須與客戶端一致**，
+否則同一個 opcode 兩邊會差 6 bytes（3 個座標 × 4 變 2）。
 
 壓縮：`float → u16`（`sub_9A7F70`）
 
 ```c
-v2 = ((f.bits & 0x7F800000) >> 23) - 127;        // exponent
-if (v2 + 7 < 0) return 0;
-return ((f.bits & 0x7FFFFF) >> 12) | ((v2+7) << 11) | ((f.bits>>31) << 15);
+sign = bits >> 31;
+exp  = ((bits & 0x7F800000) >> 23) - 127;
+mant =  bits & 0x7FFFFF;
+if (exp < -7) return 0;                                  // bias = 7，不是 15！
+return (sign << 15) | ((exp + 7) << 11) | (mant >> 12);  // sar 12 → 截斷
 ```
 
 解壓縮：`u16 → float`（`sub_A424B0`）
 
 ```c
-if (a1 == 0) return 0.0f;
-v2 = (2*sub_A432C0() - 1) & a1;                  // sub_A432C0() 回傳 1 → v2 = a1
-bits = (v2 << 12) | ((((a1 & 0x7FFF) >> 11) - 7 + 127) << 23) | (((a1>>15)&1) << 31);
-return as_float(bits);
+if (h == 0) return 0.0f;
+sign = (h & 0x8000) >> 15;
+exp  = ((h & 0x7FFF) >> 11) - 7;
+mant =  h & 0x7FF;                                      // (1<<10)*2-1
+bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 ```
 
-也就是 1-5-10 的截斷式 half-float（sign 1、exponent 5、mantissa 10），
-**不使用 round-to-nearest**，直接截掉 mantissa 低 12 bits。
+### 3.1 兩個容易搞錯的地方
+
+1. **bias 是 7，不是 IEEE binary16 的 15。** 格式是 1-5-10 但指數偏移不同，
+   所以不能直接套任何現成的 half-float 函式庫。
+2. **編碼是截斷（`sar 12`）不是四捨五入。** 用 round-to-nearest 會讓座標差 1 LSB。
+
+驗證：`server/src/half.ts` 的實作與原版在 53 組值上**位元完全一致**
+（`node --experimental-strip-types server/test/half.ts`）。
+
+注意 half 的可用範圍是 `exp ∈ [-7, 24]`，對應 |x| 約 `2^-7 … 2^25`；
+超出範圍時原版沒有飽和邏輯，會直接回 0 或溢位，伺服器端要自己避免。
 
 ---
 
@@ -510,6 +523,40 @@ return as_float(bits);
   - 條件：`if ( v10 != 0 && v10 < *(this + 10) )`；`else`；`if ( v11 != 0 )`；`if ( v13[0] != 0 )`
 
 ### 1001
+
+**位置同步**。客戶端每次移動就送一包，是僅次於握手最高頻的 opcode。
+
+| # | 型別 | 名稱 | 說明 |
+|---:|---|---|---|
+| 0 | i8 | `a` | 動作／朝向狀態（對應寫入端的 `a2`） |
+| 1 | i8 | `b` | 同上（`a3`） |
+| 2 | i8 | `c` | 同上（`a4`） |
+| 3 | half / f32 | `x` | 座標 x（壓縮關時為 f32） |
+| 4 | half / f32 | `y` | 座標 y |
+| 5 | half / f32 | `z` | **恆為 0**（原版 `a7[1] = 0.0` 寫死） |
+
+寫入端有兩份、欄位順序完全相同：`00990FD0`（`CLogicLayer_GamePractice`，
+練習模式）與 `00A1B160`（`CLogicLayer_Game`，對戰模式），兩者都吃
+`dword_11B696C`。讀取端只有一份 `sub_A1B370`，所以伺服器照讀取端實作即可。
+
+```c
+sub_C6F0E0(a1, &v14);   // a
+sub_C6F0E0(a1, &v16);   // b
+sub_C6F0E0(a1, &v15);   // c
+if ( dword_11B696C != 0 ) {
+  sub_C6F140(a1, &v10);  sub_C6F140(a1, v13);  sub_C6F140(a1, &v12);
+  *a6   = sub_A424B0(v10);      // x
+  *a7   = sub_A424B0(v13[0]);   // y
+  a7[2] = sub_A424B0(v12);      // z
+} else {
+  sub_C6F2C0(a1, a6);  sub_C6F2C0(a1, a7);  sub_C6F2C0(a1, (_DWORD *)a7 + 2);
+}
+a7[1] = 0.0;            // z 固定為 0
+```
+
+可執行實作：`server/src/schemas.ts` 的 `op: 1001`。
+
+#### 原始抽取結果
 
 - **C2S** `00990FD0`：``
   - 壓縮開：`@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 （固定 9 bytes）
@@ -996,6 +1043,52 @@ return as_float(bits);
 
 ### 1101 — LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserLogin
 
+**UserLogin**。C2S 由 `sub_A30000` 組包（全部取自 `dword_11B6Cxx` 全域，
+值由登入流程填入），S2C 由 `sub_A30320` 在客戶端讀取。
+
+C2S 的變長尾巴是「`i32 count` 後面接 `count` 組 `(i32 len, bytes[len])`」，
+原版寫法是：
+
+```c
+sub_C6F800(v4, dword_11B6D08);              // accountId
+v2 = dword_11B6CF0 ? dword_11B6CF0 - 1 : 0;
+sub_C6F740(v4, v2);                          // nameLen
+sub_C6F530(v4, dword_11B6CEC, v2);           // name
+sub_C6F780(v4, dword_11B6CFC);               // channel
+sub_C6F780(v4, dword_11B6C7C);
+sub_C6F780(v4, dword_11B6D00);
+sub_C6F780(v4, dword_11B6D04);
+sub_C6F880(v4, flt_11B6D0C);                 // f32
+sub_C6F780(v4, dword_11B6E04);               // count
+for ( i = 0; i < dword_11B6E04; ++i ) {
+  v1 = dword_11B6D14[3 * i + 1] ? dword_11B6D14[3 * i + 1] - 1 : 0;
+  sub_C6F740(v4, v1);                        // len
+  sub_C6F530(v4, dword_11B6D14[3 * i], v1);  // bytes
+}
+sub_C6F780(v4, dword_11B6C80);
+```
+
+S2C（`sub_A30320`）的讀取序：
+
+```c
+sub_C6F260(a2, &v28);     // handle
+sub_C6F260(a2, &v30);     // key
+sub_C6F1A0(a2, &Size);    // nameLen
+sub_C6F080(a2, v31, Size);// name
+sub_C6F1A0(a2, v45);      // level
+sub_C6F1A0(a2, &v46);     // exp
+sub_C6F1A0(a2, &v33);     // class
+sub_C6F2C0(a2, &v39);     // look
+sub_C6F1A0(a2, &v37);     // count（後面接 count 組 (i32 len, bytes)）
+// for ( m < v37 ) { i32 len; bytes[len] }
+sub_C6F2C0(a2, &v34);  sub_C6F2C0(a2, &v35);  sub_C6F2C0(a2, &v36);
+```
+
+注意 `v28`/`v30` 是 `u32` handle（原版用 `sub_579380` 產生的物件指標值），
+伺服器只需保證同一角色在連線期間一致即可。
+
+#### 原始抽取結果
+
 - **C2S** `00A30000`：``
   - 一般：`@0` int32 `@4` int32 `bytes` `int32` `int32` `int32` `int32` `float32` `int32` `int32` `bytes` `int32`
   - 條件：`if ( dword_11B6CF0 != 0 )`；`else`；`for ( i = 0; i < dword_11B6E04; ++i )`；`if ( dword_11B6D14[3 * i + 1] != 0 )`
@@ -1012,6 +1105,29 @@ return as_float(bits);
   - 一般：`@0` uint32 （固定 4 bytes）
 
 ### 1103 — LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserRequest
+
+**UserRequest**（請求角色清單／選角）。C2S 只送一個 `i32`（`dword_11B6CFC`，
+通道或伺服器索引），S2C（`sub_A30BF0`）先送 `u32 count`，接著 `count` 筆
+角色資料，每筆欄位與 1101 S2C 的前半段相同：
+
+```c
+sub_C6F1A0(a2, &v44);                    // count
+for ( i = 0; i < v44; ++i ) {
+  sub_C6F260(a2, &v30);                  // handle
+  sub_C6F260(a2, &v31);                  // key
+  sub_C6F1A0(a2, &Size);                 // nameLen
+  sub_C6F080(a2, v32, Size);             // name
+  sub_C6F1A0(a2, &v43);                  // level
+  sub_C6F1A0(a2, &v45);                  // exp
+  sub_C6F1A0(a2, &v33);                  // class
+  sub_C6F2C0(a2, &v39);                  // look
+  sub_C6F1A0(a2, &v37);                  // posX（壓縮開時為 half）
+}
+```
+
+這是「角色選單」的唯一資料來源，實作時欄位順序必須完全一致。
+
+#### 原始抽取結果
 
 - **C2S** `00A2FF60`：`_DWORD **this`
   - 一般：`@0` int32 （固定 4 bytes）
