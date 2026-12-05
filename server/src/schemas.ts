@@ -225,11 +225,18 @@ const MANUAL_SCHEMAS: OpcodeSchema[] = [
   {
     op: 1031,
     name: '物件位置 + 旗標',
-    // 注意：客戶端（00993C60）只寫到 n1，總長 13 / 17 bytes；
-    // 對戰版 00A23920 多一個 n2，但那是伺服器→客戶端的方向（S2C 17 / 21）。
+    // 三個 C2S 寫入端（長度 13 / 17 / 21）：
+    //   00993C60（練習版，壓縮開）只寫到 n1 → 13
+    //   00993C60（壓縮關）              → 17
+    //   00A23920（對戰版，壓縮關）多一個 n2 → 21
+    // 讀取端 sub_A23BE0 是兩個 i32（17 / 21）。
+    //
+    // `pick()` 會回傳**最長**的變體，所以伺服器收到 13 bytes 時靠
+    // `relay()` 的寬容讀取（尾端不足補 0）處理。
     c2s: [
       { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('f1','u8'), f('f2','u8'), f('n1','i32')] },
       { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('f1','u8'), f('f2','u8'), f('n1','i32')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('f1','u8'), f('f2','u8'), f('n1','i32'), f('n2','i32')] },
     ],
     s2c: [
       { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('f1','u8'), f('f2','u8'), f('n1','i32'), f('n2','i32')] },
@@ -285,7 +292,7 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
     op: 1000,
     name: '（自動抽取，語意未定）',
     c2s: [{ fields: [f('f0','i32'), f('f1','i32'), f('f2','f32'), f('f3','f32'), f('f4','f32')] }, { fields: [f('f0','i32'), f('f1','i32'), f('f2','f32'), f('f3','f32'), f('f4','f32')] }],
-    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','f32'), f('f3','f32'), f('f4','f32')] }],
   },
   {
     op: 1003,
@@ -435,7 +442,7 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
     op: 1042,
     name: '（自動抽取，語意未定）',
     c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16')] }],
-    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16')] }],
   },
   {
     op: 1043,
@@ -447,7 +454,7 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
     op: 1044,
     name: '（自動抽取，語意未定）',
     c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16')] }],
-    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16')] }],
   },
   {
     op: 1045,
@@ -476,7 +483,7 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
   {
     op: 1200,
     name: '（自動抽取，語意未定）',
-    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32'), f('f4','u32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32')] }],
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32')] }],
   },
   {
     op: 1230,
@@ -645,6 +652,10 @@ const AUTO_SCHEMAS: OpcodeSchema[] = [
 export const schemas: OpcodeSchema[] = [...MANUAL_SCHEMAS, ...AUTO_SCHEMAS];
 
 
+
+
+
+
 /**
  * 同一個方向所有變體的「可能長度集合」聯集。
  *
@@ -677,7 +688,13 @@ export function lookup(op: number): OpcodeSchema | undefined {
 /** 依壓縮模式挑 variant。 */
 export function pick(variants: Variant[] | undefined, compressed: boolean): Variant | undefined {
   if (!variants) return undefined;
-  return variants.find((v) => v.compressed === compressed) ?? variants.find((v) => v.compressed === undefined);
+  // 同一個壓縮模式下可能有多個寫入端（長度不同，例如 1031 的 17 / 21）。
+  // 取**最長**的那一個：伺服器組包時要用最完整的欄位，收到較短的封包
+  // 則由 `relay()` 的寬容讀取（尾端補 0）處理。
+  const same = variants.filter((v) => v.compressed === compressed);
+  const pool = same.length ? same : variants.filter((v) => v.compressed === undefined);
+  if (!pool.length) return undefined;
+  return pool.reduce((a, b) => ((fixedLength(b) ?? 0) > (fixedLength(a) ?? 0) ? b : a));
 }
 
 /** 該 opcode / 方向的固定長度（無變長欄位時才有值）。 */

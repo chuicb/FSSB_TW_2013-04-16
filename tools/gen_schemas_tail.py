@@ -18,6 +18,7 @@ SPEC = json.load(open(os.path.join(HERE, 'spec_fields.json')))
 RELAY = json.load(open(os.path.join(HERE, 'relay_ops.json')))
 TARGET = os.path.join(ROOT, 'server', 'src', 'schemas.ts')
 
+MERGE_LINE = 'export const schemas: OpcodeSchema[] = [...MANUAL_SCHEMAS, ...AUTO_SCHEMAS];'
 BEGIN = '// ==== BEGIN AUTO-GENERATED（tools/gen_schemas_tail.py）===='
 END = '// ==== END AUTO-GENERATED ===='
 
@@ -133,9 +134,11 @@ def main():
     lines.append('];')
     lines.append(END)
     lines.append('')
-    lines.append('export const schemas: OpcodeSchema[] = [...MANUAL_SCHEMAS, ...AUTO_SCHEMAS];')
+    lines.append(MERGE_LINE)
 
     src = open(TARGET).read()
+    # 冪等：先移掉所有既有的合併陳述式，再由 block 重新加一次
+    src = '\n'.join(l for l in src.split('\n') if MERGE_LINE not in l)
     block = '\n'.join(lines)
     if BEGIN in src:
         src = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END), block, src, flags=re.S)

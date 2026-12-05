@@ -373,7 +373,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 
 | opcode | S2C handler | 語意字串 | C2S 欄位 | S2C 欄位 |
 |---:|---|---|---|---|
-| **1000** | `sub_A4E430` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 |
+| **1000** | `sub_A4E430` |  | `@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 | `@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 |
 | **1001** | `sub_A1B370` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 |
 | **1003** | `sub_A245B0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int8 `@5` int16 `@7` int16 `@9` int16 `@11` int16 `@13` int16 `@15` int16 `@17` int16 `@19` int16 `@21` int8 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint8 `@5` uint16 `@7` uint16 `@9` uint16 `@11` uint16 `@13` uint16 `@15` uint16 `@17` uint16 `@19` uint16 `@21` uint8 |
 | **1004** | `sub_A24A60` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 |
@@ -410,9 +410,9 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **1039** | `sub_A22560` |  | `@0` int8 `@1` int8 `@2` int8 `@3` float32 `@7` float32 `@11` float32 | `@0` uint8 `@1` uint8 `@2` uint8 `@3` float32 `@7` float32 `@11` float32 |
 | **1040** | `sub_A21950` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 `@7` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 `@7` uint16 |
 | **1041** | `sub_A1BCA0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int16 `@5` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint16 `@5` uint16 |
-| **1042** | `sub_A1DD10` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 |
+| **1042** | `sub_A1DD10` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 |
 | **1043** | `sub_A21FA0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 |
-| **1044** | `sub_A1E0C0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 |
+| **1044** | `sub_A1E0C0` |  | `@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 **(壓縮關)** | `@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 |
 | **1045** | `sub_A1DE50` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
 | **1046** | `sub_A38F80` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
 | **1047** | `sub_A41090` |  | `@0` int8 `@1` int8 | `@0` uint8 `@1` uint8 |
@@ -420,7 +420,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **1101** | `sub_A30320` | LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserLogin | `@0` int32 `@4` int32 `bytes` `int32` `int32` `int32` `int32` `float32` `int32` `int32` `bytes` `int32` | `@0` uint32 `@4` uint32 `@8` uint32 `bytes` `uint32` `uint32` `uint32` `float32` `uint32` `uint32` `bytes` `uint32` `float32` `float32` `float32` |
 | **1102** | `sub_A30B50` | CLogicLayer_Game::ProcessPacket_UserLogout | `@0` int32 | `@0` uint32 |
 | **1103** | `sub_A30BF0` | LogicLayer_Game.cpp / CLogicLayer_Game::ProcessPacket_UserRequest | `@0` int32 | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `bytes` `uint32` `uint32` `uint32` `float32` `uint32` `uint32` `bytes` `uint32` `float32` `float32` `float32` |
-| **1200** | `sub_A572F0` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 `@40` float32 |
+| **1200** | `sub_A572F0` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 |
 | **1230** | `sub_A4CEE0` |  | `@0` int8 | `@0` uint8 |
 | **1231** | `sub_A39030` |  | `@0` int8 | `@0` uint8 |
 | **1240** | `sub_A4D080` |  | `@0` int8 `@1` int8 `@2` int8 | `@0` uint8 `@1` uint8 `@2` uint8 |
@@ -520,7 +520,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
   - 一般：`@0` int32 `@4` int32 `@8` float32 `@12` float32 `@16` float32 （固定 20 bytes）
   - 條件：`if ( *(_BYTE *)(v10 + 136) == 0 || *(_DWORD *)(*(_DWORD *)(v9 + 40) + 1384) != 0 )`
 - **S2C** `sub_A4E430`：`_DWORD *this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 （固定 24 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` float32 `@12` float32 `@16` float32 （固定 20 bytes）
   - 條件：`if ( v10 != 0 && v10 < *(this + 10) )`；`else`；`if ( v11 != 0 )`；`if ( v13[0] != 0 )`
 
 ### 1001
@@ -957,6 +957,50 @@ handler（原版收到就丟棄），只有 S2C 用的欄位表。
 `CPacketDecomposer` 建構），也就是**客戶端收 S2C 的派發表**。它沒有
 任何直接的呼叫者——透過 vtable 呼叫。
 
+#### 為什麼要「用組語驗證」而不是相信 Hex-Rays
+
+欄位長度最初是解析 Hex-Rays 的文字得到的，但這種做法有一個陷阱：
+Hex-Rays 會做型別最佳化，把「同一塊暫存被重複使用」寫成陣列索引：
+
+```c
+unsigned __int16 v8[4];
+sub_C6F140(a1, v8);      // memcpy(&v8, src, 2)  ← 只寫 v8[0] 這 2 bytes
+a6[2] = f(v8[0]);
+*a7   = f(v8[2]);        // v8[2] 不是第二次讀取，是同塊暫存的殘值
+```
+
+`tools/disasm_va.py 0xC6F140` 可以看到它是 `memcpy(a2, src, 2)` ——
+**一次呼叫只寫 2 bytes**，不會碰 `a2[1]`。所以「陣列索引」不代表多次讀取。
+
+（中間一度誤判成「陣列別名要補讀取次數」，把 1200 的 S2C 從 40 改成 44、
+1042 從 8 改成 12。組語一看就發現是錯的：1200 的 `v17[1] = v2` 是
+**賦值**，不是讀取。已全部回退。）
+
+`tools/check_sizes.py` 因此直接數 handler 裡每個讀取／寫入函式的 `call`
+次數、換算成 bytes，當成**獨立於 Hex-Rays 的第二來源**：
+
+- S2C：92 個 variant 全部與組語一致（10 個 op 因變長跳過）
+- C2S：150 個 variant 全部與組語一致（16 個寫入端因變長跳過）
+
+讀取函式的寬度也逐一用組語確認過（`sub_C6F0E0` = 1 byte、
+`sub_C6F140` = 2、`sub_C6F1A0`/`sub_C6F260` = 4）；
+寫入函式同理由 `byte ptr` / `word ptr` / `dword ptr` 的儲存指令寬度確認。
+
+`tools/check_consistency.py` 再把三個來源串起來比對：
+Python 抽取（`spec_fields.json`）、伺服器實際使用的欄位表（`schemas.ts`）、
+以及組語長度。目前 **144 組比較、0 個真正不同步**。
+只有 3 個「預期例外」，且每個都寫了理由，不是默默忽略：
+
+| 例外 | 理由 |
+|---|---|
+| 1103 S2C | 含 `bytes[nameLen]` 變長欄位，Python 端只算得到前 4 bytes |
+| 6633 C2S / S2C | Python 端的欄位型別沒帶長度，把 15 bytes 的 GUID 算成 0；TS 用 `bytes:15` 正確表達為 2 / 19 |
+
+這個檢查踩過一個代表性的陷阱：Python 端把 TS 的結果 `JSON.parse` 後，
+物件的鍵變成**字串**，`if op not in ts`（op 是 int）永遠成立 →
+整個比對被跳過，輸出「0 個不同步」的假通過。已加護欄：
+**一次比較都沒做就直接回傳失敗**，不會再把「沒檢查」誤報成「沒問題」。
+
 #### 6633：長度由資料內容決定
 
 `sub_9848B0`（寫）與 `sub_A580D0`（讀）都是 `if (a2 == 1)` 才帶
@@ -1143,7 +1187,7 @@ handler（原版收到就丟棄），只有 S2C 用的欄位表。
   - 壓縮開：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 （固定 10 bytes）
   - 壓縮關：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 - **S2C** `sub_A1DD10`：`_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7`
-  - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 （固定 12 bytes）
+  - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
   - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 
 ### 1043
@@ -1164,7 +1208,7 @@ handler（原版收到就丟棄），只有 S2C 用的欄位表。
   - 壓縮開：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` int16 `@6` int16 `@8` int16 （固定 10 bytes）
   - 壓縮關：`@0` int8 `@1` int8 `@2` int8 `@3` int8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 - **S2C** `sub_A1E0C0`：`_DWORD *a1, _DWORD *a2, _BYTE *a3, _DWORD *a4, _DWORD *a5, float *a6, float *a7`
-  - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 `@8` uint16 `@10` uint16 （固定 12 bytes）
+  - 壓縮開：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` uint16 `@6` uint16 （固定 8 bytes）
   - 壓縮關：`@0` uint8 `@1` uint8 `@2` uint8 `@3` uint8 `@4` float32 `@8` float32 `@12` float32 （固定 16 bytes）
 
 ### 1045
@@ -1295,7 +1339,7 @@ for ( i = 0; i < v44; ++i ) {
 
 - **C2S**：（client 不發送此 opcode）
 - **S2C** `sub_A572F0`：`int this, _DWORD *a2`
-  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` uint32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 `@40` float32 （固定 44 bytes）
+  - 一般：`@0` uint32 `@4` uint32 `@8` uint32 `@12` uint32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 （固定 40 bytes）
   - 條件：`if ( *(_DWORD *)(this + 1552) == 2 )`；`else`；`if ( *(_DWORD *)(this + 1552) == 3 )`；`if ( v6 != 0 && v6 < *(_DWORD *)(this + 40) )`
 
 ### 1230
@@ -2111,8 +2155,11 @@ node --experimental-strip-types server/test/e2e_tcp.ts     # 連線層
 | `tools/coder_difftest.py` | 與原版逐位元對照（60 組單封包 + 11 包連續） |
 | `tools/gen_vectors.py` | 由原版二進位產生 `server/test/vectors.json` |
 | `server/` | 可執行的最小伺服器（TS，Node/Bun 皆可） |
-| `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json`。已修三個 bug：(1) `return sub_C6F2C0(...)` 這種直接 return 的讀取原本被忽略；(2) `sub_C6F2C0` 在讀取端是 f32（座標）不是 u32；(3) 陣列別名——`v8[2]` 這種用法代表還有後續讀取被 Hex-Rays 併進同一陣列 |
-| `tools/check_fields.py` | **抽取器的護欄**：11 個人工確認過的 op 的長度寫死，抽取器一改動就會被抓到 |
+| `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json`。已修兩個 bug：(1) `return sub_C6F2C0(...)` 這種直接 return 的讀取原本被忽略；(2) `sub_C6F2C0` 在讀取端是 f32（座標）不是 u32。（不要從 Hex-Rays 的陣列索引推讀取次數——見下方「為什麼要組語驗證」） |
+| `tools/check_fields.py` | **抽取器的護欄**：12 個人工確認過的 op 的長度寫死，抽取器一改動就會被抓到 |
+| `tools/check_sizes.py` | **用真實組語驗證欄位長度**（獨立第二來源）：數 handler 裡每個 `sub_C6Fxxx` 的 call 次數換算 bytes，C2S 150 + S2C 92 個 variant 全部一致 |
+| `tools/disasm_va.py` | 用 capstone 反組譯指定 VA（查證 Hex-Rays 是否說實話用） |
+| `tools/check_consistency.py` | **三方一致性**：Python 抽取 ↔ TS 欄位表 ↔ 組語長度。目前比較 144 組、0 個真正不同步（3 個已列理由的預期例外：1103 S2C 是變長、6633 的 15-byte GUID 在 Python 端沒長度） |
 | `tools/gen_relay.py` | 從 `00A4BE60` 算「哪些 opcode 會被轉發」與換號表 → `relay_ops.json` |
 | `tools/unrouted_ops.json` | 不在伺服器派發表的 38 個 opcode 的分類（讓 110 完全對上） |
 | `tools/gen_schemas_tail.py` | 從 `spec_fields.json` 產生 schemas.ts 的補充區塊（60 個 op） |

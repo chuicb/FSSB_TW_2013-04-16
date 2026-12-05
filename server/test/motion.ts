@@ -9,7 +9,7 @@ import {
   build1030, parse1030, build1031, parse1031, build1032, parse1032,
   build1033, parse1033, build1034, parse1034,
 } from '../src/ops/motion.ts';
-import { fixedLength, lookup, pick } from '../src/schemas.ts';
+import { fixedLength, lengthSetsOf, lookup, pick } from '../src/schemas.ts';
 import { readFileSync } from 'node:fs';
 
 /** 直接讀 Python 的抽取結果，避免期望值手抄出錯。 */
@@ -76,7 +76,10 @@ const near = (a: number, b: number, tol = 0.05) => Math.abs(a - b) <= tol;
 {
   // C2S：只有一個 i32
   check(fixedLength(pick(lookup(1031).c2s, true)) === 13, '1031 C2S 壓縮開應 13 bytes');
-  check(fixedLength(pick(lookup(1031).c2s, false)) === 17, '1031 C2S 壓縮關應 17 bytes');
+  // pick() 取最長的變體（對戰版 00A23920 多一個 n2），所以是 21 不是 17
+  check(fixedLength(pick(lookup(1031).c2s, false)) === 21, '1031 C2S 壓縮關應 21 bytes（取最長）');
+  check([...lengthSetsOf(lookup(1031), 'c2s')!].sort((a, b) => a - b).join() === '13,17,21',
+    '1031 C2S 應有 13/17/21 三種');
   // S2C：多一個 i32
   check(fixedLength(pick(lookup(1031).s2c, true)) === 17, '1031 S2C 壓縮開應 17 bytes');
   check(fixedLength(pick(lookup(1031).s2c, false)) === 21, '1031 S2C 壓縮關應 21 bytes');
