@@ -130,8 +130,52 @@ function fakeMember(sid: string, box: Got[]) {
 
   check(py.relay.length + py.drop.length === 72, `派發表應 72 項（實得 ${py.relay.length + py.drop.length}）`);
 
-  // 每個有 handler 的 opcode 都應該有 schema，否則 relayAuto() 只能 skip
   const sc0 = await import('../src/schemas.ts');
+
+  // 轉發時會換號的 request/responder 配對
+  const remap = py.remap as Record<string, number>;
+  const expectRemap: Record<string, number> = {
+    1230: 1231, 1240: 1241, 1304: 1305, 6628: 6629, 6660: 6661,
+  };
+  for (const [k, v] of Object.entries(expectRemap)) {
+    check(remap[k] === v, `remap ${k} 應為 ${v}（實得 ${remap[k]}）`);
+    // 兩邊欄位型別必須相同，否則「只換 opcode」不成立
+    const a = sc0.lookup(Number(k)), b2 = sc0.lookup(v);
+    if (a && b2) {
+      const ca = sc0.lengthSetsOf(a, 'c2s'), cb = sc0.lengthSetsOf(b2, 'c2s');
+      check(
+        ca && cb && [...ca].sort().join() === [...cb].sort().join(),
+        `${k}→${v} 的 C2S 長度集合應相同`,
+      );
+    }
+  }
+  check(Object.keys(remap).length === 5, `remap 應 5 組（實得 ${Object.keys(remap).length}）`);
+
+  // 110 個 opcode 的完整分類必須對得上（長期懸而未決的覆蓋率問題）
+  {
+    const un = JSON.parse(
+      readFileSync(new URL('../../tools/unrouted_ops.json', import.meta.url), 'utf8'));
+    const total = py.relay.length + py.drop.length
+      + un.remap_targets.length
+      + un.s2c_only_in_client_dispatch.length
+      + un.no_case_anywhere.length;
+    check(total === 110, `110 個 opcode 分類總和應為 110（實得 ${total}）`);
+
+    // 這三類「不在伺服器派發表」的 opcode 不該有 handler，否則就是我們
+    // 自作主張處理了原版不處理的封包
+    const notOurs = [
+      ...un.remap_targets, ...un.s2c_only_in_client_dispatch, ...un.no_case_anywhere,
+    ].filter((o: number) => ![1101, 1102, 1103].includes(o));
+    const wrongly = notOurs.filter((o: number) => d.dispatch.has(o));
+    check(wrongly.length === 0, `不該有 handler 卻有：${wrongly.join(',')}`);
+
+    // 1029/1030 是最早被誤實作的一組，特別確認
+    check(un.no_case_anywhere.includes(1029), '1029 應歸類為「完全無 case」');
+    check(un.no_case_anywhere.includes(1030), '1030 應歸類為「完全無 case」');
+    check(un.s2c_only_in_client_dispatch.includes(6500), '6500 應歸類為「只在客戶端 S2C」');
+  }
+
+  // 每個有 handler 的 opcode 都應該有 schema，否則 relayAuto() 只能 skip
   const noSchema = py.relay.filter((o: number) => !sc0.lookup(o) && ![1101, 1102, 1103].includes(o));
   check(noSchema.length === 0, `轉發 op 缺 schema：${noSchema.join(',')}`);
 }

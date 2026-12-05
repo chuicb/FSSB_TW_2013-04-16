@@ -924,6 +924,39 @@ opcode 是「伺服器→客戶端」方向的封包，伺服器收到時不該�
 35 個必須重組、0 個無法處理**。少的 2 個是 1029/1030 —— 它們沒有
 handler（原版收到就丟棄），只有 S2C 用的欄位表。
 
+#### 轉發時會換號的 5 組（request / responder 配對）
+
+不是所有轉發都用原 opcode。這 5 個 handler 組包時寫死另一個號碼：
+
+| 收到 | 送出 | handler | 欄位 |
+|---|---|---|---|
+| 1230 | **1231** | `sub_A4CEE0` | 1 × u8 |
+| 1240 | **1241** | `sub_A4D080` | 3 × u8 |
+| 1304 | **1305** | `sub_A4CFA0` | 2 × u8 |
+| 6628 | **6629** | `sub_A4CAD0` | 空 |
+| 6660 | **6661** | `sub_A4C9B0` | 空 |
+
+判斷依據：這些 handler 呼叫 `CPacketComposer::ctor(v5, 1231)` 時傳的是
+**數字常數**，而不是先用 `sub_C6EFF0(a2)` 取回原 opcode。每組兩邊的
+欄位型別與數量都相同，所以只需換 opcode、payload 原樣。
+清單在 `tools/relay_ops.json` 的 `remap` 欄位。
+
+#### 110 個 opcode 的完整分類
+
+`tools/unrouted_ops.json` 把「不在伺服器派發表」的 38 個 opcode 分成三類，
+**72 + 5 + 3 + 30 = 110**，完全對上：
+
+| 分類 | 數量 | 說明 |
+|---|---:|---|
+| 伺服器 C2S 派發表 | 72 | 57 轉發 + 15 不轉發 |
+| remap 目標 | 5 | 1231、1241、1305、6629、6661（上面那張表） |
+| 只在客戶端 S2C 派發 | 3 | 5011、5013、6500 —— 只出現在 `sub_A25300` |
+| 完全沒有任何 case | 30 | 1029、1030、1036、1037、6501、6600–6618、6623、6630、6631、6640、6662、6706–6708 |
+
+`sub_A25300` 是 `CLogicLayer_Game` 的虛擬方法（`(this, op, payload)`，用
+`CPacketDecomposer` 建構），也就是**客戶端收 S2C 的派發表**。它沒有
+任何直接的呼叫者——透過 vtable 呼叫。
+
 #### 6633：長度由資料內容決定
 
 `sub_9848B0`（寫）與 `sub_A580D0`（讀）都是 `if (a2 == 1)` 才帶
@@ -2033,9 +2066,9 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 | 欄位編解碼層（Reader/Writer） | **完成** | 支援變長欄位與壓縮切換 |
 | 登入鏈 1101 / 1103 | **完成** | 真 TCP 端到端通過 |
 | 物件同步 1027–1035 | **完成（含廣播）** | 組包／解析往返 + 房間廣播；真 TCP 雙人驗證 |
-| 轉發範圍 | **已確定** | 57 個轉發、15 個不轉發、1029/1030 不處理（`tools/relay_ops.json`） |
+| 轉發範圍 | **已確定** | 57 轉發、15 不轉發、5 換號、3 只在客戶端、30 無 case（合計 110） |
 | 其餘 opcode 語意 | 部分 | 只有少數 op 有 handler 字串佐證（如 66xx 的違規訊息） |
-| 房間成員／加入離開 | **骨架完成** | `src/rooms.ts`；尚未接 1200/1230/1300 等房間 opcode |
+| 房間成員／加入離開 | **API 完成、opcode 未接** | 反編譯碼裡找不到「建立／加入房間」的 opcode：1300 是「同步玩家清單」（有 for 迴圈 + 變長），1230/1240/1304 是換號轉發，5011/6500 只在客戶端 S2C 派發。目前靠 `ROOM=<id>` 環境變數測試 |
 | 遊戲邏輯（對戰、物理、判定） | 未開始 | 轉發已通；判定與計分（6702–6705）待實作 |
 | 條件式長度（6633） | **完成** | `tailIf` 表達「2 / 19 兩種長度」，往返通過 |
 | opcode 欄位表 | **74 個全部建表** | 14 個人工確認 + 60 個由 `tools/gen_schemas_tail.py` 自動抽取（標 `auto`） |
@@ -2080,7 +2113,8 @@ node --experimental-strip-types server/test/e2e_tcp.ts     # 連線層
 | `server/` | 可執行的最小伺服器（TS，Node/Bun 皆可） |
 | `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json`。已修三個 bug：(1) `return sub_C6F2C0(...)` 這種直接 return 的讀取原本被忽略；(2) `sub_C6F2C0` 在讀取端是 f32（座標）不是 u32；(3) 陣列別名——`v8[2]` 這種用法代表還有後續讀取被 Hex-Rays 併進同一陣列 |
 | `tools/check_fields.py` | **抽取器的護欄**：11 個人工確認過的 op 的長度寫死，抽取器一改動就會被抓到 |
-| `tools/gen_relay.py` | 從 `00A4BE60` 算「哪些 opcode 會被轉發」→ `relay_ops.json` |
+| `tools/gen_relay.py` | 從 `00A4BE60` 算「哪些 opcode 會被轉發」與換號表 → `relay_ops.json` |
+| `tools/unrouted_ops.json` | 不在伺服器派發表的 38 個 opcode 的分類（讓 110 完全對上） |
 | `tools/gen_schemas_tail.py` | 從 `spec_fields.json` 產生 schemas.ts 的補充區塊（60 個 op） |
 | `tools/gen_spec_md.py` | 產生本文件 |
 | `tools/dispatch_final.json` | 派發表原始資料 |

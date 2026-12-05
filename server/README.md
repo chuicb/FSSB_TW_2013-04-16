@@ -101,6 +101,31 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 
 現況：**22 個可原樣轉發、35 個必須重組、0 個無法處理**。
 
+### 轉發時會換號的 5 組
+
+不是所有轉發都用原 opcode。這 5 個 handler 用 `CPacketComposer::ctor(v5, N)`
+傳**數字常數**，所以房間裡其他人看到的是新號碼：
+
+| 收到 | 送出 | handler | 欄位 |
+|---|---|---|---|
+| 1230 | 1231 | `sub_A4CEE0` | 1 × u8 |
+| 1240 | 1241 | `sub_A4D080` | 3 × u8 |
+| 1304 | 1305 | `sub_A4CFA0` | 2 × u8 |
+| 6628 | 6629 | `sub_A4CAD0` | 空 |
+| 6660 | 6661 | `sub_A4C9B0` | 空 |
+
+每組兩邊欄位型別數量都相同，所以只換 opcode、payload 原樣。
+`server/test/e2e_room.ts` 用真 TCP 驗 1304→1305 與 1230→1231。
+
+### 110 個 opcode 的分類
+
+`tools/unrouted_ops.json` 讓 110 完全對上：**72 派發 + 5 remap 目標 +
+3 只在客戶端 S2C（5011/5013/6500）+ 30 無 case = 110**。
+
+「無 case」包含 1029/1030（原版收到就丟棄）與 6600–6618、6706–6708 等。
+這些 opcode 只有欄位表（給 S2C 用），伺服器不該處理——測試會驗證它們
+沒有 handler。
+
 ### 欄位表的來源
 
 74 個 opcode 全部有欄位表：
@@ -120,7 +145,10 @@ PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 ROOM=1 PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts
 ```
 
-正式運作時應該由 1200 系列（建立／加入房間）的 handler 呼叫 `join()`。
+**注意：反編譯碼裡找不到「建立／加入房間」的 opcode。** 1300 的 handler
+`sub_A4D770` 有 `for` 迴圈 + 變長欄位，行為是「同步玩家清單」；1230/1240/1304
+都是換號轉發；5011/6500 只在客戶端 S2C 派發。房間物件應該由大廳流程建立，
+但那不在已反推的範圍內。所以目前仍是測試用的替代方案。
 
 ### 1027 / 1031 的雙格式要注意
 

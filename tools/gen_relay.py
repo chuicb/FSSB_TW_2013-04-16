@@ -57,8 +57,26 @@ def cases():
     return out
 
 
+def out_opcode(handler):
+    """handler 組包時用的 opcode。
+
+    回 `None` 代表沿用收到的 opcode（原版是
+    `v2 = sub_C6EFF0(a2); CPacketComposer::ctor(v8, v2)`），
+    回數字代表**轉發時會換號**（原版寫死 `ctor(v8, 1231)`）。
+
+    request/responder 配對：1230→1231、1240→1241、1304→1305、6628→6629。
+    """
+    for ln in handler:
+        m = re.search(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(\w+)\s*\)', ln)
+        if not m:
+            continue
+        arg = m.group(1)
+        return int(arg) if arg.isdigit() else None
+    return None
+
+
 def main():
-    relay, drop, unknown = [], [], []
+    relay, drop, unknown, remap = [], [], [], {}
     for op, call in sorted(cases().items()):
         m = re.search(r'sub_([0-9A-F]+)', call)
         handler = body(m.group(1)) if m else None
@@ -66,13 +84,18 @@ def main():
             unknown.append(op)
         elif any(SEND in x for x in handler):
             relay.append(op)
+            o = out_opcode(handler)
+            if o is not None and o != op:
+                remap[op] = o
         else:
             drop.append(op)
     out = {'relay': relay, 'drop': drop, 'unknown': unknown,
-           'source': DISPATCH, 'marker': SEND}
+           'remap': remap, 'source': DISPATCH, 'marker': SEND}
     path = os.path.join(os.path.dirname(__file__), 'relay_ops.json')
     json.dump(out, open(path, 'w'), indent=0)
-    print(f'relay {len(relay)} / drop {len(drop)} / unknown {len(unknown)} -> {path}')
+    print(f'relay {len(relay)} / drop {len(drop)} / unknown {len(unknown)} / remap {len(remap)} -> {path}')
+    for k, v in remap.items():
+        print(f'  {k} -> {v}')
 
 
 if __name__ == '__main__':

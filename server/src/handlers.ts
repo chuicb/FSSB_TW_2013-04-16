@@ -98,12 +98,24 @@ dispatch.set(1103, (ctx) => {
 //   - 1000、1243–1245、1301、5014–5015、6613、6619、6627、6702–6705、
 //     20005 有 handler 但不轉發（只改本機狀態或做判定）
 //   - 1035 也是轉發的一員（與 1032 同型的兩位元組封包），先前漏掉了
-const RELAY_OPS: number[] = JSON.parse(
-  readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8')).relay;
+const RELAY_TABLE: { relay: number[]; drop: number[]; remap: Record<string, number> } =
+  JSON.parse(readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8'));
+const RELAY_OPS: number[] = RELAY_TABLE.relay;
+
+/**
+ * 轉發時要換號的 opcode（原版 request / responder 配對）。
+ *
+ * 例：`sub_A4CEE0` 收到 1230，卻用 `CPacketComposer::ctor(v5, 1231)` 組包，
+ * 所以房間裡其他人看到的是 **1231**。這不是「原樣轉發」。
+ *
+ * 目前 5 組：1230→1231、1240→1241、1304→1305、6628→6629、6660→6661。
+ * 每組兩邊的欄位型別與數量都相同，所以只要換 opcode、payload 不變。
+ */
+const REMAP: Map<number, number> =
+  new Map(Object.entries(RELAY_TABLE.remap).map(([k, v]) => [Number(k), v]));
 
 /** 原版明確丟棄、或只改本機狀態不轉發的 opcode（用來避免「靜默丟棄」）。 */
-const DROP_OPS: number[] = JSON.parse(
-  readFileSync(new URL('../../tools/relay_ops.json', import.meta.url), 'utf8')).drop;
+const DROP_OPS: number[] = RELAY_TABLE.drop;
 
 // 注意：1101/1102/1103 雖然也在原版的轉發清單裡（原版會把角色資料再丟給
 // 房間），但本伺服器對這三個有專門的實作，所以不能覆蓋掉。
@@ -131,16 +143,21 @@ for (const op of RELAY_OPS) {
     // 有欄位表就依 C2S/S2C 是否同形決定「重組」或「原樣轉發」；
     // 沒有欄位表（59 個 opcode 尚未建表）時 relayAuto 會回 skip，
     // 這裡把它記下來而不是靜默丟掉。
-    const { mode, sent } = relayAuto(room, ctx.conn.sid, op, ctx.payload, rx, tx, {
-      c2s: lengthSetsOf(s, 'c2s'),
-      s2c: lengthSetsOf(s, 's2c'),
+    // 轉發時用的 opcode 可能與收到的不一樣（1230 → 1231 等 request/responder 配對）
+    const outOp = REMAP.get(op) ?? op;
+    const outSchema = outOp === op ? s : lookup(outOp);
+
+    const { mode, sent } = relayAuto(room, ctx.conn.sid, outOp, ctx.payload, rx, tx, {
+      c2s: lengthSetsOf(outSchema ?? s, 'c2s'),
+      s2c: lengthSetsOf(outSchema ?? s, 's2c'),
     });
     if (mode === 'skip') {
       if (process.env.LOG !== '0') console.log(`[${op}]   ⚠ 無欄位表，未轉發`);
       return;
     }
     if (process.env.LOG !== '0' && sent) {
-      console.log(`[${op}]   → 房間 ${room.id} 廣播 ${sent} 人（${mode === 'pass' ? '原樣' : '重組'}）`);
+      const tag = outOp === op ? `${op}` : `${op}→${outOp}`;
+      console.log(`[${tag}]   → 房間 ${room.id} 廣播 ${sent} 人（${mode === 'pass' ? '原樣' : '重組'}）`);
     }
   });
 }

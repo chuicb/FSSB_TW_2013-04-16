@@ -148,6 +148,18 @@ try {
   const got28 = await B.waitFor(1028);
   check(got28.payload.length === 11, `1028 收到 ${got28.payload.length} bytes（期望 11）`);
 
+  // request / responder 換號：A 送 1304，B 應收到 **1305**（不是 1304）
+  A.send(1304, new Uint8Array([5, 6]));
+  const got05 = await B.waitFor(1305);
+  check(got05.payload.length === 2, `1305 收到 ${got05.payload.length} bytes（期望 2）`);
+  check(got05.payload[0] === 5 && got05.payload[1] === 6, '1305 內容保留');
+  check(B.inbox.filter(m => m.op === 1304).length === 0, 'B 不應收到 1304（已被換號）');
+
+  // 1230 → 1231（1 byte payload）
+  A.send(1230, new Uint8Array([9]));
+  const got31 = await B.waitFor(1231);
+  check(got31.payload.length === 1 && got31.payload[0] === 9, '1230→1231 內容保留');
+
   A.close(); B.close();
 } catch (e) {
   console.log('FAIL:', (e as Error).message);
@@ -165,6 +177,6 @@ function build1028ForTest(): Uint8Array {
 }
 
 console.log(bad === 0
-  ? 'PASS: 兩人房間的 1027 廣播（15 → 19 bytes 升級）正確'
+  ? 'PASS: 兩人房間的 1027 升級、1028 轉發、1304→1305 / 1230→1231 換號都正確'
   : `${bad} 項失敗`);
 assert.equal(bad, 0);
