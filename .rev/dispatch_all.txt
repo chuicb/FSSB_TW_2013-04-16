@@ -1,0 +1,2713 @@
+### CInterfaceLayer  vt=01087744  s40=00FE0D9C(-)  s43=00FE0D9C(-)  s48=00448120  s50=005E77E0
+### CInterfaceLayer_AllUserPaper  vt=01089824  s40=006119C0(0)  s43=006119D0(0)  s48=00448120  s50=006117E0
+  [s40] 006119C0
+  [s43] 006119D0
+### CInterfaceLayer_BackGround  vt=010899EC  s40=00611FB0(2)  s43=00611A20(0)  s48=00448120  s50=00612080
+  [s40] 00611FB0
+    1        sub_611B70                                     if
+    2        sub_611B20                                     if
+  [s43] 00611A20
+### CInterfaceLayer_Channel  vt=01089BC4  s40=00618C30(18)  s43=00617160(42)  s48=00622D10  s50=00614670
+  [s40] 00618C30
+    2        sub_6603A0                                     case cond
+    3        sub_C6E600                                     case
+    4        sub_623B20                                     case
+    5        sub_784EB0                                     case cond
+    6        (inline)                                       case cond
+    8        sub_44F120                                     case
+    9        sub_C6E600                                     case cond
+    10       sub_623490                                     case cond
+    14       sub_784EB0                                     case
+    28       sub_C6E600                                     case cond
+    29       sub_42FF80                                     case cond
+    40       sub_C6E600                                     case cond sub
+    44       sub_623CA0                                     case cond
+    45       (inline)                                       case
+    200      sub_5A7D80                                     case cond
+    300      vt[9]                                          case
+    301      sub_5E9630                                     case cond
+    999      PostMessageA                                   case cond
+  [s43] 00617160
+    1004     sub_620DF0                                     case
+    1032     sub_6209D0                                     case
+    1501     sub_625F30                                     case
+    1502     sub_602DA0                                     case
+    1503     sub_602ED0                                     case
+    3504     sub_625680                                     case
+    3506     sub_6258A0                                     case
+    3508     sub_625E00                                     case
+    3510     sub_625CE0                                     case
+    3512     sub_625D70                                     case
+    3514     sub_625E90                                     case
+    5057     sub_622F90                                     case
+    5202     (inline)                                       case
+    5205     sub_5F50A0                                     case
+    5555     sub_622A10                                     case
+    6007     sub_6181C0                                     case
+    6009     sub_61FB00                                     case
+    6013     sub_6215D0                                     case
+    6070     sub_621AE0                                     case
+    6077     sub_6216D0                                     case
+    6080     sub_621A30                                     case
+    6082     sub_620760                                     case
+    6100     sub_61E880                                     case
+    6135     sub_61E530                                     case
+    6206     sub_621840                                     case
+    6212     sub_6242B0                                     case
+    7110     sub_6228E0                                     case
+    7112     sub_618140                                     case
+    7114     sub_624420                                     case
+    7418     sub_624120                                     case
+    8039     sub_622260                                     case
+    8308     sub_623090                                     case
+    8311     sub_617DA0                                     case
+    8318     sub_61B200                                     case
+    8354     sub_626090                                     case
+    8505     sub_623140                                     case
+    8551     sub_617B30                                     case
+    8741     sub_618070                                     case
+    9181     sub_617AA0                                     case
+    9185     sub_617820                                     case
+    15402    sub_618250                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_ChannelEntrance  vt=0108AB3C  s40=00630C70(0)  s43=00630ED0(0)  s48=00448120  s50=00630CA0
+  [s40] 00630C70
+  [s43] 00630ED0
+### CInterfaceLayer_ChannelList  vt=0108ACB4  s40=00631050(0)  s43=00630F80(0)  s48=00448120  s50=00631500
+  [s40] 00631050
+  [s43] 00630F80
+### CInterfaceLayer_ClubList  vt=0108B02C  s40=00634CD0(19)  s43=00635580(36)  s48=00448120  s50=00634440
+  [s40] 00634CD0
+    1        (inline)                                       case
+    2        sub_C6E600                                     case cond
+    3        sub_C6E600                                     case
+    4        (inline)                                       case
+    5        (inline)                                       case
+    6        sub_639D30                                     case cond sub
+    7        (inline)                                       case
+    8        (inline)                                       case
+    9        (inline)                                       case
+    10       (inline)                                       case
+    11       (inline)                                       case
+    12       (inline)                                       case
+    13       sub_63EEA0                                     case
+    14       sub_6367C0                                     case cond
+    15       (inline)                                       case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_C415F0                                     case
+    default  (inline)                                       default
+  [s43] 00635580
+    1004     sub_636A60                                     case
+    1501     sub_63F180                                     case
+    5002     sub_63CD70                                     case
+    6039     sub_6390D0                                     case
+    6077     sub_639750                                     case
+    6152     sub_63D7E0                                     case
+    6168     sub_636270                                     case
+    6172     sub_63DAB0                                     case
+    6306     sub_639290                                     case
+    6308     sub_63CCB0                                     case
+    6311     sub_63C7F0                                     case
+    6314     sub_63C850                                     case
+    6317     sub_63CD10                                     case
+    6331     sub_63D120                                     case
+    6340     sub_63D2C0                                     case
+    6341     sub_63D780                                     case
+    6414     sub_638E70                                     case
+    6441     sub_637510                                     case
+    6443     sub_6377A0                                     case
+    6446     sub_637AC0                                     case
+    6451     sub_635C10                                     case
+    6453     sub_638D30                                     case
+    6457     sub_6386E0                                     case
+    6488     sub_6383C0                                     case
+    6508     sub_63DBE0                                     case
+    6511     sub_6361B0                                     case
+    6513     sub_635F70                                     case
+    6712     sub_63CA90                                     case
+    6728     sub_6392F0                                     case
+    6730     sub_639350                                     case
+    7112     sub_779C80                                     case
+    7420     sub_63D930                                     case
+    7422     sub_63D9F0                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_ClubLobby  vt=0108B924  s40=00644C40(24)  s43=00642EC0(59)  s48=0064D4A0  s50=00642830
+  [s40] 00644C40
+    0        sub_648BE0                                     case
+    1        sub_655180                                     case
+    2        sub_648920                                     case cond
+    3        sub_645C50                                     case cond
+    4        sub_645A70                                     case
+    5        sub_645C50                                     case
+    6        sub_645E70                                     case cond sub
+    8        sub_646280                                     case
+    9        vt[9]                                          case cond
+    11       sub_646410                                     case
+    12       sub_656840                                     case
+    13       sub_657170                                     case
+    14       sub_657450                                     case
+    15       sub_657690                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_5E9130                                     case
+    20       sub_5E9130                                     case
+    26       sub_646680                                     case
+    41       sub_42FF80                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   if cond
+    1021     sub_5FD010                                     if cond
+    default  (inline)                                       default
+  [s43] 00642EC0
+    1004     sub_649250                                     case
+    1501     sub_657BC0                                     case
+    3002     unknown_libname_220                            case
+    3004     sub_644670                                     case
+    3012     sub_64C6E0                                     case
+    3461     sub_6481D0                                     case
+    5002     sub_64B890                                     case
+    5202     vt[48]                                         case
+    6011     sub_64C070                                     case
+    6030     sub_64CA30                                     case
+    6039     sub_64C520                                     case
+    6045     sub_64ACF0                                     case
+    6062     sub_64AF20                                     case
+    6068     sub_643D60                                     case
+    6077     sub_64E670                                     case
+    6102     sub_64B440                                     case
+    6152     sub_64ADC0                                     case
+    6168     sub_650E40                                     case
+    6172     sub_64F520                                     case
+    6220     sub_64E710                                     case
+    6301     sub_64FDB0                                     case
+    6302     sub_650170                                     case
+    6306     sub_650360                                     case
+    6308     sub_650D20                                     case
+    6311     sub_650820                                     case
+    6314     sub_650880                                     case
+    6317     sub_650D80                                     case
+    6331     sub_64EDE0                                     case
+    6336     sub_64FB80                                     case
+    6340     sub_64F6C0                                     case
+    6341     sub_650DE0                                     case
+    6344     sub_6559C0                                     case
+    6346     sub_656190                                     case
+    6348     sub_655790                                     case
+    6350     sub_655F60                                     case
+    6412     sub_64B710                                     case
+    6420     vt[44]                                         case
+    6421     vt[45]                                         case
+    6496     sub_6445B0                                     case
+    6712     sub_650B00                                     case
+    6726     sub_64FFB0                                     case
+    6728     sub_6503C0                                     case
+    6730     sub_650420                                     case
+    6740     sub_644390                                     case
+    6813     sub_6438C0                                     case
+    7108     sub_64E770                                     case
+    7112     sub_779C80                                     case
+    7201     sub_64E200                                     case
+    7420     sub_6566C0                                     case
+    7422     sub_656780                                     case
+    8002     sub_649F70                                     case
+    8006     sub_64A7E0                                     case
+    8020     sub_649C20                                     case
+    8280     sub_6439D0                                     case
+    8281     vt[56]                                         case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    10022    sub_6578E0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_ClubManage  vt=0108C564  s40=0065DF40(5)  s43=0065AD90(93)  s48=00448120  s50=0065AAF0
+  [s40] 0065DF40
+    6        sub_65E0B0                                     case
+    7        sub_65E250                                     case cond
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 0065AD90
+    6039     sub_65B050                                     case
+    6152     sub_65B460                                     case
+    6311     sub_65C900                                     case
+    6414     sub_65B330                                     if
+    6427     sub_65C090                                     if
+    6429     sub_65C2F0                                     case
+    6430     (inline)                                       case
+    6431     (inline)                                       case
+    6432     (inline)                                       case
+    6433     (inline)                                       case
+    6434     (inline)                                       case
+    6435     (inline)                                       case
+    6436     (inline)                                       case
+    6437     (inline)                                       case
+    6438     (inline)                                       case
+    6439     (inline)                                       case
+    6440     (inline)                                       case
+    6441     (inline)                                       case
+    6442     (inline)                                       case
+    6443     (inline)                                       case
+    6444     (inline)                                       case
+    6445     (inline)                                       case
+    6446     sub_65B650                                     case
+    6447     (inline)                                       case
+    6448     (inline)                                       case
+    6449     (inline)                                       case
+    6450     (inline)                                       case
+    6451     (inline)                                       case
+    6452     (inline)                                       case
+    6453     (inline)                                       case
+    6454     (inline)                                       case
+    6455     (inline)                                       case
+    6456     (inline)                                       case
+    6457     (inline)                                       case
+    6458     (inline)                                       case
+    6459     (inline)                                       case
+    6460     (inline)                                       case
+    6461     (inline)                                       case
+    6462     (inline)                                       case
+    6463     (inline)                                       case
+    6464     (inline)                                       case
+    6465     (inline)                                       case
+    6466     (inline)                                       case
+    6467     (inline)                                       case
+    6468     (inline)                                       case
+    6469     (inline)                                       case
+    6470     (inline)                                       case
+    6471     (inline)                                       case
+    6472     (inline)                                       case
+    6473     (inline)                                       case
+    6474     (inline)                                       case
+    6475     (inline)                                       case
+    6476     (inline)                                       case
+    6477     (inline)                                       case
+    6478     (inline)                                       case
+    6479     (inline)                                       case
+    6480     (inline)                                       case
+    6481     (inline)                                       case
+    6482     (inline)                                       case
+    6483     (inline)                                       case
+    6484     (inline)                                       case
+    6485     (inline)                                       case
+    6486     (inline)                                       case
+    6487     (inline)                                       case
+    6488     (inline)                                       case
+    6489     (inline)                                       case
+    6490     (inline)                                       case
+    6491     (inline)                                       case
+    6492     (inline)                                       case
+    6493     (inline)                                       case
+    6494     (inline)                                       case
+    6495     (inline)                                       case
+    6496     (inline)                                       case
+    6497     (inline)                                       case
+    6498     (inline)                                       case
+    6499     (inline)                                       case
+    6500     (inline)                                       case
+    6501     (inline)                                       case
+    6502     sub_65B5B0                                     case
+    6503     (inline)                                       case
+    6504     (inline)                                       case
+    6505     (inline)                                       case
+    6506     (inline)                                       case
+    6507     (inline)                                       case
+    6508     (inline)                                       case
+    6509     (inline)                                       case
+    6510     (inline)                                       case
+    6511     (inline)                                       case
+    6512     (inline)                                       case
+    6513     (inline)                                       case
+    6514     (inline)                                       case
+    6515     sub_65AF50                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_CoachCardPopup  vt=010A73A4  s40=008D3EA0(2)  s43=008D3D90(0)  s48=00448120  s50=008D5850
+  [s40] 008D3EA0
+    1        sub_8D3F40                                     if
+    2        sub_8D3F80                                     if
+  [s43] 008D3D90
+### CInterfaceLayer_CoachCardShop  vt=010A761C  s40=008D7260(6)  s43=008D82B0(27)  s48=00448120  s50=008D7C00
+  [s40] 008D7260
+    1        sub_8D7670                                     if
+    2        sub_8D7980                                     if
+    13       sub_8DF5E0                                     if
+    16       sub_7B7A60                                     if
+    17       sub_7B7A60                                     if
+    999      PostMessageA                                   if
+  [s43] 008D82B0
+    1501     sub_8DFA50                                     case
+    5002     sub_8D87D0                                     case
+    6039     sub_8DDBE0                                     case
+    6062     sub_8DC980                                     case
+    6077     sub_8DD700                                     case
+    6102     sub_8DCF00                                     case
+    6152     sub_8DD2A0                                     case
+    6172     sub_8DD420                                     case
+    6220     sub_8DD7A0                                     case
+    6306     sub_8DDDA0                                     case
+    6308     sub_8DE0A0                                     case
+    6311     sub_8DDE00                                     case
+    6314     sub_8DDE60                                     case
+    6317     sub_8DE100                                     case
+    6331     sub_8DE160                                     case
+    6340     sub_8DE300                                     case
+    6341     sub_8DE7C0                                     case
+    6412     sub_8DD120                                     case
+    6767     sub_8DFB60                                     case
+    6801     sub_8D8B90                                     case
+    6805     sub_8D8FA0                                     case
+    6807     sub_8D9320                                     case
+    6831     sub_8DD800                                     case
+    7112     sub_779C80                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_CreateChar_1  vt=0108C864  s40=0065F7C0(6)  s43=0065FDC0(2)  s48=00448120  s50=0065FB70
+  [s40] 0065F7C0
+    0        sub_65F910                                     case
+    1        (inline)                                       case
+    2        sub_6603E0                                     case
+    3        sub_65F8D0                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 0065FDC0
+    7112     sub_779C80                                     if
+    9303     sub_5FD2F0                                     if
+### CInterfaceLayer_CreateChar_2  vt=0108CA8C  s40=006615D0(5)  s43=00662810(6)  s48=00448120  s50=006625A0
+  [s40] 006615D0
+    1        sub_664730                                     case
+    3        sub_6621F0                                     if
+    8        sub_44F120                                     case
+    9        sub_664730                                     case
+    999      memcpy                                         case
+  [s43] 00662810
+    6070     sub_6666C0                                     case
+    6080     sub_666CA0                                     case
+    7112     sub_779C80                                     case
+    8037     sub_665170                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_CreateChar_PCBang  vt=010A42F4  s40=00897FC0(1)  s43=008984B0(4)  s48=00448120  s50=00898210
+  [s40] 00897FC0
+    999      memcpy                                         if
+  [s43] 008984B0
+    8503     sub_8996E0                                     case
+    8507     sub_8995E0                                     case
+    8509     sub_8992B0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_CreateChar_Special1  vt=0108D464  s40=00668510(6)  s43=00668C50(7)  s48=00448120  s50=00668A00
+  [s40] 00668510
+    0        sub_668690                                     case
+    1        sub_668670                                     case
+    3        sub_668630                                     case
+    4        sub_66E8A0                                     case
+    999      memcpy                                         case
+    default  (inline)                                       default
+  [s43] 00668C50
+    7112     sub_779C80                                     case
+    8044     sub_66A070                                     case
+    8052     sub_668E70                                     case
+    8054     sub_668D90                                     case
+    8717     sub_6691F0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_CreateChar_Special2  vt=0108DF24  s40=00671420(7)  s43=00671E00(5)  s48=00448120  s50=00671B40
+  [s40] 00671420
+    0        sub_671740                                     case
+    3        sub_671940                                     case
+    8        sub_6762D0                                     case
+    9        sub_6742C0                                     case cond
+    10       sub_671560                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 00671E00
+    6080     sub_675FB0                                     case
+    7112     sub_779C80                                     case
+    8044     sub_6746A0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_Dropdown  vt=0108E15C  s40=0067B7C0(4)  s43=00678670(0)  s48=00448120  s50=0067BB40
+  [s40] 0067B7C0
+    2        memcpy                                         case
+    3        sub_C6E600                                     case cond
+    10009    (inline)                                       case
+    10028    (inline)                                       case
+  [s43] 00678670
+### CInterfaceLayer_Episode  vt=010AA3EC  s40=0092B030(1)  s43=0092AFD0(0)  s48=00448120  s50=0092B700
+  [s40] 0092B030
+    0        (inline)                                       if
+  [s43] 0092AFD0
+### CInterfaceLayer_Game  vt=0108EEFC  s40=00685F30(72)  s43=00685DD0(0)  s48=00448120  s50=0068FC20
+  [s40] 00685F30
+    0        vt[69] (via LABEL_7)                           case
+    1        sub_69C910                                     case
+    2        sub_69D060                                     case
+    3        sub_69D270                                     case
+    4        sub_69D320                                     case
+    5        sub_69F100                                     case
+    6        sub_69F090                                     case
+    7        sub_69DA50                                     case
+    8        sub_69F1C0                                     case
+    10       sub_6A23A0                                     case
+    11       sub_6A28C0                                     case
+    12       sub_6A2D50                                     case
+    13       sub_696E20                                     case
+    14       sub_69C6F0 (via LABEL_8)                       case
+    15       vt[70] (via LABEL_9)                           case
+    16       sub_69F470                                     case
+    17       sub_69F880                                     case
+    18       sub_696CD0                                     case
+    19       unknown_libname_237 (via LABEL_14)             case
+    20       sub_6A33F0                                     case
+    21       sub_6A3300                                     case
+    22       sub_69C190 (via LABEL_15)                      case
+    23       sub_69C550 (via LABEL_16)                      case
+    25       sub_69D3F0                                     case
+    26       sub_69D880                                     case
+    27       sub_69D5D0                                     case
+    28       sub_69D690                                     case
+    29       sub_697050                                     case
+    30       sub_688810                                     case
+    33       sub_688180                                     case
+    42       sub_6A38A0 (via LABEL_17)                      case
+    43       sub_6971B0                                     case
+    44       sub_697490                                     case
+    45       sub_6A6680                                     case
+    46       sub_6A68F0                                     case
+    47       sub_6A6980                                     case
+    48       sub_6A69E0                                     case
+    49       sub_6974B0                                     case
+    50       sub_6887F0                                     case
+    51       vt[68]                                         case
+    52       sub_687D80                                     case
+    53       sub_687D60                                     case
+    54       sub_687ED0                                     case
+    55       sub_687F90                                     case
+    56       sub_688010 (via LABEL_18)                      case
+    57       sub_687840 (via LABEL_19)                      case
+    58       sub_6881D0                                     case
+    59       sub_6877C0                                     case
+    60       sub_687740                                     case
+    61       unknown_libname_238                            case
+    62       sub_69FBA0                                     case
+    63       sub_687490 (via LABEL_20)                      case
+    64       sub_687560 (via LABEL_21)                      case
+    65       sub_687640 (via LABEL_22)                      case
+    67       sub_6876A0                                     case
+    68       sub_687120                                     case
+    69       sub_686EE0                                     case
+    70       sub_687040                                     case
+    71       sub_687AD0 (via LABEL_23)                      case
+    72       sub_686CC0 (via LABEL_24)                      case
+    73       sub_6AA190 (via LABEL_25)                      case
+    74       sub_6AA2C0 (via LABEL_26)                      case
+    75       sub_6AA420 (via LABEL_27)                      case
+    76       sub_6AA580 (via LABEL_28)                      case
+    77       sub_6AA880 (via LABEL_29)                      case
+    78       sub_6AAEB0                                     case
+    80       sub_69D6E0                                     case
+    81       sub_687970 (via LABEL_30)                      case
+    82       sub_6AB490                                     case
+    83       sub_6AB7A0                                     case
+    998      (inline)                                       case
+    default  (inline)                                       default
+  [s43] 00685DD0
+### CInterfaceLayer_GamePlayGround  vt=010AA964  s40=00933F60(41)  s43=00685DD0(0)  s48=00448120  s50=00932DD0
+  [s40] 00933F60
+    0        vt[69]                                         case
+    5        sub_69F100                                     case
+    6        sub_69F090                                     case
+    7        sub_69DA50                                     case
+    10       sub_6A23A0                                     case
+    11       sub_6A28C0                                     case
+    13       sub_696E20                                     case
+    14       sub_69C6F0                                     case
+    15       vt[70]                                         case
+    18       sub_696CD0                                     case
+    19       unknown_libname_237                            case
+    20       sub_6A33F0                                     case
+    21       sub_6A3300                                     case
+    22       sub_69C190                                     case
+    23       sub_69C550                                     case
+    37       sub_936140                                     case
+    38       sub_9362E0                                     case
+    39       sub_936830                                     case
+    40       sub_9369B0                                     case
+    41       sub_936770                                     case
+    42       sub_6A38A0                                     case
+    43       sub_6971B0                                     case
+    44       sub_697490                                     case
+    49       sub_6974B0                                     case
+    51       vt[68]                                         case
+    53       sub_687D60                                     case
+    57       sub_687840                                     case
+    71       sub_687AD0                                     case
+    72       sub_686CC0                                     case
+    73       sub_6AA190                                     case
+    74       sub_6AA2C0                                     case
+    75       sub_6AA420                                     case
+    76       sub_6AA580                                     case
+    77       sub_6AA880                                     case
+    79       sub_696DD0                                     case
+    81       sub_687970                                     case
+    998      (inline)                                       case
+    999      sub_69F150                                     case
+    10038    sub_934430                                     case
+    10039    sub_936080                                     case
+    default  (inline)                                       default
+  [s43] 00685DD0
+### CInterfaceLayer_GamePractice  vt=010AAFAC  s40=00937D00(62)  s43=00685DD0(0)  s48=00448120  s50=0093C330
+  [s40] 00937D00
+    0        vt[69]                                         case
+    1        sub_69C910                                     case
+    2        sub_69D060                                     case
+    3        sub_69D270                                     case
+    5        sub_69F100                                     case
+    6        sub_69F090                                     case
+    7        sub_69DA50                                     case
+    8        sub_69F1C0                                     case
+    10       sub_6A23A0                                     case
+    11       sub_9378B0                                     case
+    12       sub_6A2D50                                     case
+    13       sub_696E20                                     case
+    14       sub_69C6F0                                     case
+    15       vt[70]                                         case
+    16       sub_69F470                                     case
+    17       sub_69F880                                     case
+    18       sub_696CD0                                     case
+    19       unknown_libname_237                            case
+    20       sub_6A33F0                                     case
+    21       sub_6A3300                                     case
+    22       sub_69C190                                     case
+    23       sub_69C550                                     case
+    29       sub_697050                                     case
+    30       sub_688810                                     case
+    33       sub_688180                                     case
+    34       sub_9423D0                                     case
+    35       unknown_libname_392                            case
+    36       sub_942450                                     case
+    42       sub_6A38A0                                     case
+    43       sub_6971B0                                     case
+    44       sub_697490                                     case
+    45       sub_6A6680                                     case
+    46       sub_6A68F0                                     case
+    47       sub_6A6980                                     case
+    48       sub_6A69E0                                     case
+    49       sub_6974B0                                     case
+    50       sub_6887F0                                     case
+    51       vt[68]                                         case
+    52       sub_687D80                                     case
+    53       sub_687D60                                     case
+    54       sub_687ED0                                     case
+    55       sub_687F90                                     case
+    56       sub_688010                                     case
+    57       sub_687840                                     case
+    59       sub_6877C0                                     case
+    60       sub_687740                                     case
+    61       unknown_libname_238                            case
+    62       sub_69FBA0                                     case
+    63       sub_687490                                     case
+    64       sub_687560                                     case
+    65       sub_687640                                     case
+    66       sub_69FB60                                     case
+    71       sub_687AD0                                     case
+    72       sub_686CC0                                     case
+    73       sub_6AA190                                     case
+    74       sub_6AA2C0                                     case
+    75       sub_6AA420                                     case
+    76       sub_6AA580                                     case
+    77       sub_6AA880                                     case
+    81       sub_687970                                     case
+    998      (inline)                                       case
+    999      sub_69F150                                     if
+  [s43] 00685DD0
+### CInterfaceLayer_GroupBattle  vt=010A7F94  s40=008F7770(2)  s43=008F7640(0)  s48=00448120  s50=008F7750
+  [s40] 008F7770
+    1        sub_8FB890                                     if cond
+    2        vt[11]                                         if
+  [s43] 008F7640
+### CInterfaceLayer_GroupBattleList  vt=010A8744  s40=008FD2C0(5)  s43=008FCCC0(0)  s48=00448120  s50=008FE040
+  [s40] 008FD2C0
+    1        sub_901420                                     case sub
+    3        sub_901420                                     case
+    4        strcpy                                         case
+    999      vt[11]                                         if
+    default  vt[11]                                         default cond
+  [s43] 008FCCC0
+### CInterfaceLayer_GroupBattleResult  vt=0107A0FC  s40=004492D0(1)  s43=00449210(0)  s48=00448120  s50=00449800
+  [s40] 004492D0
+    0        sub_44AFD0                                     if
+  [s43] 00449210
+### CInterfaceLayer_IDCheck  vt=01091724  s40=006AD7E0(4)  s43=006AD9F0(12)  s48=006ADBE0  s50=006AD620
+  [s40] 006AD7E0
+    1        memcpy                                         case
+    2        sub_C6E600                                     case
+    3        sub_C6E600                                     case
+    999      PostMessageA                                   case
+  [s43] 006AD9F0
+    1004     sub_6AE440                                     case
+    5202     (inline)                                       case
+    6009     sub_6AE570                                     case
+    6082     sub_6AE650                                     case
+    6386     unknown_libname_244                            if
+    6414     sub_6ADD10                                     if
+    8101     sub_6AE790                                     if
+    8103     sub_6AED50                                     case
+    8105     sub_6AF160                                     case
+    10011    sub_6AF440                                     case
+    10013    sub_6AF810                                     if
+    10015    sub_6AFBF0                                     if
+### CInterfaceLayer_Info  vt=0109189C  s40=006B0930(1)  s43=006AFF50(0)  s48=00448120  s50=006B0620
+  [s40] 006B0930
+    1        sub_6B0960                                     if
+  [s43] 006AFF50
+### CInterfaceLayer_Invite  vt=01091B0C  s40=006B2EE0(1)  s43=006B1A90(0)  s48=00448120  s50=006B20C0
+  [s40] 006B2EE0
+    1        sub_6B4770                                     if cond sub
+  [s43] 006B1A90
+### CInterfaceLayer_Item  vt=010B66A4  s40=00AF2370(11)  s43=00AF4640(20)  s48=00448120  s50=00AF4360
+  [s40] 00AF2370
+    0        sub_AFBBF0                                     case cond
+    1        sub_AF27B0                                     case
+    2        sub_AF4050                                     case
+    4        sub_AF4190                                     case
+    5        sub_AF3DD0                                     case
+    13       sub_AFBEC0                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_AF9150                                     case
+    999      memcpy                                         case
+    default  (inline)                                       default
+  [s43] 00AF4640
+    5002     sub_AFB0B0                                     case
+    6011     sub_AF68F0                                     case
+    6039     sub_AFAB30                                     case
+    6064     sub_AF8F80                                     case
+    6066     sub_AF63A0                                     case
+    6068     sub_AF5B50                                     case
+    6070     sub_AF7170                                     case
+    6077     sub_AF6790                                     case
+    6080     sub_AF6220                                     case
+    6306     sub_AFACF0                                     case
+    6308     sub_AFAFF0                                     case
+    6311     sub_AFAD50                                     case
+    6314     sub_AFADB0                                     case
+    6317     sub_AFB050                                     case
+    6331     sub_AFB3D0                                     case
+    6340     sub_AFB570                                     case
+    6341     sub_AFBA10                                     case
+    7420     sub_AFBA70                                     case
+    7422     sub_AFBB30                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_ItemPopup  vt=01091DD4  s40=006B52A0(8)  s43=006B4F30(0)  s48=00448120  s50=006BC9D0
+  [s40] 006B52A0
+    0        sub_6B5DB0                                     case
+    1        sub_6B6610                                     case
+    2        unknown_libname_247                            case cond
+    8        sub_6C2250                                     case
+    10       sub_6B5990                                     case
+    13       sub_6B5390                                     case
+    14       sub_6B53D0                                     case
+    default  (inline)                                       default
+  [s43] 006B4F30
+### CInterfaceLayer_ItemShop  vt=0109257C  s40=006C9C10(12)  s43=006CD310(41)  s48=00448120  s50=006CCA70
+  [s40] 006C9C10
+    0        sub_6DEA20                                     case cond sub
+    1        sub_6CA430                                     case
+    4        sub_6CC630                                     case
+    5        sub_6CC280                                     case
+    13       sub_6E0E60                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    21       sub_C6E600                                     case
+    22       sub_6CC740                                     case
+    23       sub_6CA250                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 006CD310
+    1501     sub_6E1DB0                                     case
+    5002     sub_6DD320                                     case
+    6011     sub_6D57C0                                     case
+    6039     sub_6DBE60                                     case
+    6062     sub_6D3520                                     case
+    6064     sub_6DB4E0                                     case
+    6068     sub_6D49D0                                     case
+    6070     sub_6D7CB0                                     case
+    6077     sub_6D5450                                     case
+    6080     sub_6D5020                                     case
+    6094     sub_6DCC60                                     case
+    6096     sub_6DCA00                                     case
+    6102     sub_6D3960                                     case
+    6110     sub_6DE9C0                                     case
+    6152     sub_6D3E80                                     case
+    6172     sub_6D4180                                     case
+    6190     sub_6DDDA0                                     case
+    6192     sub_6DE530                                     case
+    6220     sub_6D5760                                     case
+    6306     sub_6DC020                                     case
+    6308     sub_6DC9A0                                     case
+    6311     sub_6DC4E0                                     case
+    6314     sub_6DC540                                     case
+    6317     sub_6DD2C0                                     case
+    6331     sub_6DD6E0                                     case
+    6340     sub_6DD880                                     case
+    6341     sub_6DDD40                                     case
+    6412     sub_6D3B80                                     case
+    6712     sub_6DC780                                     case
+    6728     sub_6DC080                                     case
+    6730     sub_6DC0E0                                     case
+    6736     sub_6D3D00                                     case
+    6765     sub_6E1540                                     case
+    6767     sub_6E20B0                                     case
+    6813     sub_6CDA20                                     case
+    7112     sub_779C80                                     case
+    7420     sub_6D4000                                     case
+    7422     sub_6D40C0                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_Loading  vt=01093074  s40=006EB7A0(4)  s43=006E75D0(0)  s48=00448120  s50=006EAD60
+  [s40] 006EB7A0
+    1        sub_C3B7F0                                     case
+    2        vt[16]                                         case
+    3        sub_6EBE30                                     case cond
+    4        sub_FD6D50                                     case
+  [s43] 006E75D0
+### CInterfaceLayer_Lobby  vt=01093684  s40=006F1310(42)  s43=006F4690(97)  s48=00710640  s50=006F37B0
+  [s40] 006F1310
+    0        sub_71EE40                                     case
+    1        sub_7121C0                                     case
+    2        sub_7127C0                                     case
+    3        sub_712AE0                                     case cond
+    4        sub_8438B0                                     case
+    5        sub_712AE0                                     case
+    6        sub_711E40                                     case cond
+    7        sub_71F390                                     case
+    8        sub_71F390                                     case
+    9        sub_6F0C70                                     case
+    10       sub_706C00                                     case
+    11       sub_706E70                                     case
+    12       sub_6F2B10                                     case
+    13       sub_6F2F90                                     case
+    14       sub_6F3270                                     case
+    15       sub_6F34B0                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_5E9130                                     case
+    20       sub_7125E0                                     case
+    21       sub_7131B0                                     case
+    26       sub_7076C0                                     case
+    32       sub_71F390                                     case
+    34       sub_712000 (via LABEL_84)                      case
+    35       sub_712AE0                                     case
+    36       sub_6F6BE0                                     case cond
+    37       sub_6FE0D0                                     case cond
+    38       sub_6FE7A0                                     case cond
+    39       vt[9]                                          case
+    41       sub_42FF80                                     case
+    42       sub_6F0C70                                     case
+    43       sub_7131B0                                     case
+    44       sub_6F7140                                     case cond
+    45       sub_725840                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   case cond
+    1021     sub_5FD010                                     case cond
+    3107     sub_712F50                                     case
+    3108     sub_713080                                     case
+    10007    (inline)                                       if
+    10032    sub_723120                                     if
+    default  (inline)                                       default
+  [s43] 006F4690
+    1004     sub_707910                                     case
+    1501     sub_723EA0                                     case
+    3002     sub_709E00                                     case
+    3004     sub_5FFB60                                     case
+    3006     sub_707E00                                     case
+    3008     sub_7083E0                                     case
+    3012     sub_70CD10                                     case
+    3451     sub_709B10                                     if
+    3461     sub_709C90                                     if
+    3502     sub_722FD0                                     if
+    3506     sub_722EF0                                     case
+    3514     sub_70D480                                     case
+    4010     sub_B0CDE0                                     case
+    5002     sub_70C350                                     if
+    5042     sub_6F75C0                                     if
+    5202     vt[48]                                         case
+    5317     sub_70D1A0                                     case
+    5319     sub_723040                                     case
+    5504     sub_5F5F60                                     if
+    5506     sub_722670                                     case
+    5508     sub_722530                                     case
+    5510     sub_7223F0                                     case
+    6011     sub_70D5E0                                     case
+    6017     sub_B0BE80                                     case
+    6030     sub_B0D6D0                                     case
+    6039     sub_7188B0                                     case
+    6041     sub_6F74F0                                     case
+    6045     sub_70B630                                     case
+    6062     sub_70B860                                     case
+    6068     sub_718D10                                     case
+    6077     sub_71A0B0                                     case
+    6084     vt[49]                                         case
+    6102     sub_70BE00                                     case
+    6152     sub_70B6E0                                     case
+    6168     sub_7209B0                                     case
+    6172     sub_71B940                                     case
+    6220     sub_6F7560                                     case
+    6301     sub_71D350                                     if
+    6302     sub_71E030                                     case
+    6306     sub_71D6D0                                     case
+    6308     sub_71E220                                     case
+    6311     sub_71DB70                                     case
+    6314     sub_71DBD0                                     case
+    6317     sub_71E280                                     case
+    6331     sub_71B070                                     case
+    6336     sub_71C020                                     case
+    6340     sub_71BAF0                                     case
+    6341     sub_71BFC0                                     case
+    6344     sub_71C480                                     case
+    6346     sub_71CDC0                                     case
+    6348     sub_71C250                                     case
+    6350     sub_71CB90                                     case
+    6354     sub_6F5F90                                     case
+    6412     sub_70C050                                     case
+    6420     vt[44]                                         case
+    6421     vt[45]                                         case
+    6712     sub_71DE10                                     case
+    6726     sub_71D510                                     case
+    6728     sub_71D730                                     case
+    6730     sub_71D790                                     case
+    6736     sub_70C1D0                                     case
+    6740     sub_720C40                                     case
+    6767     sub_725010                                     case
+    6773     sub_725140                                     case
+    6813     sub_6F5E40                                     case
+    6835     sub_B0D500                                     case cond
+    6896     sub_B0E380                                     case
+    7077     sub_6F7270                                     case
+    7100     sub_725AF0                                     case
+    7101     sub_725D10                                     case
+    7108     sub_71A320                                     case
+    7112     sub_779C80                                     case
+    7201     sub_7112E0                                     case
+    7301     sub_B0D220                                     case
+    7420     sub_70CB90                                     case
+    7422     sub_70CC50                                     case
+    8002     sub_719430                                     case
+    8006     sub_708AE0                                     case
+    8020     sub_708170                                     case
+    8066     sub_709670                                     case
+    8070     sub_B0DE60                                     case
+    8081     sub_7075E0                                     case
+    8083     sub_707630                                     case
+    8212     sub_6F6790                                     case
+    8262     sub_6F6660                                     case
+    8280     sub_6F67F0                                     case
+    8281     vt[56]                                         case
+    8437     sub_7230B0                                     if
+    8613     sub_721D10                                     if
+    8619     sub_721470                                     if
+    8801     sub_6F6450                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    10022    sub_721150                                     case
+    32100    sub_722AF0                                     if
+    40000    sub_AE81E0                                     if
+    default  (inline)                                       default
+### CInterfaceLayer_Login  vt=010949EC  s40=0072C7C0(3)  s43=0072AE20(7)  s48=0072C190  s50=0072A910
+  [s40] 0072C7C0
+    1        sub_C3B7F0                                     if
+    2        sub_C3B7F0                                     if
+    3        PostMessageA                                   if
+  [s43] 0072AE20
+    1004     sub_72AF20                                     case
+    1501     sub_72DF40                                     case
+    3408     sub_72BBB0                                     case
+    5202     (inline)                                       case
+    5555     sub_72C140                                     case
+    7114     sub_72C5F0                                     case
+    20001    sub_72C230                                     case
+### CInterfaceLayer_MatchRecord  vt=01088EBC  s40=00605D90(1)  s43=00605AF0(0)  s48=00448120  s50=00606120
+  [s40] 00605D90
+    1        (inline)                                       if
+  [s43] 00605AF0
+### CInterfaceLayer_Mission  vt=010B4ECC  s40=00AD9760(0)  s43=00ADC410(0)  s48=00448120  s50=00ADA020
+  [s40] 00AD9760
+  [s43] 00ADC410
+### CInterfaceLayer_MyClub  vt=01094FC4  s40=007387B0(19)  s43=0072F360(41)  s48=00448120  s50=0072F060
+  [s40] 007387B0
+    0        sub_737550                                     case
+    1        (inline)                                       case
+    2        vt[9]                                          case
+    3        sub_C6E600                                     case cond
+    4        sub_C6E600                                     case
+    5        sub_C6E600                                     case
+    6        sub_733950                                     case cond
+    9        vt[9]                                          case cond
+    12       sub_739620                                     case
+    13       sub_73BD00                                     case
+    14       sub_739AC0                                     case
+    15       sub_739D00                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    26       vt[9]                                          case
+    41       sub_42FF80                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   if cond
+    default  (inline)                                       default
+  [s43] 0072F360
+    1004     sub_72FE90                                     case
+    5002     sub_73A4F0                                     case
+    6039     sub_731780                                     case
+    6077     sub_731E00                                     case
+    6152     sub_73BBB0                                     case
+    6166     sub_730B80                                     case
+    6172     sub_73B4E0                                     case
+    6306     sub_731940                                     case
+    6308     sub_73A430                                     case
+    6311     sub_739F50                                     case
+    6314     sub_739FD0                                     case
+    6317     sub_73A490                                     case
+    6331     sub_73AA50                                     case
+    6336     sub_73B2B0                                     case
+    6340     sub_73B670                                     case
+    6341     sub_73BB50                                     case
+    6414     sub_731620                                     case
+    6420     vt[44]                                         case
+    6427     sub_732D60                                     case
+    6429     sub_732EC0                                     case
+    6446     sub_730C00                                     case
+    6448     sub_732BC0                                     case
+    6453     sub_732440                                     case
+    6457     sub_731EA0                                     case
+    6461     sub_7312C0                                     case
+    6471     sub_7313F0                                     case
+    6491     sub_732570                                     case
+    6493     sub_7329C0                                     case
+    6496     sub_730AC0                                     case
+    6504     sub_72FB50                                     case
+    6506     sub_72FA70                                     case
+    6712     sub_73A210                                     case
+    6728     sub_7319A0                                     case
+    6730     sub_731A00                                     case
+    7112     sub_779C80                                     case
+    7420     sub_730940                                     case
+    7422     sub_730A00                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    10022    sub_73BFE0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_MyCoachCard  vt=010A79A4  s40=008E4810(17)  s43=008E8590(34)  s48=00448120  s50=008E5A00
+  [s40] 008E4810
+    0        sub_8EEFA0                                     if cond
+    3        sub_8E4CD0                                     if
+    4        sub_8E4E80                                     case
+    5        sub_8E4F50                                     case
+    6        sub_8E4F70                                     case
+    7        (inline)                                       case
+    8        (inline)                                       case
+    9        (inline)                                       case
+    10       (inline)                                       case
+    11       (inline)                                       case
+    12       (inline)                                       case
+    13       sub_8EF1A0                                     case
+    16       sub_7B7A60                                     if
+    17       sub_7B7A60                                     case
+    29       sub_5E9130                                     case
+    999      memcpy                                         case
+    default  (inline)                                       default
+  [s43] 008E8590
+    1501     sub_8EF510                                     case
+    5002     sub_8E8B20                                     case
+    6039     sub_8ED730                                     case
+    6062     sub_8EE370                                     case
+    6077     sub_5F5110                                     case
+    6102     sub_8EE8F0                                     case
+    6152     sub_8EEE20                                     case
+    6172     sub_8EECF0                                     case
+    6306     sub_8ED8F0                                     case
+    6308     sub_8EDC50                                     case
+    6311     sub_8ED9B0                                     case
+    6314     sub_8EDA10                                     case
+    6317     sub_8EDCB0                                     case
+    6331     sub_8EDD10                                     case
+    6340     sub_8EDEB0                                     case
+    6341     sub_8EEB10                                     case
+    6412     sub_8EEB70                                     case
+    6767     sub_8EF620                                     case
+    6803     sub_8E9410                                     case
+    6807     sub_8E9B80                                     case
+    6809     sub_8EADE0                                     case
+    6811     sub_8E9E90                                     case
+    6815     sub_8E9F00                                     case
+    6817     sub_8EAB80                                     case
+    6819     sub_8EA390                                     case
+    6821     sub_8E9100                                     case
+    6823     sub_8EA770                                     case
+    6825     sub_8EA9A0                                     case
+    6827     sub_8E8F60                                     case
+    6831     sub_8EB180                                     case
+    7112     sub_8E8EE0                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_MyItemShop  vt=0109542C  s40=0073F650(203)  s43=00740BF0(48)  s48=00448120  s50=007404D0
+  [s40] 0073F650
+    -1       memcpy                                         case cond
+    0        sub_751A30                                     case cond
+    1        (inline)                                       case
+    2        sub_7402B0                                     case
+    3        (inline)                                       case
+    4        (inline)                                       case
+    5        (inline)                                       case
+    6        (inline)                                       case
+    7        sub_751F10                                     case
+    8        (inline)                                       case
+    9        (inline)                                       case
+    10       (inline)                                       case
+    11       (inline)                                       case
+    12       (inline)                                       case
+    13       sub_751C30                                     case
+    14       (inline)                                       case
+    15       (inline)                                       case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_74C040                                     case
+    19       (inline)                                       case
+    20       sub_C6E600                                     case
+    21       (inline)                                       case
+    22       (inline)                                       case
+    23       (inline)                                       case
+    24       (inline)                                       case
+    25       (inline)                                       case
+    26       (inline)                                       case
+    27       (inline)                                       case
+    28       sub_C6E600                                     case cond
+    29       sub_5E9130                                     case
+    30       (inline)                                       case
+    31       (inline)                                       case
+    32       (inline)                                       case
+    33       (inline)                                       case
+    34       (inline)                                       case
+    35       (inline)                                       case
+    36       (inline)                                       case
+    37       (inline)                                       case
+    38       (inline)                                       case
+    39       (inline)                                       case
+    40       (inline)                                       case
+    41       (inline)                                       case
+    42       (inline)                                       case
+    43       (inline)                                       case
+    44       (inline)                                       case
+    45       (inline)                                       case
+    46       (inline)                                       case
+    47       (inline)                                       case
+    48       (inline)                                       case
+    49       (inline)                                       case
+    50       (inline)                                       case
+    51       (inline)                                       case
+    52       (inline)                                       case
+    53       (inline)                                       case
+    54       (inline)                                       case
+    55       (inline)                                       case
+    56       (inline)                                       case
+    57       (inline)                                       case
+    58       (inline)                                       case
+    59       (inline)                                       case
+    60       (inline)                                       case
+    61       (inline)                                       case
+    62       (inline)                                       case
+    63       (inline)                                       case
+    64       (inline)                                       case
+    65       (inline)                                       case
+    66       (inline)                                       case
+    67       (inline)                                       case
+    68       (inline)                                       case
+    69       (inline)                                       case
+    70       (inline)                                       case
+    71       (inline)                                       case
+    72       (inline)                                       case
+    73       (inline)                                       case
+    74       (inline)                                       case
+    75       (inline)                                       case
+    76       (inline)                                       case
+    77       (inline)                                       case
+    78       (inline)                                       case
+    79       (inline)                                       case
+    80       (inline)                                       case
+    81       (inline)                                       case
+    82       (inline)                                       case
+    83       (inline)                                       case
+    84       (inline)                                       case
+    85       (inline)                                       case
+    86       (inline)                                       case
+    87       (inline)                                       case
+    88       (inline)                                       case
+    89       (inline)                                       case
+    90       (inline)                                       case
+    91       (inline)                                       case
+    92       (inline)                                       case
+    93       (inline)                                       case
+    94       (inline)                                       case
+    95       (inline)                                       case
+    96       (inline)                                       case
+    97       (inline)                                       case
+    98       (inline)                                       case
+    99       (inline)                                       case
+    100      (inline)                                       case
+    101      (inline)                                       case
+    102      (inline)                                       case
+    103      (inline)                                       case
+    104      (inline)                                       case
+    105      (inline)                                       case
+    106      (inline)                                       case
+    107      (inline)                                       case
+    108      (inline)                                       case
+    109      (inline)                                       case
+    110      (inline)                                       case
+    111      (inline)                                       case
+    112      (inline)                                       case
+    113      (inline)                                       case
+    114      (inline)                                       case
+    115      (inline)                                       case
+    116      (inline)                                       case
+    117      (inline)                                       case
+    118      (inline)                                       case
+    119      (inline)                                       case
+    120      (inline)                                       case
+    121      (inline)                                       case
+    122      (inline)                                       case
+    123      (inline)                                       case
+    124      (inline)                                       case
+    125      (inline)                                       case
+    126      (inline)                                       case
+    127      (inline)                                       case
+    128      (inline)                                       case
+    129      (inline)                                       case
+    130      (inline)                                       case
+    131      (inline)                                       case
+    132      (inline)                                       case
+    133      (inline)                                       case
+    134      (inline)                                       case
+    135      (inline)                                       case
+    136      (inline)                                       case
+    137      (inline)                                       case
+    138      (inline)                                       case
+    139      (inline)                                       case
+    140      (inline)                                       case
+    141      (inline)                                       case
+    142      (inline)                                       case
+    143      (inline)                                       case
+    144      (inline)                                       case
+    145      (inline)                                       case
+    146      (inline)                                       case
+    147      (inline)                                       case
+    148      (inline)                                       case
+    149      (inline)                                       case
+    150      (inline)                                       case
+    151      (inline)                                       case
+    152      (inline)                                       case
+    153      (inline)                                       case
+    154      (inline)                                       case
+    155      (inline)                                       case
+    156      (inline)                                       case
+    157      (inline)                                       case
+    158      (inline)                                       case
+    159      (inline)                                       case
+    160      (inline)                                       case
+    161      (inline)                                       case
+    162      (inline)                                       case
+    163      (inline)                                       case
+    164      (inline)                                       case
+    165      (inline)                                       case
+    166      (inline)                                       case
+    167      (inline)                                       case
+    168      (inline)                                       case
+    169      (inline)                                       case
+    170      (inline)                                       case
+    171      (inline)                                       case
+    172      (inline)                                       case
+    173      (inline)                                       case
+    174      (inline)                                       case
+    175      (inline)                                       case
+    176      (inline)                                       case
+    177      (inline)                                       case
+    178      (inline)                                       case
+    179      (inline)                                       case
+    180      (inline)                                       case
+    181      (inline)                                       case
+    182      (inline)                                       case
+    183      (inline)                                       case
+    184      (inline)                                       case
+    185      (inline)                                       case
+    186      (inline)                                       case
+    187      (inline)                                       case
+    188      (inline)                                       case
+    189      (inline)                                       case
+    190      (inline)                                       case
+    191      (inline)                                       case
+    192      (inline)                                       case
+    193      (inline)                                       case
+    194      (inline)                                       case
+    195      (inline)                                       case
+    196      (inline)                                       case
+    197      (inline)                                       case
+    198      (inline)                                       case
+    199      sub_74C040                                     case
+    999      memcpy                                         if
+    default  (inline)                                       default
+  [s43] 00740BF0
+    1501     sub_7546E0                                     case
+    5002     sub_7501C0                                     case
+    5044     sub_741D50                                     case
+    5061     sub_741C20                                     case
+    6011     sub_749D20                                     case
+    6039     sub_74F5C0                                     case
+    6062     sub_750C40                                     case
+    6064     sub_74BE20                                     case
+    6066     sub_749330                                     case
+    6070     sub_74B5C0                                     case
+    6077     sub_749A70                                     case
+    6102     sub_751080                                     case
+    6110     sub_750BE0                                     case
+    6124     sub_7523F0                                     case
+    6126     sub_752D30                                     case
+    6128     sub_752B90                                     case
+    6130     sub_7527D0                                     case
+    6144     sub_752D90                                     case
+    6150     sub_7414B0                                     case
+    6152     sub_7518B0                                     case
+    6172     sub_751780                                     case
+    6214     sub_741F50                                     case
+    6220     sub_749CC0                                     case
+    6306     sub_74F780                                     case
+    6308     sub_750100                                     case
+    6311     sub_74FC40                                     case
+    6314     sub_74FCA0                                     case
+    6317     sub_750160                                     case
+    6331     sub_750580                                     case
+    6340     sub_750720                                     case
+    6341     sub_751420                                     case
+    6412     sub_751480                                     case
+    6712     sub_74FEE0                                     case
+    6728     sub_74F7E0                                     case
+    6730     sub_74F840                                     case
+    6736     sub_751600                                     case
+    6767     sub_754950                                     case
+    6813     sub_741360                                     case
+    7084     sub_753A90                                     case
+    7086     sub_749150                                     case
+    7088     sub_748FB0                                     case
+    7090     sub_749130                                     case
+    7112     sub_741CD0                                     case
+    7420     sub_7512A0                                     case
+    7422     sub_751360                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_MySkillShop  vt=01095D54  s40=0075A4C0(7)  s43=0075C0F0(40)  s48=00448120  s50=0075B2E0
+  [s40] 0075A4C0
+    1        sub_766120                                     case
+    2        sub_767160                                     case cond
+    13       sub_767340                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    999      PostMessageA                                   if
+    default  PostMessageA                                   default cond
+  [s43] 0075C0F0
+    1501     sub_767620                                     case
+    5002     sub_75E640                                     case
+    6011     sub_75D610                                     case
+    6039     sub_766CF0                                     case
+    6062     sub_75F0D0                                     case
+    6077     sub_75D540                                     case
+    6084     vt[49]                                         case
+    6102     sub_75F650                                     case
+    6104     sub_75D410                                     case
+    6114     sub_75F860                                     case
+    6116     sub_762260                                     case
+    6118     sub_763580                                     case
+    6152     sub_75FEE0                                     case
+    6172     sub_767030                                     case
+    6306     sub_75DC00                                     case
+    6308     sub_75E580                                     case
+    6311     sub_75E0C0                                     case
+    6314     sub_75E120                                     case
+    6317     sub_75E5E0                                     case
+    6331     sub_75EA00                                     case
+    6340     sub_75EBB0                                     case
+    6341     sub_75F070                                     case
+    6412     sub_75FBE0                                     case
+    6712     sub_75E360                                     case
+    6728     sub_75DC60                                     case
+    6730     sub_75DCC0                                     case
+    6736     sub_75FD60                                     case
+    6767     sub_767730                                     case
+    6813     sub_75D300                                     case
+    6887     sub_767910                                     case
+    6889     sub_767B50                                     case
+    6891     sub_767E10                                     case
+    6893     sub_769E20                                     case
+    6898     sub_76A350                                     case
+    7112     sub_779C80                                     case
+    7420     sub_766EB0                                     case
+    7422     sub_766F70                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_MySpecialTeam  vt=0109652C  s40=007728C0(8)  s43=00771450(287)  s48=00448120  s50=007711A0
+  [s40] 007728C0
+    1        sub_76D770                                     case cond
+    3        (inline)                                       case
+    13       sub_7721C0                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 00771450
+    5002     sub_771940                                     if
+    6152     sub_7738B0                                     if
+    6172     sub_7736C0                                     case
+    6173     (inline)                                       case
+    6174     (inline)                                       case
+    6175     (inline)                                       case
+    6176     (inline)                                       case
+    6177     (inline)                                       case
+    6178     (inline)                                       case
+    6179     (inline)                                       case
+    6180     (inline)                                       case
+    6181     (inline)                                       case
+    6182     (inline)                                       case
+    6183     (inline)                                       case
+    6184     (inline)                                       case
+    6185     (inline)                                       case
+    6186     (inline)                                       case
+    6187     (inline)                                       case
+    6188     (inline)                                       case
+    6189     (inline)                                       case
+    6190     (inline)                                       case
+    6191     (inline)                                       case
+    6192     (inline)                                       case
+    6193     (inline)                                       case
+    6194     (inline)                                       case
+    6195     (inline)                                       case
+    6196     (inline)                                       case
+    6197     (inline)                                       case
+    6198     (inline)                                       case
+    6199     (inline)                                       case
+    6200     (inline)                                       case
+    6201     (inline)                                       case
+    6202     (inline)                                       case
+    6203     (inline)                                       case
+    6204     (inline)                                       case
+    6205     (inline)                                       case
+    6206     (inline)                                       case
+    6207     (inline)                                       case
+    6208     (inline)                                       case
+    6209     (inline)                                       case
+    6210     (inline)                                       case
+    6211     (inline)                                       case
+    6212     (inline)                                       case
+    6213     (inline)                                       case
+    6214     (inline)                                       case
+    6215     (inline)                                       case
+    6216     (inline)                                       case
+    6217     (inline)                                       case
+    6218     (inline)                                       case
+    6219     (inline)                                       case
+    6220     (inline)                                       case
+    6221     (inline)                                       case
+    6222     (inline)                                       case
+    6223     (inline)                                       case
+    6224     (inline)                                       case
+    6225     (inline)                                       case
+    6226     (inline)                                       case
+    6227     (inline)                                       case
+    6228     (inline)                                       case
+    6229     (inline)                                       case
+    6230     (inline)                                       case
+    6231     (inline)                                       case
+    6232     (inline)                                       case
+    6233     (inline)                                       case
+    6234     (inline)                                       case
+    6235     (inline)                                       case
+    6236     (inline)                                       case
+    6237     (inline)                                       case
+    6238     (inline)                                       case
+    6239     (inline)                                       case
+    6240     (inline)                                       case
+    6241     (inline)                                       case
+    6242     (inline)                                       case
+    6243     (inline)                                       case
+    6244     (inline)                                       case
+    6245     (inline)                                       case
+    6246     (inline)                                       case
+    6247     (inline)                                       case
+    6248     (inline)                                       case
+    6249     (inline)                                       case
+    6250     (inline)                                       case
+    6251     (inline)                                       case
+    6252     (inline)                                       case
+    6253     (inline)                                       case
+    6254     (inline)                                       case
+    6255     (inline)                                       case
+    6256     (inline)                                       case
+    6257     (inline)                                       case
+    6258     (inline)                                       case
+    6259     (inline)                                       case
+    6260     (inline)                                       case
+    6261     (inline)                                       case
+    6262     (inline)                                       case
+    6263     (inline)                                       case
+    6264     (inline)                                       case
+    6265     (inline)                                       case
+    6266     (inline)                                       case
+    6267     (inline)                                       case
+    6268     (inline)                                       case
+    6269     (inline)                                       case
+    6270     (inline)                                       case
+    6271     (inline)                                       case
+    6272     (inline)                                       case
+    6273     (inline)                                       case
+    6274     (inline)                                       case
+    6275     (inline)                                       case
+    6276     (inline)                                       case
+    6277     (inline)                                       case
+    6278     (inline)                                       case
+    6279     (inline)                                       case
+    6280     (inline)                                       case
+    6281     (inline)                                       case
+    6282     (inline)                                       case
+    6283     (inline)                                       case
+    6284     (inline)                                       case
+    6285     (inline)                                       case
+    6286     (inline)                                       case
+    6287     (inline)                                       case
+    6288     (inline)                                       case
+    6289     (inline)                                       case
+    6290     (inline)                                       case
+    6291     (inline)                                       case
+    6292     (inline)                                       case
+    6293     (inline)                                       case
+    6294     (inline)                                       case
+    6295     (inline)                                       case
+    6296     (inline)                                       case
+    6297     (inline)                                       case
+    6298     (inline)                                       case
+    6299     (inline)                                       case
+    6300     (inline)                                       case
+    6301     (inline)                                       case
+    6302     (inline)                                       case
+    6303     (inline)                                       case
+    6304     (inline)                                       case
+    6305     (inline)                                       case
+    6306     sub_771D00                                     case
+    6307     (inline)                                       case
+    6308     sub_773600                                     case
+    6309     (inline)                                       case
+    6310     (inline)                                       case
+    6311     sub_773120                                     case
+    6312     (inline)                                       case
+    6313     (inline)                                       case
+    6314     sub_7731A0                                     case
+    6315     (inline)                                       case
+    6316     (inline)                                       case
+    6317     sub_773660                                     case
+    6318     (inline)                                       case
+    6319     (inline)                                       case
+    6320     (inline)                                       case
+    6321     (inline)                                       case
+    6322     (inline)                                       case
+    6323     (inline)                                       case
+    6324     (inline)                                       case
+    6325     (inline)                                       case
+    6326     (inline)                                       case
+    6327     (inline)                                       case
+    6328     (inline)                                       case
+    6329     (inline)                                       case
+    6330     (inline)                                       case
+    6331     sub_772B60                                     case
+    6332     (inline)                                       case
+    6333     (inline)                                       case
+    6334     (inline)                                       case
+    6335     (inline)                                       case
+    6336     (inline)                                       case
+    6337     (inline)                                       case
+    6338     (inline)                                       case
+    6339     (inline)                                       case
+    6340     sub_772D00                                     case
+    6341     sub_773850                                     case
+    6342     (inline)                                       case
+    6343     (inline)                                       case
+    6344     (inline)                                       case
+    6345     (inline)                                       case
+    6346     (inline)                                       case
+    6347     (inline)                                       case
+    6348     (inline)                                       case
+    6349     (inline)                                       case
+    6350     (inline)                                       case
+    6351     (inline)                                       case
+    6352     (inline)                                       case
+    6353     (inline)                                       case
+    6354     (inline)                                       case
+    6355     (inline)                                       case
+    6356     (inline)                                       case
+    6357     (inline)                                       case
+    6358     (inline)                                       case
+    6359     (inline)                                       case
+    6360     (inline)                                       case
+    6361     (inline)                                       case
+    6362     (inline)                                       case
+    6363     (inline)                                       case
+    6364     (inline)                                       case
+    6365     (inline)                                       case
+    6366     (inline)                                       case
+    6367     (inline)                                       case
+    6368     (inline)                                       case
+    6369     (inline)                                       case
+    6370     (inline)                                       case
+    6371     (inline)                                       case
+    6372     (inline)                                       case
+    6373     (inline)                                       case
+    6374     (inline)                                       case
+    6375     (inline)                                       case
+    6376     (inline)                                       case
+    6377     (inline)                                       case
+    6378     (inline)                                       case
+    6379     (inline)                                       case
+    6380     (inline)                                       case
+    6381     (inline)                                       case
+    6382     (inline)                                       case
+    6383     (inline)                                       case
+    6384     (inline)                                       case
+    6385     (inline)                                       case
+    6386     (inline)                                       case
+    6387     (inline)                                       case
+    6388     (inline)                                       case
+    6389     (inline)                                       case
+    6390     (inline)                                       case
+    6391     (inline)                                       case
+    6392     (inline)                                       case
+    6393     (inline)                                       case
+    6394     (inline)                                       case
+    6395     (inline)                                       case
+    6396     (inline)                                       case
+    6397     (inline)                                       case
+    6398     (inline)                                       case
+    6399     (inline)                                       case
+    6400     (inline)                                       case
+    6401     (inline)                                       case
+    6402     (inline)                                       case
+    6403     (inline)                                       case
+    6404     (inline)                                       case
+    6405     (inline)                                       case
+    6406     (inline)                                       case
+    6407     (inline)                                       case
+    6408     (inline)                                       case
+    6409     (inline)                                       case
+    6410     (inline)                                       case
+    6411     (inline)                                       case
+    6412     (inline)                                       case
+    6413     (inline)                                       case
+    6414     (inline)                                       case
+    6415     (inline)                                       case
+    6416     (inline)                                       case
+    6417     (inline)                                       case
+    6418     (inline)                                       case
+    6419     (inline)                                       case
+    6420     sub_76EAF0                                     case
+    6708     sub_76E490                                     if
+    6710     sub_76E780                                     case
+    6711     (inline)                                       case
+    6712     sub_7733E0                                     case
+    6713     (inline)                                       case
+    6714     sub_76E1C0                                     case
+    6715     (inline)                                       case
+    6716     sub_76E220                                     case
+    6717     (inline)                                       case
+    6718     sub_76E340                                     case
+    6719     (inline)                                       case
+    6720     sub_76F220                                     case
+    6721     (inline)                                       case
+    6722     sub_76ECE0                                     case
+    6723     (inline)                                       case
+    6724     sub_76EFE0                                     case
+    6725     (inline)                                       case
+    6726     (inline)                                       case
+    6727     (inline)                                       case
+    6728     sub_771D60                                     case
+    6729     (inline)                                       case
+    6730     sub_771DC0                                     case
+    6731     (inline)                                       case
+    6732     (inline)                                       case
+    6733     (inline)                                       case
+    6734     (inline)                                       case
+    6735     (inline)                                       case
+    6736     (inline)                                       case
+    6737     (inline)                                       case
+    6738     sub_76F0A0                                     case
+    6739     (inline)                                       case
+    6740     (inline)                                       case
+    6741     (inline)                                       case
+    6742     sub_76F620                                     case
+    7112     sub_779C80                                     if
+    default  (inline)                                       default
+### CInterfaceLayer_Notice  vt=01096B14  s40=007746F0(0)  s43=007746E0(0)  s48=00448120  s50=00774C60
+  [s40] 007746F0
+  [s43] 007746E0
+### CInterfaceLayer_Option  vt=01096E54  s40=00777CD0(6)  s43=00778150(1)  s48=00448120  s50=00777560
+  [s40] 00777CD0
+    1        sub_550780                                     case
+    2        (inline)                                       case
+    3        sub_C3B7F0                                     case cond
+    4        sub_77A080                                     case
+    10037    sub_778100                                     case
+    default  ? (via LABEL_29)                               default
+  [s43] 00778150
+    7112     sub_779C80                                     if
+### CInterfaceLayer_PopAbility  vt=01097C14  s40=007801B0(0)  s43=00780150(0)  s48=00448120  s50=00780C20
+  [s40] 007801B0
+  [s43] 00780150
+### CInterfaceLayer_PopCmpt  vt=01097EEC  s40=00781590(1)  s43=00781450(0)  s48=00448120  s50=00781AF0
+  [s40] 00781590
+    0        vt[11]                                         if cond
+  [s43] 00781450
+### CInterfaceLayer_Popup  vt=0109812C  s40=00782BA0(8)  s43=00782570(0)  s48=00448120  s50=00784100
+  [s40] 00782BA0
+    0        vt[33]                                         case cond
+    1        memcpy                                         case cond
+    2        memcpy                                         case cond
+    3        memcpy                                         case cond
+    4        memcpy                                         case cond
+    5        memcpy                                         case cond
+    28       memcpy                                         case
+    default  (inline)                                       default
+  [s43] 00782570
+### CInterfaceLayer_PopupAISelect  vt=010AC164  s40=0094ED00(0)  s43=00782570(0)  s48=00448120  s50=0094ED30
+  [s40] 0094ED00
+  [s43] 00782570
+### CInterfaceLayer_PopupAnim  vt=010A4064  s40=00896DC0(0)  s43=00897090(0)  s48=00448120  s50=00896E60
+  [s40] 00896DC0
+  [s43] 00897090
+### CInterfaceLayer_PopupBuyMultiStatItem  vt=010B699C  s40=00AFDFC0(2)  s43=00AFDF60(0)  s48=00448120  s50=00B01FF0
+  [s40] 00AFDFC0
+    10033    sub_B03D00                                     if
+    10034    sub_6B6610                                     if
+  [s43] 00AFDF60
+### CInterfaceLayer_PopupCash  vt=01098A3C  s40=0078DE40(0)  s43=0078DD70(0)  s48=00448120  s50=0078EF00
+  [s40] 0078DE40
+  [s43] 0078DD70
+### CInterfaceLayer_PopupClub  vt=01098C2C  s40=00790710(2)  s43=00790700(0)  s48=00448120  s50=00790510
+  [s40] 00790710
+    1        sub_7923B0                                     if cond
+    2        memcpy                                         if
+  [s43] 00790700
+### CInterfaceLayer_PopupClubJoinManage  vt=01098FBC  s40=00792F30(1)  s43=00792760(0)  s48=00448120  s50=00793240
+  [s40] 00792F30
+    1        vt[11]                                         if
+  [s43] 00792760
+### CInterfaceLayer_PopupCoachCardBag  vt=010A7C44  s40=008F1BA0(2)  s43=008F1610(0)  s48=00448120  s50=008F2A20
+  [s40] 008F1BA0
+    0        sub_8F1BF0                                     if
+    1        sub_8F2030                                     if
+  [s43] 008F1610
+### CInterfaceLayer_PopupCompensation  vt=0109925C  s40=007939A0(2)  s43=007936D0(0)  s48=00448120  s50=00794080
+  [s40] 007939A0
+    1        sub_794E40                                     if
+    2        sub_794E60                                     if
+  [s43] 007936D0
+### CInterfaceLayer_PopupCreate  vt=010995E4  s40=0079BCA0(1)  s43=007953E0(0)  s48=00448120  s50=0079DA30
+  [s40] 0079BCA0
+    2        (inline)                                       if
+  [s43] 007953E0
+### CInterfaceLayer_PopupCreateTournament  vt=010A4714  s40=0089D280(3)  s43=0089D0A0(0)  s48=00448120  s50=0089D1E0
+  [s40] 0089D280
+    0        sub_89D230                                     if
+    10012    sub_C407F0                                     if
+    10013    sub_C407F0                                     if
+  [s43] 0089D0A0
+### CInterfaceLayer_PopupFrameCheck  vt=01079EEC  s40=00448240(0)  s43=00448D70(0)  s48=00448120  s50=00448D80
+  [s40] 00448240
+  [s43] 00448D70
+### CInterfaceLayer_PopupFriend  vt=0109A6CC  s40=007A0220(0)  s43=007A01C0(0)  s48=00448120  s50=007A0A90
+  [s40] 007A0220
+  [s43] 007A01C0
+### CInterfaceLayer_PopupGroupBattleBuff  vt=010A492C  s40=0089DF80(1)  s43=0089E090(0)  s48=00448120  s50=0089E050
+  [s40] 0089DF80
+    10031    memcpy                                         if
+  [s43] 0089E090
+### CInterfaceLayer_PopupGroupbattleInfo  vt=010A88EC  s40=00901F10(1)  s43=00901D90(0)  s48=00448120  s50=009027E0
+  [s40] 00901F10
+    1        (inline)                                       if
+  [s43] 00901D90
+### CInterfaceLayer_PopupInviteTournament  vt=010A4AD4  s40=0089EE40(2)  s43=0089EA60(3)  s48=00448120  s50=0089F7D0
+  [s40] 0089EE40
+    0        sub_C3B7F0                                     if
+    10010    (inline)                                       if
+  [s43] 0089EA60
+    3016     sub_89EBD0                                     case
+    3017     sub_89EDB0                                     case
+    3018     sub_89EE10                                     case
+### CInterfaceLayer_PopupItemBag  vt=0109A87C  s40=007A1CA0(1)  s43=007A1070(0)  s48=00448120  s50=007A4280
+  [s40] 007A1CA0
+    1        sub_7A6730                                     if cond
+  [s43] 007A1070
+### CInterfaceLayer_PopupItemSetup  vt=0109AA94  s40=007A97B0(1)  s43=007A89D0(0)  s48=00448120  s50=007A9B20
+  [s40] 007A97B0
+    1        sub_7A9800                                     if
+  [s43] 007A89D0
+### CInterfaceLayer_PopupJoinTournament  vt=010A4C1C  s40=008A0B50(7)  s43=008A1000(0)  s48=00448120  s50=008A0A90
+  [s40] 008A0B50
+    10011    sub_8A03E0                                     case cond
+    10015    sub_8A0F10                                     case
+    10016    sub_8A0390                                     case
+    10021    memcpy                                         case
+    10022    sub_89B5E0                                     case
+    10023    sub_89B520                                     case cond
+    default  (inline)                                       default
+  [s43] 008A1000
+### CInterfaceLayer_PopupKurupon  vt=0107A524  s40=0044B780(1)  s43=0044B720(0)  s48=00448120  s50=0044BE60
+  [s40] 0044B780
+    0        vt[68]                                         if
+  [s43] 0044B720
+### CInterfaceLayer_PopupLevelup  vt=0109ACDC  s40=007AA5E0(0)  s43=007AA510(0)  s48=00448120  s50=007AA870
+  [s40] 007AA5E0
+  [s43] 007AA510
+### CInterfaceLayer_PopupMailBox  vt=0109AF34  s40=007AB0D0(7)  s43=007AB010(0)  s48=00448120  s50=007B1190
+  [s40] 007AB0D0
+    1        sub_7ADB20                                     case
+    2        sub_7B37B0                                     case cond
+    3        sub_7B18C0                                     case cond
+    4        sub_C6E600                                     case cond
+    5        sub_6BCA00                                     case cond sub
+    6        sub_7B3C60                                     case cond
+    7        sub_7B3980                                     case
+  [s43] 007AB010
+### CInterfaceLayer_PopupMyMacro  vt=0109B34C  s40=007B47F0(0)  s43=007B3D90(0)  s48=00448120  s50=007B4520
+  [s40] 007B47F0
+  [s43] 007B3D90
+### CInterfaceLayer_PopupNoticeMaxLevel  vt=0109B574  s40=007B4A80(1)  s43=007B5A70(0)  s48=00448120  s50=007B5A80
+  [s40] 007B4A80
+    10001    sub_7B4AC0                                     if
+  [s43] 007B5A70
+### CInterfaceLayer_PopupPaper  vt=0109B79C  s40=007B68A0(1)  s43=007B6840(0)  s48=00448120  s50=007B7880
+  [s40] 007B68A0
+    2        sub_C3B7F0                                     if cond
+  [s43] 007B6840
+### CInterfaceLayer_PopupPresent  vt=0109B984  s40=007B7BE0(4)  s43=007B7B30(0)  s48=00448120  s50=007BCDA0
+  [s40] 007B7BE0
+    0        sub_7B7CF0                                     case
+    1        sub_7B8550                                     case
+    2        sub_C3B7F0                                     case cond
+    3        memcpy                                         case
+  [s43] 007B7B30
+### CInterfaceLayer_PopupPresentIDCheck  vt=0109BB0C  s40=007BEB20(1)  s43=007BEAC0(0)  s48=00448120  s50=007BEDE0
+  [s40] 007BEB20
+    2        sub_C3B7F0                                     if cond
+  [s43] 007BEAC0
+### CInterfaceLayer_PopupPresentMultiStatItem  vt=010B6C5C  s40=00B045B0(2)  s43=00B04550(0)  s48=00448120  s50=00B079A0
+  [s40] 00B045B0
+    10035    sub_B09790                                     if
+    10036    sub_7B8550                                     if
+  [s43] 00B04550
+### CInterfaceLayer_PopupPromotion  vt=0109BC6C  s40=007BF8D0(0)  s43=007BF470(0)  s48=00448120  s50=007BF600
+  [s40] 007BF8D0
+  [s43] 007BF470
+### CInterfaceLayer_PopupQuickJoinTournament  vt=010A4F5C  s40=008A2670(1)  s43=008A2640(0)  s48=00448120  s50=008A2660
+  [s40] 008A2670
+    10013    sub_C407F0                                     if
+  [s43] 008A2640
+### CInterfaceLayer_PopupRandomCard  vt=0107A96C  s40=0044F5C0(0)  s43=0044EE10(0)  s48=00448120  s50=0044FAA0
+  [s40] 0044F5C0
+  [s43] 0044EE10
+### CInterfaceLayer_PopupRelax  vt=0109BDDC  s40=007C1170(0)  s43=007BF9B0(0)  s48=00448120  s50=007C0F80
+  [s40] 007C1170
+  [s43] 007BF9B0
+### CInterfaceLayer_PopupRename  vt=0109C054  s40=007C2830(1)  s43=007C33D0(0)  s48=00448120  s50=007C2670
+  [s40] 007C2830
+    0        memcpy                                         if sub
+  [s43] 007C33D0
+### CInterfaceLayer_PopupRenameConfirm  vt=0109C2FC  s40=007C4500(1)  s43=007C4D80(0)  s48=00448120  s50=007C4330
+  [s40] 007C4500
+    0        memcpy                                         if sub
+  [s43] 007C4D80
+### CInterfaceLayer_PopupSkillBag  vt=0109C4C4  s40=007C6400(1)  s43=007C4E60(0)  s48=00448120  s50=007C8680
+  [s40] 007C6400
+    0        sub_7C6430                                     if
+  [s43] 007C4E60
+### CInterfaceLayer_PopupSpecialAvatarSupply  vt=0109C874  s40=007CD6C0(1)  s43=007953E0(0)  s48=00448120  s50=0079DA30
+  [s40] 007CD6C0
+    10008    sub_7CE180                                     if
+  [s43] 007953E0
+### CInterfaceLayer_PopupSpecialTeam  vt=0109C9F4  s40=007CEFF0(2)  s43=007CED10(0)  s48=00448120  s50=007CFB60
+  [s40] 007CEFF0
+    1        vt[11]                                         if
+    2        sub_7CF520                                     if cond
+  [s43] 007CED10
+### CInterfaceLayer_PopupTreasureBox  vt=010A3EDC  s40=00896630(0)  s43=00896CF0(0)  s48=00448120  s50=00896B00
+  [s40] 00896630
+  [s43] 00896CF0
+### CInterfaceLayer_PopupWaitingQuickJoinTournament  vt=010A5124  s40=008A2E40(0)  s43=008A2CE0(0)  s48=00448120  s50=008A2D00
+  [s40] 008A2E40
+  [s43] 008A2CE0
+### CInterfaceLayer_Popup_Form  vt=010A41AC  s40=008971D0(0)  s43=00897100(0)  s48=00448120  s50=008971E0
+  [s40] 008971D0
+  [s43] 00897100
+### CInterfaceLayer_Position  vt=0109CC24  s40=007D09B0(1)  s43=007D0240(0)  s48=00448120  s50=007D0560
+  [s40] 007D09B0
+    1        memcpy                                         if
+  [s43] 007D0240
+### CInterfaceLayer_RandomCardShop  vt=0107ABE4  s40=00451760(9)  s43=00452800(26)  s48=00448120  s50=00451FE0
+  [s40] 00451760
+    0        sub_45A560                                     case cond
+    1        sub_451BF0                                     case
+    2        unknown_libname_51                             case
+    13       sub_45B170                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     if
+    19       sub_451BC0                                     if
+    999      PostMessageA                                   if
+    default  (inline)                                       default
+  [s43] 00452800
+    5002     sub_459AE0                                     case
+    6011     sub_454110                                     case
+    6039     sub_459560                                     case
+    6062     sub_458200                                     case
+    6077     sub_458FF0                                     case
+    6102     sub_458780                                     case
+    6152     sub_458B20                                     case
+    6172     sub_458CA0                                     case
+    6220     sub_4590A0                                     case
+    6306     sub_459720                                     case
+    6308     sub_459A20                                     case
+    6311     sub_459780                                     case
+    6314     sub_4597E0                                     case
+    6317     sub_459A80                                     case
+    6331     sub_459EA0                                     case
+    6340     sub_45A030                                     case
+    6341     sub_45A500                                     case
+    6354     sub_452CE0                                     case
+    6358     sub_453810                                     case
+    6360     sub_453190                                     case
+    6362     sub_453320                                     case
+    6412     sub_4589A0                                     case
+    6767     sub_45BF50                                     case
+    6813     sub_45C080                                     case
+    7112     sub_779C80                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_Rank  vt=0109CDDC  s40=007D21A0(7)  s43=007D2BF0(30)  s48=00448120  s50=007D28E0
+  [s40] 007D21A0
+    1        sub_7D96B0                                     case cond
+    13       sub_7DBD40                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_C3B7F0                                     case
+    999      PostMessageA                                   if
+    default  PostMessageA                                   default cond
+  [s43] 007D2BF0
+    1501     sub_7DC200                                     case
+    5002     sub_7D8C30                                     case
+    6039     sub_7D8030                                     case
+    6154     sub_7D3550                                     case
+    6158     sub_7D4820                                     case
+    6160     sub_7D46F0                                     case
+    6162     sub_7DA800                                     case
+    6164     sub_7DB450                                     case
+    6172     sub_7D3420                                     case
+    6306     sub_7D81F0                                     case
+    6308     sub_7D8B70                                     case
+    6311     sub_7D86B0                                     case
+    6314     sub_7D8710                                     case
+    6317     sub_7D8BD0                                     case
+    6331     sub_7D8FF0                                     case
+    6340     sub_7D9190                                     case
+    6341     sub_7D9650                                     case
+    6412     sub_7D3150                                     case
+    6712     sub_7D8950                                     case
+    6728     sub_7D8250                                     case
+    6730     sub_7D82B0                                     case
+    6732     sub_7D9C00                                     case
+    6734     sub_7DA260                                     case
+    7112     sub_779C80                                     case
+    7420     sub_7D32A0                                     case
+    7422     sub_7D3360                                     case
+    8439     sub_7DC3A0                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_ReplayRoom  vt=0109DBB4  s40=007EBEE0(2)  s43=007EC0B0(1)  s48=00448120  s50=007EEBD0
+  [s40] 007EBEE0
+    2        vt[9]                                          if
+    999      PostMessageA                                   if cond
+  [s43] 007EC0B0
+    7112     sub_779C80                                     if
+### CInterfaceLayer_Result  vt=0109E324  s40=007FE1C0(9)  s43=007F1AB0(0)  s48=00448120  s50=007F9A60
+  [s40] 007FE1C0
+    1        sub_7FCE80                                     case
+    2        sub_7FCE80                                     case
+    3        sub_7F4C40                                     case cond
+    4        (inline)                                       case
+    5        sub_C3B7F0                                     case cond
+    8        sub_445920                                     if
+    9        (inline)                                       if
+    10       (inline)                                       if
+    default  sub_445920                                     default cond
+  [s43] 007F1AB0
+### CInterfaceLayer_ResultPractice  vt=010AC2BC  s40=00950710(0)  s43=007F1AB0(0)  s48=00448120  s50=0094FCC0
+  [s40] 00950710
+  [s43] 007F1AB0
+### CInterfaceLayer_Room  vt=0109F1CC  s40=0082DBC0(28)  s43=0080D250(108)  s48=0081FD90  s50=00808DB0
+  [s40] 0082DBC0
+    0        sub_836260                                     case
+    1        sub_8125D0                                     case
+    2        sub_836260                                     case cond
+    3        sub_C6E600                                     case cond
+    6        sub_836ED0                                     case cond
+    12       sub_83ABD0                                     case
+    13       sub_83B070                                     case
+    14       sub_83B330                                     case
+    15       sub_83B570                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    20       sub_5A8980                                     case cond sub
+    21       sub_836BF0                                     case cond sub
+    22       sub_836BF0                                     case cond sub
+    23       sub_836BF0                                     case cond sub
+    24       sub_C6E600                                     case
+    25       sub_C6E600                                     case
+    26       sub_C6E600                                     case cond
+    27       (inline)                                       case
+    28       sub_C6E600                                     case
+    30       sub_C6E600                                     case
+    31       sub_C6E600                                     case
+    32       sub_836BF0                                     case cond sub
+    41       sub_42FF80                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   if cond
+    1021     sub_5FD010                                     if cond
+    default  (inline)                                       default
+  [s43] 0080D250
+    1501     sub_841350                                     case
+    3004     sub_5FFB60                                     case
+    3052     sub_80F640                                     case
+    3461     sub_83F3E0                                     case
+    3514     sub_840F60                                     case
+    4002     sub_81AE40                                     case
+    4006     sub_8306A0                                     case
+    4010     sub_812930                                     case
+    4014     sub_8239F0                                     case
+    5002     sub_819DD0                                     case
+    5061     sub_80F3E0                                     case
+    5202     vt[48]                                         case
+    6017     sub_813C60                                     case
+    6021     sub_80E3B0                                     case
+    6025     sub_818590                                     case
+    6026     sub_80EEF0                                     case
+    6030     sub_816B00                                     case
+    6033     sub_819BF0                                     case
+    6039     sub_81B900                                     case
+    6041     sub_81BAC0                                     case
+    6047     sub_819600                                     case
+    6054     sub_836CC0                                     case
+    6055     sub_80EB90                                     case
+    6076     sub_817690                                     case
+    6084     vt[49]                                         case
+    6087     sub_823BA0                                     case
+    6090     sub_823C00                                     case
+    6122     sub_80EF80                                     case
+    6132     sub_83BDF0                                     case
+    6142     sub_81ADD0                                     case
+    6144     sub_83C210                                     case
+    6146     sub_83BC90                                     case
+    6172     sub_821FC0                                     case
+    6174     sub_83B980                                     case
+    6176     sub_83BB30                                     case
+    6186     sub_81AA60                                     case
+    6199     sub_842490                                     case
+    6306     sub_822FB0                                     case
+    6308     sub_823930                                     case
+    6311     sub_823470                                     case
+    6314     sub_8234D0                                     case
+    6317     sub_823990                                     case
+    6331     sub_822640                                     case
+    6336     sub_822D80                                     case
+    6340     sub_822160                                     case
+    6341     sub_823B40                                     case
+    6344     sub_839F30                                     case
+    6346     sub_83A6A0                                     case
+    6348     sub_839D00                                     case
+    6350     sub_83A470                                     case
+    6712     sub_823710                                     case
+    6728     sub_823010                                     case
+    6730     sub_823070                                     case
+    6763     sub_80E780                                     case
+    6803     sub_840E80                                     case
+    6807     sub_840EF0                                     case
+    6835     sub_8168C0                                     case
+    6896     sub_843240                                     case
+    7018     sub_817470                                     case
+    7025     sub_817990                                     case
+    7092     sub_81EAC0                                     case
+    7094     sub_81E9D0                                     case
+    7097     sub_83F3A0                                     case
+    7100     sub_843AA0                                     case
+    7101     sub_843900                                     case
+    7112     sub_779C80                                     case
+    7301     sub_835420                                     case
+    7304     sub_835F40                                     case
+    7420     sub_81AC50                                     case
+    7422     sub_81AD10                                     case
+    8004     sub_834150                                     case
+    8008     sub_81AE40                                     case
+    8010     sub_8350E0                                     case
+    8012     sub_836890                                     case
+    8014     sub_834A90                                     case
+    8017     sub_835400                                     case
+    8024     sub_8132F0                                     case
+    8028     sub_81ECC0                                     case
+    8050     sub_83CF10                                     case
+    8056     sub_80F530                                     case
+    8060     sub_80F490                                     case
+    8070     sub_818590                                     case
+    8072     sub_83CFA0                                     case
+    8073     sub_83E8D0                                     case
+    8075     sub_83E990                                     case
+    8077     sub_83EDE0                                     case
+    8079     sub_83F090                                     case
+    8280     sub_80EC60                                     case
+    8316     sub_80EA90                                     case
+    8408     sub_834E10                                     case
+    8496     sub_80F5C0                                     case
+    8601     sub_834B00                                     case
+    8610     sub_834F10                                     case
+    8701     sub_80F340                                     case
+    8703     sub_80F370                                     case
+    8711     sub_80F040                                     case
+    8751     sub_811D00                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    10022    sub_83BEF0                                     case
+    32100    sub_83D060                                     case
+    32102    sub_83D320                                     case
+    32106    sub_83D520                                     case
+    32108    sub_83DB10                                     case
+    32110    sub_83DC70                                     case
+    32112    sub_83E120                                     case
+    32114    sub_83E6C0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_RoomJoin  vt=010A1144  s40=0084B4F0(16)  s43=00845700(0)  s48=00448120  s50=00847FB0
+  [s40] 0084B4F0
+    1        sub_84CE80                                     case
+    2        memcpy                                         case
+    3        memcpy                                         case
+    500      sub_C415F0                                     case cond
+    501      sub_C3B7F0                                     case
+    502      sub_84C650                                     case
+    503      sub_C3B7F0                                     case cond
+    504      sub_C3B7F0                                     case
+    505      memcpy                                         case
+    506      sub_C49380                                     case cond
+    507      sub_84C750                                     case
+    508      sub_84C930                                     case
+    509      sub_84C8B0                                     case
+    510      sub_84C980                                     case
+    511      sub_C3B7F0                                     case
+    10011    sub_C415F0                                     case cond
+  [s43] 00845700
+### CInterfaceLayer_Room_AI  vt=010AC48C  s40=00950BA0(9)  s43=00951980(7)  s48=00448120  s50=0095AAA0
+  [s40] 00950BA0
+    1        sub_951AE0                                     case
+    2        sub_951AE0                                     case
+    3        sub_951AE0                                     case
+    4        sub_951AE0                                     case
+    5        sub_951AE0                                     case
+    6        sub_951AE0                                     case
+    7        sub_951AE0                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 00951980
+    7112     sub_779C80                                     case
+    8202     sub_951530                                     case
+    8222     sub_9515D0                                     case
+    8252     sub_951350                                     case
+    8803     sub_951220                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_SkillPopup  vt=010A179C  s40=0084D4D0(2)  s43=0084D260(0)  s48=00448120  s50=0084F730
+  [s40] 0084D4D0
+    1        sub_5EA1A0                                     if
+    2        sub_8507F0                                     if sub
+  [s43] 0084D260
+### CInterfaceLayer_SkillShop  vt=010A19AC  s40=00855760(10)  s43=00856660(39)  s48=00448120  s50=00855DD0
+  [s40] 00855760
+    1        sub_85EAF0                                     case
+    2        sub_85A730                                     case cond
+    3        sub_860990                                     case cond
+    6        sub_860990                                     case cond
+    13       sub_860B40                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    18       sub_862FC0                                     case cond
+    999      PostMessageA                                   if
+    default  PostMessageA                                   default cond
+  [s43] 00856660
+    1501     sub_860F00                                     case
+    5002     sub_85FF20                                     case
+    6011     sub_859070                                     case
+    6039     sub_85F320                                     case
+    6062     sub_8595E0                                     case
+    6077     sub_858CE0                                     case
+    6084     vt[49]                                         case
+    6102     sub_859B60                                     case
+    6104     sub_857580                                     case
+    6106     sub_8576F0                                     case
+    6108     sub_858540                                     case
+    6110     sub_859050                                     case
+    6152     sub_85A080                                     case
+    6172     sub_85A380                                     case
+    6220     sub_858FF0                                     case
+    6306     sub_85F4E0                                     case
+    6308     sub_85FE60                                     case
+    6311     sub_85F9A0                                     case
+    6314     sub_85FA00                                     case
+    6317     sub_85FEC0                                     case
+    6331     sub_8602D0                                     case
+    6340     sub_860470                                     case
+    6341     sub_860930                                     case
+    6412     sub_859D80                                     case
+    6712     sub_85FC40                                     case
+    6728     sub_85F540                                     case
+    6730     sub_85F5A0                                     case
+    6736     sub_859F00                                     case
+    6767     sub_861010                                     case
+    6813     sub_857470                                     case
+    6881     sub_8611F0                                     case
+    6883     sub_862A00                                     case
+    6885     sub_8630B0                                     case
+    7112     sub_779C80                                     case
+    7420     sub_85A200                                     case
+    7422     sub_85A2C0                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_SpecialClothesShop  vt=0107BD54  s40=00460E00(8)  s43=00462070(22)  s48=00448120  s50=00461050
+  [s40] 00460E00
+    0        sub_465C40                                     case
+    1        sub_465000                                     case
+    2        sub_4652D0                                     case
+    3        sub_465500                                     case
+    4        sub_465630                                     case
+    5        sub_4658E0                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 00462070
+    5002     sub_46AF40                                     case
+    6011     sub_4675E0                                     case
+    6039     sub_46AB50                                     case
+    6062     sub_46A3E0                                     case
+    6070     sub_469F10                                     case
+    6077     sub_462B30                                     case
+    6094     sub_46A010                                     case
+    6096     sub_462620                                     case
+    6102     sub_46A630                                     case
+    6152     sub_46A850                                     case
+    6308     sub_4697A0                                     case
+    6341     sub_469800                                     case
+    6412     sub_46A9D0                                     case
+    6769     sub_462470                                     case
+    6771     sub_462440                                     case
+    6773     sub_4627E0                                     case
+    6775     sub_469570                                     case
+    6779     sub_469170                                     case
+    6781     sub_46ADF0                                     case
+    6813     sub_46B300                                     case
+    6877     sub_469EE0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_SpecialShopPopup  vt=0107CC3C  s40=0046E300(2)  s43=0046E2A0(0)  s48=00448120  s50=0046E530
+  [s40] 0046E300
+    1        (inline)                                       if
+    2        memcpy                                         if
+  [s43] 0046E2A0
+### CInterfaceLayer_SpecialTeamList  vt=010A1F94  s40=00866FF0(8)  s43=00867CB0(175)  s48=00448120  s50=00866900
+  [s40] 00866FF0
+    5        memcpy                                         case
+    6        sub_868BF0                                     case
+    7        sub_865950                                     case cond
+    8        sub_44F120                                     case
+    13       sub_86A990                                     case
+    16       sub_7B7A60                                     case
+    17       sub_7B7A60                                     case
+    default  (inline)                                       default
+  [s43] 00867CB0
+    5002     sub_869CE0                                     if
+    6077     sub_5F5110                                     if
+    6080     sub_8680E0                                     if
+    6152     sub_86A710                                     if
+    6172     sub_86A860                                     case
+    6173     (inline)                                       case
+    6174     (inline)                                       case
+    6175     (inline)                                       case
+    6176     (inline)                                       case
+    6177     (inline)                                       case
+    6178     (inline)                                       case
+    6179     (inline)                                       case
+    6180     (inline)                                       case
+    6181     (inline)                                       case
+    6182     (inline)                                       case
+    6183     (inline)                                       case
+    6184     (inline)                                       case
+    6185     (inline)                                       case
+    6186     (inline)                                       case
+    6187     (inline)                                       case
+    6188     (inline)                                       case
+    6189     (inline)                                       case
+    6190     (inline)                                       case
+    6191     (inline)                                       case
+    6192     (inline)                                       case
+    6193     (inline)                                       case
+    6194     (inline)                                       case
+    6195     (inline)                                       case
+    6196     (inline)                                       case
+    6197     (inline)                                       case
+    6198     (inline)                                       case
+    6199     (inline)                                       case
+    6200     (inline)                                       case
+    6201     (inline)                                       case
+    6202     (inline)                                       case
+    6203     (inline)                                       case
+    6204     (inline)                                       case
+    6205     (inline)                                       case
+    6206     (inline)                                       case
+    6207     (inline)                                       case
+    6208     (inline)                                       case
+    6209     (inline)                                       case
+    6210     (inline)                                       case
+    6211     (inline)                                       case
+    6212     (inline)                                       case
+    6213     (inline)                                       case
+    6214     (inline)                                       case
+    6215     (inline)                                       case
+    6216     (inline)                                       case
+    6217     (inline)                                       case
+    6218     (inline)                                       case
+    6219     (inline)                                       case
+    6220     (inline)                                       case
+    6221     (inline)                                       case
+    6222     (inline)                                       case
+    6223     (inline)                                       case
+    6224     (inline)                                       case
+    6225     (inline)                                       case
+    6226     (inline)                                       case
+    6227     (inline)                                       case
+    6228     (inline)                                       case
+    6229     (inline)                                       case
+    6230     (inline)                                       case
+    6231     (inline)                                       case
+    6232     (inline)                                       case
+    6233     (inline)                                       case
+    6234     (inline)                                       case
+    6235     (inline)                                       case
+    6236     (inline)                                       case
+    6237     (inline)                                       case
+    6238     (inline)                                       case
+    6239     (inline)                                       case
+    6240     (inline)                                       case
+    6241     (inline)                                       case
+    6242     (inline)                                       case
+    6243     (inline)                                       case
+    6244     (inline)                                       case
+    6245     (inline)                                       case
+    6246     (inline)                                       case
+    6247     (inline)                                       case
+    6248     (inline)                                       case
+    6249     (inline)                                       case
+    6250     (inline)                                       case
+    6251     (inline)                                       case
+    6252     (inline)                                       case
+    6253     (inline)                                       case
+    6254     (inline)                                       case
+    6255     (inline)                                       case
+    6256     (inline)                                       case
+    6257     (inline)                                       case
+    6258     (inline)                                       case
+    6259     (inline)                                       case
+    6260     (inline)                                       case
+    6261     (inline)                                       case
+    6262     (inline)                                       case
+    6263     (inline)                                       case
+    6264     (inline)                                       case
+    6265     (inline)                                       case
+    6266     (inline)                                       case
+    6267     (inline)                                       case
+    6268     (inline)                                       case
+    6269     (inline)                                       case
+    6270     (inline)                                       case
+    6271     (inline)                                       case
+    6272     (inline)                                       case
+    6273     (inline)                                       case
+    6274     (inline)                                       case
+    6275     (inline)                                       case
+    6276     (inline)                                       case
+    6277     (inline)                                       case
+    6278     (inline)                                       case
+    6279     (inline)                                       case
+    6280     (inline)                                       case
+    6281     (inline)                                       case
+    6282     (inline)                                       case
+    6283     (inline)                                       case
+    6284     (inline)                                       case
+    6285     (inline)                                       case
+    6286     (inline)                                       case
+    6287     (inline)                                       case
+    6288     (inline)                                       case
+    6289     (inline)                                       case
+    6290     (inline)                                       case
+    6291     (inline)                                       case
+    6292     (inline)                                       case
+    6293     (inline)                                       case
+    6294     (inline)                                       case
+    6295     (inline)                                       case
+    6296     (inline)                                       case
+    6297     (inline)                                       case
+    6298     (inline)                                       case
+    6299     (inline)                                       case
+    6300     (inline)                                       case
+    6301     (inline)                                       case
+    6302     (inline)                                       case
+    6303     (inline)                                       case
+    6304     (inline)                                       case
+    6305     (inline)                                       case
+    6306     sub_868730                                     case
+    6307     (inline)                                       case
+    6308     sub_869C20                                     case
+    6309     (inline)                                       case
+    6310     (inline)                                       case
+    6311     sub_869760                                     case
+    6312     (inline)                                       case
+    6313     (inline)                                       case
+    6314     sub_8697C0                                     case
+    6315     (inline)                                       case
+    6316     (inline)                                       case
+    6317     sub_869C80                                     case
+    6318     (inline)                                       case
+    6319     (inline)                                       case
+    6320     (inline)                                       case
+    6321     (inline)                                       case
+    6322     (inline)                                       case
+    6323     (inline)                                       case
+    6324     (inline)                                       case
+    6325     (inline)                                       case
+    6326     (inline)                                       case
+    6327     (inline)                                       case
+    6328     (inline)                                       case
+    6329     (inline)                                       case
+    6330     (inline)                                       case
+    6331     sub_86A0A0                                     case
+    6340     sub_86A240                                     if
+    6341     sub_86A6B0                                     case
+    6702     sub_866370                                     case
+    6704     sub_865BA0                                     case
+    6706     sub_8681A0                                     if
+    6712     sub_869A00                                     if
+    6728     sub_868790                                     case
+    6730     sub_8687F0                                     case
+    6742     sub_868600                                     case
+    7112     sub_779C80                                     if
+    default  (inline)                                       default
+### CInterfaceLayer_SwearChatban  vt=0107CF5C  s40=004710F0(0)  s43=00470D90(0)  s48=00448120  s50=00471AD0
+  [s40] 004710F0
+  [s43] 00470D90
+### CInterfaceLayer_Swearuser  vt=0107D17C  s40=00474320(0)  s43=00474180(0)  s48=00448120  s50=00474750
+  [s40] 00474320
+  [s43] 00474180
+### CInterfaceLayer_TOTournamentWholeList  vt=010A6EEC  s40=008C7800(7)  s43=008C8540(26)  s48=00448120  s50=008C8100
+  [s40] 008C7800
+    0        sub_8CC070                                     case
+    24       sub_C6E600                                     case
+    25       sub_C6E600                                     case
+    28       sub_C6E600                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 008C8540
+    4010     sub_B0CDE0                                     case
+    5002     sub_8CD9D0                                     case
+    5061     sub_8CD3C0                                     case
+    6017     sub_B0BE80                                     case
+    6030     sub_B0D6D0                                     if cond
+    6142     sub_8CD6E0                                     if
+    6144     sub_8CC6C0                                     if
+    6146     sub_8CD680                                     if
+    6835     sub_B0D500                                     if
+    7112     sub_779C80                                     if
+    7301     sub_B0D220                                     if
+    8066     sub_8CFD80                                     if
+    8070     sub_B0DE60                                     if
+    8280     sub_8C8A80                                     case
+    8372     sub_8CD470                                     case
+    8401     sub_8CD750                                     case
+    8404     sub_8CEE80                                     case
+    8602     sub_8C2090                                     case
+    8603     sub_8C2230                                     case
+    8604     sub_8C2410                                     case
+    8605     sub_8C1F90                                     case
+    8606     sub_8CF350                                     case
+    8614     sub_8CF820                                     case
+    8615     sub_8C24B0                                     case
+    10022    sub_8CE1C0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_Tournament  vt=010A52CC  s40=008A4E30(10)  s43=008A9510(31)  s48=00448120  s50=008A53C0
+  [s40] 008A4E30
+    12       sub_8B2790                                     case
+    13       sub_8B24D0                                     case
+    14       sub_8B2C10                                     case
+    15       sub_8B2E50                                     case
+    16       sub_8B34F0                                     case
+    17       sub_8B4850                                     case cond
+    10019    sub_C6E600                                     case
+    10020    sub_8AB0C0                                     if
+    10024    sub_44F120                                     if
+    default  (inline)                                       default
+  [s43] 008A9510
+    5002     sub_8A9930                                     case
+    8066     sub_8ADB50                                     case
+    8362     sub_8AA110                                     case
+    8363     sub_8AA7E0                                     case
+    8367     sub_8AB4C0                                     case
+    8370     sub_8AAC70                                     case
+    8372     (inline)                                       case
+    8375     sub_8AC440                                     case
+    8385     sub_8ABB80                                     case
+    8388     sub_8AAB50                                     case
+    8390     sub_8ABE40                                     case
+    8392     sub_8AC0C0                                     case
+    8394     sub_8AC5F0                                     case
+    8395     sub_8AD7C0                                     case
+    8397     sub_8AC2E0                                     case
+    8398     sub_8AD2A0                                     case
+    8399     sub_8AD490                                     case
+    8400     sub_8AC830                                     case
+    8401     sub_8ACDF0                                     case
+    8407     sub_8AE560                                     case
+    8410     sub_8AE250                                     case
+    8414     sub_8A9090                                     case
+    8416     sub_8A98D0                                     case
+    8417     sub_8A9040                                     case
+    8418     sub_8A9260                                     case
+    8421     sub_8B3380                                     case
+    8422     sub_8B45C0                                     case
+    8424     sub_8B4CF0                                     case
+    8426     sub_8B4A70                                     case
+    10022    sub_8B30A0                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_TournamentMatchList  vt=010A67E4  s40=008B66C0(7)  s43=008B7850(27)  s48=00448120  s50=008B6FC0
+  [s40] 008B66C0
+    0        sub_8BBE40                                     case
+    24       sub_C6E600                                     case
+    25       sub_C6E600                                     case
+    28       sub_C6E600                                     case
+    900      sub_5E9130                                     case
+    999      PostMessageA                                   case cond
+    default  (inline)                                       default
+  [s43] 008B7850
+    4010     sub_B0CDE0                                     case
+    5002     sub_8BD8C0                                     case
+    5061     sub_8BD280                                     case
+    6017     sub_B0BE80                                     case
+    6030     sub_B0D6D0                                     case cond
+    6142     sub_8BD5D0                                     case
+    6144     sub_8BC580                                     case
+    6146     sub_8BD570                                     case
+    6835     sub_B0D500                                     case cond
+    7112     sub_779C80                                     case
+    7301     sub_B0D220                                     case
+    8066     sub_8C0F50                                     case
+    8070     sub_B0DE60                                     case
+    8280     sub_8B7E60                                     case
+    8372     sub_8BD330                                     case
+    8401     sub_8BD640                                     case
+    8404     sub_8BF960                                     case
+    8602     sub_8C2090                                     case
+    8603     sub_8C2230                                     case
+    8604     sub_8C2410                                     case
+    8605     sub_8C1F90                                     case
+    8606     sub_8BFD70                                     case
+    8613     sub_8C1370                                     case
+    8614     sub_8C04C0                                     case
+    8615     sub_8C24B0                                     case
+    10022    sub_8BE470                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_UserInfo  vt=010A230C  s40=0086B790(11)  s43=0086B410(0)  s48=00448120  s50=0086DE50
+  [s40] 0086B790
+    1        sub_871400                                     case
+    2        sub_871030                                     case
+    3        sub_8715E0                                     case
+    4        unknown_libname_323                            case
+    5        sub_873220                                     case
+    6        sub_873220                                     case
+    10002    sub_87BF30                                     case
+    10003    sub_880610                                     case
+    10004    sub_86BD50                                     case
+    10005    sub_86BB00                                     case
+    10006    sub_86B900                                     case
+  [s43] 0086B410
+### CInterfaceLayer_UserList  vt=010A3444  s40=008886F0(6)  s43=00887ED0(0)  s48=00448120  s50=00889510
+  [s40] 008886F0
+    1        sub_88E7F0                                     case cond sub
+    2        sub_88E3A0                                     case cond
+    3        sub_88E230                                     case cond
+    5        sub_88EA40                                     case
+    999      vt[11]                                         if
+    default  vt[11]                                         default cond
+  [s43] 00887ED0
+### CInterfaceLayer_UserListClub  vt=0108911C  s40=00607560(2)  s43=00607150(0)  s48=00448120  s50=00608010
+  [s40] 00607560
+    1        sub_60B140                                     if
+    2        (inline)                                       if
+  [s43] 00607150
+### CInterfaceLayer_UserMenu  vt=010A3604  s40=0088F250(1)  s43=0088F1F0(0)  s48=00448120  s50=0088FBB0
+  [s40] 0088F250
+    10017    memcpy                                         if
+  [s43] 0088F1F0
+### CInterfaceLayer_VSLobby  vt=010B2524  s40=00A91D30(25)  s43=00A879E0(89)  s48=00448120  s50=00A82C70
+  [s40] 00A91D30
+    0        sub_A860C0                                     case
+    1        sub_5E9130                                     case cond
+    2        sub_AAE300                                     case
+    3        sub_42FF80                                     case cond
+    4        sub_AACE60                                     case
+    5        sub_AAD920                                     case
+    6        sub_A937C0                                     case
+    12       sub_A94AF0                                     case
+    13       sub_A945F0                                     case
+    14       sub_A948B0                                     case
+    15       sub_A943A0                                     case
+    20       sub_5A8980                                     case cond sub
+    24       sub_AAC7D0                                     case
+    26       sub_C6E600                                     case cond
+    28       sub_C6E600                                     case
+    35       sub_AAD920                                     case
+    36       sub_A99290                                     case cond
+    37       sub_AB21A0                                     case cond
+    41       sub_42FF80                                     case
+    45       sub_AB4AA0                                     case
+    999      PostMessageA                                   case cond
+    1021     sub_5FD010                                     case cond
+    10007    (inline)                                       case
+    10030    sub_AAD6A0                                     case cond
+    default  (inline)                                       default
+  [s43] 00A879E0
+    1004     sub_AA1550                                     case
+    1501     sub_AB3FB0                                     case
+    3012     sub_A8CEE0                                     case
+    3506     sub_AB3850                                     case
+    3514     sub_AB3C70                                     case
+    4006     sub_A865F0                                     case
+    4010     sub_AAA230                                     case
+    4014     sub_A8D340                                     case
+    5002     sub_A8E340                                     case
+    5061     sub_A89DE0                                     case
+    5317     sub_AB3AC0                                     case
+    6017     sub_AA1BB0                                     case
+    6025     sub_AAB840                                     case
+    6026     sub_A88DA0                                     case
+    6030     sub_A8BEE0                                     case
+    6033     sub_AAC620                                     case
+    6041     sub_AA9D70                                     case
+    6047     sub_AA68A0                                     case
+    6054     sub_AAD110                                     case
+    6055     sub_A88E30                                     case
+    6076     sub_AAAEA0                                     case
+    6122     sub_AA3830                                     case
+    6132     sub_A8A010                                     case
+    6142     sub_A8E250                                     case
+    6144     sub_A92AC0                                     case
+    6146     sub_AA7200                                     case
+    6174     sub_A89E90                                     case
+    6186     sub_AAF810                                     case
+    6763     sub_A88C70                                     case
+    6803     sub_AB33B0                                     case
+    6807     sub_AB3420                                     case
+    6835     sub_A8BD00                                     case
+    6896     sub_AB45E0                                     case
+    7018     sub_AB2AC0                                     case
+    7025     sub_AA7260                                     case
+    7092     sub_A8ACE0                                     case
+    7094     sub_A8AB90                                     case
+    7097     sub_A8AB50                                     case
+    7100     sub_AB4D50                                     case
+    7108     sub_AA7860                                     case
+    7112     sub_A8E2C0                                     case
+    7201     sub_AAFA00                                     case
+    7301     sub_AA9DD0                                     case
+    7304     sub_AAB1D0                                     case
+    8002     sub_A8B1B0                                     case
+    8006     sub_A9A390                                     case
+    8008     sub_AA87D0                                     case
+    8010     sub_AA9B10                                     case
+    8012     sub_AA9C30                                     case
+    8014     sub_A8A130                                     case
+    8017     sub_A8A110                                     case
+    8020     sub_AA7EF0                                     case
+    8024     sub_AA8140                                     case
+    8028     sub_AA8A60                                     case
+    8280     sub_A8A680                                     case
+    8281     vt[56]                                         case
+    8372     vt[57]                                         case
+    8496     sub_A86780                                     case
+    8601     sub_AAF050                                     case
+    8602     sub_8C2090                                     case
+    8603     sub_8C2230                                     case
+    8604     sub_8C2410                                     case
+    8605     sub_8C1F90                                     case
+    8606     sub_AAEB60                                     case
+    8610     sub_AAF4D0                                     case
+    8613     sub_A99B50                                     case
+    8614     sub_AAF5D0                                     case
+    8615     sub_8C24B0                                     case
+    8701     sub_A8A5C0                                     case
+    8703     sub_A8A5F0                                     case
+    8711     sub_AAD360                                     case
+    9195     sub_A996D0                                     case
+    9199     sub_A8ADF0                                     case
+    9201     sub_AAD550                                     case
+    9211     sub_A8A1C0                                     case
+    9301     sub_5FCCF0                                     case
+    9303     sub_5FD2F0                                     case
+    9363     sub_AB22B0                                     case
+    9365     sub_AB23E0                                     case
+    10022    sub_A88A00                                     case
+    12002    sub_5E9920                                     case
+    32100    sub_AA5670                                     case
+    32102    sub_AA5970                                     case
+    32106    sub_AA5B70                                     case
+    32108    sub_AA5F20                                     case
+    32110    sub_AA6080                                     case
+    32112    sub_AA61B0                                     case
+    32114    sub_AA6690                                     case
+    default  (inline)                                       default
+### CInterfaceLayer_VSLobbyFriendList  vt=010B40EC  s40=00AB61C0(0)  s43=00AB6160(0)  s48=00448120  s50=00AB6800
+  [s40] 00AB61C0
+  [s43] 00AB6160
+### CInterfaceLayer_VSLobbyMiniGame  vt=010B569C  s40=00AE4ED0(0)  s43=00AE0D30(0)  s48=00448120  s50=00AE5C50
+  [s40] 00AE4ED0
+  [s43] 00AE0D30
+### CInterfaceLayer_ViolationTime  vt=010A37A4  s40=00890280(1)  s43=00890220(0)  s48=00448120  s50=00890790
+  [s40] 00890280
+    1        (inline)                                       if
+  [s43] 00890220
+### CInterfaceLayer_VisualLobbyList  vt=010B234C  s40=00A7B530(0)  s43=00A7B460(0)  s48=00448120  s50=00A7B920
+  [s40] 00A7B530
+  [s43] 00A7B460
+### CInterfacePopupSelect  vt=010A398C  s40=00893360(7)  s43=00890DC0(0)  s48=00448120  s50=008937B0
+  [s40] 00893360
+    1        memcpy                                         case
+    2        (inline)                                       case
+    3        (inline)                                       case
+    4        sub_C6E600                                     case cond
+    5        (inline)                                       case
+    6        (inline)                                       case
+    7        memcpy                                         case
+  [s43] 00890DC0

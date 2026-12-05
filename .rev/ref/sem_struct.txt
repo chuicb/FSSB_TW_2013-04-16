@@ -1,0 +1,18 @@
+entries with a layout            3096   (layout could not be parsed here: 0)
+field rows                        13042   (forwarded from another entry: 1347)
+  rows whose mapping is a guess   475   (flags align / part / cat)
+  str read on a bytes[n] element  15
+  value read on a pad[n] element  1
+  phantom / mis-mapped rows       3
+  offset formula differs          1
+  type or size differs            0
+  loop path differs               0
+layout elements                   15919   (in annotation arms: 4009)
+  without a row (never read)      2983  18.7%   (in arms: 2135)
+raw read events                   32117   mapped 31855  unmapped 392
+  flags  copy-span 189  look-ahead 368  arms-in-sequence 409  str-on-bytes 15  on-padding 1  second-read 102
+  mapping differs from sem.py     11   (offset or count 0, case 3, flags only 8)
+literal payload offsets           5243   disagree with the layout: 3   (no mapping here: 5)
+count rows                        651   bound of a layout group 494  other loop bound 80  a callee loops over it 8  role disagrees with the layout 69
+bound map (groups whose reader bound is not a count row)  167  listed by sem.py 167  not listed 0  differs 0
+entries with an anomaly           307

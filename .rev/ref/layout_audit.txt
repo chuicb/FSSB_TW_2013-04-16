@@ -1,0 +1,35 @@
+file            /home/user/FSSB_TW_2013-04-16/.rev/c2h_opcodes.json
+entries         4295
+with layout     3096
+parse clean     2932
+annotated       179  (base | note)
+alternatives    18  (a || b)
+group labels    [["vN",518],["N",152],["~",54],["count",42],["vN.idx",16],["X~N",15],["!=-1",5],["?",2],["nN",2]]
+nesting depth   [[1,622],[2,134],[3,32],[4,13],[5,5]]
+warnings:
+     68  more than one group at one level: check the handler for nesting   e.g. CInterfaceLayer_AllUserPaper s43 8430
+     48  symbolic size bytes[v203] / pad[v203]: read as "…"   e.g. CInterfaceLayer_ClubList s43 6306
+     25  fixed group x3 followed by xv14: check the handler for an inner loop   e.g. CInterfaceLayer_AllUserPaper s43 8430
+      5  symbolic size bytes[Size] / pad[Size]: read as "…"   e.g. CInterfaceLayer_Game s40 20
+      5  symbolic size bytes[v27 + 1] / pad[v27 + 1]: read as "…"   e.g. CInterfaceLayer_Game s40 44
+      5  label xv87~2#2 repeats after a non-group field: nesting not reconstructed   e.g. CInterfaceLayer_MyItemShop s43 6144
+      4  symbolic size bytes[v6] / pad[v6]: read as "…"   e.g. CInterfaceLayer_ClubList s43 6168
+      4  symbolic size bytes[v79] / pad[v79]: read as "…"   e.g. CInterfaceLayer_ClubList s43 6446
+      4  fixed group x4 followed by xv100: check the handler for an inner loop   e.g. CInterfaceLayer_Game s40 8
+      4  fixed group x3#2 followed by xv59: check the handler for an inner loop   e.g. CInterfaceLayer_Game s40 8
+      3  symbolic size bytes[*(_DWORD *)(this + 4)] / pad[*(_DWORD *)(this + 4)]: read as "…"   e.g. CInterfaceLayer_Game s40 14
+      2  symbolic size bytes[v11] / pad[v11]: read as "…"   e.g. CInterfaceLayer_ClubList s43 6443
+      2  symbolic size bytes[v28] / pad[v28]: read as "…"   e.g. CInterfaceLayer_MyClub s43 6446
+      2  symbolic size bytes[*(__int16 *)(this + 956) + 1] / pad[*(__int16 *)(this + 956) + 1]: read as "…"   e.g. CInterfaceLayer_PopupPresent s40 1
+      2  symbolic size bytes[a4] / pad[a4]: read as "…"   e.g. CInterfaceLayer_Mission s43 6381
+      1  symbolic size bytes[v16] / pad[v16]: read as "…"   e.g. CInterfaceLayer_ClubList s43 6441
+      1  symbolic size bytes[2 * v63] / pad[2 * v63]: read as "…"   e.g. CInterfaceLayer_ClubLobby s40 4
+      1  conditional bracket syntax is not supported: [u32 if flag==1]   e.g. CInterfaceLayer_GamePractice s40 36
+      1  conditional bracket syntax is not supported: [if flag!=0: u16 u16 u32 u16x9 u32 u16x9 u32 u32 u32 u8 [if u8 !=   e.g. CInterfaceLayer_GamePractice s40 36
+      1  unknown token "…"   e.g. CInterfaceLayer_GamePractice s40 36
+      1  symbolic size bytes[2 * v112] / pad[2 * v112]: read as "…"   e.g. CInterfaceLayer_Lobby s40 4
+      1  symbolic size bytes[v8] / pad[v8]: read as "…"   e.g. CInterfaceLayer_MyClub s43 6448
+      1  symbolic size bytes[v15] / pad[v15]: read as "…"   e.g. CInterfaceLayer_MyClub s43 6461
+      1  symbolic size bytes[v10] / pad[v10]: read as "…"   e.g. CInterfaceLayer_MyClub s43 6471
+      1  fixed group x3 followed by xv61: check the handler for an inner loop   e.g. CInterfaceLayer_MySkillShop s43 6116
+      1  symbolic size bytes[2 * v65] / pad[2 * v65]: read as "…"   e.g. CInterfaceLayer_VSLobby s40 4

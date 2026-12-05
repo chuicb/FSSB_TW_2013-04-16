@@ -1,0 +1,2434 @@
+[
+ {
+  "fn": "0043E550",
+  "cases": 1124,
+  "ops": 195,
+  "handlers": 195,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00771450",
+  "cases": 282,
+  "ops": 286,
+  "handlers": 286,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MySpecialTeam"
+ },
+ {
+  "fn": "00445B00",
+  "cases": 272,
+  "ops": 81,
+  "handlers": 81,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F68980",
+  "cases": 239,
+  "ops": 191,
+  "handlers": 153,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0041CB00",
+  "cases": 237,
+  "ops": 238,
+  "handlers": 237,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A60CD0",
+  "cases": 214,
+  "ops": 215,
+  "handlers": 214,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A64710",
+  "cases": 204,
+  "ops": 204,
+  "handlers": 204,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A65600",
+  "cases": 203,
+  "ops": 203,
+  "handlers": 203,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F65AB0",
+  "cases": 200,
+  "ops": 159,
+  "handlers": 159,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0073F650",
+  "cases": 200,
+  "ops": 202,
+  "handlers": 196,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyItemShop"
+ },
+ {
+  "fn": "00DF71E0",
+  "cases": 196,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00867CB0",
+  "cases": 166,
+  "ops": 174,
+  "handlers": 174,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_SpecialTeamList"
+ },
+ {
+  "fn": "0043E000",
+  "cases": 160,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "009729E0",
+  "cases": 133,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacterPractice"
+ },
+ {
+  "fn": "00963DD0",
+  "cases": 128,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacterPlayGround"
+ },
+ {
+  "fn": "00516750",
+  "cases": 128,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "00550780",
+  "cases": 123,
+  "ops": 79,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0054D760",
+  "cases": 121,
+  "ops": 84,
+  "handlers": 84,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00534ED0",
+  "cases": 109,
+  "ops": 76,
+  "handlers": 76,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "0091E670",
+  "cases": 108,
+  "ops": 108,
+  "handlers": 108,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00837620",
+  "cases": 108,
+  "ops": 6,
+  "handlers": 6,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0059B7B0",
+  "cases": 108,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of CGameFactoryImp"
+ },
+ {
+  "fn": "0080D250",
+  "cases": 107,
+  "ops": 107,
+  "handlers": 107,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Room"
+ },
+ {
+  "fn": "00A65900",
+  "cases": 102,
+  "ops": 102,
+  "handlers": 102,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00522410",
+  "cases": 96,
+  "ops": 76,
+  "handlers": 76,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004D9910",
+  "cases": 96,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "004D8360",
+  "cases": 96,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "004BEBC0",
+  "cases": 93,
+  "ops": 27,
+  "handlers": 27,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00685F30",
+  "cases": 92,
+  "ops": 70,
+  "handlers": 70,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Game"
+ },
+ {
+  "fn": "0065AD90",
+  "cases": 90,
+  "ops": 92,
+  "handlers": 92,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ClubManage"
+ },
+ {
+  "fn": "00998DE0",
+  "cases": 89,
+  "ops": 40,
+  "handlers": 33,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A879E0",
+  "cases": 88,
+  "ops": 88,
+  "handlers": 88,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_VSLobby"
+ },
+ {
+  "fn": "00994950",
+  "cases": 88,
+  "ops": 61,
+  "handlers": 60,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005137E0",
+  "cases": 86,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00937D00",
+  "cases": 85,
+  "ops": 61,
+  "handlers": 61,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_GamePractice"
+ },
+ {
+  "fn": "006F4690",
+  "cases": 84,
+  "ops": 96,
+  "handlers": 96,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Lobby"
+ },
+ {
+  "fn": "00FE0300",
+  "cases": 82,
+  "ops": 46,
+  "handlers": 4,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00550060",
+  "cases": 81,
+  "ops": 81,
+  "handlers": 81,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A25300",
+  "cases": 80,
+  "ops": 78,
+  "handlers": 78,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_Game"
+ },
+ {
+  "fn": "00C0CE20",
+  "cases": 78,
+  "ops": 78,
+  "handlers": 78,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00946A10",
+  "cases": 78,
+  "ops": 43,
+  "handlers": 43,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00543520",
+  "cases": 78,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00FDCC50",
+  "cases": 73,
+  "ops": 16,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A4BE60",
+  "cases": 72,
+  "ops": 72,
+  "handlers": 72,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004DE840",
+  "cases": 71,
+  "ops": 38,
+  "handlers": 38,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0067BB80",
+  "cases": 68,
+  "ops": 41,
+  "handlers": 40,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Dropdown"
+ },
+ {
+  "fn": "005EB290",
+  "cases": 66,
+  "ops": 66,
+  "handlers": 66,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006DDDA0",
+  "cases": 65,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005F3450",
+  "cases": 65,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00979E30",
+  "cases": 63,
+  "ops": 63,
+  "handlers": 63,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePlayGround"
+ },
+ {
+  "fn": "004D6F50",
+  "cases": 63,
+  "ops": 44,
+  "handlers": 44,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "00FDBF00",
+  "cases": 62,
+  "ops": 14,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F39110",
+  "cases": 61,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00989D30",
+  "cases": 58,
+  "ops": 58,
+  "handlers": 58,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePractice"
+ },
+ {
+  "fn": "0093DE10",
+  "cases": 58,
+  "ops": 13,
+  "handlers": 12,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_GamePractice"
+ },
+ {
+  "fn": "006974D0",
+  "cases": 58,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Game"
+ },
+ {
+  "fn": "00642EC0",
+  "cases": 58,
+  "ops": 58,
+  "handlers": 58,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ClubLobby"
+ },
+ {
+  "fn": "004B73C0",
+  "cases": 58,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "0068DE10",
+  "cases": 56,
+  "ops": 56,
+  "handlers": 56,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00AB9240",
+  "cases": 55,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacterVSLobby"
+ },
+ {
+  "fn": "00920080",
+  "cases": 55,
+  "ops": 51,
+  "handlers": 51,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005ECE70",
+  "cases": 55,
+  "ops": 61,
+  "handlers": 61,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0052EF50",
+  "cases": 54,
+  "ops": 47,
+  "handlers": 47,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "00A28430",
+  "cases": 53,
+  "ops": 51,
+  "handlers": 51,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0094B4D0",
+  "cases": 52,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008813D0",
+  "cases": 50,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0096B410",
+  "cases": 49,
+  "ops": 16,
+  "handlers": 16,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacterPractice"
+ },
+ {
+  "fn": "00F9F5A0",
+  "cases": 48,
+  "ops": 31,
+  "handlers": 31,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0096A950",
+  "cases": 48,
+  "ops": 25,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00967900",
+  "cases": 48,
+  "ops": 25,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00582490",
+  "cases": 48,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00923E90",
+  "cases": 47,
+  "ops": 27,
+  "handlers": 27,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00740BF0",
+  "cases": 47,
+  "ops": 47,
+  "handlers": 47,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyItemShop"
+ },
+ {
+  "fn": "004BA640",
+  "cases": 47,
+  "ops": 10,
+  "handlers": 10,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00813C60",
+  "cases": 46,
+  "ops": 7,
+  "handlers": 6,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0054F410",
+  "cases": 45,
+  "ops": 12,
+  "handlers": 11,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0048F5C0",
+  "cases": 45,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00741FB0",
+  "cases": 44,
+  "ops": 21,
+  "handlers": 20,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyItemShop"
+ },
+ {
+  "fn": "005EF0F0",
+  "cases": 44,
+  "ops": 21,
+  "handlers": 20,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004D53D0",
+  "cases": 44,
+  "ops": 45,
+  "handlers": 45,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A179A0",
+  "cases": 43,
+  "ops": 37,
+  "handlers": 37,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePlayGround"
+ },
+ {
+  "fn": "00919710",
+  "cases": 43,
+  "ops": 43,
+  "handlers": 43,
+  "sig": "",
+  "cls": "virtual method of CRenderCharacter"
+ },
+ {
+  "fn": "0091E880",
+  "cases": 42,
+  "ops": 43,
+  "handlers": 43,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006D7CB0",
+  "cases": 42,
+  "ops": 38,
+  "handlers": 35,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0098D560",
+  "cases": 41,
+  "ops": 35,
+  "handlers": 35,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePractice"
+ },
+ {
+  "fn": "00617160",
+  "cases": 41,
+  "ops": 41,
+  "handlers": 41,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Channel"
+ },
+ {
+  "fn": "005F5FD0",
+  "cases": 41,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F73590",
+  "cases": 40,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F713C0",
+  "cases": 40,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00933F60",
+  "cases": 40,
+  "ops": 40,
+  "handlers": 40,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_GamePlayGround"
+ },
+ {
+  "fn": "008757D0",
+  "cases": 40,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0072F360",
+  "cases": 40,
+  "ops": 40,
+  "handlers": 40,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyClub"
+ },
+ {
+  "fn": "006CD310",
+  "cases": 40,
+  "ops": 40,
+  "handlers": 40,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ItemShop"
+ },
+ {
+  "fn": "004AEA80",
+  "cases": 40,
+  "ops": 5,
+  "handlers": 5,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0043E160",
+  "cases": 40,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A5EDE0",
+  "cases": 39,
+  "ops": 33,
+  "handlers": 33,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0082DBC0",
+  "cases": 39,
+  "ops": 26,
+  "handlers": 17,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Room"
+ },
+ {
+  "fn": "0075C0F0",
+  "cases": 39,
+  "ops": 39,
+  "handlers": 39,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MySkillShop"
+ },
+ {
+  "fn": "006F1310",
+  "cases": 39,
+  "ops": 40,
+  "handlers": 33,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Lobby"
+ },
+ {
+  "fn": "005A9AB0",
+  "cases": 39,
+  "ops": 17,
+  "handlers": 17,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D45280",
+  "cases": 38,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00856660",
+  "cases": 38,
+  "ops": 38,
+  "handlers": 38,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_SkillShop"
+ },
+ {
+  "fn": "00B59F30",
+  "cases": 37,
+  "ops": 38,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006DEBD0",
+  "cases": 37,
+  "ops": 39,
+  "handlers": 39,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004C6CE0",
+  "cases": 37,
+  "ops": 31,
+  "handlers": 31,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00AB92D0",
+  "cases": 36,
+  "ops": 10,
+  "handlers": 10,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00968BD0",
+  "cases": 36,
+  "ops": 36,
+  "handlers": 36,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacterPractice"
+ },
+ {
+  "fn": "00961FD0",
+  "cases": 36,
+  "ops": 36,
+  "handlers": 36,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacterPlayGround"
+ },
+ {
+  "fn": "00878EC0",
+  "cases": 36,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006786D0",
+  "cases": 36,
+  "ops": 36,
+  "handlers": 36,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Dropdown"
+ },
+ {
+  "fn": "005E4D40",
+  "cases": 36,
+  "ops": 36,
+  "handlers": 36,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0052D7C0",
+  "cases": 36,
+  "ops": 30,
+  "handlers": 30,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004C53D0",
+  "cases": 36,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00484EC0",
+  "cases": 36,
+  "ops": 36,
+  "handlers": 36,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "00BFA430",
+  "cases": 35,
+  "ops": 26,
+  "handlers": 26,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A91D30",
+  "cases": 35,
+  "ops": 23,
+  "handlers": 19,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_VSLobby"
+ },
+ {
+  "fn": "0090D4D0",
+  "cases": 35,
+  "ops": 26,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00635580",
+  "cases": 35,
+  "ops": 35,
+  "handlers": 35,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ClubList"
+ },
+ {
+  "fn": "008F5E60",
+  "cases": 34,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00542020",
+  "cases": 34,
+  "ops": 28,
+  "handlers": 28,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00436FF0",
+  "cases": 34,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00908F20",
+  "cases": 33,
+  "ops": 10,
+  "handlers": 10,
+  "sig": "",
+  "cls": "virtual method of CCharacter"
+ },
+ {
+  "fn": "008E8590",
+  "cases": 33,
+  "ops": 33,
+  "handlers": 33,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyCoachCard"
+ },
+ {
+  "fn": "005F3DD0",
+  "cases": 33,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00544750",
+  "cases": 33,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F5E0F0",
+  "cases": 32,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D960F0",
+  "cases": 32,
+  "ops": 8,
+  "handlers": 3,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D265F0",
+  "cases": 32,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00AAF810",
+  "cases": 32,
+  "ops": 32,
+  "handlers": 32,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0081AA60",
+  "cases": 32,
+  "ops": 32,
+  "handlers": 32,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005F3A20",
+  "cases": 32,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0099BB50",
+  "cases": 30,
+  "ops": 17,
+  "handlers": 17,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0095B710",
+  "cases": 30,
+  "ops": 16,
+  "handlers": 16,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008F6090",
+  "cases": 30,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008A9510",
+  "cases": 30,
+  "ops": 30,
+  "handlers": 30,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Tournament"
+ },
+ {
+  "fn": "007883A0",
+  "cases": 30,
+  "ops": 30,
+  "handlers": 30,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0097C4D0",
+  "cases": 29,
+  "ops": 30,
+  "handlers": 29,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePlayGround"
+ },
+ {
+  "fn": "007D2BF0",
+  "cases": 29,
+  "ops": 29,
+  "handlers": 29,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Rank"
+ },
+ {
+  "fn": "00F61CE0",
+  "cases": 28,
+  "ops": 28,
+  "handlers": 28,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F528A0",
+  "cases": 28,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00E4CB40",
+  "cases": 28,
+  "ops": 29,
+  "handlers": 29,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A19E20",
+  "cases": 28,
+  "ops": 29,
+  "handlers": 27,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_Game"
+ },
+ {
+  "fn": "0077CAE0",
+  "cases": 28,
+  "ops": 28,
+  "handlers": 28,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0074C330",
+  "cases": 28,
+  "ops": 24,
+  "handlers": 23,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00693B40",
+  "cases": 28,
+  "ops": 28,
+  "handlers": 28,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Game"
+ },
+ {
+  "fn": "004DCCC0",
+  "cases": 28,
+  "ops": 28,
+  "handlers": 27,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004A6430",
+  "cases": 28,
+  "ops": 6,
+  "handlers": 6,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00890E20",
+  "cases": 27,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CInterfacePopupSelect"
+ },
+ {
+  "fn": "00618C30",
+  "cases": 27,
+  "ops": 20,
+  "handlers": 19,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Channel"
+ },
+ {
+  "fn": "008D82B0",
+  "cases": 26,
+  "ops": 26,
+  "handlers": 26,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_CoachCardShop"
+ },
+ {
+  "fn": "008B7850",
+  "cases": 26,
+  "ops": 26,
+  "handlers": 26,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_TournamentMatchList"
+ },
+ {
+  "fn": "0081FD90",
+  "cases": 26,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Room"
+ },
+ {
+  "fn": "00F40AE0",
+  "cases": 25,
+  "ops": 13,
+  "handlers": 11,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008B1BC0",
+  "cases": 25,
+  "ops": 15,
+  "handlers": 1,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0079BCA0",
+  "cases": 25,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_PopupCreate"
+ },
+ {
+  "fn": "006B6AC0",
+  "cases": 25,
+  "ops": 15,
+  "handlers": 11,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ItemPopup"
+ },
+ {
+  "fn": "00452800",
+  "cases": 25,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_RandomCardShop"
+ },
+ {
+  "fn": "004135D0",
+  "cases": 25,
+  "ops": 26,
+  "handlers": 25,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F30930",
+  "cases": 24,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0095F950",
+  "cases": 24,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00644C40",
+  "cases": 24,
+  "ops": 24,
+  "handlers": 19,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ClubLobby"
+ },
+ {
+  "fn": "004BCFC0",
+  "cases": 24,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F1F3A0",
+  "cases": 23,
+  "ops": 18,
+  "handlers": 18,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00C67280",
+  "cases": 23,
+  "ops": 6,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00C62FE0",
+  "cases": 23,
+  "ops": 19,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0060ED00",
+  "cases": 23,
+  "ops": 23,
+  "handlers": 23,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F5D2C0",
+  "cases": 22,
+  "ops": 16,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A48EB0",
+  "cases": 22,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_Host"
+ },
+ {
+  "fn": "0091B7D0",
+  "cases": 22,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": "virtual method of CRenderCharacter"
+ },
+ {
+  "fn": "0084DCA0",
+  "cases": 22,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_SkillPopup"
+ },
+ {
+  "fn": "005E40B0",
+  "cases": 22,
+  "ops": 22,
+  "handlers": 22,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00FAA0B0",
+  "cases": 21,
+  "ops": 21,
+  "handlers": 6,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F6F150",
+  "cases": 21,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00AA8140",
+  "cases": 21,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00941AC0",
+  "cases": 21,
+  "ops": 7,
+  "handlers": 6,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_GamePractice"
+ },
+ {
+  "fn": "0091EBE0",
+  "cases": 21,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008132F0",
+  "cases": 21,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00634CD0",
+  "cases": 21,
+  "ops": 19,
+  "handlers": 6,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ClubList"
+ },
+ {
+  "fn": "005F5E00",
+  "cases": 21,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0052B820",
+  "cases": 21,
+  "ops": 1,
+  "handlers": 1,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004DFC60",
+  "cases": 21,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "00462070",
+  "cases": 21,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_SpecialClothesShop"
+ },
+ {
+  "fn": "00F9A270",
+  "cases": 20,
+  "ops": 10,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0098C220",
+  "cases": 20,
+  "ops": 21,
+  "handlers": 20,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePractice"
+ },
+ {
+  "fn": "0095EBB0",
+  "cases": 20,
+  "ops": 7,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00953790",
+  "cases": 20,
+  "ops": 9,
+  "handlers": 7,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00829260",
+  "cases": 20,
+  "ops": 10,
+  "handlers": 10,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008102F0",
+  "cases": 20,
+  "ops": 20,
+  "handlers": 20,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Room"
+ },
+ {
+  "fn": "00713B10",
+  "cases": 20,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006F7F50",
+  "cases": 20,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Lobby"
+ },
+ {
+  "fn": "00524F50",
+  "cases": 20,
+  "ops": 4,
+  "handlers": 4,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00BB0600",
+  "cases": 19,
+  "ops": 19,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00AF4640",
+  "cases": 19,
+  "ops": 19,
+  "handlers": 19,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Item"
+ },
+ {
+  "fn": "009A4190",
+  "cases": 19,
+  "ops": 15,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00944320",
+  "cases": 19,
+  "ops": 21,
+  "handlers": 21,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_GamePractice"
+ },
+ {
+  "fn": "008457D0",
+  "cases": 19,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_RoomJoin"
+ },
+ {
+  "fn": "004E2E80",
+  "cases": 19,
+  "ops": 3,
+  "handlers": 3,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00921E00",
+  "cases": 18,
+  "ops": 19,
+  "handlers": 19,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006CDB70",
+  "cases": 18,
+  "ops": 20,
+  "handlers": 20,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ItemShop"
+ },
+ {
+  "fn": "00544410",
+  "cases": 18,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004D4860",
+  "cases": 18,
+  "ops": 17,
+  "handlers": 17,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0047DD60",
+  "cases": 18,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F6D5C0",
+  "cases": 17,
+  "ops": 18,
+  "handlers": 17,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A3D270",
+  "cases": 17,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0095CFF0",
+  "cases": 17,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008F58F0",
+  "cases": 17,
+  "ops": 18,
+  "handlers": 18,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "007387B0",
+  "cases": 17,
+  "ops": 18,
+  "handlers": 12,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyClub"
+ },
+ {
+  "fn": "00574280",
+  "cases": 17,
+  "ops": 25,
+  "handlers": 25,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004CF100",
+  "cases": 17,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F6F640",
+  "cases": 16,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F56380",
+  "cases": 16,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F50A50",
+  "cases": 16,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F20220",
+  "cases": 16,
+  "ops": 10,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F200F0",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00E02580",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D95C70",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D958C0",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D52FA0",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D250E0",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D24F90",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D15F30",
+  "cases": 16,
+  "ops": 17,
+  "handlers": 16,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D156F0",
+  "cases": 16,
+  "ops": 17,
+  "handlers": 16,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00BFD1C0",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of CTransition"
+ },
+ {
+  "fn": "00B73710",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A32A90",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_Game"
+ },
+ {
+  "fn": "0095D660",
+  "cases": 16,
+  "ops": 6,
+  "handlers": 6,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Room_AI"
+ },
+ {
+  "fn": "0094A540",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008C8540",
+  "cases": 16,
+  "ops": 24,
+  "handlers": 24,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_TOTournamentWholeList"
+ },
+ {
+  "fn": "0084B4F0",
+  "cases": 16,
+  "ops": 16,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_RoomJoin"
+ },
+ {
+  "fn": "007F0300",
+  "cases": 16,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005F5EB0",
+  "cases": 16,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005E33C0",
+  "cases": 16,
+  "ops": 16,
+  "handlers": 16,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0055DEE0",
+  "cases": 16,
+  "ops": 16,
+  "handlers": 16,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F77EC0",
+  "cases": 15,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F6DC80",
+  "cases": 15,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F6D890",
+  "cases": 15,
+  "ops": 16,
+  "handlers": 11,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F59020",
+  "cases": 15,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F55230",
+  "cases": 15,
+  "ops": 16,
+  "handlers": 16,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F39630",
+  "cases": 15,
+  "ops": 15,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F1FCF0",
+  "cases": 15,
+  "ops": 13,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F1F980",
+  "cases": 15,
+  "ops": 11,
+  "handlers": 4,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00985160",
+  "cases": 15,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePractice"
+ },
+ {
+  "fn": "007A20F0",
+  "cases": 15,
+  "ops": 13,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005FFB60",
+  "cases": 15,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "005F5D50",
+  "cases": 15,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004DF170",
+  "cases": 15,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00FC0AE0",
+  "cases": 14,
+  "ops": 7,
+  "handlers": 7,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F61510",
+  "cases": 14,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F61030",
+  "cases": 14,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F58CE0",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 13,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F58920",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 13,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F37C40",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F2E8F0",
+  "cases": 14,
+  "ops": 6,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F25CE0",
+  "cases": 14,
+  "ops": 12,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F1FA80",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00E3B2A0",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00D23BE0",
+  "cases": 14,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A95760",
+  "cases": 14,
+  "ops": 2,
+  "handlers": 2,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "009A4780",
+  "cases": 14,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0099E700",
+  "cases": 14,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00959B80",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008810E0",
+  "cases": 14,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "007EDEC0",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "007ED240",
+  "cases": 14,
+  "ops": 7,
+  "handlers": 7,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "007BE160",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "007AA3B0",
+  "cases": 14,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0079E060",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_PopupCreate"
+ },
+ {
+  "fn": "006C9C10",
+  "cases": 14,
+  "ops": 13,
+  "handlers": 11,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_ItemShop"
+ },
+ {
+  "fn": "006C1500",
+  "cases": 14,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00487E10",
+  "cases": 14,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0041D060",
+  "cases": 14,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0040CEE0",
+  "cases": 14,
+  "ops": 15,
+  "handlers": 15,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00E421E0",
+  "cases": 13,
+  "ops": 9,
+  "handlers": 5,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00CF2230",
+  "cases": 13,
+  "ops": 8,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00C57880",
+  "cases": 13,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": "virtual method of CGUITextInput"
+ },
+ {
+  "fn": "00AA4D90",
+  "cases": 13,
+  "ops": 9,
+  "handlers": 9,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A6C750",
+  "cases": 13,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "009A9730",
+  "cases": 13,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "008E4810",
+  "cases": 13,
+  "ops": 16,
+  "handlers": 14,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_MyCoachCard"
+ },
+ {
+  "fn": "00710640",
+  "cases": 13,
+  "ops": 11,
+  "handlers": 11,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Lobby"
+ },
+ {
+  "fn": "0059FEF0",
+  "cases": 13,
+  "ops": 9,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0056AB80",
+  "cases": 13,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": "virtual method of CCamera"
+ },
+ {
+  "fn": "004D75A0",
+  "cases": 13,
+  "ops": 14,
+  "handlers": 14,
+  "sig": "",
+  "cls": "virtual method of CLogicCharacter"
+ },
+ {
+  "fn": "00F67140",
+  "cases": 12,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F37D40",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00F29830",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 8,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00E3FB00",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00E35D30",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 10,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00DEE980",
+  "cases": 12,
+  "ops": 4,
+  "handlers": 4,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00B99020",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of DCameraOnActor"
+ },
+ {
+  "fn": "00AF9780",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00A31CB0",
+  "cases": 12,
+  "ops": 8,
+  "handlers": 8,
+  "sig": "",
+  "cls": "virtual method of CLogicLayer_GamePlayGround"
+ },
+ {
+  "fn": "0096ADA0",
+  "cases": 12,
+  "ops": 7,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00967D50",
+  "cases": 12,
+  "ops": 7,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0094B080",
+  "cases": 12,
+  "ops": 13,
+  "handlers": 13,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "007B3DF0",
+  "cases": 12,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_PopupMyMacro"
+ },
+ {
+  "fn": "007B3130",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00787FB0",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0071F650",
+  "cases": 12,
+  "ops": 6,
+  "handlers": 6,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "006FA220",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": "virtual method of CInterfaceLayer_Lobby"
+ },
+ {
+  "fn": "006A7C00",
+  "cases": 12,
+  "ops": 6,
+  "handlers": 6,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "0069DF50",
+  "cases": 12,
+  "ops": 3,
+  "handlers": 3,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "004A3E20",
+  "cases": 12,
+  "ops": 0,
+  "handlers": 0,
+  "sig": "",
+  "cls": ""
+ },
+ {
+  "fn": "00476DA0",
+  "cases": 12,
+  "ops": 12,
+  "handlers": 12,
+  "sig": "",
+  "cls": ""
+ }
+]

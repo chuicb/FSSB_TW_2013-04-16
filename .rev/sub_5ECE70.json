@@ -1,0 +1,476 @@
+[
+ {
+  "op": 1004,
+  "handler": "sub_5F0CD0",
+  "layout": "u32",
+  "how": "case -> sub_005F0CD0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 1302,
+  "handler": "sub_5F5080",
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_5F5080 is a stub (return a1)"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 1501,
+  "handler": "sub_602840",
+  "layout": "u32 u32",
+  "how": "case -> sub_00602840",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 1502,
+  "handler": "sub_602DA0",
+  "layout": "u32",
+  "how": "case -> sub_00602DA0",
+  "notes": [
+   "if ( a2 != nullptr )"
+  ],
+  "src": "auto"
+ },
+ {
+  "op": 5032,
+  "handler": "sub_5F1FE0",
+  "layout": "u32 u32 u32 bytes[15] bytes[101]",
+  "how": "case -> sub_005F1FE0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5034,
+  "handler": "sub_5F6620",
+  "layout": "u32 u32",
+  "how": "case -> sub_005F6620",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5046,
+  "handler": "sub_5F0990",
+  "layout": "u32 {u32}x7 {u32}x7#2",
+  "how": "case -> sub_005F0990",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5051,
+  "handler": "sub_5F0610",
+  "layout": "u32 u32 u32 u32 u32 u32",
+  "how": "case -> sub_005F0610",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5202,
+  "handler": "sub_5F1330",
+  "layout": "u32 u32 u128 u16",
+  "how": "case -> sub_005F1330",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5203,
+  "handler": "sub_5F4CC0",
+  "layout": "u32 u32 u32 u32 u32 u32 u32",
+  "how": "case -> sub_005F4CC0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5205,
+  "handler": "sub_5F50A0",
+  "layout": "u32",
+  "how": "case -> sub_005F50A0",
+  "notes": [
+   "return result;"
+  ],
+  "src": "auto"
+ },
+ {
+  "op": 5504,
+  "handler": "sub_5F5F60",
+  "layout": "u32",
+  "how": "case -> sub_005F5F60",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5552,
+  "handler": "sub_5E7E20",
+  "layout": "u32 u32",
+  "how": "case -> sub_005E7E20",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 5562,
+  "handler": "sub_5F15E0",
+  "layout": "u32 u32 bytes[Size]",
+  "how": "case -> sub_005F15E0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6056,
+  "handler": "sub_5ECBA0",
+  "layout": "u32 u32",
+  "how": "case -> sub_005ECBA0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6077,
+  "handler": "sub_5F5110",
+  "layout": "pad[4] u32 u32",
+  "how": "case -> sub_005F5110",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6084,
+  "handler": "vt[49]",
+  "layout": "u32 u32",
+  "how": "manual",
+  "notes": [
+   "virtual call vt[49] = CInterfaceLayer::sub_5EC880"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 6110,
+  "handler": "sub_5F4120",
+  "layout": "bytes[15] u32 u32 u32 {u32}x12 {u32}x14 {u16}x14#2",
+  "how": "case -> sub_005F4120",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6300,
+  "handler": "sub_5FC870",
+  "layout": "u32 {bytes[15] u8 u8 u8 u8 u8 u32 u32}xv18",
+  "how": "case -> sub_005FC870",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6315,
+  "handler": "sub_5EEA30",
+  "layout": "u8 bytes[15] bytes[21] u32",
+  "how": "case -> sub_005EEA30",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6352,
+  "handler": "sub_5E9320",
+  "layout": "u32 u32",
+  "how": "case -> sub_005E9320",
+  "notes": [
+   "result = (int)(a2 + 1);"
+  ],
+  "src": "auto"
+ },
+ {
+  "op": 6381,
+  "handler": "sub_5F8090",
+  "layout": "bytes[a4]",
+  "how": "case -> sub_005F8090",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6383,
+  "handler": "sub_5F8190",
+  "layout": "u32",
+  "how": "case -> sub_005F8190",
+  "notes": [
+   "return result;"
+  ],
+  "src": "auto"
+ },
+ {
+  "op": 6751,
+  "handler": "sub_5FD5A0",
+  "layout": "u32 {u32 u32 u32 u32 u32}xv15",
+  "how": "case -> sub_005FD5A0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6753,
+  "handler": "sub_5FD970",
+  "layout": "u32 bytes[15] u32 {u32 u16 u16 u16 u16 u16}xv13 u32",
+  "how": "forward",
+  "notes": [
+   "raw forward to layer 32 CInterfaceLayer_UserInfo iop 10003"
+  ],
+  "src": "forward"
+ },
+ {
+  "op": 6758,
+  "handler": "sub_5EDC50",
+  "layout": "u32 {u32 u32 u16 u16 u16 u16 u16}xv23",
+  "how": "case -> sub_005EDC50",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6760,
+  "handler": "sub_5EDFA0",
+  "layout": "bytes[15] u32 {u32}xv10",
+  "how": "case -> sub_005EDFA0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 6762,
+  "handler": "sub_5EE1E0",
+  "layout": "pad[4] bytes[15] u32 u32 u32",
+  "how": "forward",
+  "notes": [
+   "raw forward to layer 32 CInterfaceLayer_UserInfo iop 10005"
+  ],
+  "src": "forward"
+ },
+ {
+  "op": 6877,
+  "handler": "sub_5EDC30",
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_5EDC30 is a stub (return a1)"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 6901,
+  "handler": "sub_5FE6A0",
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32",
+  "how": "case -> sub_005FE6A0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8280,
+  "handler": "sub_5EE800",
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_5EE800 never touches the payload"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 8302,
+  "handler": "unknown_libname_180",
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "unknown_libname_180 is an empty function"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 8304,
+  "handler": "sub_5EEFA0",
+  "layout": "u32 u32 u32",
+  "how": "case -> sub_005EEFA0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8306,
+  "handler": "sub_5EF0F0",
+  "layout": "u32 u32 u32 bytes[41] u32 u32 u32 u32 u32 {u32}x7 u32 u32",
+  "how": "case -> sub_005EF0F0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8309,
+  "handler": "sub_5FE0C0",
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32",
+  "how": "case -> sub_005FE0C0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8313,
+  "handler": "sub_5EDAC0",
+  "layout": "u32 u32",
+  "how": "case -> sub_005EDAC0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8322,
+  "handler": "sub_5EECB0",
+  "layout": "u32 {u32 u32 u32}xv9",
+  "how": "case -> sub_005EECB0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8352,
+  "handler": "sub_5EEF70",
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_5EEF70 only shows a message (T_MSG_HS_029)"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 8497,
+  "handler": "sub_5EEEE0",
+  "layout": "u8",
+  "how": "case -> sub_005EEEE0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8498,
+  "handler": "sub_5EEDF0",
+  "layout": "u32 {u32}x5",
+  "how": "case -> sub_005EEDF0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8500,
+  "handler": "sub_5EEC50",
+  "layout": "u32",
+  "how": "case -> sub_005EEC50",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8551,
+  "handler": "sub_5EE900",
+  "layout": "u32 u32 u32 u32",
+  "how": "case -> sub_005EE900",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8713,
+  "handler": "sub_5F0850",
+  "layout": "u16 {u16 u16}xv8",
+  "how": "case -> sub_005F0850",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8719,
+  "handler": "sub_5F51B0",
+  "layout": "u32",
+  "how": "manual",
+  "notes": [
+   "sub_5F51B0: memcpy(dst + 3924, payload, 4)"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 8725,
+  "handler": "sub_5EE440",
+  "layout": "u8",
+  "how": "case -> sub_005EE440",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8727,
+  "handler": "sub_5EE6F0",
+  "layout": "u8 u32",
+  "how": "case -> sub_005EE6F0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 8805,
+  "handler": "vt[36]",
+  "layout": "pad[4] u32 u32",
+  "how": "manual",
+  "notes": [
+   "virtual call vt[36] = CInterfaceLayer::sub_602C40 (reads payload+4 and payload+8)"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 9366,
+  "handler": "sub_5FBEB0",
+  "layout": "u8 count {u8 u32 u32}xcount",
+  "how": "manual",
+  "notes": [
+   "raw forward to layer 82 CInterfaceLayer_PopupNoticeMaxLevel iop 10001"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 9445,
+  "handler": "sub_5FF820",
+  "layout": "u32",
+  "how": "case -> sub_005FF820",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 9450,
+  "handler": "sub_602930",
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_602930 never touches the payload"
+  ],
+  "src": "manual"
+ },
+ {
+  "op": 10023,
+  "handler": "sub_5F1830",
+  "layout": "bytes[15] u32 u8 bytes[v27 + 1] u32",
+  "how": "case -> sub_005F1830",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 10024,
+  "handler": "sub_5F1BF0",
+  "layout": "u32 u32 u32 bytes[15] bytes[15] bytes[15] u32",
+  "how": "case -> sub_005F1BF0",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 15005,
+  "handler": "sub_5F4290",
+  "layout": "u16 {u16 u32 u16 u16 {u16 u32 u32 u32}xv34 u16 {u16 u32 u32 u32}xv37}xv39",
+  "how": "case -> sub_005F4290",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 15006,
+  "handler": "sub_5F4800",
+  "layout": "u16 u32 u16 u32 f32 u16",
+  "how": "case -> sub_005F4800",
+  "notes": [],
+  "src": "auto"
+ },
+ {
+  "op": 15010,
+  "handler": "sub_5F4970",
+  "layout": "u32 u16",
+  "how": "case -> sub_005F4970",
+  "notes": [
+   "v7 = *(void (__thiscall ***)(_DWORD, _DWORD))(a2 + 6);"
+  ],
+  "src": "auto"
+ }
+]

@@ -1,0 +1,4 @@
+# rebuildable / large artifacts
+idx.pkl
+__pycache__/
+*.pyc

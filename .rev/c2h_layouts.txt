@@ -1,0 +1,3199 @@
+0042FF80  ops=3,29,41  [CInterfaceLayer_Channel/s40;CInterfaceLayer_ClubLobby/s40;CInterfaceLayer_Lobby/s40;CInterfaceLayer_MyClub/s40;CInterfac] via sub_423A80
+    bytes[Size]
+    ? if ( Src != nullptr )
+    ? if ( (unsigned int)Src >= v5 )
+    ? if ( (char *)v6 + *(this + 4) > Src )
+    ? return sub_424830(this, this, Src - (_BYTE *)this, Size);
+00445920  ops=8  [CInterfaceLayer_Result/s40]
+    u8 bytes[*(_DWORD *)(this + 4)]
+    ? v4 = sub_B32B80(Src) + 1;
+0044AFD0  ops=0  [CInterfaceLayer_GroupBattleResult/s40]
+    u8
+    ? return a2;
+0044F120  ops=8,10024  [CInterfaceLayer_Channel/s40;CInterfaceLayer_CreateChar_2/s40;CInterfaceLayer_SpecialTeamList/s40;CInterfaceLayer_Tournam]
+
+00451BC0  ops=19  [CInterfaceLayer_RandomCardShop/s40]
+
+00451BF0  ops=1  [CInterfaceLayer_RandomCardShop/s40]
+    u32 bytes[328]
+00452CE0  ops=6354  [CInterfaceLayer_RandomCardShop/s43]
+    u8 u32 {u32 u8 bytes[41] u8 u8 u8 u32 u32 u16 {u8 {u32}x5 u32 u32 u32}xv10}xv20
+    ? sub_478C50(v5, HIBYTE(v21), Src, v23, v24);
+00453190  ops=6360  [CInterfaceLayer_RandomCardShop/s43]
+
+00453320  ops=6362  [CInterfaceLayer_RandomCardShop/s43]
+    u32 u32
+00453810  ops=6358  [CInterfaceLayer_RandomCardShop/s43]
+    u32 u32 u8 u32
+    ? return (*(int (__thiscall **)(int, _DWORD, int *, _DWORD))(*(_DWORD *)v46 + 160))(v46, 0,
+00454110  ops=6011  [CInterfaceLayer_RandomCardShop/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32 u8}xv210
+00458200  ops=6062  [CInterfaceLayer_RandomCardShop/s43]
+    u32
+00458780  ops=6102  [CInterfaceLayer_RandomCardShop/s43]
+    u32
+004589A0  ops=6412  [CInterfaceLayer_RandomCardShop/s43]
+    u32
+    ? return result;
+00458B20  ops=6152  [CInterfaceLayer_RandomCardShop/s43]
+    u32 u32 u32
+00458CA0  ops=6172  [CInterfaceLayer_RandomCardShop/s43]
+    bytes[15] u8 u8
+00458FF0  ops=6077  [CInterfaceLayer_RandomCardShop/s43]
+    pad[4] u32 u32
+004590A0  ops=6220  [CInterfaceLayer_RandomCardShop/s43]
+    u32
+00459560  ops=6039  [CInterfaceLayer_RandomCardShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+00459720  ops=6306  [CInterfaceLayer_RandomCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00459780  ops=6311  [CInterfaceLayer_RandomCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+004597E0  ops=6314  [CInterfaceLayer_RandomCardShop/s43]
+    u8 bytes[15] bytes[21] u32
+00459A20  ops=6308  [CInterfaceLayer_RandomCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00459A80  ops=6317  [CInterfaceLayer_RandomCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+00459AE0  ops=5002  [CInterfaceLayer_RandomCardShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+00459EA0  ops=6331  [CInterfaceLayer_RandomCardShop/s43]
+    u8 bytes[15]
+    ? return result;
+0045A030  ops=6340  [CInterfaceLayer_RandomCardShop/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+0045A500  ops=6341  [CInterfaceLayer_RandomCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+0045A560  ops=0  [CInterfaceLayer_RandomCardShop/s40]
+    str
+0045B170  ops=13  [CInterfaceLayer_RandomCardShop/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+0045BF50  ops=6767  [CInterfaceLayer_RandomCardShop/s43]
+    u32
+0045C080  ops=6813  [CInterfaceLayer_RandomCardShop/s43]
+    u32 pad[4]
+00462440  ops=6771  [CInterfaceLayer_SpecialClothesShop/s43]
+
+    ? return a1 + 4;
+00462470  ops=6769  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32
+    ? return result;
+00462620  ops=6096  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 {u32 u32}xv11
+    ? result = i;
+    ? return result;
+004627E0  ops=6773  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32}xv9 {u32 u32 u32 u32 u32}xv9#2
+00462B30  ops=6077  [CInterfaceLayer_SpecialClothesShop/s43]
+    pad[4] u32 u32
+00465000  ops=1  [CInterfaceLayer_SpecialClothesShop/s40]
+    u32 u32 u32 u32 u32 u32 u32 u32
+    ? result = (int)(a2 + 2);
+004652D0  ops=2  [CInterfaceLayer_SpecialClothesShop/s40]
+    u32 u32 u32 u8
+00465500  ops=3  [CInterfaceLayer_SpecialClothesShop/s40]
+    u32
+00465630  ops=4  [CInterfaceLayer_SpecialClothesShop/s40]
+    u32 u32 u32 u32 u32 u32
+004658E0  ops=5  [CInterfaceLayer_SpecialClothesShop/s40]
+    u32 u32 u32
+00465C40  ops=0  [CInterfaceLayer_SpecialClothesShop/s40]
+    u32 u8 u16 u32 u32 bytes[15] u32
+    ? return result;
+004675E0  ops=6011  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32 u8}xv198
+00469170  ops=6779  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 u32 u32 {u32 u32 u32 u16 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv8.32 u32}xv13
+00469570  ops=6775  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 u32 u32 u32
+    ? result = (_DWORD **)((char *)Src + 4);
+004697A0  ops=6308  [CInterfaceLayer_SpecialClothesShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00469800  ops=6341  [CInterfaceLayer_SpecialClothesShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+00469EE0  ops=6877  [CInterfaceLayer_SpecialClothesShop/s43]
+
+00469F10  ops=6070  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 {pad[4] u32 u32}x!=-1
+    ? result = (int)(a2 + 1);
+    ? result = (int)(Srca + 1);
+0046A010  ops=6094  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 bytes[15] u32 u32 u32
+0046A3E0  ops=6062  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32
+0046A630  ops=6102  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32
+0046A850  ops=6152  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 u32
+0046A9D0  ops=6412  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32
+    ? return result;
+0046AB50  ops=6039  [CInterfaceLayer_SpecialClothesShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+0046ADF0  ops=6781  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u32 {u32 u32 u32}xv8
+0046AF40  ops=5002  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+0046B300  ops=6813  [CInterfaceLayer_SpecialClothesShop/s43]
+    u32 pad[4]
+00550780  ops=1  [CInterfaceLayer_Option/s40]
+
+    ? switch ( a1 )
+005A7D80  ops=200  [CInterfaceLayer_Channel/s40]
+    str
+005A8980  ops=20  [CInterfaceLayer_Room/s40;CInterfaceLayer_VSLobby/s40]
+
+    ? if ( strcmp(i + 9, Str2) == 0 )
+005E7E20  ops=5552  [disp_5ECE70]
+    u32 u32
+005E9130  ops=1,18,20,29,900  [CInterfaceLayer_ClubLobby/s40;CInterfaceLayer_ClubManage/s40;CInterfaceLayer_Lobby/s40;CInterfaceLayer_MyClub/s40;CInter]
+
+005E9320  ops=6352  [disp_5ECE70]
+    u32 u32
+    ? result = (int)(a2 + 1);
+005E9510  ops=6122  [disp_5ECE70]
+    u32
+005E9630  ops=301  [CInterfaceLayer_Channel/s40]
+
+    ? result = sub_C3B7F0(this, Src);
+    ? v5 = sub_C3B7F0(this, Src);
+    ? v4 = sub_C3B7F0(this, Src);
+005E9920  ops=12002  [CInterfaceLayer_VSLobby/s43;disp_A879E0] via sub_784FF0
+    u8 bytes[*(_DWORD *)(this + 4)]
+    ? if ( *(char **)this != Src )
+    ? v3 = sub_B32B80(Src) + 1;
+005EA1A0  ops=1  [CInterfaceLayer_SkillPopup/s40]
+
+    ? strcpy(Destination, &Comp);
+    ? strcpy(Destination, &Comp);
+    ? strncpy(Destination, Source, v10);
+005ECBA0  ops=6056  [disp_5ECE70]
+    u32 u32
+005EDA10  ops=3514  [disp_5ECE70] via sub_8B3350
+
+005EDAC0  ops=8313  [disp_5ECE70]
+    u32 u32
+005EDC30  ops=6877  [disp_5ECE70]
+
+    ? return a1;
+005EDC50  ops=6758  [disp_5ECE70]
+    u32 {u32 u32 u16 u16 u16 u16 u16}xv23
+005EDFA0  ops=6760  [disp_5ECE70]
+    bytes[15] u32 {u32}xv10
+005EE1E0  ops=6762  [disp_5ECE70]
+    bytes[a3]
+005EE440  ops=8725  [disp_5ECE70]
+    u8
+005EE6F0  ops=8727  [disp_5ECE70]
+    u8 u32
+005EE800  ops=8280  [disp_5ECE70]
+
+005EE900  ops=8551  [disp_5ECE70]
+    u32 u32 u32 u32
+005EEA30  ops=6315  [disp_5ECE70]
+    u8 bytes[15] bytes[21] u32
+005EEC50  ops=8500  [disp_5ECE70]
+    u32
+005EECB0  ops=8322  [disp_5ECE70]
+    u32 {u32 u32 u32}xv9
+005EEDF0  ops=8498  [disp_5ECE70]
+    u32 {u32}x5
+005EEEE0  ops=8497  [disp_5ECE70]
+    u8
+005EEF70  ops=8352  [disp_5ECE70]
+
+005EEFA0  ops=8304  [disp_5ECE70]
+    u32 u32 u32
+005EF0F0  ops=8306  [disp_5ECE70]
+    u32 u32 u32 bytes[41] u32 u32 u32 u32 u32 {u32}x7 u32 u32
+005F0610  ops=5051  [disp_5ECE70]
+    u32 u32 u32 u32 u32 u32
+005F0850  ops=8713  [disp_5ECE70]
+    u16 {u16 u16}xv8
+005F0990  ops=5046  [disp_5ECE70]
+    u32 {u32}x7 {u32}x7#2
+005F0CD0  ops=1004  [disp_5ECE70]
+    u32
+005F1330  ops=5202  [disp_5ECE70]
+    u32 u32 u128 u16
+005F15E0  ops=5562  [disp_5ECE70]
+    u32 u32 bytes[Size]
+005F1830  ops=10023  [disp_5ECE70]
+    bytes[15] u32 u8 bytes[v27 + 1] u32
+005F1BF0  ops=10024  [disp_5ECE70]
+    u32 u32 u32 bytes[15] bytes[15] bytes[15] u32
+005F1FE0  ops=5032  [disp_5ECE70]
+    u32 u32 u32 bytes[15] bytes[101]
+005F4120  ops=6110  [disp_5ECE70]
+    bytes[15] u32 u32 u32 {u32}x12 {u32}x14 {u16}x14#2
+005F4290  ops=15005  [disp_5ECE70]
+    u16 {u16 u32 u16 u16 {u16 u32 u32 u32}xv34 u16 {u16 u32 u32 u32}xv37}xv39
+005F4800  ops=15006  [disp_5ECE70]
+    u16 u32 u16 u32 f32 u16
+005F4970  ops=15010  [disp_5ECE70]
+    u32 u16
+    ? v7 = *(void (__thiscall ***)(_DWORD, _DWORD))(a2 + 6);
+005F4CC0  ops=5203  [disp_5ECE70]
+    u32 u32 u32 u32 u32 u32 u32
+005F5080  ops=1302  [disp_5ECE70]
+
+    ? return a1;
+005F50A0  ops=5205  [CInterfaceLayer_Channel/s43;disp_5ECE70]
+    u32
+    ? return result;
+005F5110  ops=6077  [CInterfaceLayer_MyCoachCard/s43;CInterfaceLayer_SpecialTeamList/s43;disp_5ECE70]
+    pad[4] u32 u32
+005F51B0  ops=8719  [disp_5ECE70]
+    u32
+005F5F60  ops=5504  [CInterfaceLayer_Lobby/s43;disp_5ECE70]
+    u32
+005F6620  ops=5034  [disp_5ECE70]
+    u32 u32
+005F7F20  ops=10026  [disp_600990]
+
+005F8090  ops=6381  [disp_5ECE70]
+    bytes[a4]
+005F8190  ops=6383  [disp_5ECE70]
+    u32
+    ? return result;
+005FBEB0  ops=9366  [disp_5ECE70]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 10001, a2,
+005FC870  ops=6300  [disp_5ECE70]
+    u32 {bytes[15] u8 u8 u8 u8 u8 u32 u32}xv18
+005FCCF0  ops=9301  [CInterfaceLayer_ClubList/s43;CInterfaceLayer_ClubLobby/s43;CInterfaceLayer_CoachCardShop/s43;CInterfaceLayer_ItemShop/s4]
+    u32
+005FD010  ops=1021,1022  [CInterfaceLayer_ClubLobby/s40;CInterfaceLayer_Lobby/s40;CInterfaceLayer_Room/s40;CInterfaceLayer_VSLobby/s40;disp_600990]
+
+    ? if ( a2 != nullptr )
+    ? sprintf(Buffer, "%s", a2);
+005FD2F0  ops=9303  [CInterfaceLayer_ClubList/s43;CInterfaceLayer_ClubLobby/s43;CInterfaceLayer_CoachCardShop/s43;CInterfaceLayer_CreateChar_]
+    u32
+005FD5A0  ops=6751  [disp_5ECE70]
+    u32 {u32 u32 u32 u32 u32}xv15
+005FD970  ops=6753  [disp_5ECE70]
+    bytes[a3]
+005FDB60  ops=6757  [disp_5ECE70]
+    pad[8] u32
+005FE0C0  ops=8309  [disp_5ECE70]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32
+005FE6A0  ops=6901  [disp_5ECE70]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32
+005FF820  ops=9445  [disp_5ECE70]
+    u32
+005FFB60  ops=3004  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_Room/s43]
+    u32
+    ? result = (*(int (__thiscall **)(unsigned __int8 *, int, int, _DWORD))(*(_DWORD *)v11 + 160
+    ? result = (*(int (__thiscall **)(unsigned __int8 *, int, int, _DWORD))(*(_DWORD *)v11 + 160
+    ? return (*(int (__thiscall **)(unsigned __int8 *, int, int, _DWORD))(*(_DWORD *)v12 + 160))
+005FFF40  ops=10025,10027,10029  [disp_600990]
+
+00601480  ops=5314  [disp_5ECE70]
+    u32 u32 u32 u32 bytes[33] bytes[15] bytes[15] bytes[15]
+00602840  ops=1501  [disp_5ECE70]
+    u32 u32
+00602930  ops=9450  [disp_5ECE70]
+
+00602980  ops=3515  [disp_5ECE70]
+    u32
+00602DA0  ops=1502  [CInterfaceLayer_Channel/s43;disp_5ECE70]
+    u32
+    ? if ( a2 != nullptr )
+00602ED0  ops=1503  [CInterfaceLayer_Channel/s43;disp_5ECE70]
+
+    ? if ( a2 != 0 )
+0060B140  ops=1  [CInterfaceLayer_UserListClub/s40]
+
+00611B20  ops=2  [CInterfaceLayer_BackGround/s40]
+
+00611B70  ops=1  [CInterfaceLayer_BackGround/s40]
+
+    ? if ( *(_DWORD *)(this + 216) != a2 )
+    ? switch ( a2 )
+    ? *(_DWORD *)(this + 216) = a2;
+00617820  ops=9185  [CInterfaceLayer_Channel/s43]
+    u32 u128 u32
+00617AA0  ops=9181  [CInterfaceLayer_Channel/s43] via sub_A7C1A0
+    u32 {u32 u32 u32 bytes[41] u32 u32}xv10
+00617B30  ops=8551  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32 u32
+00617DA0  ops=8311  [CInterfaceLayer_Channel/s43]
+    u32 {u32 u32}xv9
+00618070  ops=8741  [CInterfaceLayer_Channel/s43]
+    u16 u16 u16 u16
+00618140  ops=7112  [CInterfaceLayer_Channel/s43] via sub_779C80
+    u32
+006181C0  ops=6007  [CInterfaceLayer_Channel/s43] via sub_6321D0
+    u32 u32 {u32 bytes[41] u32 u32 u32 u32 u16 u8 u8 u8 u32 u32 u32}xv15
+00618250  ops=15402  [CInterfaceLayer_Channel/s43] via sub_6317E0
+    u32
+    ? result = v21;
+0061B200  ops=8318  [CInterfaceLayer_Channel/s43]
+
+    ? (*(void (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 10008, a2, a3);
+0061E530  ops=6135  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32 u32
+0061E880  ops=6100  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32}xv20 u32 u32
+0061FB00  ops=6009  [CInterfaceLayer_Channel/s43]
+    u32 bytes[15] u128 u32 pad[201] pad[201] u32 u32
+    ? result = (unsigned __int8)memcpy(v95, Src, 0xC9u);
+    ? result = (unsigned __int8)memcpy(v91, Src, 0xC9u);
+00620760  ops=6082  [CInterfaceLayer_Channel/s43]
+
+006209D0  ops=1032  [CInterfaceLayer_Channel/s43]
+    u32
+00620DF0  ops=1004  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32 u32 u32
+006215D0  ops=6013  [CInterfaceLayer_Channel/s43]
+    u32
+    ? return result;
+006216D0  ops=6077  [CInterfaceLayer_Channel/s43]
+    pad[4] u32 u32
+00621840  ops=6206  [CInterfaceLayer_Channel/s43]
+    u16
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, __int16 *, _DWORD))(*v9 + 160))(v9, 0, a2, a3);
+00621A30  ops=6080  [CInterfaceLayer_Channel/s43]
+
+    ? (*(void (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v8 + 160))(v8, 0, a2, a3);
+00621AE0  ops=6070  [CInterfaceLayer_Channel/s43]
+    u32 {u32 u32 u32 u32 u32}x!=-1
+    ? result = (_DWORD *)v55;
+    ? result = (_DWORD *)v55;
+    ? result = (_DWORD *)v55;
+00622260  ops=8039  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32
+006228E0  ops=7110  [CInterfaceLayer_Channel/s43]
+    u64
+00622A10  ops=5555  [CInterfaceLayer_Channel/s43]
+    u8 {u8 bytes[300]}xv26
+00622F90  ops=5057  [CInterfaceLayer_Channel/s43]
+    u32
+00623090  ops=8308  [CInterfaceLayer_Channel/s43]
+    u32 u32
+    ? result = (int)(a2 + 2);
+00623140  ops=8505  [CInterfaceLayer_Channel/s43]
+    u16
+00623490  ops=10  [CInterfaceLayer_Channel/s40]
+
+00623B20  ops=4  [CInterfaceLayer_Channel/s40]
+    bytes[15]
+00623CA0  ops=44  [CInterfaceLayer_Channel/s40]
+
+00624120  ops=7418  [CInterfaceLayer_Channel/s43]
+    u16 u16 u16 {u32}xv14
+006242B0  ops=6212  [CInterfaceLayer_Channel/s43]
+    u32 str
+00624420  ops=7114  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {bytes[31]}x4
+00625680  ops=3504  [CInterfaceLayer_Channel/s43]
+    u32 u32
+006258A0  ops=3506  [CInterfaceLayer_Channel/s43]
+    u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32}xv19
+    ? return sub_8FBA70((int)v23, a2, a3);
+00625CE0  ops=3510  [CInterfaceLayer_Channel/s43] via sub_8FBD50
+    u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32}xv18 u32 u32
+00625D70  ops=3512  [CInterfaceLayer_Channel/s43] via sub_8FC050
+    u32 {u32}xv7 u32
+00625E00  ops=3508  [CInterfaceLayer_Channel/s43] via sub_8FC140
+    u32 u32 u32 u32 u32 u32
+00625E90  ops=3514  [CInterfaceLayer_Channel/s43]
+
+00625F30  ops=1501  [CInterfaceLayer_Channel/s43]
+    u32 u32
+00626090  ops=8354  [CInterfaceLayer_Channel/s43]
+    u32
+    ? if ( a2 != nullptr )
+00635C10  ops=6451  [CInterfaceLayer_ClubList/s43]
+    bytes[17] u8
+00635F70  ops=6513  [CInterfaceLayer_ClubList/s43]
+    u32
+006361B0  ops=6511  [CInterfaceLayer_ClubList/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+00636270  ops=6168  [CInterfaceLayer_ClubList/s43]
+    u32 bytes[17] u32 u8 u8 bytes[15] u32 u8 bytes[v6] u8 u8 u8
+006367C0  ops=14  [CInterfaceLayer_ClubList/s40]
+
+00636A60  ops=1004  [CInterfaceLayer_ClubList/s43]
+    u32 u32
+00637510  ops=6441  [CInterfaceLayer_ClubList/s43]
+    u8 {u32 bytes[17] u32 u8 bytes[15] u8 u8 u8 u8}xv15 u8 bytes[v16]
+006377A0  ops=6443  [CInterfaceLayer_ClubList/s43]
+    u8 {u32 bytes[17] u32 u8 bytes[v11]}xv7 u8 bytes[v11]
+00637AC0  ops=6446  [CInterfaceLayer_ClubList/s43]
+    u8 u32 bytes[17] u32 bytes[15] u8 u32 u8 u8 u8 u8 u8 bytes[v79] u8 bytes[v79] u8 u8 u32 u32 u32 u32 u32
+006383C0  ops=6488  [CInterfaceLayer_ClubList/s43]
+    u8 bytes[17]
+006386E0  ops=6457  [CInterfaceLayer_ClubList/s43]
+    u8
+00638D30  ops=6453  [CInterfaceLayer_ClubList/s43]
+
+00638E70  ops=6414  [CInterfaceLayer_ClubList/s43]
+    u32
+006390D0  ops=6039  [CInterfaceLayer_ClubList/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+00639290  ops=6306  [CInterfaceLayer_ClubList/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+006392F0  ops=6728  [CInterfaceLayer_ClubList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+00639350  ops=6730  [CInterfaceLayer_ClubList/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+00639750  ops=6077  [CInterfaceLayer_ClubList/s43]
+    pad[4] u32 u32
+00639D30  ops=6  [CInterfaceLayer_ClubList/s40]
+    str
+0063C7F0  ops=6311  [CInterfaceLayer_ClubList/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0063C850  ops=6314  [CInterfaceLayer_ClubList/s43]
+    u8 bytes[15] bytes[21] u32
+0063CA90  ops=6712  [CInterfaceLayer_ClubList/s43]
+    u8 bytes[15] bytes[21] u32
+0063CCB0  ops=6308  [CInterfaceLayer_ClubList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+0063CD10  ops=6317  [CInterfaceLayer_ClubList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+0063CD70  ops=5002  [CInterfaceLayer_ClubList/s43]
+    u32 u8 u32 bytes[15] u32 str
+0063D120  ops=6331  [CInterfaceLayer_ClubList/s43]
+    u8 bytes[15]
+    ? return result;
+0063D2C0  ops=6340  [CInterfaceLayer_ClubList/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+0063D780  ops=6341  [CInterfaceLayer_ClubList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+0063D7E0  ops=6152  [CInterfaceLayer_ClubList/s43]
+    u32 u32 u32
+0063D930  ops=7420  [CInterfaceLayer_ClubList/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+0063D9F0  ops=7422  [CInterfaceLayer_ClubList/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+0063DAB0  ops=6172  [CInterfaceLayer_ClubList/s43]
+    bytes[15] u8 u8
+0063DBE0  ops=6508  [CInterfaceLayer_ClubList/s43]
+    u32 u32 bytes[21] u32 {u32 bytes[21]}xv51
+0063EEA0  ops=13  [CInterfaceLayer_ClubList/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+0063F180  ops=1501  [CInterfaceLayer_ClubList/s43]
+    u32 u32
+006438C0  ops=6813  [CInterfaceLayer_ClubLobby/s43]
+    u32 pad[4]
+    ? return result;
+006439D0  ops=8280  [CInterfaceLayer_ClubLobby/s43]
+
+00643D60  ops=6068  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32 {u32 u32 u32 u32 {u32}x5 u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8}xv32
+00644390  ops=6740  [CInterfaceLayer_ClubLobby/s43]
+    u32 bytes[36] u8
+006445B0  ops=6496  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00644670  ops=3004  [CInterfaceLayer_ClubLobby/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+00645A70  ops=4  [CInterfaceLayer_ClubLobby/s40]
+    bytes[33]
+00645C50  ops=3,5  [CInterfaceLayer_ClubLobby/s40]
+
+    ? if ( a1 == -1 )
+    ? v9[1] = a1;
+00645E70  ops=6  [CInterfaceLayer_ClubLobby/s40]
+    str
+00646280  ops=8  [CInterfaceLayer_ClubLobby/s40]
+
+    ? if ( Src == 1 && (unsigned int)a3 < 6 && *(_DWORD *)(this + 320) > a3 )
+    ? v3[0] = Src;
+00646410  ops=11  [CInterfaceLayer_ClubLobby/s40] via sub_C42020
+
+    ? strcpy(Destination, this + 168);
+00646680  ops=26  [CInterfaceLayer_ClubLobby/s40]
+
+    ? if ( a2 == 1 )
+    ? else if ( a2 == 2 )
+006481D0  ops=3461  [CInterfaceLayer_ClubLobby/s43]
+    pad[1] u32
+00648920  ops=2  [CInterfaceLayer_ClubLobby/s40]
+
+    ? if ( a1 == -1 )
+    ? v10[2] = a1;
+00648BE0  ops=0  [CInterfaceLayer_ClubLobby/s40]
+
+    ? if ( a2 != nullptr )
+    ? if ( a2 == (_DWORD *)1 )
+    ? else if ( a2 == (_DWORD *)2 )
+    ? else if ( a2 == (_DWORD *)3 )
+00649250  ops=1004  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32
+00649C20  ops=8020  [CInterfaceLayer_ClubLobby/s43]
+    u32
+    ? result = (_DWORD **)(a2 + 1);
+00649F70  ops=8002  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32 u32 u32 u32 u32 bytes[33] bytes[17] u32 {u16 u16}x5 u32 u32 u16 u8 u32 u32
+0064A7E0  ops=8006  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32 u8
+0064ACF0  ops=6045  [CInterfaceLayer_ClubLobby/s43]
+
+    ? (*(void (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 1, a2, a3);
+0064ADC0  ops=6152  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32
+0064AF20  ops=6062  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32
+    ? result = v24;
+    ? result = v24;
+    ? return result;
+0064B440  ops=6102  [CInterfaceLayer_ClubLobby/s43]
+    u32
+    ? return result;
+0064B710  ops=6412  [CInterfaceLayer_ClubLobby/s43]
+    u32
+    ? return result;
+0064B890  ops=5002  [CInterfaceLayer_ClubLobby/s43]
+    u32 u8 u32 bytes[15] u32 str
+0064C070  ops=6011  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32}xv18 u32 u32
+    ? result = (_BYTE)a2 + 4;
+0064C520  ops=6039  [CInterfaceLayer_ClubLobby/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+0064C6E0  ops=3012  [CInterfaceLayer_ClubLobby/s43]
+    u32 bytes[33] u32 u16 {u16 u16}x5
+0064CA30  ops=6030  [CInterfaceLayer_ClubLobby/s43]
+    u128 u16 u32 {bytes[15] u8 u8 u32 u32 u32 u32 pad[4] {u32}x14 u32 u32 u32 u32 u32}xv24 u32 {u32 u32}xv29 u32
+0064E200  ops=7201  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32 u32 u32 u32 u32
+0064E670  ops=6077  [CInterfaceLayer_ClubLobby/s43]
+    pad[4] u32 u32
+0064E710  ops=6220  [CInterfaceLayer_ClubLobby/s43]
+    u32
+    ? return a2 + 1;
+0064E770  ops=7108  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32 u32 u32 bytes[33] bytes[17] u32 u16 u16 u16 u16 u16 u16 u32 u32
+0064EDE0  ops=6331  [CInterfaceLayer_ClubLobby/s43]
+    u8 bytes[15] u8 u8
+    ? result = (int)(a2 + 16);
+0064F520  ops=6172  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15] u8 u8
+0064F6C0  ops=6340  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32
+0064FB80  ops=6336  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15]
+0064FDB0  ops=6301  [CInterfaceLayer_ClubLobby/s43]
+    u8 {u8 u8 bytes[15] bytes[21] u32}xv16
+0064FFB0  ops=6726  [CInterfaceLayer_ClubLobby/s43]
+    u8 {u8 u8 bytes[15] bytes[21] u32}xv16
+    ? result = (_BYTE)a2 + 1;
+00650170  ops=6302  [CInterfaceLayer_ClubLobby/s43]
+    u32 u8 {u8 u8 bytes[15] bytes[21] u32}xv17
+00650360  ops=6306  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+006503C0  ops=6728  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+00650420  ops=6730  [CInterfaceLayer_ClubLobby/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+00650820  ops=6311  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00650880  ops=6314  [CInterfaceLayer_ClubLobby/s43]
+    u8 bytes[15] bytes[21] u32
+00650B00  ops=6712  [CInterfaceLayer_ClubLobby/s43]
+    u8 bytes[15] bytes[21] u32
+00650D20  ops=6308  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00650D80  ops=6317  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+00650DE0  ops=6341  [CInterfaceLayer_ClubLobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+00650E40  ops=6168  [CInterfaceLayer_ClubLobby/s43]
+    u32 bytes[17] u32 u8 u8 bytes[15] u32 u8 bytes[v6] u8 u8 u8
+00655180  ops=1  [CInterfaceLayer_ClubLobby/s40]
+    bytes[33]
+00655790  ops=6348  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15]
+006559C0  ops=6344  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15] u8 u8 u8
+00655F60  ops=6350  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15]
+00656190  ops=6346  [CInterfaceLayer_ClubLobby/s43]
+    bytes[15] u8 u8
+006566C0  ops=7420  [CInterfaceLayer_ClubLobby/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+00656780  ops=7422  [CInterfaceLayer_ClubLobby/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+00656840  ops=12  [CInterfaceLayer_ClubLobby/s40]
+    u32 u8 bytes[15]
+00657170  ops=13  [CInterfaceLayer_ClubLobby/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+00657450  ops=14  [CInterfaceLayer_ClubLobby/s40]
+    u32 bytes[15]
+00657690  ops=15  [CInterfaceLayer_ClubLobby/s40]
+    u8 u32 u32 bytes[15]
+006578E0  ops=10022  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32
+00657BC0  ops=1501  [CInterfaceLayer_ClubLobby/s43]
+    u32 u32
+0065AF50  ops=6515  [CInterfaceLayer_ClubManage/s43]
+    u32
+0065B050  ops=6039  [CInterfaceLayer_ClubManage/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+0065B330  ops=6414  [CInterfaceLayer_ClubManage/s43]
+    u32
+0065B460  ops=6152  [CInterfaceLayer_ClubManage/s43]
+    u32 u32 u32
+0065B5B0  ops=6502  [CInterfaceLayer_ClubManage/s43]
+    u32 u32
+0065B650  ops=6446  [CInterfaceLayer_ClubManage/s43]
+    u8 u32 bytes[17] u32 bytes[15] u8 u32 u8 u8 u8 u8 u8 bytes[v79] u8 bytes[v79] u8 u8 u32 u32 u32 u32 u32
+0065C090  ops=6427  [CInterfaceLayer_ClubManage/s43]
+    u8 {bytes[15] u32 u32 u32 u32 u16}xv12
+0065C2F0  ops=6429  [CInterfaceLayer_ClubManage/s43]
+    u8 bytes[15] u8
+    ? result = (int)(a2 + 17);
+0065C900  ops=6311  [CInterfaceLayer_ClubManage/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0065E0B0  ops=6  [CInterfaceLayer_ClubManage/s40]
+    str
+0065E250  ops=7  [CInterfaceLayer_ClubManage/s40]
+    bytes[15]
+0065F8D0  ops=3  [CInterfaceLayer_CreateChar_1/s40]
+    u16
+    ? return a2 + 1;
+0065F910  ops=0  [CInterfaceLayer_CreateChar_1/s40]
+
+006603A0  ops=2  [CInterfaceLayer_Channel/s40]
+
+    ? *(this + 65) = a2;
+006603E0  ops=2  [CInterfaceLayer_CreateChar_1/s40]
+    u32
+    ? return a2 + 1;
+006621F0  ops=3  [CInterfaceLayer_CreateChar_2/s40]
+    u16
+    ? return a2 + 1;
+00664730  ops=1,9  [CInterfaceLayer_CreateChar_2/s40]
+
+00665170  ops=8037  [CInterfaceLayer_CreateChar_2/s43]
+    u32 u32 u32 u32 u32 u32 {u32}xv118 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}x12
+    ? result = (_DWORD **)(a2 + 1);
+    ? result = (_DWORD **)((char *)Src + 4);
+    ? return (_DWORD **)((char *)Src + 4);
+006666C0  ops=6070  [CInterfaceLayer_CreateChar_2/s43]
+    u32 {u32 u32 u32 u32 u32}x!=-1
+    ? result = (_DWORD *)v46;
+    ? result = (_DWORD *)v46;
+    ? result = (_DWORD *)v46;
+00666CA0  ops=6080  [CInterfaceLayer_CreateChar_2/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v8 + 160))(v8, 0, a2, a3);
+00668630  ops=3  [CInterfaceLayer_CreateChar_Special1/s40]
+    u16
+    ? return a2 + 1;
+00668670  ops=1  [CInterfaceLayer_CreateChar_Special1/s40]
+
+00668690  ops=0  [CInterfaceLayer_CreateChar_Special1/s40]
+
+00668D90  ops=8054  [CInterfaceLayer_CreateChar_Special1/s43]
+    u32 u32 {u32}x12
+00668E70  ops=8052  [CInterfaceLayer_CreateChar_Special1/s43]
+    pad[2] u32 count {u32 bytes[23] u32 u32 u32 u16 u16 u16 u16 u16 u16 u16 u8}xcount
+006691F0  ops=8717  [CInterfaceLayer_CreateChar_Special1/s43]
+    u16 u32 count {u32 u16 bytes[33]}xcount
+0066A070  ops=8044  [CInterfaceLayer_CreateChar_Special1/s43]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32}x12
+0066E8A0  ops=4  [CInterfaceLayer_CreateChar_Special1/s40]
+
+00671560  ops=10  [CInterfaceLayer_CreateChar_Special2/s40]
+    u32
+00671740  ops=0  [CInterfaceLayer_CreateChar_Special2/s40]
+    u16 bytes[72] bytes[56] bytes[23] u32 u32
+00671940  ops=3  [CInterfaceLayer_CreateChar_Special2/s40]
+    u16
+    ? return a2 + 1;
+006742C0  ops=9  [CInterfaceLayer_CreateChar_Special2/s40]
+
+006746A0  ops=8044  [CInterfaceLayer_CreateChar_Special2/s43]
+    u32 u32 u32 u32 u32 {u32}xv133 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32}x12
+00675FB0  ops=6080  [CInterfaceLayer_CreateChar_Special2/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v8 + 160))(v8, 0, a2, a3);
+006762D0  ops=8  [CInterfaceLayer_CreateChar_Special2/s40]
+    u32 u32 u32 u8 u32 u32 u32 u32 u8 u32 bytes[48] bytes[48] bytes[41] u32 bytes[48] bytes[48] u32 u32 u32 u32 u32 bytes[48] bytes[48]
+00686CC0  ops=72  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u32
+    ? result = (int)(a2 + 1);
+00686EE0  ops=69  [CInterfaceLayer_Game/s40;disp_685F30]
+    u16
+00687040  ops=70  [CInterfaceLayer_Game/s40;disp_685F30]
+    u16 u32
+    ? return result;
+00687120  ops=68  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32 bytes[15] u32
+00687490  ops=63  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u32
+    ? result = this;
+    ? result = this;
+    ? result = this;
+    ? return result;
+00687560  ops=64  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u32
+    ? result = this;
+    ? result = this;
+    ? result = this;
+    ? return result;
+00687640  ops=65  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u8
+006876A0  ops=67  [CInterfaceLayer_Game/s40;disp_685F30]
+    u8
+    ? result = (int)(a2 + 1);
+00687740  ops=60  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u8
+    ? result = (int)(a2 + 1);
+006877C0  ops=59  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u8
+    ? result = (int)(a2 + 1);
+00687840  ops=57  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u8
+00687970  ops=81  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u8 u8
+00687AD0  ops=71  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u8 u8 u8
+00687D60  ops=53  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis] via sub_5EF0F0
+    u32 u32 u32 bytes[41] u32 u32 u32 u32 u32 {u32}x7 u32 u32
+00687D80  ops=52  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32 u32 u32 u32 u32 u32 u32
+00687ED0  ops=54  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32 {u32}x7 {u32}x7#2
+00687F90  ops=55  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32 u32
+00688010  ops=56  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u32 {u32}x7
+    ? result = ++Src;
+    ? result = ++Src;
+00688180  ops=33  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+
+006881D0  ops=58  [CInterfaceLayer_Game/s40;disp_685F30]
+
+006887F0  ops=50  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+
+00688810  ops=30  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+
+00696CD0  ops=18  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32 u32 u32 u32 u32
+    ? return a2 + 5;
+00696DD0  ops=79  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+    u32
+    ? return a2 + 1;
+00696E20  ops=13  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32
+00697050  ops=29  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    f32 f32 u8
+006971B0  ops=43  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32 u32
+    ? return (_DWORD *)(*(int (__thiscall **)(int, int, _DWORD *, _DWORD))(*(_DWORD *)v30 + 160)
+00697490  ops=44  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis] via sub_5F1830
+    bytes[15] u32 u8 bytes[v27 + 1] u32
+006974B0  ops=49  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis] via sub_5F1FE0
+    u32 u32 u32 bytes[15] bytes[101]
+0069C190  ops=22  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+0069C550  ops=23  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    bytes[15] u8 u8
+0069C6F0  ops=14  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00] via sub_4459C0
+    u8 bytes[*(_DWORD *)(this + 4)]
+    ? if ( *(char **)this != Src )
+    ? v3 = sub_B32B80(Src) + 1;
+0069C910  ops=1  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    {pad[4] u32}x2 u32 u8 u8 u8
+0069D060  ops=2  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32
+0069D270  ops=3  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32
+0069D320  ops=4  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32
+0069D3F0  ops=25  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32 u32
+0069D5D0  ops=27  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32
+0069D690  ops=28  [CInterfaceLayer_Game/s40;disp_685F30]
+
+0069D6E0  ops=80  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32 u32
+0069D880  ops=26  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32 u32
+0069DA50  ops=7  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u8 u32
+    ? LOBYTE(v3) = (_BYTE)Src + 4;
+0069F090  ops=6  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u8
+0069F100  ops=5  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32
+    ? return result;
+0069F150  ops=999  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u8
+    ? return result;
+0069F1C0  ops=8  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+
+    ? (*(void (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v6 + 160))(v6, 2, a2, a3);
+    ? (*(void (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v6 + 160))(v6, 1, a2, a3);
+0069F470  ops=16  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32 bytes[33] u32 u16 u16 u16 u16 u16 u16 bytes[15] u32
+    ? return result;
+0069F880  ops=17  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u8 u32 u32
+    ? result = (int)(a1 + 9);
+0069FB60  ops=66  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u32
+    ? return a2 + 1;
+0069FBA0  ops=62  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u8 u16
+006A23A0  ops=10  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32 u32
+006A28C0  ops=11  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;disp_685F30;disp_933F60]
+    u32 u32
+006A2D50  ops=12  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32 bytes[15] u32 u32 u32 u32 u32 u32
+006A3300  ops=21  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32
+006A33F0  ops=20  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_933F60;dis]
+    u32 u32 bytes[15] u32 bytes[Size] u32 u32 u32 u32 u32 u32 u32 u32 u32 u32
+006A38A0  ops=42  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00] via sub_779C80
+    u32
+006A6680  ops=45  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32
+006A68F0  ops=46  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+    u32
+    ? result = (int)(a2 + 1);
+006A6980  ops=47  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+
+006A69E0  ops=48  [CInterfaceLayer_Game/s40;CInterfaceLayer_GamePractice/s40;disp_685F30;disp_937D00]
+
+006AA190  ops=73  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u32 u32
+006AA2C0  ops=74  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u32
+006AA420  ops=75  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+    u32
+006AA580  ops=76  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+
+006AA880  ops=77  [CInterfaceLayer_GamePlayGround/s40;CInterfaceLayer_GamePractice/s40;disp_933F60;disp_937D00]
+
+006AAEB0  ops=78  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32
+006AB490  ops=82  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32 bytes[15] bytes[15] u32
+006AB7A0  ops=83  [CInterfaceLayer_Game/s40;disp_685F30]
+    u32 bytes[15] u32
+006ADD10  ops=6414  [CInterfaceLayer_IDCheck/s43]
+    u32
+006AE440  ops=1004  [CInterfaceLayer_IDCheck/s43]
+    u32
+    ? return result;
+006AE570  ops=6009  [CInterfaceLayer_IDCheck/s43]
+    bytes[15] u128 u16
+006AE650  ops=6082  [CInterfaceLayer_IDCheck/s43]
+
+006AE790  ops=8101  [CInterfaceLayer_IDCheck/s43]
+    u8 u8 u32 bytes[15] u32 u32
+006AED50  ops=8103  [CInterfaceLayer_IDCheck/s43]
+    u32
+    ? return result;
+006AF160  ops=8105  [CInterfaceLayer_IDCheck/s43]
+    u8
+    ? return result;
+006AF440  ops=10011  [CInterfaceLayer_IDCheck/s43]
+    u8 u8 bytes[17]
+    ? return result;
+006AF810  ops=10013  [CInterfaceLayer_IDCheck/s43]
+    u32
+    ? return result;
+006AFBF0  ops=10015  [CInterfaceLayer_IDCheck/s43]
+    u8
+    ? return result;
+006B0960  ops=1  [CInterfaceLayer_Info/s40]
+    bytes[15] u32 u32 u32 {u32}xv10 u32 u32 u32 u32 bytes[17] u32 u32 u32 u32 u32 {u32}x12
+006B4770  ops=1  [CInterfaceLayer_Invite/s40]
+
+    ? v5 = sub_6B49B0(this, a2, *(_DWORD *)(a2 + 4), a3);
+006B5390  ops=13  [CInterfaceLayer_ItemPopup/s40]
+    bytes[328]
+    ? return a2 + 328;
+006B53D0  ops=14  [CInterfaceLayer_ItemPopup/s40]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 count {u32 {u32 u16 u16 u16 u32}xv11}xcount}x~
+006B5990  ops=10  [CInterfaceLayer_ItemPopup/s40]
+    u32 u32 u32 u32 u32 pad[4] u32 {u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv12}xcount}x~
+    ? result = (int)memcpy((void *)(this + 608), Src, 4u);
+006B5DB0  ops=0  [CInterfaceLayer_ItemPopup/s40]
+    u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv18}x~ {u8 u32 count {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv21}xcount}xcount}x~#2
+006B6610  ops=1,10034  [CInterfaceLayer_ItemPopup/s40;CInterfaceLayer_PopupBuyMultiStatItem/s40]
+    u8 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32}x12 {u32}x12#2 bytes[41] u32 bytes[48] bytes[48] u32 u32 u32 u32 u32 bytes[48] bytes[48]
+    ? return Srca + 12;
+006BCA00  ops=5  [CInterfaceLayer_PopupMailBox/s40]
+
+    ? *(_DWORD *)(this + 188) = a2;
+006C2250  ops=8  [CInterfaceLayer_ItemPopup/s40]
+    pad[4] u32 u32
+006CA250  ops=23  [CInterfaceLayer_ItemShop/s40]
+    u32
+006CA430  ops=1  [CInterfaceLayer_ItemShop/s40]
+    u32 u32 u32 u32 u32 u32 u32 u8 u32 u32 u32 u32 u8 u32 bytes[48] bytes[48] bytes[41] u32 bytes[48] bytes[48] u32 u32 u32 u32 u32 bytes[48] bytes[48] u32 u32 bytes[48] bytes[48] bytes[15] bytes[41] u16 bytes[v95 + 1] bytes[51] u32 u32
+    ? result = (_DWORD **)(a2 + 1);
+006CC280  ops=5  [CInterfaceLayer_ItemShop/s40]
+    u8 u32 u32 u32 u32 u8 bytes[48] u32 bytes[48]
+    ? result = (int)(a2 + 1);
+006CC630  ops=4  [CInterfaceLayer_ItemShop/s40]
+    u32
+006CC740  ops=22  [CInterfaceLayer_ItemShop/s40]
+    u8
+    ? result = (DWORD)(a2 + 1);
+006CDA20  ops=6813  [CInterfaceLayer_ItemShop/s43]
+    u32 pad[4]
+006D3520  ops=6062  [CInterfaceLayer_ItemShop/s43]
+    u32
+006D3960  ops=6102  [CInterfaceLayer_ItemShop/s43]
+    u32
+006D3B80  ops=6412  [CInterfaceLayer_ItemShop/s43]
+    u32
+    ? return result;
+006D3D00  ops=6736  [CInterfaceLayer_ItemShop/s43]
+    u8
+006D3E80  ops=6152  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32
+006D4000  ops=7420  [CInterfaceLayer_ItemShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+006D40C0  ops=7422  [CInterfaceLayer_ItemShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+006D4180  ops=6172  [CInterfaceLayer_ItemShop/s43]
+    bytes[15] u8 u8
+006D49D0  ops=6068  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32 {u32 u32 u32 u32 {u32}x5 u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32}xv38
+    ? LOBYTE(v3) = (_BYTE)a2 + 4;
+006D5020  ops=6080  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32
+    ? return (_DWORD *)(*(int (__thiscall **)(int, int, int *, _DWORD))(*(_DWORD *)v21 + 160))(v
+    ? return (_DWORD *)(*(int (__thiscall **)(int, _DWORD, int *, _DWORD))(*(_DWORD *)v22 + 160)
+    ? return (_DWORD *)(*(int (__thiscall **)(int, int, int *, _DWORD))(*(_DWORD *)v19 + 160))(v
+    ? result = (_DWORD *)(*(int (__thiscall **)(_DWORD *, _DWORD, int *, _DWORD))(*v20 + 160))(v
+006D5450  ops=6077  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32
+006D5760  ops=6220  [CInterfaceLayer_ItemShop/s43]
+    u32
+006D57C0  ops=6011  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32 u8}xv227
+006D7CB0  ops=6070  [CInterfaceLayer_ItemShop/s43]
+    u32 {u32 u32 u32 u32 u32 u32 u32 u32 u8 bytes[15] u32}x!=-1
+006DB4E0  ops=6064  [CInterfaceLayer_ItemShop/s43]
+    u32
+    ? return result;
+006DBE60  ops=6039  [CInterfaceLayer_ItemShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+006DC020  ops=6306  [CInterfaceLayer_ItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+006DC080  ops=6728  [CInterfaceLayer_ItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+006DC0E0  ops=6730  [CInterfaceLayer_ItemShop/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+006DC4E0  ops=6311  [CInterfaceLayer_ItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+006DC540  ops=6314  [CInterfaceLayer_ItemShop/s43]
+    u8 bytes[15] bytes[21] u32
+006DC780  ops=6712  [CInterfaceLayer_ItemShop/s43]
+    u8 bytes[15] bytes[21] u32
+006DC9A0  ops=6308  [CInterfaceLayer_ItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+006DCA00  ops=6096  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 {u32 u32}xv12
+    ? result = (_BYTE)a2 + 4;
+006DCC60  ops=6094  [CInterfaceLayer_ItemShop/s43]
+    u32 bytes[15] u32
+006DD2C0  ops=6317  [CInterfaceLayer_ItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+006DD320  ops=5002  [CInterfaceLayer_ItemShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+006DD6E0  ops=6331  [CInterfaceLayer_ItemShop/s43]
+    u8 bytes[15]
+    ? return result;
+006DD880  ops=6340  [CInterfaceLayer_ItemShop/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+006DDD40  ops=6341  [CInterfaceLayer_ItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+006DDDA0  ops=6190  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32
+006DE530  ops=6192  [CInterfaceLayer_ItemShop/s43]
+    u32 u32 u32
+    ? return result;
+006DE9C0  ops=6110  [CInterfaceLayer_ItemShop/s43]
+
+006DEA20  ops=0  [CInterfaceLayer_ItemShop/s40]
+    str
+006E0E60  ops=13  [CInterfaceLayer_ItemShop/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+006E1540  ops=6765  [CInterfaceLayer_ItemShop/s43]
+    u32 {u32 u32 u32}xv12
+006E1DB0  ops=1501  [CInterfaceLayer_ItemShop/s43]
+    u32 u32
+006E20B0  ops=6767  [CInterfaceLayer_ItemShop/s43]
+    u32
+006EBE30  ops=3  [CInterfaceLayer_Loading/s40]
+    str
+    ? if ( strcmp(i + 8, Str2) == 0 )
+006F0C70  ops=9,42  [CInterfaceLayer_Lobby/s40]
+
+006F2B10  ops=12  [CInterfaceLayer_Lobby/s40]
+    u32 u8 bytes[15]
+006F2F90  ops=13  [CInterfaceLayer_Lobby/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+006F3270  ops=14  [CInterfaceLayer_Lobby/s40]
+    u32 bytes[15]
+006F34B0  ops=15  [CInterfaceLayer_Lobby/s40]
+    u8 u32 u32 bytes[15]
+006F5E40  ops=6813  [CInterfaceLayer_Lobby/s43]
+    u32 pad[4]
+006F5F90  ops=6354  [CInterfaceLayer_Lobby/s43]
+    u8 u32 {u32 u8 bytes[41] u8 u8 u8 u32 u32 u16 {u8 {u32}x5 u32 u32 u32}xv20}xv30
+    ? sub_478C50(v8, HIBYTE(v33), Src, v35, v36);
+006F6450  ops=8801  [CInterfaceLayer_Lobby/s43]
+    u8
+006F6660  ops=8262  [CInterfaceLayer_Lobby/s43] via sub_92B970
+    u32 u32 count {u32 u32 u32}xcount
+006F6790  ops=8212  [CInterfaceLayer_Lobby/s43]
+    u32
+    ? return result;
+006F67F0  ops=8280  [CInterfaceLayer_Lobby/s43]
+
+006F6BE0  ops=36  [CInterfaceLayer_Lobby/s40]
+
+006F7140  ops=44  [CInterfaceLayer_Lobby/s40]
+
+006F7270  ops=7077  [CInterfaceLayer_Lobby/s43]
+    u16 u16 u32
+006F74F0  ops=6041  [CInterfaceLayer_Lobby/s43]
+    u32
+    ? result = (int)(a2 + 1);
+006F7560  ops=6220  [CInterfaceLayer_Lobby/s43]
+    u32
+006F75C0  ops=5042  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32 u32 u32 u32
+006FE0D0  ops=37  [CInterfaceLayer_Lobby/s40]
+
+006FE7A0  ops=38  [CInterfaceLayer_Lobby/s40]
+
+00706C00  ops=10  [CInterfaceLayer_Lobby/s40]
+
+00706E70  ops=11  [CInterfaceLayer_Lobby/s40] via sub_848030
+
+    ? if ( Source != nullptr )
+    ? return strcpy((char *)(this + 200), Source);
+007075E0  ops=8081  [CInterfaceLayer_Lobby/s43]
+    u32
+    ? return a2 + 1;
+00707630  ops=8083  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32
+    ? return a2 + 3;
+007076C0  ops=26  [CInterfaceLayer_Lobby/s40]
+
+00707910  ops=1004  [CInterfaceLayer_Lobby/s43]
+    u32 u32
+00707E00  ops=3006  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32
+    ? result = (_DWORD **)(a2 + 3);
+00708170  ops=8020  [CInterfaceLayer_Lobby/s43]
+    u32
+    ? result = (_DWORD **)(a2 + 1);
+007083E0  ops=3008  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32
+00708AE0  ops=8006  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u8
+00709670  ops=8066  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u128 u16 u32
+00709B10  ops=3451  [CInterfaceLayer_Lobby/s43]
+    pad[1] u32
+00709C90  ops=3461  [CInterfaceLayer_Lobby/s43]
+    pad[1] u32
+00709E00  ops=3002  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32 u32 u32 bytes[33] bytes[17] u32 u32 u32 u32 u32 u8 u32 u32 u32 u16 u16 {u32 u16 u32}xv109.15 u32
+0070B630  ops=6045  [CInterfaceLayer_Lobby/s43]
+
+    ? (*(void (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 1, a2, a3);
+0070B6E0  ops=6152  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32
+0070B860  ops=6062  [CInterfaceLayer_Lobby/s43]
+    u32
+    ? result = v26;
+0070BE00  ops=6102  [CInterfaceLayer_Lobby/s43]
+    u32
+0070C050  ops=6412  [CInterfaceLayer_Lobby/s43]
+    u32
+    ? return result;
+0070C1D0  ops=6736  [CInterfaceLayer_Lobby/s43]
+    u8
+0070C350  ops=5002  [CInterfaceLayer_Lobby/s43]
+    u32 u8 u32 bytes[15] u32 str
+0070CB90  ops=7420  [CInterfaceLayer_Lobby/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+0070CC50  ops=7422  [CInterfaceLayer_Lobby/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+0070CD10  ops=3012  [CInterfaceLayer_Lobby/s43]
+    pad[4] bytes[33] u32 pad[2] {u16 pad[2]}x5 bytes[15] pad[4]
+    ? result = (unsigned __int8)memcpy(&v21, (const void *)a2, sizeof(v21));
+    ? result = (unsigned __int8)memcpy(&v24[8], Src, sizeof(_WORD));
+    ? result = (unsigned __int8)memcpy((char *)&v22[1] + 2 * i, Src, 2u);
+    ? result = (unsigned __int8)memcpy(v22, Src, 4u);
+0070D1A0  ops=5317  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32
+0070D480  ops=3514  [CInterfaceLayer_Lobby/s43]
+
+0070D5E0  ops=6011  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32}xv202 u32 u32
+    ? result = (int)(a2 + 1);
+007112E0  ops=7201  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32 u32 u32 u32
+00711E40  ops=6  [CInterfaceLayer_Lobby/s40]
+    str
+007121C0  ops=1  [CInterfaceLayer_Lobby/s40]
+    bytes[33]
+007125E0  ops=20  [CInterfaceLayer_Lobby/s40]
+    bytes[33]
+007127C0  ops=2  [CInterfaceLayer_Lobby/s40]
+
+    ? if ( a2 == -1 )
+    ? v3[2] = a2;
+    ? v8[2] = a2;
+00712AE0  ops=3,5,35  [CInterfaceLayer_Lobby/s40]
+
+    ? if ( a2 == -1 )
+    ? v14[1] = a2;
+00712F50  ops=3107  [CInterfaceLayer_Lobby/s40]
+
+    ? if ( a2 != -1 )
+    ? v3[1] = a2;
+00713080  ops=3108  [CInterfaceLayer_Lobby/s40]
+
+    ? if ( a2 != -1 )
+    ? v3[1] = a2;
+007131B0  ops=21,43  [CInterfaceLayer_Lobby/s40]
+
+    ? if ( a1 == -1 )
+    ? v9[2] = a1;
+007188B0  ops=6039  [CInterfaceLayer_Lobby/s43]
+    u8 u16
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v17 + 160))(v17, 0, a2, a3);
+00718D10  ops=6068  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 {u32 u32 u32 u32 {u32}x5 u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32}xv33
+00719430  ops=8002  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32 u32 u32 u32 bytes[33] bytes[17] u32 {u16 u16}x5 u32 u32 u16 u8 u32 u32
+0071A0B0  ops=6077  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32
+0071A320  ops=7108  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 bytes[33] bytes[17] u32 u32 u32 u32 u32 u8 u32 u16 u16 {u32 u16 u32}xv86 u32 u32 bytes[33] bytes[17] u16 u16 u16 u16 u16 u16 u32 u32
+0071B070  ops=6331  [CInterfaceLayer_Lobby/s43]
+    u8 bytes[15] u8 u8 u8 u32 u32
+    ? result = (int)(a2 + 16);
+0071B940  ops=6172  [CInterfaceLayer_Lobby/s43]
+    bytes[15] u8 u8
+0071BAF0  ops=6340  [CInterfaceLayer_Lobby/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+0071BFC0  ops=6341  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+0071C020  ops=6336  [CInterfaceLayer_Lobby/s43]
+    bytes[15]
+0071C250  ops=6348  [CInterfaceLayer_Lobby/s43]
+    bytes[15]
+0071C480  ops=6344  [CInterfaceLayer_Lobby/s43]
+    bytes[15] u8 u8 u8
+0071CB90  ops=6350  [CInterfaceLayer_Lobby/s43]
+    bytes[15]
+0071CDC0  ops=6346  [CInterfaceLayer_Lobby/s43]
+    bytes[15] u8 u8
+0071D350  ops=6301  [CInterfaceLayer_Lobby/s43]
+    u8 {u8 u8 bytes[15] bytes[21] u32}xv16
+    ? result = (_BYTE)a2 + 1;
+0071D510  ops=6726  [CInterfaceLayer_Lobby/s43]
+    u8 {u8 u8 bytes[15] bytes[21] u32}xv16
+    ? result = (_BYTE)a2 + 1;
+0071D6D0  ops=6306  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0071D730  ops=6728  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+0071D790  ops=6730  [CInterfaceLayer_Lobby/s43]
+    u16 u32 bytes[20] bytes[15] u8 u8
+0071DB70  ops=6311  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0071DBD0  ops=6314  [CInterfaceLayer_Lobby/s43]
+    u8 bytes[15] bytes[21] u32
+0071DE10  ops=6712  [CInterfaceLayer_Lobby/s43]
+    u8 bytes[15] bytes[21] u32
+0071E030  ops=6302  [CInterfaceLayer_Lobby/s43]
+    u32 u8 {u8 u8 bytes[15] bytes[21] u32}xv17
+0071E220  ops=6308  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+0071E280  ops=6317  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+0071EE40  ops=0  [CInterfaceLayer_Lobby/s40]
+
+    ? if ( a2 != nullptr )
+    ? if ( a2 == (_DWORD *)1 )
+    ? else if ( a2 == (_DWORD *)2 )
+    ? else if ( a2 == (_DWORD *)3 )
+0071F390  ops=7,8,32  [CInterfaceLayer_Lobby/s40]
+
+    ? switch ( Src )
+007209B0  ops=6168  [CInterfaceLayer_Lobby/s43]
+    u32 bytes[17] u32 u8 u8 bytes[15] u32 u8 bytes[v6] u8 u8 u8
+    ? return result;
+00720C40  ops=6740  [CInterfaceLayer_Lobby/s43]
+    u32 bytes[36] u8
+00721150  ops=10022  [CInterfaceLayer_Lobby/s43]
+    u32 u32
+00721470  ops=8619  [CInterfaceLayer_Lobby/s43]
+    u32 u32 u32 u32 u32
+00721D10  ops=8613  [CInterfaceLayer_Lobby/s43]
+    u32 pad[4] u32 u32 u32 u32
+007223F0  ops=5510  [CInterfaceLayer_Lobby/s43]
+    u32
+00722530  ops=5508  [CInterfaceLayer_Lobby/s43]
+    u32
+00722670  ops=5506  [CInterfaceLayer_Lobby/s43]
+    u32
+00722AF0  ops=32100  [CInterfaceLayer_Lobby/s43]
+    u32 pad[4]
+00722EF0  ops=3506  [CInterfaceLayer_Lobby/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*result + 160))(result, 0, a2, a3)
+00722FD0  ops=3502  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(unsigned __int8 *, int, int, _DWORD))(*(_DWORD *)v5 + 160))(
+00723040  ops=5319  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(unsigned __int8 *, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160
+007230B0  ops=8437  [CInterfaceLayer_Lobby/s43]
+
+    ? return (*(int (__thiscall **)(unsigned __int8 *, int, int, _DWORD))(*(_DWORD *)v5 + 160))(
+00723120  ops=10032  [CInterfaceLayer_Lobby/s40]
+
+00723EA0  ops=1501  [CInterfaceLayer_Lobby/s43]
+    u32 u32
+00725010  ops=6767  [CInterfaceLayer_Lobby/s43]
+    u32
+00725140  ops=6773  [CInterfaceLayer_Lobby/s43] via sub_465FC0
+    u32 u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32}xv9 {u32 u32 u32 u32 u32}xv9#2
+00725840  ops=45  [CInterfaceLayer_Lobby/s40]
+
+00725AF0  ops=7100  [CInterfaceLayer_Lobby/s43]
+    u16 u16
+00725D10  ops=7101  [CInterfaceLayer_Lobby/s43]
+
+0072AF20  ops=1004  [CInterfaceLayer_Login/s43]
+    u32 bytes[128] bytes[21] u32 u32 u8 u8 u32 {u32 u32}xv71 bytes[37] u8
+0072BBB0  ops=3408  [CInterfaceLayer_Login/s43]
+    u32 u32 {bytes[51] bytes[33]}xv42
+0072C140  ops=5555  [CInterfaceLayer_Login/s43] via sub_622A10
+    u8 {u8 bytes[300]}xv26
+0072C230  ops=20001  [CInterfaceLayer_Login/s43]
+
+0072C5F0  ops=7114  [CInterfaceLayer_Login/s43]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {bytes[31]}x4
+0072DF40  ops=1501  [CInterfaceLayer_Login/s43]
+    pad[4] u32
+0072FA70  ops=6506  [CInterfaceLayer_MyClub/s43]
+    u32
+0072FB50  ops=6504  [CInterfaceLayer_MyClub/s43]
+    u16 u16 u16 u8
+    ? (*(void (__thiscall **)(int, _DWORD, __int16 *, _DWORD))(*(_DWORD *)v12 + 160))(v12, 0, a2
+0072FE90  ops=1004  [CInterfaceLayer_MyClub/s43]
+    u32 u32
+00730940  ops=7420  [CInterfaceLayer_MyClub/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+00730A00  ops=7422  [CInterfaceLayer_MyClub/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+00730AC0  ops=6496  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00730B80  ops=6166  [CInterfaceLayer_MyClub/s43]
+    u32 u32 u32
+00730C00  ops=6446  [CInterfaceLayer_MyClub/s43]
+    u8 u32 bytes[17] u32 bytes[15] u8 u32 u8 u8 u8 u8 u8 bytes[v28] u8 bytes[v28] u8 u8 u32 {u32 u32 u32}x3 {u32}x6
+007312C0  ops=6461  [CInterfaceLayer_MyClub/s43]
+    u8 bytes[v15]
+007313F0  ops=6471  [CInterfaceLayer_MyClub/s43]
+    u8 {u16 bytes[15] u8 bytes[v10]}xv9
+00731620  ops=6414  [CInterfaceLayer_MyClub/s43]
+    u32
+00731780  ops=6039  [CInterfaceLayer_MyClub/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+00731940  ops=6306  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+007319A0  ops=6728  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+00731A00  ops=6730  [CInterfaceLayer_MyClub/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+00731E00  ops=6077  [CInterfaceLayer_MyClub/s43]
+    pad[4] u32 u32
+00731EA0  ops=6457  [CInterfaceLayer_MyClub/s43]
+    u8
+00732440  ops=6453  [CInterfaceLayer_MyClub/s43]
+
+00732570  ops=6491  [CInterfaceLayer_MyClub/s43]
+    u8 u32
+    ? return result;
+007329C0  ops=6493  [CInterfaceLayer_MyClub/s43]
+    u8 u32
+00732BC0  ops=6448  [CInterfaceLayer_MyClub/s43]
+    u8 u8 u8 u8 bytes[v8] u8 bytes[v6]
+00732D60  ops=6427  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 1, a2, a3)
+00732EC0  ops=6429  [CInterfaceLayer_MyClub/s43]
+    u8 bytes[15] u8
+    ? result = (int)(a2 + 17);
+00733950  ops=6  [CInterfaceLayer_MyClub/s40]
+    str
+00737550  ops=0  [CInterfaceLayer_MyClub/s40]
+
+    ? if ( a2 != nullptr )
+    ? if ( a2 == (_DWORD *)1 )
+    ? else if ( a2 == (_DWORD *)2 )
+    ? else if ( a2 == (_DWORD *)3 )
+00739620  ops=12  [CInterfaceLayer_MyClub/s40]
+    u32 u8 bytes[15]
+00739AC0  ops=14  [CInterfaceLayer_MyClub/s40]
+    u32 bytes[15]
+00739D00  ops=15  [CInterfaceLayer_MyClub/s40]
+    u8 u32 u32 bytes[15]
+00739F50  ops=6311  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00739FD0  ops=6314  [CInterfaceLayer_MyClub/s43]
+    u8 bytes[15] bytes[21] u32
+0073A210  ops=6712  [CInterfaceLayer_MyClub/s43]
+    u8 bytes[15] bytes[21] u32
+0073A430  ops=6308  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+0073A490  ops=6317  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+0073A4F0  ops=5002  [CInterfaceLayer_MyClub/s43]
+    u32 u8 u32 bytes[15] u32 str
+0073AA50  ops=6331  [CInterfaceLayer_MyClub/s43]
+    u8 bytes[15] u8 u8
+    ? result = (int)(a2 + 16);
+0073B2B0  ops=6336  [CInterfaceLayer_MyClub/s43]
+    bytes[15]
+0073B4E0  ops=6172  [CInterfaceLayer_MyClub/s43]
+    bytes[15] u8 u8
+0073B670  ops=6340  [CInterfaceLayer_MyClub/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+0073BB50  ops=6341  [CInterfaceLayer_MyClub/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+0073BBB0  ops=6152  [CInterfaceLayer_MyClub/s43]
+    u32 u32 u32
+0073BD00  ops=13  [CInterfaceLayer_MyClub/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+0073BFE0  ops=10022  [CInterfaceLayer_MyClub/s43]
+    u32 u32
+007402B0  ops=2  [CInterfaceLayer_MyItemShop/s40]
+    u8 u32
+    ? result = (int)(a1 + 5);
+00741360  ops=6813  [CInterfaceLayer_MyItemShop/s43]
+    u32 pad[4]
+007414B0  ops=6150  [CInterfaceLayer_MyItemShop/s43]
+    u32 u32 u8 u32 u8 u8
+00741C20  ops=5061  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v8 + 160))(v8, 10, a2, a3
+00741CD0  ops=7112  [CInterfaceLayer_MyItemShop/s43] via sub_779C80
+    u32
+00741D50  ops=5044  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? return result;
+00741F50  ops=6214  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? result = (int)(a2 + 1);
+00748FB0  ops=7088  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? return result;
+00749130  ops=7090  [CInterfaceLayer_MyItemShop/s43] via sub_753A90
+    u32 u32 u32
+    ? (*(void (__thiscall **)(int, int, _DWORD *, _DWORD))(*(_DWORD *)v72 + 160))(v72, 8, a2, a3
+00749150  ops=7086  [CInterfaceLayer_MyItemShop/s43]
+    u32 {u32 u32 pad[4]}xv9
+00749330  ops=6066  [CInterfaceLayer_MyItemShop/s43]
+    u32 u32 u32 u32 {u32 u32 u32 u16 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32 u32}xv22 u8}xv29 u8
+00749A70  ops=6077  [CInterfaceLayer_MyItemShop/s43]
+    pad[4] u32 u32
+00749CC0  ops=6220  [CInterfaceLayer_MyItemShop/s43]
+    u32
+00749D20  ops=6011  [CInterfaceLayer_MyItemShop/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32 u8}xv148
+0074B5C0  ops=6070  [CInterfaceLayer_MyItemShop/s43]
+    u32 {u32 u32 u8 u8 u32 u32}x!=-1
+0074BE20  ops=6064  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? return result;
+0074C040  ops=18,199  [CInterfaceLayer_MyItemShop/s40]
+
+    ? if ( dword_11B6A04 != 0 && Src == 8 )
+    ? v3[0] = Src;
+0074F5C0  ops=6039  [CInterfaceLayer_MyItemShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+0074F780  ops=6306  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0074F7E0  ops=6728  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+0074F840  ops=6730  [CInterfaceLayer_MyItemShop/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+0074FC40  ops=6311  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0074FCA0  ops=6314  [CInterfaceLayer_MyItemShop/s43]
+    u8 bytes[15] bytes[21] u32
+0074FEE0  ops=6712  [CInterfaceLayer_MyItemShop/s43]
+    u8 bytes[15] bytes[21] u32
+00750100  ops=6308  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00750160  ops=6317  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+007501C0  ops=5002  [CInterfaceLayer_MyItemShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+00750580  ops=6331  [CInterfaceLayer_MyItemShop/s43]
+    u8 bytes[15]
+    ? return result;
+00750720  ops=6340  [CInterfaceLayer_MyItemShop/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+00750BE0  ops=6110  [CInterfaceLayer_MyItemShop/s43]
+
+00750C40  ops=6062  [CInterfaceLayer_MyItemShop/s43]
+    u32
+00751080  ops=6102  [CInterfaceLayer_MyItemShop/s43]
+    u32
+007512A0  ops=7420  [CInterfaceLayer_MyItemShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+00751360  ops=7422  [CInterfaceLayer_MyItemShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+00751420  ops=6341  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+00751480  ops=6412  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? return result;
+00751600  ops=6736  [CInterfaceLayer_MyItemShop/s43]
+    u8
+00751780  ops=6172  [CInterfaceLayer_MyItemShop/s43]
+    bytes[15] u8 u8
+007518B0  ops=6152  [CInterfaceLayer_MyItemShop/s43]
+    u32 u32 u32
+00751A30  ops=0  [CInterfaceLayer_MyItemShop/s40]
+    str
+00751C30  ops=13  [CInterfaceLayer_MyItemShop/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+00751F10  ops=7  [CInterfaceLayer_MyItemShop/s40]
+    u32 u8 u32 u8 bytes[15]
+    ? result = (int)(a2 + 1);
+007523F0  ops=6124  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? return result;
+007527D0  ops=6130  [CInterfaceLayer_MyItemShop/s43]
+    u8
+    ? return result;
+00752B90  ops=6128  [CInterfaceLayer_MyItemShop/s43]
+    u32
+    ? return result;
+00752D30  ops=6126  [CInterfaceLayer_MyItemShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00752D90  ops=6144  [CInterfaceLayer_MyItemShop/s43]
+    u32 bytes[41] u32 {u32 u32}xv87~2 bytes[41] bytes[41] u32 {u32 u32}xv87~2#2 bytes[41] u32 {u32 u32}xv91~2
+00753A90  ops=7084  [CInterfaceLayer_MyItemShop/s43]
+    u32 u32 u32
+    ? (*(void (__thiscall **)(int, int, _DWORD *, _DWORD))(*(_DWORD *)v72 + 160))(v72, 8, a2, a3
+007546E0  ops=1501  [CInterfaceLayer_MyItemShop/s43]
+    u32 u32
+00754950  ops=6767  [CInterfaceLayer_MyItemShop/s43]
+    u32
+0075D300  ops=6813  [CInterfaceLayer_MySkillShop/s43]
+    u32 pad[4]
+    ? return result;
+0075D410  ops=6104  [CInterfaceLayer_MySkillShop/s43]
+    u32
+0075D540  ops=6077  [CInterfaceLayer_MySkillShop/s43]
+    pad[4] u32 u32
+0075D610  ops=6011  [CInterfaceLayer_MySkillShop/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32 u8}xv22
+    ? result = (int)(a2 + 1);
+0075DC00  ops=6306  [CInterfaceLayer_MySkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0075DC60  ops=6728  [CInterfaceLayer_MySkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+0075DCC0  ops=6730  [CInterfaceLayer_MySkillShop/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+0075E0C0  ops=6311  [CInterfaceLayer_MySkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0075E120  ops=6314  [CInterfaceLayer_MySkillShop/s43]
+    u8 bytes[15] bytes[21] u32
+0075E360  ops=6712  [CInterfaceLayer_MySkillShop/s43]
+    u8 bytes[15] bytes[21] u32
+0075E580  ops=6308  [CInterfaceLayer_MySkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+0075E5E0  ops=6317  [CInterfaceLayer_MySkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+0075E640  ops=5002  [CInterfaceLayer_MySkillShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+0075EA00  ops=6331  [CInterfaceLayer_MySkillShop/s43]
+    u8 bytes[15]
+    ? result = (int)(a2 + 16);
+0075EBB0  ops=6340  [CInterfaceLayer_MySkillShop/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+0075F070  ops=6341  [CInterfaceLayer_MySkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+0075F0D0  ops=6062  [CInterfaceLayer_MySkillShop/s43]
+    u32
+0075F650  ops=6102  [CInterfaceLayer_MySkillShop/s43]
+    u32
+0075F860  ops=6114  [CInterfaceLayer_MySkillShop/s43]
+    u32 {u32 u32 u32 u32 {u32 u32}xv11}xv14
+0075FBE0  ops=6412  [CInterfaceLayer_MySkillShop/s43]
+    u32
+    ? return result;
+0075FD60  ops=6736  [CInterfaceLayer_MySkillShop/s43]
+    u8
+0075FEE0  ops=6152  [CInterfaceLayer_MySkillShop/s43]
+    u32 u32 u32
+00762260  ops=6116  [CInterfaceLayer_MySkillShop/s43]
+    u32 u32 count {u32}xcount {u16}x3 u32 {u32 u32 u32 u32 {u32 u32}xv71}xv61
+00763580  ops=6118  [CInterfaceLayer_MySkillShop/s43]
+    u32 u32 u32 u32
+    ? return result;
+00766120  ops=1  [CInterfaceLayer_MySkillShop/s40]
+
+    ? *(_DWORD *)(this + 28552) = a2;
+00766CF0  ops=6039  [CInterfaceLayer_MySkillShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+00766EB0  ops=7420  [CInterfaceLayer_MySkillShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+00766F70  ops=7422  [CInterfaceLayer_MySkillShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+00767030  ops=6172  [CInterfaceLayer_MySkillShop/s43]
+    bytes[15] u8 u8
+00767160  ops=2  [CInterfaceLayer_MySkillShop/s40]
+    str
+00767340  ops=13  [CInterfaceLayer_MySkillShop/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+00767620  ops=1501  [CInterfaceLayer_MySkillShop/s43]
+    u32 u32
+00767730  ops=6767  [CInterfaceLayer_MySkillShop/s43]
+    u32
+00767910  ops=6887  [CInterfaceLayer_MySkillShop/s43]
+    u16 {u32 u8 u32}xv7
+    ? if ( a2 != nullptr )
+00767B50  ops=6889  [CInterfaceLayer_MySkillShop/s43]
+    u16 {u32 u32}xv17
+    ? if ( a2 != nullptr )
+00767E10  ops=6891  [CInterfaceLayer_MySkillShop/s43]
+    u16 {u32 u32}xv17
+    ? if ( a2 != nullptr )
+00769E20  ops=6893  [CInterfaceLayer_MySkillShop/s43]
+    u16 u8 u8 u32 u8
+    ? if ( a2 != nullptr )
+0076A350  ops=6898  [CInterfaceLayer_MySkillShop/s43]
+    u16
+    ? if ( a1 != nullptr )
+0076D770  ops=1  [CInterfaceLayer_MySpecialTeam/s40]
+
+0076E1C0  ops=6714  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0076E220  ops=6716  [CInterfaceLayer_MySpecialTeam/s43]
+    u16 u32
+    ? return result;
+0076E340  ops=6718  [CInterfaceLayer_MySpecialTeam/s43]
+    u16 u8 u8
+    ? result = (_BYTE)Src + 1;
+0076E490  ops=6708  [CInterfaceLayer_MySpecialTeam/s43]
+    u16
+0076E780  ops=6710  [CInterfaceLayer_MySpecialTeam/s43]
+    u16 bytes[15]
+0076EAF0  ops=6420  [CInterfaceLayer_MySpecialTeam/s43]
+    u32 u32 u32 u8 {bytes[15] u8 u8 u8 u8 u8}xv8
+0076ECE0  ops=6722  [CInterfaceLayer_MySpecialTeam/s43]
+    u32 {u8 u8 u32 bytes[17] bytes[20] u32 u8 u32 bytes[17] bytes[20] u32}xv9
+0076EFE0  ops=6724  [CInterfaceLayer_MySpecialTeam/s43]
+    {u32}x12 {u32}x14
+0076F0A0  ops=6738  [CInterfaceLayer_MySpecialTeam/s43]
+    bytes[20] bytes[15] bytes[17] u8 u8
+0076F220  ops=6720  [CInterfaceLayer_MySpecialTeam/s43]
+    u32 u8 {u32 bytes[15] u8 u8 u8 u8}xv28
+0076F620  ops=6742  [CInterfaceLayer_MySpecialTeam/s43]
+    u32
+00771940  ops=5002  [CInterfaceLayer_MySpecialTeam/s43]
+    u32 u8 u32 bytes[15] u32 str
+00771D00  ops=6306  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00771D60  ops=6728  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+00771DC0  ops=6730  [CInterfaceLayer_MySpecialTeam/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+007721C0  ops=13  [CInterfaceLayer_MySpecialTeam/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+00772B60  ops=6331  [CInterfaceLayer_MySpecialTeam/s43]
+    u8 bytes[15]
+    ? return result;
+00772D00  ops=6340  [CInterfaceLayer_MySpecialTeam/s43]
+    bytes[15] u8 u8 u8 u8 u8
+00773120  ops=6311  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+007731A0  ops=6314  [CInterfaceLayer_MySpecialTeam/s43]
+    u8 bytes[15] bytes[21] u32
+007733E0  ops=6712  [CInterfaceLayer_MySpecialTeam/s43]
+    u8 bytes[15] bytes[21] u32
+00773600  ops=6308  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00773660  ops=6317  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+007736C0  ops=6172  [CInterfaceLayer_MySpecialTeam/s43]
+    bytes[15] u8 u8
+00773850  ops=6341  [CInterfaceLayer_MySpecialTeam/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+007738B0  ops=6152  [CInterfaceLayer_MySpecialTeam/s43]
+    u32 u32 u32
+00778100  ops=10037  [CInterfaceLayer_Option/s40]
+    u32
+    ? return a2 + 1;
+00779C80  ops=7112  [CInterfaceLayer_ClubList/s43;CInterfaceLayer_ClubLobby/s43;CInterfaceLayer_CoachCardShop/s43;CInterfaceLayer_CreateChar_]
+    u32
+0077A080  ops=4  [CInterfaceLayer_Option/s40]
+    u32
+    ? return a2 + 1;
+00784EB0  ops=5,14  [CInterfaceLayer_Channel/s40]
+
+    ? *(_DWORD *)(this + 224) = a2;
+    ? *(_DWORD *)(this + 616) = a2;
+007923B0  ops=1  [CInterfaceLayer_PopupClub/s40]
+
+00794E40  ops=1  [CInterfaceLayer_PopupCompensation/s40]
+
+    ? *(this + 62) = a2;
+00794E60  ops=2  [CInterfaceLayer_PopupCompensation/s40]
+
+    ? *(this + 63) = a2;
+007A6730  ops=1  [CInterfaceLayer_PopupItemBag/s40]
+    u32
+    ? return a2;
+007A9800  ops=1  [CInterfaceLayer_PopupItemSetup/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+007ADB20  ops=1  [CInterfaceLayer_PopupMailBox/s40]
+
+007B18C0  ops=3  [CInterfaceLayer_PopupMailBox/s40]
+
+    ? if ( a2 > 0 )
+    ? if ( a2 >= v26 )
+007B37B0  ops=2  [CInterfaceLayer_PopupMailBox/s40]
+    u32
+    ? && **(unsigned __int8 **)(*((_DWORD *)this + 3) + 4 * i) == a2 )
+007B3980  ops=7  [CInterfaceLayer_PopupMailBox/s40]
+    u32
+    ? if ( *(_DWORD *)(*(this + 3) + 4 * i) != 0 && **(unsigned __int8 **)(*(this + 3) + 4 * i)
+007B3C60  ops=6  [CInterfaceLayer_PopupMailBox/s40]
+    u32
+    ? if ( *(_DWORD *)(*(this + 3) + 4 * i) != 0 && **(unsigned __int8 **)(*(this + 3) + 4 * i)
+007B4AC0  ops=10001  [CInterfaceLayer_PopupNoticeMaxLevel/s40]
+    u8 {u8 u32 u32}xv12
+007B7A60  ops=16,17  [CInterfaceLayer_ClubList/s40;CInterfaceLayer_ClubLobby/s40;CInterfaceLayer_CoachCardShop/s40;CInterfaceLayer_Item/s40;CI]
+
+    ? if ( strlen(Str) != 0 )
+    ? return strcpy(this + 188, Str);
+007B7CF0  ops=0  [CInterfaceLayer_PopupPresent/s40]
+    u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv20}x~ {u8 u32 {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv27}xcount}xv12}xv20
+007B8550  ops=1,10036  [CInterfaceLayer_PopupPresent/s40;CInterfaceLayer_PopupPresentMultiStatItem/s40]
+    u32 u32 u32 u32 u32 u32 u8 u32 bytes[48] bytes[48] bytes[41] u32 bytes[48] bytes[64] bytes[48] bytes[48] bytes[15] bytes[41] u16 bytes[*(__int16 *)(this + 956) + 1]
+    ? return memcpy((void *)(this + 1488), (const void *)(a2 + 436 + *(__int16 *)(this + 956) +
+007C6430  ops=0  [CInterfaceLayer_PopupSkillBag/s40]
+    u8 u8 u8 {u8 {u8 u8 {u8 u8 u16 u32 u32 {u32 u32}xv17}xv26}x2}x2
+007CE180  ops=10008  [CInterfaceLayer_PopupSpecialAvatarSupply/s40]
+    u32 u32
+    ? sub_7CE640(a1, &v3, v4, v6);
+    ? v2 = sub_7CE3A0(v8, a1);
+    ? sub_7CE4F0(v2, a1);
+007CF520  ops=2  [CInterfaceLayer_PopupSpecialTeam/s40]
+
+007D3150  ops=6412  [CInterfaceLayer_Rank/s43]
+    u32
+    ? result = (_DWORD *)this;
+    ? return result;
+007D32A0  ops=7420  [CInterfaceLayer_Rank/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+007D3360  ops=7422  [CInterfaceLayer_Rank/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+007D3420  ops=6172  [CInterfaceLayer_Rank/s43]
+    bytes[15] u8 u8
+007D3550  ops=6154  [CInterfaceLayer_Rank/s43]
+    u32 u32 u32 u32 u32 u32 {u32 bytes[15] u32}x15#2 u32 bytes[15] u32
+007D46F0  ops=6160  [CInterfaceLayer_Rank/s43]
+    u32
+007D4820  ops=6158  [CInterfaceLayer_Rank/s43]
+    u32 bytes[15] u32 u32 u32 u32 u32 u32 {u32}xv30 {u32}x~ {u32}x~#2
+    ? return result;
+007D8030  ops=6039  [CInterfaceLayer_Rank/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+007D81F0  ops=6306  [CInterfaceLayer_Rank/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+007D8250  ops=6728  [CInterfaceLayer_Rank/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+007D82B0  ops=6730  [CInterfaceLayer_Rank/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+007D86B0  ops=6311  [CInterfaceLayer_Rank/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+007D8710  ops=6314  [CInterfaceLayer_Rank/s43]
+    u8 bytes[15] bytes[21] u32
+007D8950  ops=6712  [CInterfaceLayer_Rank/s43]
+    u8 bytes[15] bytes[21] u32
+007D8B70  ops=6308  [CInterfaceLayer_Rank/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+007D8BD0  ops=6317  [CInterfaceLayer_Rank/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+007D8C30  ops=5002  [CInterfaceLayer_Rank/s43]
+    u32 u8 u32 bytes[15] u32 str
+007D8FF0  ops=6331  [CInterfaceLayer_Rank/s43]
+    u8 bytes[15]
+    ? return result;
+007D9190  ops=6340  [CInterfaceLayer_Rank/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+007D9650  ops=6341  [CInterfaceLayer_Rank/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+007D96B0  ops=1  [CInterfaceLayer_Rank/s40]
+    str
+007D9C00  ops=6732  [CInterfaceLayer_Rank/s43]
+    u32 u32 u32 u32 {u32 bytes[20] u32}x15#2 u32 bytes[20] u32
+007DA260  ops=6734  [CInterfaceLayer_Rank/s43]
+    u32 bytes[15] u32 u32 u32 {u32}xv17 {u32}x14 {u32}x9
+    ? return result;
+007DA800  ops=6162  [CInterfaceLayer_Rank/s43]
+    u32 u32 u32 {u32 u32 u32 u32 bytes[17] u32 u32}x15#3
+007DB450  ops=6164  [CInterfaceLayer_Rank/s43]
+    u32 bytes[15] bytes[11] u32 u32 u32 {u32}xv26 u32 u32 u32 u32 u32 u32 u32 u32 u32
+007DBD40  ops=13  [CInterfaceLayer_Rank/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+007DC200  ops=1501  [CInterfaceLayer_Rank/s43]
+    u32 u32
+007DC3A0  ops=8439  [CInterfaceLayer_Rank/s43]
+    u32 u32
+007F4C40  ops=3  [CInterfaceLayer_Result/s40]
+    u32 u8 u32 bytes[15] u32 str
+007FCE80  ops=1,2  [CInterfaceLayer_Result/s40]
+
+0080E3B0  ops=6021  [CInterfaceLayer_Room/s43]
+    u32
+    ? return result;
+0080E780  ops=6763  [CInterfaceLayer_Room/s43]
+    bytes[15] u32
+0080EA90  ops=8316  [CInterfaceLayer_Room/s43]
+    u32
+0080EB90  ops=6055  [CInterfaceLayer_Room/s43]
+
+0080EC60  ops=8280  [CInterfaceLayer_Room/s43]
+
+0080EEF0  ops=6026  [CInterfaceLayer_Room/s43]
+    u32 u32
+0080EF80  ops=6122  [CInterfaceLayer_Room/s43]
+
+0080F040  ops=8711  [CInterfaceLayer_Room/s43]
+    u8
+0080F340  ops=8701  [CInterfaceLayer_Room/s43]
+
+    ? return a1 + 2;
+0080F370  ops=8703  [CInterfaceLayer_Room/s43]
+    u16
+    ? result = (int)(a2 + 1);
+0080F3E0  ops=5061  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v8 + 160))(v8, 10, a2, a3
+0080F490  ops=8060  [CInterfaceLayer_Room/s43]
+    u32 bytes[15]
+    ? result = (_DWORD *)this;
+    ? return result;
+0080F530  ops=8056  [CInterfaceLayer_Room/s43]
+    u32
+0080F5C0  ops=8496  [CInterfaceLayer_Room/s43]
+    u32
+    ? return result;
+0080F640  ops=3052  [CInterfaceLayer_Room/s43]
+
+00811D00  ops=8751  [CInterfaceLayer_Room/s43]
+    u8
+008125D0  ops=1  [CInterfaceLayer_Room/s40]
+
+    ? result = sub_C6E600(6031, (char *)&v3 - (char *)&v2, &v2);
+00812930  ops=4010  [CInterfaceLayer_Room/s43]
+    u32 bytes[33] bytes[17] u32 u32 u32 u32 u32 u8 u32 u32 u32 u16 u16 {u32 u16 u32}x~ u32 pad[4] u32 u32 u32 u32
+008132F0  ops=8024  [CInterfaceLayer_Room/s43]
+    u32 u32 bytes[33] bytes[17] u32 {u16 u16}x5 pad[4] u32 u16 u8 u32 u32 u32
+00813C60  ops=6017  [CInterfaceLayer_Room/s43]
+    u32 u32 bytes[15] u32 u32 u16 u16 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 {u32}xv239 u32 u32 u32 u32 bytes[17] {u32}x6 u32 u32 u32 u32 u32 u32 bytes[15] u32 u32 u16 u16 u32 u32 bytes[15]
+008168C0  ops=6835  [CInterfaceLayer_Room/s43]
+    u32 {bytes[15] u32 {u32 {u32 u32 f32}xv11}xv10}xv17
+00816B00  ops=6030  [CInterfaceLayer_Room/s43]
+    u32 {bytes[15] u8 u8 u32 u32 u32 u32 u32 {u32}x14 u32 u32 u32 u32 u32}xv43 u32 {u32 u32}xv53 u32
+00817470  ops=7018  [CInterfaceLayer_Room/s43]
+    u32 u32
+00817690  ops=6076  [CInterfaceLayer_Room/s43]
+
+00817990  ops=7025  [CInterfaceLayer_Room/s43]
+    u32 u32
+    ? result = (int)(a2 + 2);
+00818590  ops=6025,8070  [CInterfaceLayer_Room/s43]
+    u32
+00819600  ops=6047  [CInterfaceLayer_Room/s43]
+    u32
+00819BF0  ops=6033  [CInterfaceLayer_Room/s43]
+    u32 u32 pad[4] u32 u32 u32
+00819DD0  ops=5002  [CInterfaceLayer_Room/s43]
+    u32 u8 u32 bytes[15] u32 str
+0081AA60  ops=6186  [CInterfaceLayer_Room/s43]
+    u16 u16
+    ? result = (int)(a2 + 2);
+0081AC50  ops=7420  [CInterfaceLayer_Room/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+0081AD10  ops=7422  [CInterfaceLayer_Room/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+0081ADD0  ops=6142  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+0081AE40  ops=4002,8008  [CInterfaceLayer_Room/s43]
+    u32
+0081B900  ops=6039  [CInterfaceLayer_Room/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+0081BAC0  ops=6041  [CInterfaceLayer_Room/s43]
+    u32
+    ? result = (int)(a2 + 1);
+0081E9D0  ops=7094  [CInterfaceLayer_Room/s43]
+    u16 u16
+    ? result = (int)(a2 + 2);
+0081EAC0  ops=7092  [CInterfaceLayer_Room/s43]
+    u16 u16
+    ? result = (int)(a2 + 2);
+0081ECC0  ops=8028  [CInterfaceLayer_Room/s43]
+    u32 u32 bytes[33] u32 u32 u32 u32 bytes[33] u32 bytes[33] u32 u32 u32
+00821FC0  ops=6172  [CInterfaceLayer_Room/s43]
+    bytes[15] u8 u8
+00822160  ops=6340  [CInterfaceLayer_Room/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+00822640  ops=6331  [CInterfaceLayer_Room/s43]
+    u8 bytes[15] u8 u8
+    ? result = (int)(a2 + 16);
+00822D80  ops=6336  [CInterfaceLayer_Room/s43]
+    bytes[15]
+00822FB0  ops=6306  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00823010  ops=6728  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+00823070  ops=6730  [CInterfaceLayer_Room/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+00823470  ops=6311  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008234D0  ops=6314  [CInterfaceLayer_Room/s43]
+    u8 bytes[15] bytes[21] u32
+00823710  ops=6712  [CInterfaceLayer_Room/s43]
+    u8 bytes[15] bytes[21] u32
+00823930  ops=6308  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00823990  ops=6317  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+008239F0  ops=4014  [CInterfaceLayer_Room/s43]
+    u32 u32 bytes[15]
+    ? return result;
+00823B40  ops=6341  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+00823BA0  ops=6087  [CInterfaceLayer_Room/s43]
+    u32
+00823C00  ops=6090  [CInterfaceLayer_Room/s43]
+    u32
+008306A0  ops=4006  [CInterfaceLayer_Room/s43]
+    bytes[15] bytes[15]
+00834150  ops=8004  [CInterfaceLayer_Room/s43]
+    u32 u32 u32 u32 u32 u32 bytes[33] u32 u32 u32 u32 u32 u32 u32
+00834A90  ops=8014  [CInterfaceLayer_Room/s43]
+    u32 u32
+00834B00  ops=8601  [CInterfaceLayer_Room/s43]
+    u32 u32 u32 u32 u32
+00834E10  ops=8408  [CInterfaceLayer_Room/s43]
+
+00834F10  ops=8610  [CInterfaceLayer_Room/s43]
+
+008350E0  ops=8010  [CInterfaceLayer_Room/s43]
+    u32 u32
+00835400  ops=8017  [CInterfaceLayer_Room/s43]
+
+00835420  ops=7301  [CInterfaceLayer_Room/s43]
+    bytes[33] u32 u32 u32 bytes[33] u32 u32 u32 u8 u8 u32 u32 u32 u32
+00835F40  ops=7304  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 3, a2, a3)
+00836260  ops=0,2  [CInterfaceLayer_Room/s40]
+
+    ? if ( a2 != nullptr )
+    ? if ( a2 == (_DWORD *)1 )
+    ? else if ( a2 == (_DWORD *)2 )
+    ? else if ( a2 == (_DWORD *)3 )
+00836890  ops=8012  [CInterfaceLayer_Room/s43]
+    u32 bytes[33]
+00836BF0  ops=21,22,23,32  [CInterfaceLayer_Room/s40]
+
+    ? result = sub_C6E600(a1, (char *)&v4 - (char *)&v3, &v3);
+00836CC0  ops=6054  [CInterfaceLayer_Room/s43]
+    bytes[17]
+00836ED0  ops=6  [CInterfaceLayer_Room/s40]
+    str
+00839D00  ops=6348  [CInterfaceLayer_Room/s43]
+    bytes[15]
+00839F30  ops=6344  [CInterfaceLayer_Room/s43]
+    bytes[15] u8 u8 u8
+0083A470  ops=6350  [CInterfaceLayer_Room/s43]
+    bytes[15]
+0083A6A0  ops=6346  [CInterfaceLayer_Room/s43]
+    bytes[15] u8 u8
+0083ABD0  ops=12  [CInterfaceLayer_Room/s40]
+    u32 u8 bytes[15]
+0083B070  ops=13  [CInterfaceLayer_Room/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+0083B330  ops=14  [CInterfaceLayer_Room/s40]
+    u32 bytes[15]
+0083B570  ops=15  [CInterfaceLayer_Room/s40]
+    u8 u32 u32 bytes[15]
+0083B980  ops=6174  [CInterfaceLayer_Room/s43]
+    u32 u32 bytes[33]
+0083BB30  ops=6176  [CInterfaceLayer_Room/s43]
+    bytes[33]
+0083BC90  ops=6146  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0083BDF0  ops=6132  [CInterfaceLayer_Room/s43]
+    bytes[15]
+0083BEF0  ops=10022  [CInterfaceLayer_Room/s43]
+    u32 u32
+0083C210  ops=6144  [CInterfaceLayer_Room/s43]
+    u32 bytes[41] u32 {u32 u32}xv87~2 bytes[41] bytes[41] u32 {u32 u32}xv87~2#2 bytes[41] u32 {u32 u32}xv91~2
+0083CF10  ops=8050  [CInterfaceLayer_Room/s43]
+    u32
+0083CFA0  ops=8072  [CInterfaceLayer_Room/s43]
+    u128 u16
+0083D060  ops=32100  [CInterfaceLayer_Room/s43]
+    u32 u32 u32
+0083D320  ops=32102  [CInterfaceLayer_Room/s43]
+    u32 u128 u16
+0083D520  ops=32106  [CInterfaceLayer_Room/s43]
+    u32 u32 {bytes[15] u128 u16 u128 u16}xv34
+0083DB10  ops=32108  [CInterfaceLayer_Room/s43]
+    u32 u32
+0083DC70  ops=32110  [CInterfaceLayer_Room/s43]
+    u32 u32 bytes[15] {bytes[15] u32}x10
+0083E120  ops=32112  [CInterfaceLayer_Room/s43]
+    u32 u32 u16 u128 u16 u32 u32 u32 u32
+0083E6C0  ops=32114  [CInterfaceLayer_Room/s43]
+    u32 u128 u16
+0083E8D0  ops=8073  [CInterfaceLayer_Room/s43]
+    u32
+0083E990  ops=8075  [CInterfaceLayer_Room/s43]
+    u32
+0083EDE0  ops=8077  [CInterfaceLayer_Room/s43]
+    u32
+0083F090  ops=8079  [CInterfaceLayer_Room/s43]
+    u32
+0083F3A0  ops=7097  [CInterfaceLayer_Room/s43]
+    u32
+    ? return a2 + 1;
+0083F3E0  ops=3461  [CInterfaceLayer_Room/s43]
+    pad[1] u32
+00840E80  ops=6803  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+00840EF0  ops=6807  [CInterfaceLayer_Room/s43]
+
+    ? return (*(int (__thiscall **)(_DWORD *, int, int, _DWORD))(*v6 + 160))(v6, 1, a2, a3);
+00840F60  ops=3514  [CInterfaceLayer_Room/s43]
+
+00841350  ops=1501  [CInterfaceLayer_Room/s43]
+    u32 u32
+00842490  ops=6199  [CInterfaceLayer_Room/s43]
+    u32 {bytes[15] u8}xv11
+00843240  ops=6896  [CInterfaceLayer_Room/s43]
+    {{u32 u32 u32}x3 u16 {u8 u32 u32 u32}xv39}x~
+    ? if ( a2 != nullptr )
+008438B0  ops=4  [CInterfaceLayer_Lobby/s40]
+    u32 u32 u32 u32
+00843900  ops=7101  [CInterfaceLayer_Room/s43]
+
+00843AA0  ops=7100  [CInterfaceLayer_Room/s43]
+    u16 u16
+    ? result = (int)(a2 + 2);
+0084C650  ops=502  [CInterfaceLayer_RoomJoin/s40] via sub_C415F0
+
+    ? if ( Value < 0 || *(this + 53) <= Value )
+    ? itoa(Value, Buffer, 10);
+0084C750  ops=507  [CInterfaceLayer_RoomJoin/s40]
+
+    ? if ( *(this + 56) != a2 )
+    ? *(this + 56) = a2;
+0084C8B0  ops=509  [CInterfaceLayer_RoomJoin/s40]
+
+    ? if ( *(this + 56) != a2 )
+    ? *(this + 56) = a2;
+0084C930  ops=508  [CInterfaceLayer_RoomJoin/s40]
+
+    ? if ( *(_DWORD *)(this + 228) != a2 )
+    ? *(_DWORD *)(this + 228) = a2;
+0084C980  ops=510  [CInterfaceLayer_RoomJoin/s40]
+
+    ? if ( *(_DWORD *)(this + 228) != a2 )
+    ? *(_DWORD *)(this + 228) = a2;
+0084CE80  ops=1  [CInterfaceLayer_RoomJoin/s40]
+
+008507F0  ops=2  [CInterfaceLayer_SkillPopup/s40] via sub_851320
+    u32 u32
+    ? if ( a2 != nullptr )
+    ? return a2;
+    ? return result;
+00857470  ops=6813  [CInterfaceLayer_SkillShop/s43]
+    u32 pad[4]
+    ? return result;
+00857580  ops=6104  [CInterfaceLayer_SkillShop/s43]
+    u32
+    ? return result;
+008576F0  ops=6106  [CInterfaceLayer_SkillShop/s43]
+    u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv43 u32 {u32 u32 u32 u32 {u32 u32}xv28}xv27 u32}xv40
+00858540  ops=6108  [CInterfaceLayer_SkillShop/s43]
+    u32 u32 u32 u32 u32 u32
+00858CE0  ops=6077  [CInterfaceLayer_SkillShop/s43]
+    u32 u32 u32
+00858FF0  ops=6220  [CInterfaceLayer_SkillShop/s43]
+    u32
+00859050  ops=6110  [CInterfaceLayer_SkillShop/s43]
+
+00859070  ops=6011  [CInterfaceLayer_SkillShop/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32 u8}xv22
+    ? result = (int)(a2 + 1);
+008595E0  ops=6062  [CInterfaceLayer_SkillShop/s43]
+    u32
+00859B60  ops=6102  [CInterfaceLayer_SkillShop/s43]
+    u32
+00859D80  ops=6412  [CInterfaceLayer_SkillShop/s43]
+    u32
+    ? return result;
+00859F00  ops=6736  [CInterfaceLayer_SkillShop/s43]
+    u8
+0085A080  ops=6152  [CInterfaceLayer_SkillShop/s43]
+    u32 u32 u32
+0085A200  ops=7420  [CInterfaceLayer_SkillShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+0085A2C0  ops=7422  [CInterfaceLayer_SkillShop/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+0085A380  ops=6172  [CInterfaceLayer_SkillShop/s43]
+    bytes[15] u8 u8
+0085A730  ops=2  [CInterfaceLayer_SkillShop/s40]
+
+    ? v4[0] = Src;
+0085EAF0  ops=1  [CInterfaceLayer_SkillShop/s40]
+
+    ? *(_DWORD *)(this + 632) = a2;
+0085F320  ops=6039  [CInterfaceLayer_SkillShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+0085F4E0  ops=6306  [CInterfaceLayer_SkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0085F540  ops=6728  [CInterfaceLayer_SkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+0085F5A0  ops=6730  [CInterfaceLayer_SkillShop/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+0085F9A0  ops=6311  [CInterfaceLayer_SkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+0085FA00  ops=6314  [CInterfaceLayer_SkillShop/s43]
+    u8 bytes[15] bytes[21] u32
+0085FC40  ops=6712  [CInterfaceLayer_SkillShop/s43]
+    u8 bytes[15] bytes[21] u32
+0085FE60  ops=6308  [CInterfaceLayer_SkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+0085FEC0  ops=6317  [CInterfaceLayer_SkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+0085FF20  ops=5002  [CInterfaceLayer_SkillShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+008602D0  ops=6331  [CInterfaceLayer_SkillShop/s43]
+    u8 bytes[15]
+    ? return result;
+00860470  ops=6340  [CInterfaceLayer_SkillShop/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+00860930  ops=6341  [CInterfaceLayer_SkillShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+00860990  ops=3,6  [CInterfaceLayer_SkillShop/s40]
+    str
+00860B40  ops=13  [CInterfaceLayer_SkillShop/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+00860F00  ops=1501  [CInterfaceLayer_SkillShop/s43]
+    u32 u32
+00861010  ops=6767  [CInterfaceLayer_SkillShop/s43]
+    u32
+008611F0  ops=6881  [CInterfaceLayer_SkillShop/s43]
+    u32 {u32 u8 u8 u8 u8 u32 u32 u8 u32 u32 u32 u32 u16 u32}xv6
+    ? if ( a2 != nullptr )
+00862A00  ops=6883  [CInterfaceLayer_SkillShop/s43]
+    u32 u8 {u16 u32}xv36
+    ? if ( a2 != nullptr )
+00862FC0  ops=18  [CInterfaceLayer_SkillShop/s40]
+
+    ? v3[0] = Src;
+008630B0  ops=6885  [CInterfaceLayer_SkillShop/s43]
+    u16 u32 u8 u8 u16
+    ? if ( a2 != nullptr )
+00865950  ops=7  [CInterfaceLayer_SpecialTeamList/s40]
+    bytes[v8 + 1]
+    ? v8 = strlen(Str);
+00865BA0  ops=6704  [CInterfaceLayer_SpecialTeamList/s43]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32
+00866370  ops=6702  [CInterfaceLayer_SpecialTeamList/s43]
+    u8 {u32 bytes[20] bytes[15] u32 bytes[17] u8 u8 u8}xv10 u8 bytes[v9]
+008680E0  ops=6080  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v8 + 160))(v8, 0, a2, a3);
+008681A0  ops=6706  [CInterfaceLayer_SpecialTeamList/s43]
+    u16 u32 bytes[20] bytes[15] u8 u8
+00868600  ops=6742  [CInterfaceLayer_SpecialTeamList/s43]
+    u32
+00868730  ops=6306  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00868790  ops=6728  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 6, a2, a3)
+008687F0  ops=6730  [CInterfaceLayer_SpecialTeamList/s43]
+    u16 u8 u32 bytes[20] bytes[15] u8 u8
+00868BF0  ops=6  [CInterfaceLayer_SpecialTeamList/s40]
+    bytes[20]
+    ? v19 = strlen(Str);
+00869760  ops=6311  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008697C0  ops=6314  [CInterfaceLayer_SpecialTeamList/s43]
+    u8 bytes[15] bytes[21] u32
+00869A00  ops=6712  [CInterfaceLayer_SpecialTeamList/s43]
+    u8 bytes[15] bytes[21] u32
+00869C20  ops=6308  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00869C80  ops=6317  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+00869CE0  ops=5002  [CInterfaceLayer_SpecialTeamList/s43]
+    u32 u8 u32 bytes[15] u32 str
+0086A0A0  ops=6331  [CInterfaceLayer_SpecialTeamList/s43]
+    u8 bytes[15]
+    ? return result;
+0086A240  ops=6340  [CInterfaceLayer_SpecialTeamList/s43]
+    bytes[15] u8 u8 u8 u8 u8
+0086A6B0  ops=6341  [CInterfaceLayer_SpecialTeamList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+0086A710  ops=6152  [CInterfaceLayer_SpecialTeamList/s43]
+    u32 u32 u32
+0086A860  ops=6172  [CInterfaceLayer_SpecialTeamList/s43]
+    bytes[15] u8 u8
+0086A990  ops=13  [CInterfaceLayer_SpecialTeamList/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+0086B900  ops=10006  [CInterfaceLayer_UserInfo/s40]
+    u32
+0086BB00  ops=10005  [CInterfaceLayer_UserInfo/s40]
+    pad[4] bytes[15] u32 u32 u32
+    ? result = (signed int)memcpy(&v11, (const void *)a2, sizeof(v11));
+0086BD50  ops=10004  [CInterfaceLayer_UserInfo/s40]
+    u32
+00871030  ops=2  [CInterfaceLayer_UserInfo/s40]
+    u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13
+00871400  ops=1  [CInterfaceLayer_UserInfo/s40]
+    u32 {u32 u32}xv10
+008715E0  ops=3  [CInterfaceLayer_UserInfo/s40]
+    u16
+    ? return a2 + 1;
+00873220  ops=5,6  [CInterfaceLayer_UserInfo/s40] via sub_8757D0
+
+    ? if ( a2 > 0 )
+    ? if ( a2 < 3 )
+    ? v213[110] = (_DWORD *)a2;
+    ? v213[110] = (_DWORD *)a2;
+0087BF30  ops=10002  [CInterfaceLayer_UserInfo/s40]
+    u32 {u32 u32 u32 u32 u32}xv12
+00880610  ops=10003  [CInterfaceLayer_UserInfo/s40]
+    u32 bytes[15] u32 {u32 u16 u16 u16 u16 u16}xv13 u32
+0088E230  ops=3  [CInterfaceLayer_UserList/s40]
+
+0088E3A0  ops=2  [CInterfaceLayer_UserList/s40]
+
+0088E7F0  ops=1  [CInterfaceLayer_UserList/s40]
+
+0088EA40  ops=5  [CInterfaceLayer_UserList/s40]
+
+008992B0  ops=8509  [CInterfaceLayer_CreateChar_PCBang/s43]
+    u16
+008995E0  ops=8507  [CInterfaceLayer_CreateChar_PCBang/s43]
+    u32 u32 u32
+008996E0  ops=8503  [CInterfaceLayer_CreateChar_PCBang/s43]
+    u32 u32 u32 u32 u32 {u32}xv18 u32 {u32 u32 u32 {u32}xv17}xv16
+0089B520  ops=10023  [CInterfaceLayer_PopupJoinTournament/s40]
+    u32
+0089B5E0  ops=10022  [CInterfaceLayer_PopupJoinTournament/s40]
+
+    ? if ( Str1 != nullptr && strcmp(Str1, Str2) == 0 )
+0089D230  ops=0  [CInterfaceLayer_PopupCreateTournament/s40]
+
+    ? if ( (*(this + a2 + 51) & (1 << i)) != 0 )
+0089EBD0  ops=3016  [CInterfaceLayer_PopupInviteTournament/s43]
+
+    ? switch ( a2 )
+0089EDB0  ops=3017  [CInterfaceLayer_PopupInviteTournament/s43] via sub_89FE20
+
+    ? v5 = sub_89FF40(this, a2, *(_DWORD *)(a2 + 4), a3);
+0089EE10  ops=3018  [CInterfaceLayer_PopupInviteTournament/s43]
+
+008A0390  ops=10016  [CInterfaceLayer_PopupJoinTournament/s40] via sub_8A1B70
+
+    ? *(this + a2 + 68) = a3;
+    ? return a2;
+008A03E0  ops=10011  [CInterfaceLayer_PopupJoinTournament/s40]
+
+008A0F10  ops=10015  [CInterfaceLayer_PopupJoinTournament/s40]
+    bytes[15]
+008A9040  ops=8417  [CInterfaceLayer_Tournament/s43]
+
+008A9090  ops=8414  [CInterfaceLayer_Tournament/s43]
+    bytes[33]
+008A9260  ops=8418  [CInterfaceLayer_Tournament/s43]
+
+008A98D0  ops=8416  [CInterfaceLayer_Tournament/s43] via sub_89CF30
+    u32 u32
+008A9930  ops=5002  [CInterfaceLayer_Tournament/s43]
+    u32 u8 u32 bytes[15] u32 str
+008AA110  ops=8362  [CInterfaceLayer_Tournament/s43]
+    u32 u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 bytes[33]}xv18
+008AA7E0  ops=8363  [CInterfaceLayer_Tournament/s43]
+    u32 u32 pad[4] u32 {u32 u32 u32 u32 u32 u32 bytes[33]}xv16
+008AAB50  ops=8388  [CInterfaceLayer_Tournament/s43]
+
+008AAC70  ops=8370  [CInterfaceLayer_Tournament/s43]
+    u32 u32 u32 u32 u32 u32 u32 bytes[33] bytes[17]
+008AB0C0  ops=10020  [CInterfaceLayer_Tournament/s40]
+    bytes[17]
+008AB4C0  ops=8367  [CInterfaceLayer_Tournament/s43]
+    u32 u32 u32 u32 u32 {u32 u32 u32 bytes[33] u32 u32 u32 {u32 bytes[15]}xv17 u32}xv28
+008ABB80  ops=8385  [CInterfaceLayer_Tournament/s43]
+
+    ? return a1 + 4;
+008ABE40  ops=8390  [CInterfaceLayer_Tournament/s43]
+    bytes[33]
+008AC0C0  ops=8392  [CInterfaceLayer_Tournament/s43]
+    bytes[17]
+008AC2E0  ops=8397  [CInterfaceLayer_Tournament/s43]
+    u32 u32
+008AC440  ops=8375  [CInterfaceLayer_Tournament/s43]
+    u32 u32
+    ? result = (_DWORD **)(a2 + 2);
+008AC5F0  ops=8394  [CInterfaceLayer_Tournament/s43]
+    u32 bytes[15]
+008AC830  ops=8400  [CInterfaceLayer_Tournament/s43]
+    u32 u32
+008ACDF0  ops=8401  [CInterfaceLayer_Tournament/s43]
+    u32
+008AD2A0  ops=8398  [CInterfaceLayer_Tournament/s43]
+    u32 u32 bytes[33]
+008AD490  ops=8399  [CInterfaceLayer_Tournament/s43]
+    bytes[15]
+008AD7C0  ops=8395  [CInterfaceLayer_Tournament/s43]
+    u32
+008ADB50  ops=8066  [CInterfaceLayer_Tournament/s43]
+    u32 u32 u32 u128 u16 u32
+008AE250  ops=8410  [CInterfaceLayer_Tournament/s43]
+    bytes[33] u32 {u32 u32 bytes[15]}xv16
+008AE560  ops=8407  [CInterfaceLayer_Tournament/s43]
+    u32
+    ? return result;
+008B24D0  ops=13  [CInterfaceLayer_Tournament/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+008B2790  ops=12  [CInterfaceLayer_Tournament/s40]
+    u32 u8 bytes[15]
+008B2C10  ops=14  [CInterfaceLayer_Tournament/s40]
+    u32 bytes[15]
+008B2E50  ops=15  [CInterfaceLayer_Tournament/s40]
+    u8 u32 u32 bytes[15]
+008B30A0  ops=10022  [CInterfaceLayer_Tournament/s43]
+    u32 u32
+008B3380  ops=8421  [CInterfaceLayer_Tournament/s43]
+
+008B34F0  ops=16  [CInterfaceLayer_Tournament/s40]
+    u32 u32
+008B45C0  ops=8422  [CInterfaceLayer_Tournament/s43]
+    bytes[15] bytes[15] bytes[15]
+008B4850  ops=17  [CInterfaceLayer_Tournament/s40]
+
+    ? v5 = (int *)sub_89C2F0(v2, Src);
+008B4A70  ops=8426  [CInterfaceLayer_Tournament/s43]
+    u32 u32
+008B4CF0  ops=8424  [CInterfaceLayer_Tournament/s43]
+    u32 u32
+008B7E60  ops=8280  [CInterfaceLayer_TournamentMatchList/s43]
+
+008BBE40  ops=0  [CInterfaceLayer_TournamentMatchList/s40]
+
+    ? if ( a2 != nullptr )
+    ? if ( a2 == (_DWORD *)1 )
+    ? else if ( a2 == (_DWORD *)2 )
+    ? else if ( a2 == (_DWORD *)3 )
+008BC580  ops=6144  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 bytes[41] u32 {u32 u32}xv87~2 bytes[41] bytes[41] u32 {u32 u32}xv87~2#2 bytes[41] u32 {u32 u32}xv91~2
+008BD280  ops=5061  [CInterfaceLayer_TournamentMatchList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v8 + 160))(v8, 10, a2, a3
+008BD330  ops=8372  [CInterfaceLayer_TournamentMatchList/s43]
+    u32
+008BD570  ops=6146  [CInterfaceLayer_TournamentMatchList/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008BD5D0  ops=6142  [CInterfaceLayer_TournamentMatchList/s43]
+
+    ? return (*(int (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+008BD640  ops=8401  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 u32
+008BD8C0  ops=5002  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 u8 str u32 bytes[15] u32 str u32
+008BE470  ops=10022  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 u32
+008BF960  ops=8404  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 u32
+008BFD70  ops=8606  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 u32 u32
+008C04C0  ops=8614  [CInterfaceLayer_TournamentMatchList/s43]
+    u32
+008C0F50  ops=8066  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 u32 u32 u128 u16 u32
+008C1370  ops=8613  [CInterfaceLayer_TournamentMatchList/s43]
+    u32 pad[4] u32 u32
+    ? return result;
+008C1F90  ops=8605  [CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43;CInterfaceLayer_VSLobby/s43;disp_A879E]
+    u16 bytes[33] u16 {u16 bytes[15]}x~
+008C2090  ops=8602  [CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43;CInterfaceLayer_VSLobby/s43;disp_A879E]
+    u16 {u16 bytes[33] u16 count {u16 bytes[15]}xcount}xv8
+008C2230  ops=8603  [CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43;CInterfaceLayer_VSLobby/s43;disp_A879E]
+    u16 {u16 u16 u16 u16 u16 u16 u16 u32 u32}xv6
+008C2410  ops=8604  [CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43;CInterfaceLayer_VSLobby/s43;disp_A879E]
+    u16 {u16 u16}xv6
+008C24B0  ops=8615  [CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43;CInterfaceLayer_VSLobby/s43;disp_A879E]
+    u32 u32
+008C8A80  ops=8280  [CInterfaceLayer_TOTournamentWholeList/s43]
+
+008CC070  ops=0  [CInterfaceLayer_TOTournamentWholeList/s40]
+
+    ? if ( a2 != nullptr )
+    ? if ( a2 == (_DWORD *)1 )
+    ? else if ( a2 == (_DWORD *)2 )
+    ? else if ( a2 == (_DWORD *)3 )
+008CC6C0  ops=6144  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 bytes[41] u32 {u32 u32}xv87~2 bytes[41] bytes[41] u32 {u32 u32}xv87~2#2 bytes[41] u32 {u32 u32}xv91~2
+008CD3C0  ops=5061  [CInterfaceLayer_TOTournamentWholeList/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v8 + 160))(v8, 10, a2, a3
+008CD470  ops=8372  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32
+008CD680  ops=6146  [CInterfaceLayer_TOTournamentWholeList/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008CD6E0  ops=6142  [CInterfaceLayer_TOTournamentWholeList/s43]
+
+    ? return (*(int (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+008CD750  ops=8401  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 u32
+008CD9D0  ops=5002  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 u8 u32 bytes[15] u32 str
+008CE1C0  ops=10022  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 u32
+008CEE80  ops=8404  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 u32
+008CF350  ops=8606  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 u32 u32
+008CF820  ops=8614  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32
+008CFD80  ops=8066  [CInterfaceLayer_TOTournamentWholeList/s43]
+    u32 u32 u32 u128 u16 u32
+008D3F40  ops=1  [CInterfaceLayer_CoachCardPopup/s40]
+    u32
+    ? return a2 + 1;
+008D3F80  ops=2  [CInterfaceLayer_CoachCardPopup/s40]
+    u32 u8 u8 u8 u32
+    ? return a2 + 11;
+008D7670  ops=1  [CInterfaceLayer_CoachCardShop/s40]
+    u32 u8 u8 u8 u32 u8
+008D7980  ops=2  [CInterfaceLayer_CoachCardShop/s40]
+    u32 u8
+008D87D0  ops=5002  [CInterfaceLayer_CoachCardShop/s43]
+    u32 u8 u32 bytes[15] u32 str
+008D8B90  ops=6801  [CInterfaceLayer_CoachCardShop/s43]
+    u32 u32 u32
+008D8FA0  ops=6805  [CInterfaceLayer_CoachCardShop/s43]
+    u32 {u32 u8 u32 u8 u32 u32 u8 u32 u32 u32}xv23
+    ? sub_8D0F70(v5, (int *)Src, v25, v26);
+008D9320  ops=6807  [CInterfaceLayer_CoachCardShop/s43]
+    u32 {u32 u32 u32 {u32 u32}xv25}xv22
+    ? sub_8D1580(v8, (int *)Src, v28, v29);
+008DC980  ops=6062  [CInterfaceLayer_CoachCardShop/s43]
+    u32
+008DCF00  ops=6102  [CInterfaceLayer_CoachCardShop/s43]
+    u32
+008DD120  ops=6412  [CInterfaceLayer_CoachCardShop/s43]
+    u32
+    ? return result;
+008DD2A0  ops=6152  [CInterfaceLayer_CoachCardShop/s43]
+    u32 u32 u32
+008DD420  ops=6172  [CInterfaceLayer_CoachCardShop/s43]
+    bytes[15] u8 u8
+008DD700  ops=6077  [CInterfaceLayer_CoachCardShop/s43]
+    pad[4] u32 u32
+008DD7A0  ops=6220  [CInterfaceLayer_CoachCardShop/s43]
+    u32
+008DD800  ops=6831  [CInterfaceLayer_CoachCardShop/s43]
+    u32 u32
+008DDBE0  ops=6039  [CInterfaceLayer_CoachCardShop/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+008DDDA0  ops=6306  [CInterfaceLayer_CoachCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008DDE00  ops=6311  [CInterfaceLayer_CoachCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008DDE60  ops=6314  [CInterfaceLayer_CoachCardShop/s43]
+    u8 bytes[15] bytes[21] u32
+008DE0A0  ops=6308  [CInterfaceLayer_CoachCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+008DE100  ops=6317  [CInterfaceLayer_CoachCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+008DE160  ops=6331  [CInterfaceLayer_CoachCardShop/s43]
+    u8 bytes[15]
+    ? return result;
+008DE300  ops=6340  [CInterfaceLayer_CoachCardShop/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+008DE7C0  ops=6341  [CInterfaceLayer_CoachCardShop/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+008DF5E0  ops=13  [CInterfaceLayer_CoachCardShop/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+008DFA50  ops=1501  [CInterfaceLayer_CoachCardShop/s43]
+    u32 u32
+008DFB60  ops=6767  [CInterfaceLayer_CoachCardShop/s43]
+    u32
+008E4CD0  ops=3  [CInterfaceLayer_MyCoachCard/s40]
+    u8 u32
+008E4E80  ops=4  [CInterfaceLayer_MyCoachCard/s40]
+    u8
+    ? return result;
+008E4F50  ops=5  [CInterfaceLayer_MyCoachCard/s40]
+
+008E4F70  ops=6  [CInterfaceLayer_MyCoachCard/s40]
+    u32
+008E8B20  ops=5002  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u8 u32 bytes[15] u32 str
+008E8EE0  ops=7112  [CInterfaceLayer_MyCoachCard/s43] via sub_779C80
+    u32
+008E8F60  ops=6827  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+    ? result = (_BYTE)a2 + 12;
+008E9100  ops=6821  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+008E9410  ops=6803  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u8 u32 u32 {u32 u32 u32 u32 u32 u8}xv42
+008E9B80  ops=6807  [CInterfaceLayer_MyCoachCard/s43]
+    u32 {u32 u32 {u32 u32 u8}xv22}xv21.0
+008E9E90  ops=6811  [CInterfaceLayer_MyCoachCard/s43]
+    u32
+    ? result = (int)(a2 + 2);
+008E9F00  ops=6815  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+    ? return result;
+008EA390  ops=6819  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+    ? return result;
+008EA770  ops=6823  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+008EA9A0  ops=6825  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+008EAB80  ops=6817  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32
+008EADE0  ops=6809  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32 u32
+008EB180  ops=6831  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32
+008ED730  ops=6039  [CInterfaceLayer_MyCoachCard/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+008ED8F0  ops=6306  [CInterfaceLayer_MyCoachCard/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008ED9B0  ops=6311  [CInterfaceLayer_MyCoachCard/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+008EDA10  ops=6314  [CInterfaceLayer_MyCoachCard/s43]
+    u8 bytes[15] bytes[21] u32
+008EDC50  ops=6308  [CInterfaceLayer_MyCoachCard/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+008EDCB0  ops=6317  [CInterfaceLayer_MyCoachCard/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+008EDD10  ops=6331  [CInterfaceLayer_MyCoachCard/s43]
+    u8 bytes[15]
+    ? return result;
+008EDEB0  ops=6340  [CInterfaceLayer_MyCoachCard/s43]
+    bytes[15] u8 u8 u8 u8 u8 u32 u32
+008EE370  ops=6062  [CInterfaceLayer_MyCoachCard/s43]
+    u32
+008EE8F0  ops=6102  [CInterfaceLayer_MyCoachCard/s43]
+    u32
+008EEB10  ops=6341  [CInterfaceLayer_MyCoachCard/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+008EEB70  ops=6412  [CInterfaceLayer_MyCoachCard/s43]
+    u32
+    ? return result;
+008EECF0  ops=6172  [CInterfaceLayer_MyCoachCard/s43]
+    bytes[15] u8 u8
+008EEE20  ops=6152  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32 u32
+008EEFA0  ops=0  [CInterfaceLayer_MyCoachCard/s40]
+    str
+008EF1A0  ops=13  [CInterfaceLayer_MyCoachCard/s40]
+    u8 u32 u32 bytes[15]
+    ? result = (int)(a2 + 24);
+008EF510  ops=1501  [CInterfaceLayer_MyCoachCard/s43]
+    u32 u32
+008EF620  ops=6767  [CInterfaceLayer_MyCoachCard/s43]
+    u32
+008F1BF0  ops=0  [CInterfaceLayer_PopupCoachCardBag/s40]
+    u32 u32 u8 u32 u32 {u32 u32 u32 u32 u32 u8}xv25
+008F2030  ops=1  [CInterfaceLayer_PopupCoachCardBag/s40]
+    u32 {u32 u32 {u32 u32 u8}xv22}xv21.0
+008FB890  ops=1  [CInterfaceLayer_GroupBattle/s40]
+
+    ? v2[1] = a1;
+00901420  ops=1,3  [CInterfaceLayer_GroupBattleList/s40]
+
+    ? *(this + 70) = a2;
+00932D70  ops=6633  [disp_979E30]
+
+00934430  ops=10038  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+
+00936080  ops=10039  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+    u32
+00936140  ops=37  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+    u32
+009362E0  ops=38  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+    bytes[15]
+00936770  ops=41  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+
+00936830  ops=39  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+
+009369B0  ops=40  [CInterfaceLayer_GamePlayGround/s40;disp_933F60]
+    bytes[15]
+009378B0  ops=11  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u32 u32
+009423D0  ops=34  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+    u8
+00942450  ops=36  [CInterfaceLayer_GamePractice/s40;disp_937D00]
+
+    ? (*(void (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 9, a2, a3);
+00951220  ops=8803  [CInterfaceLayer_Room_AI/s43]
+
+00951350  ops=8252  [CInterfaceLayer_Room_AI/s43]
+    u8 count {u8 u8 u8 u32 u8}xcount
+00951530  ops=8202  [CInterfaceLayer_Room_AI/s43]
+    u8 u8 u32 f32
+009515D0  ops=8222  [CInterfaceLayer_Room_AI/s43]
+    u32 u32 u32 u32 u32
+00951AE0  ops=1,2,3,4,5,6,7  [CInterfaceLayer_Room_AI/s40] via sub_953790
+
+    ? v859 = (_DWORD *)((char *)a3 + 1) != nullptr ? (unsigned int)a3 : 0;
+    ? if ( a3 == (_DWORD *)-1 )
+    ? v257 = (unsigned int)a3;
+    ? v859 = (_DWORD *)((char *)a3 + 1) != nullptr ? (unsigned int)a3 : 0;
+0097EB90  ops=1101  [disp_979E30]
+    u32 u32 u32 bytes[v29] u32 u32 u32 u32 u32 {u32 bytes[v42]}xv35 u32 u32 u32 u32
+0097F360  ops=1103  [disp_979E30]
+    u32 {u32 u32 u32 bytes[v32] u32 f32 u32 u32 u32 {u32 bytes[v42]}xv37 u32 u32 u32 u32}xv44
+009817C0  ops=6622  [disp_979E30]
+    u32 u32
+00981850  ops=6621  [disp_979E30]
+    {u32 u32}x6
+00981F00  ops=6620  [disp_979E30]
+    u32
+00981F70  ops=6632  [disp_979E30]
+    u32
+00A1AFB0  ops=34,1035  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8
+00A1B370  ops=1001  [disp_979E30;disp_989D30]
+    u8 u8 u8 u16 u16 u16 u32 u32 u32
+00A1B640  ops=27,1028  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u8 u8 u8 u32 u32
+00A1B970  ops=12,1013  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u32 u32
+00A1BCA0  ops=40,1041  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u8 u8 u8 u32 u32
+00A1C150  ops=6,1007  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u32 u8 u8 u8 u8 u8 u8 u8 u8 u32 u32 u32 u32 u8 u8 u8 u8 u8
+00A1C4F0  ops=29,1030  [disp_979E30;disp_989D30;disp_A25300]
+    u32 u32 u32 u32 u32 u32 u32 u32
+00A1C7D0  ops=33,1034  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u8 u8 u8 u8 u32 u32 u32 u8
+00A1D010  ops=59  [disp_A25300]
+    u8 u8 u8 u32
+00A1D1A0  ops=37,1038  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u32 u32 u32
+00A1D3A0  ops=28,1029  [disp_979E30;disp_989D30;disp_A25300]
+    u32 u32 u32 u32 u32 u32
+00A1D820  ops=7,1008  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u8 u8 u8 u16 u16 u16 u16 u16 u16 u16 u16 u8 u8 u8 u8 u8 u8 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 u8
+00A1DD10  ops=41,1042  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u32 u32 u32
+00A1DE50  ops=44,1045  [disp_979E30;disp_A25300]
+    u8 u8
+00A1E0C0  ops=43,1044  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u32 u32 u32
+00A1E4E0  ops=10,1011  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u16 u16 u16 u8 u8 u8 u8 u32 u32 u32 u32 u32
+00A1EA60  ops=16,1017  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u16 u16 u16 u16 u16 u16 u8 u8 u8 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 u8
+00A1F000  ops=15,1016  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u16 u32 u8 u8 u8 u8 u8 u8 u32 u32 u32 u32 u8 u8
+00A1F390  ops=241,1242  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u32 u8 u8 u8 u8 u8 u32 u32 u32 u8 u8
+00A1FA00  ops=17,1018  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u16 u16 u16 u16 u16 u16 u16 u8 u8 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 u32
+00A1FEE0  ops=18,1019  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u8 u8 u8 u8 u8 u32 u32 u8 u8
+00A20270  ops=11,1012  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u8 u32 u32 u8
+00A20610  ops=19,1020  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u8 u8 u8 u8 u32 u32 u32 u8
+00A20AF0  ops=20,1021  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u16 u16 u16 u32 u32 u32 u32 u32
+00A20EE0  ops=21,1022  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u16 u8 u8 u8 u8 u32 u32 u32
+00A21270  ops=22,1023  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u8 u8 u8 u32 u32 u32
+00A215E0  ops=23,1024  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u8 u8 u8 u32 u32 u32
+00A21950  ops=39,1040  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u8 u8 u8 u32 u32 u32
+00A21CB0  ops=24,1025  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u32 u32
+00A21FA0  ops=42,1043  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u32 u32
+00A22300  ops=25,1026  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u8 u8 u8 u32 u32 u32
+00A22560  ops=38,1039  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u32 u32 u32
+00A22860  ops=26,1027  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u16 u16 u8 u8 u8 u32 u32 u32 u32
+00A23BE0  ops=30,1031  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u8 u8 u32 u32 u8 u8 u8 u32 u32 u8 u8 u32 u32
+00A23EA0  ops=31,1032  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8
+00A240E0  ops=32,1033  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u16 u16 u16 u8 u32 u32 u32
+00A245B0  ops=2,1003  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u8 u16 u16 u16 u16 u16 u16 u16 u16 u8 u8 u8 u8 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 u8
+00A24A60  ops=3,1004  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u8 u8 u8 u32 u32
+00A24DB0  ops=8,1009  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u8 u8 u16 u16 u8 u8 u8 u8 u8 u32 u32
+00A25100  ops=14,1015  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8 u16 u16 u8 u8 u8 u32 u32
+00A25200  ops=0,6501  [disp_979E30;disp_989D30;disp_A25300]
+    u32 u32 u32 u32 u32 u8 u8
+00A25270  ops=6500  [disp_979E30;disp_989D30;disp_A25300]
+    u32 u32 u32 u32 u32 u32 u32 u32 u32
+00A27E80  ops=20005  [disp_A25300]
+    u32 u32
+00A27F70  ops=20006  [disp_A25300]
+    u32 u32 u32
+00A29E20  ops=160  [disp_A25300]
+
+00A30320  ops=1101  [disp_989D30]
+    u32 u32 u32 bytes[v31] u32 u32 u32 u32 u32 {u32 bytes[v44]}xv37 u32 u32 u32 u32
+00A30B50  ops=1102  [disp_979E30;disp_989D30]
+    f32
+00A30BF0  ops=1103  [disp_989D30]
+    u32 {u32 u32 u32 bytes[v32] u32 f32 u32 u32 u32 {u32 bytes[v42]}xv37 u32 u32 u32 u32}xv44
+00A31A50  ops=206,6707  [disp_989D30;disp_A25300]
+    u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32}x~
+00A31C90  ops=118  [disp_A25300]
+    u32
+00A360C0  ops=109  [disp_A25300]
+    u32
+00A364C0  ops=128  [disp_A25300]
+
+00A36E80  ops=117  [disp_A25300]
+
+00A36F70  ops=129  [disp_A25300]
+
+00A371B0  ops=107,6608  [disp_979E30;disp_989D30;disp_A25300]
+
+00A37200  ops=139  [disp_A25300]
+
+00A37510  ops=108,6609  [disp_979E30;disp_989D30;disp_A25300]
+
+00A38620  ops=5011  [disp_A25300]
+
+00A38700  ops=5013  [disp_A25300]
+
+00A38F80  ops=45,1046  [disp_979E30;disp_A25300]
+    u8 u8
+00A39030  ops=230,1231  [disp_979E30;disp_989D30;disp_A25300]
+    u8
+00A391E0  ops=1305  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8
+00A394C0  ops=240,1241  [disp_979E30;disp_989D30;disp_A25300]
+    u8 u8 u8
+00A3A220  ops=207  [disp_A25300]
+    u32 u32 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 f32 f32 u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32}xv50 u32 u32
+00A41090  ops=46  [disp_A25300]
+    u8 u8
+00A860C0  ops=0  [CInterfaceLayer_VSLobby/s40]
+
+    ? sprintf(byte_11B13F0, Format);
+00A865F0  ops=4006  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    bytes[15] bytes[15]
+00A86780  ops=8496  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+    ? return result;
+00A88A00  ops=10022  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00A88C70  ops=6763  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    bytes[15] u32
+00A88DA0  ops=6026  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00A88E30  ops=6055  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00A89DE0  ops=5061  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v8 + 160))(v8, 10, a2, a3
+00A89E90  ops=6174  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 bytes[33]
+00A8A010  ops=6132  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    bytes[15]
+00A8A110  ops=8017  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00A8A130  ops=8014  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00A8A1C0  ops=9211  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00A8A5C0  ops=8701  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return a1 + 2;
+00A8A5F0  ops=8703  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u16
+    ? result = (int)(a2 + 1);
+00A8A680  ops=8280  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00A8AB50  ops=7097  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+    ? return a2 + 1;
+00A8AB90  ops=7094  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u16 u16
+    ? result = (int)(a2 + 2);
+00A8ACE0  ops=7092  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u16 u16
+00A8ADF0  ops=9199  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 bytes[201] u32 u32
+00A8B1B0  ops=8002  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32 u32 u32 u32 bytes[33] bytes[17] u32 {u16 u16}x5 u32 u32 u16 u8 u32 u32
+00A8BD00  ops=6835  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 {bytes[15] u32 {u32 {u32 u32 f32}xv9}xv8}xv15
+00A8BEE0  ops=6030  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 {bytes[15] u8 u8 u32 u32 u32 u32 u32 {u32}x14 u32 u32 u32 u32 u32}xv46 u32 {u32 u32}xv56 u32
+00A8CEE0  ops=3012  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 bytes[33] u32 u16 {u16 u16}x5 u32 bytes[15] u32
+00A8D340  ops=4014  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 bytes[15]
+    ? return result;
+00A8E250  ops=6142  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return (*(int (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+00A8E2C0  ops=7112  [CInterfaceLayer_VSLobby/s43;disp_A879E0] via sub_779C80
+    u32
+00A8E340  ops=5002  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u8 str bytes[15] u32 str u32
+00A92AC0  ops=6144  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 bytes[41] u32 {u32 u32}xv87~2 bytes[41] bytes[41] u32 {u32 u32}xv87~2#2 bytes[41] u32 {u32 u32}xv91~2
+00A937C0  ops=6  [CInterfaceLayer_VSLobby/s40]
+    pad[4] u16 u32 u32 bytes[15] u32
+    ? result = (int)memcpy(&v7, (const void *)a2, sizeof(v7));
+00A943A0  ops=15  [CInterfaceLayer_VSLobby/s40]
+    u8 u32 u32 bytes[15]
+00A945F0  ops=13  [CInterfaceLayer_VSLobby/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+00A948B0  ops=14  [CInterfaceLayer_VSLobby/s40]
+    u32 bytes[15]
+00A94AF0  ops=12  [CInterfaceLayer_VSLobby/s40]
+    u32 u8 bytes[15]
+00A99290  ops=36  [CInterfaceLayer_VSLobby/s40]
+
+00A996D0  ops=9195  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 {u32 bytes[41] u32 u32 u32 u32 u16 u8 u8 u8 u32 u32 u32}xv13
+00A99B50  ops=8613  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32 u32 u32
+00A9A390  ops=8006  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u8
+00AA1550  ops=1004  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32 u32
+00AA1BB0  ops=6017  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 bytes[15] u32 u32 u16 u16 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 {u32}xv134 u32 u32 u32 u32 bytes[17] {u32}x6 u32 u32 u32 u32 u32 u32 bytes[15] u32 u32 u16 u16 u32 u32 u32 u32 bytes[15]
+00AA3830  ops=6122  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00AA5670  ops=32100  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32
+00AA5970  ops=32102  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u128 u16
+00AA5B70  ops=32106  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 {bytes[15] u128 u16 u128 u16}xv34
+00AA5F20  ops=32108  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00AA6080  ops=32110  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 bytes[15] {bytes[15] u32}x10
+00AA61B0  ops=32112  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u16 u128 u16 u32 u32 u32 u32
+00AA6690  ops=32114  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u128 u16
+00AA68A0  ops=6047  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+00AA7200  ops=6146  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00AA7260  ops=7025  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+    ? result = (int)(a2 + 2);
+00AA7860  ops=7108  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32 bytes[33] bytes[17] u16 u16 u16 u16 u16 u16 u32 u32
+00AA7EF0  ops=8020  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+    ? return result;
+00AA8140  ops=8024  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 pad[4] bytes[33] bytes[17] u32 {u16 u16}x5 pad[4] u32 u16 u8 pad[4] u32 u32
+00AA87D0  ops=8008  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+00AA8A60  ops=8028  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 bytes[33] u32 u32 u32 u32 bytes[33] u32 bytes[33] u32 u32 u32
+    ? result = (_DWORD **)(a2 + 1);
+00AA9B10  ops=8010  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00AA9C30  ops=8012  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 bytes[33]
+00AA9D70  ops=6041  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+00AA9DD0  ops=7301  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    bytes[33] u32 u32 u32 bytes[33] u32 u32 u32 u8 u8 u32 u32 u32 u32
+00AAA230  ops=4010  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 bytes[33] bytes[17] u32 u32 u32 u32 u32 u8 u32 u32 u32 u16 u16 {u32 u16 u32}x~ u32 u32 u32 u32 u32 u32
+00AAAEA0  ops=6076  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00AAB1D0  ops=7304  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v7 + 160))(v7, 3, a2, a3)
+00AAB840  ops=6025  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+00AAC620  ops=6033  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 pad[4] u32 u32 u32
+00AAC7D0  ops=24  [CInterfaceLayer_VSLobby/s40]
+    u8 {u16 u32 u32}xv10 u8 {u32}xv13
+00AACE60  ops=4  [CInterfaceLayer_VSLobby/s40]
+    bytes[33]
+00AAD110  ops=6054  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    bytes[17]
+00AAD360  ops=8711  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u8
+00AAD550  ops=9201  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00AAD6A0  ops=10030  [CInterfaceLayer_VSLobby/s40]
+
+00AAD920  ops=5,35  [CInterfaceLayer_VSLobby/s40]
+
+    ? if ( a3 != -1 || a2 == -1 )
+    ? v16[1] = a2;
+    ? v21[1] = a2;
+00AAE300  ops=2  [CInterfaceLayer_VSLobby/s40]
+
+    ? result = sub_C6E600(6031, (char *)&v3 - (char *)&v2, &v2);
+00AAEB60  ops=8606  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32
+00AAF050  ops=8601  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32 u32
+00AAF4D0  ops=8610  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00AAF5D0  ops=8614  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+    ? return result;
+00AAF810  ops=6186  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u16 u16
+    ? result = (int)(a2 + 2);
+00AAFA00  ops=7201  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32 u32 u32 u32 u32
+00AB21A0  ops=37  [CInterfaceLayer_VSLobby/s40]
+
+00AB22B0  ops=9363  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00AB23E0  ops=9365  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32
+    ? return result;
+00AB2AC0  ops=7018  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00AB33B0  ops=6803  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return (*(int (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*v6 + 160))(v6, 0, a2, a3);
+00AB3420  ops=6807  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? return (*(int (__thiscall **)(_DWORD *, int, int, _DWORD))(*v6 + 160))(v6, 1, a2, a3);
+00AB3850  ops=3506  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, int, _DWORD))(*result + 160))(result, 0, a2, a3)
+00AB3AC0  ops=5317  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32 u32 u32
+00AB3C70  ops=3514  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+
+00AB3FB0  ops=1501  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u32 u32
+00AB45E0  ops=6896  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    {{u32 u32 u32}x3 u16 {u8 u32 u32 u32}xv39}x~
+    ? if ( a2 != nullptr )
+00AB4AA0  ops=45  [CInterfaceLayer_VSLobby/s40]
+
+00AB4D50  ops=7100  [CInterfaceLayer_VSLobby/s43;disp_A879E0]
+    u16 u16
+00AE81E0  ops=40000  [CInterfaceLayer_Lobby/s43]
+
+    ? v98 = sub_C3B7F0(a3, "text_lobby_userinfo_level");
+    ? v101 = sub_C3B7F0(a3, "textscroll_chat");
+    ? v92 = sub_C3B7F0(a3, "text_lobby_userinfo_trophy");
+    ? v95 = sub_C3B7F0(a3, "textscroll_chat");
+00AF27B0  ops=1  [CInterfaceLayer_Item/s40]
+    u32 u32 u32 u32 u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 u32 u32 bytes[41] u32 u32 u32 u32 u32 u32 bytes[15] bytes[41] u16 bytes[v63 + 1] bytes[51] bytes[9] u32 u32 u32 bytes[41] u32 u32 u32
+00AF3DD0  ops=5  [CInterfaceLayer_Item/s40]
+    u8 u32 u32 u32 u32 u32 u32 u32
+    ? return result;
+00AF4050  ops=2  [CInterfaceLayer_Item/s40]
+    u8 u32
+    ? result = (int)(a1 + 5);
+00AF4190  ops=4  [CInterfaceLayer_Item/s40]
+    u32
+00AF5B50  ops=6068  [CInterfaceLayer_Item/s43]
+    u32 u32 u32 u32 {u32 {u32}x5 u32 u32 u32 u8 u32 u32 u32 u32 u8}xv29
+00AF6220  ops=6080  [CInterfaceLayer_Item/s43]
+    u32 u32
+    ? (*(void (__thiscall **)(int, _DWORD, int *, _DWORD))(*(_DWORD *)v10 + 160))(v10, 0, a2, a3
+    ? LOBYTE(v3) = (*(int (__thiscall **)(_DWORD *, _DWORD, int *, _DWORD))(*v9 + 160))(v9, 0, a
+00AF63A0  ops=6066  [CInterfaceLayer_Item/s43]
+    u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv6.20}xv9
+00AF6790  ops=6077  [CInterfaceLayer_Item/s43]
+    pad[4] u32 u32
+00AF68F0  ops=6011  [CInterfaceLayer_Item/s43]
+    u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 u32 u32 u32 u16 u16 u32 {u32}xv67
+    ? return result;
+00AF7170  ops=6070  [CInterfaceLayer_Item/s43]
+    u32 {u32 u32 u32 u32 u8 bytes[15]}x!=-1
+00AF8F80  ops=6064  [CInterfaceLayer_Item/s43]
+    u32
+    ? return result;
+00AF9150  ops=18  [CInterfaceLayer_Item/s40]
+
+    ? v3[0] = Src;
+00AFAB30  ops=6039  [CInterfaceLayer_Item/s43]
+    u8
+    ? (*(void (__thiscall **)(_DWORD *, _DWORD, _BYTE *, _DWORD))(*v16 + 160))(v16, 0, a2, a3);
+00AFACF0  ops=6306  [CInterfaceLayer_Item/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00AFAD50  ops=6311  [CInterfaceLayer_Item/s43]
+
+    ? return (*(int (__thiscall **)(int, _DWORD, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 0, a2,
+00AFADB0  ops=6314  [CInterfaceLayer_Item/s43]
+    u8 bytes[15] bytes[21] u32
+00AFAFF0  ops=6308  [CInterfaceLayer_Item/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 1, a2, a3)
+00AFB050  ops=6317  [CInterfaceLayer_Item/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 2, a2, a3)
+00AFB0B0  ops=5002  [CInterfaceLayer_Item/s43]
+    u32 u8 u32 bytes[15] u32 str
+00AFB3D0  ops=6331  [CInterfaceLayer_Item/s43]
+    u8 bytes[15]
+    ? return result;
+00AFB570  ops=6340  [CInterfaceLayer_Item/s43]
+    bytes[15] u8 u8 u8 u8 u32 u32
+00AFBA10  ops=6341  [CInterfaceLayer_Item/s43]
+
+    ? return (*(int (__thiscall **)(int, int, int, _DWORD))(*(_DWORD *)v5 + 160))(v5, 5, a2, a3)
+00AFBA70  ops=7420  [CInterfaceLayer_Item/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 2, a2, a3);
+00AFBB30  ops=7422  [CInterfaceLayer_Item/s43]
+
+    ? (*(void (__thiscall **)(_DWORD *, int, int, _DWORD))(*v7 + 160))(v7, 1, a2, a3);
+00AFBBF0  ops=0  [CInterfaceLayer_Item/s40]
+    str
+00AFBEC0  ops=13  [CInterfaceLayer_Item/s40]
+    u8 u32 u32
+    ? result = (int)(a2 + 9);
+00B03D00  ops=10033  [CInterfaceLayer_PopupBuyMultiStatItem/s40]
+    u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv18}x~ {u8 u32 {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv20}xcount}x~}xv18
+00B09790  ops=10035  [CInterfaceLayer_PopupPresentMultiStatItem/s40]
+    u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv16}x~ {u8 u32 count {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv18}xcount}xcount}xv16
+00B0BE80  ops=6017  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43]
+    u32 u32 bytes[15] u32 u32 u16 u16 u8 u8 u32 u32 u32 u32 u32 u32 u32 u32 {u32}xv55 u32 u32 u32 u32 bytes[17] {u32}x6 u32 u32 u32 u32 u32 u32 bytes[15] u32 u32 u32 u32 u32 u32 bytes[15]
+00B0CDE0  ops=4010  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43]
+    u32 bytes[33] bytes[17] u32 u32 u32 u32 u32 u8 u32 u32 u32 u16 u16 {u32 u16 u32}xv11 u32 pad[4] u32 u32 u32 u32
+00B0D220  ops=7301  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43]
+    bytes[33] u32 u32 u32 bytes[33] u32 u32 u32 u8 u32 u32 u32 u32
+00B0D500  ops=6835  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43]
+    u32 {bytes[15] u32 {u32 {u32 u32 f32}xv8}xv7}xv14
+00B0D6D0  ops=6030  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43]
+    u32 {bytes[15] u8 u8 u32 u32 u32 u32 u32 {u32}x14 u32 u32 u32 u32 u32}xv29 u32
+00B0DE60  ops=8070  [CInterfaceLayer_Lobby/s43;CInterfaceLayer_TOTournamentWholeList/s43;CInterfaceLayer_TournamentMatchList/s43]
+    u32
+00B0E380  ops=6896  [CInterfaceLayer_Lobby/s43]
+    {{u32 u32 u32}x3 u16 {u8 u32 u32 u32}xv40}x~
+    ? if ( a2 != nullptr )
+00C3B7F0  ops=0,1,2,3,5,18,501,503,504,511  [CInterfaceLayer_Loading/s40;CInterfaceLayer_Login/s40;CInterfaceLayer_Option/s40;CInterfaceLayer_PopupInviteTournament/s] via sub_C63F20
+
+    ? sub_423A80(this, Src, strlen(Src));
+00C407F0  ops=10012,10013  [CInterfaceLayer_PopupCreateTournament/s40;CInterfaceLayer_PopupQuickJoinTournament/s40]
+    u32
+    ? if ( a2 >= sub_C409F0(this) || a2 < 0 )
+    ? sub_C40A10(this, a2);
+00C415F0  ops=18,500,10011  [CInterfaceLayer_ClubList/s40;CInterfaceLayer_RoomJoin/s40]
+
+    ? if ( Value < 0 || *(this + 53) <= Value )
+    ? itoa(Value, Buffer, 10);
+00C49380  ops=506  [CInterfaceLayer_RoomJoin/s40]
+
+00C6E600  ops=2,3,4,5,9,20,21,24,25,26,28,30,31,40,10019  [CInterfaceLayer_Channel/s40;CInterfaceLayer_ClubList/s40;CInterfaceLayer_Dropdown/s40;CInterfaceLayer_IDCheck/s40;CInter]
+
+    ? v4 = sub_C72AF0(dword_11FAA60, a1, a2, a3, nullptr);
+00C6F260  ops=205,6706  [disp_979E30;disp_989D30;disp_A25300]
+    u32
+00FD6D50  ops=4  [CInterfaceLayer_Loading/s40]
+
+    ? a2);

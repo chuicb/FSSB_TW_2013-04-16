@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "status": "人工靜態核對；未經實機封包驗證",
+  "application": "獨立修正參考，不自動覆寫或套用至 v17c 主表；必須先按 class/slot/opcode 選項，再按 selector 選分支。",
+  "entries": [
+    {
+      "id": "popup-rename-confirm",
+      "class": "CInterfaceLayer_PopupRenameConfirm",
+      "slot": "s40",
+      "opcode": 0,
+      "function": "007C4500",
+      "selector": {
+        "offset": 0,
+        "type": "u32"
+      },
+      "branches": [
+        {
+          "values": [
+            0,
+            1
+          ],
+          "layout": "u32 subop u32 bytes[15] bytes[15]",
+          "minimum_bytes": 38,
+          "fields": [
+            {
+              "offset": 0,
+              "type": "u32",
+              "role": "sub-opcode"
+            },
+            {
+              "offset": 4,
+              "type": "u32",
+              "role": "stored at this + 740"
+            },
+            {
+              "offset": 8,
+              "type": "bytes",
+              "size": 15
+            },
+            {
+              "offset": 23,
+              "type": "bytes",
+              "size": 15
+            }
+          ]
+        },
+        {
+          "values": [
+            2,
+            3
+          ],
+          "layout": "u32 subop bytes[17] bytes[17]",
+          "minimum_bytes": 38,
+          "fields": [
+            {
+              "offset": 0,
+              "type": "u32",
+              "role": "sub-opcode"
+            },
+            {
+              "offset": 4,
+              "type": "bytes",
+              "size": 17
+            },
+            {
+              "offset": 21,
+              "type": "bytes",
+              "size": 17
+            }
+          ]
+        },
+        {
+          "values": [
+            4,
+            5
+          ],
+          "layout": "u32 subop bytes[15] bytes[15]",
+          "minimum_bytes": 34,
+          "fields": [
+            {
+              "offset": 0,
+              "type": "u32",
+              "role": "sub-opcode"
+            },
+            {
+              "offset": 4,
+              "type": "bytes",
+              "size": 15
+            },
+            {
+              "offset": 19,
+              "type": "bytes",
+              "size": 15
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "未知子命令只讀取並儲存 +0 的 u32 後返回；不可套用任一已知分支。",
+        "minimum_bytes 是涵蓋 handler 讀取的最小長度，不是已證明的封包精確長度。",
+        "memcpy 不保證 NUL 結尾；此處保留 bytes 而不強制字串。",
+        "只適用 a2 == 0；其他內部命令不讀 payload。"
+      ],
+      "source_sha256": "b8291daf360205b79bc4b0d45096a21f2441ab1bce557d4b116498f32ae64225"
+    },
+    {
+      "id": "createchar-pcbang",
+      "class": "CInterfaceLayer_CreateChar_PCBang",
+      "slot": "s43",
+      "opcode": 8503,
+      "function": "008996E0",
+      "layout": "u32 u32 u32 u32 u32 v18 {u32}xv18 u32 v16 {u32 u32 u32 v17 {u32}xv17}xv16",
+      "offsets": {
+        "v18": "16",
+        "item_i": "20 + 4*i",
+        "v16": "20 + 4*v18",
+        "record_j": "24 + 4*v18 + sum(k<j, 12 + 4*v17[k])",
+        "v17_j": "record_j + 8",
+        "end": "24 + 4*v18 + sum(j<v16, 12 + 4*v17[j])"
+      },
+      "notes": [
+        "v18 的迴圈是 signed i < v18；本修正表與測試只描述非負計數。",
+        "v16、v17 為 signed int；負值會傳入配置函式，其合法性未知，不能據此宣稱合法封包。",
+        "v19 是第一個迴圈內的道具值，不是該迴圈界限。",
+        "明確命名三個計數欄位；v17 是每筆 record 各自的界限。"
+      ],
+      "source_sha256": "9c2ddd81a762bb91ae07cf182036f8e87b1b8dec84fbd774e85d71880c83b723"
+    },
+    {
+      "id": "login-result",
+      "class": "CInterfaceLayer_Login",
+      "slot": "s43",
+      "opcode": 1004,
+      "function": "0072AF20",
+      "source_sha256": "db0bb0d3cc4fcebc8093fd7cdab2ed1727f8ba29d54604769a6dff763d2a774f",
+      "selector": {
+        "offset": 0,
+        "type": "i32"
+      },
+      "branches": [
+        {
+          "values": [
+            0
+          ],
+          "layout": "u32 status bytes[21] u32 u32 u8 u8 u32 count {u32 u32}xcount bytes[37] u8",
+          "minimum_bytes_formula": "77 + 8*count (count >= 0)",
+          "count_offset": 35,
+          "tail_offset_formula": "39 + 8*count"
+        },
+        {
+          "values": [
+            -50
+          ],
+          "layout": "u32 status bytes[128]",
+          "minimum_bytes": 132
+        },
+        {
+          "condition": "status != 0 && status != -50",
+          "layout": "u32 status",
+          "minimum_bytes": 4
+        }
+      ],
+      "notes": [
+        "僅靜態來源核對，不自動套用至主表或 Server allowlist。",
+        "成功分支 +25 與每筆第2個 u32 為 signed；DSL 的 u32 不能完整表示 signedness。",
+        "source[21] 傳給 strcpy；-50 的 bytes[128] 傳給字串函式，encoder 額外要求 NUL。",
+        "精確長度、非負計數與 4085 筆上限是 server/src/protocol/login.ts 的保守政策，不是已證實的原版合法值集合。",
+        "Supporting sources 包含候選請求來源，不證明 15001 與 1004 唯一配對。"
+      ],
+      "supporting_sources": [
+        {
+          "function": "0072AE20",
+          "source_sha256": "1f58b9b4362dacd336f8220525b368a803fb819982923059ed29da6032def282",
+          "reason": "Login slot43 dispatcher"
+        },
+        {
+          "function": "00727FB0",
+          "source_sha256": "1ab16a7528a919eac69470dddecdfc3a55432b4be1a9f1190e1a507ab62ad763",
+          "reason": "connection and login branch selection"
+        },
+        {
+          "function": "00728BA0",
+          "source_sha256": "a66283e54b5f6769bbfec291ac21b62d914922734f02450817814207619deffa",
+          "reason": "UI account/password fields and send call"
+        },
+        {
+          "function": "00728EC0",
+          "source_sha256": "3389ac0233c58e046e12bcb3bd5f1a2692ec0efe4ad9d84591cdc2bb3f9cbf0e",
+          "reason": "197-byte opcode15001 send site"
+        },
+        {
+          "function": "00C6E590",
+          "source_sha256": "5bf781ce0474d08a00897e9ac0012a434db0d05bce66066003f409bf2c140b7b",
+          "reason": "primary TCP connection"
+        },
+        {
+          "function": "0072B9F0",
+          "source_sha256": "61ebf626933128fcc87650c8b4c006f2977caff71d496e24f3232355bb8ddc31",
+          "reason": "layer transition after status0"
+        },
+        {
+          "function": "005A7EA0",
+          "source_sha256": "22a0831b19bf6a888b07409a8aae9766d3cfd84f3e5cba514d247fe61b4e0ec0",
+          "reason": "source copied to manager+5602"
+        },
+        {
+          "function": "005B86A0",
+          "source_sha256": "6f3a71501771629322b50bb797e7f95f793ec33282c000a81c278639140e04ff",
+          "reason": "unsigned value restricted to <4"
+        },
+        {
+          "function": "00B25CB0",
+          "source_sha256": "0df462dc129227113c97ffce0292eff626f592b780221ec8ffc2322ede2c24b2",
+          "reason": "signed value mapped to 0 or1..3"
+        },
+        {
+          "function": "005A3000",
+          "source_sha256": "d882906b12c1c7a23d5cfc3729f250724b0bfc560abf52a45411fa2ea8170a1d",
+          "reason": "indexed signed entries and normalization"
+        },
+        {
+          "function": "00C6E600",
+          "source_sha256": "50d324bb76d59d4c6e680b1fc567546a09665f13cce77a32bd22ff7a0a4defe2",
+          "reason": "opcode15001 uses primary TCP sender"
+        }
+      ]
+    }
+  ]
+}

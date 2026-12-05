@@ -1,0 +1,55 @@
+1004   sub_5F0CD0             auto   u32
+1302   sub_5F5080             manual -                                                              sub_5F5080 is a stub (return a1)
+1501   sub_602840             auto   u32 u32
+1502   sub_602DA0             auto   u32                                                            if ( a2 != nullptr )
+5032   sub_5F1FE0             auto   u32 u32 u32 bytes[15] bytes[101]
+5034   sub_5F6620             auto   u32 u32
+5046   sub_5F0990             auto   u32 {u32}x7 {u32}x7#2
+5051   sub_5F0610             auto   u32 u32 u32 u32 u32 u32
+5202   sub_5F1330             auto   u32 u32 u128 u16
+5203   sub_5F4CC0             auto   u32 u32 u32 u32 u32 u32 u32
+5205   sub_5F50A0             auto   u32                                                            return result;
+5504   sub_5F5F60             auto   u32
+5552   sub_5E7E20             auto   u32 u32
+5562   sub_5F15E0             auto   u32 u32 bytes[Size]
+6056   sub_5ECBA0             auto   u32 u32
+6077   sub_5F5110             auto   pad[4] u32 u32
+6084   vt[49]                 manual u32 u32                                                        virtual call vt[49] = CInterfaceLayer::sub_5EC880
+6110   sub_5F4120             auto   bytes[15] u32 u32 u32 {u32}x12 {u32}x14 {u16}x14#2
+6300   sub_5FC870             auto   u32 {bytes[15] u8 u8 u8 u8 u8 u32 u32}xv18
+6315   sub_5EEA30             auto   u8 bytes[15] bytes[21] u32
+6352   sub_5E9320             auto   u32 u32                                                        result = (int)(a2 + 1);
+6381   sub_5F8090             auto   bytes[a4]
+6383   sub_5F8190             auto   u32                                                            return result;
+6751   sub_5FD5A0             auto   u32 {u32 u32 u32 u32 u32}xv15
+6753   sub_5FD970             forward u32 bytes[15] u32 {u32 u16 u16 u16 u16 u16}xv13 u32            raw forward to layer 32 CInterfaceLayer_UserInfo iop 10003
+6758   sub_5EDC50             auto   u32 {u32 u32 u16 u16 u16 u16 u16}xv23
+6760   sub_5EDFA0             auto   bytes[15] u32 {u32}xv10
+6762   sub_5EE1E0             forward pad[4] bytes[15] u32 u32 u32                                   raw forward to layer 32 CInterfaceLayer_UserInfo iop 10005
+6877   sub_5EDC30             manual -                                                              sub_5EDC30 is a stub (return a1)
+6901   sub_5FE6A0             auto   u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32
+8280   sub_5EE800             manual -                                                              sub_5EE800 never touches the payload
+8302   unknown_libname_180    manual -                                                              unknown_libname_180 is an empty function
+8304   sub_5EEFA0             auto   u32 u32 u32
+8306   sub_5EF0F0             auto   u32 u32 u32 bytes[41] u32 u32 u32 u32 u32 {u32}x7 u32 u32
+8309   sub_5FE0C0             auto   u32 u32 u32 u32 u32 u32 u32 u32 u32
+8313   sub_5EDAC0             auto   u32 u32
+8322   sub_5EECB0             auto   u32 {u32 u32 u32}xv9
+8352   sub_5EEF70             manual -                                                              sub_5EEF70 only shows a message (T_MSG_HS_029)
+8497   sub_5EEEE0             auto   u8
+8498   sub_5EEDF0             auto   u32 {u32}x5
+8500   sub_5EEC50             auto   u32
+8551   sub_5EE900             auto   u32 u32 u32 u32
+8713   sub_5F0850             auto   u16 {u16 u16}xv8
+8719   sub_5F51B0             manual u32                                                            sub_5F51B0: memcpy(dst + 3924, payload, 4)
+8725   sub_5EE440             auto   u8
+8727   sub_5EE6F0             auto   u8 u32
+8805   vt[36]                 manual pad[4] u32 u32                                                 virtual call vt[36] = CInterfaceLayer::sub_602C40 (reads payload+4 and payload+8)
+9366   sub_5FBEB0             manual u8 count {u8 u32 u32}xcount                                    raw forward to layer 82 CInterfaceLayer_PopupNoticeMaxLevel iop 10001
+9445   sub_5FF820             auto   u32
+9450   sub_602930             manual -                                                              sub_602930 never touches the payload
+10023  sub_5F1830             auto   bytes[15] u32 u8 bytes[v27 + 1] u32
+10024  sub_5F1BF0             auto   u32 u32 u32 bytes[15] bytes[15] bytes[15] u32
+15005  sub_5F4290             auto   u16 {u16 u32 u16 u16 {u16 u32 u32 u32}xv34 u16 {u16 u32 u32 u32}xv37}xv39
+15006  sub_5F4800             auto   u16 u32 u16 u32 f32 u16
+15010  sub_5F4970             auto   u32 u16                                                        v7 = *(void (__thiscall ***)(_DWORD, _DWORD))(a2 + 6);

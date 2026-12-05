@@ -1,0 +1,327 @@
+{
+  "scope": "Manually reviewed decompiled login send sites and receive chain; not wire pairing or runtime reachability proof",
+  "groups": [
+    {
+      "name": "long-text",
+      "prefix_bytes": 205,
+      "payload_1003_bytes": 246,
+      "payload_1023_bytes": 230,
+      "functions": [
+        "005F5330",
+        "00623490",
+        "007117B0",
+        "00A735D0"
+      ]
+    },
+    {
+      "name": "long-flag",
+      "prefix_bytes": 205,
+      "payload_1003_bytes": 226,
+      "payload_1023_bytes": 232,
+      "functions": [
+        "00636F30",
+        "00648340",
+        "006ADE60",
+        "00730360"
+      ]
+    },
+    {
+      "name": "short-text",
+      "prefix_bytes": 135,
+      "payload_1003_bytes": 176,
+      "payload_1023_bytes": 160,
+      "functions": [
+        "006883D0"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "function": "005F5330",
+      "source_sha256": "0191d68810910bd7c742855bbe024004a557bac377f186e4169c6c9d26477262"
+    },
+    {
+      "function": "00623490",
+      "source_sha256": "ec2e6bfe2ac37f8d7593907ce58ada7e7acdc4af29833cb906f7f4979812da4a"
+    },
+    {
+      "function": "007117B0",
+      "source_sha256": "f28d32295a9cd11d7b1d3ad09ad74d2c1f5d0e92862e27dadc7519e9deaa9516"
+    },
+    {
+      "function": "00A735D0",
+      "source_sha256": "9ca8ace1ba7c8da3c8da7f0267b897ff3a7a39c7d5256fe5052ca16d88e8ad46"
+    },
+    {
+      "function": "00636F30",
+      "source_sha256": "c66e560d7a589e83ebd1949e04a9c1dfc3848b145647c5d4068c9dd548437976"
+    },
+    {
+      "function": "00648340",
+      "source_sha256": "4613b2435a16ca1831c8e13cd9400dbb6346f51a9ba6a55e9e82923912414b07"
+    },
+    {
+      "function": "006ADE60",
+      "source_sha256": "da0403ece0c9b302e7fc0dabbed30c325b6d9941460518d5a24309d4d6bf7748"
+    },
+    {
+      "function": "00730360",
+      "source_sha256": "2478ce620909bbcaeb04f02c5de40af734febc014fae5d6a95b565ca74bf333e"
+    },
+    {
+      "function": "006883D0",
+      "source_sha256": "685251adf51d6d46f32913b2ce1f1446b7a3d0cedf526572b33c10a9f2d14a50"
+    },
+    {
+      "function": "007270D0",
+      "source_sha256": "c0ffba645f7a48cab293e9b279ffa6b25ed66feb9c0403619993bb0e41b10f6c"
+    },
+    {
+      "function": "007292D0",
+      "source_sha256": "11c82f4787c30c6ac957e514763a075b0757c0575366ec5df5169617c29ee2ca"
+    },
+    {
+      "function": "00727FB0",
+      "source_sha256": "1ab16a7528a919eac69470dddecdfc3a55432b4be1a9f1190e1a507ab62ad763"
+    },
+    {
+      "function": "00728EC0",
+      "source_sha256": "3389ac0233c58e046e12bcb3bd5f1a2692ec0efe4ad9d84591cdc2bb3f9cbf0e"
+    },
+    {
+      "function": "0072FD90",
+      "source_sha256": "938c408f3f8cba02567db2fe11065cab2657b35910b24b2f4911708e51bc8c0d"
+    },
+    {
+      "function": "005A7E70",
+      "source_sha256": "aee4f0129385ba0021d38beeaf2d1a3e0381dca71520b49fe3d3ca8f8fd09fac"
+    },
+    {
+      "function": "005E77E0",
+      "source_sha256": "1ef8b16400b4b839f780aa983a2190092220362794f44436f2ccf861fa9654aa"
+    },
+    {
+      "function": "005ECE70",
+      "source_sha256": "b5dc4429419deba7cd70cc0d498ca6d8c9f8a3e85b1b9f88dd6c2e1936cc9780"
+    },
+    {
+      "function": "005F0CD0",
+      "source_sha256": "b8a8626636cf13a3bd33ddb7b78082a0c50c5ffbe390a4ebec667744241111e9"
+    },
+    {
+      "function": "005F7DB0",
+      "source_sha256": "18dd70b2224c8c5a41d1b7a25c9671b2ad76c3b3be0551008b7f34f5de897d8d"
+    },
+    {
+      "function": "0072A910",
+      "source_sha256": "8c15a6a1a5fe4adb315e5cf74e11e827bc1b9e31e895ea87be0c70a8ff5b5c0a"
+    },
+    {
+      "function": "0072AE20",
+      "source_sha256": "1f58b9b4362dacd336f8220525b368a803fb819982923059ed29da6032def282"
+    },
+    {
+      "function": "0072AF20",
+      "source_sha256": "db0bb0d3cc4fcebc8093fd7cdab2ed1727f8ba29d54604769a6dff763d2a774f"
+    },
+    {
+      "function": "00C6E5C0",
+      "source_sha256": "ce27f536534a68426f4a73326c03103567221c5bef075b79c14b18ddb66074c0"
+    },
+    {
+      "function": "00C728F0",
+      "source_sha256": "07b4079828bda8e67f5cc40943c93a7dd60b88e4812e8d1f48001e81c135029d"
+    },
+    {
+      "function": "005A7FB0",
+      "source_sha256": "9c3fa44be6d7b58daa68831b112e13b838ad5c9e0eea33dc889c032c68028e56"
+    },
+    {
+      "function": "0072B9F0",
+      "source_sha256": "61ebf626933128fcc87650c8b4c006f2977caff71d496e24f3232355bb8ddc31"
+    },
+    {
+      "function": "00596190",
+      "source_sha256": "fd0b059118679449efd589655c422a940bd1c1ef3f1f85b1776ff0582eeb6243"
+    },
+    {
+      "function": "005969A0",
+      "source_sha256": "57cd7703c208f166ecb648020224fd301f2091bf72ebf855a9947ec69aa0909b"
+    },
+    {
+      "function": "005955F0",
+      "source_sha256": "a7d2084ee81cd50654417026ca8e773a386dd218404eb1303eef94154bca7db2"
+    },
+    {
+      "function": "006125F0",
+      "source_sha256": "f67ccaad35506c0a04df102c1c63ea667cd16adb2161ac6b09eb01316b600ee1"
+    },
+    {
+      "function": "0061E480",
+      "source_sha256": "a8cbdd6393163405a5210e524d8b4ec3efd8aba6faf4de2cda76aae505f22ccd"
+    },
+    {
+      "function": "006245F0",
+      "source_sha256": "cc858a3679b3d520d7f3df30e7ad64f8a68e9d351f92ed1afedc1a9aa4e6728e"
+    },
+    {
+      "function": "00623CA0",
+      "source_sha256": "a57e52fbc79c6c4087c59f4a7e6278f8f35f2fb31a9cfb4da3d9372c46df618c"
+    },
+    {
+      "function": "005F5210",
+      "source_sha256": "da8af1efa26885e94f463577229ec1f9e92b84959e72d2cbf6f3e1aeba46715d"
+    },
+    {
+      "function": "004481B0",
+      "source_sha256": "6934126ade9d1a3f41590215d507573334343758f41f9a25c2dafbd40054624c"
+    },
+    {
+      "function": "00448560",
+      "source_sha256": "620b1f09dc03957bd3e920e1a94d1f3da548ec511426f61c5940fbc1f1df3a3a"
+    },
+    {
+      "function": "00448D80",
+      "source_sha256": "84a751b77187b472209ffc0c4c8dbb3f8902f257fa31ad4cd82d85413c17fc3b"
+    },
+    {
+      "function": "00448DB0",
+      "source_sha256": "5d9dff2a93e6578786d7eb6883b12a3e6fe2f36773d49551331abb0dc5da6f37"
+    },
+    {
+      "function": "00448DF0",
+      "source_sha256": "d7b27aaa5477989d358f5184a44388b9dea44ad53479a7f62a81618be8aa1b33"
+    },
+    {
+      "function": "00448790",
+      "source_sha256": "d96640146362c8d0c61528d4fc8eed79e4bf79ae65dae9bfd736cf90de6e4d3c"
+    },
+    {
+      "function": "004488C0",
+      "source_sha256": "cbd5a0c57f055f9f725886aaf1430c042beb7297f87b84e4ec8d725de850b496"
+    },
+    {
+      "function": "00448BB0",
+      "source_sha256": "97c41812382fe70738aef08f12b76f4137ee0ae8d6b5f1d47da599f40d38e22c"
+    },
+    {
+      "function": "00448CD0",
+      "source_sha256": "85b07f399d5a5cdaea3d08e452dcc08cd9d10582b934030682fa22230665c26d"
+    },
+    {
+      "function": "00617160",
+      "source_sha256": "26aa5c578a17cae10fc0a583645a853d0acffd27f93cc1ed20b88c5b6fa9eb21"
+    },
+    {
+      "function": "0061E530",
+      "source_sha256": "9e2b6bb81633131e9d00bd831b670ff4ff8b0da5c1f99c2b50372d72d4e682d7"
+    },
+    {
+      "function": "00617DA0",
+      "source_sha256": "a6128921c5f64401b26dc2a8d2e553bf3b4869926c19f43af8b6ef8c31057283"
+    },
+    {
+      "function": "00622D10",
+      "source_sha256": "cec6f3075b3021640d789cc21c8db0d06c8429162bb168a8349c29322856b6e9"
+    },
+    {
+      "function": "005F1330",
+      "source_sha256": "b91c2b979342125e788717f040d1d797bf2200fa254b61aa457d32bf909c27b8"
+    },
+    {
+      "function": "0061E7A0",
+      "source_sha256": "aa4497a9521e35943cf51a3b3317cf350c24c4c10259cb40b535be56bc5e10ad"
+    },
+    {
+      "function": "005A7CB0",
+      "source_sha256": "24d0e3711dc3d10502cba0a8cad7442003da81fac1248c0135d06af5506a50bb"
+    },
+    {
+      "function": "00614670",
+      "source_sha256": "361d98e1a74513668c7bd8748ab35cb650c6cd04d5f985101e0c4ec6f6bed3fa"
+    },
+    {
+      "function": "0061E880",
+      "source_sha256": "41005e8bcc102f1db243216caaf68f2565adbd84ba7423055e496482c688cf3a"
+    },
+    {
+      "function": "0061F0F0",
+      "source_sha256": "1970abb81c5fd78d8a27d89bf453ea38a45d5d23582e4d06f11154dfb2c96941"
+    },
+    {
+      "function": "0061F180",
+      "source_sha256": "9f3b91566487c8f736270fd84a2b6c8e7f844ecb712819481f4ae7fd9f1889a0"
+    },
+    {
+      "function": "0061E2E0",
+      "source_sha256": "b0ce0826255f67b97b021595448638d09db4c1adf3db9c3ffb8036aa74ac9f57"
+    },
+    {
+      "function": "0061E400",
+      "source_sha256": "786d5db328f1a8b7f4d49234da32f59ed0bc5f18a5deb51dde4554cd3c8836f3"
+    },
+    {
+      "function": "00627740",
+      "source_sha256": "1810838cd0ce8aa88104908995214cf5f1e75a64f7837d61c7b8e9cd31ad00e6"
+    },
+    {
+      "function": "00627900",
+      "source_sha256": "d09d8b3e7078b267b0bb591ea173facc9ce745a5659dee86895c1b8fe5b4eae8"
+    },
+    {
+      "function": "0061EF70",
+      "source_sha256": "d4887415f50387405e19f6b411ca37d7322eec8b118a85780b97bb466be29d3d"
+    },
+    {
+      "function": "0061EE00",
+      "source_sha256": "60ef2ea891bfd3832ce437925cbad8e2dd5915dea28da46cf3febeb3ec1bb802"
+    }
+  ],
+  "receive_chain": {
+    "opcode": 1004,
+    "login_pump": "0072A910",
+    "base_pump": "005E77E0",
+    "pre_dispatcher": "005ECE70",
+    "common_handler": "005F0CD0",
+    "layer_dispatcher": "0072AE20",
+    "layer_handler": "0072AF20",
+    "ordering": "base pump calls pre-dispatcher then slot 43 with original payload, checking byte +160 only afterward"
+  },
+  "vtable_slots": [
+    {
+      "vtable": "01089BC4",
+      "slot": 41,
+      "target": "006125F0"
+    },
+    {
+      "vtable": "01079EEC",
+      "slot": 41,
+      "target": "004481B0"
+    },
+    {
+      "vtable": "01079EEC",
+      "slot": 50,
+      "target": "00448D80"
+    },
+    {
+      "vtable": "01089BC4",
+      "slot": 48,
+      "target": "00622D10"
+    }
+  ],
+  "channel_6100": {
+    "handler": "0061E880",
+    "status_offset": 0,
+    "detail_selector_offset": 12,
+    "detail_selector_unsigned_max": 1,
+    "detail_count_offset": 71,
+    "detail_items_offset": 75,
+    "detail_item_bytes": 4,
+    "minimum_error_bytes": 4,
+    "minimum_success_without_detail_bytes": 16,
+    "minimum_success_detail_formula": "83 + 4*n for nonnegative signed count n",
+    "followup_sender": "0061E7A0",
+    "followup_opcode": 6099,
+    "pairing_verified": false
+  }
+}

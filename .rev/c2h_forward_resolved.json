@@ -1,0 +1,2351 @@
+{
+ "00459720": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00459780": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00459A20": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00459A80": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0045A500": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "004697A0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00469800": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "005EE1E0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 10005,
+  "s40_fn": "0086B790",
+  "target": "sub_86BB00",
+  "ops": [
+   "6762"
+  ],
+  "layout": "pad[4] bytes[15] u32 u32 u32",
+  "via": "",
+  "how": "handler 0086BB00"
+ },
+ "005FBEB0": {
+  "layer": 82,
+  "cls": "CInterfaceLayer_PopupNoticeMaxLevel",
+  "iop": 10001,
+  "s40_fn": "007B4A80",
+  "target": "sub_7B4AC0",
+  "ops": [
+   "9366"
+  ],
+  "layout": "u8 count {u8 u32 u32}xcount",
+  "via": "",
+  "how": "manual"
+ },
+ "005FD970": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 10003,
+  "s40_fn": "0086B790",
+  "target": "sub_880610",
+  "ops": [
+   "6753"
+  ],
+  "layout": "u32 bytes[15] u32 {u32 u16 u16 u16 u16 u16}xv13 u32",
+  "via": "",
+  "how": "handler 00880610"
+ },
+ "005FFB60": {
+  "layer": 23,
+  "cls": "CInterfaceLayer_Invite",
+  "iop": 1,
+  "s40_fn": "006B2EE0",
+  "target": null,
+  "ops": [
+   "3004"
+  ],
+  "layout": "u32 bytes[15] u32 u32 u32 u8 u32 u32 bytes[15] u8 u8 u32 u8 u8",
+  "how": "inline case 006B2EE0",
+  "notes": [
+   "return result;"
+  ]
+ },
+ "0061B200": {
+  "layer": 31,
+  "cls": "CInterfaceLayer_PopupSpecialAvatarSupply",
+  "iop": 10008,
+  "s40_fn": "007CD6C0",
+  "target": null,
+  "ops": [
+   "8318"
+  ],
+  "layout": "u32 u32 {u32 u32 u32 u32}xv8",
+  "how": "inline case 007CD6C0",
+  "notes": []
+ },
+ "00621A30": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 0,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5DB0",
+  "ops": [
+   "6080"
+  ],
+  "layout": "u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv18}x~ {u8 u32 count {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv21}xcount}xcount}x~#2",
+  "via": "",
+  "how": "handler 006B5DB0"
+ },
+ "006361B0": {
+  "layer": 45,
+  "cls": "CInterfaceLayer_PopupClub",
+  "iop": 2,
+  "s40_fn": "00790710",
+  "target": null,
+  "ops": [
+   "6511"
+  ],
+  "layout": "u32 u32 u32",
+  "how": "manual",
+  "notes": []
+ },
+ "00639290": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006392F0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0063C7F0": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "0063CCB0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0063CD10": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0063D780": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0063D930": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "0063D9F0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "006445B0": {
+  "layer": 59,
+  "cls": "CInterfaceLayer_MatchRecord",
+  "iop": 0,
+  "s40_fn": "00605D90",
+  "target": null,
+  "ops": [
+   "6496"
+  ],
+  "layout": "u32 {u8 u8 u32 bytes[17] bytes[20] u32 u8 u32 bytes[17] bytes[20] u32}xv13",
+  "how": "inline case 00605D90",
+  "notes": []
+ },
+ "00644670": {
+  "layer": 58,
+  "cls": "CInterfaceLayer_UserListClub",
+  "iop": 0,
+  "s40_fn": "00607560",
+  "target": null,
+  "ops": [
+   "3004"
+  ],
+  "layout": "u32 bytes[15] u32 u32 u32 u8 u32 u32 u32 u8 u32 u32 bytes[15] {u32 u32 u8}x? bytes[15] | sub 1: bytes[15] u32 u32 u32 u8 u32 u32 u32 u8 u32 u32; sub 2: bytes[15] {u32 u32 u8}x?; sub 3: bytes[15]",
+  "how": "manual",
+  "notes": [
+   "u32 sub-opcode; sub 0 reads nothing more; sub 2 reads u32 u32 u8 only when the 15-byte name matches a local entry"
+  ]
+ },
+ "00646680": {
+  "layer": 18,
+  "cls": "CInterfaceLayer_RoomJoin",
+  "iop": 2,
+  "s40_fn": "0084B4F0",
+  "target": null,
+  "ops": [
+   "26"
+  ],
+  "layout": "bytes[17]",
+  "how": "inline case 0084B4F0",
+  "notes": []
+ },
+ "0064ACF0": {
+  "layer": 18,
+  "cls": "CInterfaceLayer_RoomJoin",
+  "iop": 1,
+  "s40_fn": "0084B4F0",
+  "target": null,
+  "ops": [
+   "6045"
+  ],
+  "layout": "u32 u32 u32 {bytes[15] u32}xv75",
+  "how": "inline case 0084B4F0",
+  "notes": []
+ },
+ "00650360": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006503C0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00650820": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00650D20": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00650D80": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00650DE0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006566C0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "00656780": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "0065C900": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "0065F910": {
+  "layer": 9,
+  "cls": "CInterfaceLayer_CreateChar_2",
+  "iop": 0,
+  "s40_fn": "006615D0",
+  "target": null,
+  "ops": [
+   "0"
+  ],
+  "layout": "bytes[72]",
+  "how": "inline case 006615D0",
+  "via": "sub_00662230",
+  "notes": []
+ },
+ "00666CA0": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 0,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5DB0",
+  "ops": [
+   "6080"
+  ],
+  "layout": "u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv18}x~ {u8 u32 count {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv21}xcount}xcount}x~#2",
+  "via": "",
+  "how": "handler 006B5DB0"
+ },
+ "00668690": {
+  "layer": 11,
+  "cls": "CInterfaceLayer_CreateChar_Special2",
+  "iop": 0,
+  "s40_fn": "00671420",
+  "target": "sub_671740",
+  "ops": [
+   "0"
+  ],
+  "layout": "u16 bytes[72] bytes[56] bytes[23] u32 u32",
+  "via": "",
+  "how": "handler 00671740"
+ },
+ "00675FB0": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 0,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5DB0",
+  "ops": [
+   "6080"
+  ],
+  "layout": "u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv18}x~ {u8 u32 count {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv21}xcount}xcount}x~#2",
+  "via": "",
+  "how": "handler 006B5DB0"
+ },
+ "0069F1C0": {
+  "layer": 13,
+  "cls": "CInterfaceLayer_Result",
+  "iop": 2,
+  "s40_fn": "007FE1C0",
+  "target": null,
+  "ops": [
+   "8"
+  ],
+  "layout": "u16 flag; if flag==1: u32 u16 u16 bytes[33] u16 n1 {bytes[15] u16x6 u32}xn1 bytes[33] u16 n2 {bytes[15] u16x6 u32}xn2; else: u16 u16 [bytes[33] if iop==2] u16 n1 {bytes[15] u16x6 u32}xn1 [bytes[33] if iop==2] u16 n2 {bytes[15] u16x6 u32}xn2 and if flag!=0: u16 u16 {u32x10}x3 u32 u32 u32 u8 [if u8!=0: u32 u32 u32 u32 n3 {u16 u16}xn3] [if dword_11B6A90!=0: u32 u32 u32 u32 u8 [if u8!=0: u32 u32]] bytes[15] bytes[15] u32 u32; then u16x5 {u16x5}x4",
+  "how": "manual",
+  "notes": [
+   "sub_7FF510(v24, a2, a3, a4);"
+  ]
+ },
+ "006D4000": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "006D40C0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "006DC020": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006DC080": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006DC4E0": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "006DC9A0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006DD2C0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006DDD40": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "006F6BE0": {
+  "layer": 18,
+  "cls": "CInterfaceLayer_RoomJoin",
+  "iop": 2,
+  "s40_fn": "0084B4F0",
+  "target": null,
+  "ops": [
+   "36"
+  ],
+  "layout": "bytes[17]",
+  "how": "inline case 0084B4F0",
+  "notes": []
+ },
+ "0070B630": {
+  "layer": 18,
+  "cls": "CInterfaceLayer_RoomJoin",
+  "iop": 1,
+  "s40_fn": "0084B4F0",
+  "target": null,
+  "ops": [
+   "6045"
+  ],
+  "layout": "u32 u32 u32 {bytes[15] u32}xv75",
+  "how": "inline case 0084B4F0",
+  "notes": []
+ },
+ "0070CB90": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "0070CC50": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "0071BFC0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0071D6D0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0071D730": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0071DB70": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "0071E220": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0071E280": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00722EF0": {
+  "layer": 99,
+  "cls": "CInterfaceLayer_PopupGroupbattleInfo",
+  "iop": 0,
+  "s40_fn": "00901F10",
+  "target": null,
+  "ops": [
+   "3506"
+  ],
+  "layout": "u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32}xv14",
+  "how": "inline case 00901F10",
+  "notes": []
+ },
+ "00722FD0": {
+  "layer": 100,
+  "cls": "CInterfaceLayer_GroupBattleList",
+  "iop": 1,
+  "s40_fn": "008FD2C0",
+  "target": null,
+  "ops": [
+   "3502"
+  ],
+  "layout": "u32 subop; subop0: u32; subop1: u32 bytes[15] u32 u32 u32 u8 u32 u32 u32 u8 u32 u32 u32 bytes[15] u32",
+  "how": "manual",
+  "notes": []
+ },
+ "00723040": {
+  "layer": 105,
+  "cls": "CInterfaceLayer_GroupBattleResult",
+  "iop": 0,
+  "s40_fn": "004492D0",
+  "target": null,
+  "ops": [
+   "5319"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 bytes[15] bytes[15] bytes[15]}xv13",
+  "how": "inline case 004492D0",
+  "notes": []
+ },
+ "007230B0": {
+  "layer": 100,
+  "cls": "CInterfaceLayer_GroupBattleList",
+  "iop": 3,
+  "s40_fn": "008FD2C0",
+  "target": null,
+  "ops": [
+   "8437"
+  ],
+  "layout": "u32 u32 u32 {bytes[15] u32 u32 u32}xv46",
+  "how": "inline case 008FD2C0",
+  "notes": []
+ },
+ "00730940": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "00730A00": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "00730AC0": {
+  "layer": 59,
+  "cls": "CInterfaceLayer_MatchRecord",
+  "iop": 0,
+  "s40_fn": "00605D90",
+  "target": null,
+  "ops": [
+   "6496"
+  ],
+  "layout": "u32 {u8 u8 u32 bytes[17] bytes[20] u32 u8 u32 bytes[17] bytes[20] u32}xv13",
+  "how": "inline case 00605D90",
+  "notes": []
+ },
+ "00731940": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "007319A0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00732D60": {
+  "layer": 45,
+  "cls": "CInterfaceLayer_PopupClub",
+  "iop": 1,
+  "s40_fn": "00790710",
+  "target": null,
+  "ops": [
+   "6427"
+  ],
+  "layout": "u8 count {bytes[15] u8 u8 u8 u8 u16}xcount",
+  "how": "manual",
+  "notes": []
+ },
+ "00739F50": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "0073A430": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0073A490": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0073BB50": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00741C20": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 10,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5990",
+  "ops": [
+   "5061"
+  ],
+  "layout": "u32 u32 u32 u32 u32 pad[4] u32 {u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv12}xcount}x~",
+  "via": "",
+  "how": "handler 006B5990"
+ },
+ "0074F780": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0074F7E0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0074FC40": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00750100": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00750160": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "007512A0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "00751360": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "00751420": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00752D30": {
+  "layer": 69,
+  "cls": "CInterfaceLayer_PopupItemSetup",
+  "iop": 0,
+  "s40_fn": "007A97B0",
+  "target": null,
+  "ops": [
+   "6126"
+  ],
+  "layout": "u32 u32 u32 {u16}x14 {u16}x14#2",
+  "how": "inline case 007A97B0",
+  "via": "sub_007A99A0",
+  "notes": []
+ },
+ "0075DC00": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0075DC60": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0075E0C0": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "0075E580": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0075E5E0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0075F070": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00766EB0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "00766F70": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "0076E1C0": {
+  "layer": 75,
+  "cls": "CInterfaceLayer_PopupSpecialTeam",
+  "iop": 0,
+  "s40_fn": "007CEFF0",
+  "target": null,
+  "ops": [
+   "6714"
+  ],
+  "layout": "pad[4] u8 {u32 bytes[15] u8 u8}x3",
+  "how": "inline case 007CEFF0",
+  "notes": []
+ },
+ "00771D00": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00771D60": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00773120": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00773600": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00773660": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00773850": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00779C80": {
+  "layer": 62,
+  "cls": "CInterfaceLayer_VSLobby",
+  "iop": 998,
+  "s40_fn": "00A91D30",
+  "target": null,
+  "ops": [
+   "7112"
+  ],
+  "layout": "",
+  "how": "manual",
+  "via": "sub_00600990",
+  "notes": [
+   "target builds its 1-byte payload locally; nothing is read from the network"
+  ]
+ },
+ "007D32A0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "007D3360": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "007D81F0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "007D8250": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "007D86B0": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "007D8B70": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "007D8BD0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "007D9650": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0080F3E0": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 10,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5990",
+  "ops": [
+   "5061"
+  ],
+  "layout": "u32 u32 u32 u32 u32 pad[4] u32 {u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv12}xcount}x~",
+  "via": "",
+  "how": "handler 006B5990"
+ },
+ "0081AC50": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "0081AD10": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "0081ADD0": {
+  "layer": 68,
+  "cls": "CInterfaceLayer_PopupItemBag",
+  "iop": 0,
+  "s40_fn": "007A1CA0",
+  "target": null,
+  "ops": [
+   "6142"
+  ],
+  "layout": "u32 u16 u32 u8 u32 u8 u8 u16 u8 u8 u32 u16 u32 u32 {u32 u32 u32}xv106 u8 u8",
+  "how": "inline case 007A1CA0",
+  "via": "sub_007A20F0",
+  "notes": []
+ },
+ "00822FB0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00823010": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00823470": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00823930": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00823990": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00823B40": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00835F40": {
+  "layer": 4,
+  "cls": "CInterfaceLayer_Loading",
+  "iop": 3,
+  "s40_fn": "006EB7A0",
+  "target": null,
+  "ops": [
+   "7304"
+  ],
+  "layout": "bytes[15] u32",
+  "how": "inline case 006EB7A0",
+  "notes": []
+ },
+ "0083BC90": {
+  "layer": 70,
+  "cls": "CInterfaceLayer_PopupSkillBag",
+  "iop": 0,
+  "s40_fn": "007C6400",
+  "target": "sub_7C6430",
+  "ops": [
+   "6146"
+  ],
+  "layout": "u8 u8 u8 {u8 {u8 u8 {u8 u8 u16 u32 u32 {u32 u32}xv17}xv26}x2}x2",
+  "via": "",
+  "how": "handler 007C6430"
+ },
+ "00840E80": {
+  "layer": 94,
+  "cls": "CInterfaceLayer_PopupCoachCardBag",
+  "iop": 0,
+  "s40_fn": "008F1BA0",
+  "target": "sub_8F1BF0",
+  "ops": [
+   "6803"
+  ],
+  "layout": "u32 u32 u8 u32 u32 {u32 u32 u32 u32 u32 u8}xv25",
+  "via": "",
+  "how": "handler 008F1BF0"
+ },
+ "00840EF0": {
+  "layer": 94,
+  "cls": "CInterfaceLayer_PopupCoachCardBag",
+  "iop": 1,
+  "s40_fn": "008F1BA0",
+  "target": "sub_8F2030",
+  "ops": [
+   "6807"
+  ],
+  "layout": "u32 {u32 u32 {u32 u32 u8}xv22}xv21.0",
+  "via": "",
+  "how": "handler 008F2030"
+ },
+ "0085A200": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "0085A2C0": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ },
+ "0085F4E0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0085F540": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0085F9A0": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "0085FE60": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0085FEC0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00860930": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008680E0": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 0,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5DB0",
+  "ops": [
+   "6080"
+  ],
+  "layout": "u32 u32 u32 u8 u32 u32 u32 u32 u32 u32 count {u32 u32 u32 u32 u32}xcount u32 u8 {{u8 u32 u32}xv18}x~ {u8 u32 count {u32 u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv21}xcount}xcount}x~#2",
+  "via": "",
+  "how": "handler 006B5DB0"
+ },
+ "00868730": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00868790": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 6,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6728"
+  ],
+  "layout": "u8 u32 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00869760": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00869C20": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00869C80": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "0086A6B0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008BD280": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 10,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5990",
+  "ops": [
+   "5061"
+  ],
+  "layout": "u32 u32 u32 u32 u32 pad[4] u32 {u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv12}xcount}x~",
+  "via": "",
+  "how": "handler 006B5990"
+ },
+ "008BD570": {
+  "layer": 70,
+  "cls": "CInterfaceLayer_PopupSkillBag",
+  "iop": 0,
+  "s40_fn": "007C6400",
+  "target": "sub_7C6430",
+  "ops": [
+   "6146"
+  ],
+  "layout": "u8 u8 u8 {u8 {u8 u8 {u8 u8 u16 u32 u32 {u32 u32}xv17}xv26}x2}x2",
+  "via": "",
+  "how": "handler 007C6430"
+ },
+ "008BD5D0": {
+  "layer": 68,
+  "cls": "CInterfaceLayer_PopupItemBag",
+  "iop": 0,
+  "s40_fn": "007A1CA0",
+  "target": null,
+  "ops": [
+   "6142"
+  ],
+  "layout": "u32 u16 u32 u8 u32 u8 u8 u16 u8 u8 u32 u16 u32 u32 {u32 u32 u32}xv106 u8 u8",
+  "how": "inline case 007A1CA0",
+  "via": "sub_007A20F0",
+  "notes": []
+ },
+ "008CD3C0": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 10,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5990",
+  "ops": [
+   "5061"
+  ],
+  "layout": "u32 u32 u32 u32 u32 pad[4] u32 {u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv12}xcount}x~",
+  "via": "",
+  "how": "handler 006B5990"
+ },
+ "008CD680": {
+  "layer": 70,
+  "cls": "CInterfaceLayer_PopupSkillBag",
+  "iop": 0,
+  "s40_fn": "007C6400",
+  "target": "sub_7C6430",
+  "ops": [
+   "6146"
+  ],
+  "layout": "u8 u8 u8 {u8 {u8 u8 {u8 u8 u16 u32 u32 {u32 u32}xv17}xv26}x2}x2",
+  "via": "",
+  "how": "handler 007C6430"
+ },
+ "008CD6E0": {
+  "layer": 68,
+  "cls": "CInterfaceLayer_PopupItemBag",
+  "iop": 0,
+  "s40_fn": "007A1CA0",
+  "target": null,
+  "ops": [
+   "6142"
+  ],
+  "layout": "u32 u16 u32 u8 u32 u8 u8 u16 u8 u8 u32 u16 u32 u32 {u32 u32 u32}xv106 u8 u8",
+  "how": "inline case 007A1CA0",
+  "via": "sub_007A20F0",
+  "notes": []
+ },
+ "008DDDA0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008DDE00": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "008DE0A0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008DE100": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008DE7C0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008ED8F0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008ED9B0": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "008EDC50": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008EDCB0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "008EEB10": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00942450": {
+  "layer": 13,
+  "cls": "CInterfaceLayer_Result",
+  "iop": 9,
+  "s40_fn": "007FE1C0",
+  "target": null,
+  "ops": [
+   "36"
+  ],
+  "layout": "u16 flag [u32 if flag==1] u16 u16 u16 n1 {bytes[15] u16x6}xn1 u16 n2 {bytes[15] u16x6}xn2 [if flag!=0: u16 u16 u32 u16x9 u32 u16x9 u32 u32 u32 u8 [if u8!=0: u32 u32 u32 u32 n3 {u16 u16}xn3] bytes[15] bytes[15] u32] u16x5 {u16x5}x4",
+  "how": "manual",
+  "notes": [
+   "sub_7FF510(v24, a2, a3, a4);"
+  ]
+ },
+ "00A2A0A0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 58,
+  "s40_fn": "00685F30",
+  "target": "sub_6881D0",
+  "ops": [],
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_6881D0((_DWORD **)this, (int)Src, a4);",
+   "payload not parsed: sub_6881D0 disconnect/relay"
+  ]
+ },
+ "00A2A6F0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 53,
+  "s40_fn": "00685F30",
+  "target": "sub_687D60",
+  "ops": [],
+  "layout": "u32 u32 u32 bytes[41] u32 u32 u32 u32 u32 {u32}x7 u32 u32",
+  "via": "sub_5EF0F0",
+  "how": "handler 00687D60"
+ },
+ "00A2E1F0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 42,
+  "s40_fn": "00685F30",
+  "target": "sub_6A38A0",
+  "ops": [],
+  "layout": "u32",
+  "via": "sub_779C80",
+  "how": "handler 006A38A0"
+ },
+ "00A2EEA0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 43,
+  "s40_fn": "00685F30",
+  "target": "sub_6971B0",
+  "ops": [],
+  "layout": "u32 u32",
+  "via": "",
+  "how": "handler 006971B0"
+ },
+ "00A2EFA0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 44,
+  "s40_fn": "00685F30",
+  "target": "sub_697490",
+  "ops": [],
+  "layout": "bytes[15] u32 u8 bytes[v27 + 1] u32",
+  "via": "sub_5F1830",
+  "how": "handler 00697490"
+ },
+ "00A2F0A0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 49,
+  "s40_fn": "00685F30",
+  "target": "sub_6974B0",
+  "ops": [],
+  "layout": "u32 u32 u32 bytes[15] bytes[101]",
+  "via": "sub_5F1FE0",
+  "how": "handler 006974B0"
+ },
+ "00A2FC10": {
+  "layer": 13,
+  "cls": "CInterfaceLayer_Result",
+  "iop": 5,
+  "s40_fn": "007FE1C0",
+  "target": null,
+  "ops": [],
+  "layout": "u8",
+  "how": "inline case 007FE1C0",
+  "notes": [
+   "sub_7FF510(v24, a2, a3, a4);"
+  ]
+ },
+ "00A364C0": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 28,
+  "s40_fn": "00685F30",
+  "target": "sub_69D690",
+  "ops": [
+   "128"
+  ],
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "sub_69D690((_DWORD **)this, (int)Src, a4);",
+   "payload not parsed: sub_69D690 force-out"
+  ]
+ },
+ "00A38700": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 46,
+  "s40_fn": "00685F30",
+  "target": "sub_6A68F0",
+  "ops": [
+   "5013"
+  ],
+  "layout": "u32",
+  "via": "",
+  "how": "handler 006A68F0"
+ },
+ "00A3DE30": {
+  "layer": 5,
+  "cls": "CInterfaceLayer_Game",
+  "iop": 78,
+  "s40_fn": "00685F30",
+  "target": "sub_6AAEB0",
+  "ops": [],
+  "layout": "u32",
+  "via": "",
+  "how": "handler 006AAEB0"
+ },
+ "00A65C40": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00A6C3C0": {
+  "layer": 62,
+  "cls": "CInterfaceLayer_VSLobby",
+  "iop": 2,
+  "s40_fn": "00A91D30",
+  "target": null,
+  "ops": [],
+  "layout": "u32",
+  "how": "manual",
+  "notes": [
+   "sub_600990((int)this, a2, a3, a4);"
+  ]
+ },
+ "00A6C490": {
+  "layer": 62,
+  "cls": "CInterfaceLayer_VSLobby",
+  "iop": 1,
+  "s40_fn": "00A91D30",
+  "target": null,
+  "ops": [],
+  "layout": "u8",
+  "how": "inline case 00A91D30",
+  "notes": [
+   "sub_600990((int)this, a2, a3, a4);"
+  ]
+ },
+ "00A89DE0": {
+  "layer": 17,
+  "cls": "CInterfaceLayer_ItemPopup",
+  "iop": 10,
+  "s40_fn": "006B52A0",
+  "target": "sub_6B5990",
+  "ops": [
+   "5061"
+  ],
+  "layout": "u32 u32 u32 u32 u32 pad[4] u32 {u32 u16 count {u16 u32 {u32 u16 u16 u16 u32}xv12}xcount}x~",
+  "via": "",
+  "how": "handler 006B5990"
+ },
+ "00A8A680": {
+  "layer": 4,
+  "cls": "CInterfaceLayer_Loading",
+  "iop": 4,
+  "s40_fn": "006EB7A0",
+  "target": null,
+  "ops": [
+   "8280"
+  ],
+  "layout": "",
+  "how": "manual",
+  "notes": [
+   "payload not parsed"
+  ]
+ },
+ "00A8E250": {
+  "layer": 68,
+  "cls": "CInterfaceLayer_PopupItemBag",
+  "iop": 0,
+  "s40_fn": "007A1CA0",
+  "target": null,
+  "ops": [
+   "6142"
+  ],
+  "layout": "u32 u16 u32 u8 u32 u8 u8 u16 u8 u8 u32 u16 u32 u32 {u32 u32 u32}xv106 u8 u8",
+  "how": "inline case 007A1CA0",
+  "via": "sub_007A20F0",
+  "notes": []
+ },
+ "00AA7200": {
+  "layer": 70,
+  "cls": "CInterfaceLayer_PopupSkillBag",
+  "iop": 0,
+  "s40_fn": "007C6400",
+  "target": "sub_7C6430",
+  "ops": [
+   "6146"
+  ],
+  "layout": "u8 u8 u8 {u8 {u8 u8 {u8 u8 u16 u32 u32 {u32 u32}xv17}xv26}x2}x2",
+  "via": "",
+  "how": "handler 007C6430"
+ },
+ "00AAB1D0": {
+  "layer": 4,
+  "cls": "CInterfaceLayer_Loading",
+  "iop": 3,
+  "s40_fn": "006EB7A0",
+  "target": null,
+  "ops": [
+   "7304"
+  ],
+  "layout": "bytes[15] u32",
+  "how": "inline case 006EB7A0",
+  "notes": []
+ },
+ "00AB33B0": {
+  "layer": 94,
+  "cls": "CInterfaceLayer_PopupCoachCardBag",
+  "iop": 0,
+  "s40_fn": "008F1BA0",
+  "target": "sub_8F1BF0",
+  "ops": [
+   "6803"
+  ],
+  "layout": "u32 u32 u8 u32 u32 {u32 u32 u32 u32 u32 u8}xv25",
+  "via": "",
+  "how": "handler 008F1BF0"
+ },
+ "00AB3420": {
+  "layer": 94,
+  "cls": "CInterfaceLayer_PopupCoachCardBag",
+  "iop": 1,
+  "s40_fn": "008F1BA0",
+  "target": "sub_8F2030",
+  "ops": [
+   "6807"
+  ],
+  "layout": "u32 {u32 u32 {u32 u32 u8}xv22}xv21.0",
+  "via": "",
+  "how": "handler 008F2030"
+ },
+ "00AB3850": {
+  "layer": 99,
+  "cls": "CInterfaceLayer_PopupGroupbattleInfo",
+  "iop": 0,
+  "s40_fn": "00901F10",
+  "target": null,
+  "ops": [
+   "3506"
+  ],
+  "layout": "u32 u32 u32 u32 {u32 u32 u32 u32 u32 u32 u32}xv14",
+  "how": "inline case 00901F10",
+  "notes": []
+ },
+ "00AFACF0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 0,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6306"
+  ],
+  "layout": "u8 u16 bytes[v203]",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00AFAD50": {
+  "layer": 34,
+  "cls": "CInterfaceLayer_PopupPaper",
+  "iop": 0,
+  "s40_fn": "007B68A0",
+  "target": null,
+  "ops": [
+   "6311"
+  ],
+  "layout": "u8 subop bytes[15]",
+  "how": "manual",
+  "notes": []
+ },
+ "00AFAFF0": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 1,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6308"
+  ],
+  "layout": "u8 u16 bytes[v203] u32 u32 u32 u32 u32 u32 {u32 u32}x~",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00AFB050": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 2,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6317"
+  ],
+  "layout": "u8 u8 {u8}xv187 {u8}xv187#2 {u8}xv187",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00AFBA10": {
+  "layer": 36,
+  "cls": "CInterfaceLayer_PopupMailBox",
+  "iop": 5,
+  "s40_fn": "007AB0D0",
+  "target": null,
+  "ops": [
+   "6341"
+  ],
+  "layout": "u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u8 u32 {u32 u16 {u32 {u32 u16 u16 u16 u32}x~}xv128}xv147 u8",
+  "how": "inline case 007AB0D0",
+  "notes": []
+ },
+ "00AFBA70": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 2,
+  "s40_fn": "0086B790",
+  "target": "sub_871030",
+  "ops": [
+   "7420"
+  ],
+  "layout": "u32 {u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 u32 {u32 u32}xv11}xv13",
+  "via": "",
+  "how": "handler 00871030"
+ },
+ "00AFBB30": {
+  "layer": 32,
+  "cls": "CInterfaceLayer_UserInfo",
+  "iop": 1,
+  "s40_fn": "0086B790",
+  "target": "sub_871400",
+  "ops": [
+   "7422"
+  ],
+  "layout": "u32 {u32 u32}xv10",
+  "via": "",
+  "how": "handler 00871400"
+ }
+}
