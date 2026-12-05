@@ -23,6 +23,8 @@ checked against the machine code:
 | `test/vectors/room_list.json` | `analysis/dump_3002_vectors.py` | `analysis/verify_3002_rooms.py` 14 fields + cursor |
 | `src/ids.ts` | `analysis/gen_ts_ids.py` | `analysis/verify_ts_ids.py` |
 | `test/vectors/connection.json` | `analysis/dump_conn_vectors.py` | drives the real `transport.Connection` |
+| `test/vectors/fields.json` | `analysis/dump_field_vectors.py` | Python `Writer`/`Reader` round-trip at type boundaries |
+| `test/vectors/login.json` | `analysis/dump_login_vectors.py` | Python `login.build`/`login.parse` |
 
 Regenerate after changing the Python model; the TS tests will then fail until
 the port catches up, which is the point.
@@ -38,6 +40,10 @@ the port catches up, which is the point.
 - `src/packets/roomList.ts` - packet 3002, all four kinds, plus the 3450 ack.
 - `src/connection.ts` - handshake state machine (#10 -> #11 -> #12) and the
   framed packet pump, ported from `server/fssb/transport.py`.
+- `src/codec/fields.ts` - typed reader/writer mirroring the client decomposer
+  and composer, including the compressed-coordinate layout.
+- `src/codec/login.ts` - packet 3005, both variants, with the 66/67-length
+  tolerance and the variant-0 trash dword handled explicitly.
 
 ## Traps recorded in the code
 
@@ -71,3 +77,19 @@ debugging session:
    several frames must come from one client instance in order, or from fresh
    instances each; mixing them makes frames undecodable for reasons that look
    like an arithmetic bug.
+8. **3005 variant 0 has an uninitialised dword at offset 4.** A reference
+   client build leaves 0x1007DFD0 there. Code that reads it works locally and
+   fails against a real client. The builder zeroes it; the parser ignores it.
+9. **A fixed-width string field truncates.** 3005's account is 33 bytes and
+   password 17, NUL padded; an over-long value is stored as `size - 1` bytes
+   plus a terminator, so a parse does not return what was passed in.
+
+## Not ported
+
+**Big5 encoding.** Blocks 1-9 (ASCII) work; a non-ASCII account or password
+throws `LoginEncodeError` instead of being written as UTF-8. UTF-8 would put
+bytes on the wire that the client's Big5 reader turns into mojibake - a wrong
+password that looks like a working login, which is worse than a refusal.
+Decoding is real Big5 (`TextDecoder('big5')`), so a Big5 account sent by the
+client reads back correctly; only our encoding side is limited. Worth doing
+properly if non-ASCII credentials ever matter.
