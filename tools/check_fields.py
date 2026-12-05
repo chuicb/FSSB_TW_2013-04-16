@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""定點核對：人工讀過原始碼的 op，逐項比對抽取器輸出。
+
+這是 `gen_spec.py` 的護欄。抽取器是靜態分析 Hex-Rays 的輸出，會被
+「陣列別名」「直接 return」「多個寫入端」這些寫法騙；單靠它自己驗證
+自己沒有意義。所以這裡把**已經人工確認過**的長度寫死，抽取器一改動
+就會被抓到。
+
+每個期望值都附上判斷依據（原始碼位址或記憶體佈局）。
+
+用法：python3 tools/check_fields.py
+"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+d=json.load(open(os.path.join(HERE,'spec_fields.json')))
+SZ={'i8':1,'u8':1,'i16':2,'u16':2,'i32':4,'u32':4,'f32':4}
+def L(v): return sum(SZ.get(t, 15 if t=='bytes' else 0) for t,_ in v['fields'])
+def sets(e,side):
+    if side=='c2s':
+        return sorted({L(v) for s in e.get('c2s',[]) for v in s['variants']})
+    s=e.get('s2c')
+    return sorted({L(v) for v in s['variants']}) if s else []
+
+CASES = {
+ 1027: ('C2S[9,11,15,19] S2C[11,19]',
+        '練習版 3 座標 9/15；對戰版 4 座標 11/19；讀取端 sub_A22860 4 座標 11/19'),
+ 1028: ('C2S[7,11] S2C[7,11]', '3 u8 + 2 座標（sub_A1B640 讀 2 個）'),
+ 1031: ('C2S[13,17,21] S2C[17,21]',
+        '00993C60 一個 i32(13/17)；00A23920 兩個(17/21)；讀取端 17/21'),
+ 1032: ('C2S[2] S2C[2]', 'sub_A23EA0 讀 u8 + i8'),
+ 1033: ('C2S[7,13] S2C[7,13]', 'u8 + 3 座標（sub_A240E0）'),
+ 1034: ('C2S[10,16] S2C[10,16]', '3 u8 + 3 座標 + 尾 u8（sub_A1C7D0）'),
+ 1035: ('C2S[2] S2C[2]', 'sub_A1AFB0 讀 u8 + u8'),
+ 1001: ('C2S[9,15] S2C[9,15]', 'sub_A1B370 讀 3 u8 + 3 座標'),
+ 1000: ('C2S[20] S2C[24]',
+        'sub_A4E430 讀 u32(&v6) + u32(v13，v13[2] 宣告 → 2 個) + f32x3 = 4+8+12 = 24'),
+ 1200: ('C2S[] S2C[44]', 'sub_A572F0: u32x4 + f32x6，其中 v17[2] 讀兩次 → 4*4 + 8 + 24 = 44'),
+ 1102: ('C2S[4] S2C[4]', '單一 u32 handle'),
+}
+bad=0
+for op,(want,why) in CASES.items():
+    e=d.get(str(op))
+    if not e: print(f'  ?? {op} 不在抽取結果'); bad+=1; continue
+    c=sets(e,'c2s'); s=sets(e,'s2c')
+    got=f'C2S{c} S2C{s}'.replace(' ','')
+    ok = got==want.replace(' ','')
+    print(('  OK ' if ok else '  ✗  ')+f'{op}: {got}'+('' if ok else f'  期望 {want}'))
+    if not ok: print(f'      依據：{why}'); bad+=1
+print('定點核對:', 'ALL OK' if bad==0 else f'{bad} 處不符')
+sys.exit(1 if bad else 0)

@@ -21,6 +21,15 @@ export interface Variant {
   /** 該 variant 適用的壓縮模式；undefined = 兩種都適用 */
   compressed?: boolean;
   fields: Field[];
+  /**
+   * 條件式尾欄位：前面的 `fields` 都讀完後，只有當 `field` 這個欄位的值
+   * 等於 `equals` 時，才繼續讀 `tail`。
+   *
+   * 目前只有 6633 用到（原版 `sub_9848B0` / `sub_A580D0` 都是
+   * `if (a2 == 1)` 才帶 15 bytes 的 GUID）。這種封包長度由「資料內容」
+   * 決定，不能只看欄位表。
+   */
+  tailIf?: { field: string; equals: number; tail: Field[] };
   /** 反編譯碼中的額外資訊（條件、迴圈等） */
   note?: string;
 }
@@ -56,7 +65,27 @@ const CHARACTER_BLOCK: Field[] = [
   f('cash', 'u32', 'v36'),
 ];
 
-export const schemas: OpcodeSchema[] = [
+/**
+ * 6633：隊友／對手的 GUID 與名牌資料。
+ *
+ * 原版 `sub_9848B0`（寫）與 `sub_A580D0`（讀）都是 `if (a2 == 1)` 才帶
+ * 15 bytes 的 GUID + 2 個 u8，否則只有前 2 個 u8（共 4 bytes）。
+ * 同一 opcode 因此有 4 / 19 兩種長度，取決於第一個欄位的值。
+ */
+function mk6633(): OpcodeSchema {
+  const head = [f('kind','u8'), f('slot','u8')];
+  const tail = [f('guid','bytes:15'), f('f1','u8'), f('f2','u8')];
+  const one: Variant = { fields: head, tailIf: { field: 'kind', equals: 1, tail } };
+  return {
+    op: 6633,
+    name: '隊友 GUID／名牌（條件式尾欄位）',
+    c2s: [one],
+    s2c: [{ ...one, fields: [...head], tailIf: { field: 'kind', equals: 1, tail: [...tail] } }],
+  };
+}
+const SCHEMA_6633: OpcodeSchema = mk6633();
+
+const MANUAL_SCHEMAS: OpcodeSchema[] = [
   // ------------------------------------------------------------------
   {
     op: 1001,
@@ -149,6 +178,7 @@ export const schemas: OpcodeSchema[] = [
     name: '物件位置同步（三／四軸）',
     // C2S：練習版 00993AA0 送 3 軸（9/15），對戰版 00A225E0 送 4 軸（11/19）。
     // S2C：sub_A22860 一律讀 4 軸（11/19）。w 為第 4 個座標。
+    // 4 座標（對戰版 00A225E0 與所有 S2C 讀取端）
     c2s: [
       { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('w','half')] },
       { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('w','f32')] },
@@ -156,6 +186,16 @@ export const schemas: OpcodeSchema[] = [
     s2c: [
       { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half'), f('w','half')] },
       { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32'), f('w','f32')] },
+    ],
+    /**
+     * 練習版 00993AA0 只寫 3 座標（9 / 15 bytes）。
+     * 這不是「另一個 variant」，而是同一方向的較短形態——放在 note 是為了
+     * 不讓 `pick()` 誤選它去組包；`lengthSetsOf()` 會靠 `shortC2S` 得知
+     * 這個 opcode 的 C2S 不只一種長度。
+     */
+    shortC2S: [
+      { compressed: true, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','half'), f('y','half'), f('z','half')] },
+      { compressed: false, fields: [f('a','u8'), f('b','u8'), f('c','u8'), f('x','f32'), f('y','f32'), f('z','f32')] },
     ],
   },
   {
@@ -232,8 +272,402 @@ export const schemas: OpcodeSchema[] = [
     c2s: [{ fields: [f('a','u8'), f('b','u8')] }],
     s2c: [{ fields: [f('a','u8'), f('b','u8')] }],
   },
+  SCHEMA_6633,
 
 ];
+
+
+// ==== BEGIN AUTO-GENERATED（tools/gen_schemas_tail.py）====
+// 以下由 tools/gen_schemas_tail.py 從 tools/spec_fields.json 產生。
+// 欄位名稱一律是 f0, f1, …（語意未定）；note: 'auto' 表示未經人工確認。
+const AUTO_SCHEMAS: OpcodeSchema[] = [
+  {
+    op: 1000,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i32'), f('f1','i32'), f('f2','f32'), f('f3','f32'), f('f4','f32')] }, { fields: [f('f0','i32'), f('f1','i32'), f('f2','f32'), f('f3','f32'), f('f4','f32')] }],
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+  },
+  {
+    op: 1003,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i16'), f('f13','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i16'), f('f13','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u8'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u8'), f('f5','u16'), f('f6','u16'), f('f7','u16'), f('f8','u16'), f('f9','u16'), f('f10','u16'), f('f11','u16'), f('f12','u16'), f('f13','u8')] }],
+  },
+  {
+    op: 1004,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16')] }],
+  },
+  {
+    op: 1007,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','i32'), f('f7','i8'), f('f8','i8'), f('f9','i8'), f('f10','i8'), f('f11','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','i32'), f('f7','i8'), f('f8','i8'), f('f9','i8'), f('f10','i8'), f('f11','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16'), f('f6','i32'), f('f7','i8'), f('f8','i8'), f('f9','i8'), f('f10','i8'), f('f11','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16'), f('f6','i32'), f('f7','i8'), f('f8','i8'), f('f9','i8'), f('f10','i8'), f('f11','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','u32'), f('f7','u8'), f('f8','u8'), f('f9','u8'), f('f10','u8'), f('f11','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u16'), f('f6','u32'), f('f7','u8'), f('f8','u8'), f('f9','u8'), f('f10','u8'), f('f11','u8')] }],
+  },
+  {
+    op: 1008,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i8'), f('f6','i8'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'), f('f14','f32'), f('f15','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i8'), f('f6','i8'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'), f('f14','f32'), f('f15','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i8'), f('f6','i8'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i16'), f('f13','i16'), f('f14','i16'), f('f15','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i8'), f('f6','i8'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i16'), f('f13','i16'), f('f14','i16'), f('f15','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u8'), f('f5','u8'), f('f6','u8'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32'), f('f13','f32'), f('f14','f32'), f('f15','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u8'), f('f5','u8'), f('f6','u8'), f('f7','u16'), f('f8','u16'), f('f9','u16'), f('f10','u16'), f('f11','u16'), f('f12','u16'), f('f13','u16'), f('f14','u16'), f('f15','u8')] }],
+  },
+  {
+    op: 1009,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','f32'), f('f6','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i16'), f('f6','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i8'), f('f5','i16'), f('f6','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u8'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u8'), f('f5','u16'), f('f6','u16')] }],
+  },
+  {
+    op: 1011,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16'), f('f8','u16')] }],
+  },
+  {
+    op: 1012,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u8')] }],
+  },
+  {
+    op: 1013,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1015,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16')] }],
+  },
+  {
+    op: 1016,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','i32'), f('f8','i8'), f('f9','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','i32'), f('f8','i8'), f('f9','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i32'), f('f8','i8'), f('f9','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i32'), f('f8','i8'), f('f9','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','u32'), f('f8','u8'), f('f9','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u32'), f('f8','u8'), f('f9','u8')] }],
+  },
+  {
+    op: 1017,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16'), f('f8','u16'), f('f9','u16'), f('f10','u16'), f('f11','u16'), f('f12','u8')] }],
+  },
+  {
+    op: 1018,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16'), f('f9','i16'), f('f10','i16'), f('f11','i16'), f('f12','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32'), f('f11','f32'), f('f12','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16'), f('f8','u16'), f('f9','u16'), f('f10','u16'), f('f11','u16'), f('f12','u16')] }],
+  },
+  {
+    op: 1019,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','i8'), f('f6','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','i8'), f('f6','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i8'), f('f6','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i8'), f('f6','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','u8'), f('f6','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u8'), f('f6','u8')] }],
+  },
+  {
+    op: 1020,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','i8')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16'), f('f6','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16'), f('f6','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32'), f('f6','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u16'), f('f6','u8')] }],
+  },
+  {
+    op: 1021,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16'), f('f7','i16'), f('f8','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16'), f('f8','u16')] }],
+  },
+  {
+    op: 1022,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16')] }],
+  },
+  {
+    op: 1023,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1024,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1025,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1026,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1038,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+  },
+  {
+    op: 1039,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }],
+  },
+  {
+    op: 1040,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1041,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16')] }],
+  },
+  {
+    op: 1042,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16')] }],
+  },
+  {
+    op: 1043,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32')] }, { compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16')] }],
+  },
+  {
+    op: 1044,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i16'), f('f5','i16'), f('f6','i16')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','f32'), f('f5','f32'), f('f6','f32')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u16'), f('f5','u16'), f('f6','u16'), f('f7','u16')] }],
+  },
+  {
+    op: 1045,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8')] }],
+  },
+  {
+    op: 1046,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8')] }],
+  },
+  {
+    op: 1047,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8')] }],
+  },
+  {
+    op: 1060,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32')] }],
+  },
+  {
+    op: 1200,
+    name: '（自動抽取，語意未定）',
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32'), f('f2','u32'), f('f3','u32'), f('f4','u32'), f('f5','f32'), f('f6','f32'), f('f7','f32'), f('f8','f32'), f('f9','f32'), f('f10','f32')] }],
+  },
+  {
+    op: 1230,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8')] }],
+    s2c: [{ fields: [f('f0','u8')] }],
+  },
+  {
+    op: 1240,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8')] }],
+  },
+  {
+    op: 1242,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ compressed: false, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','f32'), f('f4','f32'), f('f5','i32'), f('f6','i8'), f('f7','i8')] }, { compressed: true, fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i16'), f('f4','i16'), f('f5','i32'), f('f6','i8'), f('f7','i8')] }],
+    s2c: [{ compressed: false, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','f32'), f('f4','f32'), f('f5','u32'), f('f6','u8'), f('f7','u8')] }, { compressed: true, fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u16'), f('f4','u16'), f('f5','u32'), f('f6','u8'), f('f7','u8')] }],
+  },
+  {
+    op: 1243,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8')] }],
+  },
+  {
+    op: 1244,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8')] }, { fields: [] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8')] }],
+  },
+  {
+    op: 1245,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 1300,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8')] }, { fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8')] }],
+  },
+  {
+    op: 1301,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8')] }],
+    s2c: [{ fields: [f('f0','u8')] }],
+  },
+  {
+    op: 1304,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8')] }],
+  },
+  {
+    op: 5014,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 5015,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6612,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }, { fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6613,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6619,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }, { fields: [f('f0','i32')] }],
+    s2c: [{ fields: [f('f0','u32')] }],
+  },
+  {
+    op: 6620,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i32')] }],
+    s2c: [{ fields: [f('f0','u32')] }],
+  },
+  {
+    op: 6621,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i32'), f('f1','i32')] }],
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32')] }],
+  },
+  {
+    op: 6622,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i32'), f('f1','i32')] }],
+    s2c: [{ fields: [f('f0','u32'), f('f1','u32')] }],
+  },
+  {
+    op: 6625,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }, { fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6627,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6628,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6632,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i32')] }],
+    s2c: [{ fields: [f('f0','u32')] }],
+  },
+  {
+    op: 6660,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [] }],
+    s2c: [{ fields: [] }],
+  },
+  {
+    op: 6702,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8'), f('f2','i8'), f('f3','i8'), f('f4','i32')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8'), f('f3','u8'), f('f4','u32')] }],
+  },
+  {
+    op: 6703,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8'), f('f1','i8')] }],
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8')] }],
+  },
+  {
+    op: 6704,
+    name: '（自動抽取，語意未定）',
+    s2c: [{ fields: [f('f0','u8'), f('f1','u8'), f('f2','u8')] }],
+  },
+  {
+    op: 6705,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i8')] }],
+    s2c: [{ fields: [f('f0','u8')] }],
+  },
+  {
+    op: 20005,
+    name: '（自動抽取，語意未定）',
+    c2s: [{ fields: [f('f0','i32')] }, { fields: [f('f0','i32'), f('f1','i32')] }],
+    s2c: [{ fields: [f('f0','u32')] }],
+  },
+];
+// ==== END AUTO-GENERATED ====
+
+export const schemas: OpcodeSchema[] = [...MANUAL_SCHEMAS, ...AUTO_SCHEMAS];
+
+
+/**
+ * 同一個方向所有變體的「可能長度集合」聯集。
+ *
+ * 用途：判斷能不能原樣轉發。1027 的 C2S 有兩種寫入端（練習版 3 座標、
+ * 對戰版 4 座標），但 `pick()` 只會回傳其中一種，光看 pick 的結果會誤判
+ * 成「跟 S2C 同形」。
+ */
+export function lengthSetsOf(s: OpcodeSchema | undefined, dir: 'c2s' | 's2c'): Set<number> | undefined {
+  const list = dir === 'c2s' ? [...(s?.c2s ?? []), ...(s?.shortC2S ?? [])] : s?.[dir];
+  if (!list?.length) return undefined;
+  const out = new Set<number>();
+  for (const v of list) {
+    const base = fixedLength(v);
+    if (base === undefined) return undefined;
+    out.add(base);
+    if (v.tailIf) {
+      const w = fixedLengthWithTail(v);
+      if (w === undefined) return undefined;
+      out.add(w);
+    }
+  }
+  return out;
+}
 
 /** 取某個 opcode 的欄位描述；找不到回 undefined。 */
 export function lookup(op: number): OpcodeSchema | undefined {
@@ -247,14 +681,44 @@ export function pick(variants: Variant[] | undefined, compressed: boolean): Vari
 }
 
 /** 該 opcode / 方向的固定長度（無變長欄位時才有值）。 */
+/** 單一欄位的固定 byte 數；變長欄位（bytes:name）回 undefined。 */
+export function fieldSize(type: string): number | undefined {
+  const [kind, ref] = type.split(':');
+  switch (kind) {
+    case 'u8': case 'i8': return 1;
+    case 'u16': case 'i16': case 'half': return 2;
+    case 'u32': case 'i32': case 'f32': return 4;
+    case 'bytes': return /^\d+$/.test(ref ?? '') ? Number(ref) : undefined;
+    default: return undefined;      // bytes:name 長度由前面的欄位決定
+  }
+}
+
+/**
+ * 這個 variant 的固定長度；變長就回 undefined。
+ *
+ * 有 `tailIf` 時回傳「最小長度」（不含條件式尾欄位），因為實際長度要看
+ * 資料內容。要算含尾巴的長度請用 `fixedLengthWithTail()`。
+ */
 export function fixedLength(v: Variant | undefined): number | undefined {
   if (!v) return undefined;
-  const SIZE: Record<string, number> = { u8: 1, i8: 1, u16: 2, i16: 2, u32: 4, i32: 4, f32: 4, half: 2 };
   let n = 0;
   for (const fl of v.fields) {
-    const kind = fl.type.split(':')[0];
-    if (SIZE[kind] === undefined) return undefined;
-    n += SIZE[kind];
+    const s = fieldSize(fl.type);
+    if (s === undefined) return undefined;
+    n += s;
+  }
+  return n;
+}
+
+/** 含條件式尾欄位的最大長度（用於「可能的長度集合」）。 */
+export function fixedLengthWithTail(v: Variant | undefined): number | undefined {
+  const base = fixedLength(v);
+  if (base === undefined || !v?.tailIf) return base;
+  let n = base;
+  for (const fl of v.tailIf.tail) {
+    const s = fieldSize(fl.type);
+    if (s === undefined) return undefined;
+    n += s;
   }
   return n;
 }

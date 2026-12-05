@@ -39,6 +39,44 @@ def balance(s):
     return s.count('{') - s.count('}')
 
 
+def build_alias_map(lines_in_fn):
+    """把「陣列變數 + 元素索引」對到真正的元素型別。
+
+    Hex-Rays 常把連續呼叫的讀取結果塞進同一個陣列，例如 S2C 1042：
+
+        unsigned __int16 v8[4];                 // 4 個 u16 = 8 bytes
+        sub_C6F140(a1, &v9);                    // 元素 0 -> v9
+        sub_C6F140(a1, v8);                     // 元素 1 -> v8[0]
+        *a6   = sub_A424B0(v9);
+        a6[2] = sub_A424B0(v8[0]);
+        *a7   = sub_A424B0(v8[2]);              // <-- v8[2] 是第三次讀取
+
+    只看呼叫行會算成 2 次讀取（少一個 u16），因為 `v8[2]` 的索引不在呼叫行裡。
+    這裡掃描整個函式，把 `v8[...]` 出現過的索引找出來，推得真實元素數。
+    """
+    decl = {}      # name -> (元素大小 bytes, 宣告元素數)
+    elems = {}     # name -> 該陣列被用到的最大元素索引
+    rx_decl = re.compile(r'^\s*(?:unsigned |signed )?(?:__int8|__int16|char|short|int)\s+'
+                         r'(\w+)\s*\[\s*(\d+)\s*\]\s*;')
+    for ln in lines_in_fn:
+        m = rx_decl.match(ln)
+        if m:
+            name, n = m.group(1), int(m.group(2))
+            base = re.search(r'(char|__int8)\b', ln)
+            decl[name] = (1 if base else 2, n)
+    if not decl:
+        return {}
+    for ln in lines_in_fn:
+        for name in decl:
+            # v8[2] 這種帶索引的用法（排除宣告行本身）
+            for m in re.finditer(re.escape(name) + r'\s*\[\s*(\d+)\s*\]', ln):
+                if 'BYREF' in ln and '[' in ln and m.start() < ln.find('BYREF'):
+                    continue
+                elems[name] = max(elems.get(name, 0), int(m.group(1)))
+    # 回傳「每個元素佔幾個 primitive」：u16 陣列的一個元素就是一次 u16 讀取
+    return {n: (decl[n][0], decl[n][1], elems.get(n, 0)) for n in decl}
+
+
 def parse_body(addr, prim_map, loop_call):
     """Return list of records:
          ('C', cond, depth)          control statement
@@ -53,6 +91,19 @@ def parse_body(addr, prim_map, loop_call):
     depth = 0
     recs = []
     loop_stack = []
+    fn_lines = LINES[a:b]
+    alias = build_alias_map(fn_lines)
+    # 統計每個陣列變數在函式裡被當成「讀取目標」幾次（呼叫行等級）
+    alias_calls = {}
+    _rx_any = re.compile(r'\b(' + '|'.join(list(prim_map) + [loop_call]) + r')\s*\((.*)$')
+    for ln in fn_lines:
+        mm = _rx_any.search(ln.strip())
+        if not mm:
+            continue
+        tgt = mm.group(2).strip().rstrip('); ,').split(',')[-1].strip()
+        am2 = re.match(r'&?(\w+)', tgt)
+        if am2 and am2.group(1) in alias:
+            alias_calls[am2.group(1)] = alias_calls.get(am2.group(1), 0) + 1
     alt = '|'.join(list(prim_map) + [loop_call])
     rx = re.compile(r'^(?:(?:.*?=\s*)|(?:return\s+))?(' + alt + r')\s*\((.*)$')
     for k in range(a + 1, b):
@@ -76,6 +127,20 @@ def parse_body(addr, prim_map, loop_call):
             ty = prim_map.get(m.group(1))
             if ty:
                 recs.append(('P', ty, m.group(2).strip()[:70], depth, bool(loop_stack)))
+                # 陣列別名修正：若這次讀取的目標是 vX，而 vX[k] 在函式稍後
+                # 還有 k>0 的用法（代表還有後續讀取被 Hex-Rays 併進同一陣列），
+                # 就補上缺的讀取次數。
+                arg = m.group(2).strip().rstrip('); ,')
+                target = arg.split(',')[-1].strip()
+                am = re.match(r'&?(\w+)', target)
+                if am and am.group(1) in alias:
+                    _size, _n_decl, maxidx = alias[am.group(1)]
+                    # 這個陣列被讀了幾次「呼叫行」？
+                    seen = alias_calls.get(am.group(1), 0)
+                    # 真正需要的元素數 = max(實際用到的索引+1, 呼叫次數)
+                    need = max(maxidx + 1, seen)
+                    for _ in range(max(0, need - seen)):
+                        recs.append(('P', ty, m.group(2).strip()[:70], depth, bool(loop_stack)))
             depth += balance(st)
             continue
         if re.match(r'^(if|for|while|else|switch|case|do)\b', st):

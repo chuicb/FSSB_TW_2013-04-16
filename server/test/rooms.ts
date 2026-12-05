@@ -7,7 +7,7 @@
  * `00A572F0` → `sub_A57890` 那套「解析後重建」流程存在的理由。
  */
 import assert from 'node:assert';
-import { broadcast, createRoom, getRoom, join, leave, relay, roomOf } from '../src/rooms.ts';
+import { broadcast, createRoom, getRoom, join, leave, relay, relayAuto, roomOf } from '../src/rooms.ts';
 import { lookup, pick } from '../src/schemas.ts';
 import { Reader } from '../src/codec.ts';
 import { build1027, parse1027 } from '../src/ops/motion.ts';
@@ -129,6 +129,67 @@ function fakeMember(sid: string, box: Got[]) {
   }
 
   check(py.relay.length + py.drop.length === 72, `派發表應 72 項（實得 ${py.relay.length + py.drop.length}）`);
+
+  // 每個有 handler 的 opcode 都應該有 schema，否則 relayAuto() 只能 skip
+  const sc0 = await import('../src/schemas.ts');
+  const noSchema = py.relay.filter((o: number) => !sc0.lookup(o) && ![1101, 1102, 1103].includes(o));
+  check(noSchema.length === 0, `轉發 op 缺 schema：${noSchema.join(',')}`);
+}
+
+// ---- 5b. relayAuto 的模式判斷 ----------------------------------------
+{
+  const room = createRoom();
+  const got: Got[] = [];
+  join(room.id, fakeMember('TX', got));
+  const sc = await import('../src/schemas.ts');
+
+  // 1028：C2S 與 S2C 都有 7/11 兩種，必須重組（座標 i16→u16 也不同）
+  {
+    const sh = sc.lookup(1028)!;
+    const r = relayAuto(room, 'RX', 1028,
+      build1028ForTest(), sc.pick(sh.c2s, false), sc.pick(sh.s2c, false),
+      { c2s: sc.lengthSetsOf(sh, 'c2s'), s2c: sc.lengthSetsOf(sh, 's2c') });
+    check(r.mode === 'relay', `1028 應重組（實得 ${r.mode}）`);
+  }
+
+  // 1032：兩邊都只有 2 bytes、無條件分支 → 可原樣轉發
+  {
+    const sh = sc.lookup(1032)!;
+    const body = new Uint8Array([3, 4]);
+    const r = relayAuto(room, 'RX', 1032, body,
+      sc.pick(sh.c2s, false), sc.pick(sh.s2c, false),
+      { c2s: sc.lengthSetsOf(sh, 'c2s'), s2c: sc.lengthSetsOf(sh, 's2c') });
+    check(r.mode === 'pass', `1032 應原樣轉發（實得 ${r.mode}）`);
+    const last = got[got.length - 1];
+    check(last.op === 1032 && last.payload.length === 2, '1032 收件者拿到原樣 2 bytes');
+    check(last.payload[0] === 3 && last.payload[1] === 4, '1032 內容未被改動');
+  }
+
+  // 6633：有條件式尾欄位，一定要重組（不能靠長度猜）
+  {
+    const sh = sc.lookup(6633)!;
+    const body = new Uint8Array([1, 9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 7, 8]);
+    const r = relayAuto(room, 'RX', 6633, body,
+      sc.pick(sh.c2s, false), sc.pick(sh.s2c, false),
+      { c2s: sc.lengthSetsOf(sh, 'c2s'), s2c: sc.lengthSetsOf(sh, 's2c') });
+    check(r.mode === 'relay', `6633 應重組（實得 ${r.mode}）`);
+    const last = got[got.length - 1];
+    check(last.payload.length === 19, `6633 重組後應 19 bytes（實得 ${last.payload.length}）`);
+    check(last.payload[0] === 1, '6633 kind 保留');
+    // 19 bytes = kind(1) + slot(1) + GUID(15) + f1(1) + f2(1)
+    check(last.payload[2] === 1 && last.payload[16] === 15, '6633 15 bytes GUID 原樣搬移');
+    check(last.payload[17] === 7 && last.payload[18] === 8, '6633 尾欄位 f1/f2 保留');
+  }
+
+  // 沒有欄位表 → skip，不可亂轉發
+  {
+    const sh = sc.lookup(1300);   // 目前沒有 schema
+    if (!sh) {
+      const r = relayAuto(room, 'RX', 1300, new Uint8Array(4), undefined, undefined);
+      check(r.mode === 'skip' && r.sent === 0, `無 schema 應 skip（實得 ${r.mode}）`);
+    }
+  }
+  leave('TX');
 }
 
 // ---- 6. 沒有房間時 relay 不應被呼叫（handlers 端負責判斷）-------------
@@ -149,7 +210,16 @@ function fakeMember(sid: string, box: Got[]) {
   leave('A');
 }
 
+/** 11 bytes 的 1028（未壓縮）：3 個 u8 + 2 個 f32。 */
+function build1028ForTest(): Uint8Array {
+  const b = new Uint8Array(11);
+  b[0] = 7; b[1] = 8; b[2] = 9;
+  new DataView(b.buffer).setFloat32(3, 3.5, true);
+  new DataView(b.buffer).setFloat32(7, -1.5, true);
+  return b;
+}
+
 console.log(bad === 0
-  ? 'PASS: 房間廣播與 1027 格式升級正確'
+  ? 'PASS: 房間廣播、1027 格式升級與 relayAuto 模式判斷都正確'
   : `${bad} 項失敗`);
 assert.equal(bad, 0);

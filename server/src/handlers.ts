@@ -9,10 +9,10 @@
 import type { Socket } from 'node:net';
 import type { Coder } from './coder.ts';
 import { Reader, Writer } from './codec.ts';
-import { fixedLength, lookup, pick, type Variant } from './schemas.ts';
+import { fixedLength, lengthSetsOf, lookup, pick, type Variant } from './schemas.ts';
 import { getAccount, selected } from './gamedata.ts';
 import { settings } from './settings.ts';
-import { relay, roomOf } from './rooms.ts';
+import { relayAuto, roomOf } from './rooms.ts';
 import { buildLoginS2C, buildUserListS2C, parseLoginC2S } from './ops/login.ts';
 import { readFileSync } from 'node:fs';
 
@@ -128,12 +128,19 @@ for (const op of RELAY_OPS) {
     // 沒有房間就沒有收件者：原版此時也只是改完本機狀態就結束
     if (!room) return;
 
-    try {
-      const { sent } = relay(room, ctx.conn.sid, op, ctx.payload, rx, tx);
-      if (process.env.LOG !== '0' && sent) console.log(`[${op}]   → 房間 ${room.id} 廣播 ${sent} 人`);
-    } catch (e) {
-      // 含變長欄位（bytes/str）的 opcode 目前不做重組，稍後補
-      console.log(`! [${op}] 廣播失敗：${(e as Error).message}`);
+    // 有欄位表就依 C2S/S2C 是否同形決定「重組」或「原樣轉發」；
+    // 沒有欄位表（59 個 opcode 尚未建表）時 relayAuto 會回 skip，
+    // 這裡把它記下來而不是靜默丟掉。
+    const { mode, sent } = relayAuto(room, ctx.conn.sid, op, ctx.payload, rx, tx, {
+      c2s: lengthSetsOf(s, 'c2s'),
+      s2c: lengthSetsOf(s, 's2c'),
+    });
+    if (mode === 'skip') {
+      if (process.env.LOG !== '0') console.log(`[${op}]   ⚠ 無欄位表，未轉發`);
+      return;
+    }
+    if (process.env.LOG !== '0' && sent) {
+      console.log(`[${op}]   → 房間 ${room.id} 廣播 ${sent} 人（${mode === 'pass' ? '原樣' : '重組'}）`);
     }
   });
 }

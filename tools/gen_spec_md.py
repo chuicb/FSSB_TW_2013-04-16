@@ -176,6 +176,32 @@ SEMANTICS = {
         '另外 **1035** 是同一個家族的第九個成員（與 1032 同型的兩位元組封包，',
         '寫入端 `00990E30` / `00A1AE70`，讀取端 `sub_A1AFB0`），先前漏掉，已補上。',
         '',
+        '#### 轉發時「重組」還是「原樣轉發」',
+        '',
+        '`server/src/rooms.ts` 的 `relayAuto()` 會自動判斷：只有當',
+        '**兩個方向的所有變體長度集合都只有一個元素且相等**時，才原樣轉發；',
+        '否則逐欄位重組。判斷必須用「所有變體的長度集合」而不是單一 variant，',
+        '否則 1027 這種「練習版 3 座標、對戰版 4 座標」的 opcode 會被誤判。',
+        '',
+        '| opcode | C2S 長度集合 | S2C 長度集合 | 處理 |',
+        '|---|---|---|---|',
+        '| 1027 | 9, 11, 15, 19 | 11, 19 | 重組 |',
+        '| 1028、1033、1034 | 7/11、7/13、10/16 | 同 | 重組（座標 i16→u16） |',
+        '| 1031 | 13, 17, 21 | 17, 21 | 重組 |',
+        '| 1032、1035 | 2 | 2 | 原樣轉發 |',
+        '| 6633 | 2, 19 | 2, 19 | 重組（條件式尾欄位） |',
+        '',
+        '目前的統計（`server/test/rooms.ts` 會驗證）：**22 個可原樣轉發、',
+        '35 個必須重組、0 個無法處理**。少的 2 個是 1029/1030 —— 它們沒有',
+        'handler（原版收到就丟棄），只有 S2C 用的欄位表。',
+        '',
+        '#### 6633：長度由資料內容決定',
+        '',
+        '`sub_9848B0`（寫）與 `sub_A580D0`（讀）都是 `if (a2 == 1)` 才帶',
+        '15 bytes 的 GUID 與 2 個 u8，否則只有前 2 個 u8。所以 6633 有',
+        '**2 / 19 兩種長度，取決於第一個欄位的值**。schema 用 `tailIf` 表達，',
+        '`fixedLength()` 回傳最小長度、`fixedLengthWithTail()` 回傳完整長度。',
+        '',
     ],
     1029: [
         '**物件速度／朝向向量**。`u32 a, u32 b, u32 c` + `f32 ×3`，固定 24 bytes，',
@@ -805,7 +831,7 @@ def main():
     w('  src/ops/motion.ts      球場物件同步 1027–1034 的組包／解析')
     w('  src/rooms.ts           房間成員與廣播（解析 → 重組 → 逐人送出）')
     w('  src/settings.ts        壓縮開關（原版 dword_11B6A68 / dword_11B696C）')
-    w('  test/rooms.ts          廣播與 1027 格式升級')
+    w('  test/rooms.ts          廣播、1027 格式升級、relayAuto 模式判斷')
     w('  test/e2e_room.ts       真 TCP：兩人房間的 1027 廣播')
     w('  ../tools/relay_ops.json  原版轉發清單（由 tools/gen_relay.py 產生）')
     w('  test/motion.ts         1027–1034 欄位往返與長度')
@@ -817,7 +843,7 @@ def main():
     w('```')
     w('')
     w('```bash')
-    w('bash server/test/run_all.sh        # 全套（12 個測試段，全綠）')
+    w('bash server/test/run_all.sh        # 全套（13 個測試段，全綠）')
     w('PORT=10001 LOG=1 node --experimental-strip-types server/src/server.ts')
     w('```')
     w('')
@@ -853,7 +879,8 @@ def main():
     w('| 其餘 opcode 語意 | 部分 | 只有少數 op 有 handler 字串佐證（如 66xx 的違規訊息） |')
     w('| 房間成員／加入離開 | **骨架完成** | `src/rooms.ts`；尚未接 1200/1230/1300 等房間 opcode |')
     w('| 遊戲邏輯（對戰、物理、判定） | 未開始 | 轉發已通；判定與計分（6702–6705）待實作 |')
-    w('| 變長欄位的轉發 | 未開始 | `relay()` 目前只支援固定長度欄位（1027–1035 都是固定） |')
+    w('| 條件式長度（6633） | **完成** | `tailIf` 表達「2 / 19 兩種長度」，往返通過 |')
+    w('| opcode 欄位表 | **74 個全部建表** | 14 個人工確認 + 60 個由 `tools/gen_schemas_tail.py` 自動抽取（標 `auto`） |')
     w('| 資料表（角色／道具／技能） | 未開始 | `*.pak` 為客戶端資源，需另做解包 |')
     w('| `dword_11B6A68` / `dword_11B696C` | 未定位 | 壓縮開關；多次搜尋無賦值點，推測由設定檔載入 |')
     w('')
@@ -893,9 +920,14 @@ def main():
     w('| `tools/coder_difftest.py` | 與原版逐位元對照（60 組單封包 + 11 包連續） |')
     w('| `tools/gen_vectors.py` | 由原版二進位產生 `server/test/vectors.json` |')
     w('| `server/` | 可執行的最小伺服器（TS，Node/Bun 皆可） |')
-    w('| `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json`。'
-      '`return sub_C6F2C0(...)` 這種「直接 return」的讀取也算一筆；'
-      '`sub_C6F2C0` 在讀取端是 f32（座標），不是 u32 |')
+    w('| `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json`。已修三個 bug：'
+      '(1) `return sub_C6F2C0(...)` 這種直接 return 的讀取原本被忽略；'
+      '(2) `sub_C6F2C0` 在讀取端是 f32（座標）不是 u32；'
+      '(3) 陣列別名——`v8[2]` 這種用法代表還有後續讀取被 Hex-Rays 併進同一陣列 |')
+    w('| `tools/check_fields.py` | **抽取器的護欄**：11 個人工確認過的 op 的長度寫死，'
+      '抽取器一改動就會被抓到 |')
+    w('| `tools/gen_relay.py` | 從 `00A4BE60` 算「哪些 opcode 會被轉發」→ `relay_ops.json` |')
+    w('| `tools/gen_schemas_tail.py` | 從 `spec_fields.json` 產生 schemas.ts 的補充區塊（60 個 op） |')
     w('| `tools/gen_spec_md.py` | 產生本文件 |')
     w('| `tools/dispatch_final.json` | 派發表原始資料 |')
     w('| `tools/appendix_ops.md` | 逐 op 完整欄位序（附原始碼片段） |')

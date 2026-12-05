@@ -21,7 +21,14 @@ export type FieldType =
   | 'u8' | 'i8' | 'u16' | 'i16' | 'u32' | 'i32'
   | 'f32'
   | 'half'
-  | `bytes:${string}`      // 長度取自先前讀到的某欄位
+  | `bytes:${string}`      // 長度取自先前讀到的某欄位（變長）
+  /**
+   * 固定 N bytes 的緩衝區，例如 6633 的 15 bytes GUID。
+   *
+   * `bytes:15` 這種「ref 是數字」的形式就是固定長度；ref 不是數字時才當成
+   * 「先前的某個欄位名」。這樣兩者可以共用同一個型別字串。
+   */
+  | `bytes:${number}`
   | `str:${string}`;
 
 export interface Field {
@@ -94,7 +101,11 @@ export class Reader {
       case 'i32': v = this.i32(); break;
       case 'f32': v = this.coord(); break;
       case 'half': v = this.half(); break;
-      case 'bytes': v = this.bytes(this.vars[ref!] ?? 0); break;
+      case 'bytes': {
+        const n = /^\d+$/.test(ref ?? '') ? Number(ref) : (this.vars[ref!] ?? 0);
+        v = this.bytes(n);
+        break;
+      }
       case 'str': v = this.str(this.vars[ref!] ?? 0); break;
       default: throw new Error(`unknown field type ${f.type}`);
     }

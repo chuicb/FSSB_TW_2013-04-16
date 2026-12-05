@@ -39,7 +39,7 @@
  */
 
 import { Reader, Writer } from './codec.ts';
-import type { Variant } from './schemas.ts';
+import { fixedLength, fixedLengthWithTail, type Field, type Variant } from './schemas.ts';
 import { settings } from './settings.ts';
 
 /** 房間裡的一個玩家（由 server.ts 提供實作）。 */
@@ -135,12 +135,14 @@ export function relay(
   return { payload: out, sent: broadcast(room, from, op, out) };
 }
 
-/** 固定長度欄位的 byte 數；變長欄位回 -1。 */
+/** 固定長度欄位的 byte 數；變長欄位（bytes:name）回 -1。 */
 function sizeOf(type: string): number {
-  switch (type) {
+  const [kind, ref] = type.split(':');
+  switch (kind) {
     case 'u8': case 'i8': return 1;
     case 'u16': case 'i16': case 'half': return 2;
     case 'u32': case 'i32': case 'f32': return 4;
+    case 'bytes': return /^\d+$/.test(ref ?? '') ? Number(ref) : -1;
     default: return -1;
   }
 }
@@ -164,8 +166,92 @@ function readVariant(payload: Uint8Array, v: Variant): Record<string, any> {
       Object.assign(out, r.struct([f]));
       continue;
     }
-    if (r.remaining < n) { out[f.name] = 0; continue; }
+    // 尾端不足時補 0；fixed 型別補一個全 0 的緩衝區
+    if (r.remaining < n) {
+      out[f.name] = f.type.startsWith('bytes:') ? new Uint8Array(n) : 0;
+      continue;
+    }
     out[f.name] = r.readField(f);
+  }
+  // 條件式尾欄位：控制欄位等於指定值時才讀
+  if (v.tailIf && Number(out[v.tailIf.field]) === v.tailIf.equals) {
+    for (const f of v.tailIf.tail) {
+      const n = sizeOf(f.type);
+      if (n < 0) { Object.assign(out, r.struct([f])); continue; }
+      if (r.remaining < n) {
+        out[f.name] = f.type.startsWith('bytes:') ? new Uint8Array(n) : 0;
+        continue;
+      }
+      out[f.name] = r.readField(f);
+    }
+  }
+  return out;
+}
+
+/**
+ * 原樣轉發（不做欄位重組）。
+ *
+ * 只有在「C2S 與 S2C 的欄位表完全相同」時才安全 —— 也就是沒有壓縮切換、
+ * 沒有條件式尾欄位、沒有多個寫入端長度不同的情況。
+ *
+ * 呼叫端必須自己確認這件事；`relayAuto()` 會檢查並在 unsafe 時拒絕。
+ */
+export function passThrough(room: Room, from: string, op: number, payload: Uint8Array): number {
+  return broadcast(room, from, op, payload);
+}
+
+/**
+ * 依「C2S / S2C 的固定長度是否一致」自動決定要重組還是原樣轉發。
+ *
+ * 回傳 `{ mode, sent }`：`mode` 是 `'relay'` 或 `'pass'`，方便 log 與測試。
+ * 若兩邊長度不一致就一定要重組；重組失敗（例如有變長欄位）則回傳
+ * `{ mode: 'skip', sent: 0 }` 而不拋例外，讓呼叫端決定要不要記錄。
+ */
+export function relayAuto(
+  room: Room, from: string, op: number, payload: Uint8Array,
+  rx?: Variant, tx?: Variant,
+  /** 該 opcode 兩個方向「所有變體」的長度集合；用來避免誤判同形 */
+  shape?: { c2s?: Set<number>; s2c?: Set<number> },
+): { mode: 'relay' | 'pass' | 'skip'; sent: number } {
+  if (!rx || !tx) {
+    // 沒有欄位表：只有在什麼都不確定的情況下才冒險原樣轉發是不安全的，
+    // 所以一律 skip，交由呼叫端記錄。
+    return { mode: 'skip', sent: 0 };
+  }
+  // 「同形」的判斷必須保守：只要 opcode 有多個寫入端導致 C2S 有兩種長度
+  // （例如 1027 的練習版 3 座標 / 對戰版 4 座標），就不能原樣轉發。
+  const rxSet = shape?.c2s ?? lengthSet(rx);
+  const txSet = shape?.s2c ?? lengthSet(tx);
+  const sameShape =
+    (rx.compressed ?? false) === (tx.compressed ?? false) &&
+    !rx.tailIf && !tx.tailIf &&
+    rxSet !== undefined && txSet !== undefined &&
+    rxSet.size === 1 && txSet.size === 1 && [...rxSet][0] === [...txSet][0];
+
+  if (sameShape) {
+    return { mode: 'pass', sent: passThrough(room, from, op, payload) };
+  }
+  try {
+    const { sent } = relay(room, from, op, payload, rx, tx);
+    return { mode: 'relay', sent };
+  } catch {
+    return { mode: 'skip', sent: 0 };
+  }
+}
+
+/**
+ * 這個 variant 所有可能的固定長度；有變長欄位就回 undefined。
+ *
+ * 有 `tailIf` 時把「不含尾巴」與「含尾巴」都算進去。
+ */
+export function lengthSet(v: Variant): Set<number> | undefined {
+  const base = fixedLength(v);
+  if (base === undefined) return undefined;
+  const out = new Set<number>([base]);
+  if (v.tailIf) {
+    const withTail = fixedLengthWithTail(v);
+    if (withTail === undefined) return undefined;
+    out.add(withTail);
   }
   return out;
 }
@@ -173,21 +259,33 @@ function readVariant(payload: Uint8Array, v: Variant): Record<string, any> {
 /** 依欄位表把值序列化（不經 Writer 的 struct，方便補預設值）。 */
 function writeVariant(v: Variant, values: Record<string, any>): Uint8Array {
   const w = new Writer(v.compressed ?? settings.compressBattle);
-  for (const f of v.fields) {
-    const val = values[f.name] ?? 0;
-    switch (f.type) {
-      case 'u8': w.u8(val); break;
-      case 'i8': w.i8(val); break;
-      case 'u16': w.u16(val); break;
-      case 'i16': w.i16(val); break;
-      case 'u32': w.u32(val); break;
-      case 'i32': w.i32(val); break;
-      case 'f32': w.f32(val); break;
-      case 'half': w.half(val); break;
-      // 變長欄位（bytes/str）不適合走這條路：長度要由前面的欄位決定，
-      // 直接原樣轉發明文會更安全。
-      default: throw new Error(`relay: 不支援的欄位型別 ${f.type}`);
+  const emit = (list: Field[]) => {
+    for (const f of list) {
+      const val = values[f.name] ?? 0;
+      const [kind, ref] = f.type.split(':');
+      switch (kind) {
+        case 'u8': w.u8(val); break;
+        case 'i8': w.i8(val); break;
+        case 'u16': w.u16(val); break;
+        case 'i16': w.i16(val); break;
+        case 'u32': w.u32(val); break;
+        case 'i32': w.i32(val); break;
+        case 'f32': w.f32(val); break;
+        case 'half': w.half(val); break;
+        case 'bytes':
+          // 固定長度緩衝區（ref 是數字）原樣搬移；變長的走 relay 以外的方法
+          if (!/^\d+$/.test(ref ?? '')) throw new Error(`relay: 變長欄位 ${f.type}`);
+          w.bytes(val instanceof Uint8Array ? val : new Uint8Array(Number(ref)));
+          break;
+        default: throw new Error(`relay: 不支援的欄位型別 ${f.type}`);
+      }
     }
+  };
+  emit(v.fields);
+  // 條件式尾欄位：只有當控制欄位等於指定值時才寫尾巴
+  if (v.tailIf) {
+    const ctrl = values[v.tailIf.field];
+    if (Number(ctrl) === v.tailIf.equals) emit(v.tailIf.tail);
   }
   return w.build();
 }
