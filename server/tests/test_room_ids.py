@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""The room layer has its own dispatcher - check the table and what it implies.
+"""The receive path is three layers deep - check all three tables.
 
 `sub_6F4690` is the lobby layer (96 ids).  `CInterfaceLayer_Room::sub_80D250` is
 the room layer (107 ids).  They are separate switches on separate objects, and
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 sys.path.insert(0, os.path.join(HERE, '..', '..'))
 
-from fssb import lobby_ids, room_ids
+from fssb import base_ids, lobby_ids, room_ids
 
 
 def main():
@@ -57,6 +57,33 @@ def main():
           len(differing) > 30, '%d of %d' % (len(differing), len(both)))
     check('9301 is one of the few that agree',
           lobby_ids.HANDLERS.get(9301) == room_ids.HANDLERS.get(9301))
+
+    # ---- the base layer: CInterfaceLayer::sub_5EB290 --------------------
+    print()
+    print('  base layer (CInterfaceLayer::sub_5EB290):')
+    check('66 ids at the base layer', len(base_ids.ALL) == 66,
+          str(len(base_ids.ALL)))
+    check('36 handled here / 30 forwarded to interface 76',
+          (len(base_ids.HANDLERS), len(base_ids.FORWARDED)) == (36, 30),
+          '%d/%d' % (len(base_ids.HANDLERS), len(base_ids.FORWARDED)))
+    check('8370 is the interface-76 creation trigger',
+          base_ids.is_forwarded(8370))
+    check('6420 is a vtable arm at THIS layer (VT[44])',
+          base_ids.handler(6420) == 'VT[44]', str(base_ids.handler(6420)))
+    check('6420/6421/6422/6423 map to VT 44/45/47/46',
+          [base_ids.handler(i) for i in (6420, 6421, 6422, 6423)]
+          == ['VT[44]', 'VT[45]', 'VT[47]', 'VT[46]'])
+
+    only_base = [i for i in base_ids.ALL
+                 if i not in lobby_ids.ALL and i not in room_ids.ALL]
+    check('58 ids exist ONLY at the base layer', len(only_base) == 58,
+          str(len(only_base)))
+
+    # the three tables must not be confused for each other
+    check('lobby handler is not reused as a base handler',
+          lobby_ids.HANDLERS.get(1501) != base_ids.handler(1501))
+    check('room handler is not reused as a base handler',
+          room_ids.HANDLERS.get(1501) != base_ids.handler(1501))
 
     print()
     print('%s' % ('ALL PASS' if ok else 'FAILED'))

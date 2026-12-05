@@ -239,7 +239,11 @@ python3 analysis/verify_4010.py             # -> 4010 格式驗證
 > 已實作的封包（6011/6077/3002/6167/7415/3450）**不受影響**，
 > 因為它們的 handler 都是靠 unicorn 執行驗證獨立確認的。
 
-### ⚠ 派發其實有兩層
+### ⚠ 派發其實有三層
+
+封包進來的真正入口是 **基類** `CInterfaceLayer::sub_5EB290`（66 個 id）。
+它自己處理 36 個，另外 30 個轉給**介面 76 = `CInterfaceLayer_Tournament`**
+（`sub_5EB9C0`，用 `push 0x4C` 取，檢查 `iface+148` 是否存活）。
 
 `sub_6F4690` **只是大廳層**。房間層是另一個 switch：
 `CInterfaceLayer_Room::sub_80D250`，**107 個 id**。
@@ -250,9 +254,17 @@ python3 analysis/verify_4010.py             # -> 4010 格式驗證
 
 | 層 | 模組 | id 數 |
 |---|---|---|
+| 基類 | `fssb/base_ids.py` | 66（36 本地＋30 轉錦標賽） |
 | 大廳 | `fssb/lobby_ids.py` | 96 |
 | 房間 | `fssb/room_ids.py` | 107 |
 
+**58 個 id 只存在於基類層**，兩個下層表都沒有。
+
+> 順帶解掉一個長期懸案：帳本說的「8 個 vtable arm」裡，有 5 個
+> （5202/6030/6084/6835/7112）**在房間層是普通 case**，handler 就在表上，
+> 根本不用解 vtable；另外 3 個（6420/6421/8281）屬於基類層，`VT[n]`
+> 就是 `(*this)[n]`。見帳本 §5b。
+>
 > 另外修掉一個舊錯誤：`lobby_ids.py` 曾有 5 個 id（4010/6017/6896/7301/8070）
 > 的 handler 被寫成 `sub_68E9F0`。那是**單例 getter**，不是 handler——
 > 舊掃描取了 arm 裡第一個 `call`，而這 5 個 arm 都是先取單例再呼叫。
