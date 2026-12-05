@@ -123,14 +123,31 @@ ckey = LE32(reply[7..10]) ^ 0x177EEA12
 | `+0x84` | u32 | 接收金鑰 D |
 | `+0x8C` | u32 | 送出序號 |
 | `+0x90` | u32 | 接收序號 |
-| `+0xF8` | u8 | 送出增量 B |
-| `+0xFA` | u16 | 送出增量 W |
-| `+0x100` | u8 | 送出增量 B2 |
-| `+0x108` | u32 | 送出增量 D |
-| `+0xFC` | u8 | 接收增量 B |
-| `+0xFE` | u16 | 接收增量 W |
-| `+0x104` | u8 | 接收增量 B2 |
-| `+0x10C` | u32 | 接收增量 D |
+| `+0xF8` | u8 | 送出增量 B（初始 5） |
+| `+0xFA` | u16 | 送出增量 W（初始 1） |
+| `+0xFC` | u8 | 送出增量 B2（初始 9） |
+| `+0x108` | u32 | 送出增量 D（初始 1023） |
+| `+0x10C` | u8 | 接收增量 B（初始 31） |
+| `+0x10E` | u16 | 接收增量 W（初始 12） |
+| `+0x114` | u8 | 接收增量 B2（初始 3） |
+| `+0x118` | u32 | 接收增量 D（初始 11） |
+| `+0x100` / `+0x104` | u32 | 非 coder 使用（勿誤用） |
+
+> **注意（易錯點）**：接收側增量**不是**送出側加 4。`+0xFC` 是「送出 B2」，
+> 接收 B2 在 `+0x114`；`+0x10C` 是「接收 B」，不是接收 D。
+> 兩側初始值也刻意不同（送出 `5/1/9/1023`，接收 `31/12/3/11`）。
+> 寫錯的症狀是：**第 1 個 S2C 封包正常，第 2 個之後客戶端全部丟棄**
+> （`sub_C78660` 回 −1、`sub_C78740` 回 −1）。
+
+每送出／接收一個封包，四組增量各自累加，之後增量本身再 `+1`：
+
+```text
+送出： sndB += inc.sB;  inc.sB += 1   （W/B2/D 同理，各自獨立 mod 2^n）
+接收： rcvB += inc.rB;  inc.rB += 1
+```
+
+`tools/ref_coder.py` 的 `Coder.init(skey, ckey)` 與 `tools/coder.ts` 的
+`createCoder()` 都已完整實作，並與原版 `0xC73070` 的 20 個欄位逐位元相符。
 
 ### 1.5 加密（`sub_C78BA0`）— 已逐位元驗證
 
@@ -1711,28 +1728,76 @@ if (v32 > 6500) {
 
 ---
 
-## 7. 實作建議（TypeScript + Bun + SQLite）
+## 7. 伺服器骨架（`server/`，可直接跑）
 
-1. **先移植密碼器**：`tools/ref_coder.py` 是完整可用的參考實作，
-   含客戶端兩個方向與伺服器兩個逆函式；用 `tools/coder_difftest.py`
-   當 CI 測試即可保證與原版一致（60 組隨機封包位元相同）。
-2. **握手流程**
-   - 客戶端送出 `kind=10`（本體長度 0）
-   - 伺服器回 `kind=11`，本體 ≥ 16 bytes，`+3` 放 server key、
-     `+7` 放 client key；客戶端會做 `serverKey ^= 0x453AB2F9`、
-     `clientKey ^= 0x177EEA12` 後呼叫 `InitializeInstance`
-   - 客戶端接著送 `kind=12`（空本體），之後才是正常封包
-   - 握手包本身**不加密**（用的是預設金鑰狀態）
-3. **一般封包**
-   - 收：`readUInt16LE` 取長度（呼叫 `sub_C78660` 的等價邏輯，
-     需先依 §1.7 的 `wire[4]/wire[7]` 算法取得）
-   - 拆：見 §1.8 的 `decodeC2S`
-   - 送：見 §1.8 的 `encodeS2C`
+本 repo 已附一份可執行的最小伺服器，實作了本文件的全部傳輸層：
+
+```
+server/
+  src/coder.ts     密碼器（金鑰推導 + C2S 解 / S2C 送，另含客戶端方向供測試）
+  src/framing.ts   外層訊框取長度、內層 checksum 組包／拆包
+  src/session.ts   握手狀態機（kind 10 → 11 → 12）
+  src/handlers.ts  opcode 對照表 + Reader/Writer 序列化原語
+  src/server.ts    node:net TCP 伺服器（也可用 bun run）
+  test/handshake.ts      握手 + 多封包 + 交錯往返
+  test/coder_vectors.ts  固定向量（由原版二進位產生）
+  test/e2e_tcp.ts        真實 TCP 連線往返
+```
+
+```bash
+cd server && node --experimental-strip-types test/handshake.ts
+node --experimental-strip-types test/coder_vectors.ts
+node --experimental-strip-types test/e2e_tcp.ts
+PORT=10001 LOG=1 node --experimental-strip-types src/server.ts
+```
+
+三份實作（原版二進位 / Python `tools/ref_coder.py` / TypeScript）
+在 `tools/coder_difftest.py` 的 60 組單封包 + 11 包連續封包上
+**位元完全相同**。
+
+## 7.1 實作注意事項
+
+1. **握手順序很重要**：伺服器送出 kind=11 之後**立刻**換成新金鑰，
+   因為客戶端一收到金鑰包就重建 coder 並用新金鑰送 kind=12。
+   若等到收到 kind=12 才換，kind=12 會被解成亂碼而卡在握手階段。
+2. **兩套佈局不可混用**：C2S 只能走佈局 A 的逆、S2C 只能走佈局 B 的逆。
+3. **增量初始化不可對稱**：送出 `5/1/9/1023`、接收 `31/12/3/11`（§1.4）。
 4. **座標**：所有座標欄位 z 軸恆為 0（handler 內 `a5[1] = 0.0f`），
    只需送 x/y；half-float 為截斷式（§3），需與客戶端 bit 完全一致。
-5. **注意**：`opcode ≤ 0xFF` 的封包（1000–1305、5011–5015）在兩種佈局下
-   完全等價；`opcode > 0xFF`（1101–1103、20005、6500/6501、66xx、67xx）
-   **必須**依 §1.7 分開處理，否則客戶端會解析失敗。
+5. **opcode ≤ 0xFF** 的封包（1000–1305、5011–5015）在兩種佈局下完全等價；
+   `opcode > 0xFF`（1101–1103、20005、6500/6501、66xx、67xx）必須分開處理。
+
+---
+
+## 8. 已知未完成
+
+| 項目 | 狀態 | 說明 |
+|---|---|---|
+| 傳輸層（framing／加解密／握手） | **完成** | 三份實作互驗，位元一致 |
+| opcode 欄位表（110 個） | **完成（靜態抽取）** | 見 §5；長度以 C2S 為準，§4.1 有不對稱說明 |
+| opcode 語意（欄位叫什麼） | 部分 | 只有少數 op 有 handler 字串佐證（如 6606/6614/6615/6618/6630 的違規訊息） |
+| 遊戲邏輯（房間、對戰、物理） | 未開始 | 需要 `server/src/handlers.ts` 逐 op 實作 |
+| 資料表（角色／道具／技能） | 未開始 | `*.pak` 為客戶端資源，需另做解包 |
+| `dword_11B6A68` / `dword_11B696C` | 未定位 | 壓縮開關；多次搜尋無賦值點，推測由設定檔載入 |
+
+### 8.1 建議的實作順序
+
+1. **登入鏈**：1001（大廳）→ 1101（UserLogin）→ 1103（UserRequest）。
+   這三個 opcode 通了，客戶端才會進到角色選單。
+2. **房間鏈**：1027/1029/1030/1031（房間建立與加入）→ 1300/1301（開始）
+3. **對戰**：6500/6501（球權）→ 66xx（事件）→ 6702–6708（判定）
+
+### 8.2 驗證方式
+
+每加一個 handler，就跑一次：
+
+```bash
+python3 tools/coder_difftest.py                       # 位元層
+node --experimental-strip-types server/test/handshake.ts   # 協議層
+node --experimental-strip-types server/test/e2e_tcp.ts     # 連線層
+```
+
+再用真實客戶端連上伺服器，觀察 log 是否出現預期的 op 序列。
 
 ---
 
@@ -1744,7 +1809,9 @@ if (v32 > 6500) {
 | `tools/ref_coder.py` | 純 Python 密碼器（C2S 編碼/反解、S2C 編碼/解碼） |
 | `tools/coder.ts` | **TypeScript 版**，可直接放進 Bun 專案（含金鑰推導） |
 | `tools/coder_ts_check.ts` | 驗證 TS 版金鑰推導 == 原版（`node --experimental-strip-types`） |
-| `tools/coder_difftest.py` | 與原版逐位元對照（60 組封包全過） |
+| `tools/coder_difftest.py` | 與原版逐位元對照（60 組單封包 + 11 包連續） |
+| `tools/gen_vectors.py` | 由原版二進位產生 `server/test/vectors.json` |
+| `server/` | 可執行的最小伺服器（TS，Node/Bun 皆可） |
 | `tools/gen_spec.py` | 從反編譯碼抽出欄位序 → `spec_fields.json` |
 | `tools/gen_spec_md.py` | 產生本文件 |
 | `tools/dispatch_final.json` | 派發表原始資料 |

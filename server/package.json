@@ -1,0 +1,11 @@
+{
+  "name": "freestyleu-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "test": "node --experimental-strip-types test/handshake.ts && node --experimental-strip-types test/coder_vectors.ts",
+    "difftest": "python3 ../tools/coder_difftest.py"
+  }
+}

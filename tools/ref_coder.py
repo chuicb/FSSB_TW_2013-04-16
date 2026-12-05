@@ -22,7 +22,9 @@
     +0x74  u8   接收金鑰 B          +0x76  u16  接收金鑰 W
     +0x78  u8   接收金鑰 B2         +0x84  u32  接收金鑰 D
     +0x8C  u32  送出序號            +0x90  u32  接收序號
-    增量：送出 +0xF8/+0xFA/+0x100/+0x108，接收 +0xFC/+0xFE/+0x104/+0x10C
+    增量：送出 +0xF8(1) +0xFA(2) +0xFC(1) +0x108(4)
+          接收 +0x10C(1) +0x10E(2) +0x114(1) +0x118(4)
+          （+0x100 / +0x104 為其他用途，coder 不讀）
 """
 import struct
 
@@ -30,8 +32,12 @@ TAGV, TAG = 0x24, 0x54
 S_B, S_W, S_B2, S_D = 0x5C, 0x5E, 0x64, 0x68
 R_B, R_W, R_B2, R_D = 0x74, 0x76, 0x78, 0x84
 SEQ_S, SEQ_R = 0x8C, 0x90
-SI_B, SI_W, SI_B2, SI_D = 0xF8, 0xFA, 0x100, 0x108
-RI_B, RI_W, RI_B2, RI_D = 0xFC, 0xFE, 0x104, 0x10C
+SI_B, SI_W, SI_B2, SI_D = 0xF8, 0xFA, 0xFC, 0x108
+RI_B, RI_W, RI_B2, RI_D = 0x10C, 0x10E, 0x114, 0x118
+
+# InitializeInstance 寫入的初始增量（送出與接收刻意不同）
+SI_DEFAULT = (5, 1, 9, 1023)
+RI_DEFAULT = (31, 12, 3, 11)
 
 SIZE = 0x184
 
@@ -41,6 +47,34 @@ class Coder:
 
     def __init__(self, state: bytes = None):
         self.s = bytearray(state if state is not None else SIZE)
+
+    # ---------------- 等價於原版 InitializeInstance ----------------
+    def init(self, skey: int = 0, ckey: int = 0) -> 'Coder':
+        """重建 CTCPPacketCoder::InitializeInstance 的完整狀態（含增量）。"""
+        self.s = bytearray(SIZE)
+        self.p32(TAG, (skey ^ ckey) & 0xFFFFFFFF)
+        t = (self.u32(TAG) ^ 0xAAAAAAAA) & 0xFFFFFFFF     # 送出側
+        u = (self.u32(TAG) ^ 0x55555555) & 0xFFFFFFFF     # 接收側
+        self.p8(S_B, t >> 5)
+        self.p16(S_W, t >> 9)
+        self.p8(S_B2, t >> 17)
+        self.p32(S_D, ((t << 11) | (ckey >> 21)) & 0xFFFFFFFF)
+        self.p8(R_B, u >> 3)
+        self.p16(R_W, u >> 7)
+        self.p8(R_B2, u >> 2)
+        self.p32(R_D, ((u << 27) | (skey >> 5)) & 0xFFFFFFFF)
+        self.p32(SEQ_R, self.u32(TAG) & 0xFFF)
+        self.p32(SEQ_S, (self.u32(SEQ_R) ^ 0xCCC) & 0xFFFFFFFF)
+        for o, v in zip((SI_B, SI_W, SI_B2, SI_D), SI_DEFAULT):
+            self.p8(o, v)
+        self.p8(SI_D, SI_DEFAULT[3])          # D 增量是 dword
+        for o, v in zip((RI_B, RI_W, RI_B2, RI_D), RI_DEFAULT):
+            self.p8(o, v)
+        self.p32(RI_D, RI_DEFAULT[3])
+        # 上面 p8 對 2/4 byte 欄位只寫低位，重新以正確寬度覆寫
+        self.p8(SI_B, 5); self.p16(SI_W, 1); self.p8(SI_B2, 9); self.p32(SI_D, 1023)
+        self.p8(RI_B, 31); self.p16(RI_W, 12); self.p8(RI_B2, 3); self.p32(RI_D, 11)
+        return self
 
     # ---------------- raw accessors ----------------
     def u8(self, o):

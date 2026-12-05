@@ -99,7 +99,78 @@ def main():
             print('DEC-S2C MISMATCH', trial, op, gop, payload.hex(), gpl.hex())
             return
         n += 1
-    print(f'OK: {n} 組封包通過（C2S 編碼位元一致、C2S 反解、S2C 編碼可被原版解出）')
+    print(f'OK: {n} 組單封包通過（C2S 編碼位元一致、C2S 反解、S2C 編碼可被原版解出）')
+    multi_packet_tests()
+
+
+def multi_packet_tests():
+    """同一條連線上連續多包：驗證增量（+0xF8/+0xFA/+0xFC/+0x108、
+    +0x10C/+0x10E/+0x114/+0x118）的累加與初始化值。
+
+    這一組原本會失敗：舊版把 recv 增量誤標成 +0xFC/+0xFE/+0x104/+0x10C，
+    且把兩側初始增量當成同一組，導致第 2 個 S2C 封包被客戶端丟棄。
+    """
+    random.seed(11)
+    lens = [0, 1, 2, 3, 4, 7, 8, 9, 16, 17, 33]
+    ops = [1001, 0x044D, 20005, 6600, 1103, 6501, 1305, 1027, 6704, 5011, 6603]
+
+    # --- 多包 C2S 編碼：位元必須完全一致 -----------------------------
+    skey, ckey = random.getrandbits(32), random.getrandbits(32)
+    mu = E.setup()
+    mu.hook_add(UC_HOOK_CODE, E.memcpy_hook, begin=E.MEMCPY, end=E.MEMCPY)
+    E.call(mu, 0xC73070, OBJ, [skey, ckey])
+    mu.mem_write(OBJ + 4, struct.pack('<I', 1))
+    mu.mem_write(OBJ + 8, struct.pack('<I', 1))
+    ref = R.Coder().init(skey, ckey)
+    for i, plen in enumerate(lens):
+        payload = bytes(random.getrandbits(8) for _ in range(plen))
+        pkt = bytearray(8 + 1 + plen)
+        struct.pack_into('<H', pkt, 4, ops[i])
+        struct.pack_into('<H', pkt, 6, plen + 1)
+        pkt[9:] = payload
+        mu.mem_write(BUF, bytes(pkt))
+        E.call(mu, 0xC78BA0, OBJ, [BUF, len(pkt)])
+        wire = bytes(mu.mem_read(BUF, len(pkt)))
+        mine = bytes(ref.encode_c2s(bytearray(pkt)))
+        if wire != mine:
+            print(f'MULTI-C2S MISMATCH #{i} len={len(pkt)}')
+            print('  emu', wire.hex())
+            print('  ref', mine.hex())
+            return
+        es = bytes(mu.mem_read(OBJ, R.SIZE))
+        for o in (0x5C, 0x5E, 0x64, 0x68, 0x8C, 0xF8, 0xFA, 0xFC, 0x108):
+            w = 1 if o in (0x5C, 0x64, 0xF8, 0xFC) else (2 if o in (0x5E, 0xFA) else 4)
+            if es[o:o + w] != ref.s[o:o + w]:
+                print(f'MULTI-C2S STATE MISMATCH #{i} +0x{o:03X}')
+                return
+
+    # --- 多包 S2C：原版 sub_C78740 必須每一包都解得開 ------------------
+    skey, ckey = random.getrandbits(32), random.getrandbits(32)
+    mu = E.setup()
+    mu.hook_add(UC_HOOK_CODE, E.memcpy_hook, begin=E.MEMCPY, end=E.MEMCPY)
+    E.call(mu, 0xC73070, OBJ, [skey, ckey])
+    mu.mem_write(OBJ + 4, struct.pack('<I', 1))
+    mu.mem_write(OBJ + 8, struct.pack('<I', 1))
+    srv = R.Coder().init(skey, ckey)
+    for i, plen in enumerate(lens):
+        payload = bytes(random.getrandbits(8) for _ in range(plen))
+        wire = bytes(srv.encode_s2c(ops[i], payload))
+        mu.mem_write(BUF, wire)
+        mu.mem_write(DST, wire[8:])
+        mu.mem_write(OUT, bytes(8))
+        total = E.call(mu, 0xC78660, OBJ, [BUF, 0, 0x100]).reg_read(UC_X86_REG_EAX)
+        if total != len(wire):
+            print(f'MULTI-S2C FRAMING MISMATCH #{i}: 原版算出 {total}，實際 {len(wire)}')
+            return
+        if E.call(mu, 0xC78740, OBJ, [BUF, 0, DST, len(wire) - 8, OUT]).reg_read(UC_X86_REG_EAX) < 0:
+            print(f'MULTI-S2C DECODE FAIL #{i}（客戶端會丟棄此包）')
+            return
+        gop = struct.unpack('<H', mu.mem_read(OUT, 2))[0]
+        gpl = bytes(mu.mem_read(DST, len(wire) - 8))[1:]
+        if gop != ops[i] or gpl != payload:
+            print(f'MULTI-S2C MISMATCH #{i} op={ops[i]} got {gop}')
+            return
+    print(f'OK: 多封包連續 {len(lens)} 包通過（含增量累加與初始值驗證）')
 
 
 if __name__ == '__main__':

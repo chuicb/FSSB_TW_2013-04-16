@@ -51,7 +51,7 @@ export function createCoder(skey = 0, ckey = 0): CoderState {
     sndB: 0, sndW: 0, sndB2: 0, sndD: 0,
     rcvB: 0, rcvW: 0, rcvB2: 0, rcvD: 0,
     seqS: 0, seqR: 0,
-    inc: { sB: 5, sW: 1, sB2: 9, sD: 1023, rB: 5, rW: 1, rB2: 9, rD: 1023 },
+    inc: { sB: 5, sW: 1, sB2: 9, sD: 1023, rB: 31, rW: 12, rB2: 3, rD: 11 },
   };
   initKeys(st, skey >>> 0, ckey >>> 0);
   return st;
