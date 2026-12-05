@@ -23,6 +23,7 @@ Usage:
     python3 analysis/dispatch_table.py 6F4690
     python3 analysis/dispatch_table.py 5ECE70
 """
+import json
 import sys
 
 import pefile
@@ -172,3 +173,57 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ---------------------------------------------------------------------------
+# The jump-table decoder above only covers the *dense* ranges.  sub_6F4690 also
+# has a long chain of plain `case 0xNNNNu:` arms (the a2 > 0x177B branch and
+# friends) that the table walker never sees -- that is where 6011 lives.
+# `case_cases()` reads those straight out of the decompiled source.
+# ---------------------------------------------------------------------------
+CASE_RE = r'case (0x[0-9A-Fa-f]+)u:\s*\n\s*(?:LABEL_\d+:\s*\n\s*)?([\w:]+)\('
+
+
+def case_arms(func_name, src='FreeStyleU_DEVM.exe.c'):
+    """Return {id: handler_name} for the literal `case` arms of a function."""
+    import re as _re
+    text = open(src, encoding='utf-8', errors='replace').read()
+    lines = text.split('\n')
+    start = None
+    for i, ln in enumerate(lines):
+        if '(' in ln and func_name + '(' in ln and ln.rstrip().endswith(')'):
+            start = i
+            break
+    if start is None:
+        return {}
+    depth = 0
+    started = False
+    end = None
+    for i in range(start, len(lines)):
+        depth += lines[i].count('{') - lines[i].count('}')
+        if '{' in lines[i]:
+            started = True
+        if started and depth == 0:
+            end = i
+            break
+    body = '\n'.join(lines[start:end + 1])
+    out = {}
+    for c, fn in _re.findall(CASE_RE, body):
+        out.setdefault(int(c, 16), fn)
+    return out
+
+
+def merge_into(json_path, fn_name):
+    """Add the literal case arms to an existing dispatch_<addr>.json."""
+    data = json.load(open(json_path))
+    arms = case_arms(fn_name)
+    added = 0
+    for pid, handler in arms.items():
+        if data['cases'].get(pid) is None:
+            data['cases'][pid] = handler
+            added += 1
+    json.dump(data, open(json_path, 'w'), indent=1)
+    print('%s: +%d literal case arms (now %d ids)'
+          % (json_path, added,
+             sum(1 for v in data['cases'].values() if v is not None)))
+    return data

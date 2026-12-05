@@ -88,10 +88,11 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 | TCP 握手 #10 → #11 → #12 | ✅ 與真實客戶端雙向驗證 |
 | 3005 登入包（74 bytes、兩個變體） | ✅ 與真實機器碼逐位元組相同 |
 | 1101 玩家記錄（P2P 格式） | ✅ 與真實 composer 相同 |
-| 大廳派發 id 表 | ✅ 151 個，由機器碼跳表解出 |
+| 大廳派發 id 表 | ✅ **158 個**（跳表落點 102 + 內聯 case 63，有重疊） |
+| **6011 完整玩家面板**（名字/SP/BP/道具） | ✅ 格式由 unicorn 跑真實 `sub_70D5E0` 驗證 |
 | 6077 大廳 SP/BP 更新 | ✅ 格式由 unicorn 跑真實 `sub_71A0B0` 驗證 |
 | 客戶端 108 個 UI 介面 → 類別名 | ✅ `fssb/interfaces.py`（生成檔） |
-| 玩家**名字** / 玩家列表同步 | ⬜ 尚未定位 |
+| 玩家列表 / 房間列表同步 | ⬜ 尚未定位 |
 
 ### 為什麼伺服器現在「握手完就不說話」
 
@@ -102,27 +103,41 @@ python3 server/tools/gen_schemas.py   # -> server/fssb/schemas.py
 所以 `lobby/session.py` 現在做三件事：
 1. 握手完成後把狀態設成 `AWAIT_LOGIN`
 2. 收到 3005 後記錄帳號，狀態設成 `LOGGED_IN`
-3. **送 6077**（`sp` / `bp`）——這是唯一有機器碼驗證過語意的大廳封包
+3. **依序送 6011 與 6077**——這兩個是唯二有機器碼驗證過語意的大廳封包
 
 ```python
-# 6077 payload：3 個 u32
+# 6011：完整玩家面板，95 + 4n + 8 bytes
+u32  variant        # 必須是 1
+...
+15B  name           # offset 20，固定寬度，NUL 補滿
+u32  ...            # offset 35..51
+u32  bp             # offset 51 -> player+2496
+u32  sp             # offset 55 -> player+2500
+...
+u32  count          # offset 75
+u32  items[count]   # offset 79
+u32  trailer[2]
+
+# 6077：SP/BP 輕量刷新，固定 12 bytes
 u32 pad   # 沒人讀
 u32 sp    # -> text_lobby_userinfo_sp
 u32 bp    # -> text_lobby_userinfo_bp
 ```
 
-其他一律不送。`analysis/08_part7_ui_interfaces.md` 有完整推導，
-`analysis/verify_6077.py` 可以重跑驗證。
+其他一律不送。推導見 `analysis/09_player_info_6011.md`（6011）與
+`analysis/08_part7_ui_interfaces.md`（6077）；
+`analysis/verify_6011.py` / `verify_6077.py` 可重跑驗證。
 
 ### 新增的檔案
 
 | 路徑 | 內容 |
 |---|---|
 | `fssb/login.py` | 3005 的 build / parse / describe |
-| `fssb/lobby_ids.py` | 151 個大廳可派發 id（生成檔） |
+| `fssb/lobby_ids.py` | 158 個大廳可派發 id，分層（生成檔） |
 | `lobby/session.py` | 連線生命週期 |
 | `tests/test_login.py` | 真實 socket 走完握手 → 3005 |
 | `tests/test_login_flow.py` | unicorn 跑真實機器碼比對 3005 |
+| `fssb/player_record.py` | 6011 的 build / parse / describe |
 | `fssb/player_stats.py` | 6077 的 build / parse / describe |
 | `fssb/interfaces.py` | 108 個 UI 介面 id → 類別名（生成檔） |
 
@@ -133,7 +148,20 @@ python3 analysis/dispatch_table.py 5ECE70      # -> lobby_ids.py 的一半
 python3 analysis/dispatch_table.py 6F4690
 python3 analysis/interface_factory.py          # -> interface_factory.json
 python3 analysis/verify_6077.py                # -> 6077 格式驗證
+python3 analysis/verify_6011.py                # -> 6011 格式驗證
 ```
 
-> `interface_factory.json` → `server/fssb/interfaces.py` 目前是手動貼上的；
-> 若要重生成，改欄位後執行 `analysis/interface_factory.py` 再同步 `LAYERS`。
+> 注意：`dispatch_table.py` 只解跳表；`sub_6F4690` 還有 71 個內聯
+> `case 0xNNNNu:` arm，要用 `dispatch_table.case_arms()` /
+> `merge_into()` 補上，否則像 6011 這種 id 會被漏掉。
+
+`lobby_ids.py` 的完整重建流程：
+
+```sh
+python3 analysis/dispatch_table.py 5ECE70
+python3 analysis/dispatch_table.py 6F4690
+python3 -c "import sys;sys.path.insert(0,'analysis');\
+from dispatch_table import merge_into;\
+merge_into('analysis/dispatch_6F4690.json','sub_6F4690')"
+# 然後依 analysis/09 的表重新產生 server/fssb/lobby_ids.py
+```

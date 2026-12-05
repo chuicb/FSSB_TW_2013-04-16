@@ -140,12 +140,13 @@ payload = (0xDEAD, 1234, 5678)
 
 ## 8.4 玩家資訊面板（id 32 `CInterfaceLayer_UserInfo`）
 
+> ✅ 後續：第 9 章找到了完整的玩家資訊包 **6011**
+> （`sub_70D5E0` → `sub_70F350`），名字／SP／BP／道具全都在裡面。
+> 見 `analysis/09_player_info_6011.md`。
+
 `analysis/interface_factory.json` 給了類別，但 `CInterfaceLayer_UserInfo`
 的欄位仍在挖。已知 `sub_86EDA0`（`CInterfaceLayer_UserInfo` 的方法）
 用 `vfn+160` 派發 id 12 與 14。
-
-**下一步**：把 `CInterfaceLayer_UserInfo` 的 vtable 解出來，
-找它的 `vfn+160`（收包入口），那就是玩家資訊面板的封包格式。
 
 ---
 

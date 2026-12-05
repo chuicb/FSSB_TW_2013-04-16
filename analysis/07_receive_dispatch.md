@@ -231,7 +231,27 @@ int __thiscall sub_5FFB60(_DWORD **this, int a2, unsigned __int16 a3)
 3. 子介面編號已對回類別（第八章 108 項表）：23 / 28 / 99 / 100 都是
    `CGUIContainer`，真正的畫面層是 **28 = `CInterfaceLayer_UserList`**、
    **32 = `CInterfaceLayer_UserInfo`**。這兩個的 payload 仍未展開。
-4. 玩家**名字**的 setter 仍未定位（6077 只有 SP/BP/champion count）。
+4. ~~玩家**名字**的 setter~~ → **已解：6011（`sub_70D5E0`）**，
+   名字在 payload[20..35]（固定 15 bytes），
+   由 `sub_70F350` 以 `T_INFO_LOBBY_USERINFO_01` 寫入
+   `text_lobby_userinfo_name`。見 `analysis/09_player_info_6011.md`。
+
+> ⚠ **本章的 id 數量算錯了，已修正（見第 9 章）。**
+>
+> `dispatch_table.py` 只解「位元組跳表」的槽，漏掉 `sub_6F4690` 裡
+> **71 個直接寫成 `case 0xNNNNu:` 的內聯 arm**（body 就在
+> `cmp [slot], imm` 之後，沒有跳表可解）。
+>
+> | | 跳表 | 內聯 | 合計 |
+> |---|---|---|---|
+> | `sub_6F4690` | 79 | 21 | **100** |
+> | `sub_5ECE70` | 23 | 43 | **66** |
+> | 聯集 | 102 | 63 | **158** |
+>
+> 所以下面寫的「96 / 63 / 151」全部要換成「100 / 66 / 158」。
+> `server/fssb/lobby_ids.py` 已重生成。
+>
+> 6011（`0x177B`）就是被漏掉的一個——它是**完整的玩家資訊包**。
 
 ---
 

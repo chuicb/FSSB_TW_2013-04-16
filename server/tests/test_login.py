@@ -122,8 +122,11 @@ async def scenario():
               not lobby_ids.is_lobby_packet(10032))
         check('1101 is not a lobby packet',
               not lobby_ids.is_lobby_packet(1101))
-        check('lobby table is the 151 decoded ids',
-              len(lobby_ids.ALL) == 151, '(%d)' % len(lobby_ids.ALL))
+        check('lobby table is the 158 decoded ids',
+              len(lobby_ids.ALL) == 158, '(%d)' % len(lobby_ids.ALL))
+        check('6011 is a lobby packet', lobby_ids.is_lobby_packet(6011))
+        check('6011 is in the lobby layer',
+              lobby_ids.which(6011) == 'lobby', str(lobby_ids.which(6011)))
 
         print('=== client sends 3005 unprompted ===')
         lg = Login(account='testacct', password='hunter2', variant=0,
@@ -132,13 +135,25 @@ async def scenario():
         check('3005 is 74 bytes', len(raw) == 74, '(%d)' % len(raw))
         await c.send_packet(3005, raw)
 
-        # the server pushes exactly one thing: 6077, the lobby SP/BP update
-        got = await c.recv_packet(timeout=1.0)
-        check('server pushes 6077 after 3005',
-              got is not None and got[1] == 6077, repr(got and got[1]))
-        from fssb import player_stats
-        st = player_stats.parse(got[2]) if got else None
-        check('6077 payload decodes', st is not None, repr(got and got[2].hex(' ')))
+        # the server pushes exactly two things, both machine-code verified:
+        # 6011 (whole player panel) then 6077 (SP/BP refresh)
+        from fssb import player_record, player_stats
+        first = await c.recv_packet(timeout=1.0)
+        check('server pushes 6011 after 3005',
+              first is not None and first[1] == 6011, repr(first and first[1]))
+        info = player_record.parse(first[2]) if first else None
+        check('6011 payload decodes', info is not None,
+              repr(first and len(first[2])))
+        check('6011 carries the account name',
+              info is not None and info.name == 'testacct',
+              repr(info and info.name))
+
+        second = await c.recv_packet(timeout=1.0)
+        check('then 6077', second is not None and second[1] == 6077,
+              repr(second and second[1]))
+        st = player_stats.parse(second[2]) if second else None
+        check('6077 payload decodes', st is not None,
+              repr(second and second[2].hex(' ')))
         try:
             extra = await c.recv_packet(timeout=0.4)
         except asyncio.TimeoutError:
@@ -152,8 +167,11 @@ async def scenario():
         check('variant B is 74 bytes', len(raw1) == 74, '(%d)' % len(raw1))
         await c.send_packet(3005, raw1)
         got = await c.recv_packet(timeout=1.0)
+        check('variant B also gets 6011',
+              got is not None and got[1] == 6011, repr(got and got[1]))
+        got2 = await c.recv_packet(timeout=1.0)
         check('variant B also gets 6077',
-              got is not None and got[1] == 6077, repr(got and got[1]))
+              got2 is not None and got2[1] == 6077, repr(got2 and got2[1]))
 
         check('the session moved to LOGGED_IN',
               captured.text() == ['LOGGED_IN'], repr(captured.text()))

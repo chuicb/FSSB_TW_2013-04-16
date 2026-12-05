@@ -7,13 +7,14 @@ events* on the client, and neither of the two lobby dispatchers has a case for
 them, so a server sending them gets silently dropped.
 
 What the client does accept after the handshake is any id in
-`fssb.lobby_ids.ALL`.  Of those, only 6077 has a confirmed meaning so far
-(it fills text_lobby_userinfo_sp / _bp, analysis/08 §8.3), so that is the only
-packet this module pushes.  Everything else stays unimplemented on purpose
+`fssb.lobby_ids.ALL`.  Of those, only 6011 and 6077 have confirmed meanings so
+far: 6011 fills the whole player panel (name/SP/BP/items) and 6077 refreshes
+SP/BP.  Both were verified against the real machine code, so those are the only
+packets this module pushes.  Everything else stays unimplemented on purpose
 rather than guessed at.
 
     handshake done -> AWAIT_LOGIN
-    3005 received  -> LOGGED_IN, then push 6077
+    3005 received  -> LOGGED_IN, then push 6011 (full panel) and 6077 (SP/BP)
 
 See analysis/06_login_flow.md, analysis/07_receive_dispatch.md and
 analysis/08_part7_ui_interfaces.md.
@@ -22,7 +23,8 @@ import logging
 
 from fssb import lobby_ids
 from fssb.login import describe, parse as parse_login
-from fssb import player_stats
+from fssb import player_record, player_stats
+from fssb.player_record import PlayerInfo
 from fssb.player_stats import Stats as PlayerStats
 from fssb.player_stats import build as build_stats
 
@@ -64,13 +66,23 @@ def handle_login(conn, pkt):
     conn.state = 'LOGGED_IN'
     log.info('%s: login recorded for %r', conn.peer, conn.player_name)
 
-    # The one lobby packet whose meaning is confirmed (analysis/08 §8.3):
-    # 6077 fills text_lobby_userinfo_sp / _bp.  Everything else is still
-    # unknown, so this is the only thing we push.
+    # Two lobby packets are confirmed by machine code, so they are the only
+    # things we push:
+    #
+    #   6011  the whole player panel (name + SP + BP + items), handler
+    #         sub_70D5E0 which then calls sub_70F350 to fill the widgets
+    #   6077  the lightweight SP/BP refresh, handler sub_71A0B0
+    #
+    # See analysis/09_player_info_6011.md and analysis/08 §8.3.
     #
     # NB: `conn.stats` is the transport's counter dict, so the player's
     # score line gets its own name.
     line = getattr(conn, 'player_stats', None) or PlayerStats(sp=0, bp=0)
+    info = getattr(conn, 'player_info', None) or PlayerInfo(
+        name=conn.player_name or '', sp=line.sp, bp=line.bp)
+    conn.send_packet(player_record.ID, player_record.build(info))
+    log.info('%s: sent 6011 %s', conn.peer, player_record.describe(
+        player_record.build(info)))
     conn.send_packet(player_stats.ID, build_stats(line))
     log.info('%s: sent 6077 sp=%d bp=%d', conn.peer, line.sp, line.bp)
 

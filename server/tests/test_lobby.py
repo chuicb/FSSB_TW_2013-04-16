@@ -178,8 +178,48 @@ def raises(fn):
     return False
 
 
+
+
+def test_player_record():
+    """6011 - the full lobby player panel (analysis/09)."""
+    import struct as _s
+    from fssb import player_record
+
+    print()
+    print('=== 6011: full player panel ===')
+    info = player_record.PlayerInfo('Hero', sp=777, bp=999, items=[11, 22])
+    raw = player_record.build(info)
+    check('fixed part is 79 bytes',
+          player_record.FIXED_SIZE == 79, str(player_record.FIXED_SIZE))
+    check('size is 79 + 4n + 8',
+          len(raw) == 79 + 8 + 8, str(len(raw)))
+    check('variant tag is 1 at offset 0', _s.unpack_from('<I', raw, 0)[0] == 1)
+    check('name lives at offset 20, 15 bytes',
+          raw[20:35] == b'Hero'.ljust(15, b'\0'), repr(raw[20:35]))
+    check('BP lands at offset 51', _s.unpack_from('<I', raw, 51)[0] == 999)
+    check('SP lands at offset 55', _s.unpack_from('<I', raw, 55)[0] == 777)
+    check('item count at offset 75', _s.unpack_from('<I', raw, 75)[0] == 2)
+    check('item ids follow the count',
+          _s.unpack_from('<II', raw, 79) == (11, 22))
+    check('round-trips', player_record.parse(raw) == info,
+          repr(player_record.parse(raw)))
+    check('big5 name survives',
+          player_record.parse(
+              player_record.build(player_record.PlayerInfo('火影')))
+          .name == '火影')
+    check('long names are truncated to 14 bytes',
+          len(player_record.parse(
+              player_record.build(player_record.PlayerInfo('X' * 40))).name) == 14)
+    check('rejects a short payload',
+          player_record.parse(b'\x01' + b'\0' * 50) is None)
+    check('rejects variant 2',
+          player_record.parse(_s.pack('<I', 2) + b'\0' * 120) is None)
+    check('6011 is in the lobby layer', lobby_ids.which(6011) == 'lobby')
+
+
 def main():
     test_player_stats()
+    test_player_record()
     test_interfaces()
     print()
     asyncio.run(scenario())
