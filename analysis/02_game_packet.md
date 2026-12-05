@@ -213,16 +213,54 @@ void __thiscall sub_A1A8D0(_DWORD **this, unsigned __int16 *composer, int a3)
 2. **FSP2PNet 路線**（對戰中的即時同步）：
    `sub_A1A8D0` → `sub_A4BDA0(composer)` → 直接交給 P2P 插件
 
-**（重要）TCP 送包時的雙重 ID**：
-`sub_C6E600(__int16 a1, unsigned __int16 a2, void *a3)` 的第一個參數 `a1`
-就是「封包 ID」，第二個是長度，第三個是緩衝區指標。
-但緩衝區**本身也已經含 5-byte 標頭與相同的 ID**。
-⇒ 線路上會看到 ID 出現在**兩個地方**：
-- CTCPSession 的 8-byte 標頭（第 1 章的 `num`）
-- 5-byte 遊戲標頭的 `[1..2]`
+**（重要）TCP 送包 API 的真正語意（★★★ 已用 unicorn 驗證）**
 
-實務上兩者必須一致（客戶端解碼後用 5-byte 標頭的 ID 分派，
-但第一章的 `num` 也參與 CheckTag 與記錄）。伺服器兩個都要填對。
+客戶端有兩個送出 API，實際使用情況如下：
+
+| API | 簽章 | 線路上的 payload | 使用情況 |
+|---|---|---|---|
+| `sub_C6E600` | `(id, len, dataPtr)` | `data[0..len)`（原樣） | **946 個呼叫點，真正在用** |
+| `sub_C6E650` | `(id, field16, a, b)` | `u16 field16, u32 a, u32 b`（固定 10 bytes） | 949 個呼叫點，**全部是死碼** |
+
+`sub_C6E650` 為何是死碼？每個呼叫點長這樣：
+
+```c
+v9 = 0;                                    // 編譯器把它優化成常數 0
+v10 = sub_C6E600(6357, (char *)&v8 - (char *)&v7, &v7);
+if ( v9 != 0 )                             // ← 永遠不成立
+    sub_C6E650(32118, 6357, v10, v9);
+```
+
+`v9` 是「錯誤碼」變數，而這版的程式碼從來不檢查錯誤，所以
+`if (v9 != 0)` 恆假 → **`sub_C6E650` 從未執行**。
+這是原版程式碼的殘留（可能是除錯版本留下的 fallback 路徑）。
+
+**⇒ 伺服器只需要實作 `sub_C6E600` 的格式：**
+```
+5-byte 遊戲標頭（checksum, id, len）+ 呼叫者自組的 payload
+```
+
+`sub_C6E650` 的 10-byte 格式（`u16, u32, u32`）在實務上不會出現，
+但伺服器仍可支援以防萬一（某些罕見路徑可能觸發）。
+
+**⇒ 封包 ID 就在 5-byte 標頭的 `[1..2]`，只有一個 ID，沒有雙重 ID。**
+```
+5-byte 標頭：[0]=checksum  [1..2]=封包ID(u16 LE)  [3..4]=payload長度(u16 LE)
+payload   ：呼叫者自組
+```
+
+**驗證**（`analysis/verify_send_api.py`）：
+
+```
+=== sub_C6E600 / sub_C72AF0(id, len, data) ===
+  id=6069  body=ab cd 01 02          -> id=6069 len=4 payload_match=True  OK
+  id=6038  body=(empty)              -> id=6038 len=0 payload_match=True  OK
+  id=7103  body=00 01 ... 07         -> id=7103 len=8 payload_match=True  OK
+
+=== sub_C6E650 / sub_C72940(id, f16, a, b) : fixed 10-byte payload ===
+  id=6069  f16=0001 a=11223344 b=DEADBEEF
+     -> frame: id=6069 len=10(fixed 10) f16=0001 a=11223344 b=DEADBEEF  OK
+```
 
 ---
 

@@ -1,5682 +1,4774 @@
 [
  {
   "addr": "00990EE0",
-  "ids": [
-   1000
-  ],
+  "id": 1000,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990EE0(_DWORD **this, int a2, float a3, float a4, float a5, int a6)",
+  "variant": "only",
   "nfields": 5,
+  "fixed_size": 20,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "a6"
-   ],
-   [
-    "float",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1AFF0",
-  "ids": [
-   1000
-  ],
+  "id": 1000,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1AFF0(",
+  "variant": "only",
   "nfields": 5,
+  "fixed_size": 20,
   "fields": [
-   [
-    "u32",
-    "(int)ExecutingProxy"
-   ],
-   [
-    "u32",
-    "a6"
-   ],
-   [
-    "float",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ]
+   {
+    "t": "u32",
+    "expr": "(int)ExecutingProxy",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00990FD0",
-  "ids": [
-   1001
-  ],
+  "id": 1001,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990FD0(",
+  "variant": "only",
   "nfields": 9,
+  "fixed_size": 21,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a7",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a9",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1B160",
-  "ids": [
-   1001
-  ],
+  "id": 1001,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B160(",
+  "variant": "only",
   "nfields": 9,
+  "fixed_size": 21,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a7",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a9",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009940A0",
-  "ids": [
-   1003
-  ],
-  "nfields": 25,
+  "id": 1003,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9940A0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 13,
+  "fixed_size": 21,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u16",
-    "v25"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ],
-   [
-    "float",
-    "*(float *)&a13"
-   ],
-   [
-    "float",
-    "*(float *)&a14"
-   ],
-   [
-    "float",
-    "*(float *)&a15"
-   ],
-   [
-    "u8",
-    "a16"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a6",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v25",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A241D0",
-  "ids": [
-   1003
-  ],
-  "nfields": 25,
+  "id": 1003,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A241D0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 13,
+  "fixed_size": 21,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v25"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u16",
-    "v26"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ],
-   [
-    "float",
-    "*(float *)&a13"
-   ],
-   [
-    "float",
-    "*(float *)&a14"
-   ],
-   [
-    "float",
-    "*(float *)&a15"
-   ],
-   [
-    "u8",
-    "a16"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a6",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v25",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v26",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009943F0",
-  "ids": [
-   1004
-  ],
-  "nfields": 10,
+  "id": 1004,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9943F0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u16",
-    "v9"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v9",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A24850",
-  "ids": [
-   1004
-  ],
-  "nfields": 10,
+  "id": 1004,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A24850(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00991450",
-  "ids": [
-   1007
-  ],
-  "nfields": 18,
+  "id": 1007,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991450(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "u32",
-    "a10"
-   ],
-   [
-    "u8",
-    "a11"
-   ],
-   [
-    "u8",
-    "a12"
-   ],
-   [
-    "u8",
-    "a13"
-   ],
-   [
-    "u8",
-    "a14"
-   ],
-   [
-    "u8",
-    "a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1BDA0",
-  "ids": [
-   1007
-  ],
-  "nfields": 18,
+  "id": 1007,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1BDA0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "u32",
-    "a10"
-   ],
-   [
-    "u8",
-    "a11"
-   ],
-   [
-    "u8",
-    "a12"
-   ],
-   [
-    "u8",
-    "a13"
-   ],
-   [
-    "u8",
-    "a14"
-   ],
-   [
-    "u8",
-    "a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00991AE0",
-  "ids": [
-   1008
-  ],
-  "nfields": 30,
+  "id": 1008,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991AE0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 15,
+  "fixed_size": 23,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "u8",
-    "a17"
-   ],
-   [
-    "u8",
-    "a18"
-   ],
-   [
-    "u16",
-    "v25"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u16",
-    "v26"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u16",
-    "v27"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "u8",
-    "a17"
-   ],
-   [
-    "u8",
-    "a18"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ],
-   [
-    "float",
-    "*(float *)&a13"
-   ],
-   [
-    "float",
-    "*(float *)&a14"
-   ],
-   [
-    "float",
-    "*(float *)&a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a6",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a17",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a18",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v25",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v26",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v27",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1D400",
-  "ids": [
-   1008
-  ],
-  "nfields": 30,
+  "id": 1008,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1D400(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 15,
+  "fixed_size": 23,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "u8",
-    "a17"
-   ],
-   [
-    "u8",
-    "a18"
-   ],
-   [
-    "u16",
-    "v26"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v27"
-   ],
-   [
-    "u16",
-    "v25"
-   ],
-   [
-    "u16",
-    "v28"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "u8",
-    "a17"
-   ],
-   [
-    "u8",
-    "a18"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ],
-   [
-    "float",
-    "*(float *)&a13"
-   ],
-   [
-    "float",
-    "*(float *)&a14"
-   ],
-   [
-    "float",
-    "*(float *)&a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a6",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a17",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a18",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v26",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v27",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v25",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v28",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00994570",
-  "ids": [
-   1009
-  ],
-  "nfields": 14,
+  "id": 1009,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_994570(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a6",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A24B60",
-  "ids": [
-   1009
-  ],
-  "nfields": 14,
+  "id": 1009,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A24B60(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a6"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a6",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00991ED0",
-  "ids": [
-   1011
-  ],
-  "nfields": 18,
+  "id": 1011,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991ED0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 9,
+  "fixed_size": 14,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v16"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u16",
-    "v15"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v16",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v15",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1E200",
-  "ids": [
-   1011
-  ],
-  "nfields": 18,
+  "id": 1011,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1E200(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 9,
+  "fixed_size": 14,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u16",
-    "v15"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v16"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v15",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v16",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00992870",
-  "ids": [
-   1012
-  ],
-  "nfields": 13,
+  "id": 1012,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992870(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A20020",
-  "ids": [
-   1012
-  ],
-  "nfields": 13,
+  "id": 1012,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A20020(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009912B0",
-  "ids": [
-   1013
-  ],
-  "nfields": 12,
+  "id": 1013,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9912B0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1B740",
-  "ids": [
-   1013
-  ],
-  "nfields": 12,
+  "id": 1013,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B740(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00994730",
-  "ids": [
-   1015
-  ],
-  "nfields": 10,
+  "id": 1015,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_994730(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u16",
-    "v9"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v9",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A24EF0",
-  "ids": [
-   1015
-  ],
-  "nfields": 10,
+  "id": 1015,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A24EF0(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00992460",
-  "ids": [
-   1016
-  ],
-  "nfields": 17,
+  "id": 1016,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992460(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 10,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v16"
-   ],
-   [
-    "u16",
-    "v15"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "u32",
-    "a10"
-   ],
-   [
-    "u8",
-    "a11"
-   ],
-   [
-    "u8",
-    "a12"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v16",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v15",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1ECE0",
-  "ids": [
-   1016
-  ],
-  "nfields": 17,
+  "id": 1016,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1ECE0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 10,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u16",
-    "v16"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "u32",
-    "a10"
-   ],
-   [
-    "u8",
-    "a11"
-   ],
-   [
-    "u8",
-    "a12"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v16",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00992130",
-  "ids": [
-   1017
-  ],
-  "nfields": 25,
+  "id": 1017,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992130(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 12,
+  "fixed_size": 20,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "a9"
-   ],
-   [
-    "float",
-    "a10"
-   ],
-   [
-    "float",
-    "a11"
-   ],
-   [
-    "float",
-    "a12"
-   ],
-   [
-    "float",
-    "a13"
-   ],
-   [
-    "float",
-    "a14"
-   ],
-   [
-    "u8",
-    "a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1E6A0",
-  "ids": [
-   1017
-  ],
-  "nfields": 25,
+  "id": 1017,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1E6A0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 12,
+  "fixed_size": 20,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u16",
-    "v25"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ],
-   [
-    "float",
-    "*(float *)&a13"
-   ],
-   [
-    "float",
-    "*(float *)&a14"
-   ],
-   [
-    "u8",
-    "a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v25",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1F5A0",
-  "ids": [
-   1018
-  ],
+  "id": 1018,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1F5A0(",
+  "variant": "only",
   "nfields": 26,
+  "fixed_size": 62,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a14"
-   ],
-   [
-    "u16",
-    "v25"
-   ],
-   [
-    "u16",
-    "v24"
-   ],
-   [
-    "u16",
-    "v23"
-   ],
-   [
-    "u16",
-    "v22"
-   ],
-   [
-    "u16",
-    "v21"
-   ],
-   [
-    "u16",
-    "v20"
-   ],
-   [
-    "u16",
-    "v19"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "u16",
-    "v26"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a14"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a10"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ],
-   [
-    "float",
-    "*(float *)&a13"
-   ],
-   [
-    "float",
-    "*(float *)&a15"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a14",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v25",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v24",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v23",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v22",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v21",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v20",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v19",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v26",
+    "size": 2
+   },
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a14",
+    "size": 1
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a7",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a8",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a9",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a10",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a11",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a12",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a13",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a15",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009926B0",
-  "ids": [
-   1019
-  ],
-  "nfields": 12,
+  "id": 1019,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9926B0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "u8",
-    "a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1FC90",
-  "ids": [
-   1019
-  ],
-  "nfields": 12,
+  "id": 1019,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1FC90(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "u8",
-    "a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00992A30",
-  "ids": [
-   1020
-  ],
-  "nfields": 13,
+  "id": 1020,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992A30(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A203B0",
-  "ids": [
-   1020
-  ],
-  "nfields": 13,
+  "id": 1020,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A203B0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00992C10",
-  "ids": [
-   1021
-  ],
+  "id": 1021,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992C10(",
+  "variant": "only",
   "nfields": 14,
+  "fixed_size": 34,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u16",
-    "v16"
-   ],
-   [
-    "u16",
-    "v15"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v16",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v15",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a8",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a9",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a11",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a12",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A20760",
-  "ids": [
-   1021
-  ],
+  "id": 1021,
+  "sig": "void __thiscall CLogicLayer_Game::sub_A20760(",
+  "variant": "only",
   "nfields": 14,
+  "fixed_size": 34,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v17"
-   ],
-   [
-    "u16",
-    "v16"
-   ],
-   [
-    "u16",
-    "v15"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v18"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ],
-   [
-    "float",
-    "*(float *)&a11"
-   ],
-   [
-    "float",
-    "*(float *)&a12"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v17",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v16",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v15",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v18",
+    "size": 2
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a8",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a9",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a11",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)&a12",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00992E80",
-  "ids": [
-   1022
-  ],
-  "nfields": 14,
+  "id": 1022,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_992E80(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 10,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A20C80",
-  "ids": [
-   1022
-  ],
-  "nfields": 14,
+  "id": 1022,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A20C80(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 10,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993060",
-  "ids": [
-   1023
-  ],
-  "nfields": 12,
+  "id": 1023,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993060(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993220",
-  "ids": [
-   1023
-  ],
-  "nfields": 12,
+  "id": 1023,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993220(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A21030",
-  "ids": [
-   1023
-  ],
-  "nfields": 12,
+  "id": 1023,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A21030(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A213A0",
-  "ids": [
-   1024
-  ],
-  "nfields": 12,
+  "id": 1024,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A213A0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009935A0",
-  "ids": [
-   1025
-  ],
-  "nfields": 12,
+  "id": 1025,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9935A0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A21A80",
-  "ids": [
-   1025
-  ],
-  "nfields": 12,
+  "id": 1025,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A21A80(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009938E0",
-  "ids": [
-   1026
-  ],
-  "nfields": 12,
+  "id": 1026,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9938E0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A220C0",
-  "ids": [
-   1026
-  ],
-  "nfields": 12,
+  "id": 1026,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A220C0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993AA0",
-  "ids": [
-   1027
-  ],
-  "nfields": 12,
+  "id": 1027,
+  "sig": "_DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A225E0",
-  "ids": [
-   1027
-  ],
-  "nfields": 14,
+  "id": 1027,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A225E0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 11,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v15"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v15",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00991160",
-  "ids": [
-   1028
-  ],
-  "nfields": 7,
+  "id": 1028,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991160(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u16",
-    "v9"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v9",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1B470",
-  "ids": [
-   1028
-  ],
-  "nfields": 7,
+  "id": 1028,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1B470(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009919E0",
-  "ids": [
-   1029
-  ],
+  "id": 1029,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9919E0(",
+  "variant": "only",
   "nfields": 6,
+  "fixed_size": 24,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "u32",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1D220",
-  "ids": [
-   1029
-  ],
+  "id": 1029,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1D220(",
+  "variant": "only",
   "nfields": 6,
+  "fixed_size": 24,
   "fields": [
-   [
-    "u32",
-    "(int)ExecutingProxy"
-   ],
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "u32",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ]
+   {
+    "t": "u32",
+    "expr": "(int)ExecutingProxy",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009916E0",
-  "ids": [
-   1030
-  ],
+  "id": 1030,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9916E0(",
+  "variant": "only",
   "nfields": 8,
+  "fixed_size": 32,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ],
-   [
-    "float",
-    "a8"
-   ],
-   [
-    "float",
-    "a9"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a8",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a9",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1C340",
-  "ids": [
-   1030
-  ],
+  "id": 1030,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1C340(",
+  "variant": "only",
   "nfields": 8,
+  "fixed_size": 32,
   "fields": [
-   [
-    "u32",
-    "(int)ExecutingProxy"
-   ],
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ],
-   [
-    "float",
-    "a8"
-   ],
-   [
-    "float",
-    "a9"
-   ]
+   {
+    "t": "u32",
+    "expr": "(int)ExecutingProxy",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a8",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a9",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993C60",
-  "ids": [
-   1031
-  ],
-  "nfields": 11,
+  "id": 1031,
+  "sig": "_DWORD *__thiscall sub_993C60(_DWORD **this, int a2, int a3, char a4, int a5, int a6, int a7, int a8, char a9)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "u32",
-    "0"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A23920",
-  "ids": [
-   1031
-  ],
-  "nfields": 12,
+  "id": 1031,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A23920(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "(char)ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u8",
-    "(char)ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "u32",
-    "v17"
-   ],
-   [
-    "u32",
-    "a10"
-   ]
+   {
+    "t": "u8",
+    "expr": "(char)ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993E70",
-  "ids": [
-   1032
-  ],
-  "nfields": 1,
+  "id": 1032,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993E70(_DWORD **this, char a2, char a3)",
+  "variant": "only",
+  "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A23D60",
-  "ids": [
-   1032
-  ],
-  "nfields": 1,
+  "id": 1032,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A23D60(_DWORD **this, int a2, char a3)",
+  "variant": "only",
+  "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993F20",
-  "ids": [
-   1033
-  ],
-  "nfields": 8,
+  "id": 1033,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993F20(_DWORD **this, char a2, int a3, int a4, int a5, int a6)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 4,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u16",
-    "v9"
-   ],
-   [
-    "u16",
-    "v8"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "float",
-    "*(float *)&a3"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v9",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v8",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A23EE0",
-  "ids": [
-   1033
-  ],
-  "nfields": 8,
+  "id": 1033,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A23EE0(_DWORD **this, int a2, int a3, int a4, int a5, int a6)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 4,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u16",
-    "v9"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "float",
-    "*(float *)&a3"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v9",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00991800",
-  "ids": [
-   1034
-  ],
-  "nfields": 13,
+  "id": 1034,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_991800(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1C570",
-  "ids": [
-   1034
-  ],
-  "nfields": 13,
+  "id": 1034,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1C570(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00990E30",
-  "ids": [
-   1035
-  ],
+  "id": 1035,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_990E30(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1AE70",
-  "ids": [
-   1035
-  ],
+  "id": 1035,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1AE70(_DWORD **this, int a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1AAD0",
-  "ids": [
-   1036
-  ],
+  "id": 1036,
+  "sig": "void __thiscall sub_A1AAD0(int this, float a2)",
+  "variant": "only",
   "nfields": 7,
+  "fixed_size": 28,
   "fields": [
-   [
-    "u32",
-    "*(_DWORD *)i"
-   ],
-   [
-    "float",
-    "*v3"
-   ],
-   [
-    "float",
-    "*(float *)(v4 + 4)"
-   ],
-   [
-    "float",
-    "*(float *)(v5 + 8)"
-   ],
-   [
-    "float",
-    "*v6"
-   ],
-   [
-    "float",
-    "*(float *)(v7 + 4)"
-   ],
-   [
-    "float",
-    "*(float *)(v8 + 8)"
-   ]
+   {
+    "t": "u32",
+    "expr": "*(_DWORD *)i",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*v3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)(v4 + 4)",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)(v5 + 8)",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*v6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)(v7 + 4)",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "*(float *)(v8 + 8)",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A2FC90",
-  "ids": [
-   1037
-  ],
+  "id": 1037,
+  "sig": "_BYTE *__thiscall CLogicLayer_Game::sub_A2FC90(int this, int a2, int a3, int a4)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1D070",
-  "ids": [
-   1038
-  ],
+  "id": 1038,
+  "sig": "_DWORD *__thiscall sub_A1D070(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)",
+  "variant": "only",
   "nfields": 6,
+  "fixed_size": 15,
   "fields": [
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A22430",
-  "ids": [
-   1039
-  ],
+  "id": 1039,
+  "sig": "_DWORD *__thiscall sub_A22430(_DWORD **this, char a2, char a3, float a4, int a5, float a6, float a7)",
+  "variant": "only",
   "nfields": 6,
+  "fixed_size": 15,
   "fields": [
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009933E0",
-  "ids": [
-   1040
-  ],
-  "nfields": 12,
+  "id": 1040,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_9933E0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A21710",
-  "ids": [
-   1040
-  ],
-  "nfields": 12,
+  "id": 1040,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A21710(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 9,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1BA90",
-  "ids": [
-   1041
-  ],
-  "nfields": 10,
+  "id": 1041,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1BA90(_DWORD **this, int a2, char a3, char a4, int a5, int a6, int a7)",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1DB00",
-  "ids": [
-   1042
-  ],
-  "nfields": 14,
+  "id": 1042,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1DB00(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 10,
   "fields": [
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00993740",
-  "ids": [
-   1043
-  ],
-  "nfields": 12,
+  "id": 1043,
+  "sig": "_DWORD *__thiscall CLogicLayer_GamePractice::sub_993740(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u16",
-    "v10"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v10",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A21DD0",
-  "ids": [
-   1043
-  ],
-  "nfields": 12,
+  "id": 1043,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A21DD0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 6,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v11"
-   ],
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ]
+   {
+    "t": "u8",
+    "expr": "ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v11",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1DEB0",
-  "ids": [
-   1044
-  ],
-  "nfields": 14,
+  "id": 1044,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A1DEB0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 7,
+  "fixed_size": 10,
   "fields": [
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "u16",
-    "v14"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ],
-   [
-    "float",
-    "*(float *)&a6"
-   ],
-   [
-    "float",
-    "*(float *)&a8"
-   ],
-   [
-    "float",
-    "*(float *)&a9"
-   ]
+   {
+    "t": "u8",
+    "expr": "ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v14",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A38DF0",
-  "ids": [
-   1045
-  ],
+  "id": 1045,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A38DF0(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A38ED0",
-  "ids": [
-   1046
-  ],
+  "id": 1046,
+  "sig": "_DWORD *__thiscall CLogicLayer_Game::sub_A38ED0(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A40FE0",
-  "ids": [
-   1047
-  ],
+  "id": 1047,
+  "sig": "_DWORD *__thiscall sub_A40FE0(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1CF10",
-  "ids": [
-   1060
-  ],
+  "id": 1060,
+  "sig": "_DWORD *__thiscall sub_A1CF10(_DWORD **this, int a2, char a3, char a4, float a5)",
+  "variant": "only",
   "nfields": 4,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "ExecutingProxy"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ]
+   {
+    "t": "u8",
+    "expr": "ExecutingProxy",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A30000",
-  "ids": [
-   1101
-  ],
+  "id": 1101,
+  "sig": "_DWORD *sub_A30000()",
+  "variant": "only",
   "nfields": 12,
+  "fixed_size": null,
   "fields": [
-   [
-    "u32",
-    "dword_11B6D08"
-   ],
-   [
-    "u32",
-    "v2"
-   ],
-   [
-    "bytes",
-    "bytes:dword_11B6CEC len=(int)v4"
-   ],
-   [
-    "u32",
-    "dword_11B6CFC"
-   ],
-   [
-    "u32",
-    "dword_11B6C7C"
-   ],
-   [
-    "u32",
-    "dword_11B6D00"
-   ],
-   [
-    "u32",
-    "dword_11B6D04"
-   ],
-   [
-    "float",
-    "flt_11B6D0C"
-   ],
-   [
-    "u32",
-    "dword_11B6E04"
-   ],
-   [
-    "u32",
-    "v1"
-   ],
-   [
-    "bytes",
-    "bytes:(void *)dword_11B6D14[3 * i] len=(int)v4"
-   ],
-   [
-    "u32",
-    "dword_11B6C80"
-   ]
+   {
+    "t": "u32",
+    "expr": "dword_11B6D08",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v2",
+    "size": 4
+   },
+   {
+    "t": "bytes",
+    "expr": "dword_11B6CEC len=v2",
+    "size": null
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6CFC",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6C7C",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6D00",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6D04",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "flt_11B6D0C",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6E04",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v1",
+    "size": 4
+   },
+   {
+    "t": "bytes",
+    "expr": "(void *)dword_11B6D14[3 * i] len=v1",
+    "size": null
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6C80",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A30250",
-  "ids": [
-   1102
-  ],
+  "id": 1102,
+  "sig": "_DWORD *__thiscall sub_A30250(_DWORD **this, struct Concurrency::details::UMSThreadProxy *ExecutingProxy)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "(int)ExecutingProxy"
-   ]
+   {
+    "t": "u32",
+    "expr": "(int)ExecutingProxy",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A2FF60",
-  "ids": [
-   1103
-  ],
+  "id": 1103,
+  "sig": "_DWORD *__thiscall sub_A2FF60(_DWORD **this)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "dword_11B6CFC"
-   ]
+   {
+    "t": "u32",
+    "expr": "dword_11B6CFC",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A38CA0",
-  "ids": [
-   1230
-  ],
+  "id": 1230,
+  "sig": "_DWORD *__thiscall sub_A38CA0(_DWORD **this, char a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 1,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4CEE0",
-  "ids": [
-   1231
-  ],
+  "id": 1231,
+  "sig": "_DWORD *__thiscall sub_A4CEE0(_DWORD **this, _DWORD *a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 1,
   "fields": [
-   [
-    "u8",
-    "v4"
-   ]
+   {
+    "t": "u8",
+    "expr": "v4",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": true
  },
  {
   "addr": "00A39400",
-  "ids": [
-   1240
-  ],
+  "id": 1240,
+  "sig": "_DWORD *__thiscall sub_A39400(_DWORD **this, char a2, char a3, char a4)",
+  "variant": "only",
   "nfields": 3,
+  "fixed_size": 3,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4D080",
-  "ids": [
-   1241
-  ],
+  "id": 1241,
+  "sig": "_DWORD *__thiscall sub_A4D080(_DWORD **this, _DWORD *a2)",
+  "variant": "only",
   "nfields": 3,
+  "fixed_size": 3,
   "fields": [
-   [
-    "u8",
-    "v6"
-   ],
-   [
-    "u8",
-    "v5"
-   ],
-   [
-    "u8",
-    "v4"
-   ]
+   {
+    "t": "u8",
+    "expr": "v6",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v4",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": true
  },
  {
   "addr": "00A1F1B0",
-  "ids": [
-   1242
-  ],
-  "nfields": 13,
+  "id": 1242,
+  "sig": "_DWORD *__thiscall sub_A1F1B0(",
+  "variant": "if(dword_11B6A68!=0)",
+  "nfields": 5,
+  "fixed_size": 7,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u16",
-    "v13"
-   ],
-   [
-    "u16",
-    "v12"
-   ],
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "float",
-    "*(float *)&a5"
-   ],
-   [
-    "float",
-    "*(float *)&a7"
-   ],
-   [
-    "u32",
-    "a8"
-   ],
-   [
-    "u8",
-    "a9"
-   ],
-   [
-    "u8",
-    "a10"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u16",
+    "expr": "v13",
+    "size": 2
+   },
+   {
+    "t": "u16",
+    "expr": "v12",
+    "size": 2
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1F4E0",
-  "ids": [
-   1243
-  ],
+  "id": 1243,
+  "sig": "_DWORD *__thiscall sub_A1F4E0(_DWORD **this, char a2, char a3, char a4)",
+  "variant": "only",
   "nfields": 3,
+  "fixed_size": 3,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "a4"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A15380",
-  "ids": [
-   1244
-  ],
+  "id": 1244,
+  "sig": "_DWORD *__thiscall sub_A15380(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4C900",
-  "ids": [
-   1244
-  ],
+  "id": 1244,
+  "sig": "_DWORD *__thiscall sub_A4C900(_DWORD *this, _DWORD *a2)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": true
  },
  {
   "addr": "00A154C0",
-  "ids": [
-   1245
-  ],
+  "id": 1245,
+  "sig": "_DWORD *__thiscall sub_A154C0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A1C920",
-  "ids": [
-   1300
-  ],
-  "nfields": 1,
+  "id": 1300,
+  "sig": "int __thiscall sub_A1C920(_DWORD **this)",
+  "variant": "only",
+  "nfields": 4,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u8",
-    "v8"
-   ]
+   {
+    "t": "u8",
+    "expr": "v9",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v8",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "**(_BYTE **)(i + 12)",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v5",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4D770",
-  "ids": [
-   1300
-  ],
-  "nfields": 1,
+  "id": 1300,
+  "sig": "void __thiscall sub_A4D770(_DWORD **this, _DWORD *a2)",
+  "variant": "only",
+  "nfields": 4,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u8",
-    "v20"
-   ]
+   {
+    "t": "u8",
+    "expr": "v18",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v20",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v7",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v8",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": true
  },
  {
   "addr": "009948B0",
-  "ids": [
-   1301
-  ],
+  "id": 1301,
+  "sig": "_DWORD *__thiscall sub_9948B0(_DWORD **this, char a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 1,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A38D40",
-  "ids": [
-   1304
-  ],
+  "id": 1304,
+  "sig": "_DWORD *__thiscall sub_A38D40(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4CFA0",
-  "ids": [
-   1305
-  ],
+  "id": 1305,
+  "sig": "_DWORD *__thiscall sub_A4CFA0(_DWORD **this, _DWORD *a2)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "v4"
-   ],
-   [
-    "u8",
-    "v6"
-   ]
+   {
+    "t": "u8",
+    "expr": "v4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v6",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": true
  },
  {
   "addr": "00A58CC0",
-  "ids": [
-   5011
-  ],
+  "id": 5011,
+  "sig": "_DWORD *__thiscall sub_A58CC0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A58D50",
-  "ids": [
-   5013
-  ],
+  "id": 5013,
+  "sig": "_DWORD *__thiscall sub_A58D50(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A387D0",
-  "ids": [
-   5014
-  ],
+  "id": 5014,
+  "sig": "_DWORD *__thiscall sub_A387D0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A38860",
-  "ids": [
-   5015
-  ],
+  "id": 5015,
+  "sig": "_DWORD *__thiscall sub_A38860(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4BC00",
-  "ids": [
-   6500
-  ],
+  "id": 6500,
+  "sig": "_DWORD *__thiscall sub_A4BC00(",
+  "variant": "only",
   "nfields": 9,
+  "fixed_size": 36,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "float",
-    "a7"
-   ],
-   [
-    "float",
-    "a8"
-   ],
-   [
-    "float",
-    "a9"
-   ],
-   [
-    "float",
-    "a10"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a7",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a8",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a9",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a10",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4BB00",
-  "ids": [
-   6501
-  ],
+  "id": 6501,
+  "sig": "_DWORD *__thiscall sub_A4BB00(_DWORD **this, int a2, int a3, float a4, float a5, float a6, int a7, char a8)",
+  "variant": "only",
   "nfields": 7,
+  "fixed_size": 25,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "float",
-    "a4"
-   ],
-   [
-    "float",
-    "a5"
-   ],
-   [
-    "float",
-    "a6"
-   ],
-   [
-    "u32",
-    "a7"
-   ],
-   [
-    "u8",
-    "a8"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a4",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a5",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "a6",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a7",
+    "size": 4
+   },
+   {
+    "t": "u8",
+    "expr": "a8",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A46110",
-  "ids": [
-   6600
-  ],
+  "id": 6600,
+  "sig": "_DWORD *__thiscall sub_A46110(int this, unsigned int a2)",
+  "variant": "only",
   "nfields": 4,
+  "fixed_size": 16,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "v28"
-   ],
-   [
-    "u32",
-    "v29"
-   ],
-   [
-    "u32",
-    "v31"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v28",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v29",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v31",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A468A0",
-  "ids": [
-   6601
-  ],
+  "id": 6601,
+  "sig": "_DWORD *__thiscall sub_A468A0(int this, unsigned int a2)",
+  "variant": "only",
   "nfields": 12,
+  "fixed_size": 48,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "v26"
-   ],
-   [
-    "u32",
-    "v2"
-   ],
-   [
-    "u32",
-    "*i"
-   ],
-   [
-    "u32",
-    "v31"
-   ],
-   [
-    "u32",
-    "v21"
-   ],
-   [
-    "u32",
-    "0"
-   ],
-   [
-    "u32",
-    "v27++"
-   ],
-   [
-    "u32",
-    "v24++"
-   ],
-   [
-    "u32",
-    "*(_DWORD *)(this + 256)"
-   ],
-   [
-    "u32",
-    "v10"
-   ],
-   [
-    "u32",
-    "v9"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v26",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "*i",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v31",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v21",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "0",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v27++",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v24++",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "*(_DWORD *)(this + 256)",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v10",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v9",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47220",
-  "ids": [
-   6602
-  ],
+  "id": 6602,
+  "sig": "_DWORD *__thiscall sub_A47220(_DWORD *this)",
+  "variant": "only",
   "nfields": 4,
+  "fixed_size": 16,
   "fields": [
-   [
-    "u32",
-    "v4"
-   ],
-   [
-    "u32",
-    "v3"
-   ],
-   [
-    "u32",
-    "dword_11B6078"
-   ],
-   [
-    "float",
-    "v5"
-   ]
+   {
+    "t": "u32",
+    "expr": "v4",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v3",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "dword_11B6078",
+    "size": 4
+   },
+   {
+    "t": "f32",
+    "expr": "v5",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47360",
-  "ids": [
-   6603
-  ],
+  "id": 6603,
+  "sig": "_DWORD *__thiscall sub_A47360(int this, char a2, char a3, char a4, char a5)",
+  "variant": "only",
   "nfields": 8,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "v15"
-   ],
-   [
-    "u8",
-    "0"
-   ],
-   [
-    "u8",
-    "v17"
-   ],
-   [
-    "u8",
-    "1"
-   ],
-   [
-    "u8",
-    "v19"
-   ],
-   [
-    "u8",
-    "a4"
-   ],
-   [
-    "u8",
-    "a5"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v15",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "0",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v17",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "1",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v19",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a4",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a5",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A476A0",
-  "ids": [
-   6604
-  ],
+  "id": 6604,
+  "sig": "_DWORD *__thiscall sub_A476A0(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A477E0",
-  "ids": [
-   6605
-  ],
+  "id": 6605,
+  "sig": "_DWORD *__thiscall sub_A477E0(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A479D0",
-  "ids": [
-   6606
-  ],
+  "id": 6606,
+  "sig": "_DWORD *__thiscall sub_A479D0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47CA0",
-  "ids": [
-   6607
-  ],
+  "id": 6607,
+  "sig": "_DWORD *__thiscall sub_A47CA0(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47DD0",
-  "ids": [
-   6608
-  ],
+  "id": 6608,
+  "sig": "_DWORD *__thiscall sub_A47DD0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47F10",
-  "ids": [
-   6609
-  ],
+  "id": 6609,
+  "sig": "_DWORD *__thiscall sub_A47F10(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47740",
-  "ids": [
-   6610
-  ],
+  "id": 6610,
+  "sig": "_DWORD *__thiscall sub_A47740(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47180",
-  "ids": [
-   6611
-  ],
+  "id": 6611,
+  "sig": "_DWORD *__thiscall sub_A47180(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37CD0",
-  "ids": [
-   6612
-  ],
+  "id": 6612,
+  "sig": "_DWORD *__thiscall sub_A37CD0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A48700",
-  "ids": [
-   6612
-  ],
+  "id": 6612,
+  "sig": "_DWORD *__thiscall sub_A48700(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37DF0",
-  "ids": [
-   6613
-  ],
+  "id": 6613,
+  "sig": "_DWORD *__thiscall sub_A37DF0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47A60",
-  "ids": [
-   6614
-  ],
+  "id": 6614,
+  "sig": "_DWORD *__thiscall sub_A47A60(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47AF0",
-  "ids": [
-   6615
-  ],
+  "id": 6615,
+  "sig": "_DWORD *__thiscall sub_A47AF0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47920",
-  "ids": [
-   6617
-  ],
+  "id": 6617,
+  "sig": "_DWORD *__thiscall sub_A47920(_DWORD **this, int a2, int a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ],
-   [
-    "u32",
-    "a3"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47C10",
-  "ids": [
-   6618
-  ],
+  "id": 6618,
+  "sig": "_DWORD *__thiscall sub_A47C10(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37C40",
-  "ids": [
-   6619
-  ],
+  "id": 6619,
+  "sig": "_DWORD *__thiscall sub_A37C40(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A46070",
-  "ids": [
-   6619
-  ],
+  "id": 6619,
+  "sig": "_DWORD *__thiscall sub_A46070(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00981440",
-  "ids": [
-   6620
-  ],
+  "id": 6620,
+  "sig": "_DWORD *__thiscall sub_981440(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00981580",
-  "ids": [
-   6621
-  ],
+  "id": 6621,
+  "sig": "_DWORD *__thiscall sub_981580(_DWORD **this, int a2, int a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u32",
-    "*(_DWORD *)(a2 + 4 * i)"
-   ],
-   [
-    "u32",
-    "*(_DWORD *)(a3 + 4 * i)"
-   ]
+   {
+    "t": "u32",
+    "expr": "*(_DWORD *)(a2 + 4 * i)",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "*(_DWORD *)(a3 + 4 * i)",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00981670",
-  "ids": [
-   6622
-  ],
+  "id": 6622,
+  "sig": "_DWORD *__thiscall sub_981670(int this, int a2)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u32",
-    "v4"
-   ],
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "v4",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A388F0",
-  "ids": [
-   6623
-  ],
+  "id": 6623,
+  "sig": "_DWORD *__thiscall sub_A388F0(_DWORD **this, unsigned __int8 a2, int a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u32",
-    "a3"
-   ],
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a3",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37D60",
-  "ids": [
-   6625
-  ],
+  "id": 6625,
+  "sig": "_DWORD *__thiscall sub_A37D60(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A48660",
-  "ids": [
-   6625
-  ],
+  "id": 6625,
+  "sig": "_DWORD *__thiscall sub_A48660(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A15550",
-  "ids": [
-   6627
-  ],
+  "id": 6627,
+  "sig": "_DWORD *__thiscall sub_A15550(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A155E0",
-  "ids": [
-   6628
-  ],
+  "id": 6628,
+  "sig": "_DWORD *__thiscall sub_A155E0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4A9B0",
-  "ids": [
-   6629
-  ],
+  "id": 6629,
+  "sig": "void __thiscall sub_A4A9B0(int this, float a2)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4CAD0",
-  "ids": [
-   6629
-  ],
+  "id": 6629,
+  "sig": "_DWORD *__thiscall sub_A4CAD0(int this, int a2)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47B80",
-  "ids": [
-   6630
-  ],
+  "id": 6630,
+  "sig": "_DWORD *__thiscall sub_A47B80(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47880",
-  "ids": [
-   6631
-  ],
+  "id": 6631,
+  "sig": "_DWORD *__thiscall sub_A47880(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009814E0",
-  "ids": [
-   6632
-  ],
+  "id": 6632,
+  "sig": "_DWORD *__thiscall sub_9814E0(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "a2"
-   ]
+   {
+    "t": "u32",
+    "expr": "a2",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "009848B0",
-  "ids": [
-   6633
-  ],
+  "id": 6633,
+  "sig": "_DWORD *__thiscall sub_9848B0(_DWORD **this, char a2, char *a3)",
+  "variant": "only",
   "nfields": 5,
+  "fixed_size": null,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3[20]"
-   ],
-   [
-    "bytes",
-    "bytes:a3 + 1 len=(int)v5"
-   ],
-   [
-    "u8",
-    "a3[24]"
-   ],
-   [
-    "u8",
-    "a3[16]"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3[20]",
+    "size": 1
+   },
+   {
+    "t": "bytes",
+    "expr": "a3 + 1 len=0xFu",
+    "size": null
+   },
+   {
+    "t": "u8",
+    "expr": "a3[24]",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3[16]",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A47D40",
-  "ids": [
-   6640
-  ],
+  "id": 6640,
+  "sig": "_DWORD *__thiscall sub_A47D40(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A15430",
-  "ids": [
-   6660
-  ],
+  "id": 6660,
+  "sig": "_DWORD *__thiscall sub_A15430(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4C9B0",
-  "ids": [
-   6661
-  ],
+  "id": 6661,
+  "sig": "_DWORD *__thiscall sub_A4C9B0(int this, int a2)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A152F0",
-  "ids": [
-   6662
-  ],
+  "id": 6662,
+  "sig": "_DWORD *__thiscall sub_A152F0(_DWORD **this)",
+  "variant": "only",
   "nfields": 0,
+  "fixed_size": 0,
   "fields": [],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37650",
-  "ids": [
-   6702
-  ],
+  "id": 6702,
+  "sig": "_DWORD *__thiscall sub_A37650(int this, char a2, char a3, int a4)",
+  "variant": "only",
   "nfields": 5,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ],
-   [
-    "u8",
-    "v8"
-   ],
-   [
-    "u8",
-    "v9"
-   ],
-   [
-    "u32",
-    "a4"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v8",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "v9",
+    "size": 1
+   },
+   {
+    "t": "u32",
+    "expr": "a4",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37780",
-  "ids": [
-   6703
-  ],
+  "id": 6703,
+  "sig": "_DWORD *__thiscall sub_A37780(_DWORD **this, char a2, char a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 2,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ],
-   [
-    "u8",
-    "a3"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "a3",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A378D0",
-  "ids": [
-   6704
-  ],
+  "id": 6704,
+  "sig": "char *__thiscall sub_A378D0(int this, int a2)",
+  "variant": "only",
   "nfields": 5,
+  "fixed_size": null,
   "fields": [
-   [
-    "u8",
-    "*v6"
-   ],
-   [
-    "u8",
-    "*((_BYTE *)v8 + 20)"
-   ],
-   [
-    "u8",
-    "*((_BYTE *)v8 + 16)"
-   ],
-   [
-    "u32",
-    "v8[172]"
-   ],
-   [
-    "bytes",
-    "bytes:(char *)v8 + 1 len=(int)v9"
-   ]
+   {
+    "t": "u8",
+    "expr": "*v6",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "*((_BYTE *)v8 + 20)",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "*((_BYTE *)v8 + 16)",
+    "size": 1
+   },
+   {
+    "t": "u32",
+    "expr": "v8[172]",
+    "size": 4
+   },
+   {
+    "t": "bytes",
+    "expr": "(char *)v8 + 1 len=0xFu",
+    "size": null
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37AD0",
-  "ids": [
-   6704
-  ],
+  "id": 6704,
+  "sig": "_DWORD *__thiscall sub_A37AD0(_DWORD **this, int a2)",
+  "variant": "only",
   "nfields": 5,
+  "fixed_size": null,
   "fields": [
-   [
-    "u8",
-    "v5"
-   ],
-   [
-    "u8",
-    "*((_BYTE *)v7 + 20)"
-   ],
-   [
-    "u8",
-    "*((_BYTE *)v7 + 16)"
-   ],
-   [
-    "u32",
-    "v7[172]"
-   ],
-   [
-    "bytes",
-    "bytes:(char *)v7 + 1 len=(int)v8"
-   ]
+   {
+    "t": "u8",
+    "expr": "v5",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "*((_BYTE *)v7 + 20)",
+    "size": 1
+   },
+   {
+    "t": "u8",
+    "expr": "*((_BYTE *)v7 + 16)",
+    "size": 1
+   },
+   {
+    "t": "u32",
+    "expr": "v7[172]",
+    "size": 4
+   },
+   {
+    "t": "bytes",
+    "expr": "(char *)v7 + 1 len=0xFu",
+    "size": null
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A37830",
-  "ids": [
-   6705
-  ],
+  "id": 6705,
+  "sig": "_DWORD *__thiscall sub_A37830(_DWORD **this, char a2)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 1,
   "fields": [
-   [
-    "u8",
-    "a2"
-   ]
+   {
+    "t": "u8",
+    "expr": "a2",
+    "size": 1
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A15760",
-  "ids": [
-   6708,
-   20005
-  ],
+  "id": 20005,
+  "sig": "void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)",
+  "variant": "only",
   "nfields": 1,
+  "fixed_size": 4,
   "fields": [
-   [
-    "u32",
-    "TickCount"
-   ]
+   {
+    "t": "u32",
+    "expr": "TickCount",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": false
  },
  {
   "addr": "00A4CDC0",
-  "ids": [
-   20005
-  ],
+  "id": 20005,
+  "sig": "_DWORD *__thiscall sub_A4CDC0(int *this, int a2, _DWORD *a3)",
+  "variant": "only",
   "nfields": 2,
+  "fixed_size": 8,
   "fields": [
-   [
-    "u32",
-    "v6"
-   ],
-   [
-    "u32",
-    "v5"
-   ]
+   {
+    "t": "u32",
+    "expr": "v6",
+    "size": 4
+   },
+   {
+    "t": "u32",
+    "expr": "v5",
+    "size": 4
+   }
   ],
-  "callers": [],
-  "sig": ""
+  "is_reader": true
  }
 ]
