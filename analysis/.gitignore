@@ -1,0 +1,4 @@
+# large generated indexes — reproducible via analysis/build_index.py
+func_index.json
+vtables.json
+__pycache__/
