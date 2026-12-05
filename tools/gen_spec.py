@@ -27,6 +27,16 @@ WR = {'sub_C6F530': 'bytes', 'sub_C6F580': 'u16', 'sub_C6F5C0': 'i16',
       'sub_C6F800': 'i32', 'sub_C6F840': 'f32', 'sub_C6F880': 'f32',
       'sub_C6F4C0': None}
 
+# 委派寫入函式：某些 handler 不直接呼叫 sub_C6Fxxx，而是把整個封包的
+# 欄位寫入交給另一個函式（例如 6708 的送出端 sub_A15760 → sub_A39B30）。
+# 這些函式本身才是真正的欄位序列所在。
+# 以 **opcode** 為 key（不是函式名）：同一個函式可能同時組多個封包，
+# 例如 00A15760 除了 6708 還組了 20005 的 `sub_C6F800(TickCount)`。
+# 只有在確定「這個 op 的欄位全在委派函式裡」時才登記。
+DELEGATE_WR = {
+    6708: 'sub_A39B30',   # sub_A15760 → sub_A39B30（41 欄位、158 bytes）
+}
+
 FLAG_A = 'dword_11B6A68'
 FLAG_B = 'dword_11B696C'
 FLAGS = (FLAG_A, FLAG_B)
@@ -37,6 +47,20 @@ def balance(s):
     s = re.sub(r'"(\\.|[^"\\])*"', '""', s)
     s = re.sub(r"'(\\.|[^'\\])*'", "''", s)
     return s.count('{') - s.count('}')
+
+
+def parse_delegated(op, addr, prim_map):
+    """若這個 op 的欄位是交給委派函式寫的，回傳那個函式名。"""
+    want = DELEGATE_WR.get(op)
+    if not want:
+        return None
+    a, b = fnidx.bounds(IDX, addr)
+    if a is None:
+        return None
+    for k in range(a + 1, b):
+        if LINES[k].strip().startswith(want + '('):
+            return want
+    return None
 
 
 def parse_body(addr, prim_map, loop_call):
@@ -178,9 +202,33 @@ def build():
         cs = byid.get(op, [])
         csites = []
         for s_ in cs:
-            sig, recs = parse_body(s_['func'], WR, 'sub_C6F4C0')
+            # 若這個函式只是「觸發點」、把欄位寫入交給委派函式，就用委派者的序列
+            deleg = parse_delegated(op, s_['func'], WR)
+            # DELEGATE_WR 的 key 是 `sub_A39B30` 這種形式；fnidx 需要
+            # 8 位、大寫、無 `sub_` 前綴的位址（A39B30 只有 7 位 → 會查不到）。
+            target = (deleg[4:].upper().rjust(8, '0')) if deleg else s_['func']
+            sig, recs = parse_body(target, WR, 'sub_C6F4C0')
             if recs is None:
                 continue
+            if deleg:
+                sig = f'{s_["sig"]} → {deleg}'
+                # 委派函式的欄位常常整齊地放在一個「前提條件」裡
+                # （sub_A39B30 全部在 `if (*(this+136) != 0)` 內），
+                # split_variants 會把它當成條件分支而得到空的 c2s。
+                # 這種情況直接取全部 P 記錄當單一變體。
+                prs = [p for p in recs if p[0] == 'P']
+                if prs:
+                    # 注意：這裡取的是「全部 P 記錄」，包含條件尾段。
+                    # 對 6708 而言 `if (*(this+136) != 0)` 幾乎恆真，
+                    # 所以實務上就是 158 bytes（與 S2C 讀取端完全對稱）。
+                    # 組語 check_sizes 給的候選 [158, ...] 也支持這點。
+                    vs = [(None, prs)]
+                    notes = [shorten(r[1]) for r in recs if r[0] == 'C']
+                    csites.append({'func': s_['func'], 'line': s_['line'], 'sig': sig,
+                                   'variants': [{'cond': c, 'fields': [(p[1], p[2][:50]) for p in fs]}
+                                                for c, fs in vs],
+                                   'notes': notes})
+                    continue
             vs, notes = split_variants(recs)
             csites.append({'func': s_['func'], 'line': s_['line'], 'sig': sig,
                            'variants': [{'cond': c, 'fields': [(p[1], p[2][:50]) for p in fs]}

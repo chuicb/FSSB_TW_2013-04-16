@@ -28,11 +28,11 @@ console.log('== 2. 欄位長度（組語確認過的值）');
 const expect: Record<number, number | undefined> = {
   1029: 24,   // u32×3 + f32×3，不走壓縮
   1030: 32,   // u32×8
-  1036: undefined,  // 變長
+  1036: 28,   // u32 id + 3×f32 玩家座標 + 3×f32 球座標（組語確認）
   1037: 0,    // 空封包
   6623: 8,    // u32 + u32（兩個 dword！）
   6662: 0,    // 空封包
-  6708: undefined,  // 長度未定
+  6708: 158,  // 41 欄位；真正寫入在 sub_A39B30，與 S2C 完全對稱
 };
 for (const op of GAP) {
   const s = lookup(op);

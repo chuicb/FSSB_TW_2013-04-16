@@ -24,10 +24,11 @@
    "server_action": "relay"
   },
   "1036": {
-   "confidence": "medium",
-   "fields": "u32 id, f32 ×多個（每個玩家一組座標；數量由玩家數決定）",
+   "confidence": "high",
+   "evidence": "sub_A1AAD0 內 1×sub_C6F800(4) + 6×sub_C6F880(24)。check_sizes 驗證為 [28, 28]。",
+   "fields": "u32 id + f32 ×3（該玩家座標）+ f32 ×3（球座標）= 28 bytes",
    "layer": "對戰層（CLogicLayer_GamePlayGround 的 host 分支）",
-   "meaning": "host 定期（flt_11B6058 > 0.5 秒）上報所有玩家的座標快照。",
+   "meaning": "host 每 0.5 秒對**每個玩家各送一包**座標快照（玩家 + 球）。數量隨玩家數變動，但每一包固定 28 bytes。",
    "senders": [
     "00A1AAD0"
    ],
@@ -64,10 +65,11 @@
    "server_action": "relay"
   },
   "6708": {
-   "confidence": "low",
-   "fields": "未定（函式棧框極大，Hex-Rays 標記 bad sp value，需另行反組譯）",
+   "confidence": "high",
+   "evidence": "sub_A15760 內呼叫 sub_A39B30；sub_A39B30 有 41 個 C6F 寫入，全部在 if (*(this+136) != 0) 內。S2C 讀取端 sub_A3A220 也是 41 欄位 158 bytes，完全對稱。check_sizes 候選含 158。Hex-Rays 標記的 bad sp value 不影響這件事。",
+   "fields": "41 欄位 / 158 bytes（2×u32 + 2×u8 + 2×u32 + 17×f32 + 4×u32 + 6×f32 + 4×u32 + f32 + 2×u32）",
    "layer": "CLogicLayer_Game（虛擬方法）",
-   "meaning": "對戰層回報，語意未定。",
+   "meaning": "對戰層狀態回報。送出端 sub_A15760 只是觸發點，真正寫入在 sub_A39B30。",
    "senders": [
     "00A15760"
    ],

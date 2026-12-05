@@ -481,7 +481,7 @@ bits = (sign << 31) | ((exp + 127) << 23) | (mant << 12);
 | **6705** | `sub_A48180` | Game didn't started yet. | `@0` int8 | `@0` uint8 |
 | **6706** | `sub_C6F260` |  | — |  |
 | **6707** | `sub_A31A50` |  | — | `@0` uint32 `@4` uint32 `@8` uint32 `@12` float32 `@16` float32 `@20` float32 `@24` float32 `@28` float32 `@32` float32 `@36` float32 `@40` float32 `@44` float32 `@48` float32 `@52` float32 `@56` float32 `@60` float32 `@64` float32 `@68` float32 `@72` float32 `@76` float32 `@80` float32 `@84` float32 `@88` float32 `@92` float32 `@96` float32 `@100` float32 `@104` float32 |
-| **6708** | `sub_A3A220` |  | `@0` int32 | `@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` float32 `@150` uint32 `@154` uint32 |
+| **6708** | `sub_A3A220` |  | `@0` int32 `@4` int32 `@8` int8 `@9` int8 `@10` int32 `@14` int32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` int32 `@90` int32 `@94` int32 `@98` int32 `@102` int32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` int32 `@134` int32 `@138` int32 `@142` int32 `@146` float32 `@150` int32 `@154` int32 | `@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` float32 `@150` uint32 `@154` uint32 |
 | **20005** | `sub_A4CDC0` |  | `@0` int32 | `@0` uint32 |
 
 
@@ -1066,11 +1066,11 @@ opcode。差集是這 7 個：
 |---|---|---|---|
 | 1029 | `00A1D220` / `009919E0` | `u32×3 + f32×3`（24 B，不走壓縮） | 物件速度／朝向向量 |
 | 1030 | `00A1C340` / `009916E0` | `u32×8`（32 B，不走壓縮） | 物件狀態陣列 |
-| 1036 | `00A1AAD0` | 變長（每玩家 `u32` id + `f32×3`） | host 每 0.5 秒上報全員座標快照 |
+| 1036 | `00A1AAD0` | **固定 28 B**：`u32` id + `f32×3` 玩家座標 + `f32×3` 球座標 | host 每 0.5 秒對每個玩家各送一包 |
 | 1037 | `00A2FC90` | 空封包 | 離場／結束對戰 |
 | 6623 | `00A388F0` | `u32 index + u32 mode`（8 B） | 玩家入替／換人 |
 | 6662 | `00A152F0` | 空封包 | 對戰層無參數通知 |
-| 6708 | `00A15760` | 未定 | 語意未定（Hex-Rays 標記 bad sp value） |
+| 6708 | `00A15760` → `00A39B30` | **固定 158 B**（41 欄位） | 對戰層狀態回報（語意未定）|
 
 **怎麼確定它們真的會送**：這 7 個都經過同一個轉送器 `sub_A1A8D0`，
 而伺服器確實在處理的 1230（`sub_A38CA0`）與 1304（`sub_A38D40`）
@@ -1100,6 +1100,24 @@ sub_A1A8D0(this, v, 1);
 
 `tools/check_c2s_coverage.py` 會在每次測試時確認這 77 個都有 handler，
 新增或修改 opcode 表時漏掉一個就會失敗。
+
+##### 兩個「長度未定」其實都定下來了
+
+1036 與 6708 原本只知道「變長 / Hex-Rays 說不可靠」，這次都用組語定死了：
+
+- **1036 = 28 bytes**。`sub_A1AAD0` 對每個玩家各送一包：`u32` id
+  + 該玩家座標 `f32×3` + 球座標 `f32×3`（`this+136` 的 vtable +140）。
+  「變長」的錯覺來自它寫在 `for` 迴圈裡 —— 是**多包**，不是每包變長。
+- **6708 = 158 bytes**。送出端 `sub_A15760` 只是觸發點，真正的欄位寫入
+  在 `sub_A39B30`（41 個 `sub_C6Fxxx`，全部落在 `if (*(this+136) != 0)`
+  內，那條幾乎恆真）。S2C 讀取端 `sub_A3A220` 也是 41 欄位 158 bytes，
+  兩邊完全對稱。
+
+`sub_A39B30` 這種「被委派的寫入器」是抽取器原本看不到的：它不是
+`sub_C6Fxxx` 的直接呼叫點，所以自動掃描會把它算成 0 或 4 bytes。
+`tools/gen_spec.py` 因此加了 `DELEGATE_WR` 表（以 **opcode** 為 key，
+不是函式名 —— 同一個 `00A15760` 除了 6708 還組了 20005，用函式名當 key
+會誤抓）。
 
 #### 6633：長度由資料內容決定
 
@@ -1919,9 +1937,9 @@ for ( i = 0; i < v44; ++i ) {
 
 ### 6708
 
-- **C2S** `00A15760`：`int a1@<ecx>, int a2@<edi>, float a3`
-  - 一般：`@0` int32 （固定 4 bytes）
-  - 條件：`if ( dword_11B6A8C != 0 )`；`if ( *(_DWORD *)((*(int (__thiscall **)(_DWORD))(**(_DWORD **)(a1 + 884) + 92))(*(_DWORD *)(a1 + 884`；`else`；`if ( *(_DWORD *)((*(int (__thiscall **)(_DWORD))(**(_DWORD **)(a1 + 884) + 92))(*(_DWORD *)(a1 + 884`
+- **C2S** `00A15760`：``
+  - 一般：`@0` int32 `@4` int32 `@8` int8 `@9` int8 `@10` int32 `@14` int32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` int32 `@90` int32 `@94` int32 `@98` int32 `@102` int32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` int32 `@134` int32 `@138` int32 `@142` int32 `@146` float32 `@150` int32 `@154` int32 （固定 158 bytes）
+  - 條件：`if ( *(_DWORD *)(this + 136) != 0 )`；`for ( i = (int *)sub_57B3C0(v49, (int)v22); i != nullptr; i = (int *)sub_57B3E0(v49, (int)v22) )`；`if ( v20 != nullptr )`；`if ( dword_11B6A6C != 0 )`
 - **S2C** `sub_A3A220`：`int this, _DWORD *a2`
   - 一般：`@0` uint32 `@4` uint32 `@8` uint8 `@9` uint8 `@10` uint32 `@14` uint32 `@18` float32 `@22` float32 `@26` float32 `@30` float32 `@34` float32 `@38` float32 `@42` float32 `@46` float32 `@50` float32 `@54` float32 `@58` float32 `@62` float32 `@66` float32 `@70` float32 `@74` float32 `@78` float32 `@82` float32 `@86` uint32 `@90` uint32 `@94` uint32 `@98` uint32 `@102` uint32 `@106` float32 `@110` float32 `@114` float32 `@118` float32 `@122` float32 `@126` float32 `@130` uint32 `@134` uint32 `@138` uint32 `@142` uint32 `@146` float32 `@150` uint32 `@154` uint32 （固定 158 bytes）
   - 條件：`if ( *(_BYTE *)(this + 973) != 1 )`；`for ( i = 0; i < v50; ++i )`；`if ( v16 != 0 && *(_DWORD *)(v16 + 40) != 0 )`；`if ( dword_11B6A6C != 0 )`
