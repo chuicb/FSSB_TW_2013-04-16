@@ -7,3 +7,6 @@ __pycache__/
 # scratch
 /tmp/
 *.log
+
+# venv for the unicorn/pefile verification tests
+.venv/

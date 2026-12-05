@@ -7,6 +7,19 @@ server emits are fed to the real client machine code running under unicorn, and
 the client's own `GetPacketLen` / `DecodePacket` / decomposer accept them
 (60/60, see `tests/test_vs_real_client.py`).
 
+
+## 跑測試
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install pefile capstone unicorn
+PATH="$PWD/.venv/bin:$PATH" ./server/run_tests.sh
+```
+
+`run_tests.sh` 有 **14 節**。前 5 節是純 Python；後 9 節要在真實機器碼上跑
+（unicorn/pefile）。**沒裝依賴時後半段整段被跳過，只印一行 `SKIPPED`** ——
+只看「全綠」會誤以為驗證過了，要確認輸出裡真的有 `vs real machine code`
+這幾節。
+
 ## Run
 
 ```sh
