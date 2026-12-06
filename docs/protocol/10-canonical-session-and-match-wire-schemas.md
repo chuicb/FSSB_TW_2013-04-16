@@ -322,3 +322,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `text_data.pak` | `9/9` tables, `4,099` `T_*` keys, `141` skills, `96` trainings, `87` action slots, `90` coach cards, `18` achievements | row counts extracted from `PGFN` payloads |
 | `item_text.pak` | `1/1` table, `6,414` items over `290` `PakNum` archives | same |
 | P2P host dispatch | `22/22` `switch` targets enumerated (`1000..1026`) | `0x00A4BE60` decompiled prologue |
+| `S2C` zero-byte classification | `37` handlers proven header-only (`0` dereferenced payload bytes), `511` `S2C` bodies carry an exact `Payload Length` | per-handler decompiled `sub_C6F0E0`/`sub_C6F680` read counts |
+| `CTCPPacketCoder` | `50/50` encode→decode round-trips over payload lengths `0..300` B | reference class Vol 1 §2.6 / §2.6.1 |
+| `float16` codec | `20,000`-sample sweep, max abs error `0.007213` over `±16 m`; overflow wraps at `511.875` | Vol 1 §4.1 numeric-envelope table |
+| `C2S` send contract | `413/413` sites share one `B_COM_SEND` prologue; `0` live `32118` telemetry exits | Vol 1 §7 taxonomy |

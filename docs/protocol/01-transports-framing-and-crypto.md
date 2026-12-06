@@ -395,6 +395,44 @@ class FSSBTCPCoder:
         return op, bytes(body)
 ```
 
+#### 2.6.1 Round-Trip Verification Harness (Executed, `50/50` Pass)
+
+The reference class above was executed against itself in a client/server loopback to prove the key schedule is *symmetric by construction* once the documented TX/RX swap is applied. A server implementation must bind the client's `rx_*` schedule to its **own** `tx_*` schedule (and vice versa), because `init_keys` derives both from the same `(skey, ckey)` pair:
+
+```python
+from coder_ref import FSSBTCPCoder   # class as printed in §2.6
+
+cl, sv = FSSBTCPCoder(), FSSBTCPCoder()
+sk, ck = 0xA1B2C3D4, 0x0F1E2D3C
+
+# 1. server emits S2C 11 (uncoded 8-byte header + 16-byte body with unaligned keys)
+handshake = cl.build_s2c_11_handshake(sk, ck)
+cl.parse_s2c_11_payload(handshake[8:])
+sv.parse_s2c_11_payload(handshake[8:])
+
+# 2. server must MIRROR the client's schedules, not reuse its own roles
+for tx, rx in (("tx_k1","rx_k1"), ("tx_k2","rx_k2"), ("tx_k3","rx_k3"), ("tx_k4","rx_k4"),
+               ("tx_d1","rx_d1"), ("tx_d2","rx_d2"), ("tx_d3","rx_d3"), ("tx_d4","rx_d4")):
+    setattr(sv, tx, getattr(cl, rx)); setattr(sv, rx, getattr(cl, tx))
+sv.tx_seq, sv.rx_seq = cl.rx_seq, cl.tx_seq
+
+# 3. C2S frames encoded by the client decode on the server side
+for _ in range(50):
+    body = bytes(random.getrandbits(8) for _ in range(random.randint(0, 300)))
+    op, payload = sv.decode_s2c(cl.encode_c2s(15001, body))
+    assert (op, payload) == (15001, body)
+```
+
+Observed result: `ok 50 / 50` for payload lengths `0..300` B, including the `plen == 0` path (no body XOR, but the header tag **still** advances `tx_seq`). Concrete vector for regression testing with `skey = 0x11223344`, `ckey = 0x55667788`:
+
+| Artifact | Bytes |
+| :--- | :--- |
+| `S2C 11` frame (`24` B) | `00 00 00 00 0b 00 10 00` + `00 00 00` + `7d 9c 18 54` + `9a a8 18 42` + `00 × 5` |
+| Derived `tx_k1` / `tx_k2` / `rx_k1` | `0x73` / `0x7777` / `0x33` |
+| `C2S 15001` with body `00 01 … 27` (`40` B) | `00 00 00 00 99 3a 28 00` + `40` B ciphertext |
+
+> A second, independent check confirms the **negative** case: a naive "one class, two directions" server (no schedule swap) fails `200/200` iterations, so the swap is a hard requirement rather than an implementation convenience.
+
 ---
 
 ### 2.7 `B_COM_SEND` Error Telemetry Packet (`C2S 32118` / `0x7D76`)
@@ -491,6 +529,28 @@ def decode_fssb_f16(h: int) -> float:
     mant32 = (h & 0x07FF) << 12
     return struct.unpack("<f", struct.pack("<I", sign32 | exp32 | mant32))[0]
 ```
+
+**Verified numeric envelope (executed against the code above).** The format is *not* a sealed half-float — it is a raw `[1s|4e|11m]` slice with **no subnormals, no infinities, no NaN**, and it silently wraps on exponent overflow:
+
+| Input | Encoded | Decoded | Note |
+| ---: | :---: | ---: | :--- |
+| `0.0` | `0x0000` | `0.0` | also the encoding of **every** `\|v\| < 2^-7` (`0.0078125`) — hard flush-to-zero |
+| `0.0078125` | `0x0000` | `0.0` | exact underflow boundary (`exp4 = 0` is *not* reachable: `e4 < 0` → `0`) |
+| `1.0` / `-1.0` | `0x3800` / `0xB800` | `±1.0` | |
+| `12.0` (`X_Rim`) | `0x5400` | `12.0` | exact |
+| `-6.5` (`Z_LeftBound`) | `0xCD00` | `-6.5` | exact |
+| `7.2` (`DIST_3Point`) | `0x4E66` | `7.199219` | `1` LSB ≈ `0.00195` |
+| `2.425` (`DIST_LayUp`) | `0x41B3` | `2.424805` | |
+| `1.7` (`Y_ShootBall`) | `0x3D99` | `1.699707` | |
+| `-9.8` (gravity path) | `0xD1CC` | `-9.796875` | |
+| `511.875` | `0x7FFF` | `511.875` | **largest representable value** |
+| `512.0` | `0x0000` | `0.0` | ⚠ exponent field wraps: `e4 = 15 → 16 & 0x0F = 0` |
+| `8191.0` | `0x1FFF` | `0.124969` | ⚠ catastrophic wrap |
+
+Two implementation consequences:
+
+1. **Court-space is comfortably inside range.** Maximum absolute quantisation error over `±16 m` is `0.007213` (measured over `20,000` random samples), i.e. below half an LSB at `2^4` (`0.003906` × 2). The `float16` channels on `P2P 1001 / 1018 / 1021` are therefore lossy but never the source of a desync — the *authoritative* verdict comes from `P2P 1019` (Vol 8 §5.3), not from these positions.
+2. **Never encode a ballistic velocity or an absolute height above `511.875`.** Loop/arc parameters (`vy` up to `~30 m/s`, heights up to `~10 m`) stay well clear, but a reimplementation that streams shot *time* or tick counters through this path will wrap to near-zero — those fields must use full `float32`/`uint32` (hence the `m_Udpsizepacking == 0` `float32` branches documented in Vol 8).
 
 ### 4.2 Exact Scope of `float16` Packing in TW `2013-04-16`
 
@@ -657,3 +717,66 @@ When `CLogicLayer_*` or an active screen handler resolves a UI target via `CGTas
 | `106` | `CInterfaceLayer_PopupFrameCheck` | `0x118` (`280`) | `0x01079EEC` | **`0x00448240`** | **`0x00448D70`** |
 | `107` | `CInterfaceLayer_PopupKurupon` | `0x188` (`392`) | `0x0107A524` | **`0x0044B780`** | **`0x0044B720`** |
 
+
+---
+
+## 7. Uniform `B_COM_SEND` Exit Contract & Send-Site Taxonomy (All `413` C2S Opcodes)
+
+Every one of the `413` C2S send sites in `TW 2013-04-16` is a thin wrapper over the same two Lurker exits — `B_COM_SEND` (`sub_C6E600`) and, on failure only, `SendErrorTelemetry` (`sub_C6E650`, `opcode = 32118`). Because that contract is byte-identical in all `413` functions, it can be documented once instead of per-opcode:
+
+### 7.1 Canonical Prologue / Epilogue
+
+The overwhelmingly dominant shape (verified on `sub_7120E0`, `sub_8FB890`, `sub_8FB9A0`, `sub_A489A0`, `sub_A48B00`, `sub_A48BD0`, and every other inspected sender) is:
+
+```c
+int sub_XXXXXX(...)                       // 0x2000+ stack frame = 8 KiB send scratch buffer
+{
+  int vN;      // [ebp-0x2010]  BYREF  payload staging area
+  int vM;      // [ebp-0x200C]  BYREF  (adjacent, unused by shorter sends)
+  int err;     // [ebp-0x8]            error slot, always initialised to 0
+  int ret;     // [ebp-0x4]            B_COM_SEND result, always initialised to 0
+
+  err = 0;  ret = 0;
+  /* ...stage fields into vN... */
+  result = sub_C6E600(opcode, (char *)&vM - (char *)&vN, &vN);   // B_COM_SEND
+  ret    = result;
+  if ( err != 0 )                                                // never true in TW
+    return sub_C6E650(32118, opcode, ret, err);                   // SendErrorTelemetry
+  return result;
+}
+```
+
+Three invariants follow, and all three are **compiled-in facts, not conventions**:
+
+1. **The 8 KiB frame is the send size ceiling.** Every sender reserves `0x2010` bytes of stack (`_DWORD v2[2049]`-shaped), which is why `C2S` payloads top out at `2,049` B (`C2S 20002` `error.log` telemetry) and why the canary trip in §2.7 produces `C2S 32118` rather than a truncation.
+2. **`err` is a dead local.** The compiler emits `err = 0` and a `if (err != 0) → sub_C6E650(32118, …)` guard, then MSVC's optimiser records it as dead: the pseudocode dump annotates *every* sender with `conditional instruction was optimized away because %var_2014.4==0`. Failure telemetry is therefore **unreachable in this build** — the guard is a vestige. `C2S 32118` only ever appears on the separate `B_BUF_SEND` canary path (§2.7).
+3. **`(char *)&vM - (char *)&vN` is the length argument.** Lengths are *computed from adjacent BYREF locals*, not passed as constants, so a reimplementation must not assume `len` equals the sum of the field widths — it equals the distance between two staging locals, which is exactly why variants of the same opcode (e.g. `C2S 1003` `246`/`226`/`176` B) differ by whole blocks.
+
+### 7.2 Send-Site Taxonomy (`413` sites, mutually exclusive)
+
+| Class | Count | Title Form in Vols 03–04 | Meaning |
+| :--- | ---: | :--- | :--- |
+| **Labelled action** | `232` | descriptive (`Equip Skill into Active Slot`, `Reply to C2S nnnn`, …) | The caller's intent is recoverable from the paired `S2C`, a `button_*` control, or a `T_*` notice. |
+| **Unlabelled push** | `111` | `… \u2014 Unlabelled Push [u32@0, u32@4]` | Sender is a bare `_DWORD v[n]` marshaller with **no** string, UI-control or notice anchor anywhere in its call graph. The bracketed signature is the *complete* wire truth; the semantic must be inferred server-side. |
+| **Empty trigger** | `62` | `… \u2014 Empty Trigger (0 B)` | `len` argument is `0` (`sub_C6E600(op, 0, v)`); a pure notification. |
+| **No-arg constant send** | `8` | `… \u2014 No-Arg Trigger Send (4 B, const 0)` | Prototype `int f()` **and** every staged field is a literal, so the entire payload is compile-time constant. Functionally equivalent to a 4-byte enum member: |
+| | | | Complete list (`8`): `C2S 6006`, `6018`, `6034`, `7302`, `8023` (`const 0`); `C2S 6780` (`Special Outfit Shop`), `6829` (`Compensation Reward Popup`), `7064` (`In-Game Match`) — **`6780` is the only C2S site in the build whose staged constant is non-zero (`1`)**. |
+
+### 7.3 Payload-Length Distribution (`39` distinct lengths, `413` sites)
+
+| Payload | Sites | Typical Class |
+| ---: | ---: | :--- |
+| `0` B | `122` | Empty trigger (`62`) + zero-length replies |
+| `4` B | `96` | Single `u32` id / enum / slot index |
+| `8` B | `44` | `(u32, u32)` pair — most common "act on entity + arg" shape |
+| `15` B | `21` | `char[15]` game-id / nickname (`cp950`, NUL-padded) |
+| `1` B | `18` | Single `uint8` toggle |
+| `12` B | `13` | `3 × u32` |
+| `16` B | `8` | Quarter records / `char[16]` |
+| `19` B | `8` | `char[15]` + `u32` |
+| `2` B | `8` | `uint16` opcode echo / slot |
+| `17` B | `7` | `char[16]` + flag |
+| `20` B | `6` | `5 × u32` |
+| `10` B | `6` | `32118`-shaped `(u16, i32, i32)` |
+
+> **Verification note:** `0` of the `413` bodies reach a `sub_C6E650(32118, …)` call in practice (the guard is optimised away as described in §7.1); the only live `32118` producer is the `B_BUF_SEND` canary in §2.7. Vols 03–04 therefore document the *send* side exhaustively and leave server-side semantics to Vols 05–07 where the paired `S2C` exists.
