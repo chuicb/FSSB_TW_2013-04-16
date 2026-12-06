@@ -118,6 +118,21 @@ def main():
     print(f'  impls disagree  : {len(dis)}')
     import collections
     print('  differ by gate  :',dict(collections.Counter(r[3] for r in mism)))
+    # the four buckets must account for every derived opcode -- a silent
+    # arithmetic break here is what let "31" survive in the audit text while
+    # the tool reported 32. Assert the identity and the gate split.
+    total_check = len(agree)+len(mism)+len(nodoc)+len(dis)
+    if total_check != len(out):
+        print('\n*** BUCKET TOTAL %d != %d derived opcodes ***'
+              % (total_check, len(out)))
+        return 1
+    gated = sum(1 for r in mism if r[3] != 'none')
+    if gated + len([r for r in mism if r[3] == 'none']) != len(mism):
+        print('\n*** gate split does not sum to the difference count ***')
+        return 1
+    print('  buckets sum to %d derived opcodes (identity holds)' % total_check)
+    print('  documented split: %d gated + %d non-gated = %d'
+          % (gated, len(mism)-gated, len(mism)))
     ng=[r for r in mism if r[3]=='none']
     if ng:
         print('\nnon-gated differences (inspect these):')

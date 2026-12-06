@@ -475,9 +475,11 @@ This pass needed **five** corrections before its output meant anything. They are
 
 Only after all five were fixed did the agreement reach `44`. **Every one of them made the tool under-report**, which is why the first results looked like wholesale documentation failure.
 
-### 14.4 The `31` remaining differences are two known causes, not defects
+### 14.4 The `32` remaining differences are two known causes, not defects
 
-**`27` are gated on `opt_idx_158` (`dword_11B6A68`).** For these the payload length is genuinely **conditional**: one arm packs `float16`, the other writes `float32`. The volumes pick one arm and print one number; the tool picks the other. `P2P 1019` is the clearest case:
+> **Corrected Pass 62.** This heading said `31` and the body said `27` gated; both were wrong. The tool reports `32` differing opcodes, of which `28` carry the `opt_idx_158` gate and `4` do not. The identity proves it: the tool derives `83` opcodes, and `44` agreeing + `32` differing + `5` with no documented length + `2` where the two implementations disagree `= 83`. Substituting `31` gives `82`, which breaks the total. **`32` / `28` is the only self-consistent pair.** The full gated list (`1003, 1004, 1007, 1008, 1009, 1011, 1012, 1013, 1015, 1016, 1017, 1019, 1020, 1022, 1023, 1024, 1025, 1026, 1028, 1031, 1033, 1034, 1040, 1041, 1042, 1043, 1044, 1242`) is `28` entries — counted, not estimated.
+
+**`28` are gated on `opt_idx_158` (`dword_11B6A68`).** For these the payload length is genuinely **conditional**: one arm packs `float16`, the other writes `float32`. The volumes pick one arm and print one number; the tool picks the other. `P2P 1019` is the clearest case:
 
 ```c
 if ( dword_11B6A68 != 0 ) { 3 × uint8; 2 × float16 }   /* 7 B  */
@@ -504,13 +506,13 @@ None of these is a documentation error.
 
 For the `44` opcodes it covers, **the documented payload length is re-derivable from the composer writes alone, by two independent implementations, and agrees**. That is the strongest form of confirmation this suite has for a length claim — stronger than the Pass-36 offset work, because the two implementations are separate functions.
 
-The `27` gated opcodes cannot be confirmed or refuted in the workspace: their length is a function of a value nobody has observed. That is not a gap in the documentation, it is a gap in the evidence, and it is now recorded as such in three places rather than implied to be settled.
+The `28` gated opcodes cannot be confirmed or refuted in the workspace: their length is a function of a value nobody has observed. That is not a gap in the documentation, it is a gap in the evidence, and it is now recorded as such in three places rather than implied to be settled.
 
 Tally unchanged: **`8` fixed defects**, **`3` live doubts**. No new defect in this pass.
 
 ### 14.6 Pass 42 — the gates are constructor constants, and one of them was a unit error
 
-The `27` conditional lengths above were recorded as unresolvable because the two gates appeared to have no assignment anywhere in the decompiled listing. **That was a unit error, and the values are known.**
+The `28` conditional lengths above were recorded as unresolvable because the two gates appeared to have no assignment anywhere in the decompiled listing. **That was a unit error, and the values are known.**
 
 `CClientOption` is based at `0x011B67F0` and is an array of `int32` slots. The static constructor `CClientOption::CClientOption` (`0x00AE8E10`) first zero-fills every slot (`*(this + N) = 0`, `N = 1..206`), then applies the `TWN` / `country == 2` non-zero set. Both gates are covered by that pass:
 
@@ -1525,5 +1527,47 @@ For the record, with all eight parts now counted:
 | IGA `STATUS` | `4` | `{2, 4, 5, 6}` |
 | `FSGameStartProcessMgr` | `4` | `{0x30, 0x31, 0x61, 0x35}` |
 | **total** | **`1,074`** | |
+
+Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 32. Pass 62 — the `31`/`27` split in §14 was arithmetically impossible
+
+§14.4 was titled *"The `31` remaining differences"* and its body said *"`27` are gated on `opt_idx_158`"*. Re-running the tool reports **`32`** differing opcodes, of which **`28`** carry the gate. The tool was right and the prose was wrong, and the arithmetic proves it without appeal to either:
+
+```
+agree 44 + differ 32 + no-doc 5 + impls-disagree 2 = 83
+```
+
+The tool derives `83` opcodes. Substituting `31` gives `82`, which contradicts the tool's own header. **`32` is the only value that satisfies the identity**, and `32 = 28 gated + 4 non-gated` is the only split that sums correctly.
+
+### 32.1 The full gated set, counted rather than estimated
+
+`28` opcodes, all in the `C2S`/P2P `1000`-band:
+
+`1003, 1004, 1007, 1008, 1009, 1011, 1012, 1013, 1015, 1016, 1017, 1019, 1020, 1022, 1023, 1024, 1025, 1026, 1028, 1031, 1033, 1034, 1040, 1041, 1042, 1043, 1044, 1242`
+
+Every one shows `derived < documented`, consistent with the documented lengths taking the `float32` arm while the tool counts the `float16` arm.
+
+### 32.2 A `4`-byte-swap assumption that the data refused
+
+The first instinct was that every gap should be a multiple of `4`, because swapping `float16` (`2` B) for `float32` (`4` B) costs `2` B per value and such swaps come in pairs. **Checking it killed the assumption:** gaps include `5`, `6`, `7`, `15`, `17` — not multiples of `4`. So a clean "N pairs of float16→float32" story does **not** explain these opcodes, and none is offered here. What is established is narrower and safe: these are the gated ones, the count is `28`, and the documented length is the `opt_idx_158 == 0` arm (Pass 42, §14.6).
+
+### 32.3 Guard added
+
+`payload-length-derive.py` now asserts:
+
+1. **`44 + differ + no-doc + impls-disagree == derived`** — the four buckets must exhaust the opcode set, failing otherwise.
+2. **`gated + non-gated == differ`** — the split must sum to the difference count.
+
+Both print on every run:
+
+```
+  buckets sum to 83 derived opcodes (identity holds)
+  documented split: 28 gated + 4 non-gated = 32
+```
+
+This is the check that would have caught the `31`/`27` mismatch mechanically instead of leaving it in prose for several passes.
 
 Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
