@@ -310,7 +310,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | **Crash upload** | SEH | `errorreport.dll` `C2S 10001…S2C 24003` over plaintext Lurker TCP | Vol 9 §8.1 |
 | **Shutdown** | Alt+F4 / WM_DESTROY | `sub_9F4450(cmd=11/12)` → `AD_log.txt`, `BroadCast\YYYYMMDD.txt` flush | Vol 9 §9, Vol 5 (`S2C 5032`) |
 
-### 9.1 Resolution Confidence Ledger (Pass 9)
+### 9.1 Resolution Confidence Ledger (Passes 9–12)
 
 | Artifact | Metric | Verified Against |
 | :--- | :--- | :--- |
@@ -325,5 +325,8 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `S2C` zero-byte classification | `37` handlers proven header-only (`0` dereferenced payload bytes), `511` `S2C` bodies carry an exact `Payload Length` | per-handler decompiled `sub_C6F0E0`/`sub_C6F680` read counts |
 | `CTCPPacketCoder` | `50/50` encode→decode round-trips over payload lengths `0..300` B | reference class Vol 1 §2.6 / §2.6.1 |
 | `float16` codec | `20,000`-sample sweep, max abs error `0.007213` over `±16 m`; overflow wraps at `511.875` | Vol 1 §4.1 numeric-envelope table |
-| `C2S` send contract | `413/413` sites share one `B_COM_SEND` prologue; `0` live `32118` telemetry exits | Vol 1 §7 taxonomy |
+| `C2S` send contract | `946` literal-opcode `B_COM_SEND` call sites over `410` distinct opcodes + `5` variable-opcode sites; `413/413` documented headings accounted for (`3` non-`B_COM_SEND`: `10`, `12`, `32118`) | call-site census, Vol 1 §7.3 |
+| `32118` telemetry guard | `949/949` call sites dead (guard variable only ever literal `0`; `0` live) | machine census, Vol 1 §2.7 / §7.1 |
+| `CTCPPacketCoder` field image | `66/66` constant stores located; `10/10` key-extraction shifts matched to `tx_k1..k4`/`rx_k1..k4` | `0x00C73070`–`0x00C73480` + `objdump`, Vol 1 §2.3.1 |
+| Coder arming order | `+0x08` (RX) armed **before** the plaintext `C2S 12`, `+0x04` (TX) after | `0x00C72F40` body, Vol 1 §2.3.2 |
 | `CPacketComposer` envelope | `6/6` boundary cases reproduce (`16,379` accept / `16,380` reject / `4` B reject / `0`-B accept / corrupt-checksum reject) | Vol 1 §3.2.1 + §3.3.1 |

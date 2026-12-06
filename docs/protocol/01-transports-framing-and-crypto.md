@@ -42,8 +42,8 @@ All Primary TCP and Observer TCP traffic flows through the Lurker singleton tabl
 | `0x00C6E520` | `TCPClientConnect(ip, port)` | Calls `CTCPClient::Connect` (`0x00C72710`), which performs the blocking `10` → `11` → `12` cipher handshake before returning `1` on success. |
 | `0x00C6E560` | `TCPClientDisconnect()` | Calls `CTCPClient::Disconnect` (`0x00C728F0`), closes WinSock handle, sets `m_bConnected = 0`, and enqueues **internal local event `5`** (`sub_C72E70(this, 5)`). |
 | `0x00C6E590` | `TCPClientReceive(outOp, outLen, outBuf)` | Pops local internal events (such as `5` = socket closed) or reads & decodes one complete packet from the 32 KB receive ring buffer (`0x00C72330`). |
-| `0x00C6E600` | `B_COM_SEND(opcode, len, buf)` | Primary C2S send entry point (`CTCPClient::Send` `0x00C72AF0`). On partial/failed WinSock send (`ret == -1` or `-2`), invokes `sub_C6E650` to transmit `C2S 32118` telemetry. |
-| `0x00C6E650` | `SendErrorTelemetry(...)` | Calls `CTCPClient::SendErrorReport` (`0x00C72940`) with `opcode = 32118` (`0x7D76`), `len = 10`. |
+| `0x00C6E600` | `B_COM_SEND(opcode, len, buf)` | Primary C2S send entry point (`CTCPClient::Send` `0x00C72AF0`): builds the `8 + len` frame, calls `sub_C78BA0` to scramble/XOR it, then a **single** `WSASend`. Returns `8 + len` on success, `0` (no socket), `-1` (send error) or `-2` (short write). Never invokes telemetry itself. |
+| `0x00C6E650` | `SendErrorTelemetry(a1, opcode, ret, err)` | Calls `CTCPClient::SendErrorReport` (`0x00C72940`) with a hard-coded `opcode = 32118` (`0x7D76`), `len = 10`; first argument is ignored. `949` dead call sites, `0` live — see §2.7. |
 | `0x00C6E8F0` | `ObsTCPConnect(ip, port)` | Connects Observer `CTCPClient` #2 **without** running the `10`/`11`/`12` cipher handshake (plaintext framing). |
 | `0x00C6E990` | `ObsTCPSend(opcode, len, buf)` | Sends an unencrypted 8-byte-framed TCP packet on Observer `CTCPClient` #2. |
 
@@ -89,6 +89,8 @@ Client (CTCPClient)                                      Server (Login / Game)
          |--- C2S 10 (0x000A), len=0, UNCODED -------------->|
          |    Wire: 00 00 00 00 0A 00 00 00                  |
          |                                                   |  Generate 32-bit skey, ckey
+         |                                                   |  (client masks are FIXED:
+         |                                                   |   0x453AAF39 / 0x177EDF12)
          |<-- S2C 11 (0x000B), len>=16, UNCODED -------------|
          |    Wire: 00 00 00 00 0B 00 10 00 + payload[16+]   |
          |                                                   |
@@ -118,7 +120,7 @@ Client (CTCPClient)                                      Server (Login / Game)
 | `0x0B`..`0x0F+` | `uint8[5+]` | `pad_tail` | Ignored random/padding bytes (at least `5` bytes so total `payload_len >= 16`). |
 
 > **Critical Implementation Note (`C2S 12` is Plaintext!):**  
-> In `CTCPClient::ProcessCoderPacket` (`0x00C72F40`), the client sets `m_bCodedRecv = 1` **before** sending `C2S 12`, and sets `m_bCodedSend = 1` **after** `sub_C72AF0(this, 12, 0, 0, 0)` returns. Therefore:
+> In `CTCPClient::ProcessCoderPacket` (`0x00C72F40`), the client sets `m_bCodedRecv = 1` (literally `coder[+0x08] = 1`, §2.3.1) **before** sending `C2S 12`, and sets `m_bCodedSend = 1` (`coder[+0x04] = 1`) **after** `sub_C72AF0(this, 12, 0, 0, 0)` returns. `InitializeInstance` clears both flags, so the ordering in this function is the *only* place they are ever raised. Therefore:
 > - **`C2S 12` is ALWAYS sent unencrypted** (`00 00 00 00 0C 00 00 00`).
 > - Any S2C packet sent by the server **immediately after `S2C 11`** (even before `C2S 12` arrives) **MUST be encrypted** because `m_bCodedRecv` is already `1`.
 > - Every C2S packet sent by the client **after `C2S 12`** (e.g., `C2S 15001` Login or `C2S 1003` Game Login) **IS encrypted**.
@@ -138,7 +140,7 @@ rx_seq = x & 0x00000FFF
 tx_seq = rx_seq ^ 0x00000CCC
 ```
 
-*(Note: `sub_C73420` also computes `coder[+0x18] = rol32(skey ^ 0x001DA2C7, 25)`, which is a legacy dead field never referenced during `EncodePacket` or `DecodePacket`.)*
+*(Note: `sub_C73420` also computes `coder[+0x18] = ROL32(skey ^ 1942215, 25)`, where `1942215` = `0x001DA2C7` is the live `+0x98` constant and the rotate is `>> 7` then `<< 25`. It is a legacy dead field no decompiled consumer reads — see §2.3.1 fact 3.)*
 
 #### Initial Rolling Keys & Step Increments
 
@@ -152,6 +154,126 @@ tx_seq = rx_seq ^ 0x00000CCC
 | **S2C (Client RX)** | `rx_k2` | `+0x76` (`+118`) | `uint16` | `(s_dec >> 7) & 0xFFFF` | `rx_d2` | `+0x10E` (`+270`) | `uint16` | `12` |
 | **S2C (Client RX)** | `rx_k3` | `+0x78` (`+120`) | `uint8` | `(s_dec >> 2) & 0xFF` | `rx_d3` | `+0x114` (`+276`) | `uint8` | `3` |
 | **S2C (Client RX)** | `rx_k4` | `+0x84` (`+132`) | `uint32` | `((s_dec << 27) \| (skey >> 5)) & 0xFFFFFFFF` | `rx_d4` | `+0x118` (`+280`) | `uint32` | `11` |
+
+#### 2.3.1 Complete `CTCPPacketCoder` Field Image (`InitializeInstance` @ `0x00C73070`)
+
+`InitializeInstance` writes **exactly `66` scalar stores** (`65` `uint32` + `1` `uint8`) before any key material exists. Every shift count the seeding functions use is one of those *fields* — `sub_C73420` and `sub_C73480` contain **no shift immediates at all**. Verified store list, in body order:
+
+`16, 20, 28, 40, 44, 48, 64, 68, 88, 96, 108, 124, 128, 136, 148, 152, 156, 164, 168, 172, 176, 180, 184, 192, 196, 200, 204, 208, 216, 224, 232, 236, 240, 244, 248, 250, 252, 256, 260, 264, 268, 270, 276, 280, 284, 288, 292, 296, 300, 304, 308, 312, 316, 324, 328, 332, 340, 344, 352, 356, 360, 364, 368, 372, 376, 384`
+
+The last store is the `uint8` at `+0x180` (`0`), so the object spans **at least `385` B**. The function then ends with two calls that look like CRT/RTTI calls but are plain field stores:
+
+```c
+Concurrency::details::SchedulingRing::SetOwningNode(this, nullptr); // 0x00C733E0: *((u32*)this + 1) = a2  ->  coder[+0x04] = 0
+streambuf::unbuffered(this, 0);                                     // 0x00C73400: *((u32*)this + 2) = a2  ->  coder[+0x08] = 0
+sub_C73420(this, skey);
+return sub_C73480(this, ckey);
+```
+
+So `+0x04` and `+0x08` are the two **arming flags**, and `InitializeInstance` deliberately clears both (§2.3.2).
+
+| Region | Offsets (decimal) | Constants | Consumer |
+| :--- | :--- | :--- | :--- |
+| `+0x010..0x02F` | `16, 20, 28, 40, 44, 48` | `1726171`, `947603`, `556267`, `17`, `0`, `887267` | Not read by `sub_C73420`/`sub_C73480`/`sub_C78BA0`/`sub_C78740`/`sub_C78660`; residual header-mix table |
+| `+0x040..0x0C1` | `64, 68, 88, 96, 108, 124, 128, 136, 148, 156, 168, 172, 180, 184, 192` | `23297`, `331`, `740951`, `0`, `224947`, `51169`, `1999993`, `397`, `1229`, `-128`, `127`, `-256`, `40543`, `975991`, `153` | Residual mix ladder — **no consumer found** |
+| `+0x098` | `152` | `1942215` = `0x001DA2C7` | `sub_C73420` only (seed of the dead `+0x18`, §2.3.1 fact 3) |
+| `+0x0A4` / `+0x0B0` | `164` / `176` | `25` / `7` | `sub_C73420`: `+0x18 = (v >> 7) \| (v << 25)` = `ROL32(v,25)` |
+| `+0x0C4..0x0F4` | `196, 200, 204, 208, 216, 224` | `-2048`, `21`, `23`, `2047`, `11`, `31` | Key-fold shift counts / masks |
+| `+0x0E8..0x0FC` | `232, 236, 240, 244` | `9241`, `9011`, `123`, `198` | Residual mix operands |
+| **`+0x0F8`** | `248` (`uint8`) | `5` | **`tx_d1`** |
+| **`+0x0FA`** | `250` (`uint16`) | `1` | **`tx_d2`** |
+| **`+0x0FC`** | `252` (`uint8`) | `9` | **`tx_d3`** |
+| `+0x100..0x107` | `256, 260` | `8`, `24` | Header-scramble step counts |
+| **`+0x108`** | `264` (`uint32`) | `1023` (`0x3FF`) | **`tx_d4`** |
+| **`+0x10C`** | `268` (`uint8`) | `31` | **`rx_d1`** |
+| **`+0x10E`** | `270` (`uint16`) | `12` | **`rx_d2`** |
+| **`+0x114`** | `276` (`uint8`) | `3` | **`rx_d3`** |
+| **`+0x118`** | `280` (`uint32`) | `11` | **`rx_d4`** |
+| `+0x11C..0x14F` | `284, 288, 292, 296, 300, 304, 308, 312, 316, 324, 328, 332, 340, 344` | `1, 2, 5, 9, 17, 31, 11, 21, 73, 4, 9, -65536, 255, 3` | **Key-extraction shifts** (table below) |
+| `+0x150..0x17F` | `352, 356, 360, 364, 368, 372, 376` | `7, 2, 527419, 27, 5, 487, 5` | Second-half extraction shifts |
+| `+0x180` | `384` (`uint8`) | `0` | Armed/valid flag §2.3.2 |
+
+**The `10` key-extraction shifts are fields, not immediates** — this is what makes the coder re-parameterisable:
+
+| Field | Value | Read as | Yields |
+| :--- | :---: | :--- | :--- |
+| `+0x124` (`292`) | `5` | `tx_k1 = *(u8*)(+0x5C) = c_enc >> 292` | `(c_enc >> 5) & 0xFF` |
+| `+0x128` (`296`) | `9` | `tx_k2 = *(u16*)(+0x5E) = c_enc >> 296` | `(c_enc >> 9) & 0xFFFF` |
+| `+0x12C` (`300`) | `17` | `tx_k3 = *(u8*)(+0x64) = c_enc >> 300` | `(c_enc >> 17) & 0xFF` |
+| `+0x134` (`308`) | `11` | `tx_k4 = (ckey >> 312) \| (c_enc << 308)` | `<< 11` half of `tx_k4` |
+| `+0x138` (`312`) | `21` | same statement | `ckey >> 21` half of `tx_k4` |
+| `+0x158` (`344`) | `3` | `rx_k1 = *(u8*)(+0x74) = s_dec >> 344` | `(s_dec >> 3) & 0xFF` |
+| `+0x160` (`352`) | `7` | `rx_k2 = *(u16*)(+0x76) = s_dec >> 352` | `(s_dec >> 7) & 0xFFFF` |
+| `+0x164` (`356`) | `2` | `rx_k3 = *(u8*)(+0x78) = s_dec >> 356` | `(s_dec >> 2) & 0xFF` |
+| `+0x16C` (`364`) | `27` | `rx_k4 = (skey >> 368) \| (s_dec << 364)` | `<< 27` half of `rx_k4` |
+| `+0x170` (`368`) | `5` | same statement | `skey >> 5` half of `rx_k4` |
+
+**Byte-for-byte correspondence with the §2.3 formula table:**
+
+```c
+/* sub_C73420 : 0x00C73420 -- skey half */
+*(u32*)(this + 60) = skey;                      /* +0x3C = skey            */
+*(u32*)(this + 24) = *(u32*)(this + 152) ^ skey;  /* +0x18 = 1942215 ^ skey */
+*(u32*)(this + 24) = (*(u32*)(this + 24) >> *(u32*)(this + 176))   /* >> 7  */
+                   | (*(u32*)(this + 24) << *(u32*)(this + 164));  /* << 25 */
+
+/* sub_C73480 : 0x00C73480 -- ckey half */
+*(u32*)(this + 52)  = ckey;
+*(u32*)(this + 84)  = *(u32*)(this + 60) ^ *(u32*)(this + 52);   /* x     = skey ^ ckey        */
+*(u32*)(this + 140) = *(u32*)(this + 84) ^ 0xAAAAAAAA;           /* c_enc = x ^ 0xAAAAAAAA     */
+*(u32*)(this + 144) = *(u32*)(this + 84) ^ 0x55555555;           /* s_dec = x ^ 0x55555555     */
+*(u8* )(this + 92)  = *(u32*)(this + 140) >> *(u32*)(this + 292);
+*(u16*)(this + 94)  = *(u32*)(this + 140) >> *(u32*)(this + 296);
+*(u8* )(this + 100) = *(u32*)(this + 140) >> *(u32*)(this + 300);
+*(u32*)(this + 104) = (*(u32*)(this + 52)  >> *(u32*)(this + 312))
+                    | (*(u32*)(this + 140) << *(u32*)(this + 308));
+*(u8* )(this + 116) = *(u32*)(this + 144) >> *(u32*)(this + 344);
+*(u16*)(this + 118) = *(u32*)(this + 144) >> *(u32*)(this + 352);
+*(u8* )(this + 120) = *(u32*)(this + 144) >> *(u32*)(this + 356);
+*(u32*)(this + 132) = (*(u32*)(this + 60)  >> *(u32*)(this + 368))
+                    | (*(u32*)(this + 144) << *(u32*)(this + 364));
+*(u32*)(this + 144) = *(u32*)(this + 84) & 0xFFF;                /* rx_seq = x & 0xFFF          */
+*(u32*)(this + 140) = *(u32*)(this + 144) ^ 0xCCC;               /* tx_seq = rx_seq ^ 0xCCC     */
+```
+
+Three structural facts follow:
+
+1. **`tx_k4` and `rx_k4` each mix *both* secrets.** `tx_k4 = (ckey >> 21) | (c_enc << 11)`, `rx_k4 = (skey >> 5) | (s_dec << 27)`. Since `c_enc`/`s_dec` derive from `skey ^ ckey`, all four dword keys depend on both halves. A server that seeds its own TX from one secret only matches for the first few bytes and then diverges — the familiar "handshake accepted, login body garbage" symptom.
+2. **`+0x54` (`84`) is written by both functions.** `sub_C73420` leaves `+0x3C = skey`; `sub_C73480` then computes `+0x54 = (+0x3C) ^ ckey = skey ^ ckey`, i.e. the `x` of §2.3. The intermediate `skey`-only fold never reaches the wire.
+3. **`+0x18` is an artifact, not a key.** `+0x18 = ROL32(skey ^ 1942215, 25)` — genuine arithmetic, but no decompiled consumer (init, `sub_C78BA0`, `sub_C78740`, `sub_C78660`) reads `+0x18`. It is omitted from the reference implementation (§2.6).
+
+> **Reproducibility note:** since every shift and delta lives in the object, a server can run its own constant table and stay wire-compatible as long as both peers load the same values. Nothing in the coder hard-codes the schedule.
+
+#### 2.3.3 `sub_C5E0A0` / `sub_736xx`: What Is *Not* the Coder
+
+Searches near `0x00C73070` also surface `sub_C73620`, `sub_C73650`, `sub_C73740`, `sub_C737F0`, `sub_C73980` and `sub_C73B90`–`sub_C73D30`. These are **unrelated `std::vector<void*>` / lock machinery** mis-attributed to the class by the decompiler: `sub_C73B90` is a `~vector` loop calling `sub_C5E160(ptr, 8)` per element, `sub_C73980` is `_Reserve` (`_Xlen` on overflow), and `sub_C73C50`/`sub_C73D30` are construct/destroy of a `_ReaderWriterLock`. None of them touch `+0x04`, `+0x08`, `+0x34`, `+0x3C`, `+0x54`, `+0x5C..+0x84` or `+0xF8..+0x118`, so they cannot influence the key schedule. The only three functions a coder reimplementation needs are `0x00C73070` (constants), `0x00C73420` (`skey`), `0x00C73480` (`ckey` + schedule), plus `0x00C78BA0` (encode) and `0x00C78740`/`0x00C78660` (decode/peek).
+
+#### 2.3.2 Arming Sequence — `CTCPClient::ProcessCoderPacket` (`0x00C72F40`)
+
+```c
+if (usPacketLen < 16 || usPacketNum != 11) return 0;   /* S2C 11 must carry >= 16 B */
+v9  = *(u32*)(payload + 3);          /* masked_skey */
+v6  = *(u32*)(payload + 7);          /* masked_ckey */
+sub_5C8D60(&v8, &v7);                /* 0x005C8D60: *a1 = 1161474809 (0x453AAF39);
+                                        *a2 =  394193426 (0x177EDF12) -- constants, no RNG */
+v9 ^= v8;                            /* skey = masked_skey ^ 0x453AAF39 */
+InitializeInstance(this + 32860, v9, v7 ^ v6);   /* ckey = masked_ckey ^ 0x177EDF12 */
+*(u32*)(this + 32860 + 8) = 1;       /* S2C decode armed   (streambuf::unbuffered)   */
+sub_C72AF0(this, 12, 0, nullptr, nullptr);       /* send C2S 12, empty payload */
+*(u32*)(this + 32860 + 4) = 1;       /* C2S encode armed   (SetOwningNode)           */
+return 1;
+```
+
+Order matters and is worth preserving in an emulator:
+
+| Step | Coder flag state | Consequence |
+| :--- | :--- | :--- |
+| `InitializeInstance` returns | `+0x04 = 0`, `+0x08 = 0` | Coder inert; frames would still be plaintext |
+| `+0x08 = 1` | RX armed, TX **not** armed | The **`C2S 12` reply is still sent in plaintext** (§2.1 8-byte header, no scramble) |
+| `+0x04 = 1` | both armed | Every subsequent frame in both directions is coded |
+
+That asymmetry is the single most common emulator mistake: a server that starts scrambling the `C2S 12` ack will desynchronise the client's `tx_seq` on the very first packet. The literal `sub_5C8D60` body also settles a long-standing misreading — the masks are **compile-time constants**, not a PRNG seeded per session, which is why two captures with identical wire secrets produce identical key schedules.
+
 
 ---
 
@@ -437,13 +559,32 @@ Observed result: `ok 50 / 50` for payload lengths `0..300` B, including the `ple
 
 ### 2.7 `B_COM_SEND` Error Telemetry Packet (`C2S 32118` / `0x7D76`)
 
-Whenever `B_COM_SEND` (`sub_C6E600` → `sub_C72AF0`) fails to send all bytes in a single `WSASend` (`ret == -1` socket error or `ret == -2` short write), `sub_C6E650` immediately invokes `CTCPClient::SendErrorReport` (`0x00C72940`) to send a `10`-byte diagnostic packet with opcode **`32118` (`0x7D76`)** in a blocking retry loop:
+`sub_C6E650` is a thin, re-entrancy-locked wrapper (`sub_C6ED30`/`sub_C6ED50` guard `byte_11FAA6C`) around `CTCPClient::SendErrorReport` (`0x00C72940`), whose *only* purpose is to emit one `10`-byte diagnostic frame with opcode **`32118` (`0x7D76`)**:
 
-| Offset | Type | Field | Description |
+```c
+int __cdecl sub_C6E650(__int16 a1, __int16 a2, int a3, int a4)   /* 0x00C6E650 */
+{
+  int v5 = -1;
+  if (dword_11FAA60 != 0) {                       /* CTCPClient singleton exists */
+    sub_C6ED30(&byte_11FAA6C);                    /* lock   */
+    v5 = sub_C72940(dword_11FAA60, a1, a2, a3, a4);
+    sub_C6ED50(&byte_11FAA6C);                    /* unlock */
+  }
+  return v5;
+}
+```
+
+The first argument is **ignored** — the opcode on the wire is the hard-coded `10` in `sub_C72940` (`mov $0xa,%edx` at `0x00C72969` → `frameLen = 10 + 8`). `a1` exists only so the caller can pass the opcode that failed and have it land in the payload:
+
+| Offset | Type | Field | Source (`sub_C72940` argument) |
 | :--- | :--- | :--- | :--- |
-| `0x00` | `uint16` | `failed_opcode` | Original C2S opcode whose `WSASend` failed (`a3`). |
-| `0x02` | `int32` | `wsa_error` | `WSAGetLastError()` returned by the failed `WSASend` (`a4`). |
-| `0x06` | `int32` | `send_ret_code` | `-1` (`WSASend` returned error) or `-2` (`NumberOfBytesSent != frameLen`) (`a5`). |
+| `0x00` | `uint16` | `failed_opcode` | `a2` — the C2S opcode whose `B_COM_SEND` failed |
+| `0x02` | `int32` | `wsa_error` | `a3` — `WSAGetLastError()` (rarely non-zero; see below) |
+| `0x06` | `int32` | `send_ret_code` | `a4` — `-1` (send returned error) or `-2` (short write) |
+
+The frame is built exactly like a normal sender — `8`-byte plaintext header, then `sub_C78BA0(coder, buf, 18)` applies the C2S scramble and rolling keys — so a `32118` packet advances `tx_seq` and the `tx_k*` ladder like any other C2S frame. That detail matters: an emulator that skips key advancement for telemetry frames will corrupt every subsequent packet.
+
+> **Reachability — machine census over all `949` `sub_C6E650(32118, …)` call sites:** each call is guarded by `if (err != 0)`, `if (vA != 0)`, `if (vA != 0 || vB != 0)` or `if (vN[0] != 0)`. In **all `949`** cases every variable in that guard is a stack local initialised to literal `0` (or to `0` in slot `[0]` of a BYREF pair whose `[1]` slot carries a count) **and never written from any other expression anywhere in the function body**. Result: `949 / 949` dead, `0` live. The compiler agrees — every sender carries *"conditional instruction was optimized away because %var_2014.4==0"*. `C2S 32118` is **compiled-in but unreachable**; document it as wire format only, never as a runtime event an emulator must emit or expect.
 
 ---
 
@@ -782,8 +923,8 @@ int sub_XXXXXX(...)                       // 0x2000+ stack frame = 8 KiB send sc
 
 Three invariants follow, and all three are **compiled-in facts, not conventions**:
 
-1. **The 8 KiB frame is the send size ceiling.** Every sender reserves `0x2010` bytes of stack (`_DWORD v2[2049]`-shaped), which is why `C2S` payloads top out at `2,049` B (`C2S 20002` `error.log` telemetry) and why the canary trip in §2.7 produces `C2S 32118` rather than a truncation.
-2. **`err` is a dead local.** The compiler emits `err = 0` and a `if (err != 0) → sub_C6E650(32118, …)` guard, then MSVC's optimiser records it as dead: the pseudocode dump annotates *every* sender with `conditional instruction was optimized away because %var_2014.4==0`. Failure telemetry is therefore **unreachable in this build** — the guard is a vestige. `C2S 32118` only ever appears on the separate `B_BUF_SEND` canary path (§2.7).
+1. **The 8 KiB frame is the send size ceiling.** Every sender reserves `0x2010` bytes of stack (`_DWORD v2[2049]`-shaped), which is why `C2S` payloads top out at `2,049` B (`C2S 20002` `error.log` telemetry) and why the canary trip in §2.7 produces `C2S 32118` rather than a truncation. `CTCPClient::Send` itself (`0x00C72AF0`) only owns a **`2,048`-byte** stack frame and switches to `operator new[]` above that (`v15 = (len + 8) > 0x800`), so the `8 KiB` limit is a *caller* convention, not a transport limit — `CTCPClient` will happily send `16,384`-byte frames if asked.
+2. **`err` is a dead local — verified by census, not by inspection.** The compiler emits `err = 0` and an `if (err != 0) → sub_C6E650(32118, …)` guard. A machine pass over **all `949` `32118`-guarded call sites** confirms that in every case the guarding variable is initialised to literal `0` and never assigned from any other expression, and the pseudocode dump annotates each sender with *"conditional instruction was optimized away because %var_2014.4==0"*. Failure telemetry is therefore **unreachable in this build** — the guard is a vestige. `C2S 32118` never appears in a traffic capture.
 3. **`(char *)&vM - (char *)&vN` is the length argument.** Lengths are *computed from adjacent BYREF locals*, not passed as constants, so a reimplementation must not assume `len` equals the sum of the field widths — it equals the distance between two staging locals, which is exactly why variants of the same opcode (e.g. `C2S 1003` `246`/`226`/`176` B) differ by whole blocks.
 
 ### 7.2 Send-Site Taxonomy (`413` sites, mutually exclusive)
@@ -811,9 +952,26 @@ Three invariants follow, and all three are **compiled-in facts, not conventions*
 | `2` B | `8` | `uint16` opcode echo / slot |
 | `17` B | `7` | `char[16]` + flag |
 | `20` B | `6` | `5 × u32` |
-| `10` B | `6` | `32118`-shaped `(u16, i32, i32)` |
+| `10` B | `6` | `(u16, i32, i32)` shape also used by `32118` |
 
-> **Verification note:** `0` of the `413` bodies reach a `sub_C6E650(32118, …)` call in practice (the guard is optimised away as described in §7.1); the only live `32118` producer is the `B_BUF_SEND` canary in §2.7. Vols 03–04 therefore document the *send* side exhaustively and leave server-side semantics to Vols 05–07 where the paired `S2C` exists.
+> **Verification note (all `413` documented C2S opcodes):** a call-site census of the binary finds **`946` literal-opcode `B_COM_SEND` invocations covering `410` distinct opcodes**, plus `5` variable-opcode sites (`sub_647D60` `a1`, `sub_647E80` `v8` in the P2P dispatch path, and two `sub_4xxxx` wrappers). The `3` documented opcodes with no literal call site are `C2S 10` (logical pre-handshake opcode, sent through the `12`-style internal path rather than `B_COM_SEND`), `C2S 12` (hard-coded inside `ProcessCoderPacket`, §2.3.2) and `C2S 32118` (only reachable through `sub_C6E650`, §2.7). Conversely `0` literal sites lack a heading, so the `413`-heading set is exact.
+>
+> The `(u16, i32, i32)`-shaped `10` B senders are ordinary business packets that happen to share the telemetry layout; they are unrelated to `32118` and must be read from their own headings in Vol 4.
+
+### 7.4 `B_COM_SEND` Return-Value Contract
+
+`sub_C6E600` / `0x00C6E650` both return the value of the inner call, so the only meaningful return is `CTCPClient::Send`'s (`0x00C72AF0`):
+
+| Return | Meaning | Set where |
+| ---: | :--- | :--- |
+| `8 + len` | Full frame accepted by `WSASend` (`NumberOfBytesSent == frameLen`) | `return v16;` (`v16 = len + 8`) |
+| `0` | Client singleton or socket is absent (`this+4 == 0 \|\| this+8 == 0`) | two early `return 0;` |
+| `-1` | `WSASend` itself failed; `WSAGetLastError()` stored through `a5` | `return -1;` |
+| `-2` | `WSASend` succeeded but wrote fewer bytes than `frameLen`; error code still stored | `return -2;` |
+| `-1` | `dword_11FAA60 == 0` (Lurker singleton not constructed) | wrapper initialiser `v4 = -1; v5 = -1` |
+
+Callers ignore this value (the `ret` slot only feeds the dead `32118` guard), so an emulator does not need to reproduce it — but it does explain the `v3 = result;` / `v10 = sub_C6E600(...)` assignments seen at every site.
+
 
 
 #### 3.2.1 Exact Composition / Verification Boundaries (`0x00C6EE80`–`0x00C6F0A0`)

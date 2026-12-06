@@ -98,7 +98,7 @@ Before gameplay opcodes (`1000`–`20006`) begin, `FSGameStartProcessMgr` exchan
 | **`32113`** | `0x7D71` | **C2S** | `10` B | `0x00AEFD10`, `0x0083E120` | `[int32 sessionToken (+0x00)][int32 status (+0x04: 0=OK, -1=fail)][uint16 boundLocalPort (+0x08)]`. |
 | **`32114`** | `0x7D72` | **S2C** | `22` B | `0x0083E6C0`, `0x00AA6660` → `0x00AEEB40` | `[int32 sessionToken (+0x00)][char hostIP[16] (+0x04)][uint16 hostPort (+0x14)]` — Direct P2P Client connect (State `6`). |
 | **`32115`** | `0x7D73` | **C2S** | `8` B | `0x00AEFE90`, `0x0083E6C0` | `[int32 sessionToken (+0x00)][int32 status (+0x04: 0=connected, -1=timeout, -2=mismatch)]`. |
-| **`32118`** | `0x7D76` | **C2S** | `10` B | `0x00C6E650` → `0x00C72940` | `[uint16 failedOpcode (+0x00)][int32 sendResult (+0x02)][int32 overflowCanary (+0x06)]` — `B_BUF_SEND` `8,196`-B stack canary overflow / send diagnostic telemetry. |
+| **`32118`** | `0x7D76` | **C2S** | `10` B | `0x00C6E650` → `0x00C72940` | `[uint16 failedOpcode (+0x00)][int32 wsaError (+0x02)][int32 sendRet (+0x06: `-1` send error / `-2` short write)]` — send-failure telemetry, **unreachable in this build** (`949/949` call sites dead; Vol 1 §2.7). |
 
 ---
 
