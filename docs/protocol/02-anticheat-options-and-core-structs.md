@@ -71,20 +71,36 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 - **`m_Onemanteam` (slot `96`)** only affects the One-Man-Team toggle reached via `C2S 40001` GM command `11`; it does not change wire layout.
 - **`m_LogicTestMode` (slot `112`)** is read by the **P2P send function `sub_A1A8D0` (`0x00A1A8D0`)**, and it selects between two entirely different transmit paths:
 
+**Three outcomes, not two.** An outer guard decides whether anything is sent at all; only if it passes does the `0x2F` test choose between loopback and real transmit. The full structure (see Volume `08` §3.2 for the same code, and `AUDIT-inventory.md` §26.3):
+
 ```c
-if ( ((*(_DWORD *)(state + 4740) & 0x2F) != 0) || dword_11B69B0 == 1 )
+/* state is the CLogicLayer instance returned by the interface object's +92 virtual;
+   it is NOT dword_11B5ED8, which is the separate 70-dword replay-status singleton. */
+if ( sub_A01000(dword_11B5ED8) != 2                                   /* replay status != 2 */
+  && ( dword_11B687C /* m_Observer, =1 in TW */ == 0
+     || *(_BYTE *)(state + 6744) == 0 ) )                             /* not spectator-viewing */
 {
-    /* test-mode path */
-    sub_A4BDA0(a2);
+    if ( ((*(_DWORD *)(state + 4740) & 0x2F) != 0) || dword_11B69B0 == 1 )
+    {
+        /* test-mode path: local loopback, no datagram */
+        sub_A4BDA0(a2);
+    }
+    else
+    {
+        /* normal path: compute length, hand to the network layer */
+        sub_C6F4C0((int)a2);
+        v5 = sub_C6F920(a2);
+        sub_AEEFE0((int)sub_808D30(), buf, v5, 1u);
+    }
 }
-else
-{
-    /* normal path: compute length, hand to the network layer */
-    sub_C6F4C0((int)a2);
-    v5 = sub_C6F920(a2);
-    sub_AEEFE0((int)sub_808D30(), buf, v5, 1u);
-}
+/* else: return. NOTHING is sent — this is the third outcome. */
 ```
+
+The third outcome — **silence** — applies when the replay status is `2` (playback in progress), or when `m_Observer == 1` and `+(state+6744) == 1`. Because `m_Observer` is `1` in the TW build, the second condition reduces to the `+6744` flag alone. An emulator that models only loopback-vs-transmit will emit P2P traffic during playback and during spectator view, where the shipped client emits none.
+
+**What `& 0x2F` means.** The mask is `0b00101111` — bits `0`, `1`, `2`, `3`, `5`. Only bits `0`–`2` are ever written, each by an identified single-play entry point: `0x01` by single-play setup (`0x006FE7A0`), `0x02` by `CInterfaceLayer_Lobby::Singleplay_Mission` (`0x006FE4B0`, stores `2`), and `0x04` by `CInterfaceLayer_Lobby::Singleplay_VsCom` (`0x006FE1C0`, stores `1028`). Bits `3` and `5` are defensive width with no writer in this build.
+
+The mask **deliberately excludes** `0x40` (bit `6`, three writers) and `0x80` (bit `7`, the Practice/Tutorial flag). Practice and Tutorial therefore do **not** trigger loopback — they use the real network path, which is correct: a practice court is still a networked court, whereas single-play has no peer to send to.
 
 **What the test-mode path actually does (Pass 44).** Following `sub_A4BDA0` (`0x00A4BDA0`) through: its entire body is `15` lines and contains **zero network calls**. It constructs a `CPacketDecomposer` over the outgoing packet, then calls **`sub_A4BE60` (`0x00A4BE60`) — the Host dispatcher documented in Vol `03`, which handles `72` opcodes** (`case 1000`, `1001`, `1003`, `1004`, `1007`…). `sub_A4BE60` in turn has `238` lines and contains **`0`** occurrences of `sendto`, `WSASend`, `sub_AEEFE0`, or `sub_A1A8D0`.
 
@@ -954,7 +970,7 @@ Throughout `FreeStyleU_DEVM.exe`, network senders and S2C handlers access the si
 | `+6012` | — | `int32` | `dwAdRegionCode` (`sub_5B86D0()`; `0` in TW — `0` writers in binary, keeping `CTricodClient` IGA dormant) |
 | `+6081` | — | `char[256]` | `szXorHexCredentials` (`sprintf("%s:%s:%d", id, pw, site) ^ 0x1E` uppercase hex in CLI `case 4`) |
 | `+6593` | — | `uint8` | `bIntentionalServerSwitch` (`1` suppresses `T_MSG_NET_007` disconnect popup during server handoff) |
-| `+6744` | — | `uint8` | `bIsReplayPlayback` (`1` suppresses live replay recording inside P2P dispatchers `0x00979E30`, `0x00989D30`, `0x00A25300`) |
+| `+6744` | — | `uint8` | `bSpectatorViewActive` (set `=1` by `sub_8AD9A0` immediately after a successful `C2S 8065` observer-mode request, also by `sub_8ADB50`/`sub_8C0F50`/`sub_8CFD80`/`sub_709670`; cleared `=0` by `CInterfaceLayer_Channel::sub_6125F0`, `CInterfaceLayer_ClubLobby::sub_641790`, `CInterfaceLayer_Lobby::sub_6EE640`). Suppresses live replay recording in P2P dispatchers `0x00979E30`, `0x00989D30`, `0x00A25300` **and** suppresses P2P transmit via `sub_A1A8D0` when `m_Observer == 1`. Not the same as the replay status word `dword_11B5ED8+67` |
 | `+6960..+6984` | — | `28+` B | Active Tournament / GroupBattle state (`sub_5A7BA0`) |
 | `+7304` | — | `int32` | `dwActiveChannelID` (Set by `S2C 6082` `Process_EnterChannel`) |
 | `+7348` / `+7352` | — | `int32` / `int32` | `dwRoomRuleParamA` / `dwRoomRuleParamB` (Set by `S2C 4010` `+0x4B..+0x52` in `0x00AAA230`) |

@@ -10,7 +10,7 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `10` | closed, listed §2; row 12 **withdrawn** (false positive, Pass 48) |
+| **Confirmed defects** (fixed) | `11` | closed, listed §2; rows 12 **withdrawn** (Pass 48) and 13 **added** (Pass 54) |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
 | **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
@@ -18,6 +18,8 @@
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
 | **Undocumented evidence routes** (opcodes with no literal; dispatch by table/arithmetic) | `3` | §11 — all three legitimate, annotated in place |
 | **`CInterfaceLayer` vtable dispatchers** (all `108`, beyond the six named) | `108` | §24 — `30` carry a `switch`; `217` undocumented values are all empty-handler swallow range |
+| **`DIST_*` constants** | `28` | §26.1 — float distance scalars, not a bitmask; `28/28` named in spec, no gap |
+| **`& 0x2F` P2P loopback mask** | decoded | §26.2 — bits `0`–`2` = single-play variants; deliberately excludes `0x40`/`0x80` |
 
 ---
 
@@ -37,6 +39,7 @@
 
 | 10 | **`9006` / `9007` semantics** (Vol 08 2.2) | `9006` was "Stream Ready / Start Playback"; `9007` was "Stream Error / Unavailable, aborts viewer connection". Their handlers are one line each: `9006` does `*(this + 16) = 1`, `9007` does `*(this + 16) = 0`. They are a single **enable/disable pair on one dword**, not a ready signal and an error signal. A server sending `9007` to report failure would merely pause playback; there is no error path, disconnect, or state reset | Pass 45, read both `case` bodies in `sub_B0B290` after the VA column was re-verified | fixed; both rows corrected, `9008` null-guard added |
 | 11 | **Observer playback-rate bands** (Vol 08 2.3) | Described three bands (`<2.0` s -> `0.85x`, `2.0`-`12.0` s -> `1.00x`, `>12.0` s -> `1.10x`-`1.25x`). `sub_B0B290` contains **`0`** occurrences of `2.0`, `12.0`, `0.85`, `1.1`, `1.25`, or the token `float`; so does `sub_B35720`, its only output call. There is no floating-point arithmetic and no rate multiplier anywhere | Pass 45, literal census over both functions | fixed; 2.3 replaced with the actual integer-millisecond algorithm and its six state dwords |
+| 13 | **`sub_A1A8D0` P2P gate** (Vol 02 §2) | The excerpt showed only the inner `& 0x2F` test, implying a two-way choice (loopback vs transmit). The real code has an **outer guard** `sub_A01000(...) != 2 && (m_Observer == 0 || *(state+6744) == 0)`; when it fails the function **returns without sending**. Vol 08 §3.2 quotes it correctly, Vol 02 §2 does not. Also prints `state` for two different objects (`dword_11B5ED8` vs the `CLogicLayer` at `this+884`), and labels `+6744` `bIsReplayPlayback` when it is a spectator-view flag set after `C2S 8065`. | **Pass 54** | fixed → full three-state guard, `0x2F` decoded, `+6744` renamed |
 
 | ~~12~~ | ~~**NAT state-machine timeouts** (Vol 08 §1)~~ **WITHDRAWN (Pass 48) — FALSE POSITIVE** | *Pass 46 declared the four millisecond values fabricated because none appears in the consumer functions. They all appear in the **setup** functions, which write them into `this[536]`/`this[540]` at state entry: `8000`/`300` in `0x00AEE230` and `0x00AEE7D0`, `1500` in `0x00AEE8E0`, `5000` in `0x00AEEB40`. Every value in the original diagram was correct. See §20.* | Pass 48, setup-site enumeration after a consumer-only search failed twice | **reverted — not a defect** |
 
@@ -1135,3 +1138,70 @@ Measured against the binary, over all `108` bodies:
 Recorded here rather than as a defect row because nothing a reader would act on differs — the per-layer table in `docs/protocol/01` §6 was right all along and is the document anyone routing a packet would open.
 
 Tally remains **`10` fixed defects**, **`1` live doubt**.
+
+---
+
+## 26. Pass 54 — `DIST_*` closed, `& 0x2F` decoded, and one genuine three-state gate
+
+### 26.1 `DIST_*` (`28`, not `16`) — enumerated scalars, not masks
+
+The outstanding question was whether `DIST_*` were an enum or a bitmask. Neither: they are **`28` floating-point distance constants in world units**, and the earlier tally of `16` was a prefix-match undercount.
+
+| Evidence | Result |
+| :--- | :--- |
+| Definitions in `system_const.lua` | **`28`** |
+| Value range | `0.02` … `7.5` — all positive non-integers |
+| Any power-of-two value | **none** |
+| Bitwise operator applied anywhere in Lua | **`0` hits** |
+| Constants referenced by at least one script | `28 / 28` |
+| Reproduced as float literals in the executable | `28 / 28` (e.g. `7.2` ×`3`, `2.425` ×`4`) |
+| Already named in the specification | `28 / 28` |
+
+`DIST_3Point = 7.2` and `DIST_LayUp = 2.425` match the court geometry recorded in §1 (3-point `7.2`, layup `2.425`), which confirms the unit is metres and that these are engine-consumed thresholds rather than dead defines. **No gap, no defect.** The `16` figure in §1 is corrected to `28`.
+
+### 26.2 `& 0x2F` — previously unexplained, now decoded
+
+`sub_A1A8D0` gates every P2P transmission on `(*(state + 4740) & 0x2F) != 0 || dword_11B69B0 == 1`. The spec quoted that expression but never said what `0x2F` meant. Enumerating every store to `+4740` and intersecting with the mask resolves it:
+
+`0x2F` = `0b00101111` — bits `0`, `1`, `2`, `3`, `5`. Of those, only bits `0`–`2` are ever written, and each has an identified origin:
+
+| Stored value | Bits inside `0x2F` | Writing function | Meaning |
+| :--- | :---: | :--- | :--- |
+| `1048577` (`0x100001`) | `0x01` (bit `0`) | single-play setup (`0x006FE7A0`) | general single-play mode |
+| `2` | `0x02` (bit `1`) | `CInterfaceLayer_Lobby::Singleplay_Mission` (`0x006FE4B0`) | single-play mission |
+| `1028` (`0x404`) | `0x04` (bit `2`) | `CInterfaceLayer_Lobby::Singleplay_VsCom` (`0x006FE1C0`) | single-play vs COM |
+
+Bits `3` and `5` of the mask are **never set by any writer in this build**; they are defensive width, not live flags.
+
+**The informative part is what the mask excludes.** `64` (`0x40`, written by three sites) and `128` (`0x80`, the Practice/Tutorial flag already documented in §1's struct table) both yield `0` under `& 0x2F`. So **Practice does not take the local-loopback path** — it goes to the real network. That is semantically coherent: a practice court is still a networked court, whereas single-play genuinely has no peer. Anyone assuming "Practice is offline hence loopback" would be wrong, and the mask is precisely where that assumption fails.
+
+### 26.3 The genuine finding: a three-state gate documented as two-state
+
+`sub_A1A8D0` has **three** outcomes, not two. `docs/protocol/08` §3.2 quotes the full guard correctly; **`docs/protocol/02` §2 does not** — its excerpt omits the outer `if` and presents only the inner `0x2F` test, implying a choice between *loopback* and *transmit*. The actual structure is:
+
+```c
+if ( sub_A01000(dword_11B5ED8) != 2                                  /* not replaying   */
+  && ( dword_11B687C /* m_Observer */ == 0 || *(state + 6744) == 0 ) )  /* not viewing   */
+{
+    if ( ((*(state + 4740) & 0x2F) != 0) || dword_11B69B0 == 1 )  loopback
+    else                                                          transmit
+}
+/* else: return — NOTHING is sent */
+```
+
+The third outcome is **silence**. It fires when the replay status is `2` (playback), or when `m_Observer == 1` together with `*(state + 6744) == 1`. Since `m_Observer` is `1` in the TW build (slot `35`, §2 table), the second condition reduces to `+6744`.
+
+Two corrections follow:
+
+1. **Naming.** §1's struct table labels `+6744` `bIsReplayPlayback` with the note that it "suppresses live replay recording." That is too narrow. Its five `= 1` writers are `sub_8AD9A0` (which sets it **immediately after successfully sending `C2S 8065`**, the observer-mode request), `sub_8ADB50`, `sub_8C0F50`, `sub_8CFD80`, and `sub_709670`; its four `= 0` writers sit in `CInterfaceLayer_Channel::sub_6125F0`, `CInterfaceLayer_ClubLobby::sub_641790`, `CInterfaceLayer_Lobby::sub_6EE640`, and `sub_709670`'s other arm. So it is a **spectator/replay-viewing active flag** — set on entering observer view, cleared on screen change — that does *both* suppress recording *and* suppress P2P transmission. The replay status proper is `dword_11B5ED8 + 67` (`sub_A01000`), a `70`-dword singleton, which is a **separate object** from the `CLogicLayer` instance carrying `+6744` and `+4740`. A reader who conflated the two would conclude that entering playback is what silences P2P, when in fact the flag is set by an outbound observer-mode request.
+
+2. **The `state` placeholder.** Both §2 and §8 print `*(_BYTE *)(state + 6744)` and `*(_DWORD *)(state + 4740)` with an undefined `state`. In code these are `(*(... **)(**(this + 221) + 92))(*(this + 221))` — a virtual call on the interface object at `this + 884`, whose result is the `CLogicLayer` instance. It is not the same object as `dword_11B5ED8`.
+
+**Recorded as defect 13** — a documentation omission (outer guard dropped in §2) that changes the observable behaviour a re-implementation would produce: it would transmit during playback and during observer view, where the shipped client sends nothing.
+
+### 26.4 Verified while here, no change needed
+
+- `docs/protocol/07` §8024 already documents the `+67` field of `sub_AA8140` completely as an `int32` `READ` from the wire, and identifies both callers (`CInterfaceLayer_VSLobby` `0x00A879E0` `case 0x1F58`, and `CLogicLayer_VSLobby`). No gap.
+- `sub_AA8140` initialises `v9[67] = 0` before reading, so the status word is well-defined for packets that carry it.
+
+Tally: **`11` fixed defects**, **`1` live doubt** (`.rep` layout only).
