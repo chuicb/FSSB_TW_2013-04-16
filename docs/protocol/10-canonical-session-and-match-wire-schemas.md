@@ -318,7 +318,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | Primary TCP `S2C` headings | `526` total, `0` still generic (`248` resolved) | `###` headings + master table rows in Vol 5–7 |
 | `S2C` master-table / heading alignment | `526/526` rows matched by opcode, `0` orphans | row-vs-heading key diff per file |
 | `Launcher.mst` | `613/613` B consumed by reference decoder | byte-exact re-serialization |
-| `HSUpdate.env` | `11/11` header + record groups described, cipher recorded as unresolved-by-design | raw hex + negative cipher sweeps |
+| `HSUpdate.env` | `12/12` records + `49` B trailer framing recovered exactly; payload byte-map recorded as unresolved, transform proven stateless/per-byte | raw hex + algebraic invariants + negative cipher sweeps |
 | `text_data.pak` | `9/9` tables, `4,099` `T_*` keys, `141` skills, `96` trainings, `87` action slots, `90` coach cards, `18` achievements | row counts extracted from `PGFN` payloads |
 | `item_text.pak` | `1/1` table, `6,414` items over `290` `PakNum` archives | same |
 | P2P host dispatch | `22/22` `switch` targets enumerated (`1000..1026`) | `0x00A4BE60` decompiled prologue |

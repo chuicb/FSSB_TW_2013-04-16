@@ -3994,7 +3994,7 @@ Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reache
 - **RX Dispatcher (`CLogicLayer_Game::P2P@0x00A25300`):** `-> ['eq: if ( v32 == 20006 ) \| sub_A27F70(v33, a3); \| else if ( v32 == 20005 )']`
   - **Verified Symmetric RX Decomposer (`sub_A27F70 @ 0x00A27F70`):** `uint32, uint32, uint32`
 
-> **Identity correction (Pass 17).** `20006` is **not** a `CReliablePacketQueue` acknowledgement. `sub_A57A80` (`0x00A57A80`) sends the caller's frame, then calls `sub_C6F4C0(a3)` (rewind the composer cursor), `sub_C6F480(a3, 20006)` (re-stamp the opcode) and re-fills it with `[u32 counter][u32 this[41]][u32 GetTickCount()]` before `sub_AEEF20` sends the second datagram. The reliable delivery/ACK bookkeeping lives in `0x00A31730`–`0x00A31C90` (Vol 8 §3.3 / Vol 1 §3.3) and is a different mechanism; `20006` is a plain echo that happens to travel on the same socket.
+> **Identity correction (Pass 17).** `20006` is **not** a `CReliablePacketQueue` acknowledgement. `sub_A57A80` (`0x00A57A80`) sends the caller's frame, then calls `sub_C6F4C0(a3)` (rewind the composer cursor), `sub_C6F480(a3, 20006)` (re-stamp the opcode) and re-fills it with `[u32 counter][u32 this[41]][u32 GetTickCount()]` before `sub_AEEF20` sends the second datagram. The reliable delivery/ACK bookkeeping lives in `0x00A31730`–`0x00A31C90` (Vol 1 §3.3) and is a different mechanism; `20006` is a plain echo that happens to travel on the same socket.
 
 ---
 

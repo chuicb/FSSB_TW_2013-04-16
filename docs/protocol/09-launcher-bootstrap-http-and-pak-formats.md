@@ -640,7 +640,7 @@ In addition, `FreeStyleU_DEVM.exe` statically links AhnLab's **`HSUpdate` bootst
 | `8` | `0x0F6` | `22` | `22 EE 5E 4E E6 6E 5E 4E 89 FB 4A 0A FB 10 B8 C5 66 3F CC 0A 89 ED` |
 | `9` | `0x110` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 EE 4A 20 E7 29 DB 20 FB 0B C9 57 C0 7F 5A` |
 
-Records `2..9` share a `5`-byte preamble `?? EC|EE 5E 4E E6 6E 5E 4E` (record-tag + ASCII two-char code) followed by a `len-5` body, so the journal is a `(tag, code, value)` triple table describing the installed HackShield module set.
+Records `2..9` share a **`6`-byte constant run at `payload[3:9]` = `4E E6 6E 5E 4E 89`** (verified constant in `8/8` records; the `4`-byte window `payload[4:8]` is `E6 6E 5E 4E` everywhere), while `payload[0:3]` is the varying record tag (`payload[0]` = `len ^ 0x34`, `payload[1] ∈ {EC, EE, 92}`, `payload[2] ∈ {5E, AE}`) and `payload[9..]` is a `len-9` value body, so the journal is a `(tag, constant, value)` record table describing the installed HackShield module set.
 
 **Trailer (`+0x12B..+0x15C`, `49` B).** The framing reverts to length-prefixed tokens, but with two literal ASCII tokens spliced in:
 
@@ -657,7 +657,27 @@ Records `2..9` share a `5`-byte preamble `?? EC|EE 5E 4E E6 6E 5E 4E` (record-ta
 
 The closing `"IP" "0" "5"` triple is the **AhnLab update-site selector**: `IP` names the transport and `0`/`5` are the primary and fallback site slots resolved through the `AhnUpCtl.dll` site `.ini` chain (`0` = direct `AhnUpCtl` HTTP, `5` = `AhnUpGS` proxied).
 
-**Cipher analysis — verified negatives** (recorded so this is not re-derived): the payloads are **not** single-byte XOR (`256`-key sweep peaks at `~48 %` printable text), **not** repeating-key XOR for any key length `1..12` (no key satisfies the printable constraint over even one full record), **not** whole-stream `rotl`/`rotr` `1..7`, **not** nibble-swapped, and **not** plaintext `cp950` / `cp949` / UTF-16LE at *any* of the `86` tested byte alignments. The **low-nibble histogram is heavily skewed to `0xE`** (`64/265` payload bytes) while the **high nibble spreads across all `16` values** — the signature of a **nibble-oriented stream cipher keyed from the 10-byte header** (the `Bz32Ex.dll` BZIP2-RPC transform family also used for `hshield.dat` (`160` B) and `3n.mhe` (`486,091` B)).
+**Cipher analysis — the positive result (Pass 18), then the verified negatives.** The payloads are **not** an opaque feedback stream cipher. Parsing the file as `10` B header + `[u32 len][len payload]` records gives `12` records ending **exactly** at `+0x12B` (`299`), with a `49` B trailer whose entropy drops to **`3.78`** bits/byte (vs **`6.09`** for the record region) because it is a second length-prefixed token stream carrying the literal `"HM"` and `"IP"` tokens plus three `len = 1` ASCII digits. Two framing chains are therefore exact, and both are machine-checkable.
+
+Across the **`8`** records with `len >= 20`, six payload byte positions are **ciphertext-constant**, and one is a **length echo** — the reproducible evidence that the transform is stateless and per-byte:
+
+| Payload byte(s) | Value across `8/8` records | Consequence |
+| :--- | :--- | :--- |
+| `payload[0]` | `len ^ 0x34` | Field `0` is the record length echoed under the mask byte `0x34` ⇒ the `+0` mask member is **known** |
+| `payload[1]` | `{EC, EE, 92}` | `3`-value enum |
+| `payload[2]` | `{5E, AE}` | `2`-value enum |
+| `payload[3..9]` | `4E E6 6E 5E 4E 89` | **`6` constant bytes** — the strongest single proof: no IV, no keystream feedback, no per-record salt |
+| `payload[9..16]` | `4`, `6`, `7`, `7`, `7`, `7`, `7` distinct values | Body varies per record (a real value field) |
+
+**The decisive test — identical ciphertext at differing absolute offsets.** `+0x027` vs `+0x042` share **`9`** B of ciphertext (`0x27`..`0x2F`) although they sit **`27`** B apart in the file; `+0x0DC` vs `+0x0F6` share **`16`** of `22` B (diverging only at `7F`/`66`) although **`26`** B apart. Identical plaintext therefore maps to identical ciphertext regardless of file position, which rules out ARC4, `A5`/GSM, and **all** ciphertext-chaining modes.
+
+**Counter-evidence worth keeping.** `payload[0:4]` is **not** a single-valued key into `payload[8:12]`: the value `23 EC 5E 4E` occurs in `+0x027`, `+0x042` and `+0x110` yet yields three *different* `payload[8:12]` (`89 ED 52 2F`, `89 FC 57 1A`, `89 EE 4A 20`). So the body is **not** a pure expansion of the header; there is real plaintext variance in `payload[8..]` and the journal is not merely redundant. `+0x0DC`/`+0x0F6` are the only **byte-identical** pair, i.e. one duplicated entry.
+
+**Artefact warning.** The "`60.9 %`" single-byte-XOR printable score is **not** partial decryption. The best key (`0x7D`, i.e. `}`) maps the file's **`54` zero bytes (`15.5 %`)** to a printable character, which alone contributes `0.155`; the rest of the score is the header/trailer ASCII, which is **already plaintext**. Record-region entropy is **`6.09`** bits/byte, well under `8.0`, so no compressed layer hides beneath the transform.
+
+**Negatives — do not re-derive** (Pass 18 reproduced every one): not single-byte XOR, not repeating-key XOR for any key length `1..80` (column-wise most-common-byte guessing yields no key with plausible behaviour), not whole-stream `rotl`/`rotr` `1..7`, not nibble-swapped, not `NOT`, not `nibble+NOT`, not `bit-reverse`, not `zlib` / raw-deflate / `gzip` / `lzma` / `bz2` at any of the first `16` offsets, and not plaintext `cp950` / `cp949` / UTF-16LE / UTF-16BE at any tested alignment. The recurring `4E`/`E6` bytes are **not** CJK — they are the `payload[3..9]` constant run.
+
+**Practical outcome.** The framing is fully recovered and machine-checkable, so an emulator can **replay** a captured journal byte-for-byte across the whole `348` B; but the `(position, plaintext) → ciphertext` byte map is **not** inverted, so a journal cannot be **authored** from scratch. Treat the payload as a layout-documented opaque blob. A re-authoring attempt must first solve the per-position mask, whose `+0` member is `0x34` and whose `+3..+9` members are the constants above.
 
 Because `HSUpdate.exe` reads this journal before `_AhnHS_InitializeA` (`0x005A4F80`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`), emulators that stub out the anti-cheat plane must ship this file **pre-baked** (a zero-length/truncated journal aborts the `mtx_hsupdate` bootstrap and leaves `HSSERVERINTERLOCK` retrying instead of failing fast).
 
@@ -783,6 +803,24 @@ Three consequences that differ from a naive reading:
 
    The `CInfoSys + 6744` clause is the anti-recursion guard: **playback never re-records**.
 
+### 12.4 File Naming & Writer Opening (`0x00A02120`)
+
+```c
+mkdir("replay");
+sub_B35C70(Destination);                       /* client root */
+strcat(Destination, "\\replay\\");
+sprintf(Buffer, "FsbReplay_%04d_%02d_%02d_%02d_%02d_%04d",
+        (u16)a2, HIWORD(a2), HIWORD(a3), (u16)a4, HIWORD(a4), HIWORD(a5));
+strcat(Destination, Buffer); strcat(Destination, ".rep");
+v9 = sub_B37120(Destination);                  /* DFileWriter ctor */
+v9[10] = 0;
+sub_A012D0(this + 134, v9);                    /* header */
+*(float*)(this + 536) = 1.1f;  *(this + 135) = 0.0f;
+*(this + 142) = 0.0f;          *(this + 143) = 0.0f;
+```
+
+The six `%d` fields are calendar/clock components packed into `int` halves (`(u16)x`, `HIWORD(x)`), producing e.g. `replay\FsbReplay_2013_04_16_21_35_0412.rep`. Replay files always land in a `replay\` directory beside the client, and the `1.1f` version stamp is written twice — once through the header serialiser, once by a direct `*(float*)` store — so a reader may validate either copy.
+
 ### 12.5 Reference Codec (executed)
 
 The frame layer was round-tripped against the `CPacketComposer` rules of Vol 1 §3.2 — the point of the test is that a `.rep` frame is a **verbatim** composer frame, so a replay reader can reuse the P2P decomposer unchanged:
@@ -815,25 +853,6 @@ def read_record(buf, off=0):                    # -> (op, payload, ms, next_off)
 ```
 
 Executed cases (all pass): `1001` with a `9` B payload → `14` B blob, `6633` with `0` B → `5` B blob, `6621` with `48` B → `53` B blob; each round-trips through `decompose()` to the original `(opcode, payload)`.
-
-### 12.4 File Naming & Writer Opening (`0x00A02120`)
-
-```c
-mkdir("replay");
-sub_B35C70(Destination);                       /* client root */
-strcat(Destination, "\\replay\\");
-sprintf(Buffer, "FsbReplay_%04d_%02d_%02d_%02d_%02d_%04d",
-        (u16)a2, HIWORD(a2), HIWORD(a3), (u16)a4, HIWORD(a4), HIWORD(a5));
-strcat(Destination, Buffer); strcat(Destination, ".rep");
-v9 = sub_B37120(Destination);                  /* DFileWriter ctor */
-v9[10] = 0;
-sub_A012D0(this + 134, v9);                    /* header */
-*(float*)(this + 536) = 1.1f;  *(this + 135) = 0.0f;
-*(this + 142) = 0.0f;          *(this + 143) = 0.0f;
-```
-
-The six `%d` fields are calendar/clock components packed into `int` halves (`(u16)x`, `HIWORD(x)`), producing e.g. `replay\FsbReplay_2013_04_16_21_35_0412.rep`. Replay files always land in a `replay\` directory beside the client, and the `1.1f` version stamp is written twice — once through the header serialiser, once by a direct `*(float*)` store — so a reader may validate either copy.
-
 
 ## 11. Master Hardcoded Constants, Cryptographic Seeds, URLs, & Developer Backdoors Reference
 
