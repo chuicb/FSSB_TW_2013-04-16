@@ -17,6 +17,7 @@
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
 | **Undocumented evidence routes** (opcodes with no literal; dispatch by table/arithmetic) | `3` | §11 — all three legitimate, annotated in place |
+| **⚠ Coverage gap (OPEN)** — S2C opcodes dispatched by `CInterfaceLayer` virtuals with no spec section | **`216`** | §24 — enumerated, not yet specified |
 
 ---
 
@@ -1043,7 +1044,7 @@ The arithmetic-biased dispatchers need care. `0x00A25300` contains **three** swi
 | Observer | `0x00B0B290` | `4` | `4` |
 | **union** | — | **`168`** | **`168`** |
 
-**`0` opcodes are dispatched by the client but absent from the specification.** Every count also reproduces the documented figure exactly — including the previously-recorded `72`/`83`/`63`/`58`, which were arrived at independently in earlier passes. With Pass 50's `S2C 6030` now in place, the coverage gap that motivated this pass is closed.
+**`0` opcodes are dispatched by the *six named dispatchers* but absent from the specification** — see §24, which shows this is a scoped result and not a global one: `CInterfaceLayer` virtuals dispatch a further `~400` opcodes of which `216` are undocumented. Every count also reproduces the documented figure exactly — including the previously-recorded `72`/`83`/`63`/`58`, which were arrived at independently in earlier passes. With Pass 50's `S2C 6030` now in place, the coverage gap that motivated this pass is closed.
 
 ### 23.3 What this does and does not prove
 
@@ -1059,3 +1060,56 @@ The remaining asymmetry worth noting: `S2C 6030` was found not by this reconcili
 2. **A false defect was nearly filed.** Intermediate output claimed `13` Game opcodes (`6613`, `6620`, `6621`, `6622`, `6627`, `6628`, `6632`, `6633`, `6660`, `6702`–`6705`) were "documented as Game but actually Host". They are indeed Host-only — but the document never claimed them as Game. Volume `08` §4.0's formula `47 + 29 + 4 + 1300 + 20005 + 20006 = 83` was correct throughout, and my `82` was the error. **Checked before reporting, which is why it is a §23 note and not a defect row.**
 
 Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). No defect found; this pass establishes coverage completeness for the dispatch-visible surface.
+
+---
+
+## 24. Pass 52 — the vtable blind spot, and `216` undocumented opcodes
+
+Pass 51 closed its coverage claim with an explicit caveat: *"a handler reached through a vtable slot or function-pointer table would not appear in this census ... that route is invisible here and is stated as a limit, not a clean bill of health."* This pass walked into that blind spot, and the caveat was well placed.
+
+### 24.1 What was found
+
+`336` `PyClassInformer`-marked virtual functions contain at least three `case` labels. Filtering to `uint16` opcode parameters with real payload decoding gives three substantial receive dispatchers whose opcodes are **not** in the six dispatchers of Pass 51:
+
+| Function | Class | Opcodes dispatched | Undocumented |
+| :--- | :--- | :---: | :---: |
+| `0x00771450` | `CInterfaceLayer_MySpecialTeam` | `286` | **`171`** |
+| `0x00867CB0` | `CInterfaceLayer_SpecialTeamList` | `174` | **`118`** |
+| `0x0065AD90` | `CInterfaceLayer_ClubManage` | `92` | **`45`** |
+| | **union** | | **`216`** |
+
+Range: **`6177` .. `6725`**. These are genuine S2C frames: the dispatcher signature is `(this, uint16_t a2, int *a3, uint16_t a4)` — opcode plus payload pointer plus payload length — and the leaf handlers decode with `Src` cursors and `Format` strings exactly like the documented ones (`sub_7736C0` for `6172`).
+
+Two independent functions (`MySpecialTeam` and `SpecialTeamList`) return **the same** `6177`–`6299` run, which rules out a parse artefact.
+
+### 24.2 Why Pass 51 missed them
+
+Pass 51 enumerated six functions chosen because they are the ones the specification already names as dispatchers. That is a closed loop — it can only confirm what is already believed. The `CInterfaceLayer_*` handlers sit behind **vtable slots with zero direct callers** (`sub_771450` has exactly one occurrence in the listing: its own definition), so no literal search, no caller walk, and no opcode sweep reaches them. Only an enumeration of *all* virtual functions with `case` labels finds them.
+
+### 24.3 Three wrong answers before the right one
+
+This pass produced two false conclusions and one near-miss, all recorded because each is instructive:
+
+1. **First attempt: `377` missing.** Included `CInterfaceLayer_MyItemShop` (`case 0..199`) and `CLogicCharacterPractice` (`case 42..199`). Those are **sequential decimal** `case` labels — UI message / menu indices, not wire opcodes. A real network dispatcher uses `0x`-suffixed hex labels (`case 0x181Cu:`) because the decompiler types the parameter as `uint16`. **The label *form* distinguishes a wire opcode from a UI event**, and that is the cheapest filter available.
+2. **Second attempt: `4` opcodes.** I read the `if ( a2 == 5002 )` / `else if ( a2 == 6152 )` ladder at the top of `sub_771450` and concluded that was the whole dispatch. It is only the fast path; the real table is the `switch ( a2 )` reached after `else if ( a2 > 0x1808u )`. **A function can have an `if` ladder *and* a `switch`; the ladder is not the dispatcher.**
+3. **Near-miss:** `MySpecialTeam`'s `switch` sits after `result = byte_7717E0[a2 - 6172];` — a **jump table**. That line is the giveaway that the following `case` labels are indexed by `a2 - base`, and a reader who skips it will mis-align every label by `6172`.
+
+### 24.4 What this means for the Pass 51 claim
+
+Pass 51's `168 / 168` is **correct for what it measured** — the six named dispatchers — and **incomplete as a coverage statement**. The revised position:
+
+| Surface | Dispatch-visible opcodes | Documented |
+| :--- | :---: | :---: |
+| Six named dispatchers (Pass 51) | `168` | `168` |
+| Three `CInterfaceLayer` virtuals (Pass 52) | `552` | **`336`** |
+| **union** | **`~570`** | **`~354`** |
+
+So roughly **`216` S2C opcodes in the `6177`–`6725` band have no specification section at all.** This is the single largest gap found in `52` passes, and it is a **coverage** gap rather than a **correctness** defect: nothing documented has been shown wrong by it.
+
+### 24.5 Not yet done
+
+- The `216` are **enumerated but not specified**. Writing `216` byte-level sections is a substantial body of work and is *not* claimed here.
+- Whether all `336` virtuals with `case` labels are network dispatchers is unverified; the three above were confirmed by signature and by a leaf-handler read, the remainder are unclassified.
+- The `CInterfaceLayer` layers may share opcode numbers with the six named dispatchers (the ranges overlap heavily at `66xx`), which would mean the same frame reaching different layers rather than `216` distinct new frames. **That has not been determined**, and it materially changes the size of the gap.
+
+Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` layout), **plus a newly opened coverage gap of `216` undocumented opcodes** recorded in §24 as work outstanding rather than as a defect.
