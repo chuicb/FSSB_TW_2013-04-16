@@ -371,6 +371,37 @@ Implications for a server that has to sanity-check or fabricate positions:
 
 Every opcode below documents its exact `CPacketComposer` (`TX`) and `CPacketDecomposer` (`RX`) operations extracted from `FreeStyleU_DEVM.exe`. Where a `CClientOption` gate (`dword_11B6xxx`) appears, the **active Taiwan (`TW 2013-04-16`) branch is explicitly marked**.
 
+### 3.2 ⚠ The Transmission-Side Gate — `m_LogicTestMode` Can Suppress All UDP
+
+Before any section 4 layout is exercised, the **send path itself** branches. Every P2P packet is handed to `sub_A1A8D0` (`0x00A1A8D0`), which chooses one of two entirely different behaviours:
+
+```c
+void sub_A1A8D0(_DWORD **this, unsigned __int16 *a2, int a3)
+{
+  if ( sub_A01000(dword_11B5ED8) != 2
+    && (dword_11B687C == 0
+     || *(_BYTE *)(state + 6744) == 0) )
+  {
+    if ( ((*(_DWORD *)(state + 4740) & 0x2F) != 0) || dword_11B69B0 == 1 )
+      sub_A4BDA0(a2);                    /* LOCAL LOOPBACK - no datagram sent */
+    else
+    {
+      sub_C6F4C0((int)a2);
+      sub_AEEFE0((int)sub_808D30(), buf, sub_C6F920(a2), 1u);   /* real transport */
+    }
+  }
+}
+```
+
+`dword_11B69B0` is `CClientOption` slot `112` (`m_LogicTestMode`, offset `+448`, Vol `02` §2). When it is `1`, `sub_A4BDA0` (`0x00A4BDA0`) does not transmit: its whole body is `15` lines with **zero network calls**, and it feeds the packet to `sub_A4BE60` (`0x00A4BE60`) — the **Host dispatcher** of section 4.0 — so the packet is `Host`-dispatched inside the sending process.
+
+| `m_LogicTestMode` | Behaviour | Wire effect |
+| :---: | :--- | :--- |
+| `0` (clean install, constructor default) | `sub_C6F4C0` → `sub_AEEFE0` | normal P2P transmit |
+| `1` (set by `0x00727290` from the `LoadLogicTestMode` XML) | `sub_A4BDA0` → `sub_A4BE60` | **no datagram emitted; local loopback only** |
+
+A peer in logic-test mode is indistinguishable from a silent one at the socket. Validators and emulators must therefore treat an unexpected absence of P2P traffic as **possibly a client-side mode**, not automatically as a stall or desync.
+
 ### 4.0 Polymorphic P2P Host-RX & Peer-RX Dispatch Architecture (`Host`, `Game`, `PlayGround`, `Practice`)
 
 On the receiving side, UDP/P2P packets are split between the authoritative Host star-hub (`CLogicLayer_Host`, singleton `dword_11B607C`, receiving via `IFSP2PNetEventHandler` subobject at `+0x04` → `0x00A58E70` `a2 == 6` → `0x00A4BE60`) and the three polymorphic Peer court-simulation logic layers (`CLogicLayer` virtual slot `vtable + 24`, `OnP2PPacket`):

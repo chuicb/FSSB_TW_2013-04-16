@@ -86,7 +86,11 @@ else
 }
 ```
 
-A re-implementation that assumes the normal path will diverge if the client loaded a `LoadLogicTestMode` XML whose element parses to `1`. `m_LogicTestMode` is `0` in a clean install (constructor sets it), so the normal path is the default — but unlike every other option it is **not** guaranteed by construction, and it gates transmission rather than merely a UI or physics branch.
+**What the test-mode path actually does (Pass 44).** Following `sub_A4BDA0` (`0x00A4BDA0`) through: its entire body is `15` lines and contains **zero network calls**. It constructs a `CPacketDecomposer` over the outgoing packet, then calls **`sub_A4BE60` (`0x00A4BE60`) — the Host dispatcher documented in Vol `03`, which handles `72` opcodes** (`case 1000`, `1001`, `1003`, `1004`, `1007`…). `sub_A4BE60` in turn has `238` lines and contains **`0`** occurrences of `sendto`, `WSASend`, `sub_AEEFE0`, or `sub_A1A8D0`.
+
+So `m_LogicTestMode == 1` is a **fully local loopback**: every "outgoing" P2P packet is parsed as a received packet and dispatched straight into the client's own Host handler, with **no datagram leaving the process**. This is the offline logic-test harness the XML name promises.
+
+A re-implementation that assumes the normal network path will diverge if the client loaded a `LoadLogicTestMode` XML whose element parses to `1`. `m_LogicTestMode` is `0` in a clean install (constructor sets it), so the network path is the default — but unlike every other option it is **not** guaranteed by construction, and it replaces transmission rather than merely gating a UI or physics branch. An emulator talking to a client in this mode sees **no traffic at all** and must not interpret that silence as a stall or a protocol error.
 
 | Index | Global VA | Offset | Option Name | TW Value | Protocol & Wire Layout Impact |
 | :---: | :--- | :---: | :--- | :---: | :--- |

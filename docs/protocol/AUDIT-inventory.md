@@ -555,3 +555,52 @@ The first mutator sweep returned **`0` mutable slots**, contradicting the docume
 This pass is the first in the suite where the verification was **total rather than sampled**: because the constructor is branch-free, its final value per slot is well-defined, and every documented row can be compared mechanically. The payoff was real — it found one genuine documentation defect (slot `112`) that `42` earlier passes of reading handlers individually had missed, precisely because that defect was **not** in a packet handler. A branch-free initialiser is a closed system; sweeping it exhaustively is cheap and leaves no room for a sampling gap.
 
 Tally: **`9` fixed defects**, **`2` live doubts**.
+
+---
+
+## 16. Pass 44 — closing the Pass 43 claim, and the loopback semantics of slot `112`
+
+### 16.1 The `206`-immutable claim is now actually verified
+
+Pass 43 asserted that `206` of `208` `CClientOption` fields are immutable, but its mutation sweep only covered the `199` `int32` slots and the `2` `float32` scalars — **the `7` `uint8` byte flags were never checked.** That is a gap in my own verification, not in the spec, and it is closed here:
+
+| Offset | Symbol | References | Runtime writes |
+| :---: | :--- | :---: | :---: |
+| `+680` | `byte_11B6A98` | `10` | **`0`** |
+| `+681` | `byte_11B6A99` | `37` | **`0`** |
+| `+692` | `byte_11B6AA4` | `12` | **`0`** |
+| `+693` | `byte_11B6AA5` | `3` | **`0`** |
+| `+740` | `byte_11B6AD4` | `34` | **`0`** |
+| `+808` | `byte_11B6B18` | `44` | **`0`** |
+| `+809` | `byte_11B6B19` | `2` | **`0`** |
+
+All `7` are read exclusively through the `byte_` symbol, so there is no wider-load aliasing risk (a `word_`/`dword_` load over an adjacent flag would have hidden a shared write). `208` fields, `208` verified: `2` mutable, `206` immutable.
+
+### 16.2 What the test-mode path actually does
+
+Following `sub_A4BDA0` (`0x00A4BDA0`) — the branch taken when `m_LogicTestMode == 1` — through to its end:
+
+- Body is **`15` lines**, containing **zero** network calls (`send`, `sendto`, `WSASend`, `socket`, `recv` all absent).
+- It builds a `CPacketDecomposer` over the outgoing packet and calls **`sub_A4BE60` (`0x00A4BE60`)** — the **Host dispatcher** documented in Vol `03`, handling `72` opcodes.
+- `sub_A4BE60` (re-counted this pass: **`72` `case` labels**, range `1000`..`20005`, `default:` present) contains **`0`** occurrences of `sendto`, `WSASend`, `sub_AEEFE0`, `sub_A1A8D0`.
+
+So `m_LogicTestMode == 1` is a **fully local loopback**: every outgoing P2P packet is parsed as a received packet and dispatched into the sender's own Host handler, with no datagram leaving the process. This is now documented in **Vol `08` §3.2** (new section, placed before §4.0 so a reader sees the gate before the layouts) and in **Vol `02` §2**.
+
+**Operational consequence:** a client in logic-test mode emits no P2P traffic at all. A validator or emulator must treat silence as *possibly a client-side mode* rather than automatically as a stall or desync. This is the only `CClientOption` field whose mutation changes whether bytes reach the wire.
+
+### 16.3 Two independent-number cross-checks, both clean
+
+These numbers had been carried forward by citation since early passes; this pass re-derived them directly.
+
+| Claim | Documented at | Re-derived | Result |
+| :--- | :--- | :--- | :--- |
+| Host dispatcher handles `72` opcodes | Vol `03`, `08` §4.0 | `72` `case` labels in `sub_A4BE60` | **exact** |
+| Replay state `2` (playback) set in exactly one place | Vol `09` §12.2 | `sub_A00C90` callers: `0`×`4`, `1`×`3`, **`2`×`1`** — the `2` is in `0x007EC390` | **exact** |
+
+`sub_A00C90` is the one-line setter `*(this + 67) = a2`; `sub_A01000` is the matching getter. The documented three-state model (`0` off / `1` recording / `2` playback) is confirmed by the literal distribution across all nine call sites.
+
+### 16.4 A dead end worth recording
+
+Attempting to find who sets recorder state `2` by scanning for `*(? + 67) = V` across the whole listing returns **`23` distinct written values** (`0`, `0.0`, `4.0`, `-9.8f * v51 + *(this + 67)`, `"F13"`, `0x7FFFFFFF`, …). This is meaningless: `(this + 67)` is *four-byte* arithmetic on `int *this`, so it denotes byte `268` of whichever object is at hand, and dozens of unrelated structs have a field there. The `dword_11B5ED8[67] = V` form also matches **nothing**, because the real writer goes through the `sub_A00C90` helper. The correct approach was to enumerate the setter's call sites and read the arguments — the same method rule recorded in Pass `40`.
+
+Tally unchanged: **`9` fixed defects**, **`2` live doubts** (this pass found no new defect; it closed a verification gap and documented a behavioural branch).
