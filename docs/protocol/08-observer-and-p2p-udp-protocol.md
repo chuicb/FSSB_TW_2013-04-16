@@ -149,8 +149,8 @@ To prevent buffer underruns or excessive drift while watching a live stream via 
 ## 3. Master P2P / UDP Opcode Index (All 111 Opcodes: `1000`–`20006`)
 
 All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, uint16 opcode, uint16 payloadLen]` (Volume 1, Section 3.2):
-- **Polymorphic RX Dispatchers (`3` Game Modes):**
-  - **`CLogicLayer_Game::sub_A25300` (`0x00A25300`)** + Host sub-dispatcher `0x00A4BE60`: Standard PVP match RX (`107` opcodes; JCE debug log `"PacketDecompose_Play error C2H_CHARACTER_MOVE dwUserID = %d"`).
+- **Polymorphic RX Dispatchers (`4` Receivers, `107` distinct opcodes):**
+  - **`CLogicLayer_Game::sub_A25300` (`0x00A25300`)**: Standard PVP match RX (`83` opcodes in `3` `switch` arms; JCE debug log `"PacketDecompose_Play error C2H_CHARACTER_MOVE dwUserID = %d"`). On a host-owned match the elected Host adds `CLogicLayer_Host::sub_A4BE60` (`72` opcodes) on top — see §4.0.1.
   - **`CLogicLayer_GamePlayGround::sub_979E30` (`0x00979E30`)**: Street PlayGround RX (`63` switch cases; overrides `P2P 1101` → `0x0097EB90` `CLogicLayer_GamePlayGround::ProcessPacket_UserLogin` and `P2P 1103` → `0x0097F360` `CLogicLayer_GamePlayGround::ProcessPacket_UserRequest`).
   - **`CLogicLayer_GamePractice::sub_989D30` (`0x00989D30`)**: Practice/Challenge RX (`58` switch cases; shares `0x00A30320` / `0x00A30B50` / `0x00A30BF0` for `P2P 1101..1103`).
 - **Built-In RakNet Diagnostic Logger (`PacketFileLogger` @ `0x00C94730`):** Statically linked RakNet 3.x plugin capable of dumping timestamped CSV packet traces to `"PacketLog%i.csv"` when attached to `RakPeer`.
@@ -158,121 +158,161 @@ All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, 
 - **RX-Only Opcodes (4):** `1200`, `6616`, `6706`, `6707` (handled in `CLogicLayer_Game::P2P` `0x00A25300` for server/bot/host-injected events, never composed by client TX).
 - **`float16` (`[1s|4e(bias 7)|11m]`) Active Opcodes in TW (`m_Udpsizepacking == 1`, `opt_idx_158 == 0`):** **ONLY `1001` (`3 × float16`), `1018` (`9 × float16`), and `1021` (`5 × float16`)**! Every other P2P opcode uses 32-bit IEEE-754 `float32`.
 
-| Opcode | Hex | Role / Direction | TW Payload Size | Semantic Name |
-| :---: | :---: | :--- | :---: | :--- |
-| **`1000`** | `0x03E8` | Peer → Host | `20` B | PeerPosInit / SpawnSync |
-| **`1001`** | `0x03E9` | Peer → Host → All Peers | `9` B | CharStateChange (float16 x3 in TW) |
-| **`1003`** | `0x03EB` | Peer → Host → All Peers | `38` B | CharMoveAction / DriveSync |
-| **`1004`** | `0x03EC` | Peer → Host → All Peers | `11` B | CharStop / StandSync |
-| **`1007`** | `0x03EF` | Peer → Host → All Peers | `24` B | PassRequest / BallTarget |
-| **`1008`** | `0x03F0` | Peer → Host → All Peers | `40` B | PassExecute / BallPassTrajectory |
-| **`1009`** | `0x03F1` | Peer → Host → All Peers | `13` B | ShotAttempt / ShootCurveSync |
-| **`1011`** | `0x03F3` | Peer → Host → All Peers | `24` B | BlockAttempt / BlockResult |
-| **`1012`** | `0x03F4` | Peer → Host → All Peers | `13` B | StealAttempt / StealResult |
-| **`1013`** | `0x03F5` | Peer → Host → All Peers | `12` B | CatchBall / LooseBallPickup |
-| **`1015`** | `0x03F7` | Peer → Host → All Peers | `11` B | FaceUp / BoxOut / BackDown |
-| **`1016`** | `0x03F8` | Peer → Host → All Peers | `22` B | Pivot / Fake / HandChange |
-| **`1017`** | `0x03F9` | Peer → Host → All Peers | `37` B | AlleyOop / HookUpPass |
-| **`1018`** | `0x03FA` | Peer → Host → All Peers | `22` B | BallPhysics / LooseBallSync (float16 x9 in TW) |
-| **`1019`** | `0x03FB` | Peer → Host → All Peers | `13` B | ShotResult / RimBounceOutcome |
-| **`1020`** | `0x03FC` | Peer → Host → All Peers | `16` B | Dunk / LayupSync |
-| **`1021`** | `0x03FD` | Peer → Host → All Peers | `14` B | ContinuousJoystickMove (float16 x5 in TW) |
-| **`1022`** | `0x03FE` | Peer → Host → All Peers | `16` B | PassIntercept / Deflection |
-| **`1023`** | `0x03FF` | Peer → Host → All Peers | `15` B | DivingCatchAttempt |
-| **`1024`** | `0x0400` | Peer → Host → All Peers | `15` B | CharacterAnimTrigger / Emote |
-| **`1025`** | `0x0401` | Peer → Host → All Peers | `12` B | DashDribble / StaminaSync |
-| **`1026`** | `0x0402` | Peer → Host → All Peers | `15` B | SkillTrigger / FreestyleActivate |
-| **`1027`** | `0x0403` | Peer → Host → All Peers | `15` B | DirectPassTarget |
-| **`1028`** | `0x0404` | Peer → Host → All Peers | `11` B | ShotFake / DoubleClutch |
-| **`1029`** | `0x0405` | Host → All Peers | `24` B | JumpBallAction |
-| **`1030`** | `0x0406` | Host → All Peers | `32` B | TipIn / TipOut / TipDunk |
-| **`1031`** | `0x0407` | Peer → Host → All Peers | `17` B | ScreenCollisionResult |
-| **`1032`** | `0x0408` | Peer → Host → All Peers | `2` B | AnkleBreak / DownState |
-| **`1033`** | `0x0409` | Peer → Host → All Peers | `13` B | ThrowPass / RunningCatch |
-| **`1034`** | `0x040A` | Peer → Host → All Peers | `16` B | BackDribbleSync |
-| **`1035`** | `0x040B` | Peer → Host → All Peers | `2` B | QuickChat / VoiceMacroInGame |
-| **`1036`** | `0x040C` | TX-Only | `28` B | PracticeCustomActionA (TX-Only) |
-| **`1037`** | `0x040D` | TX-Only | `0` B | PracticeCustomActionB (TX-Only) |
-| **`1038`** | `0x040E` | Peer → Host → All Peers | `15` B | SpecialCharacterTransform / Action |
-| **`1039`** | `0x040F` | Peer → Host → All Peers | `15` B | Buff / CardTriggerSync |
-| **`1040`** | `0x0410` | Peer → Host → All Peers | `15` B | Stamina / ConditionUpdate |
-| **`1041`** | `0x0411` | Peer → Host → All Peers | `11` B | MarkTarget / SwitchDefender |
-| **`1042`** | `0x0412` | Peer → Host → All Peers | `16` B | NicePass / AssistChainFlag |
-| **`1043`** | `0x0413` | Peer → Host → All Peers | `12` B | PostUpPush / TussleContest |
-| **`1044`** | `0x0414` | Peer → Host → All Peers | `16` B | InterceptStateSync |
-| **`1045`** | `0x0415` | Peer → Host → All Peers | `2` B | Shadow / DelayedStateSync |
-| **`1046`** | `0x0416` | Peer → Host → All Peers | `2` B | PlayerHudBadgeStateSync (`sub_A38ED0` → `sub_A38F80`) |
-| **`1047`** | `0x0417` | Peer → Host → All Peers | `2` B | QuarterStagePhaseSync (`sub_A40FE0` → `sub_A41090`) |
-| **`1060`** | `0x0424` | Peer → Host → All Peers | `7` B | ActorStaminaAndBuffGaugeSync (`sub_A1CF10` → `sub_A1D010`) |
-| **`1101`** | `0x044D` | Peer → Host → All Peers | Var (`>=40` B) | ProcessPacket_UserLogin (`sub_A30000` → `sub_A30320` / PlayGround `sub_97EB90`) |
-| **`1102`** | `0x044E` | Peer → Host → All Peers | `4` B | ProcessPacket_UserLogout (`sub_A30250` → `sub_A30B50`) |
-| **`1103`** | `0x044F` | Peer → Host → All Peers | `4` B (Req) / `4 + N×stride` (Reply) | ProcessPacket_UserRequest (`sub_A2FF60` → `sub_A4DEE0` → `sub_A30BF0` / PlayGround `sub_97F360`) |
-| **`1200`** | `0x04B0` | RX-Only | `40` B | AI / BotStateSync (RX-Only) |
-| **`1230`** | `0x04CE` | Peer → Host | `1` B | HudSubEventRequest (`sub_A38CA0` → `sub_A4CEE0`) |
-| **`1231`** | `0x04CF` | Host → All Peers | `1` B | HudSubEventBroadcast (`sub_A4CEE0` → `sub_A39030`) |
-| **`1240`** | `0x04D8` | Peer → Host | `3` B | Event / MinigameBallTrigger |
-| **`1241`** | `0x04D9` | Host → All Peers | `3` B | Event / BonusTargetHit |
-| **`1242`** | `0x04DA` | Peer → Host → All Peers | `17` B | Event / ScoreMultiplierSync |
-| **`1243`** | `0x04DB` | Peer → Host | `3` B | FreestyleAnimTriggerValidate (`sub_A1F4E0` → `sub_A4D450`) |
-| **`1244`** | `0x04DC` | Peer → Host | `2` B | ShotPointValueNotify (`sub_A15380` → `sub_A4C900`) |
-| **`1245`** | `0x04DD` | Peer → Host | `0` B | PostScoreOrPeriodSkipReady (`sub_A154C0` → `sub_A4CA70`) |
-| **`1300`** | `0x0514` | Peer → Host → All Peers | `2 + 2×slotCount` B | TacticalFormationSlotSync (`sub_A1C920` → `sub_A4D770` → `vtable+244`: `sub_A1CBE0` / Practice `sub_989B00`) |
-| **`1301`** | `0x0515` | Peer → Host | `1` B | TutorialMissionStepComplete (`sub_9948B0` → `sub_A487C0`) |
-| **`1304`** | `0x0518` | Peer → Host | `2` B | TeamQuickMarkRequest (`sub_A38D40` → `sub_A4CFA0`) |
-| **`1305`** | `0x0519` | Host → PlayGround/Practice Peers | `2` B | TeamQuickMarkBroadcast (`sub_A4CFA0` → PlayGround `0x00979E30` / Practice `0x00989D30` `sub_A391E0`) |
-| **`5011`** | `0x1393` | Host → All Peers | `0` B | HalfTimeRelaxSequenceStart (`sub_A58CC0` → `sub_A38620`, `"call_relax"`) |
-| **`5013`** | `0x1395` | Host → All Peers | `0` B | HalfTimeRelaxSkipBroadcast (`sub_A58D50` → `sub_A38700`) |
-| **`5014`** | `0x1396` | Peer → Host | `0` B | HalfTimeRelaxSkipRequest (`sub_A387D0` → `sub_A58DE0`) |
-| **`5015`** | `0x1397` | Peer → Host | `0` B | HalfTimeRelaxEndBarrierAck (`sub_A38860` → `sub_A58E00`) |
-| **`6500`** | `0x1964` | Host → All Peers | `36` B | LooseBallPossessionBroadcast (`sub_A4BC00` → `sub_A25270`) |
-| **`6501`** | `0x1965` | Host → All Peers | `25` B | ReboundBallContestBroadcast (`sub_A4BB00` → `sub_A25200`) |
-| **`6600`** | `0x19C8` | Host → All Peers | `16` B | CheckBallAndCourtSetupBroadcast (`sub_A46110` → `sub_A31CB0`) |
-| **`6601`** | `0x19C9` | Host → All Peers | Var (`>=40` B) | PeerReadyForMatch / LoadComplete |
-| **`6602`** | `0x19CA` | Host → All Peers | `16` B | HostMatchStartCountdown |
-| **`6603`** | `0x19CB` | Host → All Peers | `8` B | QuarterTipOff / BallSpawn |
-| **`6604`** | `0x19CC` | Host → All Peers | `4` B | ScoreGoal / PointsAwarded |
-| **`6605`** | `0x19CD` | Host → All Peers | `4` B | CheckBall / InboundSetup |
-| **`6606`** | `0x19CE` | Host → All Peers | `0` B | Violation_24SecShotClock |
-| **`6607`** | `0x19CF` | Host → All Peers | `4` B | ClockSync / GameTimerTick |
-| **`6608`** | `0x19D0` | Host → All Peers | `0` B | MatchEnd / RegulationFinish |
-| **`6609`** | `0x19D1` | Host → All Peers | `0` B | OvertimeStart |
-| **`6610`** | `0x19D2` | Host → All Peers | `4` B | ReplayStart / HighlightSync |
-| **`6611`** | `0x19D3` | Host → All Peers | `4` B | ReplaySkipVote |
-| **`6612`** | `0x19D4` | Peer → Host → All Peers | `0` B | PossessionChange / OffenseTeamSet |
-| **`6613`** | `0x19D5` | Peer → Host | `0` B | OutOfBounds |
-| **`6614`** | `0x19D6` | Host → All Peers | `0` B | Violation_8SecHalfCourt |
-| **`6615`** | `0x19D7` | Host → All Peers | `0` B | Violation_5SecInbound |
-| **`6616`** | `0x19D8` | RX-Only | `8` B | HostForceBallReset (RX-Only) |
-| **`6617`** | `0x19D9` | Host → All Peers | `8` B | JumpBallSetup |
-| **`6618`** | `0x19DA` | Host → All Peers | `0` B | Violation_Backcourt |
-| **`6619`** | `0x19DB` | Peer → Host → All Peers | `0` B | GoalCeremonyEnd / ReadyNextPlay |
-| **`6620`** | `0x19DC` | Peer → Host → PlayGround Peers | `4` B | PlayGroundTeamChangeMenuLock (`sub_981440` → `sub_A57FF0` → `sub_981F00`) |
-| **`6621`** | `0x19DD` | Host-Client → Host → PlayGround Peers | `48` B (`6 × 8` B) | PlayGroundLiveTeamRosterReassign (`S2C 6036` `sub_981580` → `sub_A58460` → `sub_981850`) |
-| **`6622`** | `0x19DE` | Peer → Host → PlayGround Peers | `8` B | PlayGroundSpecialActionOrIdleReset (`sub_981670` → `sub_A58580` → `sub_9817C0`) |
-| **`6623`** | `0x19DF` | TX-Only | `8` B | LegacyStateAck (TX-Only) |
-| **`6625`** | `0x19E1` | Peer → Host → All Peers | `0` B | SceneCutSkip / IntroReady |
-| **`6627`** | `0x19E3` | Peer → Host | `0` B | PeerPause / SyncBarrierReq |
-| **`6628`** | `0x19E4` | Peer → Host | `0` B | PeerResume / SyncBarrierReady |
-| **`6629`** | `0x19E5` | Host → All Peers | `0` B | HostResumeBroadcast |
-| **`6630`** | `0x19E6` | Host → All Peers | `0` B | Violation_3SecPaint (m_b3SecViolation=1) |
-| **`6631`** | `0x19E7` | Host → All Peers | `4` B | ShotClockReset14or24 |
-| **`6632`** | `0x19E8` | Peer → Host → PlayGround Peers | `4` B | PlayGroundDynamicJoinLoadBarrier (`sub_9814E0` → `sub_A58360` → `sub_981F70`) |
-| **`6633`** | `0x19E9` | Host-Client → Host → PlayGround Peers | `2`/`19` B (TX→Host) / `0` B (Host→Peers) | PlayGroundAISubProfileSyncAndStartBarrier (`sub_9848B0` → `sub_A580D0` → `0x00979E30` `sub_932D70`) |
-| **`6640`** | `0x19F0` | Host → All Peers | `0` B | TriggerPeerNetQualityReport (`sub_A47D40` → `sub_A37200` → `TCP C2S 8499`) |
-| **`6660`** | `0x1A04` | Peer → Host | `0` B | ForfeitRequest |
-| **`6661`** | `0x1A05` | Host → All Peers | `0` B | HostForfeitBroadcast |
-| **`6662`** | `0x1A06` | TX-Only | `0` B | DebugOrPracticeSignal (TX-Only) |
-| **`6702`** | `0x1A2E` | Peer → Host | `8` B | HostScoreStateVerifyReq |
-| **`6703`** | `0x1A2F` | Peer → Host | `2` B | GoalBlockOrGoalReqContest |
-| **`6704`** | `0x1A30` | Peer → Host | Var (`>=22` B) | PeerStatSnapshotReport |
-| **`6705`** | `0x1A31` | Peer → Host | `1` B | PreStartGuardNotice |
-| **`6706`** | `0x1A32` | RX-Only | `4` B | HostSyncTokenA (RX-Only) |
-| **`6707`** | `0x1A33` | RX-Only | Var (`>=108` B) | HostSyncTokenB (RX-Only) |
-| **`6708`** | `0x1A34` | Host → All Peers | `0` B (Req) / Var `>=118` B (Snapshot) | FullMatchStateSnapshot (LateJoin / Observer) |
-| **`20005`** | `0x4E25` | Peer → Host → All Peers | `4` B (Ping) / `8` B (Pong) | P2P_PingPongRttProbe |
-| **`20006`** | `0x4E26` | Host → All Peers | `12` B | ReliablePacketAck (CReliablePacketQueue) |
+| Opcode | Hex | Role / Direction | TW Payload Size | Semantic Name | **RX Dispatcher** |
+| :---: | :---: | :--- | :---: | :--- | :---: |
+| **`1000`** | `0x03E8` | Peer → Host | `20` B | PeerPosInit / SpawnSync | `H` |
+| **`1001`** | `0x03E9` | Peer → Host → All Peers | `9` B | CharStateChange (float16 x3 in TW) | `H·G·P·R` |
+| **`1003`** | `0x03EB` | Peer → Host → All Peers | `38` B | CharMoveAction / DriveSync | `H·G·P·R` |
+| **`1004`** | `0x03EC` | Peer → Host → All Peers | `11` B | CharStop / StandSync | `H·G·P·R` |
+| **`1007`** | `0x03EF` | Peer → Host → All Peers | `24` B | PassRequest / BallTarget | `H·G·P·R` |
+| **`1008`** | `0x03F0` | Peer → Host → All Peers | `40` B | PassExecute / BallPassTrajectory | `H·G·P·R` |
+| **`1009`** | `0x03F1` | Peer → Host → All Peers | `13` B | ShotAttempt / ShootCurveSync | `H·G·P·R` |
+| **`1011`** | `0x03F3` | Peer → Host → All Peers | `24` B | BlockAttempt / BlockResult | `H·G·P·R` |
+| **`1012`** | `0x03F4` | Peer → Host → All Peers | `13` B | StealAttempt / StealResult | `H·G·P·R` |
+| **`1013`** | `0x03F5` | Peer → Host → All Peers | `12` B | CatchBall / LooseBallPickup | `H·G·P·R` |
+| **`1015`** | `0x03F7` | Peer → Host → All Peers | `11` B | FaceUp / BoxOut / BackDown | `H·G·P·R` |
+| **`1016`** | `0x03F8` | Peer → Host → All Peers | `22` B | Pivot / Fake / HandChange | `H·G·P·R` |
+| **`1017`** | `0x03F9` | Peer → Host → All Peers | `37` B | AlleyOop / HookUpPass | `H·G·P·R` |
+| **`1018`** | `0x03FA` | Peer → Host → All Peers | `22` B | BallPhysics / LooseBallSync (float16 x9 in TW) | `H·G·P·R` |
+| **`1019`** | `0x03FB` | Peer → Host → All Peers | `13` B | ShotResult / RimBounceOutcome | `H·G·P·R` |
+| **`1020`** | `0x03FC` | Peer → Host → All Peers | `16` B | Dunk / LayupSync | `H·G·P·R` |
+| **`1021`** | `0x03FD` | Peer → Host → All Peers | `14` B | ContinuousJoystickMove (float16 x5 in TW) | `H·G·P·R` |
+| **`1022`** | `0x03FE` | Peer → Host → All Peers | `16` B | PassIntercept / Deflection | `H·G·P·R` |
+| **`1023`** | `0x03FF` | Peer → Host → All Peers | `15` B | DivingCatchAttempt | `H·G·P·R` |
+| **`1024`** | `0x0400` | Peer → Host → All Peers | `15` B | CharacterAnimTrigger / Emote | `H·G·P·R` |
+| **`1025`** | `0x0401` | Peer → Host → All Peers | `12` B | DashDribble / StaminaSync | `H·G·P·R` |
+| **`1026`** | `0x0402` | Peer → Host → All Peers | `15` B | SkillTrigger / FreestyleActivate | `H·G·P·R` |
+| **`1027`** | `0x0403` | Peer → Host → All Peers | `15` B | DirectPassTarget | `H·G·P·R` |
+| **`1028`** | `0x0404` | Peer → Host → All Peers | `11` B | ShotFake / DoubleClutch | `H·G·P·R` |
+| **`1029`** | `0x0405` | Host → All Peers | `24` B | JumpBallAction | `G·P·R` |
+| **`1030`** | `0x0406` | Host → All Peers | `32` B | TipIn / TipOut / TipDunk | `G·P·R` |
+| **`1031`** | `0x0407` | Peer → Host → All Peers | `17` B | ScreenCollisionResult | `H·G·P·R` |
+| **`1032`** | `0x0408` | Peer → Host → All Peers | `2` B | AnkleBreak / DownState | `H·G·P·R` |
+| **`1033`** | `0x0409` | Peer → Host → All Peers | `13` B | ThrowPass / RunningCatch | `H·G·P·R` |
+| **`1034`** | `0x040A` | Peer → Host → All Peers | `16` B | BackDribbleSync | `H·G·P·R` |
+| **`1035`** | `0x040B` | Peer → Host → All Peers | `2` B | QuickChat / VoiceMacroInGame | `H·G·P·R` |
+| **`1036`** | `0x040C` | TX-Only | `28` B | PracticeCustomActionA (TX-Only) | *(TX only)* |
+| **`1037`** | `0x040D` | TX-Only | `0` B | PracticeCustomActionB (TX-Only) | *(TX only)* |
+| **`1038`** | `0x040E` | Peer → Host → All Peers | `15` B | SpecialCharacterTransform / Action | `H·G·P·R` |
+| **`1039`** | `0x040F` | Peer → Host → All Peers | `15` B | Buff / CardTriggerSync | `H·G·P·R` |
+| **`1040`** | `0x0410` | Peer → Host → All Peers | `15` B | Stamina / ConditionUpdate | `H·G·P·R` |
+| **`1041`** | `0x0411` | Peer → Host → All Peers | `11` B | MarkTarget / SwitchDefender | `H·G·P·R` |
+| **`1042`** | `0x0412` | Peer → Host → All Peers | `16` B | NicePass / AssistChainFlag | `H·G·P·R` |
+| **`1043`** | `0x0413` | Peer → Host → All Peers | `12` B | PostUpPush / TussleContest | `H·G·P·R` |
+| **`1044`** | `0x0414` | Peer → Host → All Peers | `16` B | InterceptStateSync | `H·G·P·R` |
+| **`1045`** | `0x0415` | Peer → Host → All Peers | `2` B | Shadow / DelayedStateSync | `H·G·P` |
+| **`1046`** | `0x0416` | Peer → Host → All Peers | `2` B | PlayerHudBadgeStateSync (`sub_A38ED0` → `sub_A38F80`) | `H·G·P` |
+| **`1047`** | `0x0417` | Peer → Host → All Peers | `2` B | QuarterStagePhaseSync (`sub_A40FE0` → `sub_A41090`) | `H·G` |
+| **`1060`** | `0x0424` | Peer → Host → All Peers | `7` B | ActorStaminaAndBuffGaugeSync (`sub_A1CF10` → `sub_A1D010`) | `H·G` |
+| **`1101`** | `0x044D` | Peer → Host → All Peers | Var (`>=40` B) | ProcessPacket_UserLogin (`sub_A30000` → `sub_A30320` / PlayGround `sub_97EB90`) | `H·G·P·R` |
+| **`1102`** | `0x044E` | Peer → Host → All Peers | `4` B | ProcessPacket_UserLogout (`sub_A30250` → `sub_A30B50`) | `H·G·P·R` |
+| **`1103`** | `0x044F` | Peer → Host → All Peers | `4` B (Req) / `4 + N×stride` (Reply) | ProcessPacket_UserRequest (`sub_A2FF60` → `sub_A4DEE0` → `sub_A30BF0` / PlayGround `sub_97F360`) | `H·G·P·R` |
+| **`1200`** | `0x04B0` | RX-Only | `40` B | AI / BotStateSync (RX-Only) | `H` |
+| **`1230`** | `0x04CE` | Peer → Host | `1` B | HudSubEventRequest (`sub_A38CA0` → `sub_A4CEE0`) | `H` |
+| **`1231`** | `0x04CF` | Host → All Peers | `1` B | HudSubEventBroadcast (`sub_A4CEE0` → `sub_A39030`) | `G·P·R` |
+| **`1240`** | `0x04D8` | Peer → Host | `3` B | Event / MinigameBallTrigger | `H` |
+| **`1241`** | `0x04D9` | Host → All Peers | `3` B | Event / BonusTargetHit | `G·P·R` |
+| **`1242`** | `0x04DA` | Peer → Host → All Peers | `17` B | Event / ScoreMultiplierSync | `H·G·P·R` |
+| **`1243`** | `0x04DB` | Peer → Host | `3` B | FreestyleAnimTriggerValidate (`sub_A1F4E0` → `sub_A4D450`) | `H` |
+| **`1244`** | `0x04DC` | Peer → Host | `2` B | ShotPointValueNotify (`sub_A15380` → `sub_A4C900`) | `H` |
+| **`1245`** | `0x04DD` | Peer → Host | `0` B | PostScoreOrPeriodSkipReady (`sub_A154C0` → `sub_A4CA70`) | `H` |
+| **`1300`** | `0x0514` | Peer → Host → All Peers | `2 + 2×slotCount` B | TacticalFormationSlotSync (`sub_A1C920` → `sub_A4D770` → `vtable+244`: `sub_A1CBE0` / Practice `sub_989B00`) | `H·G·R` |
+| **`1301`** | `0x0515` | Peer → Host | `1` B | TutorialMissionStepComplete (`sub_9948B0` → `sub_A487C0`) | `H` |
+| **`1304`** | `0x0518` | Peer → Host | `2` B | TeamQuickMarkRequest (`sub_A38D40` → `sub_A4CFA0`) | `H` |
+| **`1305`** | `0x0519` | Host → PlayGround/Practice Peers | `2` B | TeamQuickMarkBroadcast (`sub_A4CFA0` → PlayGround `0x00979E30` / Practice `0x00989D30` `sub_A391E0`) | `G·P·R` |
+| **`5011`** | `0x1393` | Host → All Peers | `0` B | HalfTimeRelaxSequenceStart (`sub_A58CC0` → `sub_A38620`, `"call_relax"`) | `G` |
+| **`5013`** | `0x1395` | Host → All Peers | `0` B | HalfTimeRelaxSkipBroadcast (`sub_A58D50` → `sub_A38700`) | `G` |
+| **`5014`** | `0x1396` | Peer → Host | `0` B | HalfTimeRelaxSkipRequest (`sub_A387D0` → `sub_A58DE0`) | `H` |
+| **`5015`** | `0x1397` | Peer → Host | `0` B | HalfTimeRelaxEndBarrierAck (`sub_A38860` → `sub_A58E00`) | `H` |
+| **`6500`** | `0x1964` | Host → All Peers | `36` B | LooseBallPossessionBroadcast (`sub_A4BC00` → `sub_A25270`) | `G·P·R` |
+| **`6501`** | `0x1965` | Host → All Peers | `25` B | ReboundBallContestBroadcast (`sub_A4BB00` → `sub_A25200`) | `G·P·R` |
+| **`6600`** | `0x19C8` | Host → All Peers | `16` B | CheckBallAndCourtSetupBroadcast (`sub_A46110` → `sub_A31CB0`) | `G` |
+| **`6601`** | `0x19C9` | Host → All Peers | Var (`>=40` B) | PeerReadyForMatch / LoadComplete | `G·P·R` |
+| **`6602`** | `0x19CA` | Host → All Peers | `16` B | HostMatchStartCountdown | `G·P·R` |
+| **`6603`** | `0x19CB` | Host → All Peers | `8` B | QuarterTipOff / BallSpawn | `G·P·R` |
+| **`6604`** | `0x19CC` | Host → All Peers | `4` B | ScoreGoal / PointsAwarded | `G·P·R` |
+| **`6605`** | `0x19CD` | Host → All Peers | `4` B | CheckBall / InboundSetup | `G·P·R` |
+| **`6606`** | `0x19CE` | Host → All Peers | `0` B | Violation_24SecShotClock | `G·P·R` |
+| **`6607`** | `0x19CF` | Host → All Peers | `4` B | ClockSync / GameTimerTick | `G·P·R` |
+| **`6608`** | `0x19D0` | Host → All Peers | `0` B | MatchEnd / RegulationFinish | `G·P·R` |
+| **`6609`** | `0x19D1` | Host → All Peers | `0` B | OvertimeStart | `G·P·R` |
+| **`6610`** | `0x19D2` | Host → All Peers | `4` B | ReplayStart / HighlightSync | `G` |
+| **`6611`** | `0x19D3` | Host → All Peers | `4` B | ReplaySkipVote | `G` |
+| **`6612`** | `0x19D4` | Peer → Host → All Peers | `0` B | PossessionChange / OffenseTeamSet | `H·G` |
+| **`6613`** | `0x19D5` | Peer → Host | `0` B | OutOfBounds | `H` |
+| **`6614`** | `0x19D6` | Host → All Peers | `0` B | Violation_8SecHalfCourt | `G` |
+| **`6615`** | `0x19D7` | Host → All Peers | `0` B | Violation_5SecInbound | `G` |
+| **`6616`** | `0x19D8` | RX-Only | `8` B | HostForceBallReset (RX-Only) | `G` |
+| **`6617`** | `0x19D9` | Host → All Peers | `8` B | JumpBallSetup | `G` |
+| **`6618`** | `0x19DA` | Host → All Peers | `0` B | Violation_Backcourt | `G` |
+| **`6619`** | `0x19DB` | Peer → Host → All Peers | `0` B | GoalCeremonyEnd / ReadyNextPlay | `H·G` |
+| **`6620`** | `0x19DC` | Peer → Host → PlayGround Peers | `4` B | PlayGroundTeamChangeMenuLock (`sub_981440` → `sub_A57FF0` → `sub_981F00`) | `H·P` |
+| **`6621`** | `0x19DD` | Host-Client → Host → PlayGround Peers | `48` B (`6 × 8` B) | PlayGroundLiveTeamRosterReassign (`S2C 6036` `sub_981580` → `sub_A58460` → `sub_981850`) | `H·P` |
+| **`6622`** | `0x19DE` | Peer → Host → PlayGround Peers | `8` B | PlayGroundSpecialActionOrIdleReset (`sub_981670` → `sub_A58580` → `sub_9817C0`) | `H·P` |
+| **`6623`** | `0x19DF` | TX-Only | `8` B | LegacyStateAck (TX-Only) | *(TX only)* |
+| **`6625`** | `0x19E1` | Peer → Host → All Peers | `0` B | SceneCutSkip / IntroReady | `H·G` |
+| **`6627`** | `0x19E3` | Peer → Host | `0` B | PeerPause / SyncBarrierReq | `H` |
+| **`6628`** | `0x19E4` | Peer → Host | `0` B | PeerResume / SyncBarrierReady | `H` |
+| **`6629`** | `0x19E5` | Host → All Peers | `0` B | HostResumeBroadcast | `G` |
+| **`6630`** | `0x19E6` | Host → All Peers | `0` B | Violation_3SecPaint (m_b3SecViolation=1) | `G` |
+| **`6631`** | `0x19E7` | Host → All Peers | `4` B | ShotClockReset14or24 | `G` |
+| **`6632`** | `0x19E8` | Peer → Host → PlayGround Peers | `4` B | PlayGroundDynamicJoinLoadBarrier (`sub_9814E0` → `sub_A58360` → `sub_981F70`) | `H·P` |
+| **`6633`** | `0x19E9` | Host-Client → Host → PlayGround Peers | `2`/`19` B (TX→Host) / `0` B (Host→Peers) | PlayGroundAISubProfileSyncAndStartBarrier (`sub_9848B0` → `sub_A580D0` → `0x00979E30` `sub_932D70`) | `H·P` |
+| **`6640`** | `0x19F0` | Host → All Peers | `0` B | TriggerPeerNetQualityReport (`sub_A47D40` → `sub_A37200` → `TCP C2S 8499`) | `G` |
+| **`6660`** | `0x1A04` | Peer → Host | `0` B | ForfeitRequest | `H` |
+| **`6661`** | `0x1A05` | Host → All Peers | `0` B | HostForfeitBroadcast | `G` |
+| **`6662`** | `0x1A06` | TX-Only | `0` B | DebugOrPracticeSignal (TX-Only) | *(TX only)* |
+| **`6702`** | `0x1A2E` | Peer → Host | `8` B | HostScoreStateVerifyReq | `H` |
+| **`6703`** | `0x1A2F` | Peer → Host | `2` B | GoalBlockOrGoalReqContest | `H` |
+| **`6704`** | `0x1A30` | Peer → Host | Var (`>=22` B) | PeerStatSnapshotReport | `H` |
+| **`6705`** | `0x1A31` | Peer → Host | `1` B | PreStartGuardNotice | `H` |
+| **`6706`** | `0x1A32` | RX-Only | `4` B | HostSyncTokenA (RX-Only) | `G·P·R` |
+| **`6707`** | `0x1A33` | RX-Only | Var (`>=108` B) | HostSyncTokenB (RX-Only) | `G·R` |
+| **`6708`** | `0x1A34` | Host → All Peers | `0` B (Req) / Var `>=118` B (Snapshot) | FullMatchStateSnapshot (LateJoin / Observer) | `G` |
+| **`20005`** | `0x4E25` | Peer → Host → All Peers | `4` B (Ping) / `8` B (Pong) | P2P_PingPongRttProbe | `H·G` |
+| **`20006`** | `0x4E26` | Host → All Peers | `12` B | ReliablePacketAck (CReliablePacketQueue) | `G` |
 
 ---
+
+### 3.1 Court Coordinate System & Physical Units (Cross-Reference for Every `float16`/`float32` Field)
+
+Every positional payload in §4 (`1000`, `1001`, `1003`, `1018`, `1021`, `1027`, `1101`, `1103`, `6621`, …) carries **metres in an X-forward / Y-up / Z-lateral court frame**, not centimetres and not a normalised `0..1` space. The authoritative constants are compiled into `FreeStyleU_DEVM.exe` **and** duplicated verbatim in the shipped Lua (`work_dreamAI/Script/system_const.lua`, `cp949`) — the two agree, so a server can validate positions against them:
+
+```lua
+-- system_const.lua (cp949) -- mirrored in the client's C++ constants
+Z_MiddleBorder = 3.     -- court split into 3 lateral lanes
+X_Rim          = 12     -- rim x-position (same basket both ends of a half, mirrored by sign)
+X_ForeBound    = 2.0    -- front court bound
+X_BackBound    = 11.0   -- back court bound
+Z_LeftBound    = -6.5
+Z_RightBound   =  6.5
+Y_ShootBall    = 1.7    -- ball height above floor while held in a shot
+DIST_3Point    = 7.2
+DIST_LayUp     = 2.425
+DIST_Block     = 2.0
+DIST_Mark      = 0.5    DIST_MaxMark = 0.6    DIST_Evade = 1.3
+DIST_FaceUp    = 1.0    DIST_BallToCatch = 1.0
+DIST_MoveMark  = 0.5    DIST_MinMove = 0.4    DIST_BreakThrough = 1.5
+DIST_MaxRebound= 2.5    DIST_BackDown = 1.0   DIST_DivingMin = 0.3
+DIST_DivingMax = 0.6    Y_DivingMax = 2.5     Y_DivingMin = 0.1
+DIST_Disturb   = 1.0    DIST_Steal  = 1.0     DIST_ChangeMark = 1.0
+DIST_MaxShoot_C= 3.0    DIST_MinShoot_F = 3.0 DIST_MaxShoot_F = 7.0
+DIST_MinShoot_G= 4.0    DIST_MaxShoot_G = 7.5
+DIST_ToRimMaxBoxOut = 7.0   DIST_ToRimMinBoxOut = 2.0   DIST_BoxOut = 1.0
+ANGLE_Evade = 30.  ANGLE_Total = 180.  PI = 3.141592
+```
+
+Implications for a server that has to sanity-check or fabricate positions:
+
+| Quantity | Legal range from the constants | Why it matters |
+| :--- | :--- | :--- |
+| `X` (along court) | `2.0 .. 12.0` inside the playing area, `0.0` baseline | `X_Rim = 12` puts the rim *at the far bound*, so a shot at `X > 12` is behind the backboard — an easy desync/cheat detector |
+| `Z` (lateral) | `-6.5 .. +6.5`, lanes split at `±3.0` | Out-of-lane motion (`\|Z\| > 6.5`) never occurs legitimately |
+| `Y` (height) | `0.0` floor, `1.7` held ball, `2.5` max dive reach | Any `Y` much above `3` is a physics desync, not a legal jump |
+| Shot classification | `< 2.425` layup, `< 7.2` two-pointer, `>= 7.2` three | Must be evaluated from the **shooter's** position at release, matching `P2P 1009` |
+| Ballistic gravity | `-9.8 m/s²` (`CSimulator`, Vol 8 §5.2) | `float16` represents `-9.8` as `0xD1CC` = `-9.796875`; always use the unquantised value server-side |
+
+`float16` (`[1s|4e|11m]`, Vol 1 §4) resolves `12.0`, `-6.5`, `±3.0`, `1.0`, `2.0`, `2.5` **exactly** and everything else to `~0.002` at court scale, so distances and ranges above survive the round-trip; only velocities and heights above `511.875` would wrap (§4.1 of Vol 1).
 
 ## 4. Exhaustive Byte-Level Wire Layouts for All 111 P2P / UDP Opcodes
 
@@ -284,10 +324,30 @@ On the receiving side, UDP/P2P packets are split between the authoritative Host 
 
 | Logic Layer Class (`.rdata` RTTI) | Vtable VA | RX Dispatcher VA | Handled P2P Opcodes | Role, Mode-Exclusive Opcodes, & Virtual Overrides |
 | :--- | :---: | :---: | :---: | :--- |
-| **`CLogicLayer_Host`** *(Authoritative Match / PlayGround / Practice Star-Hub)* | `0x010B0A20` *(+`0x04` `IFSP2PNetEventHandler` `0x010B0A18`)* | `0x00A4BE60` *(via `0x00A58E70` `a2 == 6`)* | **`72`** (`1000..1060` [`40`], `1101..1103` [`3`], `1200..1245` [`7`], `1300..1304` [`3`], `5014..5015` [`2`], `6612..6660` [`12`], `6702..6705` [`4`], `20005` [`1`]) | Updates `*(dword_11B607C + 164) = GetTickCount()`, extracts `16`-byte sender endpoint via `sub_C6F3B0`, validates Peer→Host requests (`1000..1060`, `1101..1103`, `1230`→`1231`, `1240`→`1241`, `1304`→`1305`, `5014..5015`, `6612..6660`, `6702..6705`), runs `CSimulator` (`simulator.pak` `shoot_0..32.bml` `10`-float `<curve>` ballistic rim-bounce polynomials: $p(t) = a\Delta t^2 + v\Delta t + p_0$ with $a_y = -4.9\text{ m/s}^2$), and rebroadcasts authoritative state to connected peers. |
-| **`CLogicLayer_Game`** *(Competitive 3v3 / 2v2 / 1v1 / Tournament)* | `0x010B00D4` | `0x00A25300` | **`82`** (`v32 -= 1001` [`43`] + `v32 -= 6501` [`29`] + `1300, 5011..5015, 6500, 20005, 20006`) | Dispatches `P2P 1300` (`0x0514`) via virtual slot **`vtable + 244` (`0x00A1CBE0`)**; handles competitive rules/violations (`6600..6619`, `6625..6631`, `6640`, `6661`, `6706..6708`) and observer/reliable ack (`20005`, `20006`). Does **not** handle `1305` or `6620..6633`. |
+| **`CLogicLayer_Host`** *(Authoritative Match / PlayGround / Practice Star-Hub)* | `0x010B0A20` *(+`0x04` `IFSP2PNetEventHandler` `0x010B0A18`)* | `0x00A4BE60` *(via `0x00A58E70` `a2 == 6`)* | **`72`** (`1000..1060` [`40`], `1101..1103` [`3`], `1200..1245` [`7`], `1300..1304` [`4`], `5014..5015` [`2`], `6612..6660` [`9`], `6702..6705` [`4`], `6620..6633` [`3`]) | Updates `*(dword_11B607C + 164) = GetTickCount()`, extracts `16`-byte sender endpoint via `sub_C6F3B0`, validates Peer→Host requests (`1000..1060`, `1101..1103`, `1230`→`1231`, `1240`→`1241`, `1304`→`1305`, `5014..5015`, `6612..6660`, `6702..6705`), runs `CSimulator` (`simulator.pak` `shoot_0..32.bml` `10`-float `<curve>` ballistic rim-bounce polynomials: $p(t) = a\Delta t^2 + v\Delta t + p_0$ with $a_y = -4.9\text{ m/s}^2$), and rebroadcasts authoritative state to connected peers. |
+| **`CLogicLayer_Game`** *(Competitive 3v3 / 2v2 / 1v1 / Tournament)* | `0x010B00D4` | `0x00A25300` | **`83`** (`v32 -= 1001` [`47`] + `v32 -= 6501` [`29`] + direct-switch `1305, 5011, 5013, 6500` [`4`] + `1300`, `20005`, `20006`) | Dispatches `P2P 1300` (`0x0514`) via virtual slot **`vtable + 244` (`0x00A1CBE0`)**; handles competitive rules/violations (`6600..6619`, `6625..6631`, `6640`, `6661`, `6706..6708`) and observer/reliable ack (`20005`, `20006`). Does **not** handle `1305` or `6620..6633`. |
 | **`CLogicLayer_GamePlayGround`** *(3D Street Plaza / Dynamic Drop-In Court)* | `0x010ACF9C` | `0x00979E30` | **`63`** | **Exclusively handles `5` PlayGround P2P opcodes (`6620`, `6621`, `6622`, `6632`, `6633`)** + shares **`1305`** (`0x00A391E0`) with `Practice`; **overrides `P2P 1101` (`0x0097EB90`, `"CLogicLayer_GamePlayGround::ProcessPacket_UserLogin"`)** and **`P2P 1103` (`0x0097F360`, `"CLogicLayer_GamePlayGround::ProcessPacket_UserRequest"`)**; suppresses `6601..6607` as explicit no-op `break` cases. |
 | **`CLogicLayer_GamePractice`** *(Team Practice / Free Practice Court)* | `0x010AD484` | `0x00989D30` | **`58`** | Shares **`1305` (`0x0519` → `0x00A391E0`)** with `PlayGround`; **overrides virtual slot `vtable + 244` (`0x00989B00`) for `P2P 1300` (`0x0514`)**, removing the `CInfoSys + 6744 == 1` and `sub_A01000(dword_11B5ED8) == 2` practice-suppression guards present in `CLogicLayer_Game::sub_A1CBE0` so defensive mark assignments function in multi-peer Team Practice. |
+
+#### 4.0.1 Executed Dispatcher Census (all four tables re-derived from the binary)
+
+`case` labels were counted mechanically, applying the same constant bias the decompiler folded into each `switch` arm on `v32` (`-= 1001` → `+1001`, `-= 6501` → `+6501`); omitting that bias is why an early reading under-counted `CLogicLayer_Game` by `44` opcodes.
+
+| Dispatcher | VA | `case` labels | Opcode set | Notes |
+| :--- | :--- | :---: | :--- | :--- |
+| `CLogicLayer_Game` | `0x00A25300` | `80` (`76` distinct after `0`/`100`/`101`/`102` fall-through pairs) | **`83`** | `47` (`1001`-based) + `29` (`6501`-based) + `4` (direct `1305/5011/5013/6500`) + `1300`, `20005`, `20006` |
+| `CLogicLayer_Host` | `0x00A4BE60` | `72` | **`72`** | flat `switch`; no bias, no fall-through |
+| `CLogicLayer_GamePlayGround` | `0x00979E30` | `63` | **`63`** | flat `switch` on `a2` |
+| `CLogicLayer_GamePractice` | `0x00989D30` | `58` | **`58`** | flat `switch` on `a2` |
+
+Cross-checks that hold exactly:
+
+- **Union of all four dispatchers = `107`** opcodes, and `CPacketComposer::possible_ctor_or_dtor_0(_, op)` is instantiated for **`107`** distinct opcodes — TX reachability and RX reachability agree with no gaps.
+- **`5` opcodes are never composed** (`1200`, `6616`, `6706`, `6707`, `20006`) — all are `RX-Only`, and `20006` is the apparent exception: it is *re-labelled* rather than composed (`sub_A57A80` sends the ack frame, then calls `sub_C6F480(pkt, 20006)` to rewrite the opcode before the second `sub_AEEF20` send).
+- **`4` opcodes are TX-only** (`1036`, `1037`, `6623`, `6662`) — no `case` in any dispatcher.
+- **`Game` and `Host` are disjoint at the top end:** `5011`/`5013` go only to `Game`, `5014`/`5015` only to `Host`, and `1301`/`1304`/`6627`/`6628` only to `Host` while `1305` never reaches `Host`. Every P2P opcode has at least one dispatcher except the `4` TX-only ones.
+
+The **RX Dispatcher** column in the §3 master index is generated from this census (`H` = `CLogicLayer_Host`, `G` = `CLogicLayer_Game`, `P` = `GamePlayGround`, `R` = `GamePractice`), so a server can tell from a single row which client role must accept a given opcode.
 
 - **Complete `72`-Case `CLogicLayer_Host` (`0x00A4BE60`) Handler Map:**
   - `1000`→`0x00A4E430`, `1001`→`0x00A4E620`, `1003`→`0x00A4ECB0`, `1004`→`0x00A4F3E0`, `1007`→`0x00A4F950`, `1008`→`0x00A50180`, `1009`→`0x00A50C40`, `1011`→`0x00A512D0`, `1012`→`0x00A52810`, `1013`→`0x00A56980`, `1015`→`0x00A57590`, `1016`→`0x00A55C20`, `1017`→`0x00A56210`, `1018`→`0x00A51AC0`, `1019`→`0x00A52CC0`, `1020`→`0x00A52FA0`, `1021`→`0x00A556D0`, `1022`→`0x00A53220`, `1023`→`0x00A534A0`, `1024`→`0x00A536E0`, `1025`→`0x00A53B60`, `1026`→`0x00A54090`, `1027`→`0x00A542D0`, `1028`→`0x00A4E9A0`, `1031`→`0x00A54CB0`, `1032`→`0x00A54FB0`, `1033`→`0x00A55090`, `1034`→`0x00A55450`, `1035`→`0x00A55250`, `1038`→`0x00A4CB90`, `1039`→`0x00A4C790`, `1040`→`0x00A53920`, `1041`→`0x00A57020`, `1042`→`0x00A54550`, `1043`→`0x00A53E50`, `1044`→`0x00A54A30`, `1045`→`0x00A547D0`, `1046`→`0x00A54900`, `1047`→`0x00A59970`, `1060`→`0x00A55330`
@@ -3962,9 +4022,12 @@ A client that fabricates `1019` locally is immediately desynced by the next host
 
 The `.rep` writer records the **consumed** opcode stream, not the transmitted one:
 
-- Frame record: `[uint32 p2pOpcode][uint32 payloadLen][uint32 deltaTickMs][payload]` (Volume 9 §5.4).
-- Recording is suppressed when `CInfoSys + 6744` (`bIsReplayPlayback`) is `1`, so **playback never re-records**.
-- `deltaTickMs` is measured against the *previous recorded frame*, not wall clock, so a stalled queue yields one large delta instead of a gap.
+- Frame record (`0x00A022C0`): `[uint16 p2pOpcode][uint32 len][uint32 deltaMs][len bytes]` where **`len = payloadLen + 5`** and the blob is a byte-identical `CPacketComposer` frame (checksum + opcode + len + payload). A replay player can feed each record straight into `CPacketDecomposer::sub_C6EF10` without re-framing; the stored `uint16` is redundant with `blob[1..2]`.
+- Recording is suppressed when `dword_11B69A8 == 0` (`m_ReplaySave`), when `sub_A01000(dword_11B5ED8) != 1` (recorder state), or when `CInfoSys + 6744` is `1` (`bIsReplayPlayback`) — so **playback never re-records**.
+- `deltaMs` is `GetTickCount() - recorder[+0x131]`, i.e. **milliseconds since session start**, not since the previous frame. Subtract consecutive values to recover frame spacing; a stalled queue keeps the absolute timeline rather than collapsing into one large delta.
+- Full byte-level layout, header containers and the `138` B roster record: **Volume 9 §12**.
+- **Header fields feed the replay UI directly:** `stageId` selects the `stage*.pak` court (Vol 9 §6.5-C), `durationMs` drives the scrub bar, and `modeFlags` decides whether the viewer shows team scores or practice HUD — a `.rep` with `stageId` outside `1..20` cannot be rendered.
+- **A `.rep` is a self-contained wire trace, not a game-state snapshot.** It replays by feeding frames back through the normal `P2P` decompress/dispatch path, so a replay viewer needs the *same* `CLogicLayer_*` implementation as the game (§4.0) and nothing from the server.
 - Because the tap is post-dispatch, a match host records **both** peer-originated `1009` and its own `1019`/`1023`; a `.rep` file is fully self-contained and replays without the original network.
 
 ---

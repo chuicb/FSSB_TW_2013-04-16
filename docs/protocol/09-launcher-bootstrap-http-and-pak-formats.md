@@ -712,6 +712,129 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 
 ---
 
+## 12. Replay (`.rep`) Recording & Playback Format — `CReplayDataHandle`
+
+`CReplayDataHandle` (`vftable 0x010AFEC0`, base `CDataHandle` `0x010AFE6C`) is the `.rep` codec. Two virtuals do all the I/O and both are pure *byte observers* — they compile to `for each field: vtable[+4](archive, &field, size)`, i.e. one `DArchive` call per scalar, with **no length prefix and no field tags** anywhere:
+
+| Function | VA | Serialises |
+| :--- | :--- | :--- |
+| `CDataHandle::sub_A010F0` | `0x00A010F0` | Session clock: `+524 = GetTickCount()`, `+528 = 0`, `+532 = 0` (playback frame cursor) |
+| `sub_A012D0` | `0x00A012D0` | **Header**: `u32 @+0` (`1.1f` as float bits), `u32 @+4`, `u32 @+32`, `u32 @+36`, then the two container walks `sub_A03670(@+20)` and `sub_A039F0(@+8)` |
+| `sub_A01360` | `0x00A01360` | **Roster record** (`138` B, see below) — present in the snapshot path only, `1` call site |
+| `sub_A022C0` | `0x00A022C0` | **Frame record**: `u16 opcode`, `u32 deltaMs`, `u32 len`, `payload[len]` |
+| `sub_A02060` / `sub_A01FF0` / `sub_A020D0` | `0x00A02060` … | Heap record `{ u32 a, u32 len, u32 b, void* data }` (`16` B, deep copy) used by both containers |
+
+### 12.1 Header (written once, `0x00A012D0`)
+
+```text
++0x00  float32  version        /* always 1.1f -- 0x3F8CCCCD */
++0x04  uint32   stageId
++0x20  uint32   durationMs      /* filled at close */
++0x24  uint32   modeFlags
++0x08  container A  (sub_A03670)   /* element stride 256 B */
++0x14  container B  (sub_A039F0)   /* element stride 16 B  */
+```
+
+Both containers are emitted as `u32 count` followed by `count` elements. The interesting part is the **branch on `archive[8]`**:
+
+- `archive[8] == 0` (the *writer* / `DFileWriter`): writes `count` (`a2[1]`), then loops `sub_A037F0(archive, *a2 + (j << 8))` — **one call per element, no element body**. The element pointer is a *live in-memory object* being hashed/registered, not serialised.
+- `archive[8] != 0` (the *reader*): reads `count`, then allocates one element per entry (`sub_A03D10(256, …)` / `sub_A03CE0(16, …)`) and fills it via `sub_A037F0` / `sub_A03B80`.
+
+So the header is **self-describing only at the container level**: a `.rep` reader can skip container A and B by `count × 256` and `count × 16`, but cannot interpret their contents without the live object graph. Practically, both containers are runtime scaffolding and can be treated as opaque blobs of known length.
+
+### 12.2 Roster Record (`0x00A01360`, `138` B)
+
+Written with `1` call per byte for the first `14` and `1` call per `u32` thereafter — exactly `14 + 31 × 4 = 138`:
+
+| Field | Size | Notes |
+| :--- | :--- | :--- |
+| `+0x000..0x00D` | `14` B | One byte per slot — position / presence flags |
+| `+0x010`, `+0x014` | `2 × 4` B | `u32` pair (clock / id) |
+| `+0x0BC` (`188`), `+0x0CC` (`204`), `+0x0B4` (`180`), `+0x01C` (`28`), `+0x0B8` (`184`) | `5 × 4` B | Out-of-order on the wire — the write order is *not* the struct order |
+| `+0x024..0x070` | `20 × 4` B | Per-slot `u32` array (`+36 + 4*j`, `j = 0..19`) |
+| `+0x020` (`32`), `+0x018` (`24`), `+0x074` (`116`), `+0x0C8` (`200`) | `4 × 4` B | Trailer scalars |
+
+`14 + 2 + 5 + 20 + 4 = 45` fields → `138` B. This matches the `N × 138` roster block already recorded in the `.rep` envelope (Vol 8 §5.4), and it confirms that `playerCount` is implicit in the header's container counts rather than stored explicitly.
+
+### 12.3 Frame Records (`0x00A022C0` → `sub_A02060`)
+
+```c
+/* 0x00A022C0 -- tap called post-dispatch by the P2P RX paths */
+Size = sub_C6F020(pkt);            /* = payloadLen + 5  (CPacketDecomposer::Remaining) */
+v8   = GetTickCount() - *(this + 131);   /* ms since session start, NOT since last frame */
+v6   = opcode;                     /* u16 */
+copy = new byte[Size]; memcpy(copy, buf, Size);
+idx  = sub_A03170(this + 136, 1);  /* grow vector by one 16-byte record  */
+sub_A02060(record_ptr, &v6);       /* store {opcode, len=Size, delta=v8, data=copy} */
+```
+
+Three consequences that differ from a naive reading:
+
+1. **`deltaTickMs` is cumulative-since-start, not inter-frame.** `GetTickCount() - coder[+0x131]` where `+131` is set once by `sub_A010F0`. A reader must subtract consecutive values to get frame spacing (or treat the value as an absolute timeline). Vol 8 §5.4 describes it as "measured against the previous recorded frame" — that is wrong and is corrected there.
+2. **The stored payload includes the 5-byte inner header.** `Size = sub_C6F020(pkt) = payloadLen + 5`, and the copy starts at `unknown_libname_827(pkt)` = `pkt + 4` (the composer buffer), so the recorded blob is `[checksum][opcode][len][payload]` — i.e. a byte-identical copy of a valid `CPacketComposer` frame. A `.rep` player can therefore feed each frame straight into `CPacketDecomposer::sub_C6EF10` without re-framing, and the `u16 opcode` stored alongside is redundant with `blob[1..2]`.
+3. **Frame order is dispatch order, and the tap is guarded three ways** (`0x00A022C0` call sites at `0x00661xxx`, `0x00668xxx`, `0x00A25xxx`):
+
+   ```c
+   if (dword_11B69A8 != 0                                  /* m_ReplaySave enabled  */
+    && sub_A01000(dword_11B5ED8) == 1                       /* recorder state == 1   */
+    && *(u8*)(CInfoSys + 6744) == 0)                        /* not already playing   */
+     sub_A022C0(recorder, opcode, pkt);
+   ```
+
+   The `CInfoSys + 6744` clause is the anti-recursion guard: **playback never re-records**.
+
+### 12.5 Reference Codec (executed)
+
+The frame layer was round-tripped against the `CPacketComposer` rules of Vol 1 §3.2 — the point of the test is that a `.rep` frame is a **verbatim** composer frame, so a replay reader can reuse the P2P decomposer unchanged:
+
+```python
+import struct
+
+def compose(op, payload):                       # Vol 1 sec 3.2
+    body = struct.pack("<HH", op, len(payload)) + payload
+    return bytes([sum(body) & 0xFF]) + body     # checksum covers op+len+payload
+
+def decompose(f):                               # sub_C6EF10
+    if not (5 <= len(f) <= 0x4000):
+        return None
+    op, ln = struct.unpack_from("<HH", f, 1)
+    if len(f) < 5 + ln or (sum(f[1:5 + ln]) & 0xFF) != f[0]:
+        return None
+    return op, f[5:5 + ln]
+
+def write_record(op, payload, ms_since_start):  # sub_A022C0
+    blob = compose(op, payload)                 # stored WITH the 5-byte header
+    return struct.pack("<HII", op, len(blob), ms_since_start) + blob
+
+def read_record(buf, off=0):                    # -> (op, payload, ms, next_off)
+    op, ln, ms = struct.unpack_from("<HII", buf, off)
+    blob = buf[off + 10: off + 10 + ln]
+    got = decompose(blob)
+    assert got is not None and got[0] == op, "corrupt .rep frame"
+    return got[0], got[1], ms, off + 10 + ln
+```
+
+Executed cases (all pass): `1001` with a `9` B payload → `14` B blob, `6633` with `0` B → `5` B blob, `6621` with `48` B → `53` B blob; each round-trips through `decompose()` to the original `(opcode, payload)`.
+
+### 12.4 File Naming & Writer Opening (`0x00A02120`)
+
+```c
+mkdir("replay");
+sub_B35C70(Destination);                       /* client root */
+strcat(Destination, "\\replay\\");
+sprintf(Buffer, "FsbReplay_%04d_%02d_%02d_%02d_%02d_%04d",
+        (u16)a2, HIWORD(a2), HIWORD(a3), (u16)a4, HIWORD(a4), HIWORD(a5));
+strcat(Destination, Buffer); strcat(Destination, ".rep");
+v9 = sub_B37120(Destination);                  /* DFileWriter ctor */
+v9[10] = 0;
+sub_A012D0(this + 134, v9);                    /* header */
+*(float*)(this + 536) = 1.1f;  *(this + 135) = 0.0f;
+*(this + 142) = 0.0f;          *(this + 143) = 0.0f;
+```
+
+The six `%d` fields are calendar/clock components packed into `int` halves (`(u16)x`, `HIWORD(x)`), producing e.g. `replay\FsbReplay_2013_04_16_21_35_0412.rep`. Replay files always land in a `replay\` directory beside the client, and the `1.1f` version stamp is written twice — once through the header serialiser, once by a direct `*(float*)` store — so a reader may validate either copy.
+
+
 ## 11. Master Hardcoded Constants, Cryptographic Seeds, URLs, & Developer Backdoors Reference
 
 Every hardcoded cryptographic constant, protocol magic, network endpoint, anti-cheat credential, registry path, and developer/QA backdoor compiled into `FreeStyleU_DEVM.exe` and its companion PE binaries (`TW 2013-04-16`) is consolidated below for rapid emulator and auditing lookup:

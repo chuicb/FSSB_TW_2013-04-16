@@ -1487,7 +1487,7 @@ Throughout `FreeStyleU_DEVM.exe`, network senders and S2C handlers access the si
 | `<mymarkenable>` | `30` | always | `bool` = `true` |
 | `<cameraautorotation>` | `31` | always | `bool` = `true` |
 | `<notspecialvoice>` | `32` | always | `bool` = `true` (suppress special voices) |
-| `<replay>` | `33` | always | `bool` = `false` (auto-record `.rep`, Vol 9 §5.4) |
+| `<replay>` | `33` | always | `bool` = `false` (auto-record `.rep`, Vol 9 §12) |
 | `<whisperpaper>` | `34` | always | `bool` = `false` |
 | `<option>` | `36` | always | `int` = `0` (graphics preset) |
 | `<shader>` | `102` | always | `bool` = `true` |
