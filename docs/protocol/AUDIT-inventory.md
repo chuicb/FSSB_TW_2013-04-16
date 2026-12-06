@@ -1,6 +1,6 @@
 # Cross-Checked Inventory: Defects, Doubts, and Hardcoded Constants
 
-**Target:** `FreeStyleU_DEVM.exe` (`TW 2013-04-16`) + `10` companion PE modules (`1,070` opcodes, `38` rules)
+**Target:** `FreeStyleU_DEVM.exe` (`TW 2013-04-16`) + `10` companion PE modules (`1,074` opcodes, `38` rules)
 **Method:** three independent sweeps — documentation markers, binary string provenance, and address/constant type-checking — then hand-verification of every disagreement.
 **Scope note:** this file records *what is known, what is doubtful, and what is hardcoded*. It is not a correctness claim. Each entry states the evidence and its strength.
 
@@ -495,7 +495,7 @@ sub_C6F680(v16, a8);  sub_C6F680(v16, a9);             /* +2 B, unconditional */
 | :---: | ---: | ---: | :--- |
 | `6619` | `4` | `0` | header-only; the composition is `ctor_0` → `ctor_2` with no writes. The tool's `4` is an artefact of its slice. |
 | `6708` | `4` | `0` | same — header-only. |
-| `6621` | `8` | `48` | `sub_C6F780` inside a `for` loop → `4 + 8·N`; `48` is the `N = 5` instance. |
+| `6621` | `8` | `48` | `for (i = 0; i < 6; ++i)` with **two** `sub_C6F780` calls (`4` B each) per iteration → `6 × (4 + 4) = 48`. The tool reports one iteration (`8`). **Corrected Pass 60: an earlier revision of this row said "`4 + 8·N`, `48` is the `N = 5` instance", which evaluates to `44` — the formula contradicted its own conclusion.** The loop bound is `6` and there is no leading `4`-byte field. |
 | `6704` | `7` | `3` | contains `sub_C6F530(v9, …, 0xF)`, a variable-length block writer absent from the width table. |
 
 None of these is a documentation error.
@@ -1409,3 +1409,52 @@ The correct part sum, now asserted in the tool:
 **Does not:** confirm any real shipping `.rep`. A self-consistency proof cannot catch both sides being misread in a mutually cancelling way. The doubt therefore reduces to *"no file has been observed"* — **not** *"the format contains something unstated or contradictory."* Those are different doubts, and only the first survives.
 
 Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** — now observation-only, with the format proved internally consistent.
+
+---
+
+## 30. Pass 60 — the grand total did not equal its own parts, and a Pass 50 overclaim
+
+### 30.1 `1,070` was five short of its own enumeration
+
+The front page of `PROTOCOL_SPECIFICATION.md` stated a grand total and, in the same sentence, enumerated the per-plane figures it consists of. Nobody had added the sentence up. Measured independently, one part at a time:
+
+| Plane | Opcodes | Measured from |
+| :--- | ---: | :--- |
+| Primary TCP `C2S` | `413` | stated in the summary; Vol 03–04 headings corroborate |
+| Primary TCP `S2C` | **`526`** distinct | Vol 05 `139` + Vol 06 `153` + Vol 07 `235` = `527` **headings**, minus `6030` (§30.2) |
+| local disconnect event | `1` | Vol 05 internal event `5` |
+| Observer TCP `900x` | `9` | `9000, 9001, 9002, 9004–9009` — distinct `9xxx` rows in Vol 08 |
+| `errorreport.dll` TCP | `6` | `10001, 10004, 24000–24003` (`19001` is the default **port**, not an opcode) |
+| P2P/UDP | `111` | `### P2P` headings in Vol 08 — **these exclude the `9xxx` observer rows**, verified by intersection |
+| `CTricodClient` IGA STATUS | `4` | `{2, 4, 5, 6}` |
+| `FSGameStartProcessMgr` probes | `4` | `{0x30, 0x31, 0x61, 0x35}` |
+| **total** | **`1,074`** | |
+
+The headline said `1,070`. It was **`4` short of its own parts** once the S2C double heading is resolved. Corrected to `1,074` in both the spec front page and this file's header.
+
+Two traps had to be cleared to get there:
+
+- **`19001` is a port.** Counting it as an `errorreport` opcode inflates that plane to `7`. The six real opcodes are `10001, 10004, 24000, 24001, 24002, 24003`.
+- **`9xxx` must not be counted twice.** Vol 08 holds `118` distinct four-digit opcode rows: `111` P2P headings **plus** `9` observer rows, which are *not* among the P2P headings (verified by set intersection — the observed overlap is empty). Adding "`111` P2P" to "`4` Observer C2S + `5` Observer S2C" without checking would double-count `9`, and not counting observer at all would under-count by `9`.
+
+`docs/protocol/tools/totals-reconcile.py` now asserts the invariant: **the stated headline must equal the sum of the measured parts**, and the audit header must equal the headline. Exit `0`.
+
+### 30.2 Pass 50 added a second `S2C 6030` section under a false premise
+
+Pass 50's commit message and the new Vol 06 section both claimed **`6030` was "entirely absent from the specification until now."** That was wrong. **Volume 05 already documented `6030` in full**, at its own `### S2C 6030 (0x178E)` heading, with the same handler `sub_64CA30` and the same layout:
+
+| Field | Vol 05 | Vol 06 |
+| :--- | :--- | :--- |
+| `+0x00` | `char[16] / uint8[16]` via `memcpy(&v22, a2, 16)` | `__int128` via `v22 = *a2;` |
+| `+0x10` | `int16/uint16` via `*((_WORD *)a2 + 8)` | `uint16` |
+| `+0x12` | `int32`, `memberCount` | `int32` |
+
+**They agree.** The Pass 50 census searched Volumes `06`–`08` only, found no `6030`, and concluded total absence without checking Volume `05` — the volume whose declared range (`11`–`6299`) actually contains the opcode. The result was a duplicate section, and `527` became `526` distinct opcodes with `527` headings.
+
+Both sections are retained — Vol 06's is more detailed — with **Vol 05 marked authoritative** and Vol 06's provenance banner corrected to say so. The layout, stride `113`, and handler are unaffected; only the "was missing" claim was false.
+
+### 30.3 What this says about the earlier tallies
+
+Three separate totals were asserted across passes (`1,069`, then `1,070`, now `1,074`). Each change came from a real correction — `6030` added (twice, wrongly), then the double heading removed, then the arithmetic reconciled. **The lesson is that a grand total is a derived quantity and must be recomputed from its parts every time a part changes**, which is exactly what `totals-reconcile.py` now enforces mechanically rather than by memory.
+
+Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).

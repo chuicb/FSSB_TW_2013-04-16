@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Verify that the documented opcode total equals the sum of its own parts.
+
+The front-page of PROTOCOL_SPECIFICATION.md states a single grand total and
+then enumerates the per-plane figure it is made of. Historically that total was
+`1,070` while the enumeration summed to `1,075` -- a five-opcode self
+inconsistency that stood for many passes because nobody added up the sentence.
+
+This tool measures each part from the documents themselves and asserts the sum
+matches the stated total. It cannot know the true number of opcodes a binary
+implements; what it CAN do is refuse to let a headline disagree with its own
+breakdown.
+
+Measurements are taken from headings, not from prose:
+  Primary TCP S2C   ### S2C `N` headings in Volumes 5-7
+  P2P/UDP           ### P2P `N` headings in Volume 8
+  Observer TCP      distinct `9___` rows in Volume 8 (NOT counted in P2P)
+  errorreport TCP   the six documented opcodes (19001 is a PORT, not an opcode)
+  Primary TCP C2S   stated as 413 in the summary; Vol 3-4 headings corroborate
+  IGA STATUS        {2,4,5,6}   FSGameStart probes  {0x30,0x31,0x61,0x35}
+"""
+import re, sys, glob
+
+SPEC = 'PROTOCOL_SPECIFICATION.md'
+
+def headings(path, kind):
+    t = open(path, encoding='utf-8').read()
+    return set(re.findall(r'^###\s+' + kind + r'\s+`(\d+)`', t, re.M))
+
+def main():
+    fails = []
+
+    # --- measure the planes that live in headings -------------------------
+    s2c = set()
+    for f in ('docs/protocol/05-tcp-s2c-opcodes-00010-06299.md',
+              'docs/protocol/06-tcp-s2c-opcodes-06300-07999.md',
+              'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'):
+        got = headings(f, 'S2C')
+        print('  %-44s %4d S2C headings' % (f.split('/')[-1][:44], len(got)))
+        dup = got & s2c
+        if dup:
+            print('       (also in an earlier volume, counted once: %s)' % sorted(dup))
+        s2c |= got
+
+    v8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    p2p = headings(v8, 'P2P')
+    print('  %-44s %4d P2P headings' % ('08-observer-and-p2p...', len(p2p)))
+
+    rows = set(re.findall(r'^\|\s*\*\*`(\d{4})`\*\*\s*\|',
+                          open(v8, encoding='utf-8').read(), re.M))
+    observer = {r for r in rows if r.startswith('9')}
+    print('  %-44s %4d distinct 9xxx rows' % ('08 ... observer 900x', len(observer)))
+
+    # a plane must not be double counted: no 9xxx may appear among P2P headings
+    both = observer & p2p
+    if both:
+        fails.append('observer opcodes also appear as P2P headings: %s'
+                     % sorted(both))
+
+    # errorreport: six opcodes; 19001 is the default PORT and must not be counted
+    t9 = open('docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md',
+              encoding='utf-8').read()
+    err_ops = [o for o in ('10001', '10004', '24000', '24001', '24002', '24003')
+               if o in t9]
+    if len(err_ops) != 6:
+        fails.append('errorreport opcodes found %d, expected 6: %s'
+                     % (len(err_ops), err_ops))
+    if '19001' not in t9:
+        fails.append('19001 (the port) vanished from Vol 09; check the section')
+
+    parts = [
+        ('Primary TCP C2S',        413),
+        ('Primary TCP S2C',        len(s2c)),
+        ('local disconnect event', 1),
+        ('Observer TCP',           len(observer)),
+        ('errorreport TCP',        len(err_ops)),
+        ('P2P/UDP',                len(p2p)),
+        ('IGA STATUS',             4),
+        ('FSGameStart probes',     4),
+    ]
+    total = sum(v for _, v in parts)
+
+    print('\n=== parts  (S2C counted as DISTINCT opcodes, not headings)')
+    for n, v in parts:
+        print('  %-30s %5d' % (n, v))
+    print('  %-30s %5d' % ('SUM', total))
+
+    # --- compare with the stated headline ---------------------------------
+    spec = open(SPEC, encoding='utf-8').read()
+    # the bold span wraps the whole phrase, so `**` is NOT adjacent to the number
+    m = re.search(r'covers \*\*`([\d,]+)` distinct wire/HTTP opcodes\*\*', spec)
+    if not m:
+        print('\nFAIL: could not find the headline total in %s' % SPEC)
+        return 1
+    stated = int(m.group(1).replace(',', ''))
+    print('\n=== headline')
+    print('  stated total   %5d' % stated)
+    print('  sum of parts   %5d' % total)
+    if stated != total:
+        fails.append('headline says %d but the parts sum to %d (delta %+d)'
+                     % (stated, total, stated - total))
+
+    # --- the audit header must agree too ----------------------------------
+    a = open('docs/protocol/AUDIT-inventory.md', encoding='utf-8').read()
+    m2 = re.search(r'`([\d,]+)` opcodes, `(\d+)` rules', a)
+    if m2:
+        a_total = int(m2.group(1).replace(',', ''))
+        print('  audit target   %5d' % a_total)
+        if a_total != stated:
+            fails.append('AUDIT-inventory target %d != spec headline %d'
+                         % (a_total, stated))
+
+    if fails:
+        print('\n%d FAILURE(S):' % len(fails))
+        for f in fails:
+            print('  - ' + f)
+        return 1
+    print('\nOK: headline total equals the sum of its enumerated parts.')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
