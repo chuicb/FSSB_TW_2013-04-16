@@ -267,6 +267,54 @@ Each was annotated in place with a **⚠ Non-literal dispatch** note, so a futur
 
 ### 11.5 The rule, stated for future passes
 
-> Before writing "X does not exist in the binary", enumerate the spellings the decompiler could emit for X and verify the search covers each. For opcodes that means: hex literal, decimal literal, decimal function argument, `u`-suffixed case label, and — the one that defeats all of them — dispatch by table index or arithmetic case position.
+> Before writing "X does not exist in the binary", enumerate the spellings the decompiler could emit for X and verify the search covers each. For opcodes that means **six** forms: hex literal, decimal literal, decimal function argument, `u`-suffixed case label, dispatch by table index or vtable slot, and **arithmetic case offset** (`v14 -= BASE; switch (v14)` — where the `case` labels are `0`, `1`, `2`, … and the opcode number appears *only* in the assignment above the `switch`). See §12.6 for the `17` instances of the last form and why it defeats reading as well as searching.
 
 Two consecutive passes have now produced confident negative findings that were artefacts of the search rather than facts about the binary (RVA/VA conflation in Pass 37, hex-only spelling here). **Neither time was the specification wrong.** The failure mode is in the checking, not the checked.
+
+---
+
+## 12. Pass 39 — four checking errors in a row, and none of them was a specification defect
+
+This pass set out to test the Pass-38 headline (`421` opcodes exist only in decimal form) by asking whether those decimal matches could be coincidental. The answer is no — but getting there required correcting **four** separate flaws in my own tooling, and the final verdict is that **the specification was right every time**. Recording the sequence matters more than recording the conclusion: each flaw produced a confident, plausible, wrong number.
+
+### 12.1 Error 1 — a context window that could never match
+
+The first refinement tried to classify each decimal hit by the code preceding it, but built the window as `src[start-60 : end+40]` and then anchored the patterns with `$`. The digit is necessarily in the *middle* of such a window, so nothing matched and **`411` of `424` opcodes were reported as "false positives"**. A bug that fails closed on every input is easy to spot in hindsight and nearly invisible when the output looks like a substantive finding.
+
+### 12.2 Error 2 — a broken function index
+
+`/tmp/fnpos2.json` was found corrupt in Pass 37 and rebuilt as `fnpos3.json`. The rebuilt index was used without re-validating its bounds in this pass; it is correct, but the check was repeated deliberately and is worth stating: all `59,141` entries bind within the `1,898,268`-line file and match the `//----- (VA)` markers one-for-one.
+
+### 12.3 Error 3 — an "undocumented opcode" test that could not see documented opcodes
+
+Having found `17` arithmetic-dispatch bases (`v14 -= N; switch (v14)`), the obvious next question is how many of the resulting opcodes are documented. My first answer was **`133` undocumented**. That was wrong: the documentation test looked for `### C2S`/`### S2C` headings, but P2P opcodes are documented as `P2P 1001`, `P2P 1018` etc. Every one of the `66` network-dispatcher cases in the `00A25300` band turned out to be documented — `1001`, `1007`, `1008`, `1009`, `1011`–`1022`, `1025`, `1026`, `6600`–`6661` all appear in Vol 08 and elsewhere.
+
+### 12.4 Error 4 — a scope error, wrongly assigning UI switch tables to the wire protocol
+
+Of the `17` arithmetic bases, only **`5` sit inside real network dispatchers** (`00A25300`, `00A28430`). The other `12` live in UI and virtual-method functions (`00944320`, `00946A10`, `00998DE0`, `0072CB10`, `005A4310`, …) and their `case` arms are **UI message ids, not wire opcodes**. Counting them inflates any "undocumented" figure by `69` cases. This is the same class of mistake as the `5.7.6.502` dotted quad: a numeric match that has nothing to do with the protocol.
+
+### 12.5 What actually holds
+
+| Claim | Status |
+| :--- | :--- |
+| `421` documented opcodes appear only in decimal form | **holds** (`424` after correcting the counter; `412` of them in an opcode-taking context) |
+| Any of them is a coincidental numeric match | **no** — the `9` non-opcode-context hits were each read and all `9` are genuine opcodes (`6059`, `6060`, `7019`, `7043`, `7052`, `7063`, `7071`, `8204`, `8264`) |
+| `17` arithmetic dispatch bases exist | **holds** |
+| `5` of them are network dispatchers | **holds** (`00A25300`, `00A28430`) |
+| `133` wire opcodes are undocumented | **FALSE** — no wire opcode found documented-missing; the P2P band is fully covered in Vol 08 |
+
+### 12.6 The refinement this pass does contribute
+
+The `17` arithmetic bases are a **sixth spelling** worth adding to §11.5, and it is the one that defeats reading entirely:
+
+> A `switch` on `v14` after `v14 -= BASE;` encodes opcode `BASE + case_value`. The `case` labels contain `0`, `1`, `2`, … and **never contain the opcode**. No literal search, no decimal search, and no amount of reading the `case` bodies will yield the opcode number — only the assignment above the `switch` does.
+
+Within the network dispatchers this affects `00A25300` (bases `1001` and `6501`) and `00A28430` (bases `6017`, `6199`, `7019`, `8204`). The Vol 05–07 volumes already document the resulting opcodes correctly; what they did not previously state is *how* those opcodes are reached, which is the same class of gap repaired for `6086`/`8206`/`8433` in Pass 38.
+
+### 12.7 Standing tally
+
+No specification claim was found wrong in this pass. The count remains **`7` fixed defects**, **`2` live doubts**, **`0` new defects**. The four errors above were all in the checking apparatus.
+
+That is now three consecutive passes in which confident negative findings were artefacts — RVA/VA conflation (Pass 37), hex-only spelling (Pass 38), window-and-anchor plus documentation-format and scope errors (Pass 39). The pattern is consistent enough to be stated as a rule:
+
+> **A negative finding from a search is a statement about the search, not about the binary. Before reporting "absent", re-derive it a second way and confirm the two methods agree.**

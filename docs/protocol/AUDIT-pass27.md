@@ -565,3 +565,38 @@ A third, non-documentation fix: Vol 09 had **§12 physically before §11** (`734
 - Re-derived `float16` rows verified bit-exact against both converter functions; every pre-existing correct row (`12.0`, `-6.5`, `7.2`, `2.425`, `1.7`, `-9.8`, `511.875`) reproduced exactly, which is what licenses the correction of the one row that did not.
 
 Note on the function index used throughout: **`/tmp/fnpos2.json` was found to be corrupt** (`57,388` of `59,141` entries pointed past the end of the `1,898,268`-line file, and the line-count check had been silently skipped). It was rebuilt as **`/tmp/fnpos3.json`**, whose entries all bound within the file and whose spans match the `//----- (VA)` markers one-for-one.
+
+---
+
+## 14. Pass 39 — four checking errors, zero specification errors
+
+Pass 38 concluded that `421` documented opcodes appear only in decimal form, and closed on the rule "a negative finding is only as trustworthy as the spellings searched". Pass 39 asked the obvious follow-up: **are those decimal matches real, or coincidental?** They are real. But the pass produced four wrong intermediate answers before reaching that conclusion, and none of the four was a defect in the specification.
+
+| # | Error | Effect | Fix |
+| :---: | :--- | :--- | :--- |
+| 1 | Context window built as `src[start-60:end+40]`, then anchored with `$` | digit sits mid-window, nothing matches; **`411` of `424` opcodes falsely reported as false positives** | single-pass integer index; test only the text immediately before the token |
+| 2 | Reused the rebuilt function index without re-checking bounds | none (index is correct) | bounds re-validated: `59,141` entries, all within `1,898,268` lines |
+| 3 | "Undocumented opcode" test matched `### C2S`/`### S2C` headings only | **`133` opcodes falsely reported undocumented**; P2P opcodes are written `P2P 1001`, not `### S2C 1001` | searched full text; all `66` `00A25300`-band opcodes are documented in Vol 08 |
+| 4 | Treated every arithmetic `switch` as a wire dispatcher | inflated the figure by `69` UI-message cases | restricted to the real network dispatchers `00A25300` / `00A28430` |
+
+The `9` decimal hits that fell outside an obvious opcode-taking context were each read by hand: `6059`, `6060`, `7019`, `7043`, `7052`, `7063`, `7071`, `8204`, `8264`. All nine are genuine opcodes. `7063` is instructive — it has `14` occurrences as an array offset (`v178[i + 7063]`) *and* one genuine use as a dispatcher argument (`case 44: sub_A2D2A0(v22, 7063, …)`); counting occurrences rather than reading contexts would have written it off.
+
+### 14.1 What the pass does contribute
+
+A **sixth spelling** for the census, and the only one that defeats reading as well as searching:
+
+```c
+v14 -= 101;                     /* BASE */
+switch ( v14 ) {                /* opcode = 101 + case label */
+  case 0:                       /* 101 */
+  case 14:                      /* 115 -- the label never contains 115 */
+}
+```
+
+`17` such bases exist in the binary. Only **`5`** sit inside real network dispatchers (`00A25300` with bases `1001` and `6501`; `00A28430` with bases `6017`, `6199`, `7019`, `8204`); the other `12` are UI/virtual-method tables whose arms are UI message ids, not wire opcodes. The tool `docs/protocol/tools/opcode-spelling-census.py` now reports all `17`.
+
+### 14.2 Tally after three passes of this kind
+
+Across Passes 37, 38 and 39 there have been **seven** distinct checking errors — RVA/VA conflation, hex-only spelling, the broken function index, the unusable context window, the heading-only documentation test, the UI/network scope conflation, and the occurrence-counting shortcut. **Not one of them was matched by a false claim in the specification.**
+
+That asymmetry is itself the finding. The spec has now been probed from seven different directions by seven different mechanical tests, and every disagreement traced back to the test. The remaining honest statement of confidence is the one already written in `AUDIT-inventory.md` §8: high where a claim was re-derived two ways, medium where only one method was used, low for the two items needing an artifact that does not exist in the tree.

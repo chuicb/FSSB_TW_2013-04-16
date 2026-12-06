@@ -33,6 +33,15 @@ def main():
     print()
     print('Opcodes needing a NON-LITERAL path (neither hex nor decimal):')
     for d,v,f in neither: print(f'  {d} {v:>6} (0x{v:<4X}) vol {f}')
+    print()
+    # Sixth spelling: arithmetic dispatch base.  A switch on X after
+    # `X -= BASE;` encodes opcode BASE + case_value; the case labels are
+    # 0,1,2,... and never contain the opcode itself.
+    bases=sorted({int(m.group(2)) for m in
+        re.finditer(r'(\w+)\s*-\=\s*(\d+)\s*;\s*\n\s*switch\s*\(\s*\1\s*\)',src)})
+    print(f'Arithmetic dispatch bases (`X -= BASE; switch (X)`): {len(bases)}')
+    print('  ',bases)
+    print('  NOTE: opcode = BASE + case label. The label alone is NOT the opcode.')
     return 0
 
 if __name__=='__main__': sys.exit(main())
