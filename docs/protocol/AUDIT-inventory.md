@@ -125,7 +125,7 @@ then `lea -0x534(%ebp),%ecx; push %ecx; push $0x104` — the string is handed to
 
 | # | Item | Why doubtful | What would settle it |
 | :---: | :--- | :--- | :--- |
-| 1 | **`.rep` on-disk layout** (Vol 09 §12) | No `.rep` sample exists anywhere in the tree (`replay/` holds an empty `FS.txt`). The entire layout is read from the **writer**, never observed in a file. Specifically unverified: whether `countA` is non-zero in practice, i.e. whether `S2C 6025` reliably precedes court entry on every recording path. | one real `.rep` file, or a run capturing `sub_A03670` output |
+| 1 | **`.rep` on-disk layout** (Vol 09 §12) | **NARROWED (Pass 58) — the `countA` question is answered from code; only the byte layout of an *observed* file remains unconfirmed.** See §28. The layout is still read from the writer, never from a sample (none exists), but the previously-open question — *is `countA` ever non-zero in practice?* — is now resolved: it is **conditional, not universal**. | one real `.rep` file to confirm the writer agrees with itself end-to-end. `countA` behaviour no longer needs settling. |
 | 2 | ~~Observer opcodes `9000`-`9008` and the VA column~~ **FULLY RESOLVED (Pass 45)** | *The Pass-27 "absent from the binary" finding was a regex artefact, and the residual VA doubt is now closed too.* Re-sweeping in **decimal** form - `sub_C6E8E0` takes the opcode as an `__int16` argument and `u_short` labels print as `case 0x232Du:` with a `u` suffix - locates **`9` of `10`** opcodes; only `9003` is genuinely absent. Direction is settled by the send primitive: `9000/9002/9004/9009` are **C2S**, `9001/9005/9006/9007/9008` are **S2C**. Pass 45 verified all nine cited VAs are genuine function entries whose bodies contain the claimed opcode literal - **9/9**. | - (no longer doubtful) |
 | 3 | ~~`float16` overflow behaviour~~ **RESOLVED (Pass 37)** | *Corrected, not merely confirmed.* Overflow is a **sign flip, not a wrap to zero**: `512.0 → 0x8000 → -0.0078125`. The encoder shifts `e16 = e8 - 7` left by `11` with **no `& 0x0F`**, so `e16 >= 16` sets bit 15 (the sign bit), and the decoder reads the exponent only from bits `11..14` (`(a1 & 0x7FFF) >> 11`, where `sub_A432C0()` returns a hardcoded `1024` making the `0x7FF` source mask compile-time constant). Vol 01 §4.1 previously showed `512.0 → 0x0000 → 0.0` and described a mask-and-wrap that does not exist in the code; `8191.0 → 0x9FFF → -0.124969` was right by the wrong mechanism. | resolved by re-deriving from `sub_9A7F70` / `sub_A424B0` |
 | 4 | ~~`9100–9399` handler mapping~~ **RESOLVED (Pass 37)** | *Withdrawn.* Audited: `65` opcodes, `208` `READ` rows, **`0` sections with an unresolvable handler VA**. Only `2` of `65` forward through `vtable+160`, and `9142` is the one genuine multi-schema dispatcher (`194` unique `case` labels) whose `5` offsets all match. Mapping here is as strong as anywhere else in Vol 07. | — (no longer doubtful) |
@@ -1301,3 +1301,60 @@ So the relaunch target is **`<ExeDir>\Update\autoup.exe /ASRY`** — the standal
 The Pass 55 rule was *"a literal in the listing is compiled somewhere; absence from `.rdata` is not absence from the executable."* Add the converse, learned here: **absence from the executable is not absence from the distribution.** Check the `.pak` archives and data files before declaring a value fabricated or external; `text_data.pak` alone carries the client's URL table.
 
 Tally unchanged: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep`). No open micro-questions remain.
+
+---
+
+## 28. Pass 58 — `countA` in the `.rep` header: answered from the code, not from a sample
+
+`docs/protocol/AUDIT-inventory.md` §4 carried one live doubt: the `.rep` layout is derived from the writer because **no sample file exists**, and the open sub-question was *"whether `countA` is non-zero in practice, i.e. whether `S2C 6025` reliably precedes court entry on every recording path."* That sub-question is decidable from the binary, and this pass decides it. **No sample was needed and none was searched for.**
+
+### 28.1 Where container A actually gets filled
+
+The chain, all verified:
+
+| Step | Function | Role |
+| :---: | :--- | :--- |
+| 1 | `sub_AAB260` (`0x00AAB260`) | recording **decision** function — sets the handle state, then fills |
+| 2 | `sub_A00C90(dword_11B5ED8, 0\|1)` | writes replay status: `0` = off, `1` = recording |
+| 3 | `sub_A01000(dword_11B5ED8)` | reads it back; `== 1` gate |
+| 4 | `sub_A023C0` (`0x00A023C0`) | **appends exactly one container-A element** (`sub_A03320` allocates the slot, `sub_A025B0` fills `138` B) |
+| 5 | `sub_5A8B70` / `sub_5A8BC0` | iteration over the element list |
+
+### 28.2 The gate — three conditions, and one loop
+
+```c
+if ( *(state + 4830) == 0            /* A */
+  || *(state + 4760) != 0            /* B: dwSelectedCourtID / dwActiveRoomState, Vol 02 §1 */
+  || *(state + 6744) != 0 )          /* C: spectator-view flag, Vol 02 §1.1 / §26.3 */
+    sub_A00C90(dword_11B5ED8, 0);    /* recording OFF */
+else
+    sub_A00C90(dword_11B5ED8, 1);    /* recording ON  */
+
+if ( sub_A01000(dword_11B5ED8) == 1 && *(state + 6744) == 0 )
+    for ( i = sub_5A8B70(v18, &v20); i != 0; i = sub_5A8BC0(v18, &v20) )
+        sub_A023C0(sub_A01020(dword_11B5ED8), i);   /* one container-A element per iteration */
+```
+
+Note the **redundancy**: `+6744` is tested inside the gate that sets the status *and* again in the loop condition, so even a status of `1` will skip the fill when the spectator flag is set. The two tests cannot disagree.
+
+### 28.3 The answer
+
+**`countA` is conditional, not universal.**
+
+- `countA > 0` **iff** recording is ON **and** the element list yields at least one entry.
+- `countA == 0` when **any** of: `*(state+4830) == 0`; `*(state+4760) != 0` (a court/room is already selected); `*(state+6744) != 0` (spectator view); or the list is empty.
+- `sub_5A8B70` returns `0` immediately when `*(this + 4496) == 0`, so an **empty list short-circuits before the loop body** and leaves `countA` at `0` rather than writing a partial record.
+
+So the honest statement for the format section is: **container A is `4 + countA × 138` and `countA` is frequently `0`.** A reader must handle `countA == 0` as a normal case, not an edge case — that is the practical consequence, and it was previously unstated. The header is then `16` B + `4` B (countA zero) + container B.
+
+### 28.4 What is still genuinely unverified
+
+The **byte layout of a real file**. Everything above is the writer's behaviour; nothing confirms that a shipped `.rep`, once produced, round-trips through the reader without the `+36`/`+116` padding arithmetic drifting. That still needs a sample. The distance is now small and precisely stated: *layout verified from the writer on both sides (write `sub_A012D0`/`sub_A037F0`/`sub_A03B80`, read `sub_A03670`/`sub_A039F0`), and the one behavioural input — `countA` — is now known to be conditional.*
+
+### 28.5 What was checked and explicitly NOT claimed
+
+- No attempt was made to find a `.rep` sample; `replay/` holds only an empty `FS.txt` and the standing instruction not to re-search is respected.
+- `*(state + 4830)` and `*(state + 4760)` were used as the spec's §1 struct table defines them (`dwSelectedCourtID` / `dwActiveRoomState` for `+4760`); `+4830` is not separately named in that table and is referred to here only by offset. **No semantic name is invented for it.**
+- The `S2C 6025` relationship guessed at in §4 (`6025` precedes court entry) turned out **not** to be the mechanism — the gate is local state, not packet arrival order. Recorded so the earlier hypothesis is not silently retained.
+
+Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** — now narrowed to the byte layout of a real file only.

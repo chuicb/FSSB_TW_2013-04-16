@@ -816,6 +816,17 @@ sub_A039F0(a2, this + 0x08); /* 5  container B -- 16 B slots  */
 
 The header is therefore `16` B of scalars, then container A, then container B. The previous revision had the containers in the opposite order: `0x00A012D0` calls `sub_A03670` (`this + 0x14`, container A) **before** `sub_A039F0` (`this + 0x08`, container B), so a reader must consume A first even though A's struct offset is the higher one.
 
+**⚠ `countA` is frequently `0` — handle it as a normal case, not an edge case.** Container A is filled by `sub_A023C0` (`0x00A023C0`, one `138` B element per call) from a loop in the recording-decision function `sub_AAB260` (`0x00AAB260`), and that loop only runs when **all** of the following hold:
+
+| Condition | Effect if it fails |
+| :--- | :--- |
+| `*(state + 4830) != 0` | recording status set to `0` → loop skipped |
+| `*(state + 4760) == 0` (`dwSelectedCourtID` / `dwActiveRoomState`) | recording status set to `0` → loop skipped |
+| `*(state + 6744) == 0` (spectator-view flag) | recording status set to `0` → loop skipped; also tested again in the loop guard |
+| the element list is non-empty (`*(this + 4496) != 0` in `sub_5A8B70`) | `sub_5A8B70` returns `0` immediately, loop body never executes |
+
+So a valid `.rep` may legitimately have `countA == 0`, giving a header of `16` B scalars + `4` B count + container B. **A reader must not assume at least one container-A element.** (Verified Pass 58 from the writer; see `AUDIT-inventory.md` §28.)
+
 **Both containers are `u32 count` + `count` fully-written elements.** The earlier claim that the writer emits "one call per element, no element body" was a misreading of the `else` branch. In `sub_A03670`/`sub_A039F0` the branch is on `archive[8]`:
 
 - `archive[8] != 0` (**read** path — set to `1` by `DArchive::possible_ctor_or_dtor_1`, i.e. `DFileReader`; `sub_A03670` only): `read(count)`, pre-size the array via `sub_A03960`, then per element `sub_A03D10(256, …)` + `sub_A026B0` (zero-fill) + **`sub_A037F0(archive, elem)`**.
