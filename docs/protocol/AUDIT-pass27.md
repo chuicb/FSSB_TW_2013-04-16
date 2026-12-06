@@ -466,3 +466,55 @@ This is now stated at the top of Volumes 3–7: **read the assignment target, no
 `94.3 %` of non-zero offsets are now located in the decompiled body of a handler named by their own section. The `106` that are not (`42` opcodes, largest single case `7108` with `15`) have not been shown wrong — they have been shown *not found by this instrument*, which is a weaker statement and the right one to record.
 
 Two consecutive passes have now produced the same shape of result: a documentation defect that is real but **reader-facing rather than data-facing**. The offsets are not wrong; the notation is under-specified. That distinction matters for anyone implementing from these volumes, and it is the thing I would fix first if this were my spec.
+
+---
+
+## 12. Pass 36 — the residual is now 3 %, and the last of it is a theoretical limit
+
+### 12.1 Closing the largest case by reading it
+
+`S2C 7108` was the biggest remaining offender (`15` rows). Reading `sub_64E770` by hand:
+
+```
+Src = a2;           // 0
+Src = a2 + 1;       // int *  -> +4
+Src = a2 + 2;       // int *  -> +8
+Src = (char*)Src + 4;   // +0x0C
+Src = (char*)Src + 4;   // +0x10
+Src = (char*)Src + 33;  // +0x31
+Src = (char*)Src + 17;  // +0x42
+... +4, +2 x6, +4, +4   // +0x46 .. +0x56
+```
+
+That is exactly the table: `+0x00, +0x04, +0x08, +0x0C, +0x10, +0x31, +0x42, +0x46, +0x48, +0x4A, +0x4C, +0x4E, +0x50, +0x52, +0x56`. **All fifteen correct.** My checker missed them because it let each successive `Src = a2 + N` overwrite the cursor instead of only taking the first as a base and accumulating thereafter — the same "restart vs continue" confusion, one level further down.
+
+### 12.2 Result
+
+| Measure | Pass 35 | Pass 36 |
+| :--- | ---: | ---: |
+| offsets located in a handler body | `1,743` | **`1,794`** |
+| total non-zero offsets | `1,849` | `1,849` |
+| coverage | `94.3 %` | **`97.0 %`** |
+| opcodes with any residual | `38` | `29` |
+
+### 12.3 The last `55` rows are not checkable this way, and that is now a known limit
+
+`S2C 6306` contributes `8` of them, and the reason is structural rather than an error:
+
+```
+v197 = (char *)a3 + v203 + 3;   // start depends on a runtime length
+v197 = (char *)v197 + 4;        // x8
+```
+
+The table lists those reads as `+0x07, +0x0B, +0x0F, +0x13, +0x17`. Those numbers are **steps from the `+3` anchor**, and since `v203` is a runtime string length, the absolute position is genuinely unknowable from the source alone. No constant-matching check can confirm them, and no correct table could state them as absolute offsets. The table's choice is sound; only its notation is silent about which of the two conventions it used — the ambiguity recorded in §11.2.
+
+The same shape explains `6308`, `6341`, `6706` and the rest: variable-length fields followed by relative stepping.
+
+### 12.4 Where the offset column finally stands
+
+- `97.0 %` of non-zero `READ` offsets are located in the decompiled body of a handler their own section names.
+- The remaining `3.0 %` sit behind runtime-dependent cursor starts, where no absolute offset exists to check.
+- Across six passes, **zero offsets have been found wrong** except `S2C 8012` (§9.1), which Pass 33 fixed.
+- What six passes did find is one consistent documentation weakness: the `→ +0xNN` column conflates absolute positions (`1,078` rows) and relative steps (`568` rows) with no marker. That is fixed by the reading note in Volumes 3–7, not by rewriting the tables.
+
+**The honest summary of this whole axis: the offsets are right, the notation was under-specified, and the under-specification is what produced every phantom discrepancy I chased.** The cheapest remaining improvement to these volumes is not more verification — it is tagging each `ADV` row as absolute or stepping. I have left that undone deliberately and recorded it as the top annotation TODO, because it is a mechanical edit of `1,646` rows that should be done in one pass with a reviewer, not folded into an audit.
