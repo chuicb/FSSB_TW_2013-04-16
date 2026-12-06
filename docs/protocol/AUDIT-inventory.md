@@ -10,7 +10,7 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `12` | closed, listed §2 |
+| **Confirmed defects** (fixed) | `10` | closed, listed §2; row 12 **withdrawn** (false positive, Pass 48) |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
 | **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
@@ -37,7 +37,7 @@
 | 10 | **`9006` / `9007` semantics** (Vol 08 2.2) | `9006` was "Stream Ready / Start Playback"; `9007` was "Stream Error / Unavailable, aborts viewer connection". Their handlers are one line each: `9006` does `*(this + 16) = 1`, `9007` does `*(this + 16) = 0`. They are a single **enable/disable pair on one dword**, not a ready signal and an error signal. A server sending `9007` to report failure would merely pause playback; there is no error path, disconnect, or state reset | Pass 45, read both `case` bodies in `sub_B0B290` after the VA column was re-verified | fixed; both rows corrected, `9008` null-guard added |
 | 11 | **Observer playback-rate bands** (Vol 08 2.3) | Described three bands (`<2.0` s -> `0.85x`, `2.0`-`12.0` s -> `1.00x`, `>12.0` s -> `1.10x`-`1.25x`). `sub_B0B290` contains **`0`** occurrences of `2.0`, `12.0`, `0.85`, `1.1`, `1.25`, or the token `float`; so does `sub_B35720`, its only output call. There is no floating-point arithmetic and no rate multiplier anywhere | Pass 45, literal census over both functions | fixed; 2.3 replaced with the actual integer-millisecond algorithm and its six state dwords |
 
-| 12 | **NAT state-machine timeouts** (Vol 08 §1) | Four windows stated as fixed constants: `8000` ms / `300` ms (states 1 and 2/3), `1500` ms (state 4), `5000` ms (state 6). **None of the six literals exists in any named function.** The real mechanism is three dwords on the network-layer singleton from `sub_808D30()` - `v1[134]`/`v1[135]`/`v1[136]` - which `0x00AFE610` **resets to zero** on connection teardown. The timeouts are runtime-configured, not compiled in. Also: `sub_AEDD10` is a connect **watchdog**, not a connect step | Pass 46, literal census over all five state functions, then provenance tracing of the real fields | fixed; §1 diagram annotated and a provenance table added |
+| ~~12~~ | ~~**NAT state-machine timeouts** (Vol 08 §1)~~ **WITHDRAWN (Pass 48) — FALSE POSITIVE** | *Pass 46 declared the four millisecond values fabricated because none appears in the consumer functions. They all appear in the **setup** functions, which write them into `this[536]`/`this[540]` at state entry: `8000`/`300` in `0x00AEE230` and `0x00AEE7D0`, `1500` in `0x00AEE8E0`, `5000` in `0x00AEEB40`. Every value in the original diagram was correct. See §20.* | Pass 48, setup-site enumeration after a consumer-only search failed twice | **reverted — not a defect** |
 
 **Defect 5 is the only wrong numeric offset found in `939` detail sections across seven audit passes.** Its evidence is decisive and independent of the checker: the following row's `Src = (char *)a2 + 37` only closes if the field starts at `+4`.
 
@@ -824,3 +824,65 @@ Getting there took **three attempts**, and the first two produced a false defect
 `docs/protocol/tools/lua-const-verify.py` — checks all three properties above and exits non-zero on any disagreement. It reads the Lua as **CP949** (UTF-8 raises or produces mojibake on the Korean comments) and keeps the two `STATE_` namespaces distinct.
 
 Tally: **`12` fixed defects**, **`1` live doubt** (`.rep` on-disk layout only). This pass found no new defect in the specification; it closed two documentation gaps (namespace ambiguity, zone geometry) and confirmed one previously-unverified numeric claim.
+
+---
+
+## 20. Pass 48 — reverting a defect I reported wrongly
+
+This pass exists to undo a mistake from Pass 46. It is recorded in full because the mistake was the same *kind* as the ones the audit is meant to catch, and because leaving it in place would have been worse than having made it.
+
+### 20.1 What Pass 46 claimed
+
+§18 of this file states, as defect 12, that the four NAT traversal millisecond values (`8000`/`300`, `1500`, `5000`) were **fabricated**, that none of the six literals exists in the binary, and that the timeouts are "runtime-configured, not compiled in".
+
+### 20.2 What is actually true
+
+Every one of those literals is present, and every value in the original diagram was correct:
+
+| Setup function | `this[536]` (timeout) | `this[540]` (poll) | Diagram label |
+| :--- | :---: | :---: | :--- |
+| `0x00AEE230` (line `835835`) | `8000` | `300` | state 1 |
+| `0x00AEE7D0` (line `835940`) | `8000` | `300` | states 2/3 |
+| `0x00AEE8E0` (line `835976`) | `1500` | `0` | state 4 |
+| `0x00AEEA20` (line `836032`) | `8000` | `0` | transition |
+| `0x00AEEB40` (line `836052`) | `5000` | `0` | state 6 |
+| `0x00AEECC0` (line `836111`) | `8000` | `700` | relay path |
+| `0x00AEDDB0` (line `835803`) | `5000` | `0` | states 7/8 relay |
+
+Each site writes the pair immediately after `this[288] = GetTickCount() - this[540]`, which is what made them findable: the reset pattern `this[288] = GetTickCount() - this[540]` appears at all seven sites and nowhere else in the relevant range.
+
+### 20.3 How the error happened
+
+Pass 46 searched the **consumer** functions — `sub_AEC030`, `sub_AEC6B0`, `sub_AED470`, `sub_AEDD10` — for the literals, found none, and concluded they did not exist. That is correct **for those functions**: they read `this[536]`/`this[540]` instead of embedding constants. The numbers are written by **setup** functions at state entry.
+
+So the design genuinely separates the two, and a per-function literal search is genuinely blind to the split. But the inference "not in the consumer ⇒ not in the binary ⇒ fabricated" does not follow, and Pass 46 asserted it without enumerating the writers. **The correct move — which this pass performed in one search — was to find all non-zero writes to `+536`/`+540` across the listing.** That search returns `98` hits, of which `7` are the NAT setup sites.
+
+This is precisely the failure mode §18.5 warned about one level down. §18.5 says: *before searching for a field, name the object and the index type.* The analogous rule, which Pass 46 violated, is: **before declaring a value absent, search the writers as well as the readers.** A consumer/setter split is as effective at hiding a constant as a unit error is at hiding an assignment — and Pass 42's `×4` bug was exactly this too, an assignment that existed but was looked for in the wrong form.
+
+### 20.4 What Pass 46 got right, and what survives
+
+Only the "fabricated" conclusion is withdrawn. The rest of Pass 46 stands and is retained in the specification:
+
+- The consumer functions really do read `this[536]`/`this[540]`, and the timeouts really are **per-state**, chosen at entry. That is a genuine design fact, and it is why the values are not visible at the call site.
+- Several states use `this[540] = 0`, meaning **event-driven rather than polled**, with the budget acting as a pure deadline. This distinction was absent from the original document and is worth keeping.
+- `sub_AEDD10` is a **watchdog**, not the connect action. Correct, and independent of the timeout question.
+- `sub_AED470`'s `>= 0x1F4` (`500`) and `<= 0x514` (`1300`) are real in-function literals governing its own per-peer loop.
+- The `float16` work, the `9006`/`9007` semantics, and the playback-rate algorithm are all untouched.
+
+### 20.5 Consequence for the record
+
+The defect tally goes **down**, not up:
+
+| | Pass 47 | Pass 48 |
+| :--- | :---: | :---: |
+| Confirmed defects (fixed) | `12` | **`10`** |
+| Withdrawn as false positives | `1` (§4 row 6) | **`3`** (§4 row 6, §2 row 12, and the `32118` doubt) |
+| Live doubts | `1` | `1` |
+
+Defect 12 is struck from §2 and the Vol `08` §1 text is rewritten with a block that supersedes Pass 46's. The audit trail is deliberately left showing both the wrong claim and its retraction, because an inventory that only records its successes is not an audit.
+
+### 20.6 Note on the pattern across Passes 42–48
+
+Four of the eight most recent tooling errors — the `+632` unit bug, the `*(? + 67)` sweep, the `+536` object scoping, and now the consumer/setter split — are all instances of one root cause: **assuming where a value must be written instead of enumerating the writes.** Each was found only by searching the writer side. This is now stated as the operational rule for the remaining work: *to verify a field, find its writers; to verify a value, find the function that sets it; never infer absence from a failed search of the readers.*
+
+Tally: **`10` confirmed fixed defects**, **`1` live doubt** (`.rep` on-disk layout only).

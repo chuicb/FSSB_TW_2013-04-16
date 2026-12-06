@@ -584,6 +584,14 @@ BALLSTATE_SHOOT = 3
 BALLSTATE_PASS = 4
 -- 070515 fabien end
 
+-- ⚠ Pass 48: the unit of every TIME_* below is FRAMES, not milliseconds.
+-- FrameCount is incremented once per AI tick (`FrameCount = FrameCount+1`,
+-- system_functions.lua line 90) and every consumer compares it as
+-- `GetPrevFrame() + TIME_X >= FrameCount` (Action.lua lines 96, 113, 121, 535).
+-- TIME_FaceUp = 15 therefore means "15 AI ticks after the previous action",
+-- not 15 ms. Reading these as milliseconds overstates them by ~3 orders.
+-- The `-- NN` trailing number on most rows is the PREVIOUS value, kept by the
+-- author; only the value before the comment is live.
 TIME_ViolShoot = 4		-- 070517 fabien TEST
 
 TIME_FaceUp = 15 -- 30
