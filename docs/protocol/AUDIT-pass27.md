@@ -376,3 +376,51 @@ That is a much stronger statement than Pass 32's `153` rows, and it is achieved 
 ### 9.4 Still not established
 
 The `548` branching sub-sections are unverified by this method, and they are where the schema is most complex. Verifying them means checking each `if`/`switch` arm's cursor independently against the decompiler — a per-arm audit, not a chain. Combined with Pass 32's `886` unmechanised sections, the honest position is unchanged: **the tables are internally coherent and one real error was found and fixed; they are not yet verified against the binary line by line.**
+
+---
+
+## 10. Pass 34 — offsets verified against handler bodies without an intermediate model
+
+The first three passes on this axis all failed the same way: each tried to *reconstruct* a cursor (chain, reachable set, branch arms) and each collapsed on the tables' flattening. This pass drops the reconstruction. It asks a weaker but model-free question: **does the literal `+0xNN` appear anywhere in the decompiled bodies of the handlers that the section names?**
+
+### 10.1 Result
+
+| Measure | Count |
+| :--- | --- |
+| non-zero `READ` offsets tested | `1,849` |
+| offset found in some handler body of its own section | **`1,687`** (`91.2 %`) |
+| not found | `162` |
+| opcodes with any residual | `42` of `939` |
+| per-volume (found / tested) | Vol 05 `704/731`, Vol 06 `334/452`, Vol 07 `649/666` |
+
+To make the comparison fair the extractor had to model two things, and both had bitten me before in this same pass sequence:
+
+- **Element size on `a2`.** `a2 + 1` is `+4` for `int *a2`, `+2` for `__int16 *a2`, `+1` for `char *a2`. Reading every `a2 + N` as bytes — which I did on the first attempt — reported `1,503` failures instead of `162`.
+- **Cumulative `Src` position.** Handlers advance with `Src = (char *)Src + 4` repeated, so an offset is the running sum, not a literal. Ignoring this was the second attempt's error (`1,044`).
+
+Both mistakes are the *same* mistake as Pass 32's: treating a typed pointer expression as byte arithmetic. That is now eight occurrences across five passes, and it is recorded as rule `38`.
+
+### 10.2 Why the remaining `162` are probably structural, not errors
+
+The residual concentrates on opcodes whose section merges several independent schemas into one table:
+
+- `6306` (`28`) has `50` `READ` rows and `33` resolvable handler VAs but only **one** `⇒ Layer` marker — several leaf handlers share the table, each starting its own cursor at `+0x00`.
+- `7052` (`24`) and `7084` (`14`) are the same shape: a base dispatcher plus polymorphic `vtable+160` leaves.
+- `6080` (`8`) documents a `switch` whose `case` arms each restart the cursor.
+
+In these sections there is no single "handler body" for the section, so the test's premise does not hold. **This is an explanation, not a clearance** — I have not verified those `162` offsets, and `42` opcodes is not a small number to leave unverified.
+
+### 10.3 Also found and fixed while testing
+
+The function index used by this pass initially set each function's extent to the next `//-----` marker. That merged functions whenever markers are absent, giving `0x00454110` a spurious `31k`-character span and hiding its literals. Re-indexing to the first column-0 `}` fixed it (`0x00454110` is genuinely `30,824` chars — a large handler — but its literals are now visible, and `6011`'s `62` false failures went to `0`).
+
+### 10.4 Updated position
+
+| Axis | Status |
+| :--- | :--- |
+| Payload lengths | verified against handlers (`482`/`480`, Pass 30) |
+| Straight-line cursor chains | `0` discontinuities in `241` sub-sections (Pass 33) |
+| Non-zero offsets vs handler literals | `91.2 %` located, `162` residual in `42` multi-schema opcodes |
+| Branching / multi-schema sections | **not verified** — needs a per-arm audit |
+
+The trend across Passes 30–34 is consistent: mechanical checks over structure come back clean, and every real defect found (`S2C 11` prose, `6212`/`9157`/`9158` tails, `S2C 8012` offset) came from reading a specific handler, not from a sweep. Sweeps are good at disproving; they have not yet found anything.
