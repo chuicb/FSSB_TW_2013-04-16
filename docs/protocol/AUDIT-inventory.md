@@ -227,7 +227,7 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 | `.rep` layout | read from writer only, **no sample** | **low** → §4.1 |
 | Observer `9000`–`9009` | `9 / 10` opcodes located (only `9003` absent); direction settled by `sub_C6E8E0` / `sub_B0B290` | **high** (was **low**) |
 | Branching / multi-schema offset arms | `9142` spot-checked (`194` `case` labels, `5` offsets all match); rest not verified per-arm | medium |
-| P2P payload lengths (derived) | `83` opcodes re-derived from composer writes; `44` match the documented length exactly, incl. two independent implementations agreeing; `28` differ only because `opt_idx_158` is unobserved; `4` are variable/header-only | **high** for the `44` — `tools/payload-length-derive.py` |
+| P2P payload lengths (derived) | `83` opcodes re-derived from composer writes; **`71` match the documented length exactly**; `4` are variable/header-only or resolved path differences; `5` have no documented length; `3` have builders of differing length. All `30` gated opcodes with a decomposer are **independently confirmed by the RX reader path** (`60/60` pairs, `0` disagreements) | **high** — `tools/payload-length-derive.py` + `tools/p2p-tx-rx-crosscheck.py` |
 | Opcode literal presence (`939`) | `335` both spellings, `180` hex-only, `421` **decimal-only**, `3` non-literal; `0` unexplained | **high** — reproducible via `tools/opcode-spelling-census.py` |
 
 ---
@@ -1643,3 +1643,67 @@ Pass 62 wrote: *"a gap pattern that doesn't fit the explanation invalidates the 
 Tool changes: `derive()` now takes the constructor-consistent arm and counts the tail; the docstring's "count ONE arm" wording (wrong on both counts: wrong arm *and* missing tail) is replaced with the explicit rule; the bucket identity and gate split are asserted on every run.
 
 Tally: **`12` fixed defects** (`11` → `12`, defect 16 added), **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 34. Pass 64 — the TX lengths are confirmed by the RX side, which shares no code with them
+
+Pass 63 fixed the length tool and got `71` opcodes agreeing with the volumes. That is still a **TX → document** comparison, and it has a blind spot: if a TX table and the prose length above it were wrong *in the same direction*, the check would pass. Defect 16 was caught only because the RX decomposers happened to disagree with the TX table, which suggested removing the document from the loop entirely.
+
+### 34.1 Two independent code paths
+
+The composer has two disjoint families of functions:
+
+| Side | Family | Cursor | Width learned from |
+| :--- | :--- | :--- | :--- |
+| TX | `sub_C6F580` … `sub_C6F8C0` (`14` functions) | `this + 16388` | the byte count added to the write cursor |
+| RX | `sub_C6F0E0` … `sub_C6F320` (`7` functions) | `this + 4097` | the increment `*(this + 4097) += N` **inside the reader** |
+
+The RX widths are read out of the reader bodies, not copied from the writer table:
+
+| Reader | Bytes consumed | Body evidence |
+| :--- | ---: | :--- |
+| `sub_C6F0E0` | `1` | `*a2 = *((_BYTE *)this + (*(this + 4097))++ + 4)` |
+| `sub_C6F140` | `2` | `*(this + 4097) += 2` — reads a `_WORD`, then `sub_A424B0` unpacks the `float16` |
+| `sub_C6F1A0` | `4` | `*(this + 4097) += 4` |
+| `sub_C6F200` | `4` | `*(this + 4097) += 4` |
+| `sub_C6F260` | `4` | `*(this + 4097) += 4` |
+| `sub_C6F2C0` | `4` | `*(this + 4097) += 4` |
+| `sub_C6F320` | `1` | `*a2 = *((_BYTE *)this + (*(this + 4097))++ + 4)` |
+
+**`float16` really is `2` B on the wire.** `sub_C6F140` consumes `2` and hands the `uint16` to `sub_A424B0`, which returns a float; the `float32` alternative (`sub_C6F2C0`) consumes `4`. This is the fact the old §14.4 story got directionally right and arithmetically wrong.
+
+### 34.2 Result
+
+`docs/protocol/tools/p2p-tx-rx-crosscheck.py`, exit `0`:
+
+```
+reader functions          : 7
+writer functions          : 14
+gated TX opcodes          : 32
+TX/RX pairs compared      : 60
+  TX length == RX length  : 60
+  TX length != RX length  : 0
+opcodes with a decomposer : 30
+  opcode confirmed by RX  : 30
+```
+
+**`60` pairs, `0` disagreements.** Every gated opcode that has a decomposer is confirmed by a code path the writer table does not touch. Since the volumes already agree with TX on `71` opcodes, the chain is now **TX = RX = document** for all `30` comparable gated opcodes, with three independent sources.
+
+The `32 → 30` gap is explained and is not a loss: exactly two gated opcodes have two TX builders of *different* length, `1027` (`15` / `19`) and `1031` (`17` / `21`), so a single TX figure cannot be compared to a decomposer that serves a specific path. Both are already documented as Game/Host-path differences; `1027` is defect 16.
+
+### 34.3 Three bugs in my own cross-check, and the guard that stops the fourth
+
+The first three runs produced no usable number, and each failure was mine:
+
+1. **Table crossed.** The TX total was tallied with the *reader* table, so every TX length came out `0` and the tool printed `0` pairs — **and exited `0`**. Fixed by passing the table explicitly.
+2. **Bounded section regex.** `### P2P \`1009\`(.{0,8000})?(?=\n###)` looks correct and is not: the bounded quantifier is satisfied *before* the lookahead is ever tried, so when the section is shorter than `8000` characters the match runs on into the next heading. That is exactly why `1009` reported `1011`'s decomposer (`13` against `24`), which read like a documentation error. Replaced with `(?:(?!\n###)[\s\S])*`.
+3. **Off-by-one slice.** `L[b-1:e]` includes the next function's marker line; it must be `L[b-1:e-1]`.
+
+The guard: **if the tool compares zero pairs it returns `1`.** A zero from a sweep is not evidence — the first two versions printed `All 0 gated opcodes confirmed` and exited `0`, which is the most dangerous possible output. That case is now a hard failure with an explicit message.
+
+### 34.4 What is still not proven
+
+The RX path is independent of the TX path, but both were read by the same parser, in the same session, using the same gate rule. A misread of the gate *rule* would corrupt both sides equally, and this cross-check would not see it. The gate rule itself rests on the Pass-42 constructor constants (`11B696C = 1`, `11B6A68 = 0`), which were established from `CClientOption`'s constructor — a genuinely separate piece of evidence, which is why the chain is worth stating as three links rather than two.
+
+Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
