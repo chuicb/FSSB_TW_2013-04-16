@@ -204,7 +204,7 @@ All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, 
 | **`1046`** | `0x0416` | Peer → Host → All Peers | `2` B | PlayerHudBadgeStateSync (`sub_A38ED0` → `sub_A38F80`) | `H·G·P` |
 | **`1047`** | `0x0417` | Peer → Host → All Peers | `2` B | QuarterStagePhaseSync (`sub_A40FE0` → `sub_A41090`) | `H·G` |
 | **`1060`** | `0x0424` | Peer → Host → All Peers | `7` B | ActorStaminaAndBuffGaugeSync (`sub_A1CF10` → `sub_A1D010`) | `H·G` |
-| **`1101`** | `0x044D` | Peer → Host → All Peers | Var (`>=40` B) | ProcessPacket_UserLogin (`sub_A30000` → `sub_A30320` / PlayGround `sub_97EB90`) | `H·G·P·R` |
+| **`1101`** | `0x044D` | Peer → Host → All Peers | `40 + L_s` + Σ(`4 + L_p`) B (`L_s`,`L_p` = blob length sent verbatim) | ProcessPacket_UserLogin (`sub_A30000` → `sub_A30320` / PlayGround `sub_97EB90`) | `H·G·P·R` |
 | **`1102`** | `0x044E` | Peer → Host → All Peers | `4` B | ProcessPacket_UserLogout (`sub_A30250` → `sub_A30B50`) | `H·G·P·R` |
 | **`1103`** | `0x044F` | Peer → Host → All Peers | `4` B (Req) / `4 + N×stride` (Reply) | ProcessPacket_UserRequest (`sub_A2FF60` → `sub_A4DEE0` → `sub_A30BF0` / PlayGround `sub_97F360`) | `H·G·P·R` |
 | **`1200`** | `0x04B0` | RX-Only | `40` B | AI / BotStateSync (RX-Only) | `H` |
@@ -216,7 +216,7 @@ All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, 
 | **`1243`** | `0x04DB` | Peer → Host | `3` B | FreestyleAnimTriggerValidate (`sub_A1F4E0` → `sub_A4D450`) | `H` |
 | **`1244`** | `0x04DC` | Peer → Host | `2` B | ShotPointValueNotify (`sub_A15380` → `sub_A4C900`) | `H` |
 | **`1245`** | `0x04DD` | Peer → Host | `0` B | PostScoreOrPeriodSkipReady (`sub_A154C0` → `sub_A4CA70`) | `H` |
-| **`1300`** | `0x0514` | Peer → Host → All Peers | `2 + 2×slotCount` B | TacticalFormationSlotSync (`sub_A1C920` → `sub_A4D770` → `vtable+244`: `sub_A1CBE0` / Practice `sub_989B00`) | `H·G·R` |
+| **`1300`** | `0x0514` | Peer → Host → All Peers | `2 + 2×slotCount` B (`slotCount = 0..255`) | TacticalFormationSlotSync (`sub_A1C920` → `sub_A4D770` → `vtable+244`: `sub_A1CBE0` / Practice `sub_989B00`) | `H·G·R` |
 | **`1301`** | `0x0515` | Peer → Host | `1` B | TutorialMissionStepComplete (`sub_9948B0` → `sub_A487C0`) | `H` |
 | **`1304`** | `0x0518` | Peer → Host | `2` B | TeamQuickMarkRequest (`sub_A38D40` → `sub_A4CFA0`) | `H` |
 | **`1305`** | `0x0519` | Host → PlayGround/Practice Peers | `2` B | TeamQuickMarkBroadcast (`sub_A4CFA0` → PlayGround `0x00979E30` / Practice `0x00989D30` `sub_A391E0`) | `G·P·R` |
@@ -227,7 +227,7 @@ All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, 
 | **`6500`** | `0x1964` | Host → All Peers | `36` B | LooseBallPossessionBroadcast (`sub_A4BC00` → `sub_A25270`) | `G·P·R` |
 | **`6501`** | `0x1965` | Host → All Peers | `25` B | ReboundBallContestBroadcast (`sub_A4BB00` → `sub_A25200`) | `G·P·R` |
 | **`6600`** | `0x19C8` | Host → All Peers | `16` B | CheckBallAndCourtSetupBroadcast (`sub_A46110` → `sub_A31CB0`) | `G` |
-| **`6601`** | `0x19C9` | Host → All Peers | Var (`>=40` B) | PeerReadyForMatch / LoadComplete | `G·P·R` |
+| **`6601`** | `0x19C9` | Host → All Peers | `12 + 8·N` (min) … `12 + 12·N` (max) B | PeerReadyForMatch / LoadComplete | `G·P·R` |
 | **`6602`** | `0x19CA` | Host → All Peers | `16` B | HostMatchStartCountdown | `G·P·R` |
 | **`6603`** | `0x19CB` | Host → All Peers | `8` B | QuarterTipOff / BallSpawn | `G·P·R` |
 | **`6604`** | `0x19CC` | Host → All Peers | `4` B | ScoreGoal / PointsAwarded | `G·P·R` |
@@ -264,13 +264,13 @@ All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, 
 | **`6662`** | `0x1A06` | TX-Only | `0` B | DebugOrPracticeSignal (TX-Only) | *(TX only)* |
 | **`6702`** | `0x1A2E` | Peer → Host | `8` B | HostScoreStateVerifyReq | `H` |
 | **`6703`** | `0x1A2F` | Peer → Host | `2` B | GoalBlockOrGoalReqContest | `H` |
-| **`6704`** | `0x1A30` | Peer → Host | Var (`>=22` B) | PeerStatSnapshotReport | `H` |
+| **`6704`** | `0x1A30` | Peer → Host | `3` B or `22` B (one leading flag byte) | PeerStatSnapshotReport | `H` |
 | **`6705`** | `0x1A31` | Peer → Host | `1` B | PreStartGuardNotice | `H` |
 | **`6706`** | `0x1A32` | RX-Only | `4` B | HostSyncTokenA (RX-Only) | `G·P·R` |
-| **`6707`** | `0x1A33` | RX-Only | Var (`>=108` B) | HostSyncTokenB (RX-Only) | `G·R` |
-| **`6708`** | `0x1A34` | Host → All Peers | `0` B (Req) / Var `>=118` B (Snapshot) | FullMatchStateSnapshot (LateJoin / Observer) | `G` |
-| **`20005`** | `0x4E25` | Peer → Host → All Peers | `4` B (Ping) / `8` B (Pong) | P2P_PingPongRttProbe | `H·G` |
-| **`20006`** | `0x4E26` | Host → All Peers | `12` B | ReliablePacketAck (CReliablePacketQueue) | `G` |
+| **`6707`** | `0x1A33` | RX-Only | `4 + 104·N` B (`N` = player count) | HostSyncTokenB (RX-Only) | `G·R` |
+| **`6708`** | `0x1A34` | Host → All Peers | `0` B (Req) / `98 + 44·N` B (Snapshot, `+8` when `dword_11B6A6C`) | FullMatchStateSnapshot (LateJoin / Observer) | `G` |
+| **`20005`** | `0x4E25` | Peer → Host → All Peers | `4` B (timer echo) / `8` B (ping w/ echoed stamp) | P2P_PingRttProbe | `H·G` |
+| **`20006`** | `0x4E26` | Host → All Peers | `12` B | PongEcho (re-stamped from the same `CPacketComposer` via `sub_A57A80`) | `G` |
 
 ---
 
@@ -359,6 +359,50 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 > 2. **`P2P 6633` (`0x19E9`)**: `Host-Client → CLogicLayer_Host` (`0x009848B0` → `0x00A580D0`) is **`2` B** (`mode != 1`) or **`19` B** (`mode == 1`, AI sub profile); `CLogicLayer_Host → All PlayGround Peers` (`0x00A580D0` → `0x00979E30` `case 0x19E9`) is a **`0`-byte payload** barrier-completion signal (`sub_932D70(Layer60, 0)`) — the `5`-byte inner header is of course still present, since `CPacketDecomposer` rejects any datagram shorter than `5` B (Vol 1 §3.2.1).
 > 3. **`P2P 6708` (`0x1A34`)**: `Peer → Host` snapshot request is **`0` B**; `Host → Peer` snapshot reply is **`>= 118` B**.
 > 4. **`P2P 20005` (`0x4E25`)**: `Ping` is **`4` B**; `Pong` is **`8` B**.
+
+
+#### 4.0.2 Variable-Length P2P Schemas — Closed Forms for the Six Outliers
+
+Six P2P opcodes do not have a fixed payload; §3 listed them as `Var (>=N B)`. Every one is now a **closed-form expression**, obtained by summing the `CPacketComposer` (`sub_C6F680` `1` B, `sub_C6F5C0` `2` B, `sub_C6F740`/`sub_C6F780`/`sub_C6F800`/`sub_C6F880` `4` B, `sub_C6F530(a, src, len)` `len` B) and `CPacketDecomposer` (`sub_C6F0E0` `1` B, `sub_C6F140` `2` B, `sub_C6F1A0`/`sub_C6F260`/`sub_C6F2C0` `4` B) calls in each body, split into *outside-loop* (constant prefix) and *inside-loop* (per-record) terms.
+
+| Opcode | Direction | Closed form | Where it comes from |
+| :--- | :--- | :--- | :--- |
+| `1101` | Peer → Host → Peers | **`40 + L_s`** `+ Σ(4 + L_p)` | `sub_A30000` — `u32` + `u32` + [`u32 L_s` + `L_s`-byte stage blob] + `5 × u32` + `f32` + `u32` = `40`; then per lobby player `u32 L_p` + `L_p` bytes |
+| `1300` | Peer → Host → Peers | **`2 + 2·slotCount`** | `sub_A1C920` — `u8 formationKind` + `u8 slotCountRaw` (`>> 1`), then `(u8 slot, u8 value)` per list node; `slotCount = 0..255` |
+| `6601` | Host → Peers | **`12 + 8·N`** (min) … **`12 + 12·N`** (max) | `sub_A468A0` — `3 × u32` prefix, then per player: `u32 playerId` + `u32 selfFlag` + **one or two** `u32` (the `dword_11B6A6C` branch can emit `+1` extra when `CInfoSys+6604 == 1` and a save slot is armed) |
+| `6704` | Peer → Host | **`3`** or **`22`** | `sub_A378D0` — `u8` ×`3`; if `sub_A389A0()` (all peers ready) returns non-zero, `+u32` `+char[15]` ⇒ `22` |
+| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `u32 N`, then `N × (u32 playerId + u32 flag + 23 × u32 stats)` = `104` B per player |
+| `6708` | Host → Peers | **`0`** (req) / **`98 + 44·N`** (`+8` when `dword_11B6A6C`) | `sub_A3A220` — `2×u32 + 2×u8 + 2×u32 + 17×u32` = `98` prefix, then per player `u32 id + 10×u32 + 3` (`u32`,`u32`) = `44`, then the optional `2 × u32` TW tail (§3) |
+
+Two of these were previously mis-bounded and are now exact:
+
+- **`6704` cannot exceed `22` B.** It is a two-shape packet, not a list: the short form is `3` B and the long form `22` B, gated on the local `all-peers-ready` predicate `sub_A389A0` — a server must never send a length between the two.
+- **`6707` is `104` B per player, not `>=108`.** The former lower bound came from reading the loop body without subtracting the `u32` count that precedes it; with `N = 1` the packet is exactly `108` B, which is how the bound was originally (accidentally) right for a full 1v1 court.
+- **`6708` is `98 + 44·N`**, so the documented `>= 118` B corresponds to `N = 0` with the `+8` TW tail — the smallest *legal* snapshot. A 6-player court is `98 + 264 = 362` B (`+8` ⇒ `370`).
+
+#### 4.0.3 `P2P 20005` Ping / `P2P 20006` Pong — the RTT Probe and Its Echo, With a TCP Mirror
+
+Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reaches them through the `if ( v32 == 20006 )` / `else if ( v32 == 20005 )` ladder *before* the `-= 6501` bias, which is why the executed census had to special-case that ladder to reach the documented `83`.
+
+| Opcode | Handler | Composer / Decomposer body | Payload |
+| :--- | :--- | :--- | :--- |
+| `20005` (`0x4E25`) | `sub_A27E80` (RX) | `sub_C6F260(a2, this + 314)` (peer-owned stamp) + `sub_C6F260(a2, &v4)` (echoed tick) ⇒ `v6 = GetTickCount() - v4`, accumulated into `this[307]`, `this[308]`, `this[311]` and the max-RTT at `this[312]` | `8` B |
+| `20006` (`0x4E26`) | `sub_A27F70` (RX) | `sub_C6F260(a2, &v6)` + `sub_C6F260(a2, &v4)` + `sub_C6F260(a2, &v5)` | `12` B |
+
+**TX side.** Two senders exist and they are *not* the same length:
+
+- `sub_A4CDC0` (`0x00A4CDC0`, Host) — reads the incoming frame's first `u32`, bumps the ping counter `this[39] = (this[39] + 1) % 0xC350`, then composes `20005` as `[u32 counter][u32 echoedValue]` and hands it to `sub_A57A80(this, peer, frame, counter, 1)`.
+- `sub_A57A80` (`0x00A57A80`) — sends the `20005` above the wire, then **re-opens the same `CPacketComposer`** (`sub_C6F4C0` rewinds the write cursor, `sub_C6F480` re-stamps the opcode), writes `[u32 counter][u32 this[41]][u32 GetTickCount()]` and sends a second datagram — that second frame is what `20006` decodes as `12` B. So `20006` is *relabelled rather than composed*, matching §4.0.1.
+- `CLogicLayer_Game::sub_A15760` (`0x00A15760`, `vtable` slot) — when `dword_11B6800 /* m_bIsEchoPacketEnabled, = 1 in TW */ != 0` and no `2`-point/3-point indicator is pending, accumulates `a3` into `this+1216` and, once it exceeds `5.0`, emits a **`4` B** `20005` carrying only `GetTickCount()`. This is the minimal legal form and the one a reimplementation should mirror.
+
+**TCP mirror — `C2S 6197`, not `4002`.** The same `sub_A15760` body (Variant 2 sender, `0x00A15760`) also drives **`C2S 6197` (`0x1835`)** on the reliable plane: after the `20005` echo, the `dword_11B6800` gate is followed by a `4` B `sub_C6E600(6197, …)` send built from a local `v19 = 0`. So a server that accepts `C2S 6197` is talking to the *same* echo path that produces `P2P 20005` — the option is shared across transports, and answering one without the other desynchronises the client's 5-second echo timer (`this+1216`).
+
+**Emulator rules.**
+
+1. Never send a `20005` that is neither `4` nor `8` B; the client reads the first `u32` unconditionally and the second only in `sub_A27E80`.
+2. `20006` is always `12` B and is *generated by the client*, not by the server — a server only ever receives it (it is in the `RX-Only` set).
+3. Because `sub_A57A80` rewinds one `CPacketComposer` to emit two opcodes, a captured pair of `20005`/`20006` frames sharing an identical counter value is **normal**, not a desync.
+
 
 ### P2P `1000` (`0x03E8`) — PeerPosInit / SpawnSync
 
@@ -2417,7 +2461,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 ### P2P `1101` (`0x044D`) — ProcessPacket_UserLogin (`sub_A30000` → `sub_A30320` / PlayGround `sub_97EB90`)
 
 - **Direction / Authority:** Peer → Host → All Peers  
-- **Active TW Payload Length:** Var (`>=40` B) *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** `40 + L_s` + Σ(`4 + L_p`) B *(excluding 5-byte inner `[sum, op, len]` header)* — closed form in §4.0.2
 - **Peer/Game TX Builder (`0x00A30000`):** `_DWORD *sub_A30000()`
 
 | Seq | TW Offset | Wire Type | Size | Field / Source Expression & TW Branch Note |
@@ -2960,7 +3004,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 ### P2P `6601` (`0x19C9`) — PeerReadyForMatch / LoadComplete
 
 - **Direction / Authority:** Host → All Peers  
-- **Active TW Payload Length:** Var (`>=40` B) *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** `12 + 8·N` (min) … `12 + 12·N` (max) B *(excluding 5-byte inner `[sum, op, len]` header)* — closed form in §4.0.2
 - **Host TX Builder (`0x00A468A0`):** `_DWORD *__thiscall sub_A468A0(int this, unsigned int a2)`
 
 | Seq | TW Offset | Wire Type | Size | Field / Source Expression & TW Branch Note |
@@ -3728,7 +3772,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 ### P2P `6704` (`0x1A30`) — PeerStatSnapshotReport
 
 - **Direction / Authority:** Peer → Host  
-- **Active TW Payload Length:** Var (`>=22` B) *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** `3` B or `22` B *(excluding 5-byte inner `[sum, op, len]` header)* — the `22` B form adds `u32` + `char[15]`, see §4.0.2
 - **Peer/Game TX Builder (`0x00A378D0`):** `char *__thiscall sub_A378D0(int this, int a2)`
 
 | Seq | TW Offset | Wire Type | Size | Field / Source Expression & TW Branch Note |
@@ -3800,7 +3844,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 ### P2P `6707` (`0x1A33`) — HostSyncTokenB (RX-Only)
 
 - **Direction / Authority:** RX-Only  
-- **Active TW Payload Length:** Var (`>=108` B) *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** `4 + 104·N` B *(excluding 5-byte inner `[sum, op, len]` header)* — see §4.0.2
 - **RX Dispatcher (`CLogicLayer_Game::P2P@0x00A25300`):** `-> ['sub_A31A50((_DWORD **)v33, a3);']`
   - **Full RX Decomposer Schema (`sub_A31A50 @ 0x00A31A50`):**
 
@@ -3844,7 +3888,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 ### P2P `6708` (`0x1A34`) — FullMatchStateSnapshot (LateJoin / Observer)
 
 - **Direction / Authority:** Host → All Peers  
-- **Active TW Payload Length:** `0` B (Req) / Var `>=118` B (Snapshot) *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** `0` B (Req) / `98 + 44·N` B (Snapshot; `+8` when `dword_11B6A6C`) *(excluding 5-byte inner `[sum, op, len]` header)* — see §4.0.2
 - **Peer/Game TX Builder (`0x00A15760`):** `void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)`
   - **Payload:** Empty (`0` bytes).
 - **RX Dispatcher (`CLogicLayer_Game::P2P@0x00A25300`):** `-> ['sub_A3A220((int)v33, a3);']`
@@ -3902,7 +3946,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 > **Resolved Exact Wire Offsets (`TW 2013-04-16`)**: Fixed `102`-byte (`0x66` B, `+0x00..+0x65`) match/score/ball header ending with `+0x62 int32 actorCount` (`v50`), followed at `+0x66 + 48 * i` (`0 <= i < actorCount`) by `48`-byte (`0x30` B) actor state records (`uint32 + 6×float32 + 3×int32 + uint32 + float32`) and a trailing `8`-byte (`2 × uint32`) clock footer at `+0x66 + 48 * actorCount` (**total `110 + 48 * actorCount` B**).
 ---
 
-### P2P `20005` (`0x4E25`) — P2P_PingPongRttProbe
+### P2P `20005` (`0x4E25`) — Ping RTT Probe (`4` B timer echo / `8` B ping with echoed stamp)
 
 - **Direction / Authority:** Peer → Host → All Peers  
 - **Active TW Payload Length:** `4` B (Ping) / `8` B (Pong) *(excluding 5-byte inner `[sum, op, len]` header)*
@@ -3934,7 +3978,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 
 ---
 
-### P2P `20006` (`0x4E26`) — ReliablePacketAck (CReliablePacketQueue)
+### P2P `20006` (`0x4E26`) — Pong Echo (the same `CPacketComposer` re-stamped by `sub_A57A80`, `12` B)
 
 - **Direction / Authority:** Host → All Peers  
 - **Active TW Payload Length:** `12` B *(excluding 5-byte inner `[sum, op, len]` header)*
@@ -3949,6 +3993,8 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 
 - **RX Dispatcher (`CLogicLayer_Game::P2P@0x00A25300`):** `-> ['eq: if ( v32 == 20006 ) \| sub_A27F70(v33, a3); \| else if ( v32 == 20005 )']`
   - **Verified Symmetric RX Decomposer (`sub_A27F70 @ 0x00A27F70`):** `uint32, uint32, uint32`
+
+> **Identity correction (Pass 17).** `20006` is **not** a `CReliablePacketQueue` acknowledgement. `sub_A57A80` (`0x00A57A80`) sends the caller's frame, then calls `sub_C6F4C0(a3)` (rewind the composer cursor), `sub_C6F480(a3, 20006)` (re-stamp the opcode) and re-fills it with `[u32 counter][u32 this[41]][u32 GetTickCount()]` before `sub_AEEF20` sends the second datagram. The reliable delivery/ACK bookkeeping lives in `0x00A31730`–`0x00A31C90` (Vol 8 §3.3 / Vol 1 §3.3) and is a different mechanism; `20006` is a plain echo that happens to travel on the same socket.
 
 ---
 

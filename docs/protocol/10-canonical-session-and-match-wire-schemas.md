@@ -333,6 +333,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `CPacketComposer` envelope | `6/6` boundary cases reproduce (`16,379` accept / `16,380` reject / `4` B reject / `0`-B accept / corrupt-checksum reject) | Vol 1 §3.2.1 + §3.3.1 |
 | P2P RX dispatcher census | `4` dispatchers, union `107` opcodes = `107` distinct `CPacketComposer` instantiations; `5` RX-only, `4` TX-only, `0` unaccounted | `case`-label count with switch bias (`+1001`/`+6501`), Vol 8 §3/§4.0.1 |
 | `.rep` format | header + `2` counted containers + `N × 138` B roster + frames `[u16][u32][u32][5+len]` (`len` includes the 5-byte inner header) | `0x00A012D0`/`0x00A01360`/`0x00A022C0` bodies, Vol 9 §12 |
+| P2P variable schemas | `0` `Var`-only cells left: `1101`/`6601`/`6704`/`6707`/`6708` now closed forms, `1300` bounded (`0..255`); `20005`/`20006` split into `4`/`8` B and `12` B with the `sub_A57A80` re-stamp proven | Vol 8 §4.0.2/§4.0.3 — composer/decomposer call accounting |
 
 ### 9.2 `S2C` Payload-Length Census (`526` handlers, all `3` volumes)
 

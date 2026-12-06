@@ -164,7 +164,7 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 | `92` | `0x011B6960` | `+368` (`0x170`) | `m_Clubbuttonoff` | **`0`** | Disable Club UI buttons (`button_club`, `button_club_rank` in Shop/ItemPopup). (`12` xrefs across `10` fns). |
 | `93` | `0x011B6964` | `+372` (`0x174`) | `m_Clubresourceoff` | **`0`** | Disable Club resources & tabs (`C2S 7415`, `CInterfaceLayer_ChannelList` `button_club`). (`8` xrefs across `8` fns). |
 | `94` | `0x011B6968` | `+376` (`0x178`) | `m_Eportscardoff` | **`0`** | Disable e-Sports card UI (`CInterfaceLayer_ItemShop` / `Lobby`). (`7` xrefs across `7` fns). |
-| `95` | `0x011B696C` | `+380` (`0x17C`) | `m_Udpsizepacking` | **`1`** | **ACTIVE (`1`)**: Compresses 3D position/velocity floats to custom 16-bit `float16` (`[1s|4e(bias 7)|11m]`) in `P2P 1001` (`3*u16`), `P2P 1018` (`9*u16`), and `P2P 1021` (`5*u16`). |
+| `95` | `0x011B696C` | `+380` (`0x17C`) | `m_Udpsizepacking` | **`1`** | **ACTIVE (`1`)**: Compresses 3D position/velocity floats to custom 16-bit `float16` (`[1s / 4e(bias 7) / 11m]`) in `P2P 1001` (`3*u16`), `P2P 1018` (`9*u16`), and `P2P 1021` (`5*u16`). |
 | `96` | `0x011B6970` | `+384` (`0x180`) | `m_Onemanteam` | **`0`** *(mutable)* | Initialized to `0` in `0x00AE8E10`; **only runtime-mutable slot in `CClientOption`** (set via `0x00AE8040`, XOR-toggled via `0x00AE80A0` / `C2S 40001` GM cmd `11`). |
 | `97` | `0x011B6974` | `+388` (`0x184`) | `m_SequentPopup` | **`1`** | Sequential modal popup queue (`CInterfaceLayer_Popup` `0x00782BA0`, `0x00783950`). (`16` xrefs across `11` fns). |
 | `98` | `0x011B6978` | `+392` (`0x188`) | `m_EmoticonDefaultOn` | **`0`** | Enable chat emoticons by default (`0x005AA590`). (`1` xrefs across `1` fns). |
