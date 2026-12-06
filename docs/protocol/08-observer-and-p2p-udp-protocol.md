@@ -1870,7 +1870,8 @@ Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reache
 ### P2P `1027` (`0x0403`) — DirectPassTarget
 
 - **Direction / Authority:** Peer → Host → All Peers  
-- **Active TW Payload Length:** `15` B *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** **`19` B** for the `0x00A225E0` builder, `15` B for the `0x00993AA0` builder *(excluding 5-byte inner `[sum, op, len]` header)*  
+  > **Corrected Pass 63 — defect 16.** This line said a flat `15` B, and the `0x00A225E0` table below carried only **three** `float32` rows. The code disagrees: `sub_A225E0` declares `a9` and its `else` arm writes **four** `float32` values (`a5, a7, a8, a9`), giving `3×1 + 4×4 = 19` B. The RX side settles it — **both** decomposers for `1027` (`sub_A22860` on the Game path, `sub_A542D0` on the Host path) read **four** `float32` in their `else` arm, ending at `+0x0F`. So `19` B is that builder's wire truth and the RX tables were already right; **the TX table for `0x00A225E0` was the transcription error.** `sub_993AA0` genuinely takes only three floats (`a5, a7, a8`) and remains `15` B.
 - **Peer/Game TX Builder (`0x00993AA0`):** `_DWORD *__thiscall sub_993AA0(_DWORD **this, char a2, char a3, char a4, int a5, int a6, int a7, int a8)`
 
 | Seq | TW Offset | Wire Type | Size | Field / Source Expression & TW Branch Note |
@@ -1910,6 +1911,7 @@ Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reache
 | `11` | `+0x03` | `float32` | `4` | `sub_C6F880((int)v18, *(float *)&a5);` |
 | `12` | `+0x07` | `float32` | `4` | `sub_C6F880((int)v18, *(float *)&a7);` |
 | `13` | `+0x0B` | `float32` | `4` | `sub_C6F880((int)v18, *(float *)&a8);` |
+| `14` | `+0x0F` | `float32` | `4` | `sub_C6F880((int)v18, *(float *)&a9);` |
 | `14` | `+0x0F` | `float32` | `4` | `sub_C6F880((int)v18, *(float *)&a9);` |
 | *send* | — | — | — | `sub_A1A8D0(this, v18, 1);` (Reliable (`1`)) |
 

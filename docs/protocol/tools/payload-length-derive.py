@@ -4,16 +4,27 @@
 Method (see AUDIT-inventory.md §14):
  1. Locate every `possible_ctor_or_dtor_0(v, N)` construction site.
  2. Read the writer-call widths between the construction and the hand-off.
- 3. Count ONE arm of any `if (dword_11B696C/dword_11B6A68)` float16 gate,
-    plus all unconditional writes before and after it.
+ 3. Resolve the gate to the arm TW actually takes, plus every unconditional
+    write before and after it:
+        dword_11B696C (m_Udpsizepacking) is constructor-set to 1
+          -> `if (dword_11B696C != 0)` is TRUE  -> count the `if` body
+        dword_11B6A68 (opt_idx_158)       is constructor-set to 0
+          -> `if (dword_11B6A68 != 0)` is FALSE -> count the `else` body
+    Both gates appear ONLY in the `!= 0` form, so this is unambiguous.
  4. Compare against the volume's documented "Active TW Payload Length".
+    Opcodes with several TX builders may legitimately disagree; those are
+    reported in the `impls disagree` bucket, not as length mismatches.
 
 Pitfalls this encodes, all of which produced wrong answers before:
  - the function index must include `// [PyClassInformer]` bodies, not just
    `//----- (VA)` markers (5,782 functions are only reachable the first way);
  - hex keys must be zfilled to 8 chars ('C6F800' -> '00C6F800');
- - the gate has TWO arms; count one, not both;
- - writes BEFORE the gate and AFTER the else-block are unconditional;
+ - the gate has TWO arms; count the one TW takes, not both (see step 3);
+ - writes BEFORE the gate and AFTER the else-block are unconditional --
+   dropping the tail is what made 28 opcodes look like documentation gaps
+   between Pass 38 and Pass 62 (only `8` of those gaps were multiples of 4,
+   which is the giveaway: a dropped tail is 1- and 4-byte writes, not a
+   clean float16->float32 width change);
  - the writer table must be complete (00C6F880 was once missing).
 """
 import re,json,glob,sys,bisect
@@ -62,14 +73,41 @@ def derive(src,L,W):
         t='\n'.join(L[b-1:e]); op=int(m.group(1))
         c0=re.search(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*\d+\s*\)',t)
         rest=t[c0.end():]
-        gate=re.search(r'if\s*\([^)]*(?:dword_11B696C|dword_11B6A68)[^)]*\)',rest)
+        # ---- gate handling, corrected Pass 63 -------------------------------
+        # Two independent bugs lived here and together produced every one of the
+        # 28 phantom "gated" mismatches in AUDIT-inventory 14.4:
+        #
+        #  1. ARM CHOICE.  The code always took the `if` branch.  But the two
+        #     gates have OPPOSITE live arms: m_Udpsizepacking (dword_11B696C) is
+        #     constructor-set to 1, so `if (dword_11B696C != 0)` is TRUE; while
+        #     opt_idx_158 (dword_11B6A68) is constructor-set to 0, so
+        #     `if (dword_11B6A68 != 0)` is FALSE and TW runs the `else` arm.
+        #     The `else` arm is the float32 (wider) one, which is why every
+        #     6A68-gated opcode came out "derived < documented".
+        #  2. TAIL DROPPED.  Writes after the whole if/else were parsed into
+        #     `tail` and then never counted, so unconditional trailing fields
+        #     were silently omitted.  This is why the gaps were not multiples of
+        #     4 (a pure float16->float32 swap would move by 2 per field, and
+        #     pairs by 4); the dropped tails are 1- and 4-byte writes.
+        #
+        # Live arms, from the Pass-42 constructor constants:
+        #     dword_11B696C == 1  ->  take the `if` body
+        #     dword_11B6A68 == 0  ->  take the `else` body
+        gate=re.search(r'if\s*\(\s*(!?)\s*(dword_11B696C|dword_11B6A68)\s*(!=\s*0|==\s*0)?\s*\)',rest)
         if gate:
-            seq=rest[:gate.start()]
-            blk,after=brace(rest,gate.end()); seq+=blk
+            pre=rest[:gate.start()]
+            blk,after=brace(rest,gate.end())
             tail=rest[after:]
+            eblk=''
             em=re.match(r'\s*else\b',tail)
             if em:
-                _,a2=brace(tail,em.end()); tail=tail[a2:]
+                eblk,a2=brace(tail,em.end()); tail=tail[a2:]
+            var=gate.group(2)
+            if var=='dword_11B696C':
+                arm=blk          # constructor value 1 -> `!= 0` is TRUE
+            else:
+                arm=eblk         # constructor value 0 -> `!= 0` is FALSE
+            seq=pre+arm+tail
         else:
             seq=rest
         stop=len(seq)

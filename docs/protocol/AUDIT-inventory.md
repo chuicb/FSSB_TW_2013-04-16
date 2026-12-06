@@ -10,7 +10,7 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `11` | closed, listed §2; rows 12 **withdrawn** (Pass 48) and 13 **added** (Pass 54) |
+| **Confirmed defects** (fixed) | `12` | closed, listed §2; rows 12 **withdrawn** (Pass 48), 13 **added** (Pass 54), 16 **added** (Pass 63) |
 | **Open documentation defects** (wrong or misleading as written) | **`0`** | §3 — `3.1` closed (fixed in Vol 09), `3.2` **withdrawn as a false positive** (Pass 55) |
 | **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
@@ -40,6 +40,7 @@
 | 10 | **`9006` / `9007` semantics** (Vol 08 2.2) | `9006` was "Stream Ready / Start Playback"; `9007` was "Stream Error / Unavailable, aborts viewer connection". Their handlers are one line each: `9006` does `*(this + 16) = 1`, `9007` does `*(this + 16) = 0`. They are a single **enable/disable pair on one dword**, not a ready signal and an error signal. A server sending `9007` to report failure would merely pause playback; there is no error path, disconnect, or state reset | Pass 45, read both `case` bodies in `sub_B0B290` after the VA column was re-verified | fixed; both rows corrected, `9008` null-guard added |
 | 11 | **Observer playback-rate bands** (Vol 08 2.3) | Described three bands (`<2.0` s -> `0.85x`, `2.0`-`12.0` s -> `1.00x`, `>12.0` s -> `1.10x`-`1.25x`). `sub_B0B290` contains **`0`** occurrences of `2.0`, `12.0`, `0.85`, `1.1`, `1.25`, or the token `float`; so does `sub_B35720`, its only output call. There is no floating-point arithmetic and no rate multiplier anywhere | Pass 45, literal census over both functions | fixed; 2.3 replaced with the actual integer-millisecond algorithm and its six state dwords |
 | 13 | **`sub_A1A8D0` P2P gate** (Vol 02 §2) | The excerpt showed only the inner `& 0x2F` test, implying a two-way choice (loopback vs transmit). The real code has an **outer guard** `sub_A01000(...) != 2 && (m_Observer == 0 || *(state+6744) == 0)`; when it fails the function **returns without sending**. Vol 08 §3.2 quotes it correctly, Vol 02 §2 does not. Also prints `state` for two different objects (`dword_11B5ED8` vs the `CLogicLayer` at `this+884`), and labels `+6744` `bIsReplayPlayback` when it is a spectator-view flag set after `C2S 8065`. | **Pass 54** | fixed → full three-state guard, `0x2F` decoded, `+6744` renamed |
+| 16 | **`P2P 1027` TX length** (Vol 08) | Stated a flat `15` B and the `0x00A225E0` table stopped at `+0x0B`. `sub_A225E0` writes **four** `float32` (`a5, a7, a8, a9`) = `19` B; both RX decomposers read four, ending `+0x0F`. | Pass 63, corrected length tool | **fixed** — `19` B for that builder, `15` B for `sub_993AA0`, row `14` added |
 
 | ~~12~~ | ~~**NAT state-machine timeouts** (Vol 08 §1)~~ **WITHDRAWN (Pass 48) — FALSE POSITIVE** | *Pass 46 declared the four millisecond values fabricated because none appears in the consumer functions. They all appear in the **setup** functions, which write them into `this[536]`/`this[540]` at state entry: `8000`/`300` in `0x00AEE230` and `0x00AEE7D0`, `1500` in `0x00AEE8E0`, `5000` in `0x00AEEB40`. Every value in the original diagram was correct. See §20.* | Pass 48, setup-site enumeration after a consumer-only search failed twice | **reverted — not a defect** |
 
@@ -475,32 +476,27 @@ This pass needed **five** corrections before its output meant anything. They are
 
 Only after all five were fixed did the agreement reach `44`. **Every one of them made the tool under-report**, which is why the first results looked like wholesale documentation failure.
 
-### 14.4 The `32` remaining differences are two known causes, not defects
+### 14.4 The `28` "gated differences" were all a bug in my own tool
 
-> **Corrected Pass 62.** This heading said `31` and the body said `27` gated; both were wrong. The tool reports `32` differing opcodes, of which `28` carry the `opt_idx_158` gate and `4` do not. The identity proves it: the tool derives `83` opcodes, and `44` agreeing + `32` differing + `5` with no documented length + `2` where the two implementations disagree `= 83`. Substituting `31` gives `82`, which breaks the total. **`32` / `28` is the only self-consistent pair.** The full gated list (`1003, 1004, 1007, 1008, 1009, 1011, 1012, 1013, 1015, 1016, 1017, 1019, 1020, 1022, 1023, 1024, 1025, 1026, 1028, 1031, 1033, 1034, 1040, 1041, 1042, 1043, 1044, 1242`) is `28` entries — counted, not estimated.
+> **Fully resolved in Pass 63.** Pass 62 corrected this section's counts from `31`/`27` to `32`/`28` and then failed to explain the residue, because **the residue did not exist**: all `28` were artefacts of two bugs in `payload-length-derive.py`. After the fix, `differ by gate` is **`{'none': 4}`** — not one gated opcode differs. See §33.
 
-**`28` are gated on `opt_idx_158` (`dword_11B6A68`).** For these the payload length is genuinely **conditional**: one arm packs `float16`, the other writes `float32`. The volumes pick one arm and print one number; the tool picks the other. `P2P 1019` is the clearest case:
+The old text is kept below only to show what was believed and why it looked plausible.
 
-```c
-if ( dword_11B6A68 != 0 ) { 3 × uint8; 2 × float16 }   /* 7 B  */
-else                      { 3 × uint8; 2 × float32 }   /* 11 B */
-sub_C6F680(v16, a8);  sub_C6F680(v16, a9);             /* +2 B, unconditional */
-```
+**The two bugs, both in `derive()`:**
 
-→ `9` B when the flag is set, `13` B when clear. Vol 08 documents `13`, i.e. it assumes the flag is clear.
+1. **The wrong arm was counted.** The tool always summed the `if` body. The two gates have *opposite* live arms, because the constructor sets them to opposite values: `m_Udpsizepacking` (`dword_11B696C`) to `1`, so `if (dword_11B696C != 0)` is **TRUE** and the `if` body is the live one; `opt_idx_158` (`dword_11B6A68`) to `0`, so `if (dword_11B6A68 != 0)` is **FALSE** and the **`else`** body is the live one. The `else` bodies are the `float32` (wider) arms, which is exactly why every `6A68`-gated opcode reported `derived < doc`.
+2. **The tail was parsed and thrown away.** Writes after the entire `if`/`else` were captured into a `tail` variable and then never counted, so unconditional trailing fields vanished from every gated length.
 
-> **Resolved in Pass 42 (§14.6): the flag *is* clear.** `opt_idx_158` is constructor-set to `0` in `0x00AE8E10` and never overwritten, so the documented `13` B is correct and the tool's `9` B was counting the wrong arm. These `27` differences are **tool artefacts, not documentation cost** — the doc chose the arm the build actually executes.
+**This explains the arithmetic that killed the old `float16`-swap story.** Pass 62 found only `8` of `28` gaps divisible by `4` and concluded the swap explanation was incomplete. The correct reading is stronger: a dropped tail is a mixture of `1`-byte and `4`-byte writes, so the gap need not be divisible by `4` at all. `1031` is the textbook case:
 
-**`4` are variable-length or header-only**, where a static sum cannot apply:
+| Component | Bytes | Note |
+| :--- | ---: | :--- |
+| `if` arm, what the tool used to count | `7` | `3×1 + 2×2` — float16, the *inactive* TW arm |
+| `else` arm difference | `+4` | 2 extra bytes × 2 floats, the live `float32` arm |
+| dropped tail | `+6` | `sub_C6F8C0` ×2 (`1` B each) + `sub_C6F780` (`4` B) |
+| **correct `else` + tail** | **`17`** | **matches the documented `17` exactly** |
 
-| Opcode | Derived | Documented | Why |
-| :---: | ---: | ---: | :--- |
-| `6619` | `4` | `0` | header-only; the composition is `ctor_0` → `ctor_2` with no writes. The tool's `4` is an artefact of its slice. |
-| `6708` | `4` | `0` | same — header-only. |
-| `6621` | `8` | `48` | `for (i = 0; i < 6; ++i)` with **two** `sub_C6F780` calls (`4` B each) per iteration → `6 × (4 + 4) = 48`. The tool reports one iteration (`8`). **Corrected Pass 60: an earlier revision of this row said "`4 + 8·N`, `48` is the `N = 5` instance", which evaluates to `44` — the formula contradicted its own conclusion.** The loop bound is `6` and there is no leading `4`-byte field. |
-| `6704` | `7` | `3` | contains `sub_C6F530(v9, …, 0xF)`, a variable-length block writer absent from the width table. |
-
-None of these is a documentation error.
+**Result of the fix:** `agree` `44 → 71`, `differ` `32 → 4`, and every one of the four survivors is a known variable-length or multi-builder case (§14.1), not a documentation error.
 
 ### 14.5 What this establishes
 
@@ -1571,3 +1567,79 @@ Both print on every run:
 This is the check that would have caught the `31`/`27` mismatch mechanically instead of leaving it in prose for several passes.
 
 Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 33. Pass 63 — the `28` "documentation length defects" were two bugs in the checker
+
+Pass 62 spent its whole run trying to explain why `28` gated P2P opcodes had documented lengths larger than the derived ones, and correctly refused to publish the convenient `float16`↔`float32` story because only `8` of the `28` gaps were divisible by `4`. The right answer turned out to be that **there was nothing to explain**. Tracing a single case end-to-end, as Pass 62's own hand-off note proposed, exposed both bugs within minutes.
+
+### 33.1 One opcode, traced by hand
+
+`1031` *ScreenCollisionResult*, builder `0x00993C60`:
+
+```c
+CPacketComposer::possible_ctor_or_dtor_0(v13, 1031);
+if ( dword_11B6A68 != 0 ) {          /* FALSE in TW -- opt_idx_158 == 0 */
+    ... 3x sub_C6F680, 2x sub_C6F5C0     /* float16 arm:  3*1 + 2*2 =  7 B */
+} else {
+    ... 3x sub_C6F680, 2x sub_C6F880     /* float32 arm:  3*1 + 2*4 = 11 B */
+}
+sub_C6F8C0((int)v13, a8);            /* +1 */
+sub_C6F8C0((int)v13, a9);            /* +1 */
+sub_C6F780((int)v13, 0);             /* +4  -> tail = 6 B */
+```
+
+`11 + 6 = 17`, and the volume says `17`. The tool said `7` — it had counted the **inactive** `if` arm and stopped at the closing brace.
+
+### 33.2 The two bugs
+
+| # | Bug | Effect |
+| :---: | :--- | :--- |
+| 1 | **Wrong arm.** The tool always summed the `if` body, but the gates have opposite live arms: `m_Udpsizepacking` (`dword_11B696C`) is `1` so its `if` is TRUE; `opt_idx_158` (`dword_11B6A68`) is `0` so its `else` is the live one. | Every `6A68`-gated opcode under-counted by the float16→float32 widening, i.e. `derived < doc` — precisely the observed signature. |
+| 2 | **Tail discarded.** `tail` was computed, then the next line overwrote `seq` with the `if` body only; the tail was never added to the total. | Every gated length lost its trailing unconditional fields, producing gaps of `1`, `4`, `6`, `10`, `17` … — **which is why they were not multiples of `4`.** |
+
+Bug 2 is the direct refutation of the §14.4 story. A pure width swap moves a length by `2` per field and `4` per pair; a dropped tail moves it by whatever the trailing fields are, and those are `1`- and `4`-byte writes. The `8`-of-`28` divisibility result was the clue, and it pointed at the tool, not the volumes.
+
+**Both gates occur only as `!= 0`** `121` sites for `dword_11B6A68` and `13` for `dword_11B696C`, every one written `!= 0`, so the arm rule is unambiguous — there are no comparator variants to handle.
+
+### 33.3 Before and after
+
+| Bucket | Before (Pass 38–62) | After (Pass 63) |
+| :--- | ---: | ---: |
+| agree with doc | `44` | **`71`** |
+| differ | `32` | **`4`** |
+| no documented length | `5` | `5` |
+| implementations disagree | `2` | `3` |
+| **gated differences** | **`28`** | **`0`** |
+
+`differ by gate` now prints `{'none': 4}`. The four survivors are the already-documented variable-length cases: `6619`, `6621` (the `6 × 8` loop), `6704`, `6708` (header-only). The `impls disagree` bucket went `2 → 3` because `1027` now *correctly* reports a disagreement once the tail is counted — see defect 16.
+
+The bucket identity still holds: `71 + 4 + 5 + 3 = 83`.
+
+### 33.4 Defect 16 found by the corrected tool
+
+`P2P 1027` *DirectPassTarget* has two TX builders. `sub_A993AA0` (`0x00993AA0`) takes three floats and is `15` B. `sub_A225E0` (`0x00A225E0`) declares **`a9`** and its live `else` arm writes **four** `float32`:
+
+```c
+sub_C6F880((int)v18, *(float *)&a5);
+sub_C6F880((int)v18, *(float *)&a7);
+sub_C6F880((int)v18, *(float *)&a8);
+sub_C6F880((int)v18, *(float *)&a9);   /* <- missing from the doc's TX table */
+```
+
+`3×1 + 4×4 = 19` B. Volume 08 stated a flat `15` B and its `0x00A225E0` table stopped at `+0x0B`.
+
+**The RX side decides it, and the RX side was already correct.** Both decomposers for `1027` — `sub_A22860` (Game path) and `sub_A542D0` (Host path) — read **four** `float32` in their `else` arm, ending at `+0x0F`. A receiver that reads `19` B cannot be fed a `15` B frame by the same layer, so `19` is the wire truth for that builder and the **TX table was the transcription error**. Fixed: header now gives both lengths, the `0x00A225E0` table carries `14 | +0x0F | float32 | 4 | …&a9`, and the correction note is inline.
+
+`20005` was checked the same way and is **not** a defect: it is documented as `4` B (Ping) / `8` B (Pong), and the two builders are those two messages.
+
+### 33.5 What this run corrects about my own method
+
+Pass 62 wrote: *"a gap pattern that doesn't fit the explanation invalidates the explanation."* That was right about §14.4 and still not enough. The correct version, earned here:
+
+> **A mismatch class that appears only through one code path is a suspect in the checker.** All `28` failures shared one signature (`derived < doc`, all `6A68`-gated, all in one band). A signature that clean across `28` independent cases is more likely one bug than `28` document errors. Tracing **one** case by hand — which Pass 62 listed as step 1 of its own hand-off and did not do — would have found it immediately.
+
+Tool changes: `derive()` now takes the constructor-consistent arm and counts the tail; the docstring's "count ONE arm" wording (wrong on both counts: wrong arm *and* missing tail) is replaced with the explicit rule; the bucket identity and gate split are asserted on every run.
+
+Tally: **`12` fixed defects** (`11` → `12`, defect 16 added), **`0` open**, **`1` live doubt** (`.rep` observation only).
