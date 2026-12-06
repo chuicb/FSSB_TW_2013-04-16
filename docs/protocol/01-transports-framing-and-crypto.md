@@ -835,14 +835,29 @@ if ( dword_11B6A68 != 0 ) {          /* opt_idx_158 set -> packed */
 }
 ```
 
-### 4.2.1 The open question: the runtime value of `dword_11B6A68`
+### 4.2.1 Both gate values are now established — and the earlier doubt is withdrawn
 
-Earlier revisions asserted that "`dword_11B6A68 == 0` in TW, so all other P2P opcodes transmit full 32-bit `float32`". **That value is not established by any evidence in this workspace.**
+An earlier revision of this section (and of Vol 02) treated the two gate values as *inferred from behaviour* on the grounds that neither global has a direct assignment in the decompiled listing. **That reasoning was wrong, and the values are in fact known.**
 
-What the binary does and does not show, measured directly:
+Both globals live in the `CClientOption` block based at `0x011B67F0`, which is an array of `int32` slots. The static constructor **`CClientOption::CClientOption` (`0x00AE8E10`)** zero-fills the whole block (`*(this + N) = 0` for `N = 1..206`) and then sets the `TWN`/`country == 2` non-zero fields:
 
-| Fact | `dword_11B696C` | `dword_11B6A68` |
-| :--- | :---: | :---: |
+| Gate | Global | Block offset | Slot index | Constructor assignment | Value |
+| :--- | :--- | :---: | :---: | :--- | :---: |
+| `m_Udpsizepacking` | `dword_11B696C` | `+380` (`0x17C`) | **`95`** | `*(this + 95) = 1` — line `833977` | **`1`** |
+| `opt_idx_158` | `dword_11B6A68` | `+632` (`0x278`) | **`158`** | `*(this + 158) = 0` — line `833838`, **never overwritten** | **`0`** |
+
+Why a naive search misses this: the constructor indexes a **`_DWORD *`**, so `*(this + 158)` is byte offset `158 × 4 = 632`, not `632`. Searching the listing for `+632` finds only unrelated per-object struct fields (the same coincidence trap as `7063` in §14.3). The offset must be divided by `4` before it is looked up.
+
+**Consequences, now settled:**
+
+1. **`m_Udpsizepacking == 1`** — the "only three opcodes" claim (`1001`, `1018`, `1021`) is live, and those three **do** transmit packed `float16` on the TW client. §4.2 above stands.
+2. **`opt_idx_158 == 0`** — the `98` functions gated on it all take the **`else` (full `float32`)** arm. The lengths the volumes document are therefore correct, and the `27` conditional lengths flagged in `AUDIT-inventory.md` §14.4 resolve to the **unpacked** values.
+3. Vol 02's statement that `207` of `208` fields are immutable after construction is **confirmed** for both flags: neither has a runtime mutator.
+
+**This withdraws the §4 row 6 doubt.** An emulator may hardcode both values for this build, provided it re-derives them for any other build — they are build constants, not server-pushed options, and `game.cfg` legitimately contains neither.
+
+---
+--- | :---: | :---: |
 | total textual references | `13` | `238` |
 | of which a **direct assignment** | **`0`** | **`0`** |
 | initialised from a compile-time literal | **no** | **no** |

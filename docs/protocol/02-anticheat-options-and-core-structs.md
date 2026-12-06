@@ -227,7 +227,7 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 | `155` | `0x011B6A5C` | `+620` (`0x26C`) | `opt_idx_155` | **`0`** | Unreferenced in `TW 2013-04-16` binary (`0` code xrefs outside option table). |
 | `156` | `0x011B6A60` | `+624` (`0x270`) | `opt_idx_156` | **`0`** | Extended `0x30` UDP NAT probe `probeParam` (`+0x09` `uint32` in `FSGameStartProcessMgr::sub_AEC030`). (`2` xrefs across `1` fns). |
 | `157` | `0x011B6A64` | `+628` (`0x274`) | `opt_idx_157` | **`1`** | Sound/voice pack config flag (`0x005AA590`). (`2` xrefs across `1` fns). |
-| `158` | `0x011B6A68` | `+632` (`0x278`) | `opt_idx_158` | **`0`** ⚠ *inferred* | **Value not read from the binary.** `dword_11B6A68` has `238` references and **`0` direct assignments**; the `0` is carried over from observed behaviour, not from a stored constant or a `game.cfg` entry (none exists). When set, it switches **`29`** P2P opcodes to packed `float16` — see Vol 01 §4.2.1. |
+| `158` | `0x011B6A68` | `+632` (`0x278`) | `opt_idx_158` | **`0`** ✓ | Constructor-set: `*(this + 158) = 0` at `0x00AE8E10` line `833838`, never overwritten (slot index `158` × `4` = byte `632`). All `98` gated functions take the full-`float32` arm. See Vol 01 §4.2.1. |
 | `159` | `0x011B6A6C` | `+636` (`0x27C`) | `opt_idx_159` | **`1`** | In-match synchronization & P2P state gate (`CLogicLayer_Game` / `PlayGround`, `S2C 6060, 32112`). (`48` xrefs across `20` fns). |
 | `160` | `0x011B6A70` | `+640` (`0x280`) | `opt_idx_160` | **`1`** | Shot contest angle modifier (`0x004BEBC0`). (`4` xrefs across `1` fns). |
 | `161` | `0x011B6A74` | `+644` (`0x284`) | `opt_idx_161` | **`1`** | Drive-in / shot contest balance branch (`CLogicCharacter` `0x004B73C0`, `0x004BEBC0`). (`6` xrefs across `2` fns). |

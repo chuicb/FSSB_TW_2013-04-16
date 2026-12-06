@@ -12,7 +12,7 @@
 | :--- | ---: | :--- |
 | **Confirmed defects** (fixed) | `8` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
-| **Genuinely doubtful** (evidence insufficient or absent) | `3` live — `6` rows listed, `3` struck through as resolved in Pass 37 | §4 |
+| **Genuinely doubtful** (evidence insufficient or absent) | `2` live — `6` rows listed, `4` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
@@ -73,7 +73,7 @@
 | 3 | ~~`float16` overflow behaviour~~ **RESOLVED (Pass 37)** | *Corrected, not merely confirmed.* Overflow is a **sign flip, not a wrap to zero**: `512.0 → 0x8000 → -0.0078125`. The encoder shifts `e16 = e8 - 7` left by `11` with **no `& 0x0F`**, so `e16 >= 16` sets bit 15 (the sign bit), and the decoder reads the exponent only from bits `11..14` (`(a1 & 0x7FFF) >> 11`, where `sub_A432C0()` returns a hardcoded `1024` making the `0x7FF` source mask compile-time constant). Vol 01 §4.1 previously showed `512.0 → 0x0000 → 0.0` and described a mask-and-wrap that does not exist in the code; `8191.0 → 0x9FFF → -0.124969` was right by the wrong mechanism. | resolved by re-deriving from `sub_9A7F70` / `sub_A424B0` |
 | 4 | ~~`9100–9399` handler mapping~~ **RESOLVED (Pass 37)** | *Withdrawn.* Audited: `65` opcodes, `208` `READ` rows, **`0` sections with an unresolvable handler VA**. Only `2` of `65` forward through `vtable+160`, and `9142` is the one genuine multi-schema dispatcher (`194` unique `case` labels) whose `5` offsets all match. Mapping here is as strong as anywhere else in Vol 07. | — (no longer doubtful) |
 | 5 | **`S2C 32118` telemetry** | Documented and proven **dead** (`949/949` call sites dead, `0` live). Correctly labelled; listed here so nobody builds server handling for it. | — (no action; keep dead) |
-| 6 | **Runtime value of `dword_11B6A68` / `dword_11B696C`** (Vol 01 §4.2.1) | Both float16 gates are read but **never assigned** in the decompiled listing (`13` and `238` references, `0` direct writes). The printed `== 0` / `== 1` annotations are inferences about behaviour, not reads of a stored constant. `game.cfg` contains only UI/key/audio settings — no `udpsizepacking`, no `opt_idx_158` — so the values arrive from a **server-side option push**. | read the byte at `0x011B6A68` / `0x011B696C` in a running client after login, or locate the option-parsing write site |
+| 6 | ~~Runtime value of `dword_11B6A68` / `dword_11B696C`~~ **RESOLVED (Pass 42)** | *Withdrawn — both values are constructor-set facts.* `CClientOption::CClientOption` (`0x00AE8E10`) zero-fills the block then sets `*(this + 95) = 1` (`m_Udpsizepacking`) and leaves `*(this + 158) = 0` (`opt_idx_158`) unreferenced thereafter. The earlier "never assigned" finding was a **unit error**: the constructor indexes a `_DWORD *`, so slot `158` is byte `632`; searching `+632` finds only unrelated per-object fields. | resolved by the `× 4` correction; see Vol 01 §4.2.1 |
 
 ---
 
@@ -428,7 +428,9 @@ else                      { 3 × uint8; 2 × float32 }   /* 11 B */
 sub_C6F680(v16, a8);  sub_C6F680(v16, a9);             /* +2 B, unconditional */
 ```
 
-→ `9` B when the flag is set, `13` B when clear. Vol 08 documents `13`, i.e. it assumes the flag is clear. **That assumption is exactly the doubt recorded in §4 row 6 and Vol 01 §4.2.1** — the value is never assigned in the binary. So these `27` should be read as "documented for `opt_idx_158 == 0`", and are the concrete cost of that unknown: a re-implementation that guesses wrong is off by `2`–`24` bytes on `27` opcodes.
+→ `9` B when the flag is set, `13` B when clear. Vol 08 documents `13`, i.e. it assumes the flag is clear.
+
+> **Resolved in Pass 42 (§14.6): the flag *is* clear.** `opt_idx_158` is constructor-set to `0` in `0x00AE8E10` and never overwritten, so the documented `13` B is correct and the tool's `9` B was counting the wrong arm. These `27` differences are **tool artefacts, not documentation cost** — the doc chose the arm the build actually executes.
 
 **`4` are variable-length or header-only**, where a static sum cannot apply:
 
@@ -448,3 +450,25 @@ For the `44` opcodes it covers, **the documented payload length is re-derivable 
 The `27` gated opcodes cannot be confirmed or refuted in the workspace: their length is a function of a value nobody has observed. That is not a gap in the documentation, it is a gap in the evidence, and it is now recorded as such in three places rather than implied to be settled.
 
 Tally unchanged: **`8` fixed defects**, **`3` live doubts**. No new defect in this pass.
+
+### 14.6 Pass 42 — the gates are constructor constants, and one of them was a unit error
+
+The `27` conditional lengths above were recorded as unresolvable because the two gates appeared to have no assignment anywhere in the decompiled listing. **That was a unit error, and the values are known.**
+
+`CClientOption` is based at `0x011B67F0` and is an array of `int32` slots. The static constructor `CClientOption::CClientOption` (`0x00AE8E10`) first zero-fills every slot (`*(this + N) = 0`, `N = 1..206`), then applies the `TWN` / `country == 2` non-zero set. Both gates are covered by that pass:
+
+| Gate | Global | Byte offset | **Slot** | Constructor | Value |
+| :--- | :--- | :---: | :---: | :--- | :---: |
+| `m_Udpsizepacking` | `dword_11B696C` | `+380` | `95` | `*(this + 95) = 1`, line `833977` | **`1`** |
+| `opt_idx_158` | `dword_11B6A68` | `+632` | `158` | `*(this + 158) = 0`, line `833838`, no later write | **`0`** |
+
+The constructor indexes a **`_DWORD *`**, so `*(this + 158)` is byte `632 = 158 × 4`. Searching the listing for `+632` — which is what earlier passes did — finds only unrelated **per-object struct fields** with a coincidental offset of `632`. This is the same coincidence trap that nearly disqualified `7063` (§14.3 error list) and it produced a false negative here for two full passes.
+
+Two conclusions follow:
+
+1. **`m_Udpsizepacking == 1` is confirmed.** The "only three opcodes" claim for `1001`/`1018`/`1021` is live, and those three **do** transmit packed `float16`. Vol 01 §4.2 stands unchanged.
+2. **`opt_idx_158 == 0` is confirmed.** All `98` gated functions take the `else` (full `float32`) arm. The lengths documented in Vol 08 are correct, and the `27` differences this pass measured are **the tool counting the packed arm that the build never executes** — not documentation cost.
+
+The §4 row 6 doubt is therefore **withdrawn**. Vol 02's opt_idx_158 row and Vol 08's wire-offset note, both marked *inferred* in Pass 40, have been restored to stated fact with the constructor evidence attached.
+
+**The lesson, which is different from the previous four passes:** the earlier conclusion was not a bad search pattern but a **missing unit conversion**. `+632` and `this + 158` are the same field, and no amount of additional searching would have bridged them — only dividing by `4` would. When a global is claimed to have "no assignment", check the indexing width before concluding it is unreachable.
