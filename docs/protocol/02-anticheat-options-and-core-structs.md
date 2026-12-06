@@ -720,8 +720,8 @@ STATE_VICTORY = 37
 STATE_LOSE = 38
 STATE_DASHDRIBBLE = 39
 STATE_RUNTOGETBALL = 40
-INPUT_SIGNAL = 41
-STATE_MAX = 42
+INPUT_SIGNAL = 41          -- NOT a state: a signal constant parked inside the block
+STATE_MAX = 42             -- highest legal value; 41 is reserved/INPUT_SIGNAL
 
 
 
@@ -733,6 +733,13 @@ STATE_MAX = 42
 -----------------------------------------------------------------------------
 --END_OF_HEADER. DO NOT DELETE THIS LINE. STATES DEFINITION BEGINS HERE --
 
+-- ⚠ Pass 47: the 26 names below are a SECOND, INDEPENDENT namespace and do NOT
+-- collide with the 42 above, despite reusing the STATE_ prefix and overlapping
+-- integer values. STATE_Start = 0 here vs STATE_NONE = 0 above; STATE_Shoot = 5
+-- here vs STATE_TURN = 5 above; STATE_Block = 10 here vs STATE_PASSOUT2 = 10
+-- above. The block above is the character/animation state used on the wire
+-- (P2P 1001 charState); this block is the AI behaviour state used only inside
+-- the Lua agent, and must never be serialised into a packet field.
 STATE_Start = 0
 STATE_Attack = 1
 STATE_AttackStart = 2

@@ -423,6 +423,20 @@ DIST_ToRimMaxBoxOut = 7.0   DIST_ToRimMinBoxOut = 2.0   DIST_BoxOut = 1.0
 ANGLE_Evade = 30.  ANGLE_Total = 180.  PI = 3.141592
 ```
 
+**The court is three nested rectangular zones, and the zone bounds are the authoritative geometry** (Pass 47 — these were previously undocumented). `system_const.lua` lines `2774`–`2785` define them, and they supersede the single `X_ForeBound`/`X_BackBound` pair above for any zone-aware validation:
+
+| Zone | `MinX` | `MaxX` | `MinZ` | `MaxZ` | Reading |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`GZ`** | `9.5` | `11` | `-2` | `2` | innermost — the **rim / restricted area**. `X` reaches `11`, one metre short of the rim at `12` |
+| **`MZ`** | `6` | `11` | `-4` | `4` | mid range — the two-point band |
+| **`TZ`** | `4` | `11` | `-6.5` | `6.5` | outermost — the three-point band. **`TZMinZ`/`TZMaxZ` are exactly `Z_LeftBound`/`Z_RightBound`**, confirming that pair is a genuine lateral court bound and not an action offset |
+
+All three zones share `MaxX = 11` (`X_BackBound`) and differ only in how far down-court they start (`9.5` / `6` / `4`) and how wide they are laterally (`±2` / `±4` / `±6.5`). A shot's classification is therefore **which of three nested rectangles the shooter stands in**, not a single `7.2` distance test — `DIST_3Point = 7.2` is used elsewhere, but the zone model is what matches the shipped geometry.
+
+⚠ **A false lead worth recording.** `6.5` also appears `22` times in the C++ as an *assignment* and only `5` times as a comparison, and `CLogicLayer_Game::sub_A32A90` (`500` lines) sets `v36 = ±6.5` inside an arm-action `switch` alongside heights `0.21f` / `4.13f`. It is tempting to conclude that `Z_LeftBound`/`Z_RightBound` are action offsets rather than court bounds. **They are not** — the Lua names them `TZMinZ`/`TZMaxZ` in an explicit `-- 게임 플레이 영역(코트 위치좌표)` ("game-play area, court position coordinates") block. Both facts are true: the same numeric value legitimately serves as a court bound *and* as an arm-reach offset. Numeric identity is not semantic identity.
+
+`DIST_3Point = 7.2` and `DIST_LayUp = 2.425` have different roles, which the previous text conflated. `2.425` is a **comparison constant** in four separate functions (`00486410`, `0053BC10`, `009632E0`, `00969F90`), matching its use as a layup-distance test. `7.2` appears only three times and always as an **assignment** (`*v13 = 7.2f`), so it is stored into a field rather than tested against a position — the "`>= 7.2` is a three-pointer" rule in the table below is a server-side convention, not a client-side comparison.
+
 Implications for a server that has to sanity-check or fabricate positions:
 
 | Quantity | Legal range from the constants | Why it matters |
@@ -433,7 +447,31 @@ Implications for a server that has to sanity-check or fabricate positions:
 | Shot classification | `< 2.425` layup, `< 7.2` two-pointer, `>= 7.2` three | Must be evaluated from the **shooter's** position at release, matching `P2P 1009` |
 | Ballistic gravity | `-9.8 m/s²` (`CSimulator`, Vol 8 §5.2) | `float16` represents `-9.8` as `0xD1CC` = `-9.796875`; always use the unquantised value server-side |
 
-`float16` (`[1s|4e|11m]`, Vol 1 §4) resolves `12.0`, `-6.5`, `±3.0`, `1.0`, `2.0`, `2.5` **exactly** and everything else to `~0.002` at court scale, so distances and ranges above survive the round-trip; only velocities and heights above `511.875` would wrap (§4.1 of Vol 1).
+`float16` (`[1s|4e|11m]`, Vol 1 §4) resolves `12.0`, `-6.5`, `±3.0`, `1.0`, `2.0`, `2.5` **exactly** and everything else to within `~0.002` at court scale, so distances and ranges above survive the round-trip; only velocities and heights above `511.875` would wrap (§4.1 of Vol 1).
+
+**Re-derived in full (Pass 47)** — every constant in the block above, encoded and decoded with the `[1s|4e(bias 7)|11m]` layout:
+
+| Constant | Value | `float16` | Decoded | Error |
+| :--- | :---: | :---: | :---: | :---: |
+| `X_Rim` | `12.0` | `0x5400` | `12.000000` | **exact** |
+| `X_ForeBound` | `2.0` | `0x4000` | `2.000000` | **exact** |
+| `X_BackBound` | `11.0` | `0x5300` | `11.000000` | **exact** |
+| `Z_LeftBound` | `-6.5` | `0xCD00` | `-6.500000` | **exact** |
+| `Z_RightBound` | `6.5` | `0x4D00` | `6.500000` | **exact** |
+| `Z_MiddleBorder` | `3.0` | `0x4400` | `3.000000` | **exact** |
+| `DIST_Block` | `2.0` | `0x4000` | `2.000000` | **exact** |
+| `Y_DivingMax` | `2.5` | `0x4200` | `2.500000` | **exact** |
+| `GZMinX` / `GZMaxX` / `MZMinX` / `TZMinX` | `9.5` / `11.0` / `6.0` / `4.0` | `0x5180` / `0x5300` / `0x4C00` / `0x4800` | all exact | **exact** |
+| `Y_ShootBall` | `1.7` | `0x3D99` | `1.699707` | `0.000293` |
+| `DIST_LayUp` | `2.425` | `0x41B3` | `2.424805` | `0.000195` |
+| `DIST_3Point` | `7.2` | `0x4E66` | `7.199219` | `0.000781` |
+| gravity | `-9.8` | `0xD1CC` | `-9.796875` | `0.003125` |
+
+All twelve integer-valued and half-step constants (`9.5`, `6.0`, `4.0` included) are **exactly representable**; the four non-representable ones are the only genuinely irrational-in-binary values, and none drifts by more than `0.003125`. The `-9.8 → 0xD1CC = -9.796875` figure stated previously is **confirmed correct** — and is worth stating because it is easy to compute wrong.
+
+> ⚠ **The `11m` trap.** A hand-rolled encoder that takes only the **top 10** mantissa bits (`(u >> 13) & 0x3FF`, the layout of IEEE `binary16`) instead of **11** (`(u >> 12) & 0x7FF`) produces `0xD0E6` for `-9.8` and decodes it to `-8.898438` — a `0.9` m/s² error, and `12.0` comes out as `10.0`. Gate 6 in Vol `11`'s harness exists precisely to catch this. When re-deriving, always confirm the encoder round-trips `12.0`, `-6.5`, and `3.0` exactly before trusting any other value; if those three fail, the mantissa width is wrong.
+
+
 
 ## 4. Exhaustive Byte-Level Wire Layouts for All 111 P2P / UDP Opcodes
 

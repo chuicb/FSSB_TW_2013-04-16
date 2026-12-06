@@ -761,3 +761,66 @@ This is the same class of error as the Pass-42 `+632` unit bug and the Pass-44 `
 ### 18.6 Status
 
 Tally: **`12` fixed defects**, **`1` live doubt** (`.rep` on-disk layout only). The single remaining doubt is genuinely irreducible without a sample file; everything else in the suite is now either verified against the binary or explicitly labelled with its evidence strength.
+
+---
+
+## 19. Pass 47 — the shipped Lua as an independent witness
+
+Every previous pass compared the spec against `FreeStyleU_DEVM.exe.c`. This one used a second, independent artifact: **`work_dreamAI/Script/system_const.lua`** (`2,785` lines, CP949), which ships with the client and duplicates the court constants. Two artifacts that must agree is a stronger test than one that must be read correctly.
+
+### 19.1 The quoted block is correct, `20` of `20`
+
+Vol `08` §3.1 quotes a `lua` block of court constants and asserts the C++ constants mirror it. Every value was compared against the real file: **`20` match, `0` mismatch, `0` absent.** The block is a faithful copy.
+
+### 19.2 `STATE_*` coverage in Vol 02 is complete, `42` of `42`
+
+`system_const.lua` defines `42` uppercase `STATE_*` constants; Vol `02` documents all `42` with identical values — no omissions, no extras, no value disagreements.
+
+### 19.3 A real ambiguity fixed: two namespaces share the `STATE_` prefix
+
+The Lua file defines **two independent** state enumerations that both use the `STATE_` prefix and **overlap in integer value**:
+
+| Value | Uppercase namespace (wire) | CamelCase namespace (Lua-only) |
+| :---: | :--- | :--- |
+| `0` | `STATE_NONE` | `STATE_Start` |
+| `5` | `STATE_TURN` | `STATE_Shoot` |
+| `10` | `STATE_PASSOUT2` | `STATE_Block` |
+| `11` | `STATE_SHOOT` | `STATE_StealIn` |
+
+Vol `02` previously printed both blocks back-to-back with no boundary marker. A reader could reasonably serialise `STATE_Block` (`10`, AI behaviour) into a P2P `1001` `charState` field and be wrong — the wire expects uppercase `STATE_PASSOUT2` (`10`). A separator paragraph now states that the camelCase block is AI-internal and must never be serialised. `INPUT_SIGNAL = 41` is also annotated as a signal parked inside the block rather than a state.
+
+### 19.4 Undocumented geometry: the court is three nested zones
+
+The spec quoted only `X_ForeBound` / `X_BackBound` / `Z_LeftBound` / `Z_RightBound`. The Lua defines **twelve** zone bounds (`lines 2774`–`2785`), now documented in Vol `08` §3.1:
+
+| Zone | `MinX` | `MaxX` | `MinZ` | `MaxZ` |
+| :--- | :---: | :---: | :---: | :---: |
+| `GZ` | `9.5` | `11` | `-2` | `2` |
+| `MZ` | `6` | `11` | `-4` | `4` |
+| `TZ` | `4` | `11` | `-6.5` | `6.5` |
+
+`TZMinZ` / `TZMaxZ` being exactly `-6.5` / `6.5` **confirms** `Z_LeftBound` / `Z_RightBound` are genuine lateral court bounds.
+
+### 19.5 A false lead I pursued and then refuted
+
+`6.5` appears `22` times in the C++ as an *assignment* and only `5` times as a comparison, and `CLogicLayer_Game::sub_A32A90` (`500` lines) sets `v36 = ±6.5` inside an arm-action `switch` next to heights `0.21f` / `4.13f`. I initially concluded that `Z_LeftBound`/`Z_RightBound` were **action offsets misdocumented as court bounds** — a defect.
+
+That was wrong. The Lua names them `TZMinZ` / `TZMaxZ` inside an explicit `-- 게임 플레이 영역(코트 위치좌표)` ("game-play area, court position coordinates") block. **Both readings are locally true**: the same numeric value legitimately serves as a court bound *and* as an arm-reach offset. Numeric identity is not semantic identity — the mirror of the byte-offset trap in §18.5.
+
+This is recorded because it is the one place this pass nearly produced a false defect report, and the check that saved it (consulting the second artifact) is the pass's whole method.
+
+### 19.6 `float16` round-trip re-derived — and the spec was right
+
+All quoted constants were encoded and decoded with the real `[1s|4e(bias 7)|11m]` layout:
+
+- **`12 of 16` exactly representable**, including `12.0`, `11.0`, `-6.5`, `6.5`, `3.0`, `2.0`, `2.5`, `9.5`, `6.0`, `4.0`.
+- Four are not: `1.7` (`0x3D99`, err `0.000293`), `2.425` (`0x41B3`, err `0.000195`), `7.2` (`0x4E66`, err `0.000781`), `-9.8` (`0xD1CC`, err `0.003125`).
+- The spec's claim that **`-9.8 → 0xD1CC = -9.796875` is confirmed correct.**
+
+Getting there took **three attempts**, and the first two produced a false defect ("the spec says `0xD1CC`, but it should be `0xD1CC`… computed as `0xD0E6`"). The cause is a trap worth recording: the `[1s|4e|11m]` layout has **eleven** mantissa bits, but the far more familiar IEEE `binary16` layout has **ten**. An encoder written from memory as `(u >> 13) & 0x3FF` yields `0xD0E6` for `-9.8` (decoding to `-8.898438`, a `0.9 m/s²` error) and `0x5200` for `12.0` (decoding to `10.0`). **A one-line sanity gate catches it instantly: if `12.0`, `-6.5` and `3.0` do not round-trip exactly, the mantissa width is wrong.** That gate is now the last check in the tool.
+
+### 19.7 New tool
+
+`docs/protocol/tools/lua-const-verify.py` — checks all three properties above and exits non-zero on any disagreement. It reads the Lua as **CP949** (UTF-8 raises or produces mojibake on the Korean comments) and keeps the two `STATE_` namespaces distinct.
+
+Tally: **`12` fixed defects**, **`1` live doubt** (`.rep` on-disk layout only). This pass found no new defect in the specification; it closed two documentation gaps (namespace ambiguity, zone geometry) and confirmed one previously-unverified numeric claim.
