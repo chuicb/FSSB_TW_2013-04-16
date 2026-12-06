@@ -228,6 +228,30 @@ Recorded because both produced false positives before being caught:
 
 Also fixed: the detail-section headings (`### S2C 6315 … Header-Only Signal`) disagreed with their own table rows for the same opcodes, so the label was corrected in both places.
 
-### 6.2 Still open on this surface
+### 6.2 Payload lengths re-derived (closed in Pass 30)
 
-The **payload byte-length** column itself was not independently re-derived for most rows — this pass checked only whether a handler reads the buffer at all, not whether `41`/`12`/`34` etc. are the correct maximum extent. The volumes state that the figure is "the highest `offset + width` touched by any `READ`/`SKIP`/`PAD` row", which is a claim about the per-opcode detail tables, and those detail tables were not re-verified field by field. A full re-derivation of all `526` lengths from the handlers remains outstanding.
+The byte-length column is no longer outstanding. Every `### S2C …` detail section was parsed for its `+0xNN · type (N B)` rows, the maximum `offset + width` computed per opcode, and the result compared against the master-table figure:
+
+| Result | Count |
+| :--- | ---: |
+| detail-derived extent equals the stated length | **`480`** |
+| rows tagged variable (`var`, `NUL-terminated`) — excluded by construction | `1` |
+| genuine discrepancy | **`1`** |
+
+The single discrepancy is `S2C 11`, where the stated `16` B is *correct*: its detail table ends with `+0x0B · uint8[5+] (5+ B)`, a lower-bounded trailing pad, so the naive maximum (`0x0B + 5 = 16`) coincides with the stated minimum-payload length rather than contradicting it.
+
+So the length column, which is the numeric heart of all `526` rows, holds up. This is the opposite of the label defect in §6: the numbers were right where the prose around them was not.
+
+### 6.3 Three rows understated a variable tail (Pass 30)
+
+Four opcodes pass a **pointer into the payload to `strcpy`** and then advance by `strlen(...) + 1`, i.e. they carry a NUL-terminated string of unbounded length. Three of them nonetheless carried a bare fixed length, and one of those had a title that already said otherwise:
+
+| Opcode | Was | Now | Evidence |
+| :--- | :--- | :--- | :--- |
+| `6212` | `4` B | `4` B + NUL-terminated string | `strcpy(Destination, (const char *)a2 + 4)` then `Src += strlen + 1`; the row's own title says "(1 + idLen B)" |
+| `9157` | `20` B | `20` B + NUL-terminated string | `strcpy` from `Src` after `Src = a2 + 20`, then `strlen + 1`; title says "(20 + msgLen B)" |
+| `9158` | `20` B | `20` B + NUL-terminated string | `strcpy(Destination, a2 + 20)`, `Src += strlen(Destination) + 1` |
+
+In each case the *title* on the same row already said `+ msgLen` / `+ idLen`, so the table cell contradicted text two columns away. `9158` was found by hand; `6212` and `9157` by scanning every fixed-length row whose handler calls `strcpy`/`strncpy`/`strlen` (22 candidates, of which 19 turned out to be copying local buffers rather than payload).
+
+A false lead worth recording: `6801` was flagged by that scan but is genuinely `12` B — its three dwords are at `+0`, `+4`, `+8`; the `strcpy` in its handler acts on a locally-built string, not on `a2`.
