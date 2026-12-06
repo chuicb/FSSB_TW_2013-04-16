@@ -85,11 +85,15 @@ The surrounding control flow is a textbook self-recovery relaunch, in this order
 
 The function also carries the AhnLab error-code vocabulary — `AU_MLWT`, `AU_RV`, `CE_SEHF`, `CE_SEHF_EAE`, `CF_AU`, `CM_SMS`, `CM_SMS_EAE`, `CP_AU`, `GECP_EC`, `GECP_EC_WHILE` — which is what identifies it as HackShield's recovery/relaunch path rather than generic process management. Two callers exist (`sub_CCD018`, `sub_CCFEE1`), so it is live code, not a dead function.
 
-**Why the earlier scan missed it:** the check was run against `.rdata` and the raw PE byte stream, but the string is materialised on the stack by `strcpy` from an immediate — the decompiler prints it as a literal, yet it is not a contiguous `.rdata` string that a `find(b"ASRY")` over section data would locate. **A string present in the decompiled listing but absent from `.rdata` is still compiled into the binary.** This is a scan-scope error, not a decompiler error: **`find(b"ASRY")` over `.rdata` or over the raw PE returns `-1` even though the string is present in the listing.**
+**Why the earlier scan missed it — and what is *not* yet known.** A raw byte scan for `ASRY`, `/ASR` and `YRSA` returns `-1` across every section of `FreeStyleU_DEVM.exe` and across all `848` files in the tree, yet the listing plainly contains `strcpy(v33, "/ASRY");` at `0x00CCD686`. So the string is compiled without being stored as contiguous bytes. **Its exact encoding was not resolved:** searching `0x00CCD686`–`0x00CD2000` found no contiguous `movb $0x41/$0x53/$0x52/$0x59` run and no `0x59525341`-style dword immediate. An earlier draft of this entry asserted a `movb`-per-character construction; that assertion was unverified and has been removed. The **fact** of compilation is certain (it is in the listing); the **mechanism** is an open micro-question with no bearing on behaviour.
+
+**A string present in the decompiled listing but absent from `.rdata` is still compiled into the binary.** That much the `/ASRY` case settles. This is a scan-scope error, not a decompiler error: **`find(b"ASRY")` over `.rdata` or over the raw PE returns `-1` even though the string is present in the listing.**
 
 **Standing rule (added Pass 55):** a literal that appears in `FreeStyleU_DEVM.exe.c` is compiled into the binary *somewhere*; if a byte scan of one section does not find it, scan the decompiled listing instead. Absence from `.rdata` is not absence from the executable. `strcpy`/`memcpy`-materialised immediates are the common case.
 
 **Conclusion:** the row's citation of `"/ASRY"` at `0x00CCD686` as "AhnLab's self-recovery relaunch switch" is **accurate and verifiable**. The `HackShield QA Bypass File` table entry needs no change. No defect; the spec text stands as written.
+
+**Refinement (Pass 56).** Reading the branch that emits the switch shows the relaunch target precisely: on `LastError == 0x30000090` the code formats `%s\Update` and `%s\autoup.exe`, probes it with `CreateFileA`, and **only if `autoup.exe` exists** appends `/ASRY` and relaunches `<ExeDir>\Update\autoup.exe /ASRY`. If it is absent the `CF_AU` branch logs and does not relaunch. So the switch belongs to the **standalone auto-updater**, not to a relaunch of the game client.
 
 ---
 
@@ -1224,3 +1228,50 @@ Two corrections follow:
 - `sub_AA8140` initialises `v9[67] = 0` before reading, so the status word is well-defined for packets that carry it.
 
 Tally: **`11` fixed defects**, **`1` live doubt** (`.rep` layout only).
+
+---
+
+## 27. Pass 56 — the "not compiled" list re-audited: one real error, one honest admission
+
+Pass 55 established that `/ASRY` was a false negative caused by scanning only `.rdata`. That raises the obvious follow-up: **the other entries on the same "not compiled anywhere" list carry the same risk.** All were re-tested against three surfaces — the decompiled listing, raw bytes of every section of `FreeStyleU_DEVM.exe`, and raw bytes of all `848` files in the tree. The scan was first validated against a known positive (`FSBTOURNAMETTEST`, found in `.rdata`).
+
+| Value | Listing | `.exe` sections | Whole tree | Verdict |
+| :--- | :---: | :---: | :---: | :--- |
+| `23514` | `0` | `0` | `0` | **correctly** runtime-derived — `RC4-MD5` of the patch header |
+| `203.73.22.71` | `0` | `0` | `0` | **correctly** external — `Option.ini` line `12`, `IP=203.73.22.71` |
+| `patch2k8.fsonline.com.tw` | `0` | `0` | `0` | **correctly** external |
+| `HSUpdate` version strings | `0` | `0` | `0` | **correctly** external |
+| **`wasabii.com.tw`** | `0` | `0` | **`4` in `text_data.pak`** | ❌ **the claim was wrong** |
+| `/ASRY` | **`1`** | `0` | `0` | compiled, encoding unresolved (§3.2) |
+
+### 27.1 The real error — `wasabii.com.tw` IS shipped
+
+Volume 09's notice listed "the `wasabii.com.tw` URLs" among values **not compiled into any binary**. They are not in the executable, but they are shipped, as `text_data.pak` string resources:
+
+| Resource key | Value |
+| :--- | :--- |
+| `T_URL_VSLOBBY_NOTICE1/2/3` | `http://fs.wasabii.com.tw/01_Notice/inGame/list.aspx` |
+| `T_URL_CLUB_002` | `http://www.wasabii.com.tw/freestyle/go.aspx?to=clubhome&clubid=%d` |
+
+`4` occurrences total. This matters for an emulator: these are **live client-facing endpoints resolved from the data layer**, not dead constants — the client can and will navigate to them. "Not compiled" was true of the `.exe` and false of the distribution, and the notice's framing ("NOT compiled into any binary") invited the wrong conclusion. Corrected in Vol 09 to distinguish *executable* from *corpus*, with both keys cited.
+
+### 27.2 The honest admission — the `/ASRY` mechanism
+
+Pass 55's entry asserted the string is built by `movb` immediates. That was **unverified and is now withdrawn.** Re-testing found no contiguous `movb $0x41/$0x53/$0x52/$0x59` run anywhere in `0x00CCD686`–`0x00CD2000`, and no `0x59525341`-style dword immediate. A raw scan for `ASRY`, `/ASR` and `YRSA` returns nothing across every section and every file — while the listing clearly shows `strcpy(v33, "/ASRY")`. **The compilation fact is certain; the encoding is not.** Recorded as an open micro-question rather than papered over with a plausible story. It has no behavioural consequence: the string reaches the command line either way.
+
+### 27.3 Refinement to §3.2 — what `/ASRY` actually relaunches
+
+Reading the emitting branch rather than just the literal changes the sentence-level meaning:
+
+1. `LastError == 0x30000090` → `TerminateProcess(…, 1)`.
+2. Format `%s\Update` → `v29`; format `%s\autoup.exe` → `FileName`.
+3. `CreateFileA(FileName, …)`; **if it fails**, log `CF_AU 0x%x in 0x%x` and do **not** relaunch.
+4. **If it succeeds**: `strcpy(v33, "/ASRY")`, format `"%s" %s` → `v24`, `CreateProcessA`.
+
+So the relaunch target is **`<ExeDir>\Update\autoup.exe /ASRY`** — the standalone auto-updater, not the game client. The switch is therefore the auto-updater's recovery flag, which is consistent with the AhnLab error-code vocabulary in the surrounding format strings. §3.2 and Vol 02 §1.1 both updated to say this precisely.
+
+### 27.4 Standing rule extended
+
+The Pass 55 rule was *"a literal in the listing is compiled somewhere; absence from `.rdata` is not absence from the executable."* Add the converse, learned here: **absence from the executable is not absence from the distribution.** Check the `.pak` archives and data files before declaring a value fabricated or external; `text_data.pak` alone carries the client's URL table.
+
+Tally unchanged: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep`), plus one open micro-question (§27.2, no behavioural effect).

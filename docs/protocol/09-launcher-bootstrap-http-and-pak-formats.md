@@ -733,7 +733,14 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 
 ## 11. Master Hardcoded Constants, Cryptographic Seeds, URLs, & Developer Backdoors Reference
 
-> **⚠ Read this first: five of these values are NOT compiled into any binary.** `23514`, `203.73.22.71`, `patch2k8.fsonline.com.tw`, the `wasabii.com.tw` URLs and the `HSUpdate` version strings are external or runtime-derived. (`"/ASRY"` was previously listed here in error — it **is** compiled in: `strcpy(v33, "/ASRY")` inside `sub_CCD686` at `0x00CCD686`. See `AUDIT-inventory.md` §3.2.) In particular **`203.73.22.71:10001` ships in `Option.ini`, not in the executable** (`0` occurrences in `FreeStyleU_DEVM.exe` *and* `FSLauncher.exe`; the launcher references `Option.ini` `15` times). A re-implementation that hardcodes it works against this build only. Full provenance table: [`AUDIT-inventory.md`](AUDIT-inventory.md) §6.
+> **⚠ Read this first: these values are not compiled *into an executable*.** `23514` (runtime-derived by `RC4-MD5`), `203.73.22.71` (ships in `Option.ini`), `patch2k8.fsonline.com.tw`, and the `HSUpdate` version strings are external or runtime-derived — `0` byte-level occurrences across all `848` binaries and archives in the tree.
+>
+> Two corrections to this notice, both verified by exhaustive scan:
+>
+> - **`"/ASRY"` is NOT present as `.rdata` bytes, yet it IS compiled.** A byte scan over every section of `FreeStyleU_DEVM.exe` returns `-1` for `ASRY`, `/ASR` and `YRSA`, and over all `848` files in the tree likewise nothing — while the decompiled listing shows `strcpy(v33, "/ASRY");` at `0x00CCD686`. The construction method was not resolved here (no contiguous `movb` byte-sequence and no dword immediate could be located); the *fact* of compilation is established by the listing, the *encoding* is not. See `AUDIT-inventory.md` §3.2.
+> - **The `wasabii.com.tw` URLs ARE shipped** — not in the executable, but as `text_data.pak` string resources (`4` occurrences): `T_URL_VSLOBBY_NOTICE1/2/3` = `http://fs.wasabii.com.tw/01_Notice/inGame/list.aspx`, and `T_URL_CLUB_002` = `http://www.wasabii.com.tw/freestyle/go.aspx?to=clubhome&clubid=%d`. They are data-plane configuration, so "not compiled" was true of the `.exe` and false of the corpus.
+>
+> In particular **`203.73.22.71:10001` ships in `Option.ini`, not in the executable** (`0` occurrences in `FreeStyleU_DEVM.exe` *and* `FSLauncher.exe`; the launcher references `Option.ini` `15` times). A re-implementation that hardcodes it works against this build only. Full provenance table: [`AUDIT-inventory.md`](AUDIT-inventory.md) §6.
 
 Every hardcoded cryptographic constant, protocol magic, network endpoint, anti-cheat credential, registry path, and developer/QA backdoor compiled into `FreeStyleU_DEVM.exe` and its companion PE binaries (`TW 2013-04-16`) is consolidated below for rapid emulator and auditing lookup:
 
