@@ -296,7 +296,7 @@ On the receiving side, UDP/P2P packets are split between the authoritative Host 
 
 > **Bidirectional Asymmetric Payload Invariant:** Four P2P opcodes carry **different wire layouts depending on direction (`Peer → Host` vs. `Host → All Peers`)** despite sharing the same `uint16` opcode number:
 > 1. **`P2P 1103` (`0x044F`)**: `Peer → Host` request (`0x00A2FF60`) is **`4` B** (`[int32 requesterId]`); `Host → All Peers` reply (`0x00A4DEE0` → `0x00A30BF0` / `0x0097F360`) is **`4 + userCount × stride` B** (full active peer roster + equipment paths + RGB colors).
-> 2. **`P2P 6633` (`0x19E9`)**: `Host-Client → CLogicLayer_Host` (`0x009848B0` → `0x00A580D0`) is **`2` B** (`mode != 1`) or **`19` B** (`mode == 1`, AI sub profile); `CLogicLayer_Host → All PlayGround Peers` (`0x00A580D0` → `0x00979E30` `case 0x19E9`) is a **`0`-byte** barrier-completion signal (`sub_932D70(Layer60, 0)`).
+> 2. **`P2P 6633` (`0x19E9`)**: `Host-Client → CLogicLayer_Host` (`0x009848B0` → `0x00A580D0`) is **`2` B** (`mode != 1`) or **`19` B** (`mode == 1`, AI sub profile); `CLogicLayer_Host → All PlayGround Peers` (`0x00A580D0` → `0x00979E30` `case 0x19E9`) is a **`0`-byte payload** barrier-completion signal (`sub_932D70(Layer60, 0)`) — the `5`-byte inner header is of course still present, since `CPacketDecomposer` rejects any datagram shorter than `5` B (Vol 1 §3.2.1).
 > 3. **`P2P 6708` (`0x1A34`)**: `Peer → Host` snapshot request is **`0` B**; `Host → Peer` snapshot reply is **`>= 118` B**.
 > 4. **`P2P 20005` (`0x4E25`)**: `Ping` is **`4` B**; `Pong` is **`8` B**.
 

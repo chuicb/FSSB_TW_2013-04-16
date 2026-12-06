@@ -326,3 +326,4 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `CTCPPacketCoder` | `50/50` encode→decode round-trips over payload lengths `0..300` B | reference class Vol 1 §2.6 / §2.6.1 |
 | `float16` codec | `20,000`-sample sweep, max abs error `0.007213` over `±16 m`; overflow wraps at `511.875` | Vol 1 §4.1 numeric-envelope table |
 | `C2S` send contract | `413/413` sites share one `B_COM_SEND` prologue; `0` live `32118` telemetry exits | Vol 1 §7 taxonomy |
+| `CPacketComposer` envelope | `6/6` boundary cases reproduce (`16,379` accept / `16,380` reject / `4` B reject / `0`-B accept / corrupt-checksum reject) | Vol 1 §3.2.1 + §3.3.1 |

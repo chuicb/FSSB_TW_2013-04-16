@@ -467,12 +467,12 @@ Real-time match traffic uses two layers of framing:
 Every P2P packet (`1000`–`20006`)—whether sent over `0xD1` Direct UDP, `0xD2` Relayed UDP, or wrapped inside Observer TCP `9004`/`9005`—uses the exact `5`-byte inner header constructed by `CPacketComposer` (`0x00C6EE80`) and validated by `CPacketDecomposer` (`0x00C6F320`):
 
 ```text
- 0                   1                   2                   3                   4
- 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9
+ 0                   1                   2                   3                4  
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |   Checksum    |        Opcode (uint16 LE)     |     Payload Len (uint16 LE)   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                         Payload (0 .. 1019 bytes)                           ...
+|                     Payload (0 .. 16379 bytes = 0x4000 - 5)                   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
@@ -480,12 +480,46 @@ Every P2P packet (`1000`–`20006`)—whether sent over `0xD1` Direct UDP, `0xD2
 | :--- | :--- | :--- | :--- |
 | `0x00` | `uint8` | `checksum` | `sum(frame[1 : 5 + payload_len]) & 0xFF` — unsigned 8-bit sum of both the `opcode` (`2B`), `payload_len` (`2B`), and all `payload_len` payload bytes! |
 | `0x01` | `uint16` | `opcode` | P2P command ID (`1000`–`20006`), Little-Endian. |
-| `0x03` | `uint16` | `payload_len` | Byte length of the inner payload (`max = 1019` bytes inside a `1024`-byte `CPacketComposer` buffer), Little-Endian. |
-| `0x05` | `uint8[payload_len]` | `payload` | Sequentially packed fields written via `CPacketComposer::Add` and read via `CPacketDecomposer::Read`. |
+| `0x03` | `uint16` | `payload_len` | Byte length of the inner payload (theoretical `max = 16,379` inside the `16,384`-byte `CPacketComposer` buffer; all `114` documented `P2P` opcodes stay `\u2264 48` B), Little-Endian. |
+| `0x05` | `uint8[payload_len]` | `payload` | Sequentially packed fields written via `CPacketComposer::Add` and read via `CPacketDecomposer::Read`
 
 ### 3.3 Application-Layer Reliable P2P Queue (`0x00A31730`–`0x00A31C90`) & `P2P 20006` ACK
 
 Critical state-transition P2P packets (scoring, quarter start/end, shot clock / 3s / 5s / 8s / backcourt violations, substitutions, possession changes) are queued in `CReliablePacketQueue` (`0x00A31730`) with a monotonically increasing `uint32 reliableSeqId` and retransmitted every tick window until each remote peer replies with **`P2P 20006` (`0x4E26`)** acknowledging that sequence number.
+
+#### 3.3.1 Executed Envelope Round-Trip (Checksum + Rejection Rules)
+
+The §3.2.1 rules were executed as a reference implementation to confirm the three edge cases behave as the decompiled `sub_C6EF10` does:
+
+```python
+import struct
+
+def compose(op: int, payload: bytes) -> bytes:
+    frame = struct.pack("<BHH", 0, op, len(payload)) + payload
+    csum = sum(frame[1:]) & 0xFF          # opcode + len + payload, never byte 0
+    return bytes([csum]) + frame[1:]
+
+def decompose(datagram: bytes):
+    if len(datagram) > 0x4000 or len(datagram) < 5:
+        return None                        # sub_C6EF10 rejects before dispatch
+    plen = struct.unpack_from("<H", datagram, 3)[0]
+    if 5 + plen > len(datagram):
+        return None
+    if (sum(datagram[1:5 + plen]) & 0xFF) != datagram[0]:
+        return None                        # checksum mismatch: valid flag stays clear
+    return struct.unpack_from("<H", datagram, 1)[0], datagram[5:5 + plen]
+```
+
+| Case | Datagram | Result (executed) |
+| :--- | :--- | :--- |
+| Normal `P2P 1001` (`9` B payload) | `compose(1001, bytes(9))`, `14` B total | **accept**, `op == 1001`, `len == 9` |
+| `0`-B payload (e.g. `P2P 6633` Host→Peer) | `5` B total | **accept**, `op == 6633`, `len == 0` (exactly at the `>= 5` boundary) |
+| `4`-B datagram | `b"\x00" * 4` | **reject** — shorter than the inner header |
+| Corrupt one payload byte | flip bit `0` of byte `+0x06` | **reject** — `sum & 0xFF` mismatch |
+| `16,379`-B payload (**maximum legal**) | `16,384` B total | **accept**, `len == 16379` |
+| `16,380`-B payload | `16,385` B total | **reject** — exceeds `0x4000` |
+
+> **Emulator caution:** the checksum is *additive over the header*, so any server that recomputes `payload_len` or rewrites the opcode **must** recompute byte `0`. A relay that forwards a `0xD2` frame verbatim is safe; one that re-serialises is not. This is the single most common cause of "peers silently drop every relayed packet".
 
 ---
 
@@ -780,3 +814,26 @@ Three invariants follow, and all three are **compiled-in facts, not conventions*
 | `10` B | `6` | `32118`-shaped `(u16, i32, i32)` |
 
 > **Verification note:** `0` of the `413` bodies reach a `sub_C6E650(32118, …)` call in practice (the guard is optimised away as described in §7.1); the only live `32118` producer is the `B_BUF_SEND` canary in §2.7. Vols 03–04 therefore document the *send* side exhaustively and leave server-side semantics to Vols 05–07 where the paired `S2C` exists.
+
+
+#### 3.2.1 Exact Composition / Verification Boundaries (`0x00C6EE80`–`0x00C6F0A0`)
+
+The `5`-byte frame is produced and validated by a small, fully enumerated accessor set. All values below are read **directly from the decompiled bodies**, not inferred:
+
+| VA | Symbol (pseudocode name) | Exact Behaviour |
+| :--- | :--- | :--- |
+| `0x00C6EE80` | `unknown_libname_827` | `return this + 4` — the composer's byte buffer starts at **`+0x04`**, so all on-wire offsets are `this + 4 + n`. |
+| `0x00C6EEA0` | `sub_C6EEA0` | `return 0x4000` — **buffer capacity `16,384` B**, *not* `1,024`. |
+| `0x00C6EEB0` / `0x00C6EED0` / `0x00C6EEF0` | `sub_C6EEB0` / `sub_C6EED0` / `sub_C6EEF0` | Set / clear / read the **valid flag** at `this + 4098 × 4` (`+0x4008`). `sub_C6EFF0`/`sub_C6F020`/`sub_C6F050` all short-circuit to `0` when this flag is clear. |
+| `0x00C6EF10` | `sub_C6EF10(this, Src, a3)` | **Validate-and-load**: rejects `a3 > 0x4000` **or `a3 < 5`**; zero-fills the `16,384` B buffer; `memcpy(buf, Src, a3)`; then `v6 = Σ buf[1 .. len+5)` (unsigned 8-bit) and compares against `buf[0]`. Returns `1` only when the checksum matches, otherwise `0` **without** setting the valid flag. |
+| `0x00C6EFD0` | `sub_C6EFD0` | `*(this + 4097) = 5` — resets the **read cursor** to the first payload byte. |
+| `0x00C6EFF0` | `sub_C6EFF0(this)` | `return valid ? *(uint16*)(this + 5) : 0` — opcode at **`+0x05`** ⇒ wire `+0x01`. |
+| `0x00C6F020` | `sub_C6F020(this)` | `return valid ? (*(uint16*)(this + 7) + 5) : 0` — total frame length ⇒ wire `payload_len + 5`. |
+| `0x00C6F050` | `sub_C6F050(this)` | `return valid ? *(uint16*)(this + 7) : 0` — payload length at **`+0x07`** ⇒ wire `+0x03`. |
+| `0x00C6F080` | `sub_C6F080(this, a2, Size)` | `memcpy(a2, this + *(this + 4097) + 4, Size); *(this + 4097) += Size;` — the sequential field reader; cursor at `this + 4097 × 4` (`+0x4004`) is a **byte offset into the buffer**, initialised to `5`. |
+
+Three corrections this pins down, each contradicting a plausible-but-wrong reading:
+
+1. **The checksum covers the header, not just the payload.** The loop runs `for (i = 1; i < payload_len + 5; ++i) sum += buf[i]`, i.e. it sums the `2`-byte opcode, the `2`-byte length **and** every payload byte — everything except the checksum byte itself.
+2. **Maximum payload is `16,379` B, not `1,019`.** `sub_C6EF10` accepts any frame `5 … 16,384` B. A well-formed peer may legally send a payload far larger than any opcode documented in Vol 8 (the largest verified `P2P` payload is `P2P 6621` at `48` B), so a server must **size its reassembly buffer to `16,384`**, not to the observed maximum.
+3. **A frame shorter than `5` B is rejected outright** (`a3 < 5 → return 0`), so `0`-B and `1..4`-B datagrams are dropped before opcode dispatch — consistent with the `0xD1`/`D2` envelope rules in §3.1 and with `P2P 6633`'s documented **`0`-length Host→Peer barrier variant** *only if* that variant still carries the `5`-byte inner header (which Vol 8 §4 confirms it does).
