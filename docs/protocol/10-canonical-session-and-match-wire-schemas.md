@@ -60,7 +60,7 @@ Every connection or reconnection on `CTCPClient` #1 (`Auth`, `Channel`, `Game/Lo
 | Step | Dir | Raw Wire Header (`8` B) | Payload | Exact State Transition |
 | :---: | :---: | :--- | :--- | :--- |
 | **1** | `C2S` | `00 00 00 00 0A 00 00 00` | `0` B | Client sends uncoded **`C2S 10`** immediately after `connect()` completes. |
-| **2** | `S2C` | `00 00 00 00 0B 00 10 00` | `>= 16` B (`P`) | Server replies with uncoded **`S2C 11`**. Client extracts:<br>• `skey = *(uint32 *)(P + 3) ^ 0x453AAF39` *(unaligned `+3`)*<br>• `ckey = *(uint32 *)(P + 7) ^ 0x177EDF12` *(unaligned `+7`)*<br>Derives `x = skey ^ ckey`, `c_enc = x ^ 0xAAAAAAAA`, `s_dec = x ^ 0x55555555`, `rx_seq = x & 0xFFF`, `tx_seq = rx_seq ^ 0xCCC`, and sets **`m_bCodedRecv = 1`**. |
+| **2** | `S2C` | `00 00 00 00 0B 00 10 00` | `>= 16` B (`P`) | Server replies with uncoded **`S2C 11`**. Client extracts:<br>• `skey = *(uint32 *)(P + 3) ^ 0x453AB2F9` *(unaligned `+3`)*<br>• `ckey = *(uint32 *)(P + 7) ^ 0x177EEA12` *(unaligned `+7`)*<br>Derives `x = skey ^ ckey`, `c_enc = x ^ 0xAAAAAAAA`, `s_dec = x ^ 0x55555555`, `rx_seq = x & 0xFFF`, `tx_seq = rx_seq ^ 0xCCC`, and sets **`m_bCodedRecv = 1`**. |
 | **3** | `C2S` | `00 00 00 00 0C 00 00 00` | `0` B | Client sends uncoded **`C2S 12`**, then immediately sets **`m_bCodedSend = 1`**. All subsequent packets in both directions use shuffled, rolling-key `CTCPPacketCoder` framing. |
 
 ### 2.2 Pre-Login File MD5 Integrity Loop (`m_Versioncheck == 1`, `dword_11B6918`)

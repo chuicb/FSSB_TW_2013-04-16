@@ -126,7 +126,7 @@ Feeding all `372` sized `S2C` bodies (`334` non-zero + `38` header-only) through
 
 ## 4. Interop Contract Extracted From the Run
 
-1. **`S2C 11` must be built by `build_s2c_11_handshake`, never re-framed.** Its body is `[3 pad][u32 skey^0x453AAF39][u32 ckey^0x177EDF12][5 pad]` and it travels **uncoded** (`[u32 0][u16 11][u16 len]`). Running those 16+ bytes through `encode_s2c` produces a frame the client rejects *before* it can derive keys, because RX is armed only after this packet parses.
+1. **`S2C 11` must be built by `build_s2c_11_handshake`, never re-framed.** Its body is `[3 pad][u32 skey^0x453AB2F9][u32 ckey^0x177EEA12][5 pad]` and it travels **uncoded** (`[u32 0][u16 11][u16 len]`). Running those 16+ bytes through `encode_s2c` produces a frame the client rejects *before* it can derive keys, because RX is armed only after this packet parses.
 2. **The coder is stateless per frame, stateful per session.** `tx_seq`/`rx_seq` step on every frame, so a server that skips a frame (a dropped heartbeat) desynchronises the **tag**, not the payload. The harness serves `372` `S2C` frames from a single armed pair with no reset (and a second pair for `395` `C2S` frames) — the only usage pattern the client supports.
 3. **`0`-byte payloads are first-class on both planes.** `C2S 2/10/12` and the `38` header-only `S2C` encode to a bare header; there is no "empty means absent" convention anywhere in the coder, the composer or the `.rep` writer.
 

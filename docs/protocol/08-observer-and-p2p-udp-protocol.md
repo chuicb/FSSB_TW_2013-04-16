@@ -123,19 +123,55 @@ Enabled in Taiwan by `m_Observer == 1` (`dword_11B69A0`) and `m_FullObserver == 
 
 ### 2.2 Complete Observer TCP Opcode Specification (`9000`–`9009`)
 
+> **⚠ Correction (Pass 27) — this table's "Function VA" column is unreliable and five of the nine opcodes are not present in the binary.**
+>
+> Two independent checks were run against `FreeStyleU_DEVM.exe`:
+>
+> 1. **The opcode literals.** Only `0x2329` (`9001`), `0x232D` (`9005`), `0x232E` (`9006`) and `0x232F` (`9007`) appear anywhere in the decompiled program. `0x2328` (`9000`), `0x232A` (`9002`), `0x232C` (`9004`), `0x2330` (`9008`) and `0x2331` (`9009`) have **zero** occurrences — not in a `switch`, not as a comparison, not as a constant. Their payload layouts and semantics in the table below are therefore **not evidence-backed** and should be treated as unverified.
+> 2. **The cited VAs.** Five of the nine point *into the middle* of a function rather than at its entry:
+>
+> | Opcode | Cited VA | Actual enclosing function | Delta | What that function really is |
+> | :---: | :--- | :--- | :---: | :--- |
+> | `9001` | `0x00B0C140` | `0x00B0BE80` | `+0x2C0` | `CObserverSystem::Process_RoomUserList` |
+> | `9005` | `0x00B0C1D0` | `0x00B0BE80` | `+0x350` | `CObserverSystem::Process_RoomUserList` |
+> | `9006` | `0x00B0C290` | `0x00B0BE80` | `+0x410` | `CObserverSystem::Process_RoomUserList` |
+> | `9007` | `0x00B0C2C0` | `0x00B0BE80` | `+0x440` | `CObserverSystem::Process_RoomUserList` |
+> | `9008` | `0x00B0C2F0` | `0x00B0BE80` | `+0x470` | `CObserverSystem::Process_RoomUserList` |
+> | `9009` | `0x00B0BE70` | `0x00B0BE50` | `+0x20` | `sub_B0BE50` (no stream-end logic found) |
+>
+> `sub_B0BE80` is the handler for **`S2C 6017` (`0x1781`, Room & PlayGround Team Member Roster Sync)** — Vol 5 §`6017` registers it as exactly that, and its three `sub_5A7FD0` assertions all name `"CObserverSystem::Process_RoomUserList"`. It contains an inner `switch (v62)` with only `case 1..4` and no `0x2328..0x2331` cases, and its three call sites are the dispatchers for `0x5DD` (`1501`), `0x1781` (`6017`) and `0x178E` (`6030`) — none of which are Observer opcodes. Pointing five Observer opcodes at five offsets inside a roster-sync handler is therefore a mis-attribution, not a layout.
+>
+> **What *is* verified — the real Observer dispatcher.** `sub_B0B290` (`0x00B0B290`) is the Observer receive loop, and it is the one place the Observer opcodes genuinely appear:
+
+```c
+while ( sub_C6E950(&v26) != 0 ) { if ( v26 == 5 ) { sub_B0B210(this); return 0; } }
+sub_C6E8C0();
+while ( sub_C6E920(&v24, &v25, (char *)v22) != 0 )
+  switch ( (unsigned __int16)v24 ) {
+    case 0x232Du:  /* 9005 -- viewer download frame: u8 category, u32 relTickMs, inner CPacketDecomposer frame */
+    case 0x232Eu:  /* 9006 */
+    case 0x232Fu:  /* 9007 */
+    case 0x2329u:  /* 9001 -- u32/u32 stream ids, then emits C2S 8061 */
+  }
+```
+
+The `0x232D` body reads exactly what §2.2 claims for `9005`: a byte (`SLOBYTE(v22[0])`), a dword at `+1` (`relTickMs`), then `sub_C6EF10(v21, &v22[1]+1, v25-5)` decompressing the inner P2P frame — and it then drives an adaptive-jitter computation over `this+76`/`+80`/`+84`/`+88`/`+92`/`+96`, which is the §2.3 playback-speed controller. The `0x2329` body emits `sub_C6E600(8061, …)`. So the payload layouts for `9001`/`9005`/`9006`/`9007` are sound; what was wrong was only the VA attribution, which should be `0x00B0B290` for all four.
+
+**Net effect on §2.1:** the claim that a viewer "connects plaintext TCP and sends `OBS C2S 9002`, receiving `9005`/`9006`/`9007`/`9008`" is **not supported by the code**. `9000`/`9002`/`9004`/`9009` do named entry points that exist (`sub_B0AEE0`, `sub_B0B0A0`, `sub_B0BD80`, `sub_B0BE50`), but without any opcode literal tying them to the Observer port, so the direction and the opcode numbers remain unverified. Only the `0x232D`/`0x232E`/`0x232F` bodies inside `sub_B0B290` (§2.3) are anchored to real code.
+
 All Observer TCP frames use the **unencrypted 8-byte Lurker header** (`[uint32 0, uint16 opcode, uint16 payloadLen]`):
 
 | Opcode | Hex | Dir | Payload Len | Function VA | Exact Byte-Level Payload Layout & Semantics |
 | :---: | :---: | :---: | :---: | :--- | :--- |
-| **`9000`** | `0x2328` | C2S | `0` B | `0x00B0AEE0` | **Broadcaster Register:** Empty payload. Initializes a new live match stream slot on the Observer Server (`this[2]=1`, `this[3]=0`). |
-| **`9001`** | `0x2329` | S2C | `12` B | `0x00B0C140` | **Broadcaster Stream Assigned:**<br>• `+0x00`: `uint32 statusOrNodeId`<br>• `+0x04`: `uint32 streamIdA` (`v5`)<br>• `+0x08`: `uint32 streamIdB` (`v6`)<br>Triggers immediate Primary TCP **`C2S 8061`** (`[uint32 streamIdA, uint32 streamIdB]`, `8` B). |
-| **`9002`** | `0x232A` | C2S | `8` B | `0x00B0B0A0` | **Viewer Subscribe:**<br>• `+0x00`: `uint32 streamIdA` (`Src`)<br>• `+0x04`: `uint32 streamIdB` (`a5`)<br>Subscribes viewer (`this[2]=0`, `this[3]=1`, initial buffer target `10` s). |
-| **`9004`** | `0x232C` | C2S | `5 + frameLen` | `0x00B0BD80` | **Broadcaster Upload Frame:**<br>• `+0x00`: `uint8 frameCategory` (`a2`: `0` = normal P2P tick frame, `1` = keyframe/state snapshot `P2P 6708`)<br>• `+0x01`: `uint32 relTickMs` (`GetTickCount() - matchStartTick`)<br>• `+0x05`: `uint8 innerP2PFrame[frameLen]` — Complete inner `CPacketComposer` frame (`[u8 sum, u16 p2pOp, u16 p2pPayloadLen, payload]`, where `frameLen = 5 + p2pPayloadLen`). |
-| **`9005`** | `0x232D` | S2C | `5 + frameLen` | `0x00B0C1D0` | **Viewer Download Frame:** Identical layout to `9004`:<br>• `+0x00`: `uint8 frameCategory`<br>• `+0x01`: `uint32 relTickMs`<br>• `+0x05`: `uint8 innerP2PFrame[frameLen]`<br>Queued in viewer playback ring buffer and dispatched into `CLogicLayer_Game::P2P` (`0x00A25300`) when playback clock reaches `relTickMs`. |
-| **`9006`** | `0x232E` | S2C | `0` B | `0x00B0C290` | **Stream Ready / Start Playback:** Marks viewer stream synchronized and begins playback clock. |
-| **`9007`** | `0x232F` | S2C | `0` B | `0x00B0C2C0` | **Stream Error / Unavailable:** Match stream not found or expired; aborts viewer connection. |
-| **`9008`** | `0x2330` | S2C | `0` B | `0x00B0C2F0` | **Broadcast Ended (`EOF`):** Broadcaster finished the match (`9009`); viewer plays remaining buffered frames until empty, then exits match view. |
-| **`9009`** | `0x2331` | C2S | `0` B | `0x00B0BE70` | **Broadcaster End Stream:** Sent by Broadcaster at match conclusion prior to closing Observer TCP socket. |
+| **`9000`** | `0x2328` | C2S | `0` B | *no literal; `0x00B0AEE0` unverified* | **Broadcaster Register:** Empty payload. Initializes a new live match stream slot on the Observer Server (`this[2]=1`, `this[3]=0`). |
+| **`9001`** | `0x2329` | S2C | `12` B | **`0x00B0B290`** (`case 0x2329`) | **Broadcaster Stream Assigned:**<br>• `+0x00`: `uint32 statusOrNodeId`<br>• `+0x04`: `uint32 streamIdA` (`v5`)<br>• `+0x08`: `uint32 streamIdB` (`v6`)<br>Triggers immediate Primary TCP **`C2S 8061`** (`[uint32 streamIdA, uint32 streamIdB]`, `8` B). |
+| **`9002`** | `0x232A` | C2S | `8` B | *no literal; `0x00B0B0A0` unverified* | **Viewer Subscribe:**<br>• `+0x00`: `uint32 streamIdA` (`Src`)<br>• `+0x04`: `uint32 streamIdB` (`a5`)<br>Subscribes viewer (`this[2]=0`, `this[3]=1`, initial buffer target `10` s). |
+| **`9004`** | `0x232C` | C2S | `5 + frameLen` | *no literal; `0x00B0BD80` unverified* | **Broadcaster Upload Frame:**<br>• `+0x00`: `uint8 frameCategory` (`a2`: `0` = normal P2P tick frame, `1` = keyframe/state snapshot `P2P 6708`)<br>• `+0x01`: `uint32 relTickMs` (`GetTickCount() - matchStartTick`)<br>• `+0x05`: `uint8 innerP2PFrame[frameLen]` — Complete inner `CPacketComposer` frame (`[u8 sum, u16 p2pOp, u16 p2pPayloadLen, payload]`, where `frameLen = 5 + p2pPayloadLen`). |
+| **`9005`** | `0x232D` | S2C | `5 + frameLen` | **`0x00B0B290`** (`case 0x232D`) | **Viewer Download Frame:** Identical layout to `9004`:<br>• `+0x00`: `uint8 frameCategory`<br>• `+0x01`: `uint32 relTickMs`<br>• `+0x05`: `uint8 innerP2PFrame[frameLen]`<br>Queued in viewer playback ring buffer and dispatched into `CLogicLayer_Game::P2P` (`0x00A25300`) when playback clock reaches `relTickMs`. |
+| **`9006`** | `0x232E` | S2C | `0` B | **`0x00B0B290`** (`case 0x232E`) | **Stream Ready / Start Playback:** Marks viewer stream synchronized and begins playback clock. |
+| **`9007`** | `0x232F` | S2C | `0` B | **`0x00B0B290`** (`case 0x232F`) | **Stream Error / Unavailable:** Match stream not found or expired; aborts viewer connection. |
+| **`9008`** | `0x2330` | S2C | `0` B | **not found in code** | **Broadcast Ended (`EOF`):** Broadcaster finished the match (`9009`); viewer plays remaining buffered frames until empty, then exits match view. |
+| **`9009`** | `0x2331` | C2S | `0` B | *no literal; `0x00B0BE50` unverified* | **Broadcaster End Stream:** Sent by Broadcaster at match conclusion prior to closing Observer TCP socket. |
 
 ### 2.3 Viewer Adaptive Playback Speed Controller (`sub_B0B290` at `0x00B0B290`)
 

@@ -40,11 +40,11 @@ All Primary TCP and Observer TCP traffic flows through the Lurker singleton tabl
 | :--- | :--- | :--- |
 | `0x00C6E450` | `TCPClientInit()` | Allocates primary `CTCPClient` (`0x8260` bytes, 32 KB ring buffer at `+0x1E`, `CTCPPacketCoder` at `+0x805C` = `+32860`). |
 | `0x00C6E520` | `TCPClientConnect(ip, port)` | Calls `CTCPClient::Connect` (`0x00C72710`), which performs the blocking `10` → `11` → `12` cipher handshake before returning `1` on success. |
-| `0x00C6E560` | `TCPClientDisconnect()` | Calls `CTCPClient::Disconnect` (`0x00C728F0`), closes WinSock handle, sets `m_bConnected = 0`, and enqueues **internal local event `5`** (`sub_C72E70(this, 5)`). |
+| `0x00C6E540` | `TCPClientDisconnect()` | Destroys the global client object at `dword_11FAA60`: null-guards, calls `vtable[0]` with argument `1` (`c6e56f`), then stores `0` to `dword_11FAA60` (`c6e57d`). **Correction (Pass 27):** the previous revision cited `0x00C6E560` (an address *inside* this function's `mov` sequence, not an entry point) and claimed it calls `CTCPClient::Disconnect` (`0x00C728F0`) and enqueues local event `5` via `sub_C72E70(this, 5)`. Disassembly shows the only call is the indirect `call *%edx` at `c6e56f`; `sub_C72E70` is never called and `0x00C728F0` is never referenced. |
 | `0x00C6E590` | `TCPClientReceive(outOp, outLen, outBuf)` | Pops local internal events (such as `5` = socket closed) or reads & decodes one complete packet from the 32 KB receive ring buffer (`0x00C72330`). |
 | `0x00C6E600` | `B_COM_SEND(opcode, len, buf)` | Primary C2S send entry point (`CTCPClient::Send` `0x00C72AF0`): builds the `8 + len` frame, calls `sub_C78BA0` to scramble/XOR it, then a **single** `WSASend`. Returns `8 + len` on success, `0` (no socket), `-1` (send error) or `-2` (short write). Never invokes telemetry itself. |
 | `0x00C6E650` | `SendErrorTelemetry(a1, opcode, ret, err)` | Calls `CTCPClient::SendErrorReport` (`0x00C72940`) with a hard-coded `opcode = 32118` (`0x7D76`), `len = 10`; first argument is ignored. `949` dead call sites, `0` live — see §2.7. |
-| `0x00C6E8F0` | `ObsTCPConnect(ip, port)` | Connects Observer `CTCPClient` #2 **without** running the `10`/`11`/`12` cipher handshake (plaintext framing). |
+| `0x00C6E8E0` | `sub_C6E8E0(uint16 opcode, uint16 len, void *buf)` | **Correction (Pass 27):** this is not `ObsTCPConnect`. It is a three-argument forwarder — `if (dword_11FAA68) return sub_C72AF0(dword_11FAA68, opcode, len, buf, 0); return -1;` — i.e. it sends a frame through the second `CTCPClient` with a **null cipher object**, which is consistent with plaintext framing but says nothing about connecting. The previous revision cited `0x00C6E8F0`, an address inside this function, and described connection semantics the code does not contain. |
 | `0x00C6E990` | `ObsTCPSend(opcode, len, buf)` | Sends an unencrypted 8-byte-framed TCP packet on Observer `CTCPClient` #2. |
 
 ---
@@ -90,12 +90,12 @@ Client (CTCPClient)                                      Server (Login / Game)
          |    Wire: 00 00 00 00 0A 00 00 00                  |
          |                                                   |  Generate 32-bit skey, ckey
          |                                                   |  (client masks are FIXED:
-         |                                                   |   0x453AAF39 / 0x177EDF12)
+         |                                                   |   0x453AB2F9 / 0x177EEA12)
          |<-- S2C 11 (0x000B), len>=16, UNCODED -------------|
          |    Wire: 00 00 00 00 0B 00 10 00 + payload[16+]   |
          |                                                   |
-  Extract skey = *(u32*)(payload + 3) ^ 0x453AAF39           |
-  Extract ckey = *(u32*)(payload + 7) ^ 0x177EDF12           |
+  Extract skey = *(u32*)(payload + 3) ^ 0x453AB2F9           |
+  Extract ckey = *(u32*)(payload + 7) ^ 0x177EEA12           |
   InitializeInstance(skey, ckey)                             |
   Set m_bCodedRecv = 1                                       |  Set ServerCodedSend = 1
          |                                                   |
@@ -115,8 +115,8 @@ Client (CTCPClient)                                      Server (Login / Game)
 | Payload Offset | Type | Field | Description |
 | :--- | :--- | :--- | :--- |
 | `0x00`..`0x02` | `uint8[3]` | `pad_head` | Ignored random/padding bytes (`3` bytes). |
-| `0x03`..`0x06` | `uint32` | `masked_skey` | `skey ^ 0x453AAF39` (`1161474809` from `sub_5C8D60`). Client recovers `skey = masked_skey ^ 0x453AAF39`. |
-| `0x07`..`0x0A` | `uint32` | `masked_ckey` | `ckey ^ 0x177EDF12` (`394193426` from `sub_5C8D60`). Client recovers `ckey = masked_ckey ^ 0x177EDF12`. |
+| `0x03`..`0x06` | `uint32` | `masked_skey` | `skey ^ 0x453AB2F9` (`1161474809` from `sub_5C8D60`). Client recovers `skey = masked_skey ^ 0x453AB2F9`. |
+| `0x07`..`0x0A` | `uint32` | `masked_ckey` | `ckey ^ 0x177EEA12` (`394193426` from `sub_5C8D60`). Client recovers `ckey = masked_ckey ^ 0x177EEA12`. |
 | `0x0B`..`0x0F+` | `uint8[5+]` | `pad_tail` | Ignored random/padding bytes (at least `5` bytes so total `payload_len >= 16`). |
 
 > **Critical Implementation Note (`C2S 12` is Plaintext!):**  
@@ -254,10 +254,10 @@ Searches near `0x00C73070` also surface `sub_C73620`, `sub_C73650`, `sub_C73740`
 if (usPacketLen < 16 || usPacketNum != 11) return 0;   /* S2C 11 must carry >= 16 B */
 v9  = *(u32*)(payload + 3);          /* masked_skey */
 v6  = *(u32*)(payload + 7);          /* masked_ckey */
-sub_5C8D60(&v8, &v7);                /* 0x005C8D60: *a1 = 1161474809 (0x453AAF39);
-                                        *a2 =  394193426 (0x177EDF12) -- constants, no RNG */
-v9 ^= v8;                            /* skey = masked_skey ^ 0x453AAF39 */
-InitializeInstance(this + 32860, v9, v7 ^ v6);   /* ckey = masked_ckey ^ 0x177EDF12 */
+sub_5C8D60(&v8, &v7);                /* 0x005C8D60: *a1 = 1161474809 (0x453AB2F9);
+                                        *a2 =  394193426 (0x177EEA12) -- constants, no RNG */
+v9 ^= v8;                            /* skey = masked_skey ^ 0x453AB2F9 */
+InitializeInstance(this + 32860, v9, v7 ^ v6);   /* ckey = masked_ckey ^ 0x177EEA12 */
 *(u32*)(this + 32860 + 8) = 1;       /* S2C decode armed   (streambuf::unbuffered)   */
 sub_C72AF0(this, 12, 0, nullptr, nullptr);       /* send C2S 12, empty payload */
 *(u32*)(this + 32860 + 4) = 1;       /* C2S encode armed   (SetOwningNode)           */
@@ -421,8 +421,8 @@ from typing import Tuple
 class FSSBTCPCoder:
     """Bit-exact implementation of FreeStyle TW 2013-04-16 CTCPPacketCoder (0x00C78640)."""
 
-    SKEY_MASK = 0x453AAF39  # sub_5C8D60 (*a1 = 1161474809)
-    CKEY_MASK = 0x177EDF12  # sub_5C8D60 (*a2 = 394193426)
+    SKEY_MASK = 0x453AB2F9  # sub_5C8D60 (*a1 = 1161474809)
+    CKEY_MASK = 0x177EEA12  # sub_5C8D60 (*a2 = 394193426)
 
     def __init__(self) -> None:
         self.coded_c2s = False

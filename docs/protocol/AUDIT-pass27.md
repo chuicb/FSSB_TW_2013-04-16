@@ -1,0 +1,151 @@
+# Audit — Corrections, Open Questions, and Hardcoded Values
+
+**Pass 27, relating to `FreeStyleU_DEVM.exe` (TW 2013-04-16).**
+Every claim below was checked mechanically against the binary or the decompiler output, not re-read from the prose. The checks are reproducible; the commands are noted inline.
+
+---
+
+## 1. Confirmed errors that have been fixed
+
+### 1.1 The cipher seed constants were both wrong (highest severity)
+
+The specification stated, in six files and eighteen places:
+
+```
+skey = *(u32*)(payload + 3) ^ 0x453AAF39
+ckey = *(u32*)(payload + 7) ^ 0x177EDF12
+```
+
+Neither constant exists anywhere in the image. A byte scan for `39 AF 3A 45` and `12 DF 7E 17` returns **zero** hits. The real code is `CTCPClient::ProcessCoderPacket` at `0x00C72F40`:
+
+```asm
+c72fa6: call 0x5c8d60            ; fills two local dwords
+c72fae: mov  -0x4(%ebp),%edx     ; payload[+3]
+c72fb1: xor  -0x8(%ebp),%edx
+c72fb7: mov  -0x10(%ebp),%eax    ; payload[+7]
+c72fba: xor  -0xc(%ebp),%eax
+```
+
+and `sub_5C8D60` (`0x005C8D60`) is a two-store constant loader:
+
+```c
+*a1 = 1161474809;   /* 0x453AB2F9 */
+*a2 = 394193426;    /* 0x177EEA12 */
+```
+
+`0x453AB2F9` and `0x177EEA12` each appear exactly once in the image, at file offsets `0x1C8D68` and `0x1C8D71` — i.e. the two `mov` immediates in `sub_5C8D60`. So the values are genuinely hardcoded, and the document had simply transcribed them incorrectly (`0x453AAF39` / `0x177EDF12`). All 18 occurrences across `PROTOCOL_SPECIFICATION.md`, Vol 1, Vol 5, Vol 9, Vol 10 and Vol 11 are now corrected.
+
+**Why this mattered:** these two words seed the entire rolling-key ladder. A wrong seed makes every subsequent frame fail to decode, and the error is silent — it produces plausible-looking garbage rather than a crash.
+
+### 1.2 The two coder entry points were misaddressed
+
+`PROTOCOL_SPECIFICATION.md` §1 (the transport summary table) attributed the C2S coder to `0x00C78CF0` and the S2C coder to `0x00C78BE0`. Both addresses lie **inside the same function**, `sub_C78BA0` (entry `0x00C78BA0`, `ret $0x8` at `0x00C78E1D`). Corrected to `0x00C78BA0` (C2S/TX) and `0x00C78740` (S2C/RX), which is what Vol 1 had used all along. This was confined to two cells of one table, but it would have sent an implementer to the wrong half of a function.
+
+### 1.3 The Observer opcode table (Vol 8 §2.2) — five of nine opcodes are absent from the binary
+
+This is the largest structural problem found. Of the nine opcodes `9000`–`9009` tabulated as Observer TCP:
+
+| Opcode | Literal present in code? | Cited VA | Actual enclosing function | Delta |
+| :---: | :--- | :--- | :--- | :---: |
+| `9000` | **no** | `0x00B0AEE0` | `0x00B0AEE0` | exact |
+| `9001` | yes | `0x00B0C140` | `0x00B0BE80` | `+0x2C0` |
+| `9002` | **no** | `0x00B0B0A0` | `0x00B0B0A0` | exact |
+| `9004` | **no** | `0x00B0BD80` | `0x00B0BD80` | exact |
+| `9005` | yes | `0x00B0C1D0` | `0x00B0BE80` | `+0x350` |
+| `9006` | yes | `0x00B0C290` | `0x00B0BE80` | `+0x410` |
+| `9007` | yes | `0x00B0C2C0` | `0x00B0BE80` | `+0x440` |
+| `9008` | **no** | `0x00B0C2F0` | `0x00B0BE80` | `+0x470` |
+| `9009` | **no** | `0x00B0BE70` | `0x00B0BE50` | `+0x20` |
+
+Two separate defects:
+
+- **The VAs for `9001` and `9005`–`9008` point into `sub_B0BE80`.** That function is `CObserverSystem::Process_RoomUserList` — its three `sub_5A7FD0` assertions literally name that symbol, and Vol 5 registers it as the handler for **`S2C 6017` (`0x1781`, Room & PlayGround Team Member Roster Sync)**. Its only inner switch is `switch (v62)` over `case 1..4`, and it contains no `0x2328..0x2331` cases at all. The five opcodes were attributed to five offsets inside a roster-sync handler.
+- **The opcode literals `0x2328`, `0x232A`, `0x232C`, `0x2330`, `0x2331` do not occur anywhere in the decompiled program.** For those, not only the VA but the payload layout and semantics have no evidence behind them.
+
+**What survives.** `sub_B0B290` (`0x00B0B290`) is the genuine Observer receive loop:
+
+```c
+while ( sub_C6E950(&v26) != 0 ) { if ( v26 == 5 ) { sub_B0B210(this); return 0; } }
+sub_C6E8C0();
+while ( sub_C6E920(&v24, &v25, (char *)v22) != 0 )
+  switch ( (unsigned __int16)v24 ) {
+    case 0x232Du: /* 9005 */
+    case 0x232Eu: /* 9006 */
+    case 0x232Fu: /* 9007 */
+    case 0x2329u: /* 9001 */
+  }
+```
+
+The `0x232D` body reads `u8 category`, `u32 relTickMs`, then decompresses the inner P2P frame with `sub_C6EF10(…, v25 - 5)` and drives the adaptive-jitter controller over `this+76/80/84/88/92/96`. The `0x2329` body emits `sub_C6E600(8061, …)`. So the **payload descriptions for `9001`/`9005`/`9006`/`9007` are sound**; only the VA attribution was wrong, and the table now shows `0x00B0B290 (case …)` for those four.
+
+The rest of Vol 8 §2.2 now carries explicit `**not found in code**` / `*unverified*` markers instead of asserting a layout.
+
+### 1.4 `TCPClientDisconnect` — invented behaviour
+
+Vol 1 listed `0x00C6E560` as `TCPClientDisconnect()`, and claimed it "calls `CTCPClient::Disconnect` (`0x00C728F0`), closes the WinSock handle, sets `m_bConnected = 0`, and enqueues internal local event `5` (`sub_C72E70(this, 5)`)".
+
+Disassembly of the enclosing function `sub_C6E540` shows a single indirect call and no more:
+
+```asm
+c6e56f: call *%edx               ; vtable[0](obj, 1)
+c6e57d: movl $0x0,0x11faa60      ; clear the global
+```
+
+`sub_C72E70` is **never called** and `0x00C728F0` is **never referenced** by this function. The documented event-5 enqueue does not exist. Corrected to `0x00C6E540` with the actual three-step behaviour.
+
+### 1.5 `ObsTCPConnect` — wrong function entirely
+
+Vol 1 listed `0x00C6E8F0` as `ObsTCPConnect(ip, port)`, described as connecting a second `CTCPClient` without the cipher handshake. `0x00C6E8F0` is inside `sub_C6E8E0`, whose full body is:
+
+```c
+int __cdecl sub_C6E8E0(__int16 a1, unsigned __int16 a2, void *a3) {
+  int v4 = -1;
+  if ( dword_11FAA68 != 0 ) return sub_C72AF0(dword_11FAA68, a1, a2, a3, nullptr);
+  return v4;
+}
+```
+
+That is a three-argument **send** forwarder (opcode, length, buffer) with a null cipher object — not a connect, and not `(ip, port)`. The plaintext inference is defensible (null cipher ⇒ no scrambling) but the function identity and signature were wrong.
+
+---
+
+## 2. Verified-correct (checked, no change needed)
+
+- **Opcode-handler VAs in Vols 3–7.** Every `0x……` in every `| **\`opcode\`** | …` table row resolves to a real function entry. Counted: `0` non-entry VAs across all `C2S` and `S2C` tables.
+- **The `**name** (0xVA)` idiom** used in the SPEC and in prose across all volumes: `0` violations.
+- **`0x00C6E600`** (`B_COM_SEND`), **`0x00C72AF0`** (`CTCPClient::Send`), **`0x00C72F40`** (`ProcessCoderPacket`), **`0x005ECE70`** (`CInterfaceLayer::CommonTCP`), **`0x00C78660`** (peek), **`0x00C78E90`** (TX seq), **`0x00C78E50`** (RX tag check) — all exact function entries.
+- **Opcode counts**: `C2S = 247 + 166 = 413`, `S2C = 139 + 152 + 235 = 526`, matching the SPEC.
+- **`.rep` record layout**: the `138` B container-A element was re-derived from instructions in Pass 26 and matches the Vol 9 §12.2 table exactly (`14 + 31 × 4`).
+- **Numeric constants `16379` and `6621`** each occur exactly once in the image (`0x0107E4F6` in `.rdata`, `0x009815B6` in `.text`), and `48000.0f` exactly once (`0x010AFD2C`). These are traceable, not invented.
+
+---
+
+## 3. Still unverified or open
+
+1. **No `.rep` sample exists.** Exhaustive search: no `*.rep` anywhere, no `FsbReplay*` filename, no `.pak` containing the string `.rep`, and no file in the image whose first four bytes decode to `1.1f`. `replay/` and `snapshot/` each contain only an empty `FS.txt`. Every statement about `.rep` is read off the *writer*, never observed in a file. In particular, whether `countA` is non-zero in practice is undecidable from the code alone.
+2. **Observer opcodes `9000`, `9002`, `9004`, `9009`.** Named functions exist (`sub_B0AEE0`, `sub_B0B0A0`, `sub_B0BD80`, `sub_B0BE50`) but no opcode literal ties them to the Observer port. Direction (`C2S` vs `S2C`) and the opcode numbers themselves are unverified.
+3. **Observer opcode `9008`.** No code, no literal, no candidate function. Only the claim that it exists.
+4. **`9006` / `9007` semantics.** The literals exist as `case` labels in `sub_B0B290`, but their bodies were not traced in this pass; the "Stream Ready" and "Stream Error" descriptions are carried over and unconfirmed.
+5. **The `1.1f` version literal.** `sub_A02E60` returns the constant and `sub_A02E40` reads the stored field; the replay load path rejects any file whose stored version differs (`T_MSG_REPLAY_03`). No `.rep` sample exists to confirm what version real files carry.
+6. **`0x008937A5`, `0x00AE8D1C`** and similar remain in the non-entry list; they sit in large functions compiled with jump tables where a linear disassembly sweep loses synchronisation, so they are most likely call-site or data references rather than mis-attributed entry points. They are cited as *addresses within* a function, not as function identities, so no correction was applied.
+
+---
+
+## 4. Hardcoded values inventory
+
+Values the client bakes in, as opposed to negotiating or deriving:
+
+| Value | Where | Nature |
+| :--- | :--- | :--- |
+| `0x453AB2F9`, `0x177EEA12` | `sub_5C8D60` (`0x005C8D60`) | Fixed cipher seed words; one `mov` each. Not negotiated. |
+| `1.1f` | `sub_A02E60`, `sub_A02E80` path | `.rep` version; also re-stamped by `sub_A02120` after serialising. |
+| `0x4000` (`16384`) | `CPacketComposer` | Buffer cap ⇒ `16,379` payload ceiling. Appears 1,457 times as a dword, so the cap value itself is not uniquely locatable by scan. |
+| `6621` | `0x009815B6` | Single occurrence; P2P max frame figure quoted in the SPEC. |
+| `48000.0f` | `0x010AFD2C` | Audio sample rate used by `sub_A006E0`. Single occurrence. |
+| `0x212` (`530`) — actually `48000.0 × dt` | `sub_A006E0` | Rate conversion, not a magic constant of its own. |
+| `4000` / `2000` / `100` / `0x14` (`20`) | `sub_B0B290` | Observer adaptive-playback thresholds and sample counts. |
+| `1..6`, `6..10` | `sub_A0F0E0` / `sub_A0E5C0` | Group slot ranges for spawn side selection. |
+| `0x0E` (`14`), `0x14` (`20`), `31 × 4` | `sub_A037F0` | Container-A record field counts — structural, not tunable. |
+| `53…59`, `4 + 15·N`, `98 + 44·N` | Various S2C/P2P | Derived record widths, documented as closed forms. |
+
+None of these were found to be mis-transcribed except the two cipher words. The scanner that found them searched for the *documented* value; re-running the same scan with the *correct* value produced exactly the expected single hit per constant, which is what confirms the fix rather than merely asserting it.
