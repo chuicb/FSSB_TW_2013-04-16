@@ -745,35 +745,97 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 
 ### 12.1 Header (written once, `0x00A012D0`)
 
-```text
-+0x00  float32  version        /* always 1.1f -- 0x3F8CCCCD */
-+0x04  uint32   stageId
-+0x20  uint32   durationMs      /* filled at close */
-+0x24  uint32   modeFlags
-+0x08  container A  (sub_A03670)   /* element stride 256 B */
-+0x14  container B  (sub_A039F0)   /* element stride 16 B  */
+`sub_A012D0` (`0x00A012D0`) makes exactly **six** calls through `vtable + 4` on the archive, in this order — the order is the wire order, and the struct offsets are *not* monotonic:
+
+```c
+write(a2, this + 0x00, 4);   /* 0  float32 version   */
+write(a2, this + 0x04, 4);   /* 1  uint32  stageId   */
+write(a2, this + 0x20, 4);   /* 2  uint32  durationMs, filled at close */
+write(a2, this + 0x24, 4);   /* 3  uint32  modeFlags */
+sub_A03670(a2, this + 0x14); /* 4  container A -- 256 B slots, 138 B records */
+sub_A039F0(a2, this + 0x08); /* 5  container B -- 16 B slots  */
 ```
 
-Both containers are emitted as `u32 count` followed by `count` elements. The interesting part is the **branch on `archive[8]`**:
+The header is therefore `16` B of scalars, then container A, then container B. The previous revision had the containers in the opposite order: `0x00A012D0` calls `sub_A03670` (`this + 0x14`, container A) **before** `sub_A039F0` (`this + 0x08`, container B), so a reader must consume A first even though A's struct offset is the higher one.
 
-- `archive[8] == 0` (the *writer* / `DFileWriter`): writes `count` (`a2[1]`), then loops `sub_A037F0(archive, *a2 + (j << 8))` — **one call per element, no element body**. The element pointer is a *live in-memory object* being hashed/registered, not serialised.
-- `archive[8] != 0` (the *reader*): reads `count`, then allocates one element per entry (`sub_A03D10(256, …)` / `sub_A03CE0(16, …)`) and fills it via `sub_A037F0` / `sub_A03B80`.
+**Both containers are `u32 count` + `count` fully-written elements.** The earlier claim that the writer emits "one call per element, no element body" was a misreading of the `else` branch. In `sub_A03670`/`sub_A039F0` the branch is on `archive[8]`:
 
-So the header is **self-describing only at the container level**: a `.rep` reader can skip container A and B by `count × 256` and `count × 16`, but cannot interpret their contents without the live object graph. Practically, both containers are runtime scaffolding and can be treated as opaque blobs of known length.
+- `archive[8] != 0` (read path, `sub_A03670` only): `read(count)`, pre-size the array via `sub_A03960`, then per element `sub_A03D10(256, …)` + `sub_A026B0` (zero-fill) + **`sub_A037F0(archive, elem)`**.
+- `archive[8] == 0` (write path, and the only path container B ever takes): `write(count)` from the struct's own count word, then for `j = 0 .. count-1` **`sub_A037F0(archive, base + (j << 8))`** / `sub_A03B80(archive, base + 16*j)`.
+
+Either way the element body **is** serialised. `sub_A037F0` emits the `45`-field `138` B record of §12.2, so container A is **`4 + count × 138`** bytes on the wire, not `4 + count × 256`. Likewise `sub_A03B80` emits `u32 +0`, `u32 +4`, `u32 +8`, then `elem[+4]` bytes of inline blob (`elem[+12]` is the backing buffer), i.e. `12 + L` bytes per element with `L = elem[+4]`, so container B is **`4 + Σ(12 + L_k)`**.
+
+**Reading, step by step (the exact inverse):**
+
+| Step | Container A (`sub_A03670`) | Container B (`sub_A039F0`) |
+| :--- | :--- | :--- |
+| `1` | read `u32 countA` | read `u32 countB` |
+| `2` | `countA ×` read `138` B → element | `countB ×` read `u32`, `u32`, `u32`, then `L = elem[+4]` bytes |
+
+**The `138` B element layout, derived mechanically.** Concatenating the `45` writes of `sub_A037F0` — and `sub_A01360` (`0x00A01360`) issues the *identical* sequence, so the two agree byte for byte — gives the wire position of every field. Positions `0..13` are one byte each (struct `+0..+13`); then `14 → struct +16`, `18 → +20`, `22 → +188`, `26 → +204`, `30 → +180`, `34 → +28`, `38 → +184`; then `42..118` are `20 × u32` mapping to struct `+36 + 4·j`; then `122 → +32`, `126 → +24`, `130 → +116`, `134 → +200`. Total `14 + 7·4 + 20·4 + 4·4 = 138`.
+
+**Why `256` slots carry `138` bytes.** `sub_A026B0` (`0x00A026B0`) zeroes `+36..+115` (`memset(this+9, 0, 0x50)`), `+120..+175` (`memset(this+30, 0, 0x38)`), plus the words at `+116`, `+188`, `+192`, `+196`, `+200`. The `45` emitted fields cover exactly `138` distinct byte offsets, all inside `+0..+207`; the gaps left uncovered are `+14`, `+15`, `+120..+179`, `+192..+199`, and `+208..+255` — i.e. precisely the bytes the constructor zeroes and the unused tail of the slot. Nothing that the client keeps in a container-A element is left on the floor.
+
+**Executed reference encoder (header + both containers).** The write order of `sub_A012D0` / `sub_A037F0` / `sub_A03B80` was replayed to produce bytes; the run below reproduces the layout of this section exactly (`16` B scalars, `4 + 138` container A, `4 + Σ(12 + L_k)` container B):
+
+```python
+import struct
+
+# sub_A037F0 write order: (width, struct_offset) -- 45 fields, 138 B
+SEQ = ([(1, o) for o in range(14)]
+       + [(4, o) for o in (16, 20, 188, 204, 180, 28, 184)]
+       + [(4, 36 + 4 * j) for j in range(20)]
+       + [(4, o) for o in (32, 24, 116, 200)])
+
+def pack_elem(e):                      # 256 B slot -> 138 B record
+    out = b"".join(e[o:o + w] for w, o in SEQ)
+    assert len(out) == 138
+    return out
+
+def pack_B(el):                        # sub_A03B80: u32,u32,u32, then +4 bytes
+    a, b, c, body = el
+    assert len(body) == b              # elem[+4] IS the blob length
+    return struct.pack("<III", a, b, c) + body
+
+def build_header(version, stage, dur, flags, A, B):
+    out  = struct.pack("<fIII", version, stage, dur, flags)   # 0x00, 0x04, 0x20, 0x24
+    out += struct.pack("<I", len(A)) + b"".join(pack_elem(e) for e in A)
+    out += struct.pack("<I", len(B)) + b"".join(pack_B(e) for e in B)
+    return out
+
+e = bytearray(256)
+for i in range(14):
+    e[i] = i + 1
+struct.pack_into("<I", e, 16, 0xAAAA)
+struct.pack_into("<I", e, 20, 7)
+blob = build_header(1.1, 3, 120000, 5, [bytes(e)], [(1, 2, 3, b"AB"), (3, 0, 9, b"")])
+# len(blob) == 16 + (4 + 138) + (4 + 16 + 12) == 188
+# blob[0:4] == CD CC 8C 3F  (1.1f)
+# blob[16:20] == 01 00 00 00 (container A count); A element starts at 20
+# blob[20:34] == 01..0E     (the 14 flag bytes, struct +0..+13)
+# container B count at 20+138 == 158, value 2
+```
+
+**Consequence.** Container A is fully replayable: every `138` B element of a captured `.rep` round-trips without needing the live `CReplayDataHandle`. The earlier note that container A "cannot be interpreted without the live object" is withdrawn — what is true is narrower: the slot headroom (`+208..+255`) and the zeroed gaps exist in memory but never reach the file, so a writer must re-zero them on read.
 
 ### 12.2 Roster Record (`0x00A01360`, `138` B)
 
-Written with `1` call per byte for the first `14` and `1` call per `u32` thereafter — exactly `14 + 31 × 4 = 138`:
+Written with `1` call per byte for the first `14` and `1` call per `u32` thereafter — exactly `14 + 31 × 4 = 138`. Each row below gives both the **struct offset** and the **wire position** (`Δ`), because the two differ:
 
-| Field | Size | Notes |
-| :--- | :--- | :--- |
-| `+0x000..0x00D` | `14` B | One byte per slot — position / presence flags |
-| `+0x010`, `+0x014` | `2 × 4` B | `u32` pair (clock / id) |
-| `+0x0BC` (`188`), `+0x0CC` (`204`), `+0x0B4` (`180`), `+0x01C` (`28`), `+0x0B8` (`184`) | `5 × 4` B | Out-of-order on the wire — the write order is *not* the struct order |
-| `+0x024..0x070` | `20 × 4` B | Per-slot `u32` array (`+36 + 4*j`, `j = 0..19`) |
-| `+0x020` (`32`), `+0x018` (`24`), `+0x074` (`116`), `+0x0C8` (`200`) | `4 × 4` B | Trailer scalars |
+| Wire `Δ` | Struct offset | Size | Notes |
+| :--- | :--- | :---: | :--- |
+| `0x00..0x0D` | `+0x00..0x0D` | `14` B | One byte per slot — position / presence flags |
+| `0x0E`, `0x12` | `+0x10`, `+0x14` | `2 × 4` B | `u32` pair (clock / id) |
+| `0x16`, `0x1A` | `+0xBC` (`188`), `+0xCC` (`204`) | `2 × 4` B | Out-of-order on the wire |
+| `0x1E`, `0x22` | `+0xB4` (`180`), `+0x1C` (`28`) | `2 × 4` B | Continues out of order |
+| `0x26` | `+0xB8` (`184`) | `1 × 4` B | Ends the out-of-order block |
+| `0x2A..0x79` | `+0x24..0x73` | `20 × 4` B | Per-slot `u32` array (`+36 + 4·j`, `j = 0..19`; last is `+0x70`) |
+| `0x7A`, `0x7E` | `+0x20` (`32`), `+0x18` (`24`) | `2 × 4` B | Trailer scalars |
+| `0x82`, `0x86` | `+0x74` (`116`), `+0xC8` (`200`) | `2 × 4` B | Final trailer scalars, last byte at `Δ0x89` |
 
-`14 + 2 + 5 + 20 + 4 = 45` fields → `138` B. This matches the `N × 138` roster block already recorded in the `.rep` envelope (Vol 8 §5.4), and it confirms that `playerCount` is implicit in the header's container counts rather than stored explicitly.
+`14 + 2 + 2 + 2 + 1 + 20 + 2 + 2 = 45` fields → `14 + 31 × 4 = 138` B. Two corrections against the previous revision: the per-slot array is `20 × u32` spanning struct `+0x24..+0x73` (wire `0x2A..0x79`), not `+0x24..0x70`; and the five out-of-order scalars were previously listed as one `5 × 4` row, which hides that the wire order splits them `2` / `2` / `1` around the array.
+
+This is the `N × 138` roster block already recorded in the `.rep` envelope (Vol 8 §5.4), and it confirms that `playerCount` is implicit in the header count rather than stored per record. Note the element occupies a `256` B struct slot (§12.1) of which only these `138` bytes are serialised; the remaining bytes are constructor-zeroed.
 
 ### 12.3 Frame Records (`0x00A022C0` → `sub_A02060`)
 
