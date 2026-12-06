@@ -344,6 +344,8 @@ Payload encryption and decryption are identical symmetric XOR operations using `
 
 ### 2.6 Complete Verified Reference Implementation (Python 3, Client & Server)
 
+> **Executed end-to-end in Volume 11:** this class was run against every documented payload (`334` `S2C` incl. the `38` header-only handlers, `395` fixed `C2S`) — `767/767` round-trips, `0` failures, from two armed sessions (`372` `S2C` frames each way incl. the `38` header-only, `395` `C2S`).
+
 The following self-contained reference implementation reproduces `CTCPPacketCoder` (`0x00C72F40`–`0x00C78EC6`) bit-for-bit for both Client and Server roles:
 
 ```python
@@ -621,7 +623,7 @@ Every P2P packet (`1000`–`20006`)—whether sent over `0xD1` Direct UDP, `0xD2
 | :--- | :--- | :--- | :--- |
 | `0x00` | `uint8` | `checksum` | `sum(frame[1 : 5 + payload_len]) & 0xFF` — unsigned 8-bit sum of both the `opcode` (`2B`), `payload_len` (`2B`), and all `payload_len` payload bytes! |
 | `0x01` | `uint16` | `opcode` | P2P command ID (`1000`–`20006`), Little-Endian. |
-| `0x03` | `uint16` | `payload_len` | Byte length of the inner payload (theoretical `max = 16,379` inside the `16,384`-byte `CPacketComposer` buffer; all `114` documented `P2P` opcodes stay `\u2264 48` B), Little-Endian. |
+| `0x03` | `uint16` | `payload_len` | Byte length of the inner payload (theoretical `max = 16,379` inside the `16,384`-byte `CPacketComposer` buffer; all `111` documented `P2P` opcodes stay `<= 48` B on their fixed schemas (`6621` is the widest at `48` B); the variable-schema outliers are `1101`/`6601` `>=40` B, `6704` `>=22` B, `6707` `>=108` B, and `6708` `>=118` B — see Vol 8 §3), Little-Endian. |
 | `0x05` | `uint8[payload_len]` | `payload` | Sequentially packed fields written via `CPacketComposer::Add` and read via `CPacketDecomposer::Read`
 
 ### 3.3 Application-Layer Reliable P2P Queue (`0x00A31730`–`0x00A31C90`) & `P2P 20006` ACK
