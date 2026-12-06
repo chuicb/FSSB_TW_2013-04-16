@@ -794,8 +794,11 @@ def decode_fssb_f16(h: int) -> float:
 | `1.7` (`Y_ShootBall`) | `0x3D99` | `1.699707` | |
 | `-9.8` (gravity path) | `0xD1CC` | `-9.796875` | |
 | `511.875` | `0x7FFF` | `511.875` | **largest representable value** |
-| `512.0` | `0x0000` | `0.0` | ⚠ exponent field wraps: `e4 = 15 → 16 & 0x0F = 0` |
-| `8191.0` | `0x1FFF` | `0.124969` | ⚠ catastrophic wrap |
+| `512.0` | `0x8000` | `-0.0078125` | ⚠ **sign flip, not zero:** `e4 = 16` sets **bit 15**, which decode reads as negative |
+| `600.0` | `0x8160` | `-0.00915527` | same wrap |
+| `8191.0` | `0x9FFF` | `-0.124969` | |
+
+**Root cause — and a correction to this table's earlier explanation (`⚠ Correction (Pass 37)`).** The encoder `sub_9A7F70` computes `e16 = e8 - 7` and shifts it left `11` with **no `& 0x0F`**. Above `511.875`, `e16 >= 16`, so the value's `e4` field overflows into **bit 15** — the sign bit of the 16-bit word. The decoder `sub_A424B0` masks the exponent with `(a1 & 0x7FFF) >> 11`, which reads only bits `11..14`, and takes the sign from `(a1 & 0x8000) >> 15`. The result is a **sign flip with a small magnitude**, not the `0.0` previously documented: `512.0 → 0x8000 → -0.0078125`. Earlier revisions of this table stated `0x0000`/`0.0` and described a four-bit mask-and-wrap that **does not exist in the code**; the `8191.0` row happened to be right (`0x9FFF → -0.124969`) but was explained by the wrong mechanism. All other rows were verified bit-exact against the two functions and are unchanged.
 
 Two implementation consequences:
 

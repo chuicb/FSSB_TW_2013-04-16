@@ -518,3 +518,50 @@ The same shape explains `6308`, `6341`, `6706` and the rest: variable-length fie
 - What six passes did find is one consistent documentation weakness: the `→ +0xNN` column conflates absolute positions (`1,078` rows) and relative steps (`568` rows) with no marker. That is fixed by the reading note in Volumes 3–7, not by rewriting the tables.
 
 **The honest summary of this whole axis: the offsets are right, the notation was under-specified, and the under-specification is what produced every phantom discrepancy I chased.** The cheapest remaining improvement to these volumes is not more verification — it is tagging each `ADV` row as absolute or stepping. I have left that undone deliberately and recorded it as the top annotation TODO, because it is a mechanical edit of `1,646` rows that should be done in one pass with a reviewer, not folded into an audit.
+
+---
+
+## 13. Pass 37 — inventory of defects, doubts and hardcoded values
+
+The user asked for a carefully, repeatedly cross-checked inventory of (a) real defects, (b) doubts, and (c) hardcoded values, with the three kept distinct. The deliverable is a separate file, **`AUDIT-inventory.md`** (215 lines, §1–§10), not a section here; this entry records only what changed as a result and how it was verified.
+
+### 13.1 The `"23514"` question, closed
+
+An earlier doubt held that `23514` was a fabricated constant: `find(b"23514")` returns `-1` across every binary, and the cited VA did not resolve. Both halves turned out to be my own errors.
+
+1. **The VA is correct.** `0x1004E52C` is in `.rdata` (`.rdata` spans `0x10049000`–`0x10057000`), and hand arithmetic confirms `JCEntertainment` sits exactly there. My `va2off` helper had compared the raw section VA instead of `base + VA`, so it silently returned `None`. This is now recorded as a standing error mode.
+2. **The value is right, the framing was wrong.** `23514` is not a compiled literal — it is **derived at runtime**: `P = RC4(MD5("JCEntertainment"), Fullfileinfo.patch[0:64])` yields `"23514\0…"`. The documented MD5 `92dbde952a9b3a38cd874ed79652c4b6` recomputes exactly, and the patch header `BD7A7F85…` decrypts to `23514\0…`.
+
+Vol 09's patch-key row was split into *master key* (literal) versus *build password* (runtime-derived), and the `"/ASRY"` claim was withdrawn — `ASRY` has `0` occurrences in every binary, while `mtx_hsupdate` exists only in `HackShield/HSUpdate.exe`.
+
+### 13.2 Pass 37b — three doubts eliminated, two kept
+
+Continuing the "repeatedly cross-check" instruction, three of the five §4 doubts were re-derived and closed. Details in `AUDIT-inventory.md` §10.
+
+| Doubt | Outcome | Method |
+| :--- | :--- | :--- |
+| `float16` overflow | **documentation was wrong** | executed `sub_9A7F70` / `sub_A424B0`; overflow is a **sign flip** (`512.0 → 0x8000 → -0.0078125`), not a wrap to `0.0` |
+| Observer `9000`–`9009` | **Pass-27 finding was a regex artefact** | re-swept in decimal and with the `u` suffix: `9 / 10` present, only `9003` absent |
+| `9100`–`9399` band | **withdrawn — no deficiency** | `65` opcodes, `208` `READ` rows, `0` unresolvable handler VAs |
+| `.rep` layout | **kept open** | no sample exists; needs an artifact, not analysis |
+| Observer VA column | **narrowed** | opcodes/directions settled; only the stale `0x00B0C1xx` VAs remain, and they are cosmetic |
+
+**The methodological lesson, stated plainly.** Two of the three "defects" in this pass were **my own measurement errors, not errors in the specification**: the RVA/VA conflation in §13.1, and the hex-only regex here. Both produced confident negative findings ("absent from the binary", "VA maps to no section") that read as evidence and were actually artifacts. A negative result from a pattern search is only as trustworthy as the set of spellings that pattern covers; the specification's claims survived both times.
+
+### 13.3 Two real documentation defects found and fixed
+
+| # | File | Defect | Fix |
+| :---: | :--- | :--- | :--- |
+| 6 | Vol 01 §4.1 | `512.0` shown as `0x0000` → `0.0`, explained by a four-bit mask-and-wrap **that does not exist in the code** | table now shows `512.0`/`600.0`/`8191.0` with the real sign-flip mechanism and a correction note |
+| 7 | Vol 08 §2.1 | "five of nine opcodes absent from the binary" | marked **WITHDRAWN**, replaced by a `10`-row table naming the real site of each opcode |
+
+A third, non-documentation fix: Vol 09 had **§12 physically before §11** (`734` vs `1013`). Renumbering would have broken cross-references throughout the suite, so §11 was moved ahead of §12 in place. This defect predates Pass 37 and was surfaced only by the structural lint.
+
+### 13.4 Verification after the edits
+
+- Structural lint over all `14` files: **`tables=0`, `order=0`**.
+- Suite line count: **`52,053`**.
+- Dangling `Vol N §M` cross-references: **`0`**.
+- Re-derived `float16` rows verified bit-exact against both converter functions; every pre-existing correct row (`12.0`, `-6.5`, `7.2`, `2.425`, `1.7`, `-9.8`, `511.875`) reproduced exactly, which is what licenses the correction of the one row that did not.
+
+Note on the function index used throughout: **`/tmp/fnpos2.json` was found to be corrupt** (`57,388` of `59,141` entries pointed past the end of the `1,898,268`-line file, and the line-count check had been silently skipped). It was rebuilt as **`/tmp/fnpos3.json`**, whose entries all bound within the file and whose spans match the `//----- (VA)` markers one-for-one.

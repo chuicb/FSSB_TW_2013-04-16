@@ -10,9 +10,9 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `5` | closed, listed §2 |
+| **Confirmed defects** (fixed) | `7` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
-| **Genuinely doubtful** (evidence insufficient or absent) | `5` | §4 |
+| **Genuinely doubtful** (evidence insufficient or absent) | `2` (was `5`; `3` resolved in Pass 37) | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
@@ -27,6 +27,8 @@
 | 2 | `S2C 6212` payload cell | `4` B stated; handler does `strcpy(Destination, a2+4)` then advances `strlen+1` | Pass 30 tail scan | fixed → `4` B + NUL-terminated string |
 | 3 | `S2C 9157` payload cell | `20` B stated; trailing string unbounded | Pass 30 | fixed |
 | 4 | `S2C 9158` payload cell | `20` B stated; trailing string unbounded | Pass 30, by hand | fixed |
+| 7 | **Observer opcode sweep** (Vol 08 §2.1 note) | The Pass-27 "five of nine opcodes absent" claim searched **hex literals only**, missing every decimal argument and every `case 0x232Du:` (`u`-suffixed) label. Truth: **`9` of `10` exist**, only `9003` absent | Pass 37, re-swept in decimal + `u`-suffix form, cross-checked against the send/receive primitives | fixed; §2.1 note marked WITHDRAWN, per-opcode rows given real sites |
+| 6 | **`float16` overflow row** (Vol 01 §4.1) | `512.0` shown as `0x0000`→`0.0` with a "`e4` mask-and-wrap" that does not exist; truth is `0x8000`→`-0.0078125`, a sign flip | Pass 37, re-derived from `sub_9A7F70`/`sub_A424B0` | fixed; table now shows `512.0`/`600.0`/`8191.0` |
 | 5 | **`S2C 8012` offset** | `+0x01` stated for a `char[33]` field; handler declares `const void **a2` so `a2 + 1` is **`+4`** | **Pass 33** cursor chain | fixed → `+0x04`; chain now `4 + 33 = 37 = +0x25` |
 
 **Defect 5 is the only wrong numeric offset found in `939` detail sections across seven audit passes.** Its evidence is decisive and independent of the checker: the following row's `Src = (char *)a2 + 37` only closes if the field starts at `+4`.
@@ -65,9 +67,9 @@
 | # | Item | Why doubtful | What would settle it |
 | :---: | :--- | :--- | :--- |
 | 1 | **`.rep` on-disk layout** (Vol 09 §12) | No `.rep` sample exists anywhere in the tree (`replay/` holds an empty `FS.txt`). The entire layout is read from the **writer**, never observed in a file. Specifically unverified: whether `countA` is non-zero in practice, i.e. whether `S2C 6025` reliably precedes court entry on every recording path. | one real `.rep` file, or a run capturing `sub_A03670` output |
-| 2 | **Observer opcodes `9000/9002/9004/9008/9009`** (Vol 08 §2.2) | Only `0x2329` (`9001`), `0x232D` (`9005`), `0x232E` (`9006`), `0x232F` (`9007`) appear as literals. The other five have **no literal in the binary**; their rows carry `unverified` VAs (`0x00B0AEE0`, `0x00B0B0A0`, `0x00B0BD80`, `0x00B0BE50`). The spec's own `⚠ Correction (Pass 27)` states the claim that a viewer sends `9002` is **not supported by the code**. | a second Observer build, or traffic |
-| 3 | **`float16` overflow behaviour (`[1s \|4e \|11m]`)** | Two rows marked `⚠`: `512.0` wraps to `0.0` (`e4 = 15 → 16 & 0x0F = 0`), `8191.0` → `0.124969`. These are *model* predictions of the `[1s \|4e \|11m]` packing, not observations; no wire capture exercises them. | a captured packet with a large coordinate |
-| 4 | **`9100–9399` sibling opcodes beyond `9101/9103`** | Vol 07 documents `235` S2C opcodes; the `9xxx` VSLobby band is the largest underexercised group, and several handlers are reached only through `vtable+160` dispatch, which makes the section-to-handler mapping weaker there. | per-handler read of the band |
+| 2 | ~~Observer opcodes `9000/9002/9004/9008/9009`~~ **RESOLVED (Pass 37)** | *The Pass-27 "absent from the binary" finding was a regex artefact.* Re-sweeping in **decimal** form — `sub_C6E8E0` takes the opcode as a `__int16` argument and `u_short` labels print as `case 0x232Du:` with a `u` suffix — locates **`9` of `10`** opcodes; only `9003` is genuinely absent. Direction is now settled by the send primitive: `9000/9002/9004/9009` are **C2S** (`sub_C6E8E0` outbound), `9001/9005/9006/9007/9008` are **S2C** (`sub_B0B290` inbound `switch` + `default:` arm). | resolved; residual doubt narrowed to the **VA column** only |
+| 3 | ~~`float16` overflow behaviour~~ **RESOLVED (Pass 37)** | *Corrected, not merely confirmed.* Overflow is a **sign flip, not a wrap to zero**: `512.0 → 0x8000 → -0.0078125`. The encoder shifts `e16 = e8 - 7` left by `11` with **no `& 0x0F`**, so `e16 >= 16` sets bit 15 (the sign bit), and the decoder reads the exponent only from bits `11..14` (`(a1 & 0x7FFF) >> 11`, where `sub_A432C0()` returns a hardcoded `1024` making the `0x7FF` source mask compile-time constant). Vol 01 §4.1 previously showed `512.0 → 0x0000 → 0.0` and described a mask-and-wrap that does not exist in the code; `8191.0 → 0x9FFF → -0.124969` was right by the wrong mechanism. | resolved by re-deriving from `sub_9A7F70` / `sub_A424B0` |
+| 4 | ~~`9100–9399` handler mapping~~ **RESOLVED (Pass 37)** | *Withdrawn.* Audited: `65` opcodes, `208` `READ` rows, **`0` sections with an unresolvable handler VA**. Only `2` of `65` forward through `vtable+160`, and `9142` is the one genuine multi-schema dispatcher (`194` unique `case` labels) whose `5` offsets all match. Mapping here is as strong as anywhere else in Vol 07. | — (no longer doubtful) |
 | 5 | **`S2C 32118` telemetry** | Documented and proven **dead** (`949/949` call sites dead, `0` live). Correctly labelled; listed here so nobody builds server handling for it. | — (no action; keep dead) |
 
 ---
@@ -162,8 +164,8 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 | Header permutations + key schedule | round-trip on `3` vectors; `767/767` harness frames | **high** |
 | `HSUpdate.env` cipher | `18/18` records, `348/348` bytes | **high** |
 | `.rep` layout | read from writer only, **no sample** | **low** → §4.1 |
-| Observer `9000/9002/9004/9008/9009` | **no opcode literals exist** | **low** → §4.2 |
-| Branching / multi-schema offset arms | not verified per-arm | medium |
+| Observer `9000`–`9009` | `9 / 10` opcodes located (only `9003` absent); direction settled by `sub_C6E8E0` / `sub_B0B290` | **high** (was **low**) |
+| Branching / multi-schema offset arms | `9142` spot-checked (`194` `case` labels, `5` offsets all match); rest not verified per-arm | medium |
 
 ---
 
@@ -172,3 +174,42 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 1. That the specification is complete. `42` opcodes still have at least one offset not located in a handler body; `886` of `939` sections have no mechanically re-derived offset.
 2. That the doubtful items are wrong. §4 lists items whose evidence is *insufficient*, which is a different and weaker statement than "incorrect".
 3. That "present in the binary" means "reached at runtime". `S2C 32118` is compiled-in and proven dead; `sub_5A4BE0` holds HackShield credentials with `0` callers. Presence validates transcription, not execution.
+
+---
+
+## 10. Pass 37b — doubtful items eliminated by re-derivation
+
+Three of the five §4 doubts were re-opened and closed in Pass 37b. Each was closed by **re-deriving from the decompiled function bodies**, not by new captures; the two that remain are the ones where no amount of further local reading can help.
+
+### 10.1 `float16` overflow — the *documentation* was wrong, not just unverified
+
+Vol 01 §4.1 carried two `⚠` rows marked as model predictions. Executing both converter functions (`sub_9A7F70` encode, `sub_A424B0` decode; the decode's `sub_A432C0()` returns a hardcoded `1024`, making its `0x7FF` source mask a compile-time constant) gives:
+
+| Input | Encoded | Decoded (actual) | Vol 01 previously said |
+| ---: | :---: | ---: | :--- |
+| `511.875` | `0x7FFF` | `511.875` | same — correct |
+| `512.0` | **`0x8000`** | **`-0.0078125`** | ~~`0x0000` → `0.0`~~ |
+| `600.0` | `0x8160` | `-0.00915527` | not listed |
+| `8191.0` | `0x9FFF` | `-0.124969` | same value, wrong reason |
+
+The mechanism is **not** a masked four-bit exponent wrap. The encoder shifts `e16 = e8 − 7` left by `11` with **no `& 0x0F`**, so any `e16 ≥ 16` sets **bit 15 — the sign bit**. The decoder takes the sign from `(a1 & 0x8000) >> 15` and the exponent only from bits `11..14`, because it masks with `0x7FFF`. A positive `512` therefore decodes as a **small negative number**, which is worse for a reimplementation than the documented `0.0`: a clamp-to-zero guard would not catch it. Every other row in the table (`12.0`, `-6.5`, `7.2`, `2.425`, `1.7`, `-9.8`) was verified bit-exact and is unchanged.
+
+### 10.2 Observer `9000`–`9009` — the Pass-27 "absent" finding was a regex artefact
+
+The Pass-27 note claimed five of nine Observer opcodes have "zero occurrences". That sweep searched **hexadecimal** literals only. Re-sweeping in decimal, and allowing the `u` suffix the decompiler appends to `u_short` switch labels, locates **`9` of `10`** — only `9003` is genuinely absent. Two independent mechanisms had hidden them:
+
+1. `sub_C6E8E0(__int16 opcode, unsigned __int16 len, void *payload)` takes the opcode as a plain `__int16` **argument**, printed in decimal: `sub_C6E8E0(9000, 0, v8)`, `sub_C6E8E0(9002, …)`, `sub_C6E8E0(9004, v5 + 5, &v8)`, `sub_C6E8E0(9009, 0, nullptr)`.
+2. Comparisons on a `u_short` print as `case 0x232Du:` — a `\b`-anchored hex pattern rejects the trailing `u`.
+
+This also **settles the direction question** the Pass-27 note left open: `sub_C6E8E0` is an outbound send, so `9000/9002/9004/9009` are **C2S**; `sub_B0B290` is the inbound loop (`sub_C6E920` pulls a frame, `switch ((unsigned __int16)v24)` handles `0x2329`/`0x232D`/`0x232E`/`0x232F`, `default:` tests `v24 == 9008`), so `9001/9005/9006/9007/9008` are **S2C** — exactly what Vol 08 §2.1 originally said. Only the **VA attribution** (`0x00B0C1xx` vs the correct `0x00B0B290`) remains wrong, and `9006`/`9007` are now known to be one-flag packets (`*(this + 16) = 1` / `= 0`) with no payload read.
+
+### 10.3 `9100`–`9399` — withdrawn; the band is not weaker than the rest
+
+Audited all `65` opcodes in the band: `208` `READ` rows, **`0` sections with an unresolvable handler VA**, only `2` of `65` forwarding through `vtable+160`, and one genuine multi-schema dispatcher (`9142`, `194` unique `case` labels) whose `5` offsets all match. There was no deficiency to record.
+
+### 10.4 Two doubts that remain, and why
+
+| # | Item | Why no further reading helps |
+| :---: | :--- | :--- |
+| 1 | **`.rep` on-disk layout** (Vol 09 §12) | Derived entirely from the writer. A struct read from the code that writes it can be wrong only in ways a sample would reveal — stride padding, endianness of the group slots, whether `stageId` is at `+0x04` or `+0x08`. `replay/` contains only an empty `FS.txt`; no `.rep` exists anywhere in the tree. **Needs an artifact, not more analysis.** |
+| 2 | **Observer VA column** (`0x00B0C1xx` family) | The opcodes and directions are now settled (§10.2), but the cited VAs sit *inside* `sub_B0BE80` (`S2C 6017`), which is a decompiler mis-decomposition of a larger function. Resolving it means manually re-splitting a `5,220`-line `sub_B0B290` region; the payload layouts are already evidenced from `sub_B0B290` itself, so the VA column is cosmetic rather than load-bearing. |
