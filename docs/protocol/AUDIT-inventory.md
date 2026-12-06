@@ -11,7 +11,7 @@
 | Class | Count | Status |
 | :--- | ---: | :--- |
 | **Confirmed defects** (fixed) | `11` | closed, listed §2; rows 12 **withdrawn** (Pass 48) and 13 **added** (Pass 54) |
-| **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
+| **Open documentation defects** (wrong or misleading as written) | **`0`** | §3 — `3.1` closed (fixed in Vol 09), `3.2` **withdrawn as a false positive** (Pass 55) |
 | **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
@@ -49,28 +49,47 @@
 
 ## 3. Open documentation defects
 
-### 3.1 `"23514"` is described as a compiled literal; it is runtime-derived
+### 3.1 `"23514"` — **CLOSED (fixed in Vol 09)**
 
-- **Spec text:** `Build key "23514"` listed beside `"JCEntertainment"` in the *Patch Manifest Master Key* row, under a Binary & Virtual Address column, in a table introduced as "every hardcoded constant compiled into … its companion PE binaries".
-- **Reality:** `23514` appears in **no binary**. `JCPatchLib.dll` contains no `23514` at all.
-- **What is actually true — and it is better:** `23514` is the **plaintext recovered at runtime** from the `64`-hex header of `Fullfileinfo.patch`. Verified this pass:
+The inventory carried this as open long after the document was corrected. `docs/protocol/09` line `745` now states: **`"23514"` — NOT a compiled literal; `0` occurrences in every binary**, and line `736` opens the section by naming all six non-compiled values up front. The `Patch Manifest Master Key` row retains only `"JCEntertainment"` → `MD5 = 92dbde952a9b3a38cd874ed79652c4b6`, which *is* compiled (`.rdata` `0x1004E52C`).
 
-  ```
-  H  = bytes.fromhex(patch[0:64])            # "BD7A7F85…B95CE94712811E35"
-  K1 = MD5("JCEntertainment") = 92dbde952a9b3a38cd874ed79652c4b6
-  P  = RC4(K1, H) = 32 33 35 31 34 00 00 …   # "23514\0\0…"
-  ```
+The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37.
 
-  The `MD5` matches the documented value exactly. The build key is a **protocol input**, not a compiled constant.
-- **Impact:** an implementer looking for a `23514` literal in the DLL will not find one and may conclude the spec is wrong. It is the value drawn from the patch header that matters.
-- **Fix:** reclassify the row; drop `"23514"` from the compiled-literal column and cite it as a runtime field of `Fullfileinfo.patch`.
+**No action outstanding.** Struck from the open list.
 
-### 3.2 `"/ASRY"` is attributed to a binary that does not contain it
+### 3.2 `"/ASRY"` — **WITHDRAWN (Pass 55) — FALSE POSITIVE**
 
-- **Spec text:** `HackShield QA Bypass File` row cites Recovery switch `"/ASRY"`, address `0x00CCD686`, and calls it "AhnLab's self-recovery relaunch switch".
-- **Reality:** the byte string `ASRY` occurs **`0` times** in `FreeStyleU_DEVM.exe`, in `HackShield/HSUpdate.exe`, and in every other PE in the tree. `0x00CCD686` is inside `.text` and is the **function prologue** `55 8b ec 6a ff 68 70 69 0c 01 …` (`push ebp; mov ebp,esp; push -1; push …`) — a code address, not a string, and not a switch literal.
-- **What survives:** the QA bypass itself is real — `"c:\\windows\\fsbtest\\fsbtest.txt"` beginning `"FSBTOURNAMETTEST"` **is** present, and the `dwOption` downgrade `0x02883D5E → 0x00083DBE` is documented from `0x005A4F80` under `dword_11B69E4 == 1`.
-- **Impact:** low but real — the switch name cannot be verified and should not be relied on by an emulator. Either cite the string that carries it, or drop the claim.
+This inventory previously claimed `ASRY` occurs `0` times in `FreeStyleU_DEVM.exe` and that `0x00CCD686` was merely a function prologue, and recommended dropping the claim. **That was wrong, and the original specification was right on every point.**
+
+`ASRY` occurs exactly once, at `FreeStyleU_DEVM.exe.c` line `1076352`:
+
+```c
+strcpy(v33, "/ASRY");
+```
+
+and it lives inside the function whose entry is **precisely `0x00CCD686`** — the address the specification cited:
+
+```c
+int __stdcall sub_CCD686(const char *lpCurrentDirectory, int a2, int a3)
+```
+
+The surrounding control flow is a textbook self-recovery relaunch, in this order:
+
+| Line | Evidence |
+| :--- | :--- |
+| `1076215` | `CreateProcessA(nullptr, CommandLine, …)` — first launch attempt |
+| `1076238` | `TerminateProcess(ProcessInformation.hProcess, 1u)` — on failure (`LastError == 0x30000090`) |
+| `1076352` | `strcpy(v33, "/ASRY");` — the recovery switch |
+| `1076355` | `sub_C6DA30(v24, 0x104u, "\"%s\" %s", FileName, v25)` — reassembles the command line |
+| `1076363` | `CreateProcessA(…)` — relaunch with `/ASRY` appended |
+
+The function also carries the AhnLab error-code vocabulary — `AU_MLWT`, `AU_RV`, `CE_SEHF`, `CE_SEHF_EAE`, `CF_AU`, `CM_SMS`, `CM_SMS_EAE`, `CP_AU`, `GECP_EC`, `GECP_EC_WHILE` — which is what identifies it as HackShield's recovery/relaunch path rather than generic process management. Two callers exist (`sub_CCD018`, `sub_CCFEE1`), so it is live code, not a dead function.
+
+**Why the earlier scan missed it:** the check was run against `.rdata` and the raw PE byte stream, but the string is materialised on the stack by `strcpy` from an immediate — the decompiler prints it as a literal, yet it is not a contiguous `.rdata` string that a `find(b"ASRY")` over section data would locate. **A string present in the decompiled listing but absent from `.rdata` is still compiled into the binary.** This is a scan-scope error, not a decompiler error: **`find(b"ASRY")` over `.rdata` or over the raw PE returns `-1` even though the string is present in the listing.**
+
+**Standing rule (added Pass 55):** a literal that appears in `FreeStyleU_DEVM.exe.c` is compiled into the binary *somewhere*; if a byte scan of one section does not find it, scan the decompiled listing instead. Absence from `.rdata` is not absence from the executable. `strcpy`/`memcpy`-materialised immediates are the common case.
+
+**Conclusion:** the row's citation of `"/ASRY"` at `0x00CCD686` as "AhnLab's self-recovery relaunch switch" is **accurate and verifiable**. The `HackShield QA Bypass File` table entry needs no change. No defect; the spec text stands as written.
 
 ---
 

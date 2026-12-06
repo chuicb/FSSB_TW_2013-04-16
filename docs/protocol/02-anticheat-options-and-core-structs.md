@@ -27,6 +27,15 @@ Because `m_hackShield_off == 0` (`dword_11B69E8`), `m_Hsserverinterlock == 1` (`
 | **Option Flags (`dwOption`)** | `42483134` (`0x02883D5E`) | Standard production bitmask. *(QA tournament bypass: if `dword_11B69E4 != 0` and `c:\windows\fsbtest\fsbtest.txt` begins with `"FSBTOURNAMETTEST"`, switches `dwOption` to `540094` / `0x00083DBE`.)* |
 | **SpeedHack Sensing Ratio** | `1` (`AHNHS_SPEEDHACK_SENSING_RATIO_HIGHEST`) | Passed as 6th argument to `_AhnHS_InitializeA`. |
 
+**The `/ASRY` self-recovery relaunch (verified Pass 55).** HackShield's engine is started, watched, and — on a specific failure — restarted in-process. The chain is:
+
+`0x005C87D0` (init, timeout `600000` ms, GameCode `1017`) → `sub_CCFEE1` (`0x00CCFEE1`) → `sub_CCD018` (`0x00CCD018`) → **`sub_CCD686` (`0x00CCD686`)**.
+
+`sub_CCD686` is the recovery driver. It calls `CreateProcessA` to launch the engine; if the engine reports `LastError == 0x30000090`, it calls `TerminateProcess(…, 1)`, rebuilds the command line with `sub_C6DA30(v24, 0x104u, "\"%s\" %s", FileName, v25)`, appends the switch via `strcpy(v33, "/ASRY")`, and calls `CreateProcessA` again. Its own format strings are AhnLab recovery codes (`AU_MLWT`, `AU_RV`, `CE_SEHF`, `CE_SEHF_EAE`, `CF_AU`, `CM_SMS`, `CM_SMS_EAE`, `CP_AU`, `GECP_EC`, `GECP_EC_WHILE`), which is what identifies this as the anti-cheat's recovery path rather than generic process management.
+
+An emulator that only stubs HackShield startup will not observe `/ASRY`; it appears only after a failed engine launch. It carries no wire semantics.
+
+
 ### 1.2 HackShield Wire Protocol (`6381`, `6382`, `6383`, `6386`, `6387`, `6390`, `6392`, `8352`)
 
 | Opcode | Dir | Handler / Sender VA | Exact Payload Layout | Behavior & Error Codes |

@@ -81,7 +81,7 @@ Every network call site and dispatcher jump table across `FreeStyleU_DEVM.exe` a
 
 ## 3A. Defect, Doubt and Hardcoded-Constant Inventory
 
-See [`docs/protocol/AUDIT-inventory.md`](docs/protocol/AUDIT-inventory.md) for the cross-checked inventory of **`5` confirmed defects** (all fixed), **`2` open documentation defects**, **`5` genuinely doubtful items** (`.rep` layout, five Observer opcodes, `float16` overflow, `9xxx` arm coverage, `32118` dead telemetry), and the provenance of every documented hardcoded constant — including the **six values that are not compiled literals at all** (`23514`, `203.73.22.71`, the patch/notice URLs, `"/ASRY"`, `HSUpdate` version strings).
+See [`docs/protocol/AUDIT-inventory.md`](docs/protocol/AUDIT-inventory.md) for the cross-checked inventory of **`11` confirmed defects** (all fixed, plus one withdrawn false positive), **`0` open documentation defects**, **`1` genuinely doubtful item** (the `.rep` on-disk layout — no sample exists), and the provenance of every documented hardcoded constant — including the **five values that are not compiled literals at all** (`23514`, `203.73.22.71`, the patch/notice URLs, `HSUpdate` version strings).
 
 ## 4. Critical `TW 2013-04-16` Implementation Rules (Zero-Ambiguity Checklist)
 
