@@ -123,7 +123,7 @@ Enabled in Taiwan by `m_Observer == 1` (`dword_11B69A0`) and `m_FullObserver == 
 
 ### 2.2 Complete Observer TCP Opcode Specification (`9000`–`9009`)
 
-> **⚠ Correction (Pass 27) — this table's "Function VA" column is unreliable and five of the nine opcodes are not present in the binary.**
+> **⚠ Correction (Pass 27, partly withdrawn in Pass 37) — this table's "Function VA" column is unreliable.** The companion claim that five of the nine opcodes are absent from the binary was **wrong**; see the Pass 37 correction below.
 >
 > Two independent checks were run against `FreeStyleU_DEVM.exe`:
 >

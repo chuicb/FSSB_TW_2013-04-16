@@ -12,10 +12,11 @@
 | :--- | ---: | :--- |
 | **Confirmed defects** (fixed) | `7` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
-| **Genuinely doubtful** (evidence insufficient or absent) | `2` (was `5`; `3` resolved in Pass 37) | §4 |
+| **Genuinely doubtful** (evidence insufficient or absent) | `2` live — `5` rows listed, `3` struck through as resolved in Pass 37 | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
+| **Undocumented evidence routes** (opcodes with no literal; dispatch by table/arithmetic) | `3` | §11 — all three legitimate, annotated in place |
 
 ---
 
@@ -166,6 +167,7 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 | `.rep` layout | read from writer only, **no sample** | **low** → §4.1 |
 | Observer `9000`–`9009` | `9 / 10` opcodes located (only `9003` absent); direction settled by `sub_C6E8E0` / `sub_B0B290` | **high** (was **low**) |
 | Branching / multi-schema offset arms | `9142` spot-checked (`194` `case` labels, `5` offsets all match); rest not verified per-arm | medium |
+| Opcode literal presence (`939`) | `335` both spellings, `180` hex-only, `421` **decimal-only**, `3` non-literal; `0` unexplained | **high** — reproducible via `tools/opcode-spelling-census.py` |
 
 ---
 
@@ -213,3 +215,58 @@ Audited all `65` opcodes in the band: `208` `READ` rows, **`0` sections with an 
 | :---: | :--- | :--- |
 | 1 | **`.rep` on-disk layout** (Vol 09 §12) | Derived entirely from the writer. A struct read from the code that writes it can be wrong only in ways a sample would reveal — stride padding, endianness of the group slots, whether `stageId` is at `+0x04` or `+0x08`. `replay/` contains only an empty `FS.txt`; no `.rep` exists anywhere in the tree. **Needs an artifact, not more analysis.** |
 | 2 | **Observer VA column** (`0x00B0C1xx` family) | The opcodes and directions are now settled (§10.2), but the cited VAs sit *inside* `sub_B0BE80` (`S2C 6017`), which is a decompiler mis-decomposition of a larger function. Resolving it means manually re-splitting a `5,220`-line `sub_B0B290` region; the payload layouts are already evidenced from `sub_B0B290` itself, so the VA column is cosmetic rather than load-bearing. |
+
+---
+
+## 11. Pass 38 — the spelling-scope test, generalised to all `939` opcodes
+
+Pass 37 ended on a methodological lesson worth stating as a rule: **a negative finding ("this literal does not exist in the binary") is only as trustworthy as the set of spellings the search covered.** The Observer opcodes `9000`–`9009` were briefly mis-reported as absent because the sweep looked only for hexadecimal literals, while the decompiler emits those opcodes as decimal arguments and as `u`-suffixed `case 0x232Du:` labels.
+
+This pass applies that lesson to the whole suite rather than to one band.
+
+### 11.1 Method — five spellings, not two
+
+Every documented opcode (`939`: `413` C2S + `526` S2C) was tested against the decompiled source for the forms the decompiler can actually emit:
+
+| # | Spelling | Example | How it was matched |
+| :---: | :--- | :--- | :--- |
+| 1 | hex literal | `0x17C6` | `0x[0-9A-Fa-f]{1,6}` with optional `u`/`l` suffix |
+| 2 | decimal literal | `6086` | `\d` run with non-word boundaries — **this is the form a hex-only sweep misses** |
+| 3 | decimal **argument** | `sub_C6E8E0(9000, …)` | covered by (2) but a separate mechanism: `__int16` params print in decimal |
+| 4 | `u`-suffixed hex case label | `case 0x232Du:` | covered only if the `u` suffix is allowed; `\b`-anchored `0x232D` fails here |
+| 5 | **no literal at all** | `case 69: /* 6017 + 69 */` | **not reachable by any literal search** |
+
+Spellings 1–4 are all handled by the census below. Spelling 5 is the residual, and is exactly the class that a literal census cannot decide — so it was resolved by reading, one opcode at a time.
+
+### 11.2 Result
+
+| Category | Count | Meaning |
+| :--- | ---: | :--- |
+| found as **both** hex and decimal | `335` | unambiguous |
+| found as **hex only** | `180` | fine; a decimal-only sweep would miss these |
+| found as **decimal only** | **`421`** | **a hex-only sweep would call all `421` "absent"** |
+| found in **neither** | **`3`** | require a non-literal dispatch path |
+
+The `421` figure is the headline: **`44.8 %` of the documented opcodes are invisible to a hexadecimal-only search.** Pass 27's Observer error was not an isolated slip — it was one instance of a failure mode that covers nearly half the protocol surface. Any future "opcode X is absent" claim must state which spellings were searched.
+
+### 11.3 The three non-literal opcodes — all three are legitimate
+
+| Opcode | Vol | Why no literal exists | Evidence |
+| :--- | :---: | :--- | :--- |
+| `S2C 6086` (`0x17C6`) | 05 | Reached via `case 69:` in the `0x00A28430` switch; the case position is the arithmetic `6017 + 69` | `case 69:` present; `6017` occurs `2×` in that dispatcher; `0` occurrences of either `6086` or `0x17C6` |
+| `S2C 8206` (`0x200E`) | 07 | Reached via the `vtable+316` slot (base `0x00978B00` no-op, overridden by `0x009A7750`) | both handler VAs resolve in the function index |
+| `S2C 8433` (`0x20F1`) | 07 | Handler `0x00A29B20` is registered by vtable/table, not by a `case` label | `0x00A29B20` resolves (`36` lines), reads `v6 = *a1` at `+0x00` |
+
+Each was annotated in place with a **⚠ Non-literal dispatch** note, so a future reader running a literal sweep and finding nothing does not repeat the Pass-27 mistake. This is the more valuable repair: the opcodes were always correctly documented, but the *evidence route* was undocumented, which is what made them look fabricated.
+
+### 11.4 What this changes in the inventory
+
+- §4 (genuinely doubtful) is **unchanged at `2` items** — this pass found no new defect and no new doubt, only three undocumented *routes*.
+- Defect count remains **`7`**; no specification claim proved wrong.
+- A reusable tool is now in the tree: **`docs/protocol/tools/opcode-spelling-census.py`**, which reproduces the table above and lists the non-literal opcodes. Run it before asserting any opcode is absent.
+
+### 11.5 The rule, stated for future passes
+
+> Before writing "X does not exist in the binary", enumerate the spellings the decompiler could emit for X and verify the search covers each. For opcodes that means: hex literal, decimal literal, decimal function argument, `u`-suffixed case label, and — the one that defeats all of them — dispatch by table index or arithmetic case position.
+
+Two consecutive passes have now produced confident negative findings that were artefacts of the search rather than facts about the binary (RVA/VA conflation in Pass 37, hex-only spelling here). **Neither time was the specification wrong.** The failure mode is in the checking, not the checked.
