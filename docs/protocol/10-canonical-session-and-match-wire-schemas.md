@@ -293,7 +293,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | :--- | :--- | :--- | :--- |
 | **Patch / Self-update** | `FSLauncher.exe` start | HTTP `FSLauncherVck_TWN.vck` → `Launcher.mst` (`613` B `JcMsgList`) → `Fullfileinfo.patch` (`RC4-MD5`, build `23514`) → `libdfp.dll` deltas | Vol 9 §2.2, §2.3, §3 |
 | **Child spawn** | Patch complete | `CreateProcessA("FreeStyle.exe", "<authIP>:<port>")` + `FSLauncherVck_TWN.vck` version gate | Vol 9 §1.2 |
-| **Anti-cheat bootstrap** | `WinMain` | `HSUpdate.exe` reads `HSUpdate.env` (`348` B journal) → `_AhnHS_HSUpdateEx(1017)` → `_AhnHS_InitializeA("203.73.22.88", 1017, "8AC69DCB2DC90E845A573344")` | Vol 9 §10.2, Vol 2 §1.1 |
+| **Anti-cheat bootstrap** | `WinMain` | `HSInst.dll` `sub_10003FF0` reads `HSUpdate.env` (`348` B journal; `HSUpdate.exe` has no `.env` string) → `_AhnHS_HSUpdateEx(1017)` → `_AhnHS_InitializeA("203.73.22.88", 1017, "8AC69DCB2DC90E845A573344")` | Vol 9 §10.2, Vol 2 §1.1 |
 | **Transport crypto** | TCP connect | Uncoded `C2S 10` → `S2C 11` (`skey@+3`, `ckey@+7`, both `^`-masked) → uncoded `C2S 12` | Vol 1 §2, Vol 10 §1 |
 | **Integrity gate** | After `C2S 12` | `C2S 3407` (`4` B `int32 0`) ↔ `S2C 3408` (`8 + 84*N` B MD5 batches); `N == 0` releases `ui_pop_login.bml` | Vol 9 §4.2 |
 | **Auth login** | Login UI submit | `C2S 15001` (`197` B, `"A187FC0631150D53"`) ↔ `S2C 1004` (`authTicket[21]`, `sessionKey[37]`) | Vol 3 (`15001`), Vol 5 (`1004`) |
@@ -318,7 +318,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | Primary TCP `S2C` headings | `526` total, `0` still generic (`248` resolved) | `###` headings + master table rows in Vol 5–7 |
 | `S2C` master-table / heading alignment | `526/526` rows matched by opcode, `0` orphans | row-vs-heading key diff per file |
 | `Launcher.mst` | `613/613` B consumed by reference decoder | byte-exact re-serialization |
-| `HSUpdate.env` | `12/12` records + `49` B trailer framing recovered exactly; payload byte-map recorded as unresolved, transform proven stateless/per-byte | raw hex + algebraic invariants + negative cipher sweeps |
+| `HSUpdate.env` | `18/18` records **fully decrypted** to INI text; `key32 = v1 ^ ((v1 ^ v2) & 0xFF)` from the `10` B header; `348/348` bytes re-encrypt exactly | `HSInst.dll` `sub_10003FF0` + `sub_10003640` disassembly, plus byte-exact round-trip |
 | `text_data.pak` | `9/9` tables, `4,099` `T_*` keys, `141` skills, `96` trainings, `87` action slots, `90` coach cards, `18` achievements | row counts extracted from `PGFN` payloads |
 | `item_text.pak` | `1/1` table, `6,414` items over `290` `PakNum` archives | same |
 | P2P host dispatch | `22/22` `switch` targets enumerated (`1000..1026`) | `0x00A4BE60` decompiled prologue |

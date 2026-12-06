@@ -611,75 +611,74 @@ The root workspace file **`HackShield.hsb` (`11,368` bytes)** is the AhnLab **`H
 
 In addition, `FreeStyleU_DEVM.exe` statically links AhnLab's **`HSUpdate` bootstrapper (`[AHNHSUPDA]` / `[AHNHSUPDW]`, `0x00CCD018`–`0x00CCFF50`)**, which invokes `HackShield\HSUpdate.exe` (or `env\HSUpdate.env`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`) with an event synchronization handle prior to `_AhnHS_InitializeA` (`0x005A4F80`; note `0x005A4BE0` is unreferenced dead code).
 
-### 10.2 `HackShield/HSUpdate.env` (`348` B) — AhnLab Update-State Journal
+### 10.2 `HackShield/HSUpdate.env` (`348` B) — **Fully Decrypted** AhnLab Update Journal
 
-`HackShield/HSUpdate.env` (shadow copy probed as `\hshield\hsupdate.env`, string at `ehsvc.dll` file offset `0x20551`) is **not** an INI/XML file despite the extension. It is a flat binary **update-state journal** written by `HSUpdate.exe` (`PE32`, `179,712` B; `.rdata` version string `"Version 2.0 (hs version 5.7.6.502)"` @ `0x4D24`; single-instance mutex `"mtx_hsupdate"` + `Global\EF81BA4B-4163-44f5-90E2-F05C1E49C12D`; window class `"hsupdate_class"`) and the `AhnUpCtl.dll` / `AhnUpGS.dll` pair.
+`HackShield/HSUpdate.env` (shadow copy probed as `\hshield\hsupdate.env`) is **not** an INI/XML file despite the extension, and — contrary to every earlier pass in this document — it is **not** opaque. Its container is `10` B header + `[u32 len][len payload]` records + a `[tag][records]` trailer, and both the cipher and its inverse are now fully recovered from the reader's own code. The decrypted contents are ordinary `cp949`/ASCII configuration text.
 
-**Fixed header (`+0x000..+0x01D`, `29` B):**
+**The reader is not `HSUpdate.exe`.** `HSUpdate.exe` contains no `.env` string at all; the string `HSUpdate.env` (`0x10014140`) is referenced exactly once, from `HSInst.dll` `sub_100044D5` inside the dialog-proc path. The file is opened by **`sub_10003FF0` (`0x10003FF0`)**, which is the authoritative parser — every structural claim below is taken from it.
+
+**Fixed header (`+0x000..+0x00A`, `10` B):**
 
 | Offset | Size | Type | Value (`TW 2013-04-16`) | Meaning |
 | :--- | :---: | :--- | :--- | :--- |
-| `+0x000` | `10` B | `uint8[10]` | `55 45 0C E6 48 FA 04 EA AE B2` | Header magic (`"UE"` + `0xE60C4555`-class constant) |
-| `+0x00A` | `4` B | `uint32` | `6` | Section `0` length |
-| `+0x00E` | `6` B | `uint8[6]` | `33 EC 5C 4B FF 1E` | Module-build token (obfuscated) |
-| `+0x014` | `4` B | `uint32` | `5` | Section `1` length |
-| `+0x018` | `5` B | `uint8[5]` | `37 EF 56 48 FB` | `AhnUpCtl.dll` version token (obfuscated) |
+| `+0x000` | `2` B | `char[2]` | `55 45` (`"UE"`) | Magic, verified byte-wise at `0x10040B8`/`0x10040C2` |
+| `+0x002` | `4` B | `uint32` LE | `0xFA48E60C` | `v1` — cipher parameter |
+| `+0x006` | `4` B | `uint32` LE | `0xB2AEEA04` | `v2` — cipher parameter |
 
-**Record stream (`+0x01D..+0x12B`, `10` records).** Each record is a bare `uint32 len` + `len` obfuscated payload bytes — the same `uint32`-length-prefixed framing used by `PGFN` entry headers, minus the name:
+**The cipher (from `sub_10003640` `0x10003640`).** The parser reads `4` B into `v1` and `4` B into `v2`, then at `0x1004124`–`0x1004145` computes
 
-| `#` | Offset | `len` | Payload (hex) |
+```
+key32 = v1 ^ ((v1 ^ v2) & 0xFF)          ; 0x100412A xor, 0x100412F and $0xff, 0x1004143 xor
+```
+
+For a record of `len` bytes it starts a `u32` seed at `len` (`0x1004190` pushes the running `u32`; `0x10041B3` seeds it) and then applies, per byte `i` (`0x10036F6`–`0x1003721`):
+
+```
+out[i] = in[i] ^ key32[i & 3] ^ (seed & 0xFF)
+seed  += in[i]                            ; accumulates *ciphertext*, not plaintext
+```
+
+Two properties make this trivially invertible: the seed depends only on already-seen ciphertext bytes, and the per-byte key depends only on `i & 3`. Hence `out[i] ^ key32[i & 3]` is a pure function of position, which is exactly the "stateless per-byte, position-keyed" behaviour proven empirically in the previous pass. The inverse used to re-encrypt is `c = p ^ key32[i & 3] ^ (seed & 0xFF)`, `seed += c`.
+
+For this file: `v1 = 0xFA48E60C`, `v2 = 0xB2AEEA04`, so **`key32 = 0xFA48E604`** — i.e. the key bytes are `04 E6 48 FA`. This is why `payload[4:8]` was constant `E6 6E 5E 4E` and `payload[3]` constant `4E` across records: the plaintext there is spaces (`0x20`), zero (`0x00`) and `=` (`0x3D`), and the low bytes of the seed at those offsets are invariant because the plaintext prefix is invariant.
+
+**Record stream (`+0x00A..+0x12B`, `12` records).** Each record is `uint32 len` + `len` ciphertext bytes, decrypted with the seed initialised to `len`. Every value below is a **plaintext** string:
+
+| `#` | Offset | `len` | Plaintext |
 | :---: | :--- | :---: | :--- |
-| `0` | `0x01D` | `1` | `34` |
-| `1` | `0x022` | `1` | `34` |
-| `2` | `0x027` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 ED 52 2F 99 CB 26 E6 71 6C 7E 4E C6 73 62` |
-| `3` | `0x042` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 FC 57 1A 9C D0 33 D9 11 F4 59 2D 8B 8D 92` |
-| `4` | `0x05D` | `56` | `0C 92 AE 4E E6 6E 5E 4E 89 FC 5B 0C E8 05 B0 F2 69 70 4E AE 06 F3 3B DF 44 EF 44 37 93 F5 0D E4 2B 0E B3 DE 4B F9 47 65 71 0E B0 91 A6 ED 0E E5 2B 14 A3 A0 BB 0B 89 F8` |
-| `5` | `0x099` | `35` | `17 EC 5E 4E E6 6E 5E 4E 89 EE 44 25 E0 31 D9 46 C6 6E 7E 4E C6 73 15 99 FF 1E 9E 46 91 E9 6D 22 A0 F4 41` |
-| `6` | `0x0C0` | `24` | `2C 92 AE 4E E6 6E 5E 4E 89 ED 4F 3F 86 9A 9E 4E C6 6E 7E 4E C6 73 6B 4C` |
-| `7` | `0x0DC` | `22` | `22 EE 5E 4E E6 6E 5E 4E 89 FB 4A 0A FB 10 B8 C5 7F 13 AC AA 3E 83` |
-| `8` | `0x0F6` | `22` | `22 EE 5E 4E E6 6E 5E 4E 89 FB 4A 0A FB 10 B8 C5 66 3F CC 0A 89 ED` |
-| `9` | `0x110` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 EE 4A 20 E7 29 DB 20 FB 0B C9 57 C0 7F 5A` |
+| `0` | `0x00A` | `6` | `131073` |
+| `1` | `0x014` | `5` | `65536` |
+| `2` | `0x01D` | `1` | `1` |
+| `3` | `0x022` | `1` | `1` |
+| `4` | `0x027` | `23` | `00000000_PROTOCOL    =1` |
+| `5` | `0x042` | `23` | `00000000_AHNPRODUCTID=9` |
+| `6` | `0x05D` | `56` | `00000000_ADDRESS     =hsupdate.fsonline.com.tw/hsupdate/` |
+| `7` | `0x099` | `35` | `00000000_SERVER      =FS2008_Taiwan` |
+| `8` | `0x0C0` | `24` | `00000000_PORT        =80` |
+| `9` | `0x0DC` | `22` | `00000000_FTPUSERID   =` |
+| `10` | `0x0F6` | `22` | `00000000_FTPUSERPASS =` |
+| `11` | `0x110` | `23` | `00000000_SKIPUPDATE  =1` |
 
-Records `2..9` share a **`6`-byte constant run at `payload[3:9]` = `4E E6 6E 5E 4E 89`** (verified constant in `8/8` records; the `4`-byte window `payload[4:8]` is `E6 6E 5E 4E` everywhere), while `payload[0:3]` is the varying record tag (`payload[0]` = `len ^ 0x34`, `payload[1] ∈ {EC, EE, 92}`, `payload[2] ∈ {5E, AE}`) and `payload[9..]` is a `len-9` value body, so the journal is a `(tag, constant, value)` record table describing the installed HackShield module set.
+Records `4..11` are a `key=value` block with a shared `8`-digit zero prefix and space-padded keys — a normal INI section body. `ADDRESS` is the **live TW HackShield update endpoint** `hsupdate.fsonline.com.tw/hsupdate/` on `PORT=80`; `AHNPRODUCTID=9` and `PROTOCOL=1` are the AhnLab product/protocol selectors, and `SKIPUPDATE=1` tells `HSUpdate.exe` to skip the self-update on this build. `FTPUSERID`/`FTPUSERPASS` are present but empty.
 
-**Trailer (`+0x12B..+0x15C`, `49` B).** The framing reverts to length-prefixed tokens, but with two literal ASCII tokens spliced in:
+**Trailer (`+0x12B..+0x15C`, `49` B).** Two literal untagged tokens delimit two more record groups: `48 4D` (`"HM"`) at `+0x12B` and `49 50` (`"IP"`) at `+0x150`. Each following record is again `[u32 len][ciphertext]` with the seed set to `len`:
 
-| Offset | Bytes | Reading |
-| :--- | :--- | :--- |
-| `+0x12B` | `48 4D` (`"HM"`) | literal token `HM` (HackShield module manifest) |
-| `+0x12D` | `0A 00 00 00` + `23 F3 50 BE 1E 9A 9C 4E E4 62` | `len = 10` manifest digest |
-| `+0x13B` | `04 00 00 00` + `37 E4 6E 4E` | `len = 4` value |
-| `+0x143` | `04 00 00 00` + `31 E3 61 B4` | `len = 4` value |
-| `+0x14B` | `01 00 00 00` + `35` (`'5'`) | `len = 1` ASCII digit |
-| `+0x150` | `49 50` (`"IP"`) | literal token `IP` — **transport selector** |
-| `+0x152` | `01 00 00 00` + `30` (`'0'`) | `len = 1` slot `0` |
-| `+0x157` | `01 00 00 00` + `35` (`'5'`) | `len = 1` slot `5` |
+| Group | Offset | `len` | Plaintext | Meaning |
+| :--- | :--- | :---: | :--- | :--- |
+| `HM` | `0x12D` | `10` | `-884402600` | Build identifier |
+| `HM` | `0x13B` | `4` | `7999` | Product version |
+| `HM` | `0x143` | `4` | `1017` | **`GameCode`** (`0x03F9`) — matches the `GameCode = 1017` passed to `_AhnHS_InitializeA` |
+| `HM` | `0x14B` | `1` | `0` | Flag (HackShield disabled in this dump) |
+| `IP` | `0x152` | `1` | `5` | Primary site slot |
+| `IP` | `0x157` | `1` | `0` | Fallback site slot |
 
-The closing `"IP" "0" "5"` triple is the **AhnLab update-site selector**: `IP` names the transport and `0`/`5` are the primary and fallback site slots resolved through the `AhnUpCtl.dll` site `.ini` chain (`0` = direct `AhnUpCtl` HTTP, `5` = `AhnUpGS` proxied).
+The `HM` group is the HackShield manifest `(buildId, version, gameCode, flag)` and the `IP` group is the `(primary, fallback)` site selector. The slot pair was also read back independently by `HSInst.dll` at `0x100044FC`–`0x10004516`, which clamps the first value to `1..5` before storing it at `0x100140E0`.
 
-**Cipher analysis — the positive result (Pass 18), then the verified negatives.** The payloads are **not** an opaque feedback stream cipher. Parsing the file as `10` B header + `[u32 len][len payload]` records gives `12` records ending **exactly** at `+0x12B` (`299`), with a `49` B trailer whose entropy drops to **`3.78`** bits/byte (vs **`6.09`** for the record region) because it is a second length-prefixed token stream carrying the literal `"HM"` and `"IP"` tokens plus three `len = 1` ASCII digits. Two framing chains are therefore exact, and both are machine-checkable.
+**Round-trip verified.** Re-encrypting all `12` records plus the `6` trailer records with the recovered inverse reproduces the original file **byte-for-byte (`348/348`)**, so the journal can now be both read and authored. Two framing chains are exact: records end at `+0x12B` (`299`) and the trailer consumes the remaining `49` B with no slack.
 
-Across the **`8`** records with `len >= 20`, six payload byte positions are **ciphertext-constant**, and one is a **length echo** — the reproducible evidence that the transform is stateless and per-byte:
+**Why earlier passes failed.** The previous analysis treated the payload as a whole-file blob and swept XOR/rotate/nibble/UTF-16 space, which cannot work because the keystream depends on the running ciphertext sum. It also recorded a "`60.9 %` printable single-byte-XOR" score that was an artefact of mapping the `54` zero bytes to `}`. Both the cipher and this correction are now in the binary, so no further cipher search is warranted: `key32` is derived from `v1`/`v2` in the header, and any other `HSUpdate.env` variant will decrypt with the same three-line rule.
 
-| Payload byte(s) | Value across `8/8` records | Consequence |
-| :--- | :--- | :--- |
-| `payload[0]` | `len ^ 0x34` | Field `0` is the record length echoed under the mask byte `0x34` ⇒ the `+0` mask member is **known** |
-| `payload[1]` | `{EC, EE, 92}` | `3`-value enum |
-| `payload[2]` | `{5E, AE}` | `2`-value enum |
-| `payload[3..9]` | `4E E6 6E 5E 4E 89` | **`6` constant bytes** — the strongest single proof: no IV, no keystream feedback, no per-record salt |
-| `payload[9..16]` | `4`, `6`, `7`, `7`, `7`, `7`, `7` distinct values | Body varies per record (a real value field) |
-
-**The decisive test — identical ciphertext at differing absolute offsets.** `+0x027` vs `+0x042` share **`9`** B of ciphertext (`0x27`..`0x2F`) although they sit **`27`** B apart in the file; `+0x0DC` vs `+0x0F6` share **`16`** of `22` B (diverging only at `7F`/`66`) although **`26`** B apart. Identical plaintext therefore maps to identical ciphertext regardless of file position, which rules out ARC4, `A5`/GSM, and **all** ciphertext-chaining modes.
-
-**Counter-evidence worth keeping.** `payload[0:4]` is **not** a single-valued key into `payload[8:12]`: the value `23 EC 5E 4E` occurs in `+0x027`, `+0x042` and `+0x110` yet yields three *different* `payload[8:12]` (`89 ED 52 2F`, `89 FC 57 1A`, `89 EE 4A 20`). So the body is **not** a pure expansion of the header; there is real plaintext variance in `payload[8..]` and the journal is not merely redundant. `+0x0DC`/`+0x0F6` are the only **byte-identical** pair, i.e. one duplicated entry.
-
-**Artefact warning.** The "`60.9 %`" single-byte-XOR printable score is **not** partial decryption. The best key (`0x7D`, i.e. `}`) maps the file's **`54` zero bytes (`15.5 %`)** to a printable character, which alone contributes `0.155`; the rest of the score is the header/trailer ASCII, which is **already plaintext**. Record-region entropy is **`6.09`** bits/byte, well under `8.0`, so no compressed layer hides beneath the transform.
-
-**Negatives — do not re-derive** (Pass 18 reproduced every one): not single-byte XOR, not repeating-key XOR for any key length `1..80` (column-wise most-common-byte guessing yields no key with plausible behaviour), not whole-stream `rotl`/`rotr` `1..7`, not nibble-swapped, not `NOT`, not `nibble+NOT`, not `bit-reverse`, not `zlib` / raw-deflate / `gzip` / `lzma` / `bz2` at any of the first `16` offsets, and not plaintext `cp950` / `cp949` / UTF-16LE / UTF-16BE at any tested alignment. The recurring `4E`/`E6` bytes are **not** CJK — they are the `payload[3..9]` constant run.
-
-**Practical outcome.** The framing is fully recovered and machine-checkable, so an emulator can **replay** a captured journal byte-for-byte across the whole `348` B; but the `(position, plaintext) → ciphertext` byte map is **not** inverted, so a journal cannot be **authored** from scratch. Treat the payload as a layout-documented opaque blob. A re-authoring attempt must first solve the per-position mask, whose `+0` member is `0x34` and whose `+3..+9` members are the constants above.
-
-Because `HSUpdate.exe` reads this journal before `_AhnHS_InitializeA` (`0x005A4F80`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`), emulators that stub out the anti-cheat plane must ship this file **pre-baked** (a zero-length/truncated journal aborts the `mtx_hsupdate` bootstrap and leaves `HSSERVERINTERLOCK` retrying instead of failing fast).
+**Emulator consequence.** `HSUpdate.exe` (`179,712` B, imports no `WININET`/`WS2_32`) is a progress-only stub; because `SKIPUPDATE=1`, the client never contacts `hsupdate.fsonline.com.tw` during the `mtx_hsupdate` bootstrap. Emulators should ship this file verbatim, and may now also synthesise one by writing the `key32` header and re-encrypting. A truncated or zero-length journal aborts the `mtx_hsupdate` bootstrap and leaves `HSSERVERINTERLOCK` retrying instead of failing fast.
 
 ### 10.3 Complete `HackShield/` Update-Stack Binary Inventory & String Map
 
