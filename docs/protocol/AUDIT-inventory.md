@@ -10,7 +10,7 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `11` | closed, listed §2 |
+| **Confirmed defects** (fixed) | `12` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
 | **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
@@ -36,6 +36,8 @@
 
 | 10 | **`9006` / `9007` semantics** (Vol 08 2.2) | `9006` was "Stream Ready / Start Playback"; `9007` was "Stream Error / Unavailable, aborts viewer connection". Their handlers are one line each: `9006` does `*(this + 16) = 1`, `9007` does `*(this + 16) = 0`. They are a single **enable/disable pair on one dword**, not a ready signal and an error signal. A server sending `9007` to report failure would merely pause playback; there is no error path, disconnect, or state reset | Pass 45, read both `case` bodies in `sub_B0B290` after the VA column was re-verified | fixed; both rows corrected, `9008` null-guard added |
 | 11 | **Observer playback-rate bands** (Vol 08 2.3) | Described three bands (`<2.0` s -> `0.85x`, `2.0`-`12.0` s -> `1.00x`, `>12.0` s -> `1.10x`-`1.25x`). `sub_B0B290` contains **`0`** occurrences of `2.0`, `12.0`, `0.85`, `1.1`, `1.25`, or the token `float`; so does `sub_B35720`, its only output call. There is no floating-point arithmetic and no rate multiplier anywhere | Pass 45, literal census over both functions | fixed; 2.3 replaced with the actual integer-millisecond algorithm and its six state dwords |
+
+| 12 | **NAT state-machine timeouts** (Vol 08 §1) | Four windows stated as fixed constants: `8000` ms / `300` ms (states 1 and 2/3), `1500` ms (state 4), `5000` ms (state 6). **None of the six literals exists in any named function.** The real mechanism is three dwords on the network-layer singleton from `sub_808D30()` - `v1[134]`/`v1[135]`/`v1[136]` - which `0x00AFE610` **resets to zero** on connection teardown. The timeouts are runtime-configured, not compiled in. Also: `sub_AEDD10` is a connect **watchdog**, not a connect step | Pass 46, literal census over all five state functions, then provenance tracing of the real fields | fixed; §1 diagram annotated and a provenance table added |
 
 **Defect 5 is the only wrong numeric offset found in `939` detail sections across seven audit passes.** Its evidence is decisive and independent of the checker: the following row's `Src = (char *)a2 + 37` only closes if the field starts at `+4`.
 
@@ -684,3 +686,78 @@ return this;
 Defects 10 and 11 are of a different character from defects 1–9. Defects 1–9 were all *numeric or structural* errors — a wrong offset, a wrong count, a wrong gate scope — and each was catchable by comparing a derived number against the binary. These two are **narrative** errors: plausible, well-written descriptions of behaviour that the code does not implement. They survived eight passes precisely because they read correctly. The lesson is that a section carrying a standing *"unreliable"* caveat invites readers to stop deriving from it, and the caveat then protects the errors underneath instead of exposing them. Removing the caveat required actually re-reading every row.
 
 Tally: **`11` fixed defects**, **`1` live doubt** (`.rep` on-disk layout only).
+
+---
+
+## 18. Pass 46 — hunting the *class* of error Pass 45 found, not just its instance
+
+Pass 45 found that two Observer descriptions were **narrative fabrications** — plausible prose the code does not implement. One instance is an accident; three would be a pattern. This pass went looking for the pattern, and found it.
+
+### 18.1 The sweep
+
+Every millisecond or second figure in the specification was extracted and checked against the function named beside it:
+
+```
+grep -nE '[0-9]{3,5}\s*ms|ms (timeout|window|interval|period|timer)' PROTOCOL_SPECIFICATION.md docs/protocol/*.md
+```
+
+That returned one live cluster: the NAT traversal state machine in Vol `08` §1. All five state functions were then read and their numeric literals enumerated.
+
+### 18.2 All four windows were fabricated
+
+| State | Function | Stated | Present in code? |
+| :---: | :--- | :--- | :--- |
+| 1 | `sub_AEC030` (`130` lines) | `8000` ms timeout, `300` ms interval | **no** — neither literal |
+| 2/3 | `sub_AEC6B0` (`250` lines) | `8000` ms timeout, `300` ms interval | **no** — neither literal |
+| 4 | `sub_AED470` (`133` lines) | `1500` ms window | **no** — actual values are `0x1F4` = `500` and `0x514` = `1300` |
+| 6 | `sub_AEDD10` (`25` lines) | `5000` ms connect step | **no time constant at all**, and not a connect step |
+
+The `8000`/`300` pair is claimed **twice**, for two different functions, and neither contains either number. `sub_AEC030`'s entire set of hex literals above `0x20` is `{0xFFFFFFFF}`.
+
+### 18.3 The actual mechanism — and why the numbers were invented
+
+Every state function reads the same three dwords off the **network-layer singleton returned by `sub_808D30()`**:
+
+```c
+if ( GetTickCount() - *(_DWORD *)(this + 544) <= *(_DWORD *)(this + 536) )   /* still within budget */
+if ( GetTickCount() - *(_DWORD *)(this + 288) >  *(_DWORD *)(this + 540) )   /* poll interval elapsed */
+```
+
+`this` is `v1` from `sub_AEBF00` (`v1 = (int *)sub_808D30()`), so `this + 536` is `v1[134]` and so on. Tracing the writes:
+
+| Field | Role | Written by |
+| :--- | :--- | :--- |
+| `v1[134]` (`+536`) | timeout budget | **`0x00AFE610` sets it to `0`** (line `843183`), with `v1[133]` and `v1[135]`, on connection reset |
+| `v1[135]` (`+540`) | poll interval | same site, line `843185` |
+| `v1[136]` (`+544`) | start timestamp | the state machine itself (`= GetTickCount()`) |
+
+**The timeouts are runtime-configured.** They are zeroed on teardown and populated elsewhere, so there is no compiled constant to read — which is very likely why someone wrote plausible round numbers instead. That is the mechanism by which this class of defect gets created: when a value genuinely is not in the code, inventing a nice-looking one feels like filling a gap rather than fabricating.
+
+### 18.4 Defect 12 also fixed a behavioural error
+
+`sub_AEDD10` was described as *"State 6: Connect `FSP2PNet*Client` directly to `(hostIp, hostPort)`"*. The function is `25` lines and does not connect anything:
+
+```c
+if ( GetTickCount() - *(_DWORD *)(this + 544) <= *(_DWORD *)(this + 536) )
+{
+    if ( *(_DWORD *)(a2 + 12) != 0 ) { /* transport alive? vtable+4 then vtable+20 */
+        *(_DWORD *)(this + 284) = 0;  sub_AEFE90((_DWORD *)this, 0);  }
+}
+else { *(_DWORD *)(this + 284) = 0;  sub_AEFE90((_DWORD *)this, -1);  *(_WORD *)(this + 404) = 0; }
+```
+
+It is a **watchdog**: within budget it checks liveness and reports success; past budget it calls `sub_AEFE90(this, -1)` (failure) and clears the `u16` at `+404`. The connect described in the diagram happens on the `S2C 32114` path.
+
+### 18.5 The same trap, three times
+
+`+536` is not unique to this object. This pass hit the name-collision trap **three separate times** before resolving it:
+
+1. A broad `+536` sweep returned `64` hits, almost all unrelated (button handles `"button_cancel"`, texture names `"s_vartexture_stat_pass_10"`).
+2. The most promising hit, `0x00A014E0`, turned out to be a **`CReplayDataHandle`** method storing `float 1.1f` at its `+536` — a completely different object with a completely different field type.
+3. Only scoping the search to the `sub_808D30()` singleton (`v107[134]` inside `0x00AFE610`) produced the real writer.
+
+This is the same class of error as the Pass-42 `+632` unit bug and the Pass-44 `*(? + 67)` trap: **a byte offset is not an identity.** Any sweep for a struct field must first establish which object is being indexed and how wide the index unit is. Three confirmed instances now make it worth stating as a standing rule: *before searching for a field, name the object and the index type; if the search returns more than a handful of hits, the scoping is wrong.*
+
+### 18.6 Status
+
+Tally: **`12` fixed defects**, **`1` live doubt** (`.rep` on-disk layout only). The single remaining doubt is genuinely irreducible without a sample file; everything else in the suite is now either verified against the binary or explicitly labelled with its evidence strength.

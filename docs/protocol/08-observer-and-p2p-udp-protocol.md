@@ -30,14 +30,21 @@ Clients (Peers 1..6)                                  Primary Game Server + STUN
     C2S 32103 (53B)  ---> [i32 token, i8 res, char pubIp[16], u16 pubPort, char locIp[16], u16 locPort,
                            i32 avgRttMs, i32 probesSent, i32 errCode] (or 5B [0, -3] on token mismatch)
 
- 2. States 2/3 (sub_AEC6B0, 8000ms timeout, 300ms interval) — Peer Mesh Hole-Punch & RTT:
+ 2. States 2/3 (sub_AEC6B0) — Peer Mesh Hole-Punch & RTT:
+    [timeouts are NOT literals: `GetTickCount() - this[136] > this[134]` and
+     `GetTickCount() - this[72] >= this[135]` read dwords at +536/+540 rather than
+     constants. The only hardcoded bound is `v22 > 0x2710` = 10000 ms.]
                      <--- S2C 32106 (8 + 51*N B: [i32 token, i32 N, {id[15], pubIp[16], u16, privIp[16], u16}*N])
     UDP 0x31 ('1')   <--> 24B OOB probes [u8 0x31, u32 token, u32 tick, char myGameId[15]] to all peers
     C2S 32107        ---> (12 + 41*N B): [i32 token, i32 p139, i32 N, {id[15], ip[16], u16 port, i32 rtt, i32 cnt}*N]
 
- 3. State 4 (sub_AED470, 1500ms window) — Upload Capacity Benchmark:
+ 3. State 4 (sub_AED470) — Upload Capacity Benchmark:
+    [poll interval `>= 0x1F4` = 500 ms, per-peer freshness window `<= 0x514` = 1300 ms;
+     the 1500 ms previously stated does not appear anywhere in the function]
                      <--- S2C 32108 (8B: [i32 sessionToken, i32 targetRateKbps])
     UDP 0x61 ('a')   ---> 200B bursts [u8 0x61, char myGameId[15], u32 seq, u8 pad[180]] to peers
+                      [Pass 46: the 200 B size and the burst count are not literals in
+                       sub_AED470 — verify against `targetRateKbps` from S2C 32108 if sizing matters]
     C2S 32109        ---> (8 + 19*N B): [i32 token, i32 N, {char peerGameId[15], i32 measuredUploadKbps}*N]
 
  4. Host Announcement & Binding / Relay Fallback:
@@ -51,9 +58,38 @@ Clients (Peers 1..6)                                  Primary Game Server + STUN
     C2S 32113 (10B)  ---> [i32 sessionToken, i32 status, u16 boundPort]
     [If Direct Client]:
                      <--- S2C 32114 (22B: [i32 sessionToken, char hostIp[16], u16 hostPort])
-       • State 6 (sub_AEDD10, 5000ms): Connect FSP2PNet*Client directly to (hostIp, hostPort)
+       • State 6 (sub_AEDD10, 25 lines): connect-watchdog, NOT a 5000 ms connect step —
+         `if (GetTickCount() - this[544] <= this[536])` succeeds; the else branch sets
+         `this[284] = 0`, calls `sub_AEFE90(this, -1)` and clears the u16 at +404. No
+         time constant appears in the function at all.
     C2S 32115 (8B)   ---> [i32 sessionToken, i32 status]
 ```
+
+
+> **⚠ Correction (Pass 46) — the millisecond values in the state diagram above were fabricated.** Four windows were stated as fixed constants. A literal census of each named function finds none of them:
+>
+> | State | Previously stated | Actual code | Truth |
+> | :---: | :--- | :--- | :--- |
+> | 1 (`sub_AEC030`, `130` lines) | `8000` ms timeout, `300` ms interval | `GetTickCount() - this[544] <= this[536]`; `GetTickCount() - this[288] > this[540]` | **neither literal exists.** Same dynamic dwords as state 6 |
+| 2/3 (`sub_AEC6B0`, `250` lines) | `8000` ms timeout, `300` ms interval | `GetTickCount() - this[136] > this[134]`; `GetTickCount() - this[72] >= this[135]` | **both are object dwords at `+536`/`+540`, not constants.** The only literal bound is `v22 > 0x2710` = **`10000`** ms |
+> | 4 (`sub_AED470`, `133` lines) | `1500` ms window | `>= 0x1F4` = `500`; `<= 0x514` = `1300` | **`1500` does not appear in the function.** Poll interval `500` ms, freshness window `1300` ms |
+> | 6 (`sub_AEDD10`, `25` lines) | `5000` ms connect step | `GetTickCount() - this[544] <= this[536]` | **no time constant at all**, and not a connect step — see below |
+>
+> `sub_AEDD10` is a **connect watchdog**, not a connect action: if the elapsed time is within `this[536]` it only checks whether the transport object at `+12` is alive (`vtable+4` then `vtable+20`), and clears `this[284]` on success; otherwise it sets `this[284] = 0`, calls `sub_AEFE90(this, -1)` and zeroes the `u16` at `+404`. The "connect to (hostIp, hostPort)" described in the diagram happens on the `S2C 32114` path, not here.
+>
+> **Where the timeout values actually live (Pass 46).** None of the four windows is a constant. All the state functions read three dwords off the **network-layer singleton returned by `sub_808D30()`** (the same object `sub_A1A8D0` uses):
+>
+> | Field | Meaning | Written where |
+> | :--- | :--- | :--- |
+> | `v1[134]` (`+536`) | timeout budget, ms | **reset to `0`** in `0x00AFE610` (lines `843183`/`843185`) on connection teardown, alongside `v1[133]` and `v1[135]` |
+> | `v1[135]` (`+540`) | poll interval, ms | same reset site |
+> | `v1[136]` (`+544`) | start timestamp | written by the state machine itself (`v1[136] = GetTickCount()`) |
+>
+> Because the fields are zeroed on reset and populated elsewhere, **the timeouts are runtime-configured, not compiled in**. A re-implementation cannot hardcode them from this document; it must either observe them or treat them as tunable. This is the opposite of the earlier claim and is the reason all four millisecond figures were wrong.
+>
+> Two warnings for anyone re-deriving this: **`+536` is not unique to this object.** `CReplayDataHandle` stores a `float 1.1f` at its own `+536` (`0x00A014E0`), and dozens of unrelated structs use `+536`/`+540`/`+544` for button handles and texture pointers. Every sweep must be scoped to the singleton, not to the bare offset.
+>
+> The `200` B size of the `UDP 0x61` upload-benchmark burst is also **not a literal in `sub_AED470`**; treat it as unverified and size against `targetRateKbps` from `S2C 32108` if it matters.
 
 ### 1.1 `IFSP2PNetClient` / `IFSP2PNetServer` Pluggable Transport Backends (`0x00C6F970`–`0x00C84000`)
 
