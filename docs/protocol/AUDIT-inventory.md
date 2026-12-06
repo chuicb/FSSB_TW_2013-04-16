@@ -125,7 +125,7 @@ then `lea -0x534(%ebp),%ecx; push %ecx; push $0x104` — the string is handed to
 
 | # | Item | Why doubtful | What would settle it |
 | :---: | :--- | :--- | :--- |
-| 1 | **`.rep` on-disk layout** (Vol 09 §12) | **NARROWED (Pass 58) — the `countA` question is answered from code; only the byte layout of an *observed* file remains unconfirmed.** See §28. The layout is still read from the writer, never from a sample (none exists), but the previously-open question — *is `countA` ever non-zero in practice?* — is now resolved: it is **conditional, not universal**. | one real `.rep` file to confirm the writer agrees with itself end-to-end. `countA` behaviour no longer needs settling. |
+| 1 | **`.rep` on-disk layout** (Vol 09 §12) | **NARROWED TWICE (Pass 58, 59).** `countA` behaviour resolved from code (§28). Writer/reader **mutual inverse proved by executed round-trip** (Vol 11 §7, `8/8`, exit `0`). What remains is only that no real file has been *observed* — a self-consistency proof cannot catch a mutually cancelling misread. | one real `.rep` file, purely as confirmation. Nothing in the format is now unstated or internally contradictory. |
 | 2 | ~~Observer opcodes `9000`-`9008` and the VA column~~ **FULLY RESOLVED (Pass 45)** | *The Pass-27 "absent from the binary" finding was a regex artefact, and the residual VA doubt is now closed too.* Re-sweeping in **decimal** form - `sub_C6E8E0` takes the opcode as an `__int16` argument and `u_short` labels print as `case 0x232Du:` with a `u` suffix - locates **`9` of `10`** opcodes; only `9003` is genuinely absent. Direction is settled by the send primitive: `9000/9002/9004/9009` are **C2S**, `9001/9005/9006/9007/9008` are **S2C**. Pass 45 verified all nine cited VAs are genuine function entries whose bodies contain the claimed opcode literal - **9/9**. | - (no longer doubtful) |
 | 3 | ~~`float16` overflow behaviour~~ **RESOLVED (Pass 37)** | *Corrected, not merely confirmed.* Overflow is a **sign flip, not a wrap to zero**: `512.0 → 0x8000 → -0.0078125`. The encoder shifts `e16 = e8 - 7` left by `11` with **no `& 0x0F`**, so `e16 >= 16` sets bit 15 (the sign bit), and the decoder reads the exponent only from bits `11..14` (`(a1 & 0x7FFF) >> 11`, where `sub_A432C0()` returns a hardcoded `1024` making the `0x7FF` source mask compile-time constant). Vol 01 §4.1 previously showed `512.0 → 0x0000 → 0.0` and described a mask-and-wrap that does not exist in the code; `8191.0 → 0x9FFF → -0.124969` was right by the wrong mechanism. | resolved by re-deriving from `sub_9A7F70` / `sub_A424B0` |
 | 4 | ~~`9100–9399` handler mapping~~ **RESOLVED (Pass 37)** | *Withdrawn.* Audited: `65` opcodes, `208` `READ` rows, **`0` sections with an unresolvable handler VA**. Only `2` of `65` forward through `vtable+160`, and `9142` is the one genuine multi-schema dispatcher (`194` unique `case` labels) whose `5` offsets all match. Mapping here is as strong as anywhere else in Vol 07. | — (no longer doubtful) |
@@ -1358,3 +1358,54 @@ The **byte layout of a real file**. Everything above is the writer's behaviour; 
 - The `S2C 6025` relationship guessed at in §4 (`6025` precedes court entry) turned out **not** to be the mechanism — the gate is local state, not packet arrival order. Recorded so the earlier hypothesis is not silently retained.
 
 Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** — now narrowed to the byte layout of a real file only.
+
+---
+
+## 29. Pass 59 — `.rep` round-trip proof, and three wrong hand counts on the way
+
+Volume 9 §12 derived the `.rep` layout from the writer; Volume 9 §12.5 exercised only the frame layer. The **header and both containers had never been round-tripped.** This pass built the decoder from the reader branch and proved the two are inverses.
+
+### 29.1 What was added
+
+`docs/protocol/tools/rep-roundtrip-verify.py`, exit `0`, `8/8` round-trips, sizes re-verified by hand:
+
+| Case | Size | Hand check |
+| :--- | ---: | :--- |
+| `countA=0, countB=0` | `24` B | `16 + 4 + 4` |
+| `countA=0, countB=3` (L = `0,7,31`) | `98` B | `16+4+4+(12+0)+(12+7)+(12+31)` |
+| `countA=1, countB=0` | `162` B | `16+4+138+4` |
+| `countA=1, countB=1` | `178` B | `16+4+138+4+4+12+4` |
+| `countA=2, countB=2` (L = `1,60`) | `385` B | `16+4+276+4+13+72` |
+| `countA=5, countB=0` | `714` B | `16+4+690+4` |
+| `countB L=0` | `36` B | `16+4+4+12` |
+| `countB L=255` | `291` B | `16+4+4+267` |
+
+The two `countA == 0` cases matter: §28 established that a valid `.rep` frequently has no container-A elements, so the empty and B-only shapes are **first-class**, not edge cases.
+
+### 29.2 Three wrong counts, all from my own parsing
+
+Re-deriving the element-A accounting produced **`146`**, then **`143`**, then **`142`** before `138` came out right. Each had a different cause:
+
+1. **`146`** — the `for i<14` line was counted both as a `1`-byte write **and** as a loop whose body wrote `1` byte, so the branch ran twice (`28` instead of `14`).
+2. **`143`** — the multi-line `for` header was parsed as a separate single-field write, and the loop body was dropped.
+3. **`142`** — the group after the `for j<20` loop has **four** singles (`+32`, `+24`, `+116`, `+200`), but was reconstructed with **five**.
+
+The executable harness caught the third one itself (`FAIL: sequential reconstruction of A gives 142 B, expected 138`) — which is precisely why the check belongs in code. The document's `45` fields / `138` B was correct throughout; **three separate mechanical parses disagreed with it and were wrong.**
+
+The correct part sum, now asserted in the tool:
+
+| Part | Writes | Bytes |
+| :--- | ---: | ---: |
+| `for i<14`, `1` B each (`+0`..`+13`) | `14` | `14` |
+| 7 singles (`+16,+20,+188,+204,+180,+28,+184`) | `7` | `28` |
+| `for j<20`, `4` B each (`+36+4j`) | `20` | `80` |
+| 4 singles (`+32,+24,+116,+200`) | `4` | `16` |
+| **total** | **`45`** | **`138`** |
+
+### 29.3 What the proof does and does not establish
+
+**Does:** the encoder and decoder are exact inverses across every container combination, including zero-element containers; a wrong per-element stride (`256` vs `138`) desynchronises and would be caught; a wrong container-B `L` corrupts every later element, so the decoder rejects trailing bytes rather than silently accepting them.
+
+**Does not:** confirm any real shipping `.rep`. A self-consistency proof cannot catch both sides being misread in a mutually cancelling way. The doubt therefore reduces to *"no file has been observed"* — **not** *"the format contains something unstated or contradictory."* Those are different doubts, and only the first survives.
+
+Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** — now observation-only, with the format proved internally consistent.

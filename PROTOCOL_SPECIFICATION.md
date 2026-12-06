@@ -81,7 +81,7 @@ Every network call site and dispatcher jump table across `FreeStyleU_DEVM.exe` a
 
 ## 3A. Defect, Doubt and Hardcoded-Constant Inventory
 
-See [`docs/protocol/AUDIT-inventory.md`](docs/protocol/AUDIT-inventory.md) for the cross-checked inventory of **`11` confirmed defects** (all fixed, plus one withdrawn false positive), **`0` open documentation defects**, **`1` genuinely doubtful item, now narrowed** (the `.rep` byte layout of a real file — no sample exists; its only behavioural input, `countA`, was resolved from code in §28), and the provenance of every documented hardcoded constant — including the values that are not compiled into the executable (`23514` is `RC4-MD5`-derived at runtime; `203.73.22.71` ships in `Option.ini`; the `wasabii.com.tw` URLs ship as `text_data.pak` string resources — see §27).
+See [`docs/protocol/AUDIT-inventory.md`](docs/protocol/AUDIT-inventory.md) for the cross-checked inventory of **`11` confirmed defects** (all fixed, plus one withdrawn false positive), **`0` open documentation defects**, **`1` genuinely doubtful item, now observation-only** (the `.rep` layout is proved self-consistent in both directions by an executed round-trip — Vol 11 §7, `8/8`, exit `0`; `countA` was resolved from code in Audit §28; only the observation of a real file remains), and the provenance of every documented hardcoded constant — including the values that are not compiled into the executable (`23514` is `RC4-MD5`-derived at runtime; `203.73.22.71` ships in `Option.ini`; the `wasabii.com.tw` URLs ship as `text_data.pak` string resources — see §27).
 
 ## 4. Critical `TW 2013-04-16` Implementation Rules (Zero-Ambiguity Checklist)
 

@@ -143,3 +143,64 @@ Feeding all `372` sized `S2C` bodies (`334` non-zero + `38` header-only) through
 | `.rep` framing | Vol 9 §12 / §12.5 |
 
 The one thing the harness cannot check is the handshake against the **real** server: both `skey`/`ckey` masks are compile-time constants (Vol 1 §2.3.2) that client and server share without negotiation, so a synthetic key pair is indistinguishable from a live one at the frame layer.
+
+---
+
+## 7. `.rep` Container Round-Trip Proof (Pass 59)
+
+Volume 9 §12 derives the `.rep` layout from the **writer**, because no sample file exists in the tree. Volume 9 §12.5 exercises only the *frame* layer (`u16 op, u32 deltaMs, u32 len, payload`). The **header and both containers were never round-tripped.** This section closes that gap with an executed proof.
+
+### 7.1 What is proved, and what is not
+
+**Proved:** the encoder and decoder described in Volume 9 §12 are exact inverses. A stream produced by the encoder, consumed by the decoder, returns the original structure — for every container combination including the empty and `countA == 0` cases that Audit §28 shows are normal.
+
+**Not proved:** that a *real shipping* `.rep` matches. A self-consistency proof cannot catch a case where both sides were misread in a mutually cancelling way. It is strictly stronger than prose — every byte count must agree in both directions — but it is not equivalent to having a sample.
+
+### 7.2 The layer the document already tested vs. the layer added
+
+| Layer | Status before | This pass |
+| :--- | :--- | :--- |
+| Frame record (`sub_A022C0`) | tested (§12.5, `372` records, `9,530` B, `0` desyncs) | re-exercised inside the new harness |
+| **Scalar header + container A + container B** | **never round-tripped** | **proved (8 cases)** |
+| **Element-A 45-write / 138-byte layout** | asserted from the writer | **re-derived part-by-part and asserted in code** |
+
+### 7.3 The element-A accounting, checked two ways
+
+`sub_A037F0` issues `45` vtable-`+4` calls totalling `138` B. The part sum is the check that matters, because every failing parse produces a wrong total:
+
+| Part | Writes | Bytes |
+| :--- | ---: | ---: |
+| `for i<14` — `1` B each (struct `+0`..`+13`) | `14` | `14` |
+| singles before the second loop (`+16, +20, +188, +204, +180, +28, +184`) | `7` | `28` |
+| `for j<20` — `4` B each (`+36 + 4j`) | `20` | `80` |
+| singles after it (`+32, +24, +116, +200`) | `4` | `16` |
+| **total** | **`45`** | **`138`** |
+
+Two earlier hand counts in this pass produced `146` and `143`, and a third produced `142` — each from a different parsing bug (double-counting a `for` line, missing that the trailing group has `4` singles not `5`). **Only the part-by-part sum is trustworthy**, which is why it is asserted in code rather than left to prose. The document's `45` / `138` was correct all along.
+
+### 7.4 The harness
+
+`docs/protocol/tools/rep-roundtrip-verify.py` — exit `0`, `8/8` container round-trips:
+
+```
+  ok   countA=0, countB=0  (empty match)                 24 B
+  ok   countA=0, countB=3  (sec.28 normal)               98 B
+  ok   countA=1, countB=0                               162 B
+  ok   countA=1, countB=1                               178 B
+  ok   countA=2, countB=2                               385 B
+  ok   countA=5, countB=0  (full roster)                714 B
+  ok   countB element L=0                                36 B
+  ok   countB element L=255                             291 B
+  ok   empty file = 16 + countA + countB                 24 B
+```
+
+All nine sizes re-verified by hand against `16 + 4 + countA*138 + 4 + Σ(12 + L_k)`. The `countA == 0` cases are first-class: Audit §28 established that a valid `.rep` frequently has none, so the empty and B-only shapes must round-trip, and they do.
+
+### 7.5 Traps the tool encodes
+
+- **In-memory stride ≠ wire stride.** Container A allocates a `256` B slot and writes `138` B of it. A reader that advances `256` per element desynchronises immediately.
+- **Container order is A then B**, matching `sub_A012D0`'s call order (`sub_A03670` before `sub_A039F0`) — the struct offsets (`+0x14`, `+0x08`) are *not* monotonic and would imply the opposite order.
+- **Container B's `L` is read back off the wire**, so a wrong `L` corrupts every subsequent element rather than just its own. The encoder must emit the true length, not a slot size.
+- **Trailing bytes are an error.** The decoder rejects a stream with bytes left after container B, so a mis-sized element cannot hide.
+
+The live doubt in `AUDIT-inventory.md` §4 is narrowed accordingly: the layout is now **proved self-consistent in both directions**, and only observation of a real file would add anything.
