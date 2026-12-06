@@ -424,3 +424,45 @@ The function index used by this pass initially set each function's extent to the
 | Branching / multi-schema sections | **not verified** — needs a per-arm audit |
 
 The trend across Passes 30–34 is consistent: mechanical checks over structure come back clean, and every real defect found (`S2C 11` prose, `6212`/`9157`/`9158` tails, `S2C 8012` offset) came from reading a specific handler, not from a sweep. Sweeps are good at disproving; they have not yet found anything.
+
+---
+
+## 11. Pass 35 — reading the residual, and finding why it was residual
+
+Pass 34 left `162` offsets unlocated and guessed they were "multi-schema sections". Reading the actual handlers shows that guess was **wrong in an interesting way**: most of the residual was my checker's blind spots, and one genuine documentation ambiguity sat underneath.
+
+### 11.1 What the residual actually was
+
+| Cause | Rows | Nature |
+| :--- | ---: | :--- |
+| Cursor held in a **local variable**, not `Src` (`v197`, `v153`, `v165`, `v54`, `Srca`) | `127` | my checker only followed `a2`/`Src` |
+| `a3` used as a **second payload buffer** (`*(_DWORD *)(this+368) = *(_DWORD *)(a3 + 12)`) | `14` at `7084` alone | checker ignored `a3` |
+| Elements sized off `a3`'s own type, not `a2`'s | remainder | same class |
+| Genuinely unclear | `106` | see below |
+
+After following every cursor variable and both payload buffers, located offsets went **`1,687` → `1,743` of `1,849` (`94.3 %`)**. `S2C 7084`'s `14` failures went to `0`; they had been correct all along (`a3 + 12` is `+0x0C` — the checker simply never looked at `a3`).
+
+I stopped there rather than keep tuning. Each iteration has been moving the same number by single digits while the *real* finding stayed fixed, and continuing would have been optimising the instrument instead of the subject.
+
+### 11.2 The real defect: `→ +0xNN` means two different things
+
+Reading `S2C 6306` case by case exposed a genuine ambiguity in the tables, and it is the root cause of every arithmetic argument I have had with myself across Passes 32–35:
+
+- **Absolute**: `Src = (char *)Src + 4` with `Advance +4 B (→ +0x04)` ⇒ the cursor is now at byte `4`. `1,078` rows.
+- **Stepping**: `v197 = (char *)a3 + v203 + 3` with `Advance +3 B (→ +0x03)` ⇒ the `+3` is a **relative step**, and `+0x03` is not a position at all when `v203` is non-zero. `568` rows.
+
+Both forms print identically. In `6306` they sit in adjacent `case` arms: `case 1` steps `v197` past a variable-length string (`+0x03` → `+0x07` → `+0x0B`), while `case 5` walks `a3`-relative with true positions. A reader — or a checker — that assumes one convention gets the other arm wrong, which is exactly what happened to me three passes running.
+
+This is now stated at the top of Volumes 3–7: **read the assignment target, not the arrow; within one `case` arm offsets are relative to that arm's start.** I deliberately did **not** rewrite `1,646` table rows to tag each as absolute or stepping: the churn would be large and the reading note achieves the same disambiguation.
+
+### 11.3 What was verified by hand this pass
+
+- `S2C 6306` `case 5`: `12` `ADV` rows, strictly monotonic, final `+0x2D`. The chain matches the decompiled `v153` walk exactly.
+- `S2C 6306` `case 1`: `v197 = (char *)a3 + v203 + 3` confirmed in the body at `0x7AB0D0`; the following `+0x07`/`+0x0B` are that cursor stepping by `4`, so the table is right and only its arrow is ambiguous.
+- `S2C 7084`: all `14` rows match `*(_DWORD *)(this + N) = *(_DWORD *)(a3 + M)` with `M` equal to the stated offset.
+
+### 11.4 Where this leaves the offset column
+
+`94.3 %` of non-zero offsets are now located in the decompiled body of a handler named by their own section. The `106` that are not (`42` opcodes, largest single case `7108` with `15`) have not been shown wrong — they have been shown *not found by this instrument*, which is a weaker statement and the right one to record.
+
+Two consecutive passes have now produced the same shape of result: a documentation defect that is real but **reader-facing rather than data-facing**. The offsets are not wrong; the notation is under-specified. That distinction matters for anyone implementing from these volumes, and it is the thing I would fix first if this were my spec.
