@@ -10,7 +10,7 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `8` | closed, listed §2 |
+| **Confirmed defects** (fixed) | `9` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
 | **Genuinely doubtful** (evidence insufficient or absent) | `2` live — `6` rows listed, `4` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
@@ -32,6 +32,7 @@
 | 7 | **Observer opcode sweep** (Vol 08 §2.1 note) | The Pass-27 "five of nine opcodes absent" claim searched **hex literals only**, missing every decimal argument and every `case 0x232Du:` (`u`-suffixed) label. Truth: **`9` of `10` exist**, only `9003` absent | Pass 37, re-swept in decimal + `u`-suffix form, cross-checked against the send/receive primitives | fixed; §2.1 note marked WITHDRAWN, per-opcode rows given real sites |
 | 6 | **`float16` overflow row** (Vol 01 §4.1) | `512.0` shown as `0x0000`→`0.0` with a "`e4` mask-and-wrap" that does not exist; truth is `0x8000`→`-0.0078125`, a sign flip | Pass 37, re-derived from `sub_9A7F70`/`sub_A424B0` | fixed; table now shows `512.0`/`600.0`/`8191.0` |
 | 5 | **`S2C 8012` offset** | `+0x01` stated for a `char[33]` field; handler declares `const void **a2` so `a2 + 1` is **`+4`** | **Pass 33** cursor chain | fixed → `+0x04`; chain now `4 + 33 = 37 = +0x25` |
+| 9 | **`CClientOption` mutability count** (Vol 02 §2) | Claimed `207` immutable fields and "only slot `96`" mutable. Measured: **`206` immutable, `2` mutable** — slot `112` (`m_LogicTestMode`, `dword_11B69B0`) is written `= 1` at `0x00727290` line `394949`. Worse, slot `112` is read by the **P2P send function `0x00A1A8D0`** and selects between `sub_A4BDA0` and the normal `sub_AEEFE0` transmit path, so the "every packet handler branch is deterministic" conclusion was load-bearing and wrong. Also: `sub_AE8040`, cited as a mutator since an early revision, has **`0` call sites** | Pass 43, mechanical verify of all `199` documented rows against the branch-free constructor `0x00AE8E10`, plus a whole-listing mutator sweep | fixed; Vol 02 §2 prose and row `112` corrected |
 
 **Defect 5 is the only wrong numeric offset found in `939` detail sections across seven audit passes.** Its evidence is decisive and independent of the checker: the following row's `Src = (char *)a2 + 37` only closes if the field starts at `+4`.
 
@@ -472,3 +473,85 @@ Two conclusions follow:
 The §4 row 6 doubt is therefore **withdrawn**. Vol 02's opt_idx_158 row and Vol 08's wire-offset note, both marked *inferred* in Pass 40, have been restored to stated fact with the constructor evidence attached.
 
 **The lesson, which is different from the previous four passes:** the earlier conclusion was not a bad search pattern but a **missing unit conversion**. `+632` and `this + 158` are the same field, and no amount of additional searching would have bridged them — only dividing by `4` would. When a global is claimed to have "no assignment", check the indexing width before concluding it is unreachable.
+
+---
+
+## 15. Pass 43 — the `CClientOption` table, verified field by field
+
+Pass 42 established that `CClientOption` (`0x011B67F0`) is a flat array of `int32` slots initialised by a single static constructor, `0x00AE8E10`. That constructor turns out to be **completely branch-free** — `0` `if`, `0` `switch`, `0` comparison operators in `313` lines — so its assignments execute linearly and **the last write to a slot is that slot's final value**. That makes the entire `199`-row table in Vol 02 mechanically checkable, which is what this pass does.
+
+### 15.1 Result
+
+| field type | documented | constructor stores | agree | mismatch |
+| :--- | :---: | :---: | :---: | :---: |
+| `int32` slots | `199` | `199` (indices `0`..`206`) | **`199`** | `0` |
+| `uint8` byte flags | `7` | `7` (`+680, +681, +692, +693, +740, +808, +809`) | **`7`** | `0` |
+| `float32` scalars | `2` | `2` (`+796`, `+800`) | **`2`** | `0` |
+| **total** | **`208`** | **`208`** | **`208`** | **`0`** |
+
+The `208`-field total closes exactly: `199 + 7 + 2 = 208`, which is the documented size of the struct (`828` bytes, `208` fields). No documented field lacks a constructor store, and no constructor store lacks a documented field.
+
+Every value in the table is confirmed by the code that sets it, not by inference. This is the strongest verification result in the suite: `199` independent comparisons, two-sided (no undocumented slots, no unbacked rows), all clean.
+
+The constructor uses **three different store forms**, and a regex covering only one of them under-counts:
+
+| Source form | Meaning | Fields reached |
+| :--- | :--- | :--- |
+| `*this = V` | slot `0` | `m_Client_pak_use` |
+| `*(this + N) = V` | `int32` slot `N` (byte `4·N`) | `199` slots |
+| `*((_BYTE *)this + B) = V` | byte flag at byte `B` | `7` flags |
+| `*((float *)this + N) = V` | `float32` at byte `4·N` | `2` floats |
+
+Successive tooling bugs each hid one form: matching only `*(this + N)` dropped slot `0` (the `*this` form, reported as `198` agree / `1` unverified); and matching only `_DWORD` stores dropped all `9` non-`int32` fields, so the first run appeared to account for `199` of `208` fields with no explanation. Both are the same class of error — **the regex encoded an assumption about how a store looks instead of enumerating the forms the compiler emits.**
+
+### 15.2 The mutability claim was wrong, and it mattered
+
+Vol 02 §2 stated that `207` of `208` fields are immutable after construction and that **only slot `96`** (`m_Onemanteam`) has runtime mutators. A sweep of every slot's global symbol for assignments outside the constructor finds **two**:
+
+| Slot | Symbol | Writes | Effect |
+| :---: | :--- | :--- | :--- |
+| `96` | `dword_11B6970` | `2` (lines `833356`, `833360`) | `sub_AE80A0` sets `= 1` / `= 0` from `C2S 40001` GM command `11` — One-Man-Team toggle |
+| **`112`** | **`dword_11B69B0`** | **`1` (line `394949`)** | **`0x00727290` sets `= 1` when the `LoadLogicTestMode` XML element parses to `1`** |
+
+Two further corrections fell out of this:
+
+1. **`sub_AE8040` does not exist in the TW build.** It has been cited as the "set" mutator for slot `96` since an early revision; it has **`0` call sites**. The actual setter is `sub_AE80A0`, which both sends `C2S 40001` and writes the global.
+2. **The determinism conclusion was load-bearing and wrong.** Vol 02 asserted that "every packet handler branch gated on `dword_11B6xxx` / `byte_11B6xxx` is therefore completely deterministic". Slot `112` breaks that: it is read by **`sub_A1A8D0` (`0x00A1A8D0`), the P2P send function every P2P packet routes through**, and it selects between two different transmit paths:
+
+```c
+if ( ((*(_DWORD *)(state + 4740) & 0x2F) != 0) || dword_11B69B0 == 1 )
+    sub_A4BDA0(a2);                    /* test-mode path */
+else
+{
+    sub_C6F4C0((int)a2);
+    v5 = sub_C6F920(a2);
+    sub_AEEFE0((int)sub_808D30(), buf, v5, 1u);   /* normal path */
+}
+```
+
+`m_LogicTestMode` is `0` by construction in a clean install, so the normal path is the default. But it is **not** guaranteed by construction the way the other `206` slots are, and it gates *transmission*, not a UI or physics branch. An emulator that hardens every option value from Vol 02 as a compile-time constant is correct for `206` slots and **wrong for this one**.
+
+### 15.3 A tooling bug worth recording
+
+The first mutator sweep returned **`0` mutable slots**, contradicting the documentation's `1`. The cause was the symbol-name formula:
+
+```python
+'11B%04X' % (0x011B67F0 + 4*n)      # -> '11B11B6970'   WRONG
+'11B%04X' % ((0x011B67F0+4*n) & 0xFFFF)   # -> '11B6970'   right
+```
+
+`dword_11B6970` is the literal prefix `11B` followed by the **low 16 bits** of the address, not `11B` + the whole address. The wrong form matched nothing, so the sweep produced a confident zero — and a confident zero is exactly the kind of result that passes unnoticed. This is the sixth distinct tooling error across Passes 37–43, and like the others it made the tool under-report.
+
+### 15.4 What this pass establishes
+
+- **All `208` documented option fields are confirmed** by the constructor, two-sided — `199` `int32` + `7` `uint8` + `2` `float32`, no gaps in either direction.
+- **`206` fields are genuinely immutable**; `2` are mutable, and the documentation named only one.
+- **The mutation that matters is slot `112`** (`m_LogicTestMode`), because it changes the P2P transmit path in `0x00A1A8D0` rather than just a UI or physics branch.
+- **The two `float32` fields now have a stated purpose**, not merely a value: `+796`/`+800` are the lower/upper clamp bounds applied to the position vector at `*(this + 368)` in `sub_A76DA0`. Both are read-only (`3` refs each, `0` writes).
+- `sub_AE8040` should not be cited anywhere; it has `0` call sites.
+
+### 15.5 Method note
+
+This pass is the first in the suite where the verification was **total rather than sampled**: because the constructor is branch-free, its final value per slot is well-defined, and every documented row can be compared mechanically. The payoff was real — it found one genuine documentation defect (slot `112`) that `42` earlier passes of reading handlers individually had missed, precisely because that defect was **not** in a packet handler. A branch-free initialiser is a closed system; sweeping it exhaustively is cheap and leaves no room for a sampling gap.
+
+Tally: **`9` fixed defects**, **`2` live doubts**.

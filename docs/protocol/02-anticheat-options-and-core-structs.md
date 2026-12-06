@@ -66,7 +66,27 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 
 ## 2. Complete `CClientOption` Regional Feature Table (`0x011B67F0`–`0x011B6B2C`)
 
-**Constructor & Runtime Mutability Proof:** Disassembly across the entire `.text` section (`0x00401000`–`0x0106C900`) confirms that `CClientOption` (`0x011B67F0`, `828` bytes) is initialized once at CRT startup inside static constructor **`CClientOption::CClientOption` (`0x00AE8E10`**, selecting `country = 2` / `TWN`; note `0x005C8FB0` is an empty `return this;` stub). Out of all **`208` fields** (`199` `int32`, `7` `uint8` byte flags at offsets `+680, +681, +692, +693, +740, +808, +809`, and `2` `float32` scalars at `+796 = -0.32f` & `+800 = 0.24f`), **`207` fields are 100% immutable** after `0x00AE8E10`; **only slot `96` (`dword_11B6970`, `m_Onemanteam`, initialized to `0`)** has runtime mutators (`sub_AE8040` at `0x00AE8040` set, `sub_AE80A0` at `0x00AE80A0` XOR-toggle via `C2S 40001` GM command `11`). Every packet handler branch gated on `dword_11B6xxx` / `byte_11B6xxx` is therefore completely deterministic for `TW 2013-04-16`.
+**Constructor & Runtime Mutability Proof:** Disassembly across the entire `.text` section (`0x00401000`–`0x0106C900`) confirms that `CClientOption` (`0x011B67F0`, `828` bytes) is initialized once at CRT startup inside static constructor **`CClientOption::CClientOption` (`0x00AE8E10`**, selecting `country = 2` / `TWN`; note `0x005C8FB0` is an empty `return this;` stub). Out of all **`208` fields** (`199` `int32`, `7` `uint8` byte flags at offsets `+680, +681, +692, +693, +740, +808, +809`, and `2` `float32` scalars at `+796 = -0.32f` & `+800 = 0.24f`), **`206` fields are immutable** after `0x00AE8E10`. **Two slots have runtime mutators** (corrected in Pass 43 — the earlier "only slot `96`" claim was wrong): slot `96` (`dword_11B6970`, `m_Onemanteam`, init `0`) via `sub_AE80A0` at `0x00AE80A0` (`C2S 40001` GM command `11`, sets `dword_11B6970 = 1`/`= 0`), and slot `112` (`dword_11B69B0`, `m_LogicTestMode`, init `0`) via `0x00727290`, which sets `dword_11B69B0 = 1` (line `394949`) when the `LoadLogicTestMode` XML element parses to `1`. Note `sub_AE8040` — cited in earlier revisions — has **`0` call sites** in the TW build. **⚠ Correction (Pass 43) — the determinism conclusion was overstated.** Every packet handler branch gated on `dword_11B6xxx` / `byte_11B6xxx` is deterministic for `TW 2013-04-16` **except the two mutable slots**, and one of those is load-bearing:
+
+- **`m_Onemanteam` (slot `96`)** only affects the One-Man-Team toggle reached via `C2S 40001` GM command `11`; it does not change wire layout.
+- **`m_LogicTestMode` (slot `112`)** is read by the **P2P send function `sub_A1A8D0` (`0x00A1A8D0`)**, and it selects between two entirely different transmit paths:
+
+```c
+if ( ((*(_DWORD *)(state + 4740) & 0x2F) != 0) || dword_11B69B0 == 1 )
+{
+    /* test-mode path */
+    sub_A4BDA0(a2);
+}
+else
+{
+    /* normal path: compute length, hand to the network layer */
+    sub_C6F4C0((int)a2);
+    v5 = sub_C6F920(a2);
+    sub_AEEFE0((int)sub_808D30(), buf, v5, 1u);
+}
+```
+
+A re-implementation that assumes the normal path will diverge if the client loaded a `LoadLogicTestMode` XML whose element parses to `1`. `m_LogicTestMode` is `0` in a clean install (constructor sets it), so the normal path is the default — but unlike every other option it is **not** guaranteed by construction, and it gates transmission rather than merely a UI or physics branch.
 
 | Index | Global VA | Offset | Option Name | TW Value | Protocol & Wire Layout Impact |
 | :---: | :--- | :---: | :--- | :---: | :--- |
@@ -165,7 +185,7 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 | `93` | `0x011B6964` | `+372` (`0x174`) | `m_Clubresourceoff` | **`0`** | Disable Club resources & tabs (`C2S 7415`, `CInterfaceLayer_ChannelList` `button_club`). (`8` xrefs across `8` fns). |
 | `94` | `0x011B6968` | `+376` (`0x178`) | `m_Eportscardoff` | **`0`** | Disable e-Sports card UI (`CInterfaceLayer_ItemShop` / `Lobby`). (`7` xrefs across `7` fns). |
 | `95` | `0x011B696C` | `+380` (`0x17C`) | `m_Udpsizepacking` | **`1`** | **ACTIVE (`1`)**: Compresses 3D position/velocity floats to custom 16-bit `float16` (`[1s / 4e(bias 7) / 11m]`) in `P2P 1001` (`3*u16`), `P2P 1018` (`9*u16`), and `P2P 1021` (`5*u16`). |
-| `96` | `0x011B6970` | `+384` (`0x180`) | `m_Onemanteam` | **`0`** *(mutable)* | Initialized to `0` in `0x00AE8E10`; **only runtime-mutable slot in `CClientOption`** (set via `0x00AE8040`, XOR-toggled via `0x00AE80A0` / `C2S 40001` GM cmd `11`). |
+| `96` | `0x011B6970` | `+384` (`0x180`) | `m_Onemanteam` | **`0`** *(mutable)* | Initialized to `0` in `0x00AE8E10`; **one of the two runtime-mutable slots** (written by `0x00AE80A0`, reached from `C2S 40001` GM cmd `11`; the `0x00AE8040` cited by earlier revisions has **`0` call sites** and is not a mutator). Slot `112` is the other — see §2. |
 | `97` | `0x011B6974` | `+388` (`0x184`) | `m_SequentPopup` | **`1`** | Sequential modal popup queue (`CInterfaceLayer_Popup` `0x00782BA0`, `0x00783950`). (`16` xrefs across `11` fns). |
 | `98` | `0x011B6978` | `+392` (`0x188`) | `m_EmoticonDefaultOn` | **`0`** | Enable chat emoticons by default (`0x005AA590`). (`1` xrefs across `1` fns). |
 | `99` | `0x011B697C` | `+396` (`0x18C`) | `m_AlphabetUse` | **`0`** | Force Gulim / ASCII alphabet font fallback (`0x00C3CE70`, `0x00C3D940`). (`3` xrefs across `2` fns). |
@@ -181,7 +201,7 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 | `109` | `0x011B69A4` | `+436` (`0x1B4`) | `m_PowerForwardBalance` | **`1`** | Power Forward (`PF`) class balance modifier (`CLogicCharacter` `0x004B73C0`, `0x004BA640`). (`4` xrefs across `4` fns). |
 | `110` | `0x011B69A8` | `+440` (`0x1B8`) | `m_Replay` | **`1`** | Match Replay recording & `CInterfaceLayer_ReplayRoom` playback (`C2S 7103, 8063`, `S2C 6025, 6082, 8070`). (`60` xrefs across `48` fns). |
 | `111` | `0x011B69AC` | `+444` (`0x1BC`) | `m_KBLCharacter` | **`0`** | KBL (Korean Basketball League) character pack (`sap_kbl` in `0x0057C720`). (`1` xrefs across `1` fns). |
-| `112` | `0x011B69B0` | `+448` (`0x1C0`) | `m_LogicTestMode` | **`0`** | Offline `LoadLogicTestMode` XML court/game harness (`CInterfaceLayer_Login` `0x00727290`). (`5` xrefs across `5` fns). |
+| `112` | `0x011B69B0` | `+448` (`0x1C0`) | `m_LogicTestMode` | **`0`** *(mutable)* ⚠ | Offline `LoadLogicTestMode` XML court/game harness (`CInterfaceLayer_Login` `0x00727290`). (`5` xrefs across `5` fns). **⚠ Pass 43: this is the SECOND runtime-mutable slot, not immutable.** `0x00727290` writes `dword_11B69B0 = 1` (line `394949`) when the loaded XML element parses to `1`; any other value causes an early `return 0`. Both `0` and `1` are therefore reachable at runtime, and the court/game harness branch is live whenever the XML is present. |
 | `113` | `0x011B69B4` | `+452` (`0x1C4`) | `m_FullObserver` | **`1`** | **ACTIVE (`1`)**: Enables full-featured Observer camera, live match spectator list, and delayed broadcast controls. |
 | `114` | `0x011B69B8` | `+456` (`0x1C8`) | `m_NewBMVIP` | **`1`** | **ACTIVE (`1`)**: Enables VIP / VVip membership status bytes & bonus reward fields in lobby/shop/result packets. |
 | `115` | `0x011B69BC` | `+460` (`0x1CC`) | `m_RankingResetItem` | **`0`** | Ranking record reset item gate (`S2C 6154`, `0x007D3550`). (`5` xrefs across `1` fns). |
@@ -269,8 +289,8 @@ Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, de
 | `196` | `0x011B6B00` | `+784` (`0x310`) | `opt_idx_196` | **`1`** | Room-join game-mode & user-limit dropdown (`CInterfaceLayer_RoomJoin` `0x008457D0`, `ui_pop_roomjoin`). (`3` xrefs across `1` fns). |
 | `197` | `0x011B6B04` | `+788` (`0x314`) | `opt_idx_197` | **`0`** | Limited-edition shop badge & purchase (`CRandomCardSlot` / `ItemShop`, `C2S 6764`). (`13` xrefs across `5` fns). |
 | `198` | `0x011B6B08` | `+792` (`0x318`) | `opt_idx_198` | **`0`** | Bonus/Mileage charge currency shop flow (`CInterfaceLayer_ItemShop` / `Lobby`, `C2S 6735, 6766`, `S2C 6068`). (`23` xrefs across `11` fns). |
-| `199` | `0x011B6B0C` | `+796` (`0x31C`) | `opt_idx_199` (`float32`) | **`-0.32f`** | IEEE-754 `float32` (`0xBEA3D70A` = `-0.32f` in `0x00AE8E10`) gameplay tuning scalar. |
-| `200` | `0x011B6B10` | `+800` (`0x320`) | `opt_idx_200` (`float32`) | **`0.24f`** | IEEE-754 `float32` (`0x3E75C28F` = `0.24f` in `0x00AE8E10`) gameplay tuning scalar. |
+| `199` | `0x011B6B0C` | `+796` (`0x31C`) | `opt_idx_199` (`float32`) | **`-0.32f`** | IEEE-754 `float32` (`0xBEA3D70A` = `-0.32f` in `0x00AE8E10`). **Purpose (Pass 43): the LOWER clamp bound** of a per-object position vector `*(this + 368)` in `sub_A76DA0` (`0x00A76DA0`). Read-only: `3` refs total, **`0` writes**. |
+| `200` | `0x011B6B10` | `+800` (`0x320`) | `opt_idx_200` (`float32`) | **`0.24f`** | IEEE-754 `float32` (`0x3E75C28F` = `0.24f` in `0x00AE8E10`). **Purpose (Pass 43): the UPPER clamp bound** for the same vector in `sub_A76DA0` (`0x00A76DA0`). Read-only: `3` refs total, **`0` writes**. Together with `+796` this clamps `*(this + 368)` into `[-0.32, 0.24]`; the vector is then copied to `+380/+384/+388` and the timers `+432/+436` are cleared. |
 | `201` | `0x011B6B14` | `+804` (`0x324`) | `opt_idx_201` | **`1`** | Gacha / Capsule machine button (`button_gacha` in `ItemShop` / `SpecialClothesShop`, `C2S 6151`). (`33` xrefs across `13` fns). |
 | `202` | `0x011B6B18` | `+808` (`0x328`) | `opt_idx_202_lo` (`uint8`) | **`1`** | `1`-byte `uint8` option flag (`*((_BYTE *)this + 808) = 1` in `0x00AE8E10`). |
 | `202b` | `0x011B6B19` | `+809` (`0x329`) | `opt_idx_202_hi` (`uint8`) | **`1`** | `1`-byte `uint8` option flag (`*((_BYTE *)this + 809) = 1` in `0x00AE8E10`). |

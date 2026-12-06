@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Verify every documented CClientOption value against its constructor.
+
+CClientOption (0x011B67F0) is an array of int32 slots. Its static
+constructor 0x00AE8E10 is BRANCH-FREE (no if / switch / ==), so the
+assignments execute linearly and the LAST write to a slot is its final
+value. That makes the whole 199-row table in Vol 02 mechanically
+checkable.
+
+Pitfalls encoded (see AUDIT-inventory.md §15):
+ - the constructor indexes a _DWORD*, so *(this + N) is byte offset N*4.
+   Searching for "+632" finds unrelated per-object fields (the Pass-42 bug).
+ - slot 0 is written as *this = V, not *(this + 0) = V. A regex that only
+   matches the latter silently loses slot 0 (the Pass-43 bug).
+ - last write wins: slots 2,4,5,... are written twice (zero-fill then the
+   country==2 non-zero pass) and only the final value counts.
+"""
+import re,sys,json
+
+SRC='FreeStyleU_DEVM.exe.c'
+DOC='docs/protocol/02-anticheat-options-and-core-structs.md'
+CTOR='00AE8E10'
+
+def ctor_final_values(src):
+    L=src.split('\n')
+    i=next(k for k,l in enumerate(L) if l.startswith('//----- (%s)'%CTOR))
+    body=[]
+    for j in range(i,min(i+400,len(L))):
+        if L[j].startswith('//----- (') and j>i: break
+        body.append(L[j])
+    t='\n'.join(body)
+    if re.search(r'\bif\s*\(|\bswitch\b|==',t):
+        print('WARNING: constructor is not branch-free; last-write-wins is unsound')
+    events=[]
+    for m in re.finditer(r'\*this\s*=\s*([^;]+);',t):
+        events.append((m.start(),0,m.group(1)))
+    for m in re.finditer(r'\*\(this \+ (\d+)\)\s*=\s*([^;]+);',t):
+        events.append((m.start(),int(m.group(1)),m.group(2)))
+    events.sort()
+    final={}
+    for _,n,v in events: final[n]=v.strip()
+    return final,t
+
+def documented():
+    s=open(DOC,encoding='utf-8').read()
+    return re.findall(
+        r'^\|\s*`(\d+)`\s*\|\s*`0x011B([0-9A-Fa-f]{4})`\s*\|\s*`\+(\d+)`[^|]*'
+        r'\|\s*`([^`]+)`\s*\|\s*\*\*`([^`]+)`\*\*',s,re.M)
+
+def main():
+    src=open(SRC,encoding='utf-8',errors='replace').read()
+    final,t=ctor_final_values(src)
+    rows=documented()
+    agree=mism=missing=0; bad=[]
+    for idx,va,off,name,val in rows:
+        n=int(idx)
+        if n not in final: missing+=1; continue
+        try: same=float(final[n])==float(val)
+        except ValueError: same=final[n]==val
+        if same: agree+=1
+        else: mism+=1; bad.append((n,name,final[n],val))
+    undocumented=sorted(set(final)-{int(r[0]) for r in rows})
+    print('constructor slots assigned : %d'%len(final))
+    print('documented rows            : %d'%len(rows))
+    print('  agree with constructor   : %d'%agree)
+    print('  MISMATCH                 : %d'%mism)
+    print('  no constructor assignment: %d'%missing)
+    print('constructor slots with no doc row: %s'%(undocumented or 'none'))
+    for b in bad: print('  MISMATCH slot %-4d %-32s ctor=%s doc=%s'%b)
+    # Runtime mutators: any assignment to the slot's global outside the ctor.
+    # Symbol form is dword_11BXXXX where XXXX is the LOW 16 bits of the VA
+    # (NOT '11B'+the whole VA -- that produced '11B11B6970' and a false zero).
+    def sym(n):
+        return '11B%04X'%((0x011B67F0+4*n) & 0xFFFF)
+    mut={}
+    for n in sorted(final):
+        pat=r'\b(?:dword|byte|word|off)_'+sym(n)+r'\s*=\s*[^=]'
+        lns=[src.count('\n',0,m.start())+1 for m in re.finditer(pat,src)]
+        if lns: mut[n]=lns
+    print('runtime-mutable slots       : %d'%len(mut))
+    for n,lns in sorted(mut.items()):
+        print('  slot %-4d dword_%s  %d write(s) lines %s'%(n,sym(n),len(lns),lns[:6]))
+    expected={96,112}
+    if set(mut)!=expected:
+        print('  NOTE: expected mutators %s, found %s'%(sorted(expected),sorted(mut)))
+    return 0 if not bad and not missing and not undocumented else 1
+
+if __name__=='__main__': sys.exit(main())
