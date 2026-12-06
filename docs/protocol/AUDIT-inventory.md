@@ -1861,3 +1861,59 @@ The gate premise is no longer shared with the length extraction. Two residual ca
 - The TX and RX figures still come from my parser on one listing. A listing-level misread would move both.
 
 Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 37. Pass 67 — the arm rule itself, confirmed in machine code
+
+§36.4 closed the gate **values** in machine code but left one caveat open: the *arm mapping* still assumed every test is written `!= 0`, which had only been checked in the listing (`121` + `13` sites). If any site compared a gate to something else — `== 1`, say — the rule would need per-site reasoning instead of a single constructor fact.
+
+`docs/protocol/tools/pe-gate-compare-forms.py` settles it from the binary. It locates the two gates' absolute addresses as 32-bit immediates in `.text`, disassembles around each, and reports the compare immediate and the conditional jump that follows.
+
+### 37.1 Result
+
+```
+dword_11B696C  imm32 occurrences in .text: 15
+dword_11B6A68  imm32 occurrences in .text: 125
+
+references classified:
+  dword_11B696C  cmp                  13
+  dword_11B696C  mov (address load)   3
+  dword_11B6A68  cmp                  122
+
+compare immediate / following jump:
+  dword_11B696C  imm=$0x0    next=je       x13
+  dword_11B6A68  imm=$0x0    next=je       x122
+
+compared against 0    : 135
+compared against not-0: 0
+jump senses observed: ['je']
+```
+
+**`135` comparisons, every one against `0`, every one followed by `je`.** There is no other comparison form anywhere in the binary, so the arm rule really does reduce to a single constructor value per gate.
+
+The `je` sense is the important half. `if (gate != 0) { A } else { B }` compiles to `cmp $0, gate; je <B>` — the jump is taken when the gate **is** zero, landing in the else body. So:
+
+| Gate | Constructor value | `je` taken? | Live arm |
+| :--- | ---: | :---: | :--- |
+| `dword_11B696C` | `1` | no | **`if`** body — float16 |
+| `dword_11B6A68` | `0` | yes | **`else`** body — float32 |
+
+This is the same conclusion §35 and §36 reached, now with the branch encoding seen directly rather than inferred from `!= 0` source text.
+
+### 37.2 A count discrepancy worth stating
+
+The listing has **`13`** `dword_11B696C != 0` sites; the binary has **`15`** occurrences of the address, of which **`13`** are `cmpl` and **`2`–`3`** are address loads (`mov`), the exact figure depending on how the 20-byte disassembly window splits instructions at a boundary. The `cmp` count matching at `13` is the figure that matters, and the loads are the address being taken, not a test. **`121` + `13` in the listing against `122` + `13` `cmp` in the binary** — the `11B6A68` side is one higher in machine code, which is consistent with the listing merging two adjacent tests, but I have not chased that single-site difference and so do not claim the two counts are identical.
+
+### 37.3 The evidence chain, complete
+
+| Link | Verified from | Independent of |
+| :--- | :--- | :--- |
+| Gate **values** (`11B696C=1`, `11B6A68=0`) | machine code `movl` immediates at `0x00AE9282/0x00AE995B/0x00AE9567` | listing, volumes |
+| Gate **comparison form** (`!= 0`, branch `je`) | machine code, `135/135` sites | listing, volumes |
+| Arm → length mapping | TX writer widths, cursor `+16388`; RX reader increments, cursor `+4097` | documents, each other |
+| Documented lengths | Volume 08 | both code paths |
+
+The gate premise now rests entirely on the binary. What remains shared is narrower than before and should be said plainly: **the TX and RX length extraction still comes from my parser on one IDA listing.** A misread at that layer would move both TX and RX together and this chain would not notice. The gate facts would survive it, but the lengths would not.
+
+Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
