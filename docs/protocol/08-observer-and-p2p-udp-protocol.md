@@ -185,17 +185,49 @@ All Observer TCP frames use the **unencrypted 8-byte Lurker header** (`[uint32 0
 | **`9002`** | `0x232A` | C2S | `8` B | **`0x00B0B0A0`** — `sub_C6E8E0(9002, …)` | **Viewer Subscribe:**<br>• `+0x00`: `uint32 streamIdA` (`Src`)<br>• `+0x04`: `uint32 streamIdB` (`a5`)<br>Subscribes viewer (`this[2]=0`, `this[3]=1`, initial buffer target `10` s). |
 | **`9004`** | `0x232C` | C2S | `5 + frameLen` | **`0x00B0BD80`** — `sub_C6E8E0(9004, v5 + 5, &v8)` | **Broadcaster Upload Frame:**<br>• `+0x00`: `uint8 frameCategory` (`a2`: `0` = normal P2P tick frame, `1` = keyframe/state snapshot `P2P 6708`)<br>• `+0x01`: `uint32 relTickMs` (`GetTickCount() - matchStartTick`)<br>• `+0x05`: `uint8 innerP2PFrame[frameLen]` — Complete inner `CPacketComposer` frame (`[u8 sum, u16 p2pOp, u16 p2pPayloadLen, payload]`, where `frameLen = 5 + p2pPayloadLen`). |
 | **`9005`** | `0x232D` | S2C | `5 + frameLen` | **`0x00B0B290`** (`case 0x232D`) | **Viewer Download Frame:** Identical layout to `9004`:<br>• `+0x00`: `uint8 frameCategory`<br>• `+0x01`: `uint32 relTickMs`<br>• `+0x05`: `uint8 innerP2PFrame[frameLen]`<br>Queued in viewer playback ring buffer and dispatched into `CLogicLayer_Game::P2P` (`0x00A25300`) when playback clock reaches `relTickMs`. |
-| **`9006`** | `0x232E` | S2C | `0` B | **`0x00B0B290`** (`case 0x232E`) | **Stream Ready / Start Playback:** Marks viewer stream synchronized and begins playback clock. |
-| **`9007`** | `0x232F` | S2C | `0` B | **`0x00B0B290`** (`case 0x232F`) | **Stream Error / Unavailable:** Match stream not found or expired; aborts viewer connection. |
-| **`9008`** | `0x2330` | S2C | `0` B | **`0x00B0B290`** — `default:` arm, `v24 == 9008` | **Broadcast Ended (`EOF`):** Broadcaster finished the match (`9009`); viewer plays remaining buffered frames until empty, then exits match view. |
-| **`9009`** | `0x2331` | C2S | `0` B | **`0x00B0BE50`** — `sub_C6E8E0(9009, 0, nullptr)` | **Broadcaster End Stream:** Sent by Broadcaster at match conclusion prior to closing Observer TCP socket. |
+| **`9006`** | `0x232E` | S2C | `0` B | **`0x00B0B290`** (`case 0x232E`) | **Playback Enable:** the entire case body is `*(_DWORD *)(this + 16) = 1; break;`. Sets the `CObserverSystem + 16` playback-enable word. **⚠ Corrected in Pass 45** — previously described as "stream synchronized / begins playback clock", but the handler does nothing else: no clock is started, no buffer is flushed, no timer is reset. |
+| **`9007`** | `0x232F` | S2C | `0` B | **`0x00B0B290`** (`case 0x232F`) | **Playback Disable:** the entire case body is `*(_DWORD *)(this + 16) = 0; break;` — the **exact inverse of `9006`**. **⚠ Corrected in Pass 45** — previously described as "stream error / unavailable, aborts viewer connection". There is no error path, no disconnect, and no state reset; `9006` and `9007` are a single enable/disable pair on one dword at `+16`. A server sending `9007` to signal failure would merely pause playback. |
+| **`9008`** | `0x2330` | S2C | `0` B | **`0x00B0B290`** — `default:` arm, `v24 == 9008` | **Broadcast Ended (`EOF`):** Broadcaster finished the match (`9009`); viewer plays remaining buffered frames until empty, then exits match view. **Verified (Pass 45):** the arm is guarded `if ( (unsigned __int16)v24 == 9008 && *(_DWORD *)(this + 28) != 0 )` and then drives a vtable pair (`+44` then `+40` on the object at `this + 28`). If `this[28]` is null the frame is **silently dropped** — there is no state to fall back on. |
+| **`9009`** | `0x2331` | C2S | `0` B | **`0x00B0BE50`** — `sub_C6E8E0(9009, 0, nullptr)` | **Broadcaster End Stream:** Sent by Broadcaster at match conclusion prior to closing Observer TCP socket. **⚠ Guard (Pass 45): the whole function is `11` lines and sends conditionally** — `if ( *(this + 1) != 0 ) return sub_C6E8E0(9009, 0, nullptr);`. `this[1]` is the "connected" word set to `1` by the register (`sub_B0AEE0`) and subscribe (`sub_B0B0A0`) paths and cleared to `0` on teardown, so **a broadcaster that never registered emits no `9009` at all**. A server must not wait for it as a mandatory terminator. |
+
+#### 2.2.1 An undocumented hardcoded constant: the `12 × 12` slot clear
+
+`sub_B0AEE0` (`9000`, broadcaster register) ends with a fixed nested loop that has no documentation anywhere in this specification:
+
+```c
+for ( i = 0; i < 12; ++i )
+  for ( j = 0; j < 12; ++j )
+    *(this + 12 * i + j + 25) = 720895;   /* 0x000AFFFF */
+```
+
+`720895` = **`0x000AFFFF`**, storing as the little-endian byte sequence `FF FF 0A 00` — i.e. `R=255, G=255, B=10, A=0` if read as `BGRA`. This is the **only occurrence of that literal in the entire `55 MB` listing**, so it is a genuine hardcoded constant rather than a shared palette entry.
+
+The receiver is `CObserverSystem + (25 + 12·i + j)`, a **contiguous `144`-dword block at byte offset `+100`..`+676`**: a `12 × 12` grid indexed `[i][j]`. The register path zeroes `this[1]`…`this[4]` and `this[19]`..`this[21]` but leaves this grid unset, then fills all `144` cells with the same value. The most likely reading is a **slot/roster matrix initialised to a sentinel colour** (12 slots squared is exactly the observer's room/team geometry), but the consuming code was not located, so the semantic label is left unassigned. What is *certain* is the geometry (`12 × 12`, offset `+100`, stride `12`) and the value (`0x000AFFFF`) — a re-implementation that skips this initialisation starts with uninitialised grid memory rather than the sentinel.
 
 ### 2.3 Viewer Adaptive Playback Speed Controller (`sub_B0B290` at `0x00B0B290`)
 
-To prevent buffer underruns or excessive drift while watching a live stream via `OBS S2C 9005`, `CObserverSystem::UpdatePlaybackSpeed` (`0x00B0B290`) scales the local simulation delta-time `dt` based on buffered duration `bufferedSec = (newestTickMs - currentPlayTickMs) / 1000.0`:
-- `bufferedSec < 2.0` s: Pauses/slows playback (`rate = 0.0` buffering state or `0.85×`) until safety cushion refills.
-- `2.0 <= bufferedSec <= 12.0` s: Normal `1.00×` real-time playback.
-- `bufferedSec > 12.0` s: Accelerates playback (`1.10×`–`1.25×` catch-up) to bound spectator latency.
+> **⚠ Correction (Pass 45) — the previous description of this section was invented, not derived.** It claimed three playback-rate bands keyed on `bufferedSec` (`< 2.0` s → `0.85×`, `2.0`–`12.0` s → `1.00×`, `> 12.0` s → `1.10×`–`1.25×` catch-up). **None of that is in the binary.** `sub_B0B290` contains **`0`** occurrences of `2.0`, `12.0`, `0.85`, `1.1`, `1.25`, or even the token `float`; the same is true of the only function it calls for speed changes, `sub_B35720` (`0x00B35720`, **`6` lines**). There is no floating-point arithmetic and no multiplicative rate anywhere in the jitter controller. The real algorithm is pure integer milliseconds, below.
+
+**The real adaptation algorithm (`sub_B0B290`, `152` lines).** It runs only inside `case 0x232D` (`9005`), i.e. **only while frames are arriving**. State lives in six dwords:
+
+| Offset | Meaning |
+| :--- | :--- |
+| `+76` | `lastArrivalTick` (`GetTickCount()` at the previous frame), `0` = not yet seeded |
+| `+80` | `lastRelTickMs` (the previous frame's `+1` field) |
+| `+84` | `targetBufferMs` — the adaptive target, initialised to `10` |
+| `+88` | `accumulatedLagMs` |
+| `+92` | `lagSampleCount` |
+| `+96` | `lastAdjustTick` |
+
+Each frame computes `relDelta = relTickMs - this[80]` and `wallDelta = GetTickCount() - this[76]`, then:
+
+1. **First frame** (`this[76] == 0`): seed `this[76] = GetTickCount()`, `this[80] = relTickMs`, `this[84] = 10`, zero the two accumulators.
+2. **`wallDelta < relDelta`** (stream ahead of wall clock): `sub_B35720()` and re-anchor `this[76] = GetTickCount() - relDelta`.
+3. **`lag = wallDelta - relDelta > 100` ms**: accumulate `this[88] += lag`, `this[92]++`.
+4. **Recalibrate when `GetTickCount() - this[96] > 1500` ms and `this[92] > 20` samples**: `avg = this[88] / this[92]`; `target = 200 * avg / 100`; floor it at `90 * this[84] / 100`; clamp to `2000`; store to `this[84]`; call `sub_B35720()`; stamp `this[96]`.
+5. **`lag > this[84]`** (buffer overflowed the target): `this[84] = 200 * lag / 100`, clamp `2000`, `sub_B35720()`, stamp `this[96]`, and if samples exist rescale the accumulators by `(100 * floor / 1000 + 100) / 100`.
+
+Every constant is integer and hardcoded: **`100` ms** (per-frame lag floor), **`1500` ms** (recalibration period), **`20`** (minimum sample count), **`200`** (percent-per-lag scale), **`90`** (percent floor of the previous target), **`2000`** ms (hard ceiling), **`1000`** in the rescale. The `sub_B35720()` call is the only observable output and is **`6` lines** — it does not take a rate argument, so the "speed" is not a multiplier at all; the target buffer size is the entire control surface.
 
 ---
 

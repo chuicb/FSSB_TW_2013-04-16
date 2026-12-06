@@ -10,9 +10,9 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `9` | closed, listed §2 |
+| **Confirmed defects** (fixed) | `11` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
-| **Genuinely doubtful** (evidence insufficient or absent) | `2` live — `6` rows listed, `4` struck through as resolved | §4 |
+| **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
@@ -33,6 +33,9 @@
 | 6 | **`float16` overflow row** (Vol 01 §4.1) | `512.0` shown as `0x0000`→`0.0` with a "`e4` mask-and-wrap" that does not exist; truth is `0x8000`→`-0.0078125`, a sign flip | Pass 37, re-derived from `sub_9A7F70`/`sub_A424B0` | fixed; table now shows `512.0`/`600.0`/`8191.0` |
 | 5 | **`S2C 8012` offset** | `+0x01` stated for a `char[33]` field; handler declares `const void **a2` so `a2 + 1` is **`+4`** | **Pass 33** cursor chain | fixed → `+0x04`; chain now `4 + 33 = 37 = +0x25` |
 | 9 | **`CClientOption` mutability count** (Vol 02 §2) | Claimed `207` immutable fields and "only slot `96`" mutable. Measured: **`206` immutable, `2` mutable** — slot `112` (`m_LogicTestMode`, `dword_11B69B0`) is written `= 1` at `0x00727290` line `394949`. Worse, slot `112` is read by the **P2P send function `0x00A1A8D0`** and selects between `sub_A4BDA0` and the normal `sub_AEEFE0` transmit path, so the "every packet handler branch is deterministic" conclusion was load-bearing and wrong. Also: `sub_AE8040`, cited as a mutator since an early revision, has **`0` call sites** | Pass 43, mechanical verify of all `199` documented rows against the branch-free constructor `0x00AE8E10`, plus a whole-listing mutator sweep | fixed; Vol 02 §2 prose and row `112` corrected |
+
+| 10 | **`9006` / `9007` semantics** (Vol 08 2.2) | `9006` was "Stream Ready / Start Playback"; `9007` was "Stream Error / Unavailable, aborts viewer connection". Their handlers are one line each: `9006` does `*(this + 16) = 1`, `9007` does `*(this + 16) = 0`. They are a single **enable/disable pair on one dword**, not a ready signal and an error signal. A server sending `9007` to report failure would merely pause playback; there is no error path, disconnect, or state reset | Pass 45, read both `case` bodies in `sub_B0B290` after the VA column was re-verified | fixed; both rows corrected, `9008` null-guard added |
+| 11 | **Observer playback-rate bands** (Vol 08 2.3) | Described three bands (`<2.0` s -> `0.85x`, `2.0`-`12.0` s -> `1.00x`, `>12.0` s -> `1.10x`-`1.25x`). `sub_B0B290` contains **`0`** occurrences of `2.0`, `12.0`, `0.85`, `1.1`, `1.25`, or the token `float`; so does `sub_B35720`, its only output call. There is no floating-point arithmetic and no rate multiplier anywhere | Pass 45, literal census over both functions | fixed; 2.3 replaced with the actual integer-millisecond algorithm and its six state dwords |
 
 **Defect 5 is the only wrong numeric offset found in `939` detail sections across seven audit passes.** Its evidence is decisive and independent of the checker: the following row's `Src = (char *)a2 + 37` only closes if the field starts at `+4`.
 
@@ -70,10 +73,10 @@
 | # | Item | Why doubtful | What would settle it |
 | :---: | :--- | :--- | :--- |
 | 1 | **`.rep` on-disk layout** (Vol 09 §12) | No `.rep` sample exists anywhere in the tree (`replay/` holds an empty `FS.txt`). The entire layout is read from the **writer**, never observed in a file. Specifically unverified: whether `countA` is non-zero in practice, i.e. whether `S2C 6025` reliably precedes court entry on every recording path. | one real `.rep` file, or a run capturing `sub_A03670` output |
-| 2 | ~~Observer opcodes `9000/9002/9004/9008/9009`~~ **RESOLVED (Pass 37)** | *The Pass-27 "absent from the binary" finding was a regex artefact.* Re-sweeping in **decimal** form — `sub_C6E8E0` takes the opcode as a `__int16` argument and `u_short` labels print as `case 0x232Du:` with a `u` suffix — locates **`9` of `10`** opcodes; only `9003` is genuinely absent. Direction is now settled by the send primitive: `9000/9002/9004/9009` are **C2S** (`sub_C6E8E0` outbound), `9001/9005/9006/9007/9008` are **S2C** (`sub_B0B290` inbound `switch` + `default:` arm). | resolved; residual doubt narrowed to the **VA column** only |
+| 2 | ~~Observer opcodes `9000`-`9008` and the VA column~~ **FULLY RESOLVED (Pass 45)** | *The Pass-27 "absent from the binary" finding was a regex artefact, and the residual VA doubt is now closed too.* Re-sweeping in **decimal** form - `sub_C6E8E0` takes the opcode as an `__int16` argument and `u_short` labels print as `case 0x232Du:` with a `u` suffix - locates **`9` of `10`** opcodes; only `9003` is genuinely absent. Direction is settled by the send primitive: `9000/9002/9004/9009` are **C2S**, `9001/9005/9006/9007/9008` are **S2C**. Pass 45 verified all nine cited VAs are genuine function entries whose bodies contain the claimed opcode literal - **9/9**. | - (no longer doubtful) |
 | 3 | ~~`float16` overflow behaviour~~ **RESOLVED (Pass 37)** | *Corrected, not merely confirmed.* Overflow is a **sign flip, not a wrap to zero**: `512.0 → 0x8000 → -0.0078125`. The encoder shifts `e16 = e8 - 7` left by `11` with **no `& 0x0F`**, so `e16 >= 16` sets bit 15 (the sign bit), and the decoder reads the exponent only from bits `11..14` (`(a1 & 0x7FFF) >> 11`, where `sub_A432C0()` returns a hardcoded `1024` making the `0x7FF` source mask compile-time constant). Vol 01 §4.1 previously showed `512.0 → 0x0000 → 0.0` and described a mask-and-wrap that does not exist in the code; `8191.0 → 0x9FFF → -0.124969` was right by the wrong mechanism. | resolved by re-deriving from `sub_9A7F70` / `sub_A424B0` |
 | 4 | ~~`9100–9399` handler mapping~~ **RESOLVED (Pass 37)** | *Withdrawn.* Audited: `65` opcodes, `208` `READ` rows, **`0` sections with an unresolvable handler VA**. Only `2` of `65` forward through `vtable+160`, and `9142` is the one genuine multi-schema dispatcher (`194` unique `case` labels) whose `5` offsets all match. Mapping here is as strong as anywhere else in Vol 07. | — (no longer doubtful) |
-| 5 | **`S2C 32118` telemetry** | Documented and proven **dead** (`949/949` call sites dead, `0` live). Correctly labelled; listed here so nobody builds server handling for it. | — (no action; keep dead) |
+| 5 | ~~**`S2C 32118` telemetry**~~ **NOT A DOUBT — recorded for safety only** | *This was never an evidence gap.* Documented and proven **dead** (`949/949` call sites dead, `0` live). It is listed here only so nobody builds server handling for it; there is nothing unresolved about it, so it is not counted in the live tally. | — (keep dead) |
 | 6 | ~~Runtime value of `dword_11B6A68` / `dword_11B696C`~~ **RESOLVED (Pass 42)** | *Withdrawn — both values are constructor-set facts.* `CClientOption::CClientOption` (`0x00AE8E10`) zero-fills the block then sets `*(this + 95) = 1` (`m_Udpsizepacking`) and leaves `*(this + 158) = 0` (`opt_idx_158`) unreferenced thereafter. The earlier "never assigned" finding was a **unit error**: the constructor indexes a `_DWORD *`, so slot `158` is byte `632`; searching `+632` finds only unrelated per-object fields. | resolved by the `× 4` correction; see Vol 01 §4.2.1 |
 
 ---
@@ -604,3 +607,80 @@ These numbers had been carried forward by citation since early passes; this pass
 Attempting to find who sets recorder state `2` by scanning for `*(? + 67) = V` across the whole listing returns **`23` distinct written values** (`0`, `0.0`, `4.0`, `-9.8f * v51 + *(this + 67)`, `"F13"`, `0x7FFFFFFF`, …). This is meaningless: `(this + 67)` is *four-byte* arithmetic on `int *this`, so it denotes byte `268` of whichever object is at hand, and dozens of unrelated structs have a field there. The `dword_11B5ED8[67] = V` form also matches **nothing**, because the real writer goes through the `sub_A00C90` helper. The correct approach was to enumerate the setter's call sites and read the arguments — the same method rule recorded in Pass `40`.
 
 Tally unchanged: **`9` fixed defects**, **`2` live doubts** (this pass found no new defect; it closed a verification gap and documented a behavioural branch).
+
+---
+
+## 17. Pass 45 — the Observer volume, checked row by row instead of cited
+
+The Observer section (Vol `08` §2) had carried a permanent caveat since Pass 27: *"this table's Function VA column is unreliable."* Pass 37 corrected the opcode absence claim and narrowed the doubt to the VA column — and there it sat for eight passes. This pass closes it and finds two real defects behind it.
+
+### 17.1 The VA column is correct, `9` of `9`
+
+Each cited VA was checked twice: is it a **genuine function entry** (does a `//----- (XXXXXXXX)` marker exist with that exact number), and does that function's body contain the **claimed opcode literal**?
+
+| Opcode | Cited VA | Is an entry | Literal found in that body |
+| :---: | :--- | :---: | :--- |
+| `9000` | `0x00B0AEE0` | yes | `sub_C6E8E0(9000)` |
+| `9001` | `0x00B0B290` | yes | `0x2329u` |
+| `9002` | `0x00B0B0A0` | yes | `sub_C6E8E0(9002)` |
+| `9004` | `0x00B0BD80` | yes | `sub_C6E8E0(9004)` |
+| `9005` | `0x00B0B290` | yes | `0x232Du` |
+| `9006` | `0x00B0B290` | yes | `0x232Eu` |
+| `9007` | `0x00B0B290` | yes | `0x232Fu` |
+| `9008` | `0x00B0B290` | yes | `== 9008` (`default:` arm) |
+| `9009` | `0x00B0BE50` | yes | `sub_C6E8E0(9009)` |
+
+**`9/9`. The caveat is withdrawn** — see §4 row 2, now fully resolved.
+
+### 17.2 Defect 10 — `9006` and `9007` were given invented semantics
+
+Both case bodies are a single statement:
+
+```c
+case 0x232Eu:  *(_DWORD *)(this + 16) = 1;  break;   /* 9006 */
+case 0x232Fu:  *(_DWORD *)(this + 16) = 0;  break;   /* 9007 */
+```
+
+The spec called `9006` *"Stream Ready / Start Playback: marks viewer stream synchronized and begins playback clock"* and `9007` *"Stream Error / Unavailable: match stream not found or expired; aborts viewer connection"*. Neither is supportable. There is **no clock start, no buffer flush, no timer reset, no error path, no disconnect** — `9006` and `9007` set and clear **one dword at `+16`**. They are an enable/disable pair.
+
+This matters operationally: a server that sends `9007` intending to report a failure will merely tell the viewer to stop playing, leaving the connection open and the state untouched. The two opcodes are not a state machine; they are a boolean.
+
+### 17.3 Defect 11 — the playback-rate bands did not exist
+
+Vol `08` §2.3 described three bands keyed on buffered seconds (`<2.0` s → `0.85×`, `2.0`–`12.0` s → `1.00×`, `>12.0` s → `1.10×`–`1.25×`). A literal census of `sub_B0B290` and of `sub_B35720` (the only function it calls to change speed) finds:
+
+| Literal searched | `sub_B0B290` | `sub_B35720` |
+| :--- | :---: | :---: |
+| `2.0` / `12.0` / `0.85` / `1.1` / `1.25` | `0` | `0` |
+| the token `float` | **`0`** | **`0`** |
+
+There is no floating-point arithmetic anywhere in the controller. The real algorithm is pure integer milliseconds over six dwords (`+76` lastArrivalTick, `+80` lastRelTickMs, `+84` targetBufferMs, `+88` accumulatedLagMs, `+92` lagSampleCount, `+96` lastAdjustTick), with hardcoded constants **`100` ms** per-frame lag floor, **`1500` ms** recalibration period, **`20`** minimum samples, **`200`** percent-per-lag scale, **`90`** percent floor, **`2000`** ms ceiling. `sub_B35720` is **`6` lines** and takes no rate argument — the *target buffer size* is the entire control surface, and there is no multiplier to report.
+
+### 17.4 A new hardcoded constant
+
+`sub_B0AEE0` (`9000`, broadcaster register) ends with a fixed nested loop, previously undocumented anywhere:
+
+```c
+for ( i = 0; i < 12; ++i )
+  for ( j = 0; j < 12; ++j )
+    *(this + 12 * i + j + 25) = 720895;   /* 0x000AFFFF */
+```
+
+`720895` = `0x000AFFFF`, bytes `FF FF 0A 00` (BGRA `255,255,10,0`). It is the **only occurrence of that literal in the entire listing**. It fills a contiguous `144`-dword grid at `+100`..`+676`, indexed `[i][j]` with stride `12`. Geometry and value are certain; the consuming code was not located, so no semantic label is asserted. Recorded in Vol `08` §2.2.1.
+
+### 17.5 `9009` sends conditionally
+
+`sub_B0BE50` is **`11` lines** and its entire body is:
+
+```c
+if ( *(this + 1) != 0 ) return sub_C6E8E0(9009, 0, nullptr);
+return this;
+```
+
+`this[1]` is the connected word set to `1` by the register (`sub_B0AEE0`) and subscribe (`sub_B0B0A0`) paths and cleared on teardown. **A broadcaster that never registered sends no `9009`**, so a server must not treat it as a mandatory terminator. This guard was previously undocumented.
+
+### 17.6 Note on where these defects came from
+
+Defects 10 and 11 are of a different character from defects 1–9. Defects 1–9 were all *numeric or structural* errors — a wrong offset, a wrong count, a wrong gate scope — and each was catchable by comparing a derived number against the binary. These two are **narrative** errors: plausible, well-written descriptions of behaviour that the code does not implement. They survived eight passes precisely because they read correctly. The lesson is that a section carrying a standing *"unreliable"* caveat invites readers to stop deriving from it, and the caveat then protects the errors underneath instead of exposing them. Removing the caveat required actually re-reading every row.
+
+Tally: **`11` fixed defects**, **`1` live doubt** (`.rep` on-disk layout only).
