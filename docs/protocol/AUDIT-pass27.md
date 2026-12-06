@@ -255,3 +255,32 @@ Four opcodes pass a **pointer into the payload to `strcpy`** and then advance by
 In each case the *title* on the same row already said `+ msgLen` / `+ idLen`, so the table cell contradicted text two columns away. `9158` was found by hand; `6212` and `9157` by scanning every fixed-length row whose handler calls `strcpy`/`strncpy`/`strlen` (22 candidates, of which 19 turned out to be copying local buffers rather than payload).
 
 A false lead worth recording: `6801` was flagged by that scan but is genuinely `12` B — its three dwords are at `+0`, `+4`, `+8`; the `strcpy` in its handler acts on a locally-built string, not on `a2`.
+
+---
+
+## 7. Pass 31 — cross-volume consistency: no contradictions found
+
+Checked whether the same opcode is described differently in different volumes, which is where transcription errors would most likely hide.
+
+| Check | Result |
+| :--- | :--- |
+| Detail sections total | `939` |
+| `(direction, opcode)` pairs appearing in more than one volume | **`0`** |
+| Opcodes where two volumes state different numeric lengths | **`0`** |
+| Opcodes where two volumes give disjoint handler VAs *within the same direction* | **`0`** |
+| Rows where the master table contradicts its own detail section | **`1`** — `S2C 11`, already known-correct (§6.2) |
+| Hex column vs decimal opcode disagreements | **`0`** |
+| Per-volume opcode counts vs each volume's stated total | all match (`247`/`166`/`139`/`152`/`235`) |
+| Sum of headings vs SPEC's `413` / `526` | exact |
+
+The reason the first check came back empty is structural rather than lucky: **each opcode is detailed in exactly one volume**, so a cross-volume semantic contradiction cannot arise. The earlier apparent conflicts were an artefact of my own matching — `C2S 8500` and `S2C 8500` are genuinely different messages sharing a number, and `C2S 8499`/`S2C 8500` and `C2S 8500`/`S2C 8501` are the correct pairings. Verified against the handlers: `sub_6A9340` sends `8500` with length `&v7 - &v5 = 19` B (`int` + `_BYTE[15]`), and `sub_5EEC50` reads exactly one dword from an incoming `8500`, so `19` B outgoing and `4` B incoming are both right for their respective directions.
+
+### 7.1 Recorded mis-readings this pass
+
+1. I first compared "payload" columns across volumes without separating C2S/S2C or accounting for the fact that Vols 3/4 print **handler VAs** in that position while Vols 5–8 print **wire layouts**. That produced 31 fake "conflicts" which dissolved once direction and column semantics were respected.
+2. I then read a `Paired S2C Counterpart: S2C 8500` line as belonging to `C2S 8500`; it belongs to `C2S 8499`, the section above it. Grep output alone does not delimit sections.
+3. A `Payload Length:` scan returned only `7` samples because that field is a C2S-side convention; the S2C side states length in the table column instead. Small samples led nowhere until both conventions were handled.
+
+### 7.2 What this pass does *not* establish
+
+Consistency is not correctness. The cross-check confirms the documents do not contradict **each other**; it says nothing about whether a unanimously-stated figure matches the binary. That was covered separately for lengths (§6.2, `480` verified against handlers) and for VAs (§1, §4), but the field-level `+0xNN` offsets inside each detail table have only been checked for their **maximum extent**, never re-derived field by field against the decompiled handler body.
