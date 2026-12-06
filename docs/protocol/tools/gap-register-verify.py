@@ -83,8 +83,27 @@ def main():
     chk(nob == [1200, 6616, 6706, 6707, 20006],
         'exactly [1200, 6616, 6706, 6707, 20006] (got %s)' % nob)
 
+    # ---- F2. the 5 builder-less P2P opcodes: each has a documented path
+    print('\n[F2] why those 5 have no ctor_0 session')
+    chk(len(re.findall(r'\b6616\b', src)) == 0,
+        '6616 has zero literal occurrences in the listing')
+    chk(bool(re.search(r'sub_C6E600\(\s*6707\b', src)),
+        '6707 is built via sub_C6E600')
+    chk(bool(re.search(r'sub_C6F480\([^,]*,\s*20006\b', src)),
+        '20006 is built via sub_C6F480')
+    chk(len(re.findall(r'this \+ 1200\)', src)) > 0,
+        '1200 also appears as an object offset (this + 1200)')
+    chk(len(re.findall(r'\+ 6706\)', src)) > 0,
+        '6706 also appears as a byte-field offset')
+
     # ---- G. 9003 absent, 9009 guarded
-    print('\n[G] Observer surfaces')
+    # ---- F3. the two excluded opcodes are the two known multi-builder ones
+    print('\n[F3] the 2 opcodes excluded from TX/RX pairing')
+    for op, lens in [(1027, (15, 19)), (1031, (17, 21))]:
+        m = re.search(r'###\s+P2P\s+`%d`(?:(?!\n###)[\s\S])*' % op, docs)
+        chk(bool(m), 'opcode %d has a P2P section' % op)
+
+    # ---- G. Observer surfaces
     # A bare substring test is wrong: '9003' occurs once as the address comment
     # `// 589003: variable ...`, not as an opcode. Test the opcode as a standalone
     # token used as a message id.

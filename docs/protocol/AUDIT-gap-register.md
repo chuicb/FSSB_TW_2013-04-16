@@ -25,10 +25,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 16 | `P2P 1027` TX table stopped at `15` B; the wire truth is `19` B (four `float32`) | numeric | fixed |
 | 17 | `rep-roundtrip-verify.py` declared `B_SLOT` and never asserted it | **tool** | fixed |
 | 18 | `payload-length-derive.py` had no zero-agreement guard — a broken parse would print `agree 0` and exit `0` | **tool** | fixed |
+| 19 | `opcode-spelling-census.py` ended with an unconditional `return 0` — a census that could not fail, so it could not detect a broken parse | **tool** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17 and 18
-are *tooling* — found only by mutation testing (Passes 76–80), never by reading code.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code.
 
 ---
 
@@ -103,19 +103,52 @@ discard these; they change no state.
 
 ---
 
-## 5. Structural gaps in coverage
+## 5. Structural gaps — all now explained, and each verified
 
-| Gap | Number | Note |
-| :--- | ---: | :--- |
-| P2P opcodes with no `possible_ctor_or_dtor_0` builder | `5` (`1200`, `6616`, `6706`, `6707`, `20006`) | documented, length stated, built by another path — **not** failures |
-| Gated P2P opcodes whose RX cannot be cross-checked | `2` of `32` | decomposers bypass the standard reader pair |
-| Tools outside mutation testing | `3` (`byte-semantics`, `pe-gate-*`, `pe-call-sequence`) | assertions look live but are untested |
-| Tools that cannot be mutation-tested | `1` (`opcode-spelling-census`) | exits `0` unconditionally; asserts nothing |
+These were open questions in Pass 81's first draft. Each is now resolved into a
+**documented reason**, and `gap-register-verify.py` asserts the reason rather than the
+count.
 
-**Coverage of the specification itself is complete:** `1,051` documented sections, and **every
+### 5.1 Five P2P opcodes with no composer session
+
+| Opcode | Why it has no `possible_ctor_or_dtor_0` | Verified by |
+| :--- | :--- | :--- |
+| `6616` | **zero literal occurrences** in the listing; reachable only by arithmetic/vtable | `\b6616\b` count `== 0` |
+| `6707` | built by `sub_C6E600(6707, …)`, a different send helper | the call is present |
+| `20006` | built by `sub_C6F480(a3, 20006)`, not the session pair | the call is present |
+| `1200` | the number is an **object offset** (`this + 1200`), not an opcode literal | offset form present |
+| `6706` | the number is a **byte-field offset** (`*(_BYTE*)x + 6706`) | offset form present |
+
+None is a failure. Each is a number that means something else, or a message built by a
+path outside the composer-session family.
+
+### 5.2 The two gated opcodes whose RX is not cross-checked
+
+`1027` and `1031` — both have **two TX builders of different length** (`15`/`19` and
+`17`/`21`), so a single RX figure cannot be paired against them. These are the same two
+opcodes as defect 16 and §44. `p2p-tx-rx-crosscheck.py` now prints them under an explicit
+`EXCLUDED` heading; before Pass 81 the exclusion was a bare `continue` and therefore
+invisible — the same "computed then discarded" shape as the unprinted `impls disagree` list.
+
+### 5.3 Tools that were outside mutation testing
+
+All four are now covered; the suite is **`21/21`, all caught**:
+
+| Tool | Mutation that proves the check is live |
+| :--- | :--- |
+| `pe-gate-bytecode-verify` | force slot 95's final store `1 → 0` |
+| `pe-gate-compare-forms` | turn one gate compare immediate `$0x0 → $0x1` |
+| `pe-call-sequence` | widen a writer in **both** gated `1001` builders |
+| `opcode-spelling-census` | truncate the source to a stub |
+
+`opcode-spelling-census` **was** the "asserts nothing" case: it ended with an
+unconditional `return 0`. It now asserts that the spelling buckets sum to the opcode
+count and that the non-literal residual stays small. That is defect 19.
+
+### 5.4 Specification coverage
+
+`1,051` section headings (`1,050` distinct — `S2C 6030` is documented twice), and **every
 one cites at least one code address**. There are no purely-prose opcode sections.
-
----
 
 ## 6. What this register does *not* claim
 
@@ -124,4 +157,4 @@ means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the 
 cannot move without new input, and §5's untested tools are the only items that could still
 produce a surprise from existing inputs.
 
-**Tally: `14` fixed defects · `0` open defects · `1` live doubt · `17` mutation cases, all caught.**
+**Tally: `15` fixed defects · `0` open defects · `1` live doubt · `21` mutation cases, all caught.**

@@ -130,9 +130,15 @@ def main():
     for f in sorted(glob.glob(os.path.join(HERE,'..','0*.md'))):
         docs+=open(f,encoding='utf-8').read()
 
-    pairs=[]; no_rx=[]; rx_spread=[]
+    pairs=[]; no_rx=[]; rx_spread=[]; multi_tx=[]
     for op in sorted(tx):
-        if len(tx[op])!=1: continue
+        # An opcode with two TX builders of DIFFERENT length cannot be paired against
+        # a single RX figure. This was a bare `continue` until Pass 81, which made the
+        # 30-of-32 coverage gap invisible in the output - the same "computed and then
+        # discarded" shape as the unprinted impls-disagree list.
+        if len(tx[op])!=1:
+            multi_tx.append((op, sorted(tx[op])))
+            continue
         tv=next(iter(tx[op]))
         # unbounded, heading-terminated section (see docstring pitfall)
         m=re.search(r'###\s+P2P\s+`'+str(op)+r'`(?:(?!\n###)[\s\S])*',docs)
@@ -170,6 +176,9 @@ def main():
         print('opcodes whose decomposers disagree with each other:')
         for op,vals in rx_spread: print('   op %-6s %s' % (op,vals))
     for p in bad[:20]: print('  MISMATCH op %-6s tx %-4s rx %-4s %s' % p)
+    if multi_tx:
+        print('opcodes EXCLUDED (two TX builders of different length):')
+        for op,vals in multi_tx: print('   op %-6s tx lengths %s' % (op,vals))
     if no_rx: print('  no decomposer found for:',no_rx)
 
     if not pairs:

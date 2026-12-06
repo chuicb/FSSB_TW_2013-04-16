@@ -30,7 +30,7 @@ Usage:  mutation-test.py            # run everything
         mutation-test.py --list     # show the cases
 Exit 0 only if every mutation was caught and the repo was left byte-identical.
 """
-import subprocess, sys, os, shutil, hashlib
+import subprocess, sys, os, shutil, hashlib, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -192,6 +192,32 @@ def _pld(r):
         t = open(f, encoding='utf-8').read()
         open(f, 'w', encoding='utf-8').write(t.replace('Active TW Payload Length', 'Len'))
 
+def _gate_slot95(r):
+    # slot 95 (m_Udpsizepacking) is stored twice; the highest address wins (=1).
+    # Force that final store to 0 so the machine code disagrees with the table.
+    patch(r, 0xAE9961, b'\x00', b'\x01')
+
+def _gate_form(r):
+    # pe-gate-compare-forms checks that every gate compare uses `cmpl $0x0` + je.
+    # Turn one gate compare immediate into 1 so the form census must object.
+    patch(r, 0x991052, b'\x01', b'\x00')
+
+def _callseq(r):
+    # Opcode 1000 is NOT gated, and pe-call-sequence analyses only the 32 GATED
+    # builders. Mutating 1000 could never move it - the same "input you did not
+    # reach" trap. Use 1001, which has two gated builders (gate=696C, if=9 else=15),
+    # and widen the first 1-byte write in each so both report a wrong `if` arm.
+    patch(r, 0x991027, b'\xe8\x54\xe8\x2d\x00', b'\xe8\x54\xe6\x2d\x00')
+    patch(r, 0xA1B241, b'\xe8\x3a\x46\x25\x00', b'\xe8\x3a\x44\x25\x00')
+
+def _spell(r):
+    # The tool builds its hex/decimal sets from the C SOURCE, not from the volumes:
+    # mutating the docs changed nothing (that was the first version of this case).
+    # Replace the source with a tiny stub so almost every opcode lands in "neither
+    # spelling" and the new >10 guard must fire. Before Pass 81 this tool had no
+    # guard at all and would have exited 0 on exactly this corruption.
+    edit(r, 'FreeStyleU_DEVM.exe.c', 'int main(void){return 0;}\n')
+
 LUA = 'work_dreamAI/Script/system_const.lua'
 VOL2 = 'docs/protocol/02-anticheat-options-and-core-structs.md'
 
@@ -226,6 +252,10 @@ CASES = [
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('plane-coverage: strip P2P builder mentions', 'plane-coverage.py', _plane_p2p),
     ('payload-length-derive: corpus / derived-opcode census', 'payload-length-derive.py', _pld),
+    ('pe-gate-bytecode-verify: slot 95 final store 1->0', 'pe-gate-bytecode-verify.py', _gate_slot95),
+    ('pe-gate-compare-forms: gate compare $0x0 -> $0x1', 'pe-gate-compare-forms.py', _gate_form),
+    ('pe-call-sequence: builder 1000 writer width changed', 'pe-call-sequence.py', _callseq),
+    ('opcode-spelling-census: source truncated to a stub', 'opcode-spelling-census.py', _spell),
 ]
 
 def main():

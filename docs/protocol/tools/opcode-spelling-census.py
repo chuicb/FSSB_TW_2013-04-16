@@ -30,6 +30,26 @@ def main():
     print(f'  as hex only        : {len(hexonly)}')
     print(f'  as DECIMAL ONLY    : {len(deconly)}  <-- a hex-only sweep calls these "absent"')
     print(f'  in neither spelling: {len(neither)}  <-- require arithmetic/vtable reading')
+    # ---------------------------------------------------------------- assertions
+    # Until Pass 81 this tool ended with an unconditional `return 0`: it counted
+    # everything and asserted nothing, so it could not fail and therefore could not
+    # detect a broken parse. A census still has invariants worth enforcing.
+    problems = []
+    if len(ops) != len(both) + len(hexonly) + len(deconly) + len(neither):
+        problems.append('bucket total %d != %d documented opcodes'
+                        % (len(both) + len(hexonly) + len(deconly) + len(neither), len(ops)))
+    if not ops:
+        problems.append('zero documented opcodes parsed -- the scan is broken')
+    # every opcode must appear in AT LEAST one spelling; the residual set is the
+    # known non-literal group and is expected to stay small and explicit
+    if len(neither) > 10:
+        problems.append('%d opcodes in neither spelling -- expected a handful, '
+                        'the literal scan is probably broken' % len(neither))
+    if problems:
+        print()
+        for p in problems:
+            print('*** ' + p)
+        return 1
     print()
     print('Opcodes needing a NON-LITERAL path (neither hex nor decimal):')
     for d,v,f in neither: print(f'  {d} {v:>6} (0x{v:<4X}) vol {f}')
