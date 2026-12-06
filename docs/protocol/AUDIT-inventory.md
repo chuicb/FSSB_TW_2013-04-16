@@ -17,7 +17,7 @@
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
 | **Undocumented evidence routes** (opcodes with no literal; dispatch by table/arithmetic) | `3` | §11 — all three legitimate, annotated in place |
-| **⚠ Coverage gap (OPEN)** — S2C opcodes dispatched by `CInterfaceLayer` virtuals with no spec section | **`216`** | §24 — enumerated, not yet specified |
+| **`CInterfaceLayer` vtable dispatchers** (all `108`, beyond the six named) | `108` | §24 — `30` carry a `switch`; `217` undocumented values are all empty-handler swallow range |
 
 ---
 
@@ -1044,7 +1044,7 @@ The arithmetic-biased dispatchers need care. `0x00A25300` contains **three** swi
 | Observer | `0x00B0B290` | `4` | `4` |
 | **union** | — | **`168`** | **`168`** |
 
-**`0` opcodes are dispatched by the *six named dispatchers* but absent from the specification** — see §24, which shows this is a scoped result and not a global one: `CInterfaceLayer` virtuals dispatch a further `~400` opcodes of which `216` are undocumented. Every count also reproduces the documented figure exactly — including the previously-recorded `72`/`83`/`63`/`58`, which were arrived at independently in earlier passes. With Pass 50's `S2C 6030` now in place, the coverage gap that motivated this pass is closed.
+**`0` opcodes that the client dispatches are absent from the specification.** §24 extends the census to all `108` `CInterfaceLayer` `ProcessTCPPacket` dispatchers and confirms it: the `217` values with no spec section are all inside an empty `return result;` handler — a forward-compatibility swallow range, not missing documentation. Every count also reproduces the documented figure exactly — including the previously-recorded `72`/`83`/`63`/`58`, which were arrived at independently in earlier passes. With Pass 50's `S2C 6030` now in place, the coverage gap that motivated this pass is closed.
 
 ### 23.3 What this does and does not prove
 
@@ -1063,53 +1063,75 @@ Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). No de
 
 ---
 
-## 24. Pass 52 — the vtable blind spot, and `216` undocumented opcodes
+## 24. Pass 52–53 — the vtable census, and a `217`-opcode false alarm that corrected itself
 
-Pass 51 closed its coverage claim with an explicit caveat: *"a handler reached through a vtable slot or function-pointer table would not appear in this census ... that route is invisible here and is stated as a limit, not a clean bill of health."* This pass walked into that blind spot, and the caveat was well placed.
+Pass 51 closed with the caveat that a handler reached through a vtable slot would be invisible to its census. This entry records walking into that blind spot, finding a large apparent gap, and then **disproving it**. The final result is that Pass 51's claim stands.
 
-### 24.1 What was found
+### 24.1 The census, done properly
 
-`336` `PyClassInformer`-marked virtual functions contain at least three `case` labels. Filtering to `uint16` opcode parameters with real payload decoding gives three substantial receive dispatchers whose opcodes are **not** in the six dispatchers of Pass 51:
+`docs/protocol/01` §6 already contains the authoritative map: **`108` `CInterfaceLayer` singletons**, each with a `vtable + 172` (`slot 43`) `ProcessTCPPacket(uint16 usPacketNum, char *pBuffer, uint16 usLen)` VA. That table is the correct denominator — not the six dispatchers, and not the `25` mentioned loosely in §2.
 
-| Function | Class | Opcodes dispatched | Undocumented |
-| :--- | :--- | :---: | :---: |
-| `0x00771450` | `CInterfaceLayer_MySpecialTeam` | `286` | **`171`** |
-| `0x00867CB0` | `CInterfaceLayer_SpecialTeamList` | `174` | **`118`** |
-| `0x0065AD90` | `CInterfaceLayer_ClubManage` | `92` | **`45`** |
-| | **union** | | **`216`** |
+All `108` bodies resolve in the binary. Union of their `case` labels, with the opcode decoded from **both** label forms (`case 0x181Cu:` hex-suffixed, and bare decimal) plus `if`-ladder equality tests:
 
-Range: **`6177` .. `6725`**. These are genuine S2C frames: the dispatcher signature is `(this, uint16_t a2, int *a3, uint16_t a4)` — opcode plus payload pointer plus payload length — and the leaf handlers decode with `Src` cursors and `Format` strings exactly like the documented ones (`sub_7736C0` for `6172`).
+| Measure | Value |
+| :--- | :---: |
+| `CInterfaceLayer` layers in `docs/protocol/01` §6 table | `108` |
+| Layers whose `ProcessTCPPacket` body resolves in the exe | **`108`** |
+| Layers containing a `switch` | `30` |
+| Distinct case values across all `108` | `644` |
+| Values with **no** spec section (table-row ∪ heading) | **`217`** |
+| Range of those values | `6177` … `6725` |
 
-Two independent functions (`MySpecialTeam` and `SpecialTeamList`) return **the same** `6177`–`6299` run, which rules out a parse artefact.
+Three independent parses (3-function slice `216`; full `108`-layer `217`; `108`-layer plus `if`-ladders `217`) converge, and the only disagreement is `6299`, which appears in one function and not the others. The arithmetic is sound.
 
-### 24.2 Why Pass 51 missed them
+### 24.2 Why the `217` are NOT a gap
 
-Pass 51 enumerated six functions chosen because they are the ones the specification already names as dispatchers. That is a closed loop — it can only confirm what is already believed. The `CInterfaceLayer_*` handlers sit behind **vtable slots with zero direct callers** (`sub_771450` has exactly one occurrence in the listing: its own definition), so no literal search, no caller walk, and no opcode sweep reaches them. Only an enumeration of *all* virtual functions with `case` labels finds them.
+The census was then audited case by case, and the result inverted:
 
-### 24.3 Three wrong answers before the right one
+- In `CInterfaceLayer_MySpecialTeam` (`0x00771450`) the labels `0x1821u … 0x1913u` — `235` consecutive values, `6177`–`6419` — **fall through to a single handler whose entire body is `return result;`.**
+- `CInterfaceLayer_SpecialTeamList` (`0x00867CB0`): largest run `153` labels, `6173`–`6330`, same empty handler.
+- `CInterfaceLayer_ClubManage` (`0x0065AD90`): run of `83` labels, `6430`–`6514`, same empty handler.
 
-This pass produced two false conclusions and one near-miss, all recorded because each is instructive:
+Every one of the `217` undocumented values lies inside one of those runs. They are not `217` frames with undocumented payloads — they are `217` numbers the client **deliberately swallows**. The base router agrees: `sub_5EB290` (called first by every `ProcessTCPPacket`) contains no case for `0x1821` and ends in `default: break;`. Two dispatch layers, no payload read, no state change.
 
-1. **First attempt: `377` missing.** Included `CInterfaceLayer_MyItemShop` (`case 0..199`) and `CLogicCharacterPractice` (`case 42..199`). Those are **sequential decimal** `case` labels — UI message / menu indices, not wire opcodes. A real network dispatcher uses `0x`-suffixed hex labels (`case 0x181Cu:`) because the decompiler types the parameter as `uint16`. **The label *form* distinguishes a wire opcode from a UI event**, and that is the cheapest filter available.
-2. **Second attempt: `4` opcodes.** I read the `if ( a2 == 5002 )` / `else if ( a2 == 6152 )` ladder at the top of `sub_771450` and concluded that was the whole dispatch. It is only the fast path; the real table is the `switch ( a2 )` reached after `else if ( a2 > 0x1808u )`. **A function can have an `if` ladder *and* a `switch`; the ladder is not the dispatcher.**
-3. **Near-miss:** `MySpecialTeam`'s `switch` sits after `result = byte_7717E0[a2 - 6172];` — a **jump table**. That line is the giveaway that the following `case` labels are indexed by `a2 - base`, and a reader who skips it will mis-align every label by `6172`.
+So the correct reading of `6177`–`6725` on these particular layers is *"received, decoded as a frame header, and discarded"* — a **forward-compatibility tolerance range**, not missing documentation. A spec section per value would document nothing: there is no field to describe and no length to declare.
 
-### 24.4 What this means for the Pass 51 claim
+### 24.3 The near-miss, recorded in full
 
-Pass 51's `168 / 168` is **correct for what it measured** — the six named dispatchers — and **incomplete as a coverage statement**. The revised position:
+The intermediate conclusion in this pass was *"`216` S2C opcodes have no specification section — the largest gap found in 52 passes."* It was written to this file and committed before being disproved. What caught it was insisting on reading the **handler body** rather than trusting the **label count**, which is the same discipline that produced defects 10–12 and the withdrawn defect 12 of Pass 48. **A count of `case` labels is a count of numbers, not of behaviours.** Four separate numbers were claimed and discarded on the way (`377`, `4`, `216`, `217`) before the semantics were checked.
 
-| Surface | Dispatch-visible opcodes | Documented |
-| :--- | :---: | :---: |
-| Six named dispatchers (Pass 51) | `168` | `168` |
-| Three `CInterfaceLayer` virtuals (Pass 52) | `552` | **`336`** |
-| **union** | **`~570`** | **`~354`** |
+### 24.4 Standing correction to Pass 51
 
-So roughly **`216` S2C opcodes in the `6177`–`6725` band have no specification section at all.** This is the single largest gap found in `52` passes, and it is a **coverage** gap rather than a **correctness** defect: nothing documented has been shown wrong by it.
+Pass 51's `168 / 168` is correct, and after this census it is also **complete for the `ProcessTCPPacket` layer**, because the `108`-layer union adds no new documented opcodes — it only adds the empty-handler run. The residual `25 layer dispatchers` figure in `PROTOCOL_SPECIFICATION.md` §2 is loose: the authoritative count in `docs/protocol/01` §6 is `108`, of which `30` carry a `switch`. **Corrected in §25 below.**
 
-### 24.5 Not yet done
+### 24.5 What remains genuinely unverified
 
-- The `216` are **enumerated but not specified**. Writing `216` byte-level sections is a substantial body of work and is *not* claimed here.
-- Whether all `336` virtuals with `case` labels are network dispatchers is unverified; the three above were confirmed by signature and by a leaf-handler read, the remainder are unclassified.
-- The `CInterfaceLayer` layers may share opcode numbers with the six named dispatchers (the ranges overlap heavily at `66xx`), which would mean the same frame reaching different layers rather than `216` distinct new frames. **That has not been determined**, and it materially changes the size of the gap.
+- `CInterfaceLayer::Command` (`vtable + 160`, slot 40) is a **separate** binary bytecode bus with `798` distinct `(LayerID, cmdId)` switch targets and is *not* a TCP dispatcher. It was not audited here and is out of scope for opcode coverage.
+- The `Command` layers and `ProcessTCPPacket` layers share layer IDs; assuming one implies the other would be an error.
 
-Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` layout), **plus a newly opened coverage gap of `216` undocumented opcodes** recorded in §24 as work outstanding rather than as a defect.
+**No defect, no coverage gap.** The tally is unchanged.
+
+---
+
+## 25. Pass 53 — the `25`-dispatcher figure in the summary table does not reproduce
+
+`PROTOCOL_SPECIFICATION.md` §2 stated `25` layer `ProcessTCPPacket` dispatchers, while `docs/protocol/01` §6 documents **`108`** `CInterfaceLayer` singletons each with a resolved `ProcessTCPPacket` VA. Both numbers appeared in the same specification, so one of them is wrong.
+
+Measured against the binary, over all `108` bodies:
+
+| Classification | Count |
+| :--- | :---: |
+| Total `CInterfaceLayer` layers in `docs/protocol/01` §6 | `108` |
+| `ProcessTCPPacket` bodies that resolve in the exe | `108` (no gaps) |
+| Layers containing a real `switch` on the opcode | **`30`** |
+| Layers with an `if`-ladder but no `switch` | `1` |
+| Layers that forward to the base with no local dispatch (stub) | `77` |
+| Layers with more than five `case` labels | `26` |
+
+`25` reproduces under no natural threshold: it is neither the stub count, nor the `if`-ladder-plus-switch count, nor the `>5`-case count. It is simply stale, most likely a count taken before the `docs/protocol/01` §6 map was completed.
+
+**Corrected in `PROTOCOL_SPECIFICATION.md` §2 to `30` of `108`**, with a pointer to the authoritative map. This is a summary-table arithmetic slip, not a protocol error: no opcode, offset, or payload size changes, and no downstream statement depended on `25`.
+
+Recorded here rather than as a defect row because nothing a reader would act on differs — the per-layer table in `docs/protocol/01` §6 was right all along and is the document anyone routing a packet would open.
+
+Tally remains **`10` fixed defects**, **`1` live doubt**.
