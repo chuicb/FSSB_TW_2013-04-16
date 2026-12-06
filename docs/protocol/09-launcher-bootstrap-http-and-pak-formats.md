@@ -611,6 +611,11 @@ The root workspace file **`HackShield.hsb` (`11,368` bytes)** is the AhnLab **`H
 
 In addition, `FreeStyleU_DEVM.exe` statically links AhnLab's **`HSUpdate` bootstrapper (`[AHNHSUPDA]` / `[AHNHSUPDW]`, `0x00CCD018`–`0x00CCFF50`)**, which invokes `HackShield\HSUpdate.exe` (or `env\HSUpdate.env`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`) with an event synchronization handle prior to `_AhnHS_InitializeA` (`0x005A4F80`; note `0x005A4BE0` is unreferenced dead code).
 
+> **Note on how these strings exist (verified Pass 57).** `[AHNHSUPDA]`, `[AHNHSUPDW]`, `HSUpdate.exe`, `Software\AhnLab\Autoup\TemporarySettings`, `AlwaysShowRebootMsg` and the AhnLab diagnostic formats are **not present as contiguous bytes anywhere in the file**. They are assembled at run time by consecutive `movb $imm8,disp(%ebp)` instructions — one byte per instruction, into adjacent stack slots — then passed to a formatter. Thirteen such literals live in `sub_CCD686` alone.
+>
+> This has a practical consequence for anyone auditing this binary: **`grep`bing the executable, or scanning any section, will report these strings as absent even though they are compiled in.** Only an instruction-level search for immediate-byte runs finds them. Strings that *are* stored normally — the `24`-char license key at file offset `13123928`, `203.73.22.88` at `13123956`, `A187FC0631150D53` at `13140524` — are found by a plain byte scan, so a failed byte scan is not evidence of absence. See `AUDIT-inventory.md` §3.2.
+
+
 ### 10.2 `HackShield/HSUpdate.env` (`348` B) — **Fully Decrypted** AhnLab Update Journal
 
 `HackShield/HSUpdate.env` (shadow copy probed as `\hshield\hsupdate.env`) is **not** an INI/XML file despite the extension, and — contrary to every earlier pass in this document — it is **not** opaque. Its container is `10` B header + `[u32 len][len payload]` records + a `[tag][records]` trailer, and both the cipher and its inverse are now fully recovered from the reader's own code. The decrypted contents are ordinary `cp949`/ASCII configuration text.
@@ -737,7 +742,7 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 >
 > Two corrections to this notice, both verified by exhaustive scan:
 >
-> - **`"/ASRY"` is NOT present as `.rdata` bytes, yet it IS compiled.** A byte scan over every section of `FreeStyleU_DEVM.exe` returns `-1` for `ASRY`, `/ASR` and `YRSA`, and over all `848` files in the tree likewise nothing — while the decompiled listing shows `strcpy(v33, "/ASRY");` at `0x00CCD686`. The construction method was not resolved here (no contiguous `movb` byte-sequence and no dword immediate could be located); the *fact* of compilation is established by the listing, the *encoding* is not. See `AUDIT-inventory.md` §3.2.
+> - **`"/ASRY"` has no `.rdata` footprint at all, yet it IS compiled** — it is assembled on the stack one byte per instruction: at `0x00CCEF45` through `0x00CCEF68`, six consecutive `movb $imm8,-0x534..-0x52f(%ebp)` spell `/ASRY\0`, then `lea`/`push $0x104` hands it to the formatter. No byte scan of any section, and no scan of the raw file, can find it. **Thirteen string literals in that function are built the same way** — `[AHNHSUPDA]`, `Software\AhnLab\Autoup\TemporarySettings`, `AlwaysShowRebootMsg`, `HSUpdate.exe`, and the AhnLab diagnostic formats. See `AUDIT-inventory.md` §3.2.
 > - **The `wasabii.com.tw` URLs ARE shipped** — not in the executable, but as `text_data.pak` string resources (`4` occurrences): `T_URL_VSLOBBY_NOTICE1/2/3` = `http://fs.wasabii.com.tw/01_Notice/inGame/list.aspx`, and `T_URL_CLUB_002` = `http://www.wasabii.com.tw/freestyle/go.aspx?to=clubhome&clubid=%d`. They are data-plane configuration, so "not compiled" was true of the `.exe` and false of the corpus.
 >
 > In particular **`203.73.22.71:10001` ships in `Option.ini`, not in the executable** (`0` occurrences in `FreeStyleU_DEVM.exe` *and* `FSLauncher.exe`; the launcher references `Option.ini` `15` times). A re-implementation that hardcodes it works against this build only. Full provenance table: [`AUDIT-inventory.md`](AUDIT-inventory.md) §6.
