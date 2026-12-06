@@ -1707,3 +1707,95 @@ The guard: **if the tool compares zero pairs it returns `1`.** A zero from a swe
 The RX path is independent of the TX path, but both were read by the same parser, in the same session, using the same gate rule. A misread of the gate *rule* would corrupt both sides equally, and this cross-check would not see it. The gate rule itself rests on the Pass-42 constructor constants (`11B696C = 1`, `11B6A68 = 0`), which were established from `CClientOption`'s constructor — a genuinely separate piece of evidence, which is why the chain is worth stating as three links rather than two.
 
 Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 35. Pass 65 — the gate premise, re-verified by singleton identity rather than slot arithmetic
+
+§34.4 named the one remaining weak link honestly: the TX path, the RX path and the volumes could all be wrong together, because all three interpret the same gate rule. This pass attacks that premise directly.
+
+### 35.1 The naive re-audit "refutes" Pass 42, and the refutation is wrong
+
+Searching for writes to `this + 158` returns **eleven** sites outside the constructor, which reads like a flat contradiction of "no later write":
+
+| Function | Write | What it actually is |
+| :--- | :--- | :--- |
+| `sub_B5B2F0` | `*(this + 158) = nullptr` | teardown, deleting a **pointer** member |
+| `sub_B5B400` | `*(this + 158) = nullptr` | same |
+| `sub_E5BCE0` | `*(this + 158) = 79` | **a different class**, table-driven init |
+| `sub_DD6BF0` | `*(this + 158) = 0.0` | **a `float`** field |
+| `sub_E04A20` | `*(this + 158) = *(float *)(a2 + 632)` | a `float`, copied |
+
+`int *this` indexing means slot `158` is byte `+632` on *whatever object the function owns*. **The slot number is not an identity** — the standing rule from Pass 46, earning its keep again.
+
+### 35.2 Two heuristics that both failed
+
+I tried to decide class identity mechanically, twice, and both attempts were wrong in an instructive way.
+
+**Slot-overlap ratio.** Flag `sub_E5BCE0` if it writes most of the same slots. It overlaps the constructor on **`190/198`** slots — and it is a completely different class: it installs vtable `off_10D4D78`, then runs a lookup-table init whose values are small integers and strings:
+
+```c
+sub_E5BCE0(_DWORD *this, _DWORD *a2) {
+  sub_F53880(this, a2);
+  *this = &off_10D4D78;          /* its own vtable */
+  *(this + 10) = 65;  *(this + 11) = 18;  *(this + 12) = 66;  ...
+  *(this + 53) = "Begin";
+  *(this + 95)  = "F7";          /* a STRING, not an integer gate */
+  *(this + 158) = 79;            /* a constant from its table */
+}
+```
+
+Overlap measures class **size**, not identity. Two large classes collide in slot count while meaning different things.
+
+**Vtable equality.** Compare the vtable each function installs. `CClientOption` installs **none** — it is a plain data object — so there is nothing to compare. A first version matched `*this = 0` and cheerfully reported "vtable `0`", which is a field store, not a vtable install.
+
+### 35.3 What actually settles it: the singleton
+
+`CClientOption` is a **singleton**, and the constructor has exactly **one** call site:
+
+```c
+_DWORD *sub_105CE60() { return sub_AE8E10(&dword_11B67F0); }
+```
+
+So the object's identity is the storage at `dword_11B67F0`. To change a gate, something must write a slot **through that address**. It cannot. All **`75`** references to `dword_11B67F0` are reads or address-ofs — `&dword_11B67F0`, `dword_11B67F0 == 1`, `dword_11B67F0 != 0` — and there are **zero** writes through it.
+
+That is a fact about the program, not about slot numbering, which is exactly what the two failed heuristics lacked.
+
+### 35.4 The tool
+
+`docs/protocol/tools/p2p-gate-verify.py`, exit `0`:
+
+```
+constructor 00AE8E10
+  occurrences of the symbol: 2 (1 definition + 1 call site(s))
+  call sites passing the singleton address: 1
+  references to dword_11B67F0: 75
+  writes through the singleton storage: 0
+
+opt_idx_158  (slot 158)
+  constructor assignment(s): ['0'] -> integer(s) [0]
+  final value: 0   expected: 0   OK
+
+m_Udpsizepacking  (slot 95)
+  constructor assignment(s): ['0', '1'] -> integer(s) [0, 1]
+  final value: 1   expected: 1   OK
+```
+
+The `slot 95` line shows why **last-write-wins** matters and is worth asserting: the constructor writes `0` and then `1`. Reading the *first* assignment would give the wrong gate value and silently invert every `m_Udpsizepacking` length.
+
+It also refuses to guess: the tool returns `1` if the singleton premise fails (`!= 1` address-passing call site), rather than reporting success from an unproven identity.
+
+### 35.5 The chain, restated with its weakest link named
+
+| Link | Evidence | Independent of |
+| :--- | :--- | :--- |
+| Gate values `11B696C=1`, `11B6A68=0` | constructor `0x00AE8E10`, singleton, `0` writes through it | the length tool, the volumes |
+| TX lengths | composer write widths, cursor `+16388` | the documents |
+| RX lengths | reader increments, cursor `+4097` | the TX table |
+| Documented lengths | Volume 08 | both code paths |
+
+Three of the four links are now measured from code that shares nothing with the others. **The remaining shared assumption is my parser**: all three extractions come from the same decompiler listing, read by the same regexes in the same session. A listing-level misread would still propagate. That is stated rather than papered over.
+
+Tool-defect note: this pass produced three broken versions of its own tool before a correct one — a slot-overlap false positive, a vtable match on `*this = 0`, and `sub_00AE8E10` (the symbol is `sub_AE8E10`, using the low six hex digits). Each printed a confident answer; only the last is right.
+
+Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
