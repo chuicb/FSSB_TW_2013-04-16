@@ -1799,3 +1799,65 @@ Three of the four links are now measured from code that shares nothing with the 
 Tool-defect note: this pass produced three broken versions of its own tool before a correct one — a slot-overlap false positive, a vtable match on `*this = 0`, and `sub_00AE8E10` (the symbol is `sub_AE8E10`, using the low six hex digits). Each printed a confident answer; only the last is right.
 
 Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 36. Pass 66 — the gate constants read out of machine code, with the decompiler out of the loop
+
+§35.5 named the one assumption still shared by every length claim: the TX path, the RX path and the volumes all come from the **same IDA listing**, read by my own regexes. §35 verified the gates *within* that listing. This pass leaves the listing entirely and reads the gate stores from the bytes of `FreeStyleU_DEVM.exe`.
+
+### 36.1 What the machine code says
+
+`docs/protocol/tools/pe-gate-bytecode-verify.py` parses the PE headers, maps the constructor's VA to a file offset, and disassembles the region:
+
+```
+constructor 0x00AE8E10 -> file offset 0x006E8E10
+  first bytes at that file offset: 558bec  push ebp; mov ebp,esp -- function prologue
+
+opt_idx_158  (slot 158, displacement 0x278, expected 0)
+  0x00AE9567  = 0    c7 81 78 02 00 00 00   movl $0x0,0x278(%ecx)
+  final store (highest address): 0        OK
+
+m_Udpsizepacking  (slot 95, displacement 0x17c, expected 1)
+  0x00AE9282  = 0    c7 81 7c 01 00 00 00   movl $0x0,0x17c(%ecx)
+  0x00AE995B  = 1    c7 82 7c 01 00 00 01   movl $0x1,0x17c(%edx)
+  NOTE: 2 stores -- last-write-wins decides the value
+  final store (highest address): 1        OK
+```
+
+`0x278 = 632 = 158 × 4` and `0x17c = 380 = 95 × 4`. Both values match the Pass-42 constants, now from the binary rather than from the decompiler's rendering of it.
+
+### 36.2 Two things machine code showed that the listing did not
+
+**The second store uses a different base register.** The listing shows two assignments to slot 95 and nothing else; the machine code shows why a naive scan misses one: the first is `0x17c(%ecx)`, the second `0x17c(%edx)`. A regex pinned to `(%ecx)` finds one store and silently misses the one that decides the value — and the value it would then report, `0`, is the *wrong* gate state. Keying on the displacement and ignoring the base register is the fix.
+
+**Order is real, not editorial.** `0x00AE995B` is a higher address than `0x00AE9282`, so the `1` is the final state. This is now confirmed at the instruction level rather than inferred from line order in the listing.
+
+### 36.3 A PE trap that cost this pass an hour
+
+`objdump -h` prints **VirtualSize** in its `Size` column, and for `.data` that is misleading:
+
+| `.data` | Value |
+| :--- | :--- |
+| VirtualSize | `0x88000` |
+| SizeOfRawData | `0x28000` |
+
+Reading `0x28000` as the raw size makes `.data` appear to end at `0x011A9000`, which puts the `CClientOption` singleton storage `0x011B67F0` **outside every section** — it printed `NO SECTION CONTAINS 0x011B67F0`, which reads like the singleton does not exist and would overturn §35. It does not: the section simply has a `0x60000` **BSS tail**, present in VirtualSize and absent from the file, which is exactly the `vsize > rsize ⇒ BSS` case recorded in Pass 54. Use `SizeOfRawData` for file mapping, `VirtualSize` for address containment.
+
+The same pass also nearly recorded a wrong result from the mirror-image mistake: mapping the absolute VA `0x00AE8E10` as if it were an RVA lands `0x400000` bytes too far along and yields `4d fc 33` where the real prologue `55 8b ec` lives at `0x006E8E10`. **Section headers store RVAs.** The tool now verifies the `55 8b ec` prologue at the computed offset and **refuses to proceed** if it is absent — a mapping bug can no longer pass silently as a data result.
+
+### 36.4 Where the chain now stands
+
+| Link | Source | Independent of |
+| :--- | :--- | :--- |
+| Gate values | **machine code** (`movl` immediates to `0x278`/`0x17c`) | the listing, the volumes |
+| TX lengths | composer write widths, cursor `+16388` | the documents |
+| RX lengths | reader increments, cursor `+4097` | the TX table |
+| Documented lengths | Volume 08 | both code paths |
+
+The gate premise is no longer shared with the length extraction. Two residual caveats, stated rather than buried:
+
+- The **values** are now independent, but the **arm mapping** still assumes `!= 0` is the only comparison form. That was checked against the listing (`121` + `13` sites, all `!= 0`) and is not verified in machine code.
+- The TX and RX figures still come from my parser on one listing. A listing-level misread would move both.
+
+Tally: **`12` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
