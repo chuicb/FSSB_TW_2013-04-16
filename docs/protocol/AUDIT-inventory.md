@@ -886,3 +886,57 @@ Defect 12 is struck from §2 and the Vol `08` §1 text is rewritten with a block
 Four of the eight most recent tooling errors — the `+632` unit bug, the `*(? + 67)` sweep, the `+536` object scoping, and now the consumer/setter split — are all instances of one root cause: **assuming where a value must be written instead of enumerating the writes.** Each was found only by searching the writer side. This is now stated as the operational rule for the remaining work: *to verify a field, find its writers; to verify a value, find the function that sets it; never infer absence from a failed search of the readers.*
 
 Tally: **`10` confirmed fixed defects**, **`1` live doubt** (`.rep` on-disk layout only).
+
+---
+
+## 21. Pass 49 — the `SKILL_*` block is a four-channel bitmask, not a list
+
+The `196` undocumented constants found in Pass 47 include `22` `SKILL_*` names. Pass 47 noted that Volume 02 records them; this pass established what they *are*, which changes how a re-implementation must treat them.
+
+### 21.1 They are powers of two — a bitmask, not an enumeration
+
+All `22` values are exact powers of two (`1, 2, 4, … 134217728 = 2^27`), verified mechanically. The client tests them with bitwise AND, not equality:
+
+```c
+if ( (a2 & 0x8000000) != 0 )    /* SKILL_HOOKUP, 2^27 */
+```
+
+`0x8000000` appears in **`25`** places in the listing, `0x4000000` in **`23`**, `0x2000000` in **`26`**. Volume 02 had listed the values without stating that they are mask bits, so a reader could reasonably validate a field against the `22` values as if it were an enum. It is not: **any combination of bits is legal.**
+
+This is in direct contrast to `BALLSTATE_*` (`0`–`4`, mutually exclusive), which really is an enumeration — both blocks sit in the same section, which is exactly where the confusion would arise.
+
+### 21.2 The decoder is four channels wide, and the widths differ
+
+`sub_5B9560` (`0x005B9560`, `258` lines) takes `(out, mask, channel)` and does a straight `bit i -> out[i] = 1` expansion. The `channel` argument selects a **different bit width**:
+
+| Channel | Bits decoded | Width |
+| :---: | :--- | :---: |
+| `0` | `0` – `31` (bit 31 via `if ( a2 < 0 )`) | `32` |
+| `1` | `0` – `30` + sign test | `31`+ |
+| `2` | `0` – `19` | **`20`** |
+| `3` | `0` – `31` + sign test | `32` |
+| `4` | `0` – `30` + sign test | `31`+ |
+
+Two consequences a naive reader would miss:
+
+1. **Channel 2 is 20 bits.** Bits `20`–`31` of the mask can never arrive through it. "Bit N is set" is only meaningful once the channel is known.
+2. **Bit 31 is tested as `a2 < 0`,** so a mask with bit 31 set arrives as a **negative `int32`**. Code that treats the mask as unsigned will see it as a huge positive; code that treats a `uint32` as signed will see bit-31-only as "no bits set". Either mistake silently drops the highest skill flag.
+
+### 21.3 The bits go into two 32-bit words, and the Lua names only 22 of them
+
+The destination reveals the real shape:
+
+| Channels | Destination |
+| :--- | :--- |
+| `0`, `1`, `2` | `obj + 808` |
+| `3`, `4` | `obj + 744` |
+
+So the applicant's skill set is **two 32-bit words**, `+744` and `+808`, each a mask. Callers always invoke a group together (`0x0064CA30`, `0x009515D0`, `0x009822F0`, `0x00B0D6D0`, `0x00A8BEE0`), and `0x0098C5F0` passes a literal `1` with channels `1`/`3`/`4`, confirming those paths set a single bit at a time rather than a whole mask.
+
+Critically, **the client decodes bits the Lua never names.** Bits `12`, `20`, `21`, `22`, `23`, `26` have no `SKILL_*` constant, and bits `28`, `29`, `30`, `31` appear only in the decode chain — yet all of them are live outputs. `0x4000000` (bit 26) is tested in `23` places, always adjacent to the bit-27 test. **Treat every decoded bit as a possible server-set flag**; absence from the Lua list means only that no Lua code names it.
+
+### 21.4 What this pass did not establish
+
+The semantic meaning of the unnamed bits is unknown. The Korean comments on the `22` named ones describe precise gameplay actions (shot fake, fadeaway, hook shot, tip-in, alley-oop…), but nothing in the binary or the Lua labels bits `12`, `20`–`23`, `26`, or `28`–`31`. They are documented as **live but unnamed**, which is the honest state.
+
+Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). No defect found; this pass reclassified a data table as a protocol structure and corrected the width and channel count.

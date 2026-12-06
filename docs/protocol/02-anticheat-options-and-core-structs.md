@@ -808,6 +808,64 @@ STATE_table =
 -- 070425 end
 
 -- 070620 sonam
+-- ⚠ Pass 49: SKILL_* is a BITMASK, not an enumeration. Every value is a power
+-- of two (1, 2, 4, 8, ... 134217728 = 2^27), and the client tests them as
+-- `if ( (mask & 0x8000000) != 0 )` — e.g. 0x8000000 (SKILL_HOOKUP) appears as a
+-- literal in 25 places in FreeStyleU_DEVM.exe.c, 0x4000000 in 23, 0x2000000 in 26.
+-- Consequences for an implementation:
+--   * the field is a 32-bit mask; bit 27 (2^27 = 134217728) is the highest used,
+--     so an int32 or uint32 is required and an int16/u16 will silently truncate.
+--   * a value is a SET of skills, not one skill. Do not validate it against the
+--     22 values below as if it were an enum; any combination of bits 0..27 is legal.
+--   * `SKILL_X == n` is a membership test only when the mask has exactly that bit.
+-- Contrast BALLSTATE_* above, which IS an enumeration (0..4, mutually exclusive).
+--
+-- ⚠ Pass 49, the important half: the Lua names only 22 of the bits, but the
+-- client decodes far more. `sub_5B9560` is a FOUR-CHANNEL decoder with a
+-- different bit width per channel, selected by its `a3` argument:
+--
+--     channel 0 / 3 : bits 0..31   (32-bit; the chain ends with `if ( a2 < 0 )
+--                                   out[63] = 1;` — the sign test IS bit 31)
+--     channel 1     : bits 0..30   + sign test
+--     channel 2     : bits 0..19   (20-bit mask, narrowest)
+--     channel 4     : bits 0..30   + sign test
+--
+-- Each bit sets `out[i] = 1` for its index, so the decoder is a straight
+-- bitmask -> array expansion. Sample from channel 0:
+--     if ( (mask & 0x20)      != 0 ) out[5]  = 1;
+--     if ( (mask & 0x40)      != 0 ) out[6]  = 1;
+--     ... one `if` per bit ...
+--     if ( (mask & 0x8000000) != 0 ) out[27] = 1;   /* SKILL_HOOKUP */
+--     if ( (mask & 0x10000000)!= 0 ) out[28] = 1;   /* no Lua name */
+--     if ( (mask & 0x20000000)!= 0 ) out[29] = 1;   /* no Lua name */
+--     if ( (mask & 0x40000000)!= 0 ) out[30] = 1;   /* no Lua name */
+--     if ( a2 < 0 )                  out[63] = 1;   /* bit 31, sign test */
+--
+-- Consequences:
+--   * The gaps in the list below (bit 12, 20, 21, 22, 23, 26) are NOT reserved.
+--     They are decoded by the client and merely have no Lua-side constant.
+--     bit 26 (0x4000000) appears in 23 places in the exe, always adjacent to the
+--     bit-27 test. Treat every decoded bit as a possible server-set flag.
+--   * The channel matters: a 20-bit channel-2 mask cannot carry bit 23 at all,
+--     so "bit N is set" is only meaningful once you know which channel fed it.
+--   * Channel 0/3 uses the negative-value test for bit 31, so a mask with bit 31
+--     set arrives as a negative `int32`. Use signed comparison or uint32 casts
+--     consistently — mixing them turns bit 31 into a "no bits set" result.
+--
+-- WHERE THE DECODED BITS LAND (Pass 49). The destination is a pair of 32-bit
+-- arrays on the character object, and the channel picks which:
+--     channel 0 -> obj + 808     channel 3 -> obj + 744
+--     channel 1 -> obj + 808     channel 4 -> obj + 744
+--     channel 2 -> obj + 808
+-- So +808 holds the union of channels 0,1,2 and +744 holds channels 3,4. Callers
+-- always invoke the group together (see 0x0064CA30, 0x009515D0, 0x009822F0,
+-- 0x00B0D6D0). 0x0098C5F0 passes a literal 1 for the mask with channels 1/3/4,
+-- which confirms each call sets ONE bit, not a full mask, in that path.
+--
+-- Practical rule for a server or emulator: model the applicant's skill set as
+-- TWO 32-bit words (+744 and +808), each a bitmask over the indices above, and
+-- recall that channel 2 is only 20 bits wide, so bits 20..31 of the +808 word
+-- can never arrive through channel 2.
 SKILL_SHOOTFAKE		=	1	-- 공을가진 직접공격수가 D버튼을 살짝 누름(슛페이크)
 SKILL_FADEAWAY2     =   2	--공을가진 직접공격수가 미들슛 지역에서 골대 반대방향으로 키를 누르고 D를 누름
 SKILL_FADEAWAY3     =   4	--공을가진 직접공격수가 3점슛 지역에서 골대 반대방향으로 키를 누르고 D를 누름
