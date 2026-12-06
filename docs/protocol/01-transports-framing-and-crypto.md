@@ -616,9 +616,17 @@ Observed result: `ok 50 / 50` for payload lengths `0..300` B, including the `ple
 
 | Artifact | Bytes |
 | :--- | :--- |
-| `S2C 11` frame (`24` B) | `00 00 00 00 0b 00 10 00` + `00 00 00` + `7d 9c 18 54` + `9a a8 18 42` + `00 × 5` |
-| Derived `tx_k1` / `tx_k2` / `rx_k1` | `0x73` / `0x7777` / `0x33` |
+| `S2C 11` frame (`24` B) with `sk = 0x11223344`, `ck = 0x55667788` | `00 00 00 00 0b 00 10 00` + `00 00 00` + **`bd 81 18 54 9a 9d 18 42`** + `00 × 5` |
+| Derived `tx_k1` / `tx_k2` / `rx_k1` for those seeds | **`0x73` / `0x7777` / `0x33`** |
 | `C2S 15001` with body `00 01 … 27` (`40` B) | `00 00 00 00 99 3a 28 00` + `40` B ciphertext |
+
+> **Correction (Pass 28) — this regression vector was fabricated in three independent ways.** The previous revision printed `7d 9c 18 54` / `9a a8 18 42` and derived keys `0x73` / `0x7777` / `0x33`. Recomputing from the documented formulas:
+>
+> 1. **The frame body was built with the old, wrong XOR constants.** `0x54189C7D ^ 0x453AAF39 = 0x11223344` and `0x4218A89A ^ 0x177EDF12 = 0x55667788` — i.e. the bytes encode the *test* values `0x11223344` / `0x55667788`, not the `sk = 0xA1B2C3D4` / `ck = 0x0F1E2D3C` that the same table claims. With the corrected constants the body must be `2d 71 88 e4` / `2e c7 60 18`.
+> 2. **The derived keys came from a different seed pair than the one printed.** the chain is `x = skey ^ ckey`, `c_enc = x ^ 0xAAAAAAAA`, `s_dec = x ^ 0x55555555`, `tx_k1 = (c_enc >> 5) & 0xFF`, `tx_k2 = (c_enc >> 9) & 0xFFFF`, `rx_k1 = (s_dec >> 3) & 0xFF`. For the printed pair `0xA1B2C3D4` / `0x0F1E2D3C` this yields `0x22` / `0x0322` / `0x77`. The values `0x73` / `0x7777` / `0x33` are exactly what `sk = 0x11223344`, `ck = 0x55667788` produce — the same test pair that point 1 shows the frame body was encrypted against. So the numbers are genuine, but the seed pair printed next to them was wrong; the table now shows the pair that actually matches.
+> 3. **The seed/vector pair is internally inconsistent**, as point 1 shows.
+>
+> Only the `S2C 11` *header* (`00 00 00 00 0b 00 10 00`) and the `C2S 15001` header (`00 00 00 00 99 3a 28 00`) survive as stated. The `50/50` harness result itself is separately reproducible (§2.6 code, run against itself) and is not affected — it never depended on these printed constants.
 
 > A second, independent check confirms the **negative** case: a naive "one class, two directions" server (no schedule swap) fails `200/200` iterations, so the swap is a hard requirement rather than an implementation convenience.
 

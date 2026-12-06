@@ -149,3 +149,51 @@ Values the client bakes in, as opposed to negotiating or deriving:
 | `53…59`, `4 + 15·N`, `98 + 44·N` | Various S2C/P2P | Derived record widths, documented as closed forms. |
 
 None of these were found to be mis-transcribed except the two cipher words. The scanner that found them searched for the *documented* value; re-running the same scan with the *correct* value produced exactly the expected single hit per constant, which is what confirms the fix rather than merely asserting it.
+
+---
+
+## 5. Pass 28 — the regression vector (fixed)
+
+A second sweep checked every hex constant in the documents for actual presence in the image, then executed the printed reference implementation rather than re-reading it.
+
+### 5.1 The `S2C 11` regression vector printed the wrong seed pair
+
+Vol 1 §2.6.1 printed a "concrete vector for regression testing":
+
+| what was printed | what it should be |
+| :--- | :--- |
+| `sk = 0xA1B2C3D4`, `ck = 0x0F1E2D3C` | `sk = 0x11223344`, `ck = 0x55667788` |
+| body `7d 9c 18 54` / `9a a8 18 42` | body `bd 81 18 54` / `9a 9d 18 42` |
+| derived `tx_k1`/`tx_k2`/`rx_k1` = `0x73`/`0x7777`/`0x33` | *correct as printed* |
+
+Three defects superimposed:
+
+1. The body bytes decode to the test pair, not the printed pair: `0x54189C7D ^ 0x453AAF39 = 0x11223344` and `0x4218A89A ^ 0x177EDF12 = 0x55667788`. (Under the *old, wrong* constants — see §1.1 — which is how the two errors reinforced each other.)
+2. The key derivation chain is `x = skey ^ ckey`, `c_enc = x ^ 0xAAAAAAAA`, `s_dec = x ^ 0x55555555`, then `tx_k1 = (c_enc >> 5) & 0xFF` etc. An earlier attempt in this pass evaluated it as `sk ^ 0xAAAAAAAA`, skipping the `skey ^ ckey` fold, and wrongly concluded the keys were fabricated. They are not: `sk = 0x11223344`, `ck = 0x55667788` give exactly `0x73` / `0x7777` / `0x33`, whereas the printed pair gives `0x22` / `0x0322` / `0x77`.
+3. So the numbers were real, the seed pair beside them was wrong, and the body bytes were plaintext-inconsistent with both.
+
+All three are now consistent: the table shows the matching seed pair, the body that those seeds produce, and the keys that follow from them.
+
+### 5.2 What was executed, not merely read
+
+The `FSSBTCPCoder` class printed in Vol 1 §2.6 was extracted verbatim and run:
+
+- `init_keys(0x11223344, 0x55667788)` → `tx_k1 = 0x73`, `tx_k2 = 0x7777`, `rx_k1 = 0x33` — matches the corrected table.
+- `build_s2c_11_handshake(0x11223344, 0x55667788)` → `00 00 00 00 0b 00 10 00 | 00 00 00 | bd 81 18 54 | 9a 9d 18 42 | 00 × 5` — matches.
+- The §2.6.1 harness, run with the documented role swap, passes **`50/50`**, including the `plen == 0` path. The `50/50` claim is genuine and never depended on the mis-printed constants.
+
+### 5.3 Hex-header permutation vectors verified
+
+`(0x11223344, 6001, 20)`, `(0x00000001, 2, 0)` and `(0x12345678, 7012, 80)` were round-tripped through both documented permutations:
+
+| Case | C2S | S2C |
+| :--- | :---: | :---: |
+| `(0x11223344, 6001, 20)` | PASS | PASS |
+| `(0x00000001, 2, 0)` | PASS | PASS |
+| `(0x12345678, 7012, 80)` | PASS | PASS |
+
+The printed wire bytes `44 9e 22 33 fb 11 a9 be` (C2S) and `a9 33 fb 22 be 11 9e 44` (S2C) reproduce exactly: `ox = (op ^ k2) & 0xFFFF`, `lx = (len ^ k2) & 0xFFFF`, tag untouched, then the permutation. Note that an earlier attempt in this pass wrongly applied `k2` to the tag bytes too; the derivation is per-field, not whole-header.
+
+### 5.4 Constants that are legitimately absent from the image
+
+`0xDEADBEEF`, `0x12345678`, `0x11223344`, `0x55667788`, `0xA1B2C3D4`, `0x0F1E2D3C` and similar do **not** appear in `FreeStyleU_DEVM.exe`, and correctly so — they are test inputs, not client constants. The sweep that flagged them also flagged 47 addresses in the `0x1000xxxx` range, which belong to `HSInst.dll` / the launcher and are therefore out of scope for this executable. Neither class is an error.
