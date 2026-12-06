@@ -197,3 +197,37 @@ The printed wire bytes `44 9e 22 33 fb 11 a9 be` (C2S) and `a9 33 fb 22 be 11 9e
 ### 5.4 Constants that are legitimately absent from the image
 
 `0xDEADBEEF`, `0x12345678`, `0x11223344`, `0x55667788`, `0xA1B2C3D4`, `0x0F1E2D3C` and similar do **not** appear in `FreeStyleU_DEVM.exe`, and correctly so — they are test inputs, not client constants. The sweep that flagged them also flagged 47 addresses in the `0x1000xxxx` range, which belong to `HSInst.dll` / the launcher and are therefore out of scope for this executable. Neither class is an error.
+
+---
+
+## 6. Pass 29 — "Header-Only Signal" mislabelled 22 opcodes
+
+Continuing the same method across the largest unverified surface: the description column of the `526` S2C rows.
+
+The label **"Header-Only Signal"** implies the handler consumes no payload. Checking all `39` rows carrying it against their handlers:
+
+| Count | Verdict |
+| ---: | :--- |
+| `14` | genuinely `0` B — correct as labelled |
+| `22` | handler **reads** the payload — label wrong, length right |
+| `3` | handler **skips** the payload without reading (`return a1 + 4`) — label defensible, now annotated |
+
+The `22` are now **"Fixed-Length Signal (payload read, no branches)"**. Evidence, two representative cases:
+
+- `6315` (`0x005EEA30`): `v8 = *(_BYTE*)a2` at `+0`, `memcpy(Source, a2+1, 0x0F)` at `+1`, `memcpy(v10, a2+16, 0x15)` at `+16`, `v7 = *(_DWORD*)(a2+37)` at `+37`, `Src = a2 + 41`. The `41` B length is exactly right; the "header-only" characterisation was not.
+- `5205` (`0x005F50A0`), `6087` (`0x00823BA0`), `6214` (`0x00741F50`): each reads `*a2` and branches on it. `4` B is correct.
+
+The `3` remaining rows (`6771` `0x00462440`, `6894` `0x00602D60`, `9273` `0x00A63410`) are handlers whose entire body is `return a1 + 4` — they advance past the payload without inspecting it. Their label is now "Header-Only Signal (payload skipped unread)", which states both the length and the fact that nothing is decoded.
+
+### 6.1 Two screening errors I made and corrected mid-pass
+
+Recorded because both produced false positives before being caught:
+
+1. **Over-broad relabel.** My first pass relabelled all `25` non-zero rows without checking handler bodies, then had to revert `3` when the `return a1 + 4` shape appeared. The label depends on *what the handler does*, not on the payload width alone.
+2. **Under-broad read detection.** My payload-read regex only matched `a2`, so it flagged `6753`, `6757`, `6762`, `6763`, `7043`, `8433`, `9101`, `9263`, `15006` as "no payload read". Those handlers name the buffer `Src` or use `a1`, and `8433` (`0x00A29B20`) does `v6 = *a1` and branches on `2`/`4`. Widening the pattern to `(a2 + N | *a2 | Src | memcpy(…))` moved all `22` into the "reads" class, leaving `0` unclassified.
+
+Also fixed: the detail-section headings (`### S2C 6315 … Header-Only Signal`) disagreed with their own table rows for the same opcodes, so the label was corrected in both places.
+
+### 6.2 Still open on this surface
+
+The **payload byte-length** column itself was not independently re-derived for most rows — this pass checked only whether a handler reads the buffer at all, not whether `41`/`12`/`34` etc. are the correct maximum extent. The volumes state that the figure is "the highest `offset + width` touched by any `READ`/`SKIP`/`PAD` row", which is a claim about the per-opcode detail tables, and those detail tables were not re-verified field by field. A full re-derivation of all `526` lengths from the handlers remains outstanding.
