@@ -764,7 +764,7 @@ The header is therefore `16` B of scalars, then container A, then container B. T
 - `archive[8] != 0` (**read** path — set to `1` by `DArchive::possible_ctor_or_dtor_1`, i.e. `DFileReader`; `sub_A03670` only): `read(count)`, pre-size the array via `sub_A03960`, then per element `sub_A03D10(256, …)` + `sub_A026B0` (zero-fill) + **`sub_A037F0(archive, elem)`**.
 - `archive[8] == 0` (**write** path — left `0` by `DArchive::possible_ctor_or_dtor_3`, i.e. `DFileWriter`; the only path container B ever takes): `write(count)` from the struct's own count word, then for `j = 0 .. count-1` **`sub_A037F0(archive, base + (j << 8))`** / `sub_A03B80(archive, base + 16*j)`.
 
-Either way the element body **is** serialised. `sub_A037F0` emits the `45`-field `138` B record of §12.2, so container A is **`4 + count × 138`** bytes on the wire, not `4 + count × 256`. Likewise `sub_A03B80` emits `u32 +0`, `u32 +4`, `u32 +8`, then `elem[+4]` bytes of inline blob (`elem[+12]` is the backing buffer), i.e. `12 + L` bytes per element with `L = elem[+4]`, so container B is **`4 + Σ(12 + L_k)`**.
+Either way the element body **is** serialised. `sub_A037F0` emits the `45`-field `138` B record of §12.2, so container A is **`4 + count × 138`** bytes on the wire, not `4 + count × 256`. Likewise `sub_A03B80` emits `u32 +0`, `u32 +4`, `u32 +8`, then `elem[+4]` bytes of inline blob (machine code at `a03bc5` checks `[[elem]+0xC]` and, if null, calls `sub_FDDE63(elem[+4])` to allocate it — so `+0xC` is a lazily-created backing buffer — then a byte-at-a-time loop at `a03bfb` copies `elem[+4]` bytes from it) (`elem[+12]` is the backing buffer), i.e. `12 + L` bytes per element with `L = elem[+4]`, so container B is **`4 + Σ(12 + L_k)`**.
 
 **Reading, step by step (the exact inverse):**
 
@@ -836,6 +836,10 @@ Written with `1` call per byte for the first `14` and `1` call per `u32` thereaf
 
 `14 + 2 + 2 + 2 + 1 + 20 + 2 + 2 = 45` fields → `14 + 31 × 4 = 138` B. Two corrections against the previous revision: the per-slot array is `20 × u32` spanning struct `+0x24..+0x73` (wire `0x2A..0x79`), not `+0x24..0x70`; and the five out-of-order scalars were previously listed as one `5 × 4` row, which hides that the wire order splits them `2` / `2` / `1` around the array.
 
+**Verified at instruction level, not just from the decompiler.** Disassembling `0x00A037F0` shows the emission order directly: a `14`-iteration byte loop over `+0..+13` (`a037ff`–`a03824`), then seven `push $4` / `vtable[+4]` pairs reading `+0x10`, `+0x14`, `+0xBC`, `+0xCC`, `+0xB4`, `+0x1C`, `+0xB8`, then a `20`-iteration loop `lea 0x24(%eax,%edx,4)` (`+0x24 + 4j`, `j = 0..19`), then four more dwords at `+0x20`, `+0x18`, `+0x74`, `+0xC8`. Counting the immediates: `14 + 31 × 4 = 138`. The table above was derived from the decompiler and is confirmed unchanged against the machine code.
+
+That the element is a `256`-byte slot is also visible in code rather than inferred: `sub_A03960` iterates with `shl $0x8` (`a03992`) over the slot base and bounds the loop on the count word at `+4`.
+
 These `138` B are what `sub_A037F0` puts on the wire for each container-A element, so the layout describes the elements of the header's container A (§12.1), **not** a standalone roster block — there is none (§12.2.1). Byte `+0..+13` is the record's `14`-byte name (`sub_A025B0` fills it with `strcpy`), which is why the wire form pads short names with NULs; the remaining `124` B are the `31` scalars and the `20`-word array. Note the element occupies a `256` B struct slot (§12.1) of which only these `138` bytes are serialised; the remaining bytes are constructor-zeroed.
 
 #### 12.2.1 `sub_A01360` Is Dead Code — There Is No Separate Roster Block
@@ -900,6 +904,8 @@ if ( v9 != nullptr )
 ```
 
 So this is a **snapshot-then-reset**, not a reset-then-record. Step 1 captures whatever was already staged on the handle — the `S2C 6025` roster and header fields — and steps 2–7 wipe the live object so the frame stream starts clean. The previous revision claimed the write must therefore happen *after* `6025`; the code shows something stronger and simpler: the write and the reset are in the same function, in that order, so the ordering constraint is satisfied by construction as long as `6025` has been processed before the court layer is entered — which it has, because `6025` is the start-match command and `sub_986AA0` / `sub_A13B60` run on court entry.
+
+This ordering is not a decompiler artefact. The disassembly at `0x00A02120` shows `call 0xa012d0` at `a021f5` (with `%ecx` biased by `add $0x218` at `a021ef`), and only afterwards `fstps 0x218(%eax)` at `a02206` (the `1.1f`), `movl $0x0,0x21c(…)` at `a02212` (`stageId`), `movl $0x0,0x238(…)` at `a02222` and `movl $0x0,0x23c(…)` at `a02232` for the two group slots, then `call 0xa03020` at `a0224a` clearing container A. The serialise call precedes every reset store.
 
 **`+568` / `+572` are not a duration and not a mode flag.** `sub_A02DD0(handle, a, b)` stores `a` at `+568`, `b` at `+572`, fed from `*(a2 + 6768)` / `*(a2 + 6772)`. Those two fields are written by **`S2C 6026` (`0x178A`)** — the 3D VSLobby plaza 2-field sync — via `sub_80EEF0` (`0x0080EEF0`, reached from `CInterfaceLayer_Room::sub_80D250` `case 0x178A`) and `sub_A88DA0` (`0x00A88DA0`, from `CInterfaceLayer_VSLobby`). Two integers pushed by the plaza, not match timing.
 
