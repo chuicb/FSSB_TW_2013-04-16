@@ -1,0 +1,756 @@
+# Volume 9: Launcher Bootstrap, Patch Manifest Crypto (`JCPatchLib.dll`), CLI Handoff, Out-of-Band HTTP, & `PGFN` `.pak` Formats
+
+**Target Binaries & Artifacts:** `FreeStyleU_DEVM.exe`, `FSLauncher.exe`, `FSLauncherUpdator.exe`, `JCPatchLib.dll`, `Option.ini`, `FSLauncherVck_TWN.vck`, `Fullfileinfo.patch`, `Launcher.mst`, `game.cfg`, `*.pak` (`TW 2013-04-16`)  
+**Scope:** Complete specification of every pre-connection, launcher-to-client, HTTP/FTP update, telemetry, and local `.pak` asset/configuration format required to bootstrap and operate a `TW 2013-04-16` client or compatible server/patcher stack, including the full `HackShield/` update-stack binary inventory (§10.3).
+
+---
+
+## 1. Process Bootstrap, Single-Instance Mutex, & Runtime Guards
+
+### 1.1 `FreeStyleU_DEVM.exe` Startup Sequence (`WinMain` @ `0x005C9EF0`)
+
+Before initializing WinSock2 or opening any network socket, `WinMain` (`0x005C9EF0`) enforces four mandatory startup steps:
+
+| Step | API / Mechanism | Exact Constant / Threshold | Failure Behavior |
+| :---: | :--- | :--- | :--- |
+| **1** | `CreateMutexA(NULL, FALSE, "ghdtjddlf")` | Named Win32 mutex **`"ghdtjddlf"`** *(2-beolsik Korean keyboard typing of `홍성일` / Hong Seong-il)* | If `GetLastError() == ERROR_ALREADY_EXISTS` (`183`), immediately terminates to prevent multi-boxing. |
+| **2** | `DirectXSetupGetVersion(&dwVer, &dwRev)` | Minimum `dwVer >= 0x00040009` (`DirectX 9.0`) | Displays DirectX version error dialog and exits before D3D9 device creation. |
+| **3** | `PGFN` `.pak` Mount & `skin.bml` Load | Reads `ui_login.pak` → `skin.bml` (`^ 0xFF`) | Sets `CInfoSys.countryCode = 2` (`TWN`), strips `"Ver"` from `"Ver4.12"` → `CInfoSys.skinVer = "4.12"` (`+288`), after static constructor `0x00AE8E10` initialized `CClientOption` (`0x011B67F0`) with the `208`-slot Taiwan profile (Volume 2, Section 2). |
+| **4** | HackShield Bootstrap (`0x005C87D0` & `0x005A4F80`) | `m_hackShield_off == 0` (`0x011B69E8`), `m_Hsserverinterlock == 1` (`0x011B6844`), `m_Hsconfignouse == 1` (`0x011B684C`) | `WinMain` (`0x005C9EF0`) invokes `sub_5C87D0` (`_AhnHS_HSUpdateEx`, `GameCode = 1017`), and `0x0072CB10` invokes `sub_5A4F80` (`_AhnHS_InitializeA` + `_AhnHS_StartService`). Because `m_Hsconfignouse == 1`, `sub_5A4F80` skips `hs_config.pak` and hardcodes `"203.73.22.88"`, `1017`, and `"8AC69DCB2DC90E845A573344"` directly in C++ (matching `hs_config.pak` → `hs_config.bml`: `<updateserver>TRUE</updateserver>`, `<gamekey>1017</gamekey>`, `<licensekey>8AC69DCB2DC90E845A573344</licensekey>`; `0x005A4BE0` with `1004` has `0` callers and is dead code). |
+
+### 1.2 `FSLauncher.exe` Process Guard & Child Spawn (`0x0040359A`–`0x0040360D`)
+
+1. **Launcher Binary Identity:** `FSLauncher.exe` (`2,400,256` bytes, PE `ImageBase = 0x00400000`, MD5 = `8a330e42b6e7650a3b15923f1e4e1ef5`).
+2. **Running-Client Enumeration (`0x00405F2D` → `0x0040B840`):** Uses `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` (`0x0040B862`) with `PROCESSENTRY32` (`dwSize = 0x128`) to scan for an active `"FreeStyle.exe"` process; if found, displays `"already game is on running"` (`0x0041F7F8`) and aborts launch.
+3. **Argument Formatting (`makefsarg` @ `0x00404729`–`0x00404744`):** Reads `[GAME]` `IP` (`[esi + 0x98]`) and `PORT` (`[esi + 0x9C]`) from `Option.ini` (`0x00404290`) and formats `[esi + 0x794]` using format string **`"%s:%s"`** (`0x0041F358`):
+   ```text
+   203.73.22.71:10001
+   ```
+4. **`CreateProcessA` Invocation (`0x004035D5`–`0x00403607`):**
+   ```c
+   STARTUPINFOA si = {0};        // 0x44 bytes zeroed, GetStartupInfoA(&si)
+   si.dwFlags     = STARTF_USESHOWWINDOW; // 0x00000001
+   si.wShowWindow = SW_SHOW;              // 5
+   CreateProcessA(
+       "FreeStyle.exe",          // lpApplicationName ([esi + 0x790] = 0x0041F104)
+       "203.73.22.71:10001",     // lpCommandLine     ([esi + 0x794])
+       NULL, NULL, FALSE,
+       CREATE_NEW_PROCESS_GROUP, // dwCreationFlags = 0x00000200
+       NULL, NULL, &si, &pi
+   );
+   ```
+
+---
+
+## 2. Configuration & Updater Control Files (`Option.ini`, `.vck`, `.mst`, `game.cfg`)
+
+### 2.1 `Option.ini` Complete Schema (`974` Bytes, Taiwan Wasabii Production Config)
+
+Read by `FSLauncher.exe` (`0x00404290`) for patch/server bootstrap and by `FreeStyleU_DEVM.exe` (`0x005B7A60`, `CInfoSys`) for in-game portal and club emblem URLs:
+
+```ini
+[PATCH]
+FTPIP=patch2k8.fsonline.com.tw
+FTPID=Fs2k8Online
+FTPPW=Fs2k8PatchDownload
+FTPPATH=/PATCH
+HTTPIP=http://patch2k8.fsonline.com.tw
+HTTPPATH=/TWN
+FTPMODE=0
+PATCHMODE=0
+
+[GAME]
+IP=203.73.22.71
+PORT=10001
+
+[LINK]
+HOMEPAGE=http://fs.wasabii.com.tw
+NOTICE=http://fs.wasabii.com.tw/01_Notice/noticeGame.aspx
+REGISTER=https://member.wasabii.com.tw/WA_memberCenter/joinMember/simpleMember_a.aspx
+BLINGY=https://member.wasabii.com.tw/WA_billing/topup/topup.aspx
+CLUBRANK=http://fs.wasabii.com.tw/FS2008Club/Search.aspx
+USERGUIDE=http://fs.wasabii.com.tw/05_Ball/Keyboard.asp
+
+[CLUBLINK]
+NOTICE =http://www.wasabii.com.tw/freestyle/club/home.aspx?id=%d
+BBS=http://www.wasabii.com.tw/freestyle/club/home.aspx?id=%d
+IMAGEBBS=http://www.wasabii.com.tw/freestyle/club/home.aspx?id=%d
+COMMUNITY=http://www.wasabii.com.tw/freestyle/club/home.aspx?id=%d
+CLUBMARK=http://www.wasabii.com.tw/freestyle/club/mark.ashx?id=%d
+CLUBLOGO=http://www.wasabii.com.tw/freestyle/club/logo.ashx?id=%d
+```
+
+| Section | Key | Consumer | Protocol Role |
+| :--- | :--- | :--- | :--- |
+| `[PATCH]` | `HTTPIP`, `HTTPPATH` | `FSLauncher.exe`, `JCPatchLib.dll` | Base HTTP URL (`%s%s/` → `http://patch2k8.fsonline.com.tw/TWN/` at `0x00402ECB`). |
+| `[PATCH]` | `FTPIP`, `FTPID`, `FTPPW`, `FTPPATH`, `FTPMODE` | `FSLauncher.exe` | Legacy FTP patch fallback (`FTPMODE=0` selects HTTP over WinInet). |
+| `[PATCH]` | `PATCHMODE` | `FSLauncher.exe` (`0x00404708`) | `0` = Standard incremental/full check via `JCPatchLib.dll`. |
+| `[GAME]` | `IP`, `PORT` | `FSLauncher.exe` (`0x0040429A`) | Auth/Login TCP server endpoint (`203.73.22.71:10001`) passed to `FreeStyle.exe`. |
+| `[LINK]` | `HOMEPAGE`, `NOTICE`, `REGISTER`, `BLINGY`, `CLUBRANK`, `USERGUIDE` | `FSLauncher.exe` (`ShellExecuteExA` @ `0x00405CCA`) & `FreeStyleU_DEVM.exe` | Embedded IE (`cwebpage.dll`) notice banner and external browser launch buttons (`BLINGY` = Wasabii cash top-up). |
+| `[CLUBLINK]` | `CLUBMARK`, `CLUBLOGO`, `NOTICE`, `BBS`, `IMAGEBBS`, `COMMUNITY` | `FreeStyleU_DEVM.exe` (`0x005B7A60`) | Dynamic `%d` (`clubId`) HTTP endpoints for downloading custom club emblems/logos and opening club web boards. |
+
+### 2.2 `FSLauncherVck_TWN.vck` (`48` Bytes) & `FSLauncherUpdator.exe` Self-Update Flow
+
+Before invoking `JCPatchLib.dll`, `FSLauncher.exe` downloads `http://patch2k8.fsonline.com.tw/TWN/FSLauncherVck_TWN.vck` (`48` bytes, LF-delimited ASCII):
+
+```text
+/FSLauncher.exe
+8a330e42b6e7650a3b15923f1e4e1ef5
+```
+
+- **Line 1:** Relative path on the patch HTTP server (`/FSLauncher.exe`).
+- **Line 2:** Expected `32`-character lowercase hexadecimal **MD5** digest of the local `FSLauncher.exe` binary (`MD5("FSLauncher.exe") == 8a330e42b6e7650a3b15923f1e4e1ef5`).
+- **Self-Update Trigger (`0x0040550A`–`0x004055B3`):** If the local `FSLauncher.exe` MD5 differs from Line 2, `FSLauncher.exe` downloads the updated executable as `FSLauncher.exe_`, spawns `FSLauncherUpdator.exe` (`24,576` B) via `CreateProcessA` (`0x004055B3`), and exits so `FSLauncherUpdator.exe` can overwrite `FSLauncher.exe` and relaunch it.
+
+### 2.3 `Launcher.mst` (`613` Bytes), `project.xml` (`440` Bytes), `cwebpage.dll`, & `game.cfg` (`3,462` Bytes)
+
+- **`Launcher.mst` (`0x0040492B` → `0x0040F5D0`):** Binary **JoyCity `JcMsgList Table`** (`613` bytes, *not* MFC `CArchive` — the `FF FF` / `01 80` markers are JoyCity's own **class-clone tags**; verified by byte-exact re-serialization, the decoder below consumes exactly `613` B with zero residual):
+
+  | Offset | Type | Field | Value in `TW 2013-04-16` |
+  | :--- | :--- | :--- | :--- |
+  | `+0x00` | `uint8` | `nameLen` | `0x0F` (`15`) |
+  | `+0x01` | `char[15]` | `szTableName` | `"JcMsgList Table"` |
+  | `+0x10` | `uint32` | `recordCount` | `12` (`0C 00 00 00`) |
+  | `+0x14` | `uint16` | `wTableVersion` | `0x000C` (`12`) — **equals `recordCount`** |
+  | `+0x16` | — | `JcMsgRecord[recordCount]` | Records follow with **no padding**; `EOF = 0x265` |
+
+  Each **`JcMsgRecord`**: `uint16 wMagic = 0xA508` (separator `08 A5`) · `char szKey[7]` (ASCII, fixed width, **no** NUL) · `uint16 wClassFlags` · *(only when `wClassFlags == 0xFFFF`, i.e. record `0`)* `uint16 wCloneTag = 0x0001` + `uint16 clsNameLen = 0x000D` + `char szClassName[13]` (`"CItemTextList"`) · `uint32 dwStyle` (`100` in every record) · `uint32 dwMsgId` · `uint32 dwMsgSubId` · `uint8 textLen` + `char text[textLen]` (`cp950`). Records `1..11` carry `wClassFlags = 0x8001` (**JoyCity *reference-previous-class* tag**, *not* a length), so the class name is not repeated.
+
+  | `#` | `szKey` | `dwMsgId` / `dwMsgSubId` | `text` (`cp950`) | Launcher UI Role |
+  | :---: | :--- | :---: | :--- | :--- |
+  | `0` | `00005_0` | `5` / `0` | `Install complete. \nNow Starting FreeStyle !` | Final success splash |
+  | `1` | `00006_0` | `6` / `0` | `Install failure.` | Installer error |
+  | `2` | `00008_0` | `8` / `0` | `Preparing update list.` | Patch stage `1` |
+  | `3` | `00009_0` | `9` / `0` | `Downloading’` | Patch stage `2` (`’` = `0xA1A6` ellipsis) |
+  | `4` | `00008_1` | `8` / `1` | `There are no files to update.` | Patch stage `1`, empty-manifest branch |
+  | `5` | `00010_0` | `10` / `0` | `Extracting compressed File. \nPlease wait’` | Patch stage `3` |
+  | `6` | `00011_0` | `11` / `0` | `(%d/%d)` | Per-file counter |
+  | `7` | `00011_1` | `11` / `1` | `%d%% (%.2fMB/%.2fMB)` | Byte progress bar |
+  | `8` | `00001_0` | `1` / `0` | `Update in progress. \nPlease wait’` | Modal busy text |
+  | `9` | `00001_1` | `1` / `1` | `Launcher Update’` | Window title |
+  | `10` | `00003_0` | `3` / `0` | `Connection Failure.` | Patch-socket / HTTP failure |
+  | `11` | `00004_0` | `4` / `0` | `Deleting temp files’` | Cleanup stage |
+
+  Reference decoder (byte-exact; `p == 613` at EOF):
+
+  ```python
+  import struct
+  d = open('Launcher.mst', 'rb').read()
+  n = d[0]; cnt = struct.unpack_from('<I', d, 1+n)[0]; p = 1+n+6
+  for _ in range(cnt):
+      assert struct.unpack_from('<H', d, p)[0] == 0xA508;  p += 2
+      key = d[p:p+7].decode('ascii');                       p += 7
+      flags = struct.unpack_from('<H', d, p)[0];             p += 2
+      if flags == 0xFFFF:                                    # class-definition record
+          clone, nl = struct.unpack_from('<HH', d, p);       p += 4
+          cls = d[p:p+nl].decode('ascii');                   p += nl
+      style, mid, sub = struct.unpack_from('<III', d, p);     p += 12
+      tl = d[p];                                             p += 1
+      txt = d[p:p+tl].decode('cp950');                        p += tl
+  assert p == len(d) == 613
+  ```
+- **`project.xml` (`440` Bytes):** DeltaFile Patch (`libdfp.dll`) & Packer build configuration XML in the client root:
+  - `<Packer><Network port="15555" /><Compress algorithm="1" /></Packer>`
+  - `<Delta max_file_number="10"><Folder><Delta>Delta</Delta><Backup>Backup</Backup><Client>Client</Client></Folder></Delta>`
+- **`cwebpage.dll` (`20,480` Bytes, loaded dynamically at `0x0092A1F0`):** Plain C Win32 OLE/ActiveX `IWebBrowser2` wrapper exporting `EmbedBrowserObject`, `UnEmbedBrowserObject`, `DisplayHTMLPage`, and `DisplayHTMLStr`. `sub_92A1F0` registers Win32 window class `"HTMLWnd"` (`WndProc = sub_92A130`) to render `Option.ini` `[LINK]` (`NOTICE`, `BLINGY`) and `[CLUBLINK]` web portals inside in-game UI dialogs.
+- **`minizip.dll` (`118,784` Bytes):** Zlib/MiniZip 1.01 helper DLL exporting C++ function `?Zip@@YAHPBDHPAPBD@Z` (`int __cdecl Zip(const char *zipPath, int fileCount, const char **filePaths)`), used to compress `.dmp` + log bundles prior to `errorreport.dll` upload.
+- **`game.cfg` (`3,462` Bytes):** Local client XML preferences file (`<?xml version="1.0" encoding="GB2312" ?><root>...</root>`). Several flags directly populate `SGameOption` (`CInfoSys + 4728`) and synchronize to the Game Server via Lobby/Option C2S packets:
+  - Social/Invite gates: `<invite>false</invite>`, `<whisper>false</whisper>`, `<friendannounce>true</friendannounce>`, `<clubmemberannounce>false</clubmemberannounce>`, `<refuseclubchat>false</refuseclubchat>`, `<refusepaper>false</refusepaper>`, `<whisperpaper>false</whisperpaper>`.
+  - Presentation & camera: `<windowmode>true</windowmode>`, `<screentype>1</screentype>`, `<camera>0</camera>`, `<camerast>6</camerast>`, `<drawcrowd>0</drawcrowd>`, `<drawidmode>1</drawidmode>`.
+  - `<key>` block: DirectInput scan codes (`200` Up, `208` Down, `203` Left, `205` Right, `30`=`A`, `31`=`S`, `32`=`D`, `44`=`Z`, `45`=`X`, `46`=`C`, `255` = unbound secondary slot).
+
+---
+
+## 3. `JCPatchLib.dll` HTTP Patch Protocol & Two-Stage `RC4-MD5` `.patch` Encryption
+
+`FSLauncher.exe` dynamically imports three C entry points from `JCPatchLib.dll` (`413,696` bytes, `ImageBase = 0x10000000`):
+- `JC_PatchCheck` — Downloads and decrypts `/Deltainfo.patch`, `/Compress.patch`, and `/Fullfileinfo.patch`, computes local file MD5 hashes (`CMD5Hash`), and builds the update queue.
+- `JC_PatchProgress` — Downloads missing/outdated files over `HTTP/1.0` (`CHttpConnection` / `CHttpFile`) from `<HTTPIP><HTTPPATH>/Full/<url>` or delta archives into `\_delta\uncompress\`, verifies MD5, and moves files into place.
+- `JC_PatchCancel` — Aborts active WinInet transfers.
+
+### 3.1 Binary Layout & Two-Stage `RC4-MD5` Cipher of `*.patch` Manifests (`0x100439F0`–`0x10043FA0`)
+
+Disassembly of `JCPatchLib.dll` (`0x100439F0`, `0x10043C40`, `0x10043E40`, `0x10043F90`) reveals that `Fullfileinfo.patch` (`263,633` bytes in the TW workspace), `Deltainfo.patch`, and `Compress.patch` are encrypted using **Microsoft CryptoAPI (`Microsoft Enhanced Cryptographic Provider v1.0`) `CALG_MD5` (`0x8003`) + 128-bit `CALG_RC4` (`0x6801`, flags `0x00800000`)** in a two-stage key-wrapping envelope:
+
+> **Crucial CryptoAPI Interoperability Detail:** Because `CryptDeriveKey` is called with `dwFlags = 0x00800000` (`128 << 16`, explicit 128-bit key length) on a `CALG_MD5` (`128`-bit) hash, CryptoAPI uses **all 16 bytes of the raw MD5 digest directly as the 128-bit RC4 key** (it does *not* zero-pad a 40-bit export key).
+
+```text
++0x0000                                                         +0x0040 (64 B)                      EOF
++---------------------------------------------------------------+------------------------------------+
+| 64-char ASCII Hex Wrapped File Key                            | Stage-2 RC4-Encrypted XML Manifest |
+| e.g. "BD7A7F851F6F4AF67CE582E2E65544859D27F11513F25BFC..."    | <?xml version="1.0"?>              |
+| -> HexDecode (32 B) -> RC4(MD5("JCEntertainment"))            | <Information prefix="/Full">       |
+| -> NUL-padded C-string per-build key, e.g. "23514\0\0..."     |   <File url="..." crc="..." .../>  |
++---------------------------------------------------------------+------------------------------------+
+```
+
+| Stage | Function VA | Exact Cryptographic Operation | Verified `TW 2013-04-16` (`Fullfileinfo.patch`) Value |
+| :---: | :--- | :--- | :--- |
+| **1** | `0x10043A72` → `0x10043C40` | Hardcoded master passphrase at `.rdata` `0x1004E52C`: **`"JCEntertainment"`** (`15` bytes, excluding NUL).<br>`K1 = MD5(b"JCEntertainment")` (`16` B). | `K1 = 92dbde952a9b3a38cd874ed79652c4b6` |
+| **2** | `0x10043AE5` (`0x10043E40`) | Read `64` ASCII hex chars at `+0x00..+0x3F`, decode to `32` raw bytes `H`, decrypt `P = RC4(K1, H)`, and take NUL-terminated C-string `pw2 = P.split(b"\x00")[0]` (`strlen` loop at `0x10043CB1`). | `H = bd7a7f85...712811e35`<br>`pw2 = b"23514"` (`5` bytes, `32`-byte block zero-padded) |
+| **3** | `0x10043B37` → `0x10043C40` | Derive per-manifest Stage-2 RC4 key:<br>`K2 = MD5(pw2)` (`16` B). | `K2 = 0a743fa0de869f27f06d695734781401` |
+| **4** | `0x10043B5E` (`0x10043F90`) | Decrypt payload `Fullfileinfo.patch[64:]` (`N - 64` bytes) with fresh RC4 state:<br>`xml_bytes = RC4(K2, data[64:])`. | `263,569`-byte XML manifest containing **`2,655` `<File>` entries** |
+
+### 3.2 Decrypted `Fullfileinfo.patch` XML Schema (`2,655` Files)
+
+```xml
+<?xml version="1.0"?>
+<Information prefix="/Full">
+  <File url="/ActionSlot.pak" crc="19FE1366179654FB6476BC30933981B5" size="38939225" check="0"/>
+  <File url="/FreeStyle.exe"  crc="77652CE2A221AF4738C4F5FC7D1B1938" size="5702464"  check="0"/>
+  <File url="/hs_config.pak"  crc="879A4B22C6A811BA00F9DDCD669EDA77" size="210"      check="0"/>
+  <File url="/script.pak"     crc="D179FF41101B4D638E8E22CE8F6B6677" size="4463"     check="0"/>
+  <File url="/ui_login.pak"   crc="EAFB3DB96424A78D0423044FA9C4E792" size="1368404"  check="0"/>
+  ...
+</Information>
+```
+- Note that despite the XML attribute name `crc="..."`, its value is an uppercase **32-character hexadecimal MD5 digest** (`CMD5Hash` in `JCPatchLib.dll`).
+
+### 3.3 Standalone Reference Python Codec for `JCPatchLib.dll` `.patch` Files
+
+```python
+import hashlib
+
+MASTER_PW = b"JCEntertainment"
+
+def rc4_crypt(key: bytes, data: bytes) -> bytes:
+    s = list(range(256))
+    j = 0
+    for i in range(256):
+        j = (j + s[i] + key[i % len(key)]) & 0xFF
+        s[i], s[j] = s[j], s[i]
+    i = j = 0
+    out = bytearray(len(data))
+    for idx, b in enumerate(data):
+        i = (i + 1) & 0xFF
+        j = (j + s[i]) & 0xFF
+        s[i], s[j] = s[j], s[i]
+        out[idx] = b ^ s[(s[i] + s[j]) & 0xFF]
+    return bytes(out)
+
+def decrypt_jc_patch(raw_patch: bytes) -> tuple[bytes, bytes]:
+    k1 = hashlib.md5(MASTER_PW).digest()
+    wrapped = bytes.fromhex(raw_patch[:64].decode("ascii"))
+    build_pw = rc4_crypt(k1, wrapped).split(b"\x00", 1)[0]
+    k2 = hashlib.md5(build_pw).digest()
+    return build_pw, rc4_crypt(k2, raw_patch[64:])
+
+def encrypt_jc_patch(build_pw: bytes, xml_bytes: bytes) -> bytes:
+    assert 1 <= len(build_pw) <= 32
+    k1 = hashlib.md5(MASTER_PW).digest()
+    hdr_plain = build_pw.ljust(32, b"\x00")
+    hdr_hex = rc4_crypt(k1, hdr_plain).hex().upper().encode("ascii")
+    k2 = hashlib.md5(build_pw).digest()
+    return hdr_hex + rc4_crypt(k2, xml_bytes)
+```
+
+---
+
+## 4. Command-Line (`CLI`) Handoff & Pre-Login Integrity Handshake (`C2S 3407` / `S2C 3408`)
+
+### 4.1 Dual-Delimiter Command-Line Parser (`CInterfaceLayer_Login::ParseCmdLine` @ `0x007292D0`)
+
+`sub_7292D0` reads `GetCommandLineA()`, strips everything up to and including `".exe"` and `" "`, and tokenizes the argument string into `v65[0..14]` using **two sequential delimiter loops**:
+1. **Loop 1 (`","`):** Splits tokens separated by commas, incrementing `v73++` per comma.
+2. **Loop 2 (`":"`):** Splits the remaining tail separated by colons, incrementing `v73++` per colon.
+3. Stores the final trailing substring at `tokens[v73]`. Thus **`v73` equals the total count of `,` and `:` delimiters (`token_count - 1`)**:
+
+| `v73` (Delims) | Tokens | Exact Argument Format | Populated `CInfoSys` / `CInterfaceLayer_Login` State & Login Behavior |
+| :---: | :---: | :--- | :--- |
+| **`1`** | `2` | `<IP>:<Port>` *(standard `FSLauncher.exe` `"%s:%s"`)*<br>or `<IP>,<Port>` | Sets `bShowLoginUI = 1` (`this + 190`), `loginIP = tok[0]`, `loginPort = atoi(tok[1])`, `siteCode = 0`. Connects to Auth TCP; runs `C2S 3407`/`S2C 3408` check (`m_Versioncheck == 1`), then opens `ui_pop_login.bml` (`0x00727FB0`) for interactive ID/PW entry. |
+| **`3`** | `4` | `<IP>,<Port>,<UserID>,<Password>` | Sets `bShowLoginUI = 0`, `siteCode = 0`, `userID = tok[2]` (`+1416`), `password = tok[3]` (`+1457`), `loginIP = tok[0]`, `loginPort = atoi(tok[1])`. Immediately sends `C2S 15001` upon handshake completion. |
+| **`4`** | `5` | `<HexXorID>,<HexXorPW>,<IP>,<Port>,<SiteCode>` | Each 2-char hex byte of `tok[0]` and `tok[1]` is decoded via `sscanf("%2x") ^ 0x1E` into `CInfoSys.userID` (`+1416`) and `CInfoSys.password` (`+1457`); `loginIP = tok[2]`, `loginPort = atoi(tok[3])`, `siteCode = atoi(tok[4])` (`+3860`). Immediately sends `C2S 15001`. |
+| **`6`** | `7` | `<SiteCode>,<BillingIdx>,<UserID>,<SSOToken>,<IP>,<Port>,<Extra>` *(or `<IP>:<Port>`)* | Sets `siteCode = atoi(tok[0])` (`+3860`), `billingIdx = atoi(tok[1])` (`+3812`), `userID = tok[2]` (`+1416`), `ssoToken = tok[3]` (`+1490`), `loginIP = tok[4]`, `loginPort = atoi(tok[5])`, `extraCLI = tok[6]` (`+1564`). Immediately sends `C2S 15001`. |
+| **`7`** | `8` | `<SiteCode>,<PartnerSubID>,<BillingIdx>,<UserID>,<SSOToken>,<IP>,<Port>,<Extra>` | Same as `v73 == 6`, plus `partnerSubID = tok[1]` (`CInfoSys + 3864`, `char[21]`). Immediately sends `C2S 15001`. |
+
+### 4.2 Pre-Login Version & File MD5 Integrity Loop (`C2S 3407` ↔ `S2C 3408`) & `QuickConnection.bml`
+
+Because `CClientOption` slot `74` (`dword_11B6918`, `m_Versioncheck`) equals **`1`** in Taiwan, launching via `FSLauncher.exe` (`v73 == 1`, `bShowLoginUI == 1`) executes a mandatory pre-login verification handshake (`0x00727FB0` & `0x0072BBB0`) **before** displaying `ui_pop_login.bml`:
+
+1. **TCP Connect & Cipher Init:** Client connects to `203.73.22.71:10001` and completes `C2S 10` → `S2C 11` → `C2S 12` (`CTCPPacketCoder` active).
+2. **Initial Integrity Probe (`C2S 3407` Variant 1, `0x00727FB0`, `4` Bytes):**
+   - Client sets `verifiedFileCount = 0` (`*((_DWORD *)v44 + 113) = 0`) and sends **`C2S 3407` (`4` B: `[int32 verifiedFileCount = 0]`)**. *(Note: `C2S 3407` sends a `4`-byte `int32` on both initial and subsequent probes; it never transmits the `16`-byte `"4.12"` string.)*
+3. **Server Batch Integrity Challenge (`S2C 3408` / `0x0D50`, `0x0072BBB0`, `8 + 84 * fileCount` Bytes):**
+   - `+0x00`: `int32 phaseOrTotal`
+   - `+0x04`: `int32 fileCount`
+   - **Case A — `fileCount > 0` (`+0x08`: `fileCount` × `84`-byte records):**
+     - Record `+0x00` (`51` B): `char szRelativeFilePath[51]`
+     - Record `+0x33` (`33` B): `char szExpectedMD5Hex[33]` (`32` hex chars + NUL)
+     - For each record, the client hashes the local file on disk using `CMD5Checksum`. If `strcmp(localMD5, szExpectedMD5Hex) != 0`, the client aborts login with `T_MSG_NET_005` (*版本不符合，登入失敗。*). Otherwise it increments `this[113]++` and requests the next batch via **`C2S 3407` Variant 2** (`4` B: `[int32 verifiedFileCount]`).
+   - **Case B — `fileCount == 0` (`8` Bytes total):**
+     - Verification passes (`T_MSG_NET_031`), and `0x0072BBB0` loads `ui_login` → `ui_pop_login.bml` (`textinput_login_id` / `textinput_login_pass`). When the user clicks Login (`0x00728EC0`), the client sends **`C2S 15001`** (`197` B) over the **already-open** encrypted Auth TCP connection.
+4. **Two Developer Quick-Connect XML Schemas (`./QuickConnection.bml` vs. `script.pak/quickconnection.bml`):**
+   - **Root Unpacked `./QuickConnection.bml` (`CQuickConnection` @ `0x00B1A350`–`0x00B1C1C0`, singleton `0x011FA61C`):** Before normal login UI flow, `FreeStyleU_DEVM.exe` probes the working directory for an unpacked `./QuickConnection.bml` override (compiled defaults: `<connect>0</connect>`, `<auto>0</auto>`, `<ip>10.255.255.153</ip>`, Login `<port>10001</port>`, Game `<port>10000</port>`, plus `<userid>`, `<passwd>`, `<team>`, `<character>`..`<character6>`, `<mode>`, `<stage>`, `<ai>`). When `<connect>1</connect>`, the client auto-populates Auth/Zone login & room parameters.
+   - **Packed `script.pak/quickconnection.bml` (`2,165` B, `XOR 0xFF`):** Shipped inside `script.pak` with `<quick_mode>0</quick_mode>`, `<server_addr>172.16.4.10</server_addr>` (`10002`), `<connection_addr>10.255.255.99</connection_addr>`, `<connection_id>impurity</connection_id>`, `<client_port>10000</client_port>`, `<host_port>10001</host_port>`, and `6` `<host_db><character><position>` spawn vectors for standalone `CLogicLayer_Game` / P2P harness testing.
+
+---
+
+## 5. Out-of-Band HTTP Protocols & Diagnostic Telemetry
+
+### 5.1 Club Emblem / Logo HTTP Downloader (`0x005B7A60`)
+
+Custom club emblems (`mark`) and club banners (`logo`) referenced by `uint32 markId` / `logoId` inside `S2C` Lobby, Room, and Club packets are fetched asynchronously over HTTP (`URLMon` / `WinInet`) rather than Primary TCP:
+
+- **URL Construction (`0x005B7A60`):**
+  - Reads `CLUBMARK` and `CLUBLOGO` templates from `Option.ini` `[CLUBLINK]`:
+    - `http://www.wasabii.com.tw/freestyle/club/mark.ashx?id=%d`
+    - `http://www.wasabii.com.tw/freestyle/club/logo.ashx?id=%d`
+  - **Directory-Sharded Static CDN Mode (`dword_11B6968` `m_Clubmarkdir == 1` in TW):** When configured against a static HTTP directory root instead of an `.ashx?id=%d` query URL, `0x005B7A60` shards paths by `shard = id / 1000` (`%s/%d/%d.bmp` or `.tga`) and caches downloaded assets locally under `./Club/Mark/` and `./Club/Logo/`.
+
+### 5.2 `error.log` Crash Telemetry (`S2C 20001` → `C2S 20002`, `0x0072C230`) & `AD_log.txt`
+
+- **`S2C 20001` (`0x4E21`) → `C2S 20002` (`0x4E22`, `2,049` Bytes):** Handled in `CInterfaceLayer_Login` (`0x0072C230`). If a local `error.log` file exists from a prior crash, the client prepends DirectX & GPU driver metadata (`[DirectX]%d.%d.%d.%d\n[Name]%s\n[ChipSet]...`) and transmits up to `2,049` bytes (`0x801`) to the Auth Server via `C2S 20002`.
+- **`AD_log.txt` (`0x009F4CA0`):** Timestamped local audit log (`[0001 - 14:04:24]  SEND_SAVEDATA_SERVER`) written by `CADManager::sub_9F4450` (`0x009F4450`) whenever match exit (`0x0068E7D0`), `Alt+F4` (`WM_SYSKEYDOWN` `VK_F4`), or `WM_DESTROY` (`0x00B1D1A0`) flushes accumulated billboard impression metrics via **Transport 6 (`CTricodClient`, §9 below)**.
+
+---
+
+## 6. `PGFN` v2 `.pak` Archive Format, XOR Obfuscation, & Cosmetic `<channel>` Bitmasks
+
+### 6.1 Exact `PGFN` v2 Binary Container Layout
+
+All `*.pak` archives in `/home/user/FSSB_TW_2013-04-16` (`ActionSlot.pak`, `hs_config.pak`, `Item.pak`..`Item9.pak`, `script.pak`, `specialcharacter_info.pak`, `text_data.pak`, `title.pak`, `ui_login.pak`, etc.) use the **interleaved `PGFN` v2** container format:
+
+#### Archive Header (`28` Bytes @ `+0x00`)
+
+| Offset | Type | Value / Field | Description |
+| :--- | :--- | :--- | :--- |
+| `+0x00` | `char[4]` | `"PGFN"` (`50 47 46 4E`) | Magic signature. |
+| `+0x04` | `uint32` | `2` (`0x00000002`) | Container format version (`v2`). |
+| `+0x08` | `uint8[16]` | `00 * 16` | Reserved header bytes. |
+| `+0x18` | `uint32` | `entryCount` | Total number of packed file chunks that follow immediately at `+0x1C`. |
+
+#### Interleaved Entry Stream (`entryCount` Sequential Chunks Starting at `pos = 0x1C`)
+
+Unlike directory-at-EOF archive formats, each `PGFN` v2 entry header is **immediately followed by its filename and raw file bytes**, and the next entry begins at `pos = nextEntryOffset`:
+
+| Relative Offset | Type | Field | Description |
+| :--- | :--- | :--- | :--- |
+| `pos + 0x00` | `uint32` | `nameLen` | Byte length of the entry filename (`cp950` / ASCII, no trailing NUL required). |
+| `pos + 0x04` | `uint32` | `dataStart` | Absolute file offset of payload bytes (`== pos + 0x10 + nameLen`). |
+| `pos + 0x08` | `uint32` | `dataSize` | Exact byte length of the packed file payload. |
+| `pos + 0x0C` | `uint32` | `nextEntryOffset` | Absolute file offset of the **next** entry header (`== dataStart + dataSize`). |
+| `pos + 0x10` | `char[nameLen]` | `entryName` | Relative asset path inside the `.pak` (e.g., `hs_config.bml`, `skin.bml`). |
+| `dataStart` | `uint8[dataSize]` | `entryData` | Raw or XOR-obfuscated file payload. |
+
+#### Archive Trailer (`16` Bytes @ `EOF - 16`, after the final `nextEntryOffset`)
+
+| Offset | Type | Value | Description |
+| :--- | :--- | :--- | :--- |
+| `EOF - 0x10` | `char[4]` | `"ICUS"` (`49 43 55 53`) | End-of-archive magic (`"SUCI"` reversed). |
+| `EOF - 0x0C` | `uint32` | `1` (`0x00000001`) | Trailer version. |
+| `EOF - 0x08` | `uint64` | `0` | Zero padding to `EOF`. |
+
+### 6.2 Inner Payload XOR Stream Ciphers (`0xFF` `.bml` & `0x98` Licensed `.mp3` BGM) vs. Plaintext TSVs
+
+| File Extension / Archive | Reader VA | Cipher Rule in `TW 2013-04-16` | Detection / Encoding Details |
+| :--- | :--- | :--- | :--- |
+| **`*.bml`** (`hs_config.pak`, `ui_*.pak`, `script.pak`, `Item*.pak`, `minigame.pak`, `npc.pak`, `simulator.pak`, `specialcharacter_info.pak`, `title.pak`, etc.) | `0x0058E1D0` | **`plain[i] = raw[i] ^ 0xFF`** *(Active: `dword_11B67F0 == 1` `m_Client_pak_use`)* | Triggered when `bEncrypted = (dword_11B67F0 == 1)` and bitwise NOT reveals XML (`<root>`): leading byte is `0xC3` (`'<' ^ 0xFF`), `0xF5` (`'\n' ^ 0xFF`), `0xF2` (`'\r' ^ 0xFF`), `0xF6` (`'\t' ^ 0xFF`, `charactermotion.bml`), or `0xDF` (`' ' ^ 0xFF`). |
+| **Licensed K-Pop BGM `*.mp3`** (`sound.pak`, e.g., `02_4minute_Free_Style_Inst.mp3`) | `0x005610D0` *(called by `0x005597A0`)* | **`plain[i] = raw[i] ^ 0x98`** *(Active: `dword_11B67F0 != 0` `m_Client_pak_use`)* | De-obfuscates licensed idol BGM `.mp3` streams read via `DFileGPack` right before passing the buffer to Miles Sound System `AIL_quick_load_mem(buf, size)`. |
+| **Plaintext TSV/Config `.txt`** (`text_data.pak/*.txt`, `item_text.pak/itemshop.txt`, `map_text.pak/stage.txt`, `mission.pak/quest_*.txt`, `curse.pak/curse.txt` & `macrochat.txt`, `specialcharacter_info.pak/special_text.txt`) | `0x009B9300`, `0x009B49D0`, `0x00585A10` | **Unmodified Plaintext (`raw`)** | Verified directly against on-disk `.pak` bytes: `text_data.pak` (`9` tables, `227,069` B), `itemshop.txt`, `stage.txt`, `quest_*.txt`, `macrochat.txt`, and `special_text.txt` are unencrypted **`cp950`** TSV (`text.txt` starts with `CodeName\tCodeText\r\nT_DESC_CHAR_001\t...`); `curse.pak/curse.txt` (`7,704` B) is unencrypted **`cp949`** Korean TSV (`\xbb\xa1\xc5\xeb\t\xb0\xa1\xbd\xbf\r\n`). |
+| **Binary Assets** (`*.png`, `*.dds`, `*.tga`, `*.sap`, `*.smd`, `*.bvh`, `*.ogg`, `*.lub`) | Direct | Unmodified (`raw`) | Stored verbatim inside `entryData` (e.g., `coachcard.pak` `92` PNG icons `c000101.png`–`c100xxx.png` and `title.pak` `200` PNG badges `bs3000000.png`–`s3510009.png` start with PNG magic `89 50 4E 47`). |
+
+### 6.3 Cosmetic Equipment `<channel>` Slot-Conflict Bitmasks (`Item.pak`–`Item9.pak`)
+
+Across `Item.pak` through `Item9.pak` (`5,361` total item definitions in `TW 2013-04-16`), each `<item>` defines an `itemcode` (`uint32` sent on the wire in Shop/Inventory/Room packets `C2S 6103`, `C2S 6107`, `S2C 6001`, `S2C 6104`, `S2C 6108`) and a `<channel>` bitmask specifying **which visual body/equipment slots the item occupies**. Two items cannot be equipped simultaneously if `(itemA.channel & itemB.channel) != 0`:
+
+| Bitmask (Hex) | Decimal | Occupied Equipment Slot | Composite Multi-Slot Examples in `TW 2013-04-16` `Item*.pak` |
+| :---: | :---: | :--- | :--- |
+| `0x0000` | `0` | Non-equippable / Consumable / Functional Item | EXP/Point boosters, skill slots,megaphone, rename cards (`597` items). |
+| `0x0001` | `1` | Head / Hairstyle | `0x0011` (`17` = Hair + Headgear), `0x0041` (`65` = Hair + Mask), `0x0241` (`577` = Hair + Mask + Eyewear). |
+| `0x0002` | `2` | Upper Body / Jersey / Jacket | `0x0003` (`3` = Hoodie w/ Hood: Hair + Upper), `0x0006` (`6` = Upper + Lower Suit, `246` items). |
+| `0x0004` | `4` | Lower Body / Shorts / Pants | `0x000C` (`12` = Pants + Shoes), `0x000E` (`14` = Upper + Lower + Shoes Full Outfit, `154` items). |
+| `0x0008` | `8` | Footwear / Basketball Shoes | `922` standalone shoe items + full-body suit combinations (`0x000F` = `15`). |
+| `0x0010` | `16` | Head Accessory / Hat / Hairband | `11` standalone + `0x0011` (`17`), `0x0210` (`528` = Hat + Glasses). |
+| `0x0040` | `64` | Face / Mouth / Mask | `79` standalone + `0x0240` (`576` = Face + Eyewear). |
+| `0x0100` | `256` | Back / Wings / Backpack / Tattoo | `248` standalone + `0x0102` (`258` = Upper + Back). |
+| `0x0200` | `512` | Eyewear / Glasses / Goggles | `102` standalone + `0x0241` (`577`). |
+| `0x0400` | `1024` | Wrist / Armband / Gloves | `124` standalone + `0x0402` (`1026` = Upper + Wrist). |
+| `0x0800` | `2048` | Ankle / Leggings / Socks | `111` standalone + `0x0804` (`2052` = Lower + Leggings, `73` items). |
+| `0x1000` | `4096` | Waist / Belt / Hip Accessory | `124` standalone + `0x1002` (`4098`), `0x1004` (`4100`). |
+| `0x2000` | `8192` | Special / Mascot / Aura Slot | `81` standalone + `0x3FDF` (`16351` = Full Mascot Costume overriding all 11 body/accessory slots). |
+| `0x8000` | `32768` | Exclusive / Character-Locked Override | `0x901C` (`36892` = Locked Special Set: Exclusive + Waist + Hat + Shoes + Lower). |
+| `0x10000`–`0x20000` | `65536`–`131072` | Extended Season / Special Effect Channels | High-bit cosmetic/aura slots introduced in late-2012/2013 `Item*.pak` expansions. |
+
+### 6.4 Domain-Specific `.pak` Schemas & `8`-Digit `itemshop.txt` Wire-ID Prefixes
+
+| `.pak` Archive | Entries | Inner Format & Cipher | Exact Schema & Protocol Wire-ID Mapping |
+| :--- | :---: | :--- | :--- |
+| **`item_text.pak`** | `1` | `itemshop.txt` (`215,766` B, Plain `cp950` TSV) | **`ItemCode \t PakNum \t ItemName \t Comment`** (4 columns, `6,414` rows). **`ItemCode`** is the wire item ID sent in `C2S 6025`/`S2C 6026` (equip), `C2S 5003`/`S2C 5004` (inventory), `C2S 6106`–`6130` (shop purchase) and `S2C 7052` (match result drops); three widths coexist — `617 × 6`-digit cosmetic bases (`100001`–`999999`), `4,274 × 7`-digit`, and `1,523 × 8`-digit shop/package IDs in four disjoint numeric tiers: **`25xxxxxx`** (`4` rows, `25000001`+ — event/gacha bundles), **`50xxxxxx`** (`1,167` rows — consumables & functional packages), **`51xxxxxx`** (`272` rows — skill/freestyle packages), **`52xxxxxx`** (`80` rows — coach/special packs); full numeric span `100001..52110771`. **`PakNum`** is the **texture archive index** that selects which `Item*.pak` (and `Icon*.pak`) family the icon/`.smd` mesh lives in — `290` distinct values in `1..1001`, dominated by `1` (`2,146` rows), `504` (`104`), `999` (`82`), `506` (`77`), `60` (`66`), `23` (`58`), `40` (`52`), `502` (`50`); `4` rows carry an **empty** `PakNum` (server-only virtual items, no client art). `4,099` distinct `T_*` strings referenced by these item descriptions live in `text_data.pak/text.txt`. |
+| **`map_text.pak`** | `1` | `stage.txt` (`372` B, Plain `cp950` TSV) | `StageIndex\tStagePakNum\tStageName` — Maps wire `courtId` / `StageIndex` (`S2C 8008`, `C2S 8011`, `S2C 7002`) to `StagePakNum` (`1`=高架道路球場, `53`=大操場, `3`=工業區球場, `4`=鐵路, `54`=黃金海岸球場, `6`=游泳池, `10`=灰色地帶, `21`=長城腳下, `52`=台北夜場, etc.). |
+| **`mission.pak`** | `3` | `quest_targetmode.txt` (`439` B), `quest_targettype.txt` (`3,125` B), `quest_title.txt` (`1,415` B) — Plain `cp950` TSV | Maps mission/quest wire IDs (`S2C 6880`–`6889`, `C2S 6882`) to `QTargetMode` (`1`=比賽, `2`=封阻訓練, `3`=廣場, `4`=新手教學, `5`=比賽訓練, `6`=遊戲大廳, `7`=道具商城, `8`=技能商城) and `QTargetType` (`1`=完成新手教學, `2`=蓋火鍋, `3`=籃板球, `4`=蹲低防守, `5`=掩護卡位...). |
+| **`minigame.pak`** | `6` | `minigame.bml` (`537` B), `oxzoneinfo.bml` (`379` B) (`XOR 0xFF`) + `4` `.png`/`.smd` | Defines minigame team item sets (`2217661`) and O/X quiz court AABB zones (`<oxzone>(2.65,0,-151.37)(22.28,0,-135.94)</oxzone>`, `<oxguardzone>`). |
+| **`npc.pak`** | `21` | `npc.bml` (`249` B), `npc_char_info.bml` (`574` B) (`XOR 0xFF`) + `19` `.png`/`.smd` | Maps wire NPC type IDs (`type="77"` → `n_dog.smd`, `type="78"` → `n_dj.smd`) and special court characters (`name="ShowTimeDJ"`, `<key>1002</key>`, `<chartype>8</chartype>`, `<height>200</height>`). |
+| **`simulator.pak`** | `34` | `shoot.bml`, `shoot_0.bml`–`shoot_32.bml` (`XOR 0xFF`) | Precomputed deterministic shot-trajectory initial `<position>` and `<velocity>` vectors used to validate/simulate P2P `1009` (`ShotAttempt`) & `1019` (`ShotResult`). |
+| **`script.pak`** | `6` | `character.bml`, `char_type_anim.bml`, `config.bml`, `logicedit.bml`, `quickconnection.bml`, `window.bml` (`XOR 0xFF`) | `char_type_anim.bml` maps wire `charType` **`1..3`** → `sap\c_common_3.sap` (male body rigs) and **`4..5`** → `sap\c_female_1.sap` (female body rigs). `logicedit.bml` (`999` B) defines deterministic P2P court physics: base `<velocity>4.0</velocity>`, `<turn_keytime>0.4</turn_keytime>`, angular velocities (`nrun=0.8`, `brun=1.2`, `nstop=0.324`, `bstop=0.648`), pass constants (`angle=45.0`, `length=4.0`, `velocity=20.0`), and court bounds (`[-7.5..7.5, -9.8..9.8]` full court; `[-7.5..7.5, 1.0..12.0]` half court). |
+| **`specialcharacter_info.pak`** | `6` | `charactermotion.bml` (`305,802` B), `characteroption.bml` (`42,102` B), `characterstring.bml` (`10,487` B), `groupstring.bml`, `teamstring.bml` (`XOR 0xFF`) + `special_text.txt` (Plain `cp950`) | Authoritative wire-ID catalog for all **`104` Special Character `FaceID`s (`9`–`148`)**, **`9` `GroupID`s**, **`39` `TeamID`s**, and per-character capability flags (`INGAMENOTE`, `SNSDITEMSHOP`, `LOBBYMOTION`, `POSITIONSPECIALCEREMORY`). |
+| **`text_data.pak`** | `9` | `achievereward.txt` (`265` B), `actionslot.txt` (`3,372` B), `coachcardshop.txt` (`5,646` B), `managername.txt` (`17` B), `managerscript.txt` (`19,656` B), `npchelp.txt` (`15,347` B), `skillshop.txt` (`8,494` B), `text.txt` (`170,895` B), `trainingshop.txt` (`3,052` B) — all **plaintext `cp950` TSV**, loaded via `0x009B9300` / `0x009B49D0` | Verified row/ID inventory: **`text.txt`** `4,100` rows / **`4,099`** `T_*` keys (`T_INFO_DATA_*` `662`, `T_ACHIEVEMENT_*` `386`, `T_TITLE_*` `154`, `T_DESC_SKILL_*` `132`, `T_MSG_ITEM_*` `123`, `T_MSG_RESULTEX_COMMENT_*` `103`, `T_MSG_CLUB_*` `95`, `T_MSG_MATCH_*` `79`, `T_MSG_VL_MINIGAME_*` `57`, `T_MSG_TRAINING_*` `55`, `T_EP_1_S5_*` `54`, `T_MSG_TOURNAMENT_*` `49`, `T_MSG_CHAR_*` `47`, `T_MSG_SPECIALTEAM_*` `47`, … `T_KEY_*` `66`); **`skillshop.txt`** `141` rows over `SkillNo` **`0`–`83`** split by `Kind` — **`Kind 2`** = `60` *shooting/offence* skills (`SkillNo 0..63`: `0=投籃假動作`, `1=後仰跳投`, `2=3分線後仰跳投`, `3=勾射投籃`, `4=空中拉桿投籃`), **`Kind 3`** = `81` *finishing/dunk* skills (`SkillNo 0..83`: `0=雙手倒灌`, `1=雙手強力灌籃`, `2=單手虛扣`, `3=籃下單手拋射`, `4=單手強力灌籃`) — the two `SkillNo` spaces are **independent**, so a wire skill reference is always the pair `(Kind, SkillNo)`; **`trainingshop.txt`** `96` rows `TrainingNo` **`0`–`95`**; **`actionslot.txt`** `87` rows `Code` **`10000001`–`20200016`** (the `2020001x` block lies beyond the `201xxxxx` cosmetic range and holds `6` `基本連動示威` *linked-taunt* animation records); **`coachcardshop.txt`** `90` rows `CardCode` **`100101`–`400105`** grouped in `18` five-level stat-enhancement families (`灌籃 強化`, `上籃強化`, `中距離 強化`, `3分線 強化`, `籃下 強化`, `中線投籃 強化`, …); **`achievereward.txt`** `18` rows `AchievementRewardNo` **`45`–`62`**; **`npchelp.txt`** `230` help topics (first row `Free Style`); **`managerscript.txt`** `199` dialogue pages `ActionCode` **`0`–`420801`** (`Page`/`PageTotal`/`Title`/`Short`/`Content`; the text body is **`cp932` Shift-JIS**, not `cp950` — row `0` decodes as `完了` / `"%s" クエストが完…`, a Korean-origin JoyCity tutor script left in Shift-JIS since the Japanese build); **`managername.txt`** `1` row (`ID 0 = 遥` under `cp932`). |
+| **`curse.pak`** | `2` | `curse.txt` (`7,704` B, **Plain `cp949` TSV**, loaded via `0x00585A10`) + `macrochat.txt` (`137` B, Plain `cp950`) | `macrochat.txt` defines `5` chat-animation trigger keyword sets (`ID = 0`: `唉,sorry,抱歉,`; `ID = 1`: `pk,單挑,干,`; `ID = 2`: `呵呵,噗,qq,^^,^_^,`; `ID = 3`: `go,+u,98,`; `ID = 4`: `強,好強,= =,~"~,@@,`) evaluated before `C2S 5001`. |
+| **`coachcard.pak`** | `92` | `c000101.png`–`c100xxx.png` (Raw PNG) | Visual card textures corresponding to Coach Card wire IDs (`S2C 8490`–`8499`, `C2S 8491`–`8496`). |
+| **`title.pak`** | `200` | `bs3000000.png`–`s3510009.png` (Raw PNG) | Visual title/emblem badges corresponding to `uint32 titleId` wire values (`3000000..3210042` `bs*` boss/special titles and `1000000..3510009` `s*` seasonal/achievement titles) in `S2C 6001`, `S2C 7004`, `S2C 8008`, and `S2C 6890`–`6899`. |
+
+### 6.5 Authoritative `.pak` Wire-ID Reference Catalogs (`TW 2013-04-16`)
+
+#### A. All `104` Special Character `FaceID`s (`9`–`148`), `GroupID`s, & `TeamID`s (`specialcharacter_info.pak`)
+
+Standard user-created characters use `charType` `1..5` (`1..3` male, `4..5` female) with standard face indices `1..8`. Values **`FaceID >= 9`** in `C2S 3411` (`CreateSpecialChar`), `S2C 3006`, `S2C 6001`, `S2C 7004`, `S2C 8008`, and `P2P 1101`/`1103` identify Special / Celebrity / Regional Crossover Characters:
+
+| `FaceID` Range | Count | `GroupID` / `TeamID` | Exact `FaceID = InternalName (TW Name)` Wire Mapping |
+| :--- | :---: | :--- | :--- |
+| **`9`–`17`** | `9` | `Group 1` (`SpecialCharacter`) / `Teams 101–103` (`Miami`, `Yokohama`, `Europe`) | `9=ALICE (艾莉絲)`, `10=HOWL (豪爾)`, `11=FRANCIS (佛蘭西斯)`, `12=SACHI (幸)`, `13=MIKA (美香子)`, `14=YOSHINO (芳乃)`, `15=SIEG (西格蒙)`, `16=OPHELIA (歐菲莉亞)`, `17=RAYMOND (雷蒙)` |
+| **`18`–`23`** | `6` | `Group 1` / `Team 104` (`LA`) | `18=MANTIS_B (曼緹絲B)`, `19=MANTIS_A (曼緹絲A)`, `20=SPIDER_B (史柏 TypeB)`, `21=SPIDER_A (史柏 TypeA)`, `22=HONEYBEE_B (蜜糖 TypeB)`, `23=HONEYBEE_A (蜜糖 TypeA)` |
+| **`24`–`34`** | `11` | `Group 1` / `Teams 105–107` (`Tokyo`, `RioHot`, `KamomePlatoon`) | `24=MIKAN (蜜柑)`, `25=RINGO (信濃蘋果)`, `26=ICHIGO (草莓妹)`, `27=GARCIA (加西亞)`, `28=LISA (莉莎)`, `29=COCO (可可)`, `30=CHITOSE (春日千歲)`, `31=YAKUMO (夏目八雲)`, `32=CHARLOTTE (夏洛特)`, `33=MAYA (冬月摩耶)`, `34=DEACON (鄧肯)` |
+| **`35`–`39`, `46`** | `6` | `Group 1` / **`Teams 109–110` (`Formosa`, `Circus` — TW/Greater-China Exclusives)** | `35=CHIYAN`, `36=LONGJUNXUAN`, `37=CHENRUOLING`, **`38=ATOOBER (阿土伯)`**, **`39=ANDY (潮台客)`**, **`46=HOWSAOZE (豪小子)`** |
+| **`41`–`45`, `48`–`51`** | `9` | `Group 1` / `Team 108` (`BULLS`) & `Classic FS1` | `41=JACK (傑克)`, `42=ANTWAN (安東)`, `43=SARU (徐虎)`, `44=BIGSLAM (桓雄)`, `45=BONGTOO (紙袋人)`, `48=KIRILENKO`, `49=Sasha (莎夏)`, `50=Andre (安德烈)`, `51=Charlie (查理)` |
+| **`86`–`90`** | `5` | `Group 5` / `Team 501` (**`KARA`**) | `86=HARA (具荷拉)`, `87=SEUNGYEON (韓勝妍)`, `88=GYURI (朴奎利)`, `89=JIYEONG (姜智英)`, `90=NICOLE (妮可)` |
+| **`91`–`95`** | `5` | `Group 2` / `Team 201` (**`WonderGirls`**) | `91=SUNMI`, `92=SOHEE (昭熙)`, `93=YEAUN (譽恩)`, `94=UBIN (瑜斌)`, `95=SUNYE (先藝)` |
+| **`96`–`100`** | `5` | `Group 7` / `Team 601` (**`FX` / `f(x)`**) | `96=SULLI`, `97=VICTORIA`, `98=AMBER`, `99=KRYSTAL`, `100=LUNA` |
+| **`101`–`112`** | `12` | `Groups 3–4` / `Teams 1–10, 16–25` (**`KBL`**) | `101=LEESANGMIN`, `102=MUNKYEONGEUN`, `103=SEOJANGHUN`, `104=HASEUNGJIN`, `105=BANGSEONGYUN`, `106=KIMSEUNGHYEON`, `107=JOOHEEJUNG`, `108=KIMJOOSUNG`, `109=JEONTAEPUNG`, `110=LEESEUNGJOON`, `111=KIMMINSOO`, `112=HAMJIHOON` |
+| **`113`–`118`** | `6` | `Group 8` / `Team 701` (**`MUDO`**) | `113=YOOJAESEOK`, `114=JUNGHYUNGDON`, `115=NOHONGCHUL`, `116=PARKMYUNGSOO`, `117=GIL`, `118=JUNGJUNHA` |
+| **`119`–`125`** | `7` | `Group 9` / `Team 801` (**`TARA` / `T-ARA`**) | `119=JIYEON`, `120=HYOMIN`, `121=HWAYOUNG`, `122=EUNJUNG`, `123=QRI`, `124=SOYEON`, `125=BORAM` |
+| **`126`–`130`** | `5` | `Team 901` (**`4MINUTE`**) | `126=HYUNA`, `127=JIHYUN`, `128=JIYOON`, `129=SOHYUN`, `130=GAYOON` |
+| **`131`–`139`** | `9` | `Team 911` (**`SNSD` / 少女時代**) | `131=YURI`, `132=TIFFANY`, `133=SOOYOUNG`, `134=YOONA`, `135=SEOHYUN`, `136=SUNNY`, `137=TAEYEON`, `138=JESSICA`, `139=HYOYEON` |
+| **`140`–`144`** | `5` | `Team 111` (**`EmptyDream`**) | `140=LIUTIANWEI`, `141=ZHAOSIXUAN`, `142=LEER`, `143=MURUI`, `144=LININGFU` |
+| **`145`–`148`** | `4` | `Group 15` / `Team 204` (**`WestJourney` / 西遊記**) | `145=SUNWUKONG (孫悟空)`, `146=ZHUBAJIE (豬八戒)`, `147=SHAWUJING (沙悟淨)`, `148=TANGSENG (三藏)` |
+
+#### B. Gameplay & Shop Wire-ID Tables (`text_data.pak` & `title.pak`)
+
+| Table (`text_data.pak`) | Rows | Wire ID Field & Range | Representative `TW 2013-04-16` Wire IDs & Protocol Consumers |
+| :--- | :---: | :--- | :--- |
+| **`skillshop.txt`** | `141` | `SkillNo`: **`0`–`83`** *(multi-position rows per `SkillNo` + `Kind 1..3`)* | `0=投籃假動作`, `1=後仰跳投`, `2=3分線後仰跳投`, `3=勾射投籃`, `4=空中拉桿投籃` … `80=瞬間後退防守`, `81=終極火鍋`, `82=不撓的封阻`, `83=空中拉桿灌籃`. Sent in `C2S 6113`–`6121`, `S2C 6112`–`6122`, `S2C 8008` skill bitmasks, and `P2P 1026`. |
+| **`trainingshop.txt`** | `96` | `TrainingNo`: **`0`–`95`** | `0..4=速度訓練 I..V (+1)` … `92=火鍋強化訓練 II (+2/-2)`, `93=火鍋強化訓練 III`, `94..95=籃下投籃強化訓練 I..III`. Sent in `C2S 6131`–`6137` and `S2C 6130`–`6138`. |
+| **`actionslot.txt`** | `87` | `Code`: **`10000001`–`20100111`** (`8`-digit `uint32`) | `10010001..10010003=KARA舞蹈1..3`, `10010024=拍手`, `10010025=雙手亂槍發射`, `10000081=萬聖節舞2`, `10000091=騎馬舞 #1`, `20100101=圖坦卡門 #1`, `20100111=咆嘯 #1`. Sent in `C2S 6861`–`6871` and `S2C 6860`–`6872`. |
+| **`coachcardshop.txt`** | `90` | `CardCode`: **`100101`–`400105`** (`6`-digit `uint32`) | `100101..100105=美香子教練卡 Lv.1..5 (灌籃 強化)` … `400101..400105=隨機 教練卡 Lv.1..5`. Sent in `S2C 6803`–`6809`, `S2C 8490`–`8499`, and `C2S 8491`–`8496`. |
+| **`achievereward.txt`** | `18` | `AchievementRewardNo`: **`45`–`62`** | `45=第一得分`, `46=第一籃板`, `47=第一助攻`, `48=第一封阻`, `49=第一抄截` … `58=最佳得分`, `59=最佳妙傳`, `60=重力籃板王`, `61=最強封阻王`, `62=最靈巧抄截王`. |
+
+#### C. Complete `20`-Court `StageIndex` Catalog (`map_text.pak/stage.txt`) & `25` `stage*.pak` Archives
+
+Room/Lobby/Match packets (`C2S 6040` map cycle, `S2C 6041`, `S2C 7002`, `S2C 8008`, `P2P 1101`) transmit `StageIndex` (`1`–`20`), which `map_text.pak/stage.txt` (`372` B, plain `cp950` TSV) maps non-linearly to `stage<NN>.pak` (`StagePakNum`):
+
+| `StageIndex` | `StagePakNum` (`stage*.pak`) | TW Court Name (`StageName`) | `StageIndex` | `StagePakNum` (`stage*.pak`) | TW Court Name (`StageName`) |
+| :---: | :---: | :--- | :---: | :---: | :--- |
+| **`1`** | `stage01.pak` (`1`) | 高架道路球場 | **`11`** | `stage12.pak` (`12`) | **漁人碼頭** *(TW Tamsui)* |
+| **`2`** | `stage53.pak` (`53`) | 大操場 | **`12`** | `stage13.pak` (`13`) | **行天宮** *(TW Taipei)* |
+| **`3`** | `stage03.pak` (`3`) | 工業區球場 | **`13`** | `stage14.pak` (`14`) | 維多利亞港 |
+| **`4`** | `stage04.pak` (`4`) | 鐵路 | **`14`** | `stage49.pak` (`49`) | **台北夜間球場** *(TW Taipei)* |
+| **`5`** | `stage54.pak` (`54`) | 黃金海岸球場 | **`15`** | `stage07.pak` (`7`) | 橫濱球場 |
+| **`6`** | `stage06.pak` (`6`) | 游泳池 | **`16`** | `stage44.pak` (`44`) | 南大門球場 |
+| **`7`** | `stage10.pak` (`10`) | 灰色地帶 | **`17`** | `stage51.pak` (`51`) | 美國街頭球場 |
+| **`8`** | `stage21.pak` (`21`) | 長城腳下 | **`18`** | `stage45.pak` (`45`) | 皇家花園球場 |
+| **`9`** | `stage52.pak` (`52`) | **台北夜場** *(TW Taipei)* | **`19`** | `stage56.pak` (`56`) | 夜間大操場 |
+| **`10`** | `stage15.pak` (`15`) | **凱達格蘭大道** *(TW Taipei)* | **`20`** | `stage57.pak` (`57`) | Showtime Live Hall |
+
+- **Non-Selectable / Mode-Dedicated Stage Archives (`5` additional `stage*.pak` files = `25` total):** `stage02.pak`, `stage05.pak`, `stage08.pak`, `stage09.pak` (Practice/Tutorial/Event courts; `crowd_info.pak` `stage_general.bml` & `stage_full.bml` place celebrity spectators `SULLI` [`FaceID=96`, `height=169`, `items=2115771/2218021`] and `VICTORIA` [`FaceID=97`] on `stage id="2"` and `stage id="8"`), plus **`stage100.pak` (`37,306,052` B)** — the 3D Street Plaza (`CLogicLayer_VSLobby` / `Layer 62` `CInterfaceLayer_VSLobby`) world geometry containing the O/X Quiz bounding boxes defined in `minigame.pak/oxzoneinfo.bml` (`<oxzone>(2.65,0,-151.37)(22.28,0,-135.94)</oxzone>`, `<gameozone>(12.50,0,-148.70)(19.52,0,-139.17)</gameozone>`, `<gamexzone>(5.66,0,-148.70)(12.50,0,-139.17)</gamexzone>`).
+
+#### D. Mission/Quest (`mission.pak`), Room Macro Animations (`macroanim.pak`), & `CSimulator` Ballistic Polynomials (`simulator.pak`)
+
+- **`mission.pak` (`3` Plain `cp950` TSVs):**
+  - `quest_targetmode.txt` (`8` modes): `QTargetMode` `1=比賽`, `2=封阻訓練`, `3=廣場`, `4=新手教學`, `5=比賽訓練`, `6=遊戲大廳`, `7=道具商城`, `8=技能商城`.
+  - `quest_targettype.txt` (`80` objective types, `QTargetType` `1`–`608` + `datatype 0..2`): e.g., `1=完成新手教學`, `2..9=新手任務(蓋火鍋..第一時間補籃)` … `212=一週內平均抄截 %.1f 以上` … `608=試著於技能商店購買技能`.
+  - `quest_title.txt` (`94` quest titles, `QKey` `1`–`207`): e.g., `1=新手教學`, `2=封阻 練習` … `47=對話` … `207=任務: 一週內`.
+- **`macroanim.pak/animname.txt` (`1,848` B, `75` Room/Lobby Animation Mappings):** Maps `(GroupID, SlotIdx)` (`ID = 0` slots `0..4` and `ID = 100..104` slots `0..9`) to skeletal room animation clips (`ROOM_B_H_3_2` .. `ROOM_B_H_5_4`).
+- **`simulator.pak` (`shoot.bml` + `shoot_0.bml`–`shoot_32.bml`, `34` `XOR 0xFF` XML Tables):** Deterministic ballistic rim-bounce and swish solver (`CSimulator`) indexed by P2P shot trajectory/sector indices (`P2P 1004`, `1009`, `1019`, `1023`). Each `<success>` or `<fail>` branch specifies `<init><position>x0 y0 z0</position><velocity>vx0 vy0 vz0</velocity></init>`, `<time>`, `<airball>true|false</airball>`, `<fin>` terminal state, and one or more **`10`-float piecewise quadratic `<curve>` segments**:
+  ```text
+  <curve>t_end  a_x v_x x_0   a_y v_y y_0   a_z v_z z_0</curve>
+  ```
+  where airborne segments set $a_x = 0, a_y = -4.900000\ (= \tfrac{1}{2}g,\ g = -9.8\text{ m/s}^2), a_z = 0$ so peer clients evaluate $p(t) = a \cdot \Delta t^2 + v \cdot \Delta t + p_0$ identically without floating-point drift.
+
+---
+
+## 7. `libdfp.dll` Differential Binary Delta-Patching SDK
+
+Alongside `JCPatchLib.dll`, the client directory ships **`libdfp.dll`** (`PE32`), a C library implementing **DeltaFile Patch (`DFP`)** binary differential patching so incremental updater packages can patch large `.pak` or `.exe` files in place without re-downloading full archives:
+
+| Ordinal | Exported Symbol | Role in Differential Patch Pipeline |
+| :---: | :--- | :--- |
+| `0` | `dfApply` | Applies an open `.dfp` delta stream to a target file path on disk. |
+| `1` | `dfApplyH` | Applies a `.dfp` delta using open Win32 `HANDLE` descriptors. |
+| `2` | `dfApplyN` | Applies a named/indexed file entry from a multi-file `.dfp` patch container. |
+| `3` | `dfCloseDfFile` | Releases the `.dfp` handle and internal decompression buffers. |
+| `4` | `dfGetDfInfo` | Reads source/target file size, checksum, and header metadata from an open `.dfp` file. |
+| `5` | `dfGetErrorName` | Maps numeric `DFP` status codes to human-readable ASCII error strings. |
+| `6` | `dfGetExtraData` | Reads optional trailer/custom metadata embedded in the `.dfp` header. |
+| `7` | `dfGetExtraDataSize` | Returns byte length of embedded extra metadata. |
+| `8` | `dfOpenDfFile` | Opens and validates a `.dfp` differential patch file. |
+| `9` | `dfTouch` | Synchronizes output file timestamps (`FILETIME`) after delta reconstruction. |
+
+---
+
+## 8. `CDump`, `S2C 5202` (`type == 26`) Endpoint Update, & `errorreport.dll` Crash-Upload TCP Protocol
+
+`FreeStyleU_DEVM.exe` integrates two complementary crash/diagnostic telemetry pipelines:
+1. **`BugTrap` (`BT_InstallSehFilter` @ `0x00A755A0`, `BugTrap.dll` `260,608` B)**: Optional third-party crash dialog/handler initialized with application title **`"FreeStyle_TWN"`** when `BugTrap.dll` is loaded.
+2. **Built-in `CDump` (`0x00FD5E80`–`0x00FD8860`, global singleton `dword_12085A0`) + `errorreport.dll` (`40,960` B, `ImageBase = 0x10000000`, export `SendErrorReport` @ `0x10002780`)**:
+   - Compiled defaults (`0x00B1C5B0` / `0x00A74F80`, active when `dword_11B69E0` `m_CrashReport_use == 1`): host **`"report.fsonline.com.tw"`**, port **`19001`** (`0x4A39`), app tag **`"FSB_TWN"`**, build version **`4101`** (`0x1005`).
+   - **Dynamic Endpoint Override & SEH Installation via `S2C 5202` (`0x1452`, `noticeType == 26`, `26` Bytes @ `0x005F1330`):** When `+0x00 int32 == 26` (`+0x04 int32 popupFlag`, `+0x08 char szErrorReportIP[16]`, `+0x18 uint16 wErrorReportPort`), `sub_5F1330` updates `CInfoSys` (`sub_5A7CB0`) and the crash-report manager (`sub_A750F0` IP, `sub_A75180` port) and installs top-level Win32 exception filter `SetUnhandledExceptionFilter(sub_FD8860)` via `sub_A75060` (`0x00A75060`).
+   - Maintains an in-memory diagnostic ring log (`CDump::Log` @ `0x00FD6D50`, e.g., `"Loading GameModeInfo 2: %d\n"`). On unhandled SEH exception (`0x00FD8860`) or explicit dump invocation (`0x00FD5E80`, `0x00FD6490`, `0x00FD7010`), compresses the `.dmp` + log archive via `minizip.dll!?Zip@@YAHPBDHPAPBD@Z` and calls **`errorreport.dll!SendErrorReport` (`0x10002780` → inner `0x100039A0`)**, opening an **unencrypted Lurker TCP socket** (`[uint32 0, uint16 opcode, uint16 payloadLen]`, `0x100010E0`).
+
+### 8.1 `errorreport.dll` TCP Wire State Machine (`10001`–`24003`, Verified via `objdump -d`)
+
+- **Dynamic Chunk Calculation (`0x10003564` & `0x100017FB`):** Queries `getsockopt(sock, SOL_SOCKET, SO_SNDBUF, ...)` (capped at `16,384` B / `0x4000` at `0x100017FB`) and subtracts `0x10C` (`268` B framing/header reserve), yielding `maxChunkBytes = min(SO_SNDBUF, 16384) - 0x10C` (**`16,116` B / `0x3EF4`** at `16 KB` `SO_SNDBUF`).
+- **Worker Thread & Poll Timeout (`0x100038B0` & `0x100037A0`):** Background worker thread (`0x100038B0`) polls `S2C` packets (`0x10003720` switch) with an **`8.0f`-second** inactivity timeout (`float 8.0` @ `.rdata` `0x10005BF8`), logging results to `./error_report.log`.
+
+```text
+Client (errorreport.dll!SendErrorReport @ 0x10002780)    Crash / Error Report TCP Server (default :19001)
+-----------------------------------------------------    ------------------------------------------------
+ 1. TCP Connect (0x100010E0) & Protocol Version Handshake:
+    ERR C2S 10001 (0x2711, 4 B: [int32(108)]) ----------> Validate protocol version 108 (0x6C)
+                                              <---------- ERR S2C 10004 (0x2714, 0 B) Slot ready
+
+ 2. Send Crash Metadata & Total Chunk Count (0x10002D40):
+    ERR C2S 24000 (0x5DC0) -----------------------------> [str appTag("FSB_TWN"), int32 build(4101),
+                                                           int32 mode, str userId, str descSysInfo,
+                                                           int32 totalChunks]
+
+ 3. Server-Driven Pull Loop (S2C 24001 requests chunkIdx -> C2S 24002 sends chunk or EOF):
+    loop for chunkIdx = 0 .. totalChunks:
+                                              <---------- ERR S2C 24001 (0x5DC1, 4 B: [int32 chunkIdx])
+      if chunkIdx < totalChunks:
+        ERR C2S 24002 (0x5DC2, [int32(0), chunkIdx, ----> Write slice (len <= SO_SNDBUF - 0x10C = 16,116 B)
+                                chunkLen, data[len]])
+      else (chunkIdx >= totalChunks):
+        ERR C2S 24002 (0x5DC2, 8 B: [int32(1), ---------> Commit EOF (totalChunks)
+                                     int32(totalChunks)])
+
+ 4. Final Result & Disconnect (0x10003740 -> 0x10003690):
+                                              <---------- ERR S2C 24003 (0x5DC3, 4 B: [int32 resultCode])
+    (resultCode == 0 -> "Report Success"; else "Report Fail [ErrorCode : %d]" in ./error_report.log)
+```
+
+| Opcode | Hex | Dir | Exact Wire Payload Layout | `errorreport.dll` VA | Role & Behavior |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| **`10001`** | `0x2711` | **C2S** | `4` B: `[int32 protocolVer = 108]` (`0x0000006C`) | `0x10002BD0` | Initial crash-report version handshake sent immediately after `connect()`. |
+| **`10004`** | `0x2714` | **S2C** | `0` B (Empty header-only signal) | `0x10003720` (`0x10003778`) | Server slot-ready grant; immediately triggers `C2S 24000` (`0x10002D40`). |
+| **`24000`** | `0x5DC0` | **C2S** | `[LPSTR appTag, int32 buildVer, int32 mode, LPSTR userId, LPSTR descAndSysInfo, int32 totalChunks]` *(length-prefixed strings via `CPacketComposer`)* | `0x10002D40` | Transmits `"FSB_TWN"`, `4101`, crash mode, account ID, CPU/GPU/OS summary, and `totalChunks = ceil(zipBytes / maxChunkBytes)`. |
+| **`24001`** | `0x5DC1` | **S2C** | `4` B: `[int32 requestedChunkIdx]` | `0x10003720` (`0x10003755`) | Server pull request for `requestedChunkIdx`; immediately invokes `0x10002FD0` (`C2S 24002`). |
+| **`24002`** | `0x5DC2` | **C2S** | • **Data (`idx < totalChunks`):** `12 + len` B `[int32(0), int32 idx, int32 len, uint8 data[len]]` (`len <= 16,116`)<br>• **EOF (`idx >= totalChunks`):** `8` B `[int32(1), int32 totalChunks]` | `0x10002FD0` | Streams the requested `.zip` slice (`flag = 0`) or signals end-of-transfer (`flag = 1`) once `requestedChunkIdx >= totalChunks`. |
+| **`24003`** | `0x5DC3` | **S2C** | `4` B: `[int32 resultCode]` | `0x10003720` (`0x10003740` → `0x10003690`) | Final server commit status (`0` logs `"Report Success"`, non-zero logs `"Report Fail [ErrorCode : %d]"` to `./error_report.log`) and closes the socket. |
+
+---
+
+## 9. In-Game Dynamic Advertising (`IGA`) HTTP/XML Protocol (`CADManager` and `CTricodClient` v2.5)
+
+Because `dword_11B67F8` (`m_bIsAdvertisementEnabled == 1`) is compiled as `1` in `0x00AE8E10`, `FreeStyleU_DEVM.exe` embeds **`Tricod Client SDK v2.5` (`IGAWorks` / MadCow Korea)** (`CTricodClient`, `0x00CBA010`–`0x00CCCF00`) orchestrated by **`CADManager`** (`unk_11B5358`, `sub_9F17A0` @ `0x009F17A0`). This forms the client's **6th distinct network protocol** (*dormant at runtime in `TW 2013-04-16` because `sub_5B86D0()` reads `*(int32*)(CInfoSys + 6012)`, which has `0` writers in TW and always returns `0`, failing the `regionCode == 1 || regionCode == 3` gate in `sub_9F3D30` @ `0x009F3D30`*).
+
+### 9.1 Bootstrap Configuration (`0x01191100` → `sub_CBF950` @ `0x00CBF950`) & `.bml` Map Binding
+
+`CTricodClient` (`0x20238`-byte state object allocated in `0x00CBA010` → `sub_CBA710`) initializes its `28`-byte bootstrap descriptor from `.data` at `0x01191100`:
+
+| `.data` VA | Offset | Type | Compiled TW Value | Meaning |
+| :--- | :---: | :--- | :--- | :--- |
+| `0x01191100` | `+0x00` | `uint32` | `250` (`0x000000FA`) | `VERSION` (`"250"` = Tricod SDK v2.50) |
+| `0x01191104` | `+0x04` | `uint32` | `1` | SDK diagnostic log level |
+| `0x01191108` | `+0x08` | `uint32` | `2000` (`0x07D0`) | Login HTTP timeout (`ms`) |
+| `0x0119110C` | `+0x0C` | `uint32` | `3000` (`0x0BB8`) | Schedule / Impression HTTP timeout (`ms`) |
+| `0x01191110` | `+0x10` | `char*` | `"worker.igaworks.com"` (`0x010C5D4C`) | Bootstrap HTTP host (`lpszServerName`) |
+| `0x01191114` | `+0x14` | `char*` | `"IGAWebServer2.5/request_response.aspx"` (`0x010C5D60`) | Bootstrap HTTP endpoint (`lpszObjectName`) |
+| `0x01191118` | `+0x18` | `uint32` | `80` (`0x50`) | Bootstrap TCP port (`INTERNET_PORT`) |
+
+Upon Auth `S2C 1004` (`sub_72AF20` @ `0x0072AF20`), the client populates `CADManager` via `sub_9F3D30(mgr, regionCode, ukeyA, age, gender, ukeyB)` (active when `regionCode == 1 || regionCode == 3`) and calls `sub_9F1E60(mgr, *(uint8*)(CInfoSys + 6706))`:
+- Loads `ad.pak` (`ad`) → `ui_advertisement.bml` (live, `*(CInfoSys + 6706) == 0`) or `ui_advertisement_test.bml` (test, `== 1`).
+- `sub_9F2540` (`0x009F2540`) & `sub_9F2C20` parse `<ad>` child tags: `<mediaid>` (`MEDIA_KEY` stored at `mgr + 184`), `<setresourcepath>`, `<resource>`, and `<mapinfo>` (`./mapname`, `./mapid`, `./subspacesum`, `./creativesum`, `./spaceid`, `./subspace`), mapping 3D court textures (`0x00BAA300`) to Tricod ad `spaceId` slots.
+
+### 9.2 `AsyncHttpRequester` Framing & `SIGN_KEY` MD5 MAC Algorithm (`0x00CBC120`)
+
+All metadata transactions use asynchronous `WinInet` (`InternetOpenA` with `INTERNET_FLAG_ASYNC`, `0x20000`-byte = `128 KB` response buffer @ `0x00CC6C60` / `0x00CCB800`):
+- **HTTP Request Line & Header:** `POST /<objectPath> HTTP/1.0` with `Content-Type:application/x-www-form-urlencoded,*/*`.
+- **Common Form Parameters (`sub_CBAC10` @ `0x00CBAC10`):**
+  - `STATUS`: Transaction opcode (`5`, `4`, `6`, or `2`).
+  - `MEDIA_KEY`: Integer `<mediaid>` from `ui_advertisement.bml` (`*(mgr + 184)`).
+  - `UKEY_A`: User/account identifier string (`mgr + 20`).
+  - `UKEY_B`: Secondary session/channel integer (`0` default).
+  - `AGE`: Player age (`uint8` → `%d`).
+  - `GENDER`: Player gender code (`uint8` → `%d`).
+  - `VERSION`: `"250"`.
+  - `ETC_CODE`: `"000"`.
+  - `SEND_TIME`: `17`-digit local timestamp `YYYYMMDDHHMMSSmmm` (`sprintf("%.4d%.2d%.2d%.2d%.2d%.2d%.3d")`, parsed via `_atoi64`).
+  - **`SIGN_KEY` (`sub_CBC120` @ `0x00CBC120` → `sub_CC6D10` → `sub_CC6E00`):** `32`-character **UPPERCASE hexadecimal MD5** (`"%02X"`) computed over the exact ASCII preimage:
+    ```text
+    preimage = sprintf("2mad%s%d%I64dw0cdam", UKEY_A, MEDIA_KEY, SEND_TIME_int64 - (int64)MEDIA_KEY * (int64)AGE)
+    SIGN_KEY = UPPERHEX(MD5(preimage))
+    ```
+    *(Note the hardcoded MadCow salts `"2mad"` prefix and reversed `"madc0w"` suffix `"w0cdam"`!)*
+
+### 9.3 `STATUS` Opcodes, `IMP_DATA` Grammar, `<tricod_response>` XML, & Creative Downloads
+
+| `STATUS` | SDK Function & VA | Request Extra Fields | Response `<tricod_response>` Elements & Client Action |
+| :---: | :--- | :--- | :--- |
+| **`5`** | `Login` (`sub_CBAA90` @ `0x00CBAA90`, `52`-byte `STricodLoginInit` `*a2 == 52`) | Common params only | Parses `<result>`/`<errorcode>` (`0x00CC2C20`) and `<server sendinterval="N">host:port/path</server>` (`0x00CC22C0`), redirecting future requests to the assigned worker endpoint. |
+| **`4`** | `Request_Schedule` (`sub_CBADD0` @ `0x00CBADD0`, empty impression queue) | Common params only | Parses `<spaces sid="..." schedule_key="..." ckey="..." impduration="..." type="..." sizex="..." sizey="..."/>` and creative child attributes (`fname`, `uri`, `size`, `md5`) (`0x00CC2400`). |
+| **`6`** | `Request_Schedule` + `Notify_Impression` (`sub_CBADD0` @ `0x00CBADD0`) | Common params + `IMP_DATA` | Atomically flushes queued ad impressions while fetching the next schedule. |
+| **`2`** | `Notify_Impression` (`sub_CBB410` @ `0x00CBB410`, triggered by `SEND_SAVEDATA_SERVER` cmd `11`/`12`) | Common params + `IMP_DATA` | Flushes accumulated court ad exposure timers on match exit (`0x0068E7D0`), `Alt+F4` (`WM_SYSKEYDOWN` `VK_F4`), or `WM_DESTROY` (`0x00B1D1A0`). |
+
+- **`IMP_DATA` Serialization Grammar (`0x00CBB0D0`–`0x00CBB240`):**
+  - Static texture exposure: `impressionType=static:campaign=%d:time=%d:space=%d`
+  - Dynamic stream start: `impressionType=dynamaic:mode=start:campaign=%d:space=%d` *(exact SDK spelling `"dynamaic"`)*
+  - Dynamic stream end: `impressionType=dynamaic:mode=end:campaign=%d:space=%d:impressionTime=%d`
+- **Creative Texture Download (`sub_CBB670` @ `0x00CBB670` / `sub_CBBA50`):** Issues `HTTP/1.0 GET <creative_uri>?aaa=<ckey>` (`?aaa=%s` / `?aaa=%d`), verifies `size` and lowercase `md5` (`"%02x"`), and writes the cached texture to `.\s<sid>_c<ckey>` (`"s%d_c%d"`) for D3D8 billboard substitution (`0x00BAA300`).
+
+---
+
+## 10. `HackShield.hsb` (`11,368` Bytes) Anti-Cheat Signature Container and `HSUpdate.exe`
+
+The root workspace file **`HackShield.hsb` (`11,368` bytes)** is the AhnLab **`HSBGen`** server/client signature database consumed by `AntiCpXSvr.dll` to synthesize `S2C 6381` (`AHNHS_TRANS_BUFFER`) live memory/file challenges and validate `C2S 6382` responses:
+
+### 10.1 Binary Header & `5`-Entry Section Directory (`+0x00..+0x69`)
+
+| Offset | Size | Type | Value in `TW 2013-04-16` `HackShield.hsb` | Description |
+| :--- | :---: | :--- | :--- | :--- |
+| `+0x00` | `4` B | `uint32` | `0x000F7045` (`45 70 0F 00`) | `.hsb` container magic signature |
+| `+0x04` | `16` B | `uint8[16]` | `47 D6 17 BD C9 EA C1 4F A9 FC 6F AA 87 5F E3 94` | Container integrity MD5/MAC |
+| `+0x14` | `4` B | `uint32` | `0x00000000` | Container flags |
+| `+0x18` | `2` B | `uint16` | `5` (`0x0005`) | Section directory entry count |
+| `+0x1A` | `80` B | `SHsbSec[5]` | `5 × 16` B (`[char name[8], uint32 offset, uint32 size]`) | Section table (`+0x1A..+0x69`) |
+
+| Entry | `name[8]` | `offset` | `size` | Exact Decoded Payload Layout |
+| :---: | :--- | :---: | :---: | :--- |
+| **`[0]`** | `"TOOLINFO"` | `0x0000006A` | `38` B | ASCII generator stamp: `"HSBGen.exe:1.0.5.8\|HSBGen.dll:1.0.11.0"`. |
+| **`[1]`** | `"SVRCONF"` | `0x00000090` | `16` B | `00 51 00 03 01 00 11 18 18 10 00 03 02 03 05 03` (`AntiCpXSvr` policy flags & check intervals). |
+| **`[2]`** | `"MEMCRC"` | `0x000000A0` | `8,808` B | **`20`-byte header** (`[uint32 ver=0x0A28, uint32 imageBase=0x00400000, uint32 regionCount=1, uint32 textRVA=0x00001000, uint32 textVirtualSize=0x008937A5]`) + **`2,197 × uint32` (`8,788` B)** per-`4 KB` `.text` page CRC table (`ceil(0x008937A5 / 0x1000) + 1 = 2,197` words; `20 + 8,788 = 8,808` B exact). *(Note: `0x008937A5` targets packed retail `FreeStyle.exe`, whereas `FreeStyleU_DEVM.exe` has unpacked `.text` size `0x00C6C000`.)* |
+| **`[3]`** | `"FILEHASH"` | `0x00002308` | `2,400` B | **`100 × 24`-byte** (`2,400` B exact) allowed PE/module hash records: `[uint32 buildOrModuleId, uint32 fileByteLength, uint8 digest[16]]` (e.g. Record `0`: `id=0x002DA489`, `size=1,085,376` B; Record `1`: `id=0x002ED2A8`, `size=1,008,064` B). |
+| **`[4]`** | `""` (`\0`) | `0x00000000` | `0` B | Null-terminator sentinel entry (`0x2308 + 2,400 = 0x2C68 = 11,368` B EOF). |
+
+In addition, `FreeStyleU_DEVM.exe` statically links AhnLab's **`HSUpdate` bootstrapper (`[AHNHSUPDA]` / `[AHNHSUPDW]`, `0x00CCD018`–`0x00CCFF50`)**, which invokes `HackShield\HSUpdate.exe` (or `env\HSUpdate.env`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`) with an event synchronization handle prior to `_AhnHS_InitializeA` (`0x005A4F80`; note `0x005A4BE0` is unreferenced dead code).
+
+### 10.2 `HackShield/HSUpdate.env` (`348` B) — AhnLab Update-State Journal
+
+`HackShield/HSUpdate.env` (shadow copy probed as `\hshield\hsupdate.env`, string at `ehsvc.dll` file offset `0x20551`) is **not** an INI/XML file despite the extension. It is a flat binary **update-state journal** written by `HSUpdate.exe` (`PE32`, `179,712` B; `.rdata` version string `"Version 2.0 (hs version 5.7.6.502)"` @ `0x4D24`; single-instance mutex `"mtx_hsupdate"` + `Global\EF81BA4B-4163-44f5-90E2-F05C1E49C12D`; window class `"hsupdate_class"`) and the `AhnUpCtl.dll` / `AhnUpGS.dll` pair.
+
+**Fixed header (`+0x000..+0x01D`, `29` B):**
+
+| Offset | Size | Type | Value (`TW 2013-04-16`) | Meaning |
+| :--- | :---: | :--- | :--- | :--- |
+| `+0x000` | `10` B | `uint8[10]` | `55 45 0C E6 48 FA 04 EA AE B2` | Header magic (`"UE"` + `0xE60C4555`-class constant) |
+| `+0x00A` | `4` B | `uint32` | `6` | Section `0` length |
+| `+0x00E` | `6` B | `uint8[6]` | `33 EC 5C 4B FF 1E` | Module-build token (obfuscated) |
+| `+0x014` | `4` B | `uint32` | `5` | Section `1` length |
+| `+0x018` | `5` B | `uint8[5]` | `37 EF 56 48 FB` | `AhnUpCtl.dll` version token (obfuscated) |
+
+**Record stream (`+0x01D..+0x12B`, `10` records).** Each record is a bare `uint32 len` + `len` obfuscated payload bytes — the same `uint32`-length-prefixed framing used by `PGFN` entry headers, minus the name:
+
+| `#` | Offset | `len` | Payload (hex) |
+| :---: | :--- | :---: | :--- |
+| `0` | `0x01D` | `1` | `34` |
+| `1` | `0x022` | `1` | `34` |
+| `2` | `0x027` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 ED 52 2F 99 CB 26 E6 71 6C 7E 4E C6 73 62` |
+| `3` | `0x042` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 FC 57 1A 9C D0 33 D9 11 F4 59 2D 8B 8D 92` |
+| `4` | `0x05D` | `56` | `0C 92 AE 4E E6 6E 5E 4E 89 FC 5B 0C E8 05 B0 F2 69 70 4E AE 06 F3 3B DF 44 EF 44 37 93 F5 0D E4 2B 0E B3 DE 4B F9 47 65 71 0E B0 91 A6 ED 0E E5 2B 14 A3 A0 BB 0B 89 F8` |
+| `5` | `0x099` | `35` | `17 EC 5E 4E E6 6E 5E 4E 89 EE 44 25 E0 31 D9 46 C6 6E 7E 4E C6 73 15 99 FF 1E 9E 46 91 E9 6D 22 A0 F4 41` |
+| `6` | `0x0C0` | `24` | `2C 92 AE 4E E6 6E 5E 4E 89 ED 4F 3F 86 9A 9E 4E C6 6E 7E 4E C6 73 6B 4C` |
+| `7` | `0x0DC` | `22` | `22 EE 5E 4E E6 6E 5E 4E 89 FB 4A 0A FB 10 B8 C5 7F 13 AC AA 3E 83` |
+| `8` | `0x0F6` | `22` | `22 EE 5E 4E E6 6E 5E 4E 89 FB 4A 0A FB 10 B8 C5 66 3F CC 0A 89 ED` |
+| `9` | `0x110` | `23` | `23 EC 5E 4E E6 6E 5E 4E 89 EE 4A 20 E7 29 DB 20 FB 0B C9 57 C0 7F 5A` |
+
+Records `2..9` share a `5`-byte preamble `?? EC|EE 5E 4E E6 6E 5E 4E` (record-tag + ASCII two-char code) followed by a `len-5` body, so the journal is a `(tag, code, value)` triple table describing the installed HackShield module set.
+
+**Trailer (`+0x12B..+0x15C`, `49` B).** The framing reverts to length-prefixed tokens, but with two literal ASCII tokens spliced in:
+
+| Offset | Bytes | Reading |
+| :--- | :--- | :--- |
+| `+0x12B` | `48 4D` (`"HM"`) | literal token `HM` (HackShield module manifest) |
+| `+0x12D` | `0A 00 00 00` + `23 F3 50 BE 1E 9A 9C 4E E4 62` | `len = 10` manifest digest |
+| `+0x13B` | `04 00 00 00` + `37 E4 6E 4E` | `len = 4` value |
+| `+0x143` | `04 00 00 00` + `31 E3 61 B4` | `len = 4` value |
+| `+0x14B` | `01 00 00 00` + `35` (`'5'`) | `len = 1` ASCII digit |
+| `+0x150` | `49 50` (`"IP"`) | literal token `IP` — **transport selector** |
+| `+0x152` | `01 00 00 00` + `30` (`'0'`) | `len = 1` slot `0` |
+| `+0x157` | `01 00 00 00` + `35` (`'5'`) | `len = 1` slot `5` |
+
+The closing `"IP" "0" "5"` triple is the **AhnLab update-site selector**: `IP` names the transport and `0`/`5` are the primary and fallback site slots resolved through the `AhnUpCtl.dll` site `.ini` chain (`0` = direct `AhnUpCtl` HTTP, `5` = `AhnUpGS` proxied).
+
+**Cipher analysis — verified negatives** (recorded so this is not re-derived): the payloads are **not** single-byte XOR (`256`-key sweep peaks at `~48 %` printable text), **not** repeating-key XOR for any key length `1..12` (no key satisfies the printable constraint over even one full record), **not** whole-stream `rotl`/`rotr` `1..7`, **not** nibble-swapped, and **not** plaintext `cp950` / `cp949` / UTF-16LE at *any* of the `86` tested byte alignments. The **low-nibble histogram is heavily skewed to `0xE`** (`64/265` payload bytes) while the **high nibble spreads across all `16` values** — the signature of a **nibble-oriented stream cipher keyed from the 10-byte header** (the `Bz32Ex.dll` BZIP2-RPC transform family also used for `hshield.dat` (`160` B) and `3n.mhe` (`486,091` B)).
+
+Because `HSUpdate.exe` reads this journal before `_AhnHS_InitializeA` (`0x005A4F80`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`), emulators that stub out the anti-cheat plane must ship this file **pre-baked** (a zero-length/truncated journal aborts the `mtx_hsupdate` bootstrap and leaves `HSSERVERINTERLOCK` retrying instead of failing fast).
+
+### 10.3 Complete `HackShield/` Update-Stack Binary Inventory & String Map
+
+The game links the AhnLab update stack in **two generations**: the legacy static one compiled into `FreeStyleU_DEVM.exe` (`[AHNHSUPDA]`/`[AHNHSUPDW]`, `0x00CCD018`–`0x00CCFF50`) and the **on-disk `HackShield/` + `HackShield/Update/` tree** actually shipped with `TW 2013-04-16`. The tree is `18` PE32 modules totalling `3,238,152` B:
+
+| Module | Bytes | MD5 | Role / Distinguishing Strings |
+| :--- | ---: | :--- | :--- |
+| `HackShield/ehsvc.dll` | `196,608` | `7577b7e32d1836b6760885f45395e857` | **`EhSvc` interlock service** consumed by `_AhnHS_InitializeA` (`0x005A4F80`). Probes `hshield\hsupdate.env` (offset `0x20551`). |
+| `HackShield/HSInst.dll` | `208,216` | `5317592df2c9dca9848ac750b282b76b` | **The `.env` reader**: literal `"HSUpdate.env"` at `0x14140`; PDB `T:\AhnLab\Product\HackShield\Messiah\Trunk\Src\Update\HSINST\Release\HSInst.pdb` (build label `Messiah`). |
+| `HackShield/AhnUpCtl.dll` | `166,632` | `ac9fcf6413bb1c121b28012ea125c10f` | **14 exports** (`AhnUpCtl_GetInfo`, `…GetInfo2`, `…GetInstalledPdList`, `…GetInstalledPdCount`, `…GetInstalledAndNeighborsPdList`, `…GetMainFile`, `…GetPPAuthInfo`, `…GetPd`, `…GetPdList`, `…GetSection`, `…GetSubPdList`, `…GetTList`, `…GetText`, `…GetType`). Contains the **AhnLab product-name registry map**: `HSUpdate.exe` → product `HackShield For Game Service`; plus `ASyncUpdate.exe` (`V3PPC1`), `XUpdate.exe` (`XUpdate`/`MyKeyDefense`), `MUpdate2.exe`, `SUpdate.exe` (`SUpdate5`), `MUpdate.cfg`, `MFAgent.exe` (`MyAntivirus`). |
+| `HackShield/Update/ahnupctl.dll` | `166,632` | `ac9fcf6413bb1c121b28012ea125c10f` | **Byte-identical copy** of `HackShield/AhnUpCtl.dll` (same MD5) — the updater keeps a working copy under `Update/`. |
+| `HackShield/AhnUpGS.dll` | `183,648` | `0611ecc4fe23d2967580cc80459d33f3` | **HTTP patch-URL engine**: exports `AhnUp_GetPatchURL`, `AhnUp_SetPatchURL`, `AhnUp_SetDefaultPatchURL`, `AhnUp_ClearPatchURL`; WinINet `HttpOpenRequestA`/`HttpSendRequestA`/`HttpQueryInfoA`/`InternetCrackUrlA`/`InternetCanonicalizeUrlA` + `URLDownloadToFileA` (urlmon); UA `HttpApp/1.0`; temp file `hsupdate.ex-`; log `supdate.log`; `AhnlabSecretKey`. |
+| `HackShield/HSUpdate.exe` | `179,712` | `c7d13e72cfc78dfc3db71a3b819025fa` | Update bootstrapper (§10.4): `mtx_hsupdate`, `Global\EF81BA4B-4163-44f5-90E2-F05C1E49C12D`, class `hsupdate_class`, `Version 2.0 (hs version 5.7.6.502)`. |
+| `HackShield/Update/autoup.exe` | `256,112` | `f38dfd2c5111bbbbe073f2579f19ed29` | **Legacy (2011-08-04) updater**, imports only `AhnUpCtl_GetInfo` from `AhnUpCtl.dll`; spawns `EndeSvc.exe`; no WinINet — all HTTP goes through `AhnUpGS`. |
+| `HackShield/3n.mhe` | `486,091` | — | Encrypted HackShield module archive (`.mhe`) — server-side `MEMCRC`/`FILEHASH` source. |
+| `HackShield/v3hunt.dll` | `142,048` | `81d15f4d059dfcf61feee9de5c2296f7` | Memory-scan engine (`v3` = V3 product line; `Hunt` = signature hunt). |
+| `HackShield/v3warpds.v3d` / `v3warpns.v3d` | `48,808` / `70,911` | — | `.v3d` encrypted signature/pattern databases (desktop/service variants). |
+| `HackShield/v3pro32s.dll` / `Update/v3bz32.dll` / `Bz32Ex.dll` | `88,800` / `88,824` / `88,808` | `3a8d7c37…` / `879c70dc…` / `dab96d25…` | V3 process/BZIP module set. |
+| `HackShield/V3INetGS.dll` / `AspINet.dll` | `43,712` / `37,012` | `c42847fc…` / `ee2de1cd…` | Game-service (`GS`) network shims. |
+| `HackShield/Update/ahni2.dll` | `80,584` | `ab66ed78dfb5f9d798df02944040372e` | Installer helper #2 (`AhnI2`). |
+| `HackShield/hslogmgr.exe` | `113,344` | `ceb6c2c0d5601691d9f8d45c89c2bf77` | Log/report uploader: `www.ahnlab.com`, `www.ahnlab.co.jp`, `global.ahnlab.com`, `…/ahn_report.asp`, `…/securitycenter/vir`. |
+| `HackShield/ahnrpt.exe` | `1,131,776` | `aaee15f57808d1bd42159d573768d54d` | Large report packer (MFC) driven by `ahnrpt.ini`. |
+| `HackShield/mspatcha.dll` / `psapi.dll` | `27,136` / `20,480` | `c9a12496…` / `29d44581…` | Microsoft redistributables (`mspatcha` = binary-delta apply, `psapi` = process enumeration shim). |
+
+#### 10.3.1 Non-PE State Files in `HackShield/`
+
+| File | Bytes | Encoding | Exact Content |
+| :--- | ---: | :--- | :--- |
+| `bldinfo.ini` | `75` | ASCII INI | `[Build]` `BuildNumber=4.3.30.0` · `State=1` · `Registry=1` · `WindowTitle=0` · `UpdateFlag=1` |
+| `hshield.dat` | `160` | **Opaque binary** | `dc 07 09 00 00 00 0d 00 0b 00 11 00 04 00 5d 01` then `144` high-entropy bytes. Header decodes as `uint16` LE: `2012` (`0x07DC`) · `9` · `0` · `13` · `11` · `17` · `4` · `349` (`0x015D`) — consistent with a `(year=2012, …)` build/session stamp followed by an encrypted blob. Not length-prefixed records. |
+| `ahnrpt.ini` | `267` | ASCII INI | `[Info]` `SupporterEMail=hs_log@ahnlab.com` (empty `UserName/UserEMail/UserCompany/UserTel/Comment/MailSubject`); `[UserSuspiciousFiles] 00..` empty; `[Attach] 00..` empty; `[Manual]` `SupporterName=HackShield Customer Support`, `SupporterEMail=Customer@ahnlab.com` |
+| `Update/user.dat` | `240` | **Opaque binary** | `7d ca f7 fc 91 87 62 33 …` — `240` high-entropy bytes, **no** ASCII or length framing; a per-install updater state token (regenerated, not protocol-relevant). |
+| `Update/supdate.log` | `613,860` | **Opaque / encrypted log** | `AhnUpGS`'s `supdate.log`; body is a uniform high-entropy stream with a repeating `8`-byte record prefix `_ <Y $ T …` and a constant `15`-byte run visible near `+0x0F`. Written by the encrypted logger, not by `printf` — do **not** expect plaintext `[INFO]` lines. |
+| `Update/patch/`, `Update/win/` | — | directories | Staging trees for `Fullfileinfo.patch`-style downloads (empty in this snapshot). |
+
+#### 10.3.2 `HSUpdate.exe` — Verified Call Graph & GUI Surface
+
+Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ `0x1000`–`0x4A00`) shows the process is a **thin Win32 progress dialog** with no crypto and no sockets:
+
+| Element | Value |
+| :--- | :--- |
+| Imports (`objdump -p`) | `KERNEL32` (`CreateMutexA`, `CreateEventA`, `SetEvent`, `ResetEvent`, `CloseHandle`, `SleepConditionVariableCS`, `WakeAllConditionVariable`, `GetLastError`, `GetCurrentDirectoryA`, `InitializeCriticalSectionAndSpinCount`, `LeaveCriticalSection`, `DeleteCriticalSection`), `USER32`, `GDI32`, plus MSVC runtime DLLs (`MSVCP140`, `VCRUNTIME140`, `api-ms-win-crt-*`). **No `WININET`, no `WS2_32`, no `urlmon`.** |
+| Mutex | `CreateMutexA(0, FALSE, "mtx_hsupdate")` — per-process updater serialization |
+| Global mutex | `CreateMutexA(0, FALSE, "Global\\EF81BA4B-4163-44f5-90E2-F05C1E49C12D")` — machine-wide; second instance blocks |
+| UI strings | `hsupdate`, `hsupdate_class`, `ListBox`, `msctls_progress32`, `Tahoma`, `Error!`, `Failed to create user interface.`, `Exception!`, `An exception occured while trying to update`, `done!` |
+| Version banner | `"Version 2.0 (hs version 5.7.6.502)"` @ `.rdata 0x4D24` |
+| PDB | `C:\Windows.old\Users\kaokao\Desktop\_\HackShield-bypass-master\Release\hsupdate.pdb` |
+
+> **Emulator note:** the `.env` journal, `hshield.dat`, `user.dat`, and `supdate.log` are *state*, not protocol. Nothing in `HSUpdate.exe` reads the network: the only module that performs HTTP is `AhnUpGS.dll`, invoked from `AhnUpCtl.dll`-governed paths that in this build are **not reached** (no patch URL is configured — `AhnUp_SetDefaultPatchURL` is never called with a live host in the shipped tree). A private server can therefore ship the `HackShield/` tree verbatim, or stub `_AhnHS_HSUpdateEx` entirely as described in §10.2.
+
+---
+
+## 11. Master Hardcoded Constants, Cryptographic Seeds, URLs, & Developer Backdoors Reference
+
+Every hardcoded cryptographic constant, protocol magic, network endpoint, anti-cheat credential, registry path, and developer/QA backdoor compiled into `FreeStyleU_DEVM.exe` and its companion PE binaries (`TW 2013-04-16`) is consolidated below for rapid emulator and auditing lookup:
+
+| Category | Exact Compiled Constant / Literal | Binary & Virtual Address | Exact Protocol / Runtime Role |
+| :--- | :--- | :--- | :--- |
+| **Protocol Build Magic** | `"A187FC0631150D53"` (`17` B w/ NUL) | `FreeStyleU_DEVM.exe` (`0x00728EC0`, `0x005F5330`, `0x00648340`, `0x006883D0`, `0x005FC500`) | Mandatory `17`-byte client protocol token embedded in `C2S 15001` (`+0x00`), `C2S 1003`/`1023` (`+0xBC` / `+0x76`), and `C2S 1031` (`+0x9B`). |
+| **`CTCPPacketCoder` Masks** | `0x453AAF39` (`skey`) · `0x177EDF12` (`ckey`) · `0xAAAAAAAA` / `0x55555555` · `0x0FFF` / `0x0CCC` | `FreeStyleU_DEVM.exe` (`0x005C8D60`, `0x00C72F40`, `0x00C78640`) | Unaligned `S2C 11` (`+3`, `+7`) XOR key recovery masks, TX/RX rolling-XOR stream state seeds, and `12`-bit initial sequence masks. |
+| **Patch Manifest Master Key** | `"JCEntertainment"` (`15` B) → `MD5 = 92dbde952a9b3a38cd874ed79652c4b6` · Build key `"23514"` | `JCPatchLib.dll` (`.rdata` `0x1004E52C`, `0x100439F0`–`0x10043F90`) | Stage-1 128-bit `RC4-MD5` master key unwrapping the `64`-hex header of `Fullfileinfo.patch` / `Deltainfo.patch` / `Compress.patch`. |
+| **`.pak` / CLI XOR Keys** | `0xFF` (`*.bml`) · `0x98` (`sound.pak` licensed `.mp3` BGM → `AIL_quick_load_mem`; `text_data.pak` `cp950` & `curse.txt` `cp949` are plaintext) · `0x1E` (`CLI` `v73 == 4` hex ID/PW) | `FreeStyleU_DEVM.exe` (`0x0058E1D0`, `0x005610D0`, `0x007292D0`) | Single-byte XOR stream obfuscation keys for packed XML/BML configs, licensed `.mp3` audio streams, and CLI hex-encoded credentials. |
+| **Single-Instance Mutex** | `"ghdtjddlf"` (`홍성일` on Korean 2-beolsik keyboard) | `FreeStyleU_DEVM.exe` (`WinMain` `0x005C9EF0`) | Win32 named mutex blocking multi-client execution (`ERROR_ALREADY_EXISTS`). |
+| **HackShield Active TW Creds** | IP `"203.73.22.88"` · `GameCode = 1017` (`0x03F9`) · Key `"8AC69DCB2DC90E845A573344"` · `dwOption = 0x02883D5E` | `FreeStyleU_DEVM.exe` (`0x005C87D0`, `0x005A4F80`) & `hs_config.pak` | Active Taiwan AhnLab HackShield update server, game code, and 24-char license key (`m_Hsconfignouse == 1` hardcodes all three in `0x005A4F80`). |
+| **HackShield Dead Fallback** | `GameCode = 1004` (`0x03EC`) · Key `"AE4E1F007A8D1700"` | `FreeStyleU_DEVM.exe` (`0x005A4BE0`, **`0` callers**) | Legacy Korean HackShield credentials inside unreferenced dead function `sub_5A4BE0`. |
+| **HackShield QA Bypass File** | `"c:\\windows\\fsbtest\\fsbtest.txt"` starting with `"FSBTOURNAMETTEST"` · Recovery switch `"/ASRY"` | `FreeStyleU_DEVM.exe` (`0x005A4F80`, `dword_11B69E4 == 1`; `0x00CCD686`) | Downgrades HackShield `dwOption` bitmask from `0x02883D5E` (`42483134`) to `0x00083DBE` (`540094`) for offline/LAN tournament machines; `"/ASRY"` is AhnLab's self-recovery relaunch switch. |
+| **Developer `$` Cheat Gate** | `"C:\\WINDOWS\\system32\\CheatSetting.txt"` → `$lv`, `$tr`, `$champ`, `$point`, `$cash`, `$train`, `$skill`, `$style`, `$buyskillslot`, `$tourn`, `$OMT` | `FreeStyleU_DEVM.exe` (`0x00AE7190` `byte_11B67E8`, `0x00AE71D0`, `0x00AE7560`–`0x00AE81E0`) | Local file-existence gate unlocking all `11` Lobby `$` cheat commands (`C2S 40001` `12` B `[cmdType, arg, -1]` ↔ `S2C 40000` `0x00AE81E0`); Operator `"//rt <gameID>"` (`bIsOperator != 0`) sends `C2S 40002` (`15` B) ↔ `S2C 40003` (`19`/`23` B MMR). |
+| **SNSD 3D Plaza Emotes** | `1: "/런데빌런"` · `2: "/Oh!"` · `3: "/Hoot"` · `4: "/더보이즈"` · `5: "/Gee"` (`anim [45, 121..125]`) | `FreeStyleU_DEVM.exe` (`sub_A74210 @ 0x00A74210`, `.rdata` `0x010B1A90`) | Built-in Girls' Generation (SNSD) slash-command dance emotes registered in 3D VSLobby / Plaza (`C2S 9110`). |
+| **Crash-Report TCP Defaults** | `"report.fsonline.com.tw"` : `19001` · `"FSB_TWN"` · build `4101` · ver `108` (`0x6C`) · `8.0f`s timeout · `"FreeStyle_TWN"` | `FreeStyleU_DEVM.exe` (`0x00B1C5B0`, `0x00A74F80`, `0x00A755A0`) & `errorreport.dll` (`0x10002BD0`, `0x10005BF8`) | Default Crash-Upload TCP server (`S2C 5202` `type == 26` overrides IP/port at runtime) and `BugTrap.dll` application title. |
+| **`QuickConnection.bml` Dev LAN** | `<ip>10.255.255.153</ip>` · Login `<port>10001</port>` · Game `<port>10000</port>` · `<connect>0</connect>` | `FreeStyleU_DEVM.exe` (`0x00B1A350`–`0x00B1C1C0`, `0x011FA61C`) | Internal JoyCity developer LAN quick-login / auto-room configuration loader. |
+| **`CTricodClient` IGA SDK v2.5** | `"worker.igaworks.com"` : `80` · `"IGAWebServer2.5/request_response.aspx"` · MD5 salts `"2mad"` ... `"w0cdam"` · `"250"` | `FreeStyleU_DEVM.exe` (`0x01191100`, `0x00CBC120`) | Embedded MadCow/IGAWorks HTTP ad client & `SIGN_KEY` MAC preimage salts (*dormant in TW: `CInfoSys+6012 == 0`*). |
+| **Macro Option Default IDs** | `3910421, 3910431, 3910441, 3910451, 3910461, 3910471, 3910481`, and `5 × 3910491` (`v27[7..11]`) | `FreeStyleU_DEVM.exe` (`0x0077DBF0`, `C2S 7111`) | Hardcoded `12`-slot macro image item codes written at `+0x00..+0x2F` of `C2S 7111` (`172` B; note slots `7..11` repeat `3910491`). |
+| **ENet Custom Protocol Cmd** | `0xFF82` · `MTU = 1400` · `2` channels | `FreeStyleU_DEVM.exe` (`FSP2PNetEnet*` `0x00C6FA00`) | Modified ENet UDP header signature selected when `S2C 32100 +0x08 == 2` (incompatible with stock vanilla ENet peers). |
+| **Dormant / Legacy Artifacts** | • `0x005C85B0`: Hardcoded Korean `cp949` firewall prompt (`0` callers)<br>• `dpnet.dll` (`CLSID_DirectPlay8Peer`, `0` callers)<br>• `"http://gateway.fsbb.jp/..."` (dormant JP gateway URL in `.rdata`)<br>• `"SOFTWARE\\JCEntertainment\\FreeStyle2008"` (Win32 Registry path)<br>• `"libdft.dll"` (`JCPatchLib.dll` `.rdata` diagnostic string typo for `libdfp.dll`) | `FreeStyleU_DEVM.exe` & `JCPatchLib.dll` | Verified dead/legacy cross-regional remnants retained by the MSVC linker; none are invoked during Taiwan `TW 2013-04-16` execution. |
+
+### 11.1 Complete `TW 2013-04-16` Client PE Binary & Archive Corpus Inventory
+
+All `10` PE32 executables and dynamic-link libraries (`FreeStyleU_DEVM.exe` + `9` companion `.exe`/`.dll` modules), `HackShield.hsb`, and the `811` `PGFN` v2 `.pak` archives in `/home/user/FSSB_TW_2013-04-16` are fingerprinted below:
+
+| Binary / Artifact | Exact Byte Size | MD5 Digest | Architecture / Subsystem & Protocol Role |
+| :--- | :---: | :---: | :--- |
+| **`FreeStyleU_DEVM.exe`** | `14,745,600` B | `59ae92d0f97ca7867651fa80aeec8960` | Unpacked `x86` PE32 main game client (`ImageBase 0x00400000`, `59,141` functions): Primary TCP (`413` C2S / `526` S2C), Observer TCP (`9`), Match P2P UDP (`111` + `4` probes), `CTricodClient` HTTP (`4`), `CDump`, HackShield (`1017`), `CSecureManager`, `PGFN` `.pak` VFS. |
+| **`FSLauncher.exe`** | `2,400,256` B | `8a330e42b6e7650a3b15923f1e4e1ef5` | MFC `x86` PE32 launcher: fetches `FSLauncherVck_TWN.vck` + `Launcher.mst`, embeds IE WebBrowser via `cwebpage.dll`, runs `JCPatchLib.dll` patcher, spawns `FreeStyle.exe <AuthIP>:<Port>`. |
+| **`FSLauncherUpdator.exe`** | `24,576` B | `b2abe8452317a03ea6b5b7af33d4221d` | Self-updater helper spawned when `FSLauncherVck_TWN.vck` version exceeds `FSLauncher.exe`, replacing the launcher binary and relaunching. |
+| **`JCPatchLib.dll`** | `413,696` B | `7b418f7cfed192bd21148cbaa507bc59` | Patch engine (`ImageBase 0x10000000`): two-stage `RC4-MD5` (`"JCEntertainment"` → `"23514"`) `.patch` decryptor, HTTP chunk fetcher, `minizip.dll` + `libdfp.dll` orchestrator, `PGFN` `.pak` repacker. |
+| **`BugTrap.dll`** | `260,608` B | `250ae3506c25f3c1395a002ac90a1d34` | Third-party IntelleSoft crash-dialog / minidump helper (`"FreeStyle_TWN"` app title configured in `0x00A755A0`). |
+| **`libdfp.dll`** | `163,840` B | `81eae3a9eac2a71c29f332b2241a25e6` | Binary delta-patch library (`dfOpenDfFile`, `dfApplyDiffToFile`, `dfCloseDfFile`) invoked by `JCPatchLib.dll` for `Deltainfo.patch` `.dfp` updates. |
+| **`minizip.dll`** | `118,784` B | `994580c8089d38c59c09cb5899695c82` | `zlib` / PKZIP archive library used by `JCPatchLib.dll` (`.pak` / patch extraction) and `CDump` (`.dmp` + log `.zip` packaging before `SendErrorReport`). |
+| **`DSETUP.dll`** | `60,416` B | `91865aec9c49bee70ed3ab5ec4365127` | Microsoft DirectX Setup helper (`DirectXSetupGetVersion`) invoked by `CInterfaceLayer_Login::sub_72C230` (`S2C 20001` → `C2S 20002` `error.log` crash telemetry); zero direct socket imports. |
+| **`errorreport.dll`** | `40,960` B | `9d82711f496866782846fb4da52b2abf` | JoyCity Crash-Upload TCP client (`SendErrorReport @ 0x10002780`): `6` plaintext Lurker TCP opcodes (`10001, 10004, 24000..24003`, `SO_SNDBUF - 0x10C` chunks). |
+| **`cwebpage.dll`** | `20,480` B | `4a157413b45164b775c7c065d243f714` | Plain-C Win32 `IWebBrowser2` OLE container (`EmbedBrowserObject`, `DisplayHTMLPage`) hosting launcher news/login web panes. |
+| **`HackShield.hsb`** | `11,368` B | `893787ca00c4d7203be8636cd7b3b1e8` *(container header MAC `47d617bd...`)* | Server `AntiCpXSvr.dll` signature container (`magic = 0x000F7045`, `5` sections: `TOOLINFO`, `SVRCONF`, `MEMCRC` `8,808` B, `FILEHASH` `2,400` B, `\0`). |
+| **`*.pak` Corpus (`811` files)** | `44` B (`gfx.pak`) – `38,939,225` B (`ActionSlot.pak`) | — | `811` `PGFN` v2 virtual-filesystem archives (`hs_config.pak`, `text_data.pak`, `script.pak`, `interface.pak`, `curse.pak`, `ActionSlot.pak`, `coachcard.pak`, `stage`/`item`/`icon`/`sound` packs). |
+

@@ -1,0 +1,659 @@
+# Volume 1: Network Transports, Wire Framing, Stream Cipher (`CTCPPacketCoder`), & Custom Float16
+
+**Target Binary:** `FreeStyleU_DEVM.exe` (FreeStyle Street Basketball Taiwan Client, Build `TW 2013-04-16`, x86 PE32, ImageBase `0x00400000`)  
+**Byte Order:** All multi-byte integers (`int16`, `uint16`, `int32`, `uint32`, `float32`, `float64`, and custom `float16`) across all TCP and UDP transports are **Little-Endian (`LE`)**.  
+**Character Encoding:** Null-terminated or fixed-width zero-padded ANSI/DBCS strings encoded in **Big5 / Windows Code Page 950 (`cp950`)** on Taiwan (`TWN`) clients.
+
+---
+
+## 1. Network Architecture & Transport Matrix
+
+The client integrates JoyCity's internal **"Lurker"** networking library (`0x00C6E450`–`0x00C79500`), pluggable **`IFSP2PNetClient`/`Server`** RakNet & ENet transports (`0x00C6F970`–`0x00C71CB0`), **`CTricodClient` (`Tricod Client SDK v2.5` / `IGAWorks`)** (`0x00CBA010`–`0x00CCCF00`), WinSock2 (`WS2_32.dll`), `WinInet`/`URLMon`, and `errorreport.dll`. **Six distinct network transports** exist in the client distribution:
+
+| Transport | Underlying Class / Singleton | Encryption / Integrity | Framing Header | Default / Negotiated Endpoint | Purpose |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Primary TCP** (Login & Game Server) | `CTCPClient` #0 (`dword_11FAA60`, Lurker C-API `0x00C6E450`–`0x00C6EAB0`) | Uncoded during `10`→`11`→`12`, then **`CTCPPacketCoder`** (`0x00C78640`) | `8` bytes (`[tag/0, opcode, payloadLen]`) | Default Login IP `203.73.22.71:10001` (`Option.ini` `[GAME]`); Game Server IP/Port handed off via `S2C 1004` / `S2C 6007` | Authentication, Channel/Lobby/3D VSLobby, Shop, Club, Room, Matchmaking, Anti-Cheat, NAT signaling (`32100`–`32118`), Match Result |
+| **2. Observer TCP** (Broadcast / Spectate Relay) | `CTCPClient` #2 (`dword_11FAA68`, `CObserverSystem` `0x00B0AEE0`–`0x00B0EA00`) | **Plaintext** (`CTCPPacketCoder` never activated; `m_bCodedSend=0`, `m_bCodedRecv=0`) | `8` bytes (`[uint32 0, uint16 opcode, uint16 payloadLen]`) | Negotiated via Primary TCP `S2C 8060`–`8065` | Uploading live match P2P frames from Broadcaster (`9000`/`9001`/`9004`/`9009` → `C2S 8061` `8` B) & streaming buffered match frames to Viewers (`9002`/`9005`–`9008`) |
+| **3. P2P Match UDP** (`RakNet` / `ENet` / `Lurker`) | `IFSP2PNetClient`/`Server` (`FSP2PNetRaknet*` `0x00C70940`, `FSP2PNetEnet*` `0x00C6FA00`, or `CUDPClient` `0x00C820C0`) + `CPacketComposer` (`0x00C6EE80`) | **Plaintext** with 1-byte additive checksum | Engine selected per match by `S2C 32100 +0x08` (`0`=RakNet, `1`=UDP, `2`=ENet `MTU=1400`, cmd `0xFF82`) + Inner `5` B (`[u8 sum, u16 op, u16 len]`) | Local ephemeral/bound UDP port; STUN/Peer/Relay `sockaddr_in` negotiated via `32100`–`32115` (`0x30`/`0x31`/`0x61`/`0x35`) | Real-time 60 Hz character movement, `float16` ball physics, shot RNG seed/curve sync, violations, possession, reliable state ACKs (`20006`) |
+| **4. Crash-Upload TCP** (`errorreport.dll`) | `errorreport.dll!SendErrorReport` (`0x10002780`, inner `0x100039A0`, S2C switch `0x10003720`; invoked by `CDump` `0x00FD5E80`/`0x00FD6490`/`0x00FD7010` + `minizip.dll`) | **Plaintext** Lurker TCP | `8` bytes (`[uint32 0, uint16 opcode, uint16 payloadLen]`) | Default `report.fsonline.com.tw:19001` (`"FSB_TWN"`, build `4101` @ `0x00B1C5B0`); dynamically updatable via `S2C 5202` (`type == 26`) | Uploading SEH minidump `.zip` archives (`C2S 10001` `4`B `108` → `S2C 10004` `0`B → `C2S 24000` metadata → `S2C 24001` `chunkIdx` ↔ `C2S 24002` chunk/EOF → `S2C 24003` `result`, `SO_SNDBUF - 0x10C` chunks up to `16 KB`, `8.0f`s timeout) |
+| **5. Patcher & Web Portal HTTP** | `JCPatchLib.dll`, `URLDownloadToFileA` (`0x005B7A60`), & `cwebpage.dll` (`0x0092A1F0`) | Plain HTTP (`GET`; `.patch` manifests use two-stage `RC4-MD5("JCEntertainment")`) | HTTP/1.0 & HTTP/1.1 | `Option.ini` `[PATCH]` (`http://patch2k8.fsonline.com.tw/TWN/`) & `[LINK]`/`[CLUBLINK]` (`wasabii.com.tw`) | Launcher self-update (`FSLauncherVck_TWN.vck`), `Fullfileinfo.patch` + `.dfp` deltas (`libdfp.dll`), Club emblems/logos, and embedded IE `HTMLWnd` portals |
+| **6. In-Game Dynamic Ad (`IGA`) HTTP/XML** *(Dormant at TW Runtime)* | `CADManager` (`0x011B5358`, `0x009F1500`) + `CTricodClient` (`Tricod Client SDK v2.5`, `0x00CBA010`–`0x00CCCF00`) | Plain HTTP `POST`/`GET` authenticated with `32`-hex **`SIGN_KEY` MD5 MAC** (`"2mad"..."w0cdam"`) | `HTTP/1.0` `x-www-form-urlencoded` → `<tricod_response>` XML | Bootstrap `http://worker.igaworks.com:80/IGAWebServer2.5/request_response.aspx` (`0x01191100`), redirected via `<server>` | Dynamic court/billboard ad scheduling (`STATUS=5/4/6`), creative downloads (`?aaa=...` → `.\s%d_c%d`), and impression telemetry (`STATUS=2`, `AD_log.txt`). *Dormant in TW because `sub_5B86D0()` (`CInfoSys+6012`) has `0` writers and returns `0` (`!= 1 && != 3` in `0x009F3D30`).* |
+
+### 1.1 Configuration & Command-Line Launch Modes (`WinMain` / `0x007292D0`)
+
+- **`Option.ini`** (`974`-byte INI file in client root, read by `FSLauncher.exe` and `FreeStyleU_DEVM.exe`):
+  - `[PATCH]`: `HTTPIP=http://patch2k8.fsonline.com.tw`, `HTTPPATH=/TWN`
+  - `[GAME]`: `IP=203.73.22.71`, `PORT=10001`
+  - `[LINK]` & `[CLUBLINK]`: Wasabii portal, billing (`BLINGY`), notice (`cwebpage.dll`), and dynamic `mark.ashx?id=%d` / `logo.ashx?id=%d` templates.
+- **`QuickConnection.bml` Developer Override (`0x00B1A350`–`0x00B1C1C0`, singleton `0x011FA61C`):** Optional plain/BML developer bypass file checked in the client root (defaults: `<ip>10.255.255.153</ip>`, `<port>10001</port>` Login / `10000` Game, `<connect>0</connect>`, `<auto>0</auto>`, `<userid>`, `<passwd>`, `<team>`, `<character>`..`<character6>`, `<mode>`, `<stage>`, `<ai>`). Absent from retail `.pak` distribution (`connect=0`).
+- **`FSLauncherVck_TWN.vck`** (`48`-byte plaintext MD5 self-update check for `/FSLauncher.exe` paired with `FSLauncherUpdator.exe` `24,576` B), **`Launcher.mst`** (`613`-byte MFC `CArchive` `JcMsgList Table` string table), **`project.xml`** (`440`-byte DFP/Packer config), and **`game.cfg`** (`3,462`-byte XML user preferences file populating `SGameOption`).
+- **Regional Selection (`TWN`):** Static constructor `CClientOption::CClientOption` (`0x00AE8E10`, invoked by CRT dynamic initializer for `0x011B67F0`; `0x005C8FB0` is a `return this;` stub) activates the Taiwan (`country = 2` `TWN`) `208`-slot profile in `FreeStyleU_DEVM.exe`.
+- **Command-Line Arguments (`0x007292D0`):**
+  1. **Standard `FSLauncher.exe` Handoff** (`"203.73.22.71:10001"`, `v73 == 1`): Connects to `203.73.22.71:10001`, executes **`C2S 3407` (`4` B: `int32(0)` at `0x00727FB0`)** → `S2C 3408` version gate (`m_Versioncheck == 1`), and displays `CInterfaceLayer_Login` (`ui_pop_login.bml`), sending `C2S 15001` (`197` B) with `"A187FC0631150D53"`.
+  2. **Publisher SSO Token Mode** (`3`–`8` tokens, `v73 in {3, 4, 6, 7}`): Pre-populates `UserID` and SSO `UKey`/auth token into `CInfoSys` before connecting.
+
+### 1.2 Lurker TCP C-API Wrappers (`0x00C6E450`–`0x00C6EAB0`)
+
+All Primary TCP and Observer TCP traffic flows through the Lurker singleton table (`dword_11FAA60` = Client 0 Primary TCP, `dword_11FAA68` = Client 2 Observer TCP):
+
+| Function VA | Lurker Role | Signature & Behavior |
+| :--- | :--- | :--- |
+| `0x00C6E450` | `TCPClientInit()` | Allocates primary `CTCPClient` (`0x8260` bytes, 32 KB ring buffer at `+0x1E`, `CTCPPacketCoder` at `+0x805C` = `+32860`). |
+| `0x00C6E520` | `TCPClientConnect(ip, port)` | Calls `CTCPClient::Connect` (`0x00C72710`), which performs the blocking `10` → `11` → `12` cipher handshake before returning `1` on success. |
+| `0x00C6E560` | `TCPClientDisconnect()` | Calls `CTCPClient::Disconnect` (`0x00C728F0`), closes WinSock handle, sets `m_bConnected = 0`, and enqueues **internal local event `5`** (`sub_C72E70(this, 5)`). |
+| `0x00C6E590` | `TCPClientReceive(outOp, outLen, outBuf)` | Pops local internal events (such as `5` = socket closed) or reads & decodes one complete packet from the 32 KB receive ring buffer (`0x00C72330`). |
+| `0x00C6E600` | `B_COM_SEND(opcode, len, buf)` | Primary C2S send entry point (`CTCPClient::Send` `0x00C72AF0`). On partial/failed WinSock send (`ret == -1` or `-2`), invokes `sub_C6E650` to transmit `C2S 32118` telemetry. |
+| `0x00C6E650` | `SendErrorTelemetry(...)` | Calls `CTCPClient::SendErrorReport` (`0x00C72940`) with `opcode = 32118` (`0x7D76`), `len = 10`. |
+| `0x00C6E8F0` | `ObsTCPConnect(ip, port)` | Connects Observer `CTCPClient` #2 **without** running the `10`/`11`/`12` cipher handshake (plaintext framing). |
+| `0x00C6E990` | `ObsTCPSend(opcode, len, buf)` | Sends an unencrypted 8-byte-framed TCP packet on Observer `CTCPClient` #2. |
+
+---
+
+## 2. Primary TCP Framing & `CTCPPacketCoder` Stream Cipher
+
+### 2.1 Unencrypted TCP Frame Layout (Handshake & Observer TCP)
+
+When `m_bCodedSend == 0` (for outgoing packets) or `m_bCodedRecv == 0` (for incoming packets), every TCP frame begins with an **8-byte plaintext header** followed immediately by `payload_len` raw payload bytes (`total_wire_bytes = 8 + payload_len`, max ring buffer window `32,768` bytes / `0x8000`):
+
+```text
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                        Reserved (0x00000000)                  |  Bytes 0..3
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|         Opcode (uint16 LE)    |     Payload Length (uint16 LE)|  Bytes 4..7
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                     Payload (0 .. 32760 bytes)               ... Bytes 8..8+N-1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+
+| Byte Offset | Type | Field | Value / Description |
+| :--- | :--- | :--- | :--- |
+| `0x00` | `uint32` | `reserved` | Always `0x00000000` (`memset(v12, 0, v16)` in `0x00C72AF0`). |
+| `0x04` | `uint16` | `opcode` | Packet command ID (`usPacketNum`), Little-Endian. |
+| `0x06` | `uint16` | `payload_len` | Byte length of payload excluding the 8-byte header (`usPacketLen`), Little-Endian. |
+| `0x08` | `uint8[payload_len]` | `payload` | Unencrypted packet body. |
+
+---
+
+### 2.2 Three-Way Cipher Handshake (`C2S 10` → `S2C 11` → `C2S 12`)
+
+Every Primary TCP connection (both initial Login Server connection and subsequent Game/Channel Server reconnection!) executes the exact synchronous handshake in `CTCPClient::Connect` (`0x00C72710`) and `CTCPClient::ProcessCoderPacket` (`0x00C72F40`):
+
+```text
+Client (CTCPClient)                                      Server (Login / Game)
+-------------------                                      ---------------------
+  [TCP 3-way SYN / SYN-ACK / ACK]
+  m_bCodedSend = 0, m_bCodedRecv = 0
+         |
+         |--- C2S 10 (0x000A), len=0, UNCODED -------------->|
+         |    Wire: 00 00 00 00 0A 00 00 00                  |
+         |                                                   |  Generate 32-bit skey, ckey
+         |<-- S2C 11 (0x000B), len>=16, UNCODED -------------|
+         |    Wire: 00 00 00 00 0B 00 10 00 + payload[16+]   |
+         |                                                   |
+  Extract skey = *(u32*)(payload + 3) ^ 0x453AAF39           |
+  Extract ckey = *(u32*)(payload + 7) ^ 0x177EDF12           |
+  InitializeInstance(skey, ckey)                             |
+  Set m_bCodedRecv = 1                                       |  Set ServerCodedSend = 1
+         |                                                   |
+         |--- C2S 12 (0x000C), len=0, UNCODED -------------->|
+         |    Wire: 00 00 00 00 0C 00 00 00                  |
+         |                                                   |
+  Set m_bCodedSend = 1                                       |  Set ServerCodedRecv = 1
+         |                                                   |
+         |=== ALL SUBSEQUENT C2S & S2C PACKETS ENCRYPTED ===>|
+```
+
+#### Exact `S2C 11` (`0x000B`) Key-Exchange Payload Layout (`0x00C72F40` & `0x005C8D60`)
+
+- **Validation Rule:** `usPacketNum == 11` AND `usPacketLen >= 16` (`0x10`). If either check fails, the client logs `*_LogOut_ProcessCoderPacket_returns_Fail.log` and immediately disconnects.
+- **Unaligned Key Offsets:** Notice that the two 32-bit keys are read at **unaligned byte offsets `+3` and `+7`** of the `S2C 11` payload!
+
+| Payload Offset | Type | Field | Description |
+| :--- | :--- | :--- | :--- |
+| `0x00`..`0x02` | `uint8[3]` | `pad_head` | Ignored random/padding bytes (`3` bytes). |
+| `0x03`..`0x06` | `uint32` | `masked_skey` | `skey ^ 0x453AAF39` (`1161474809` from `sub_5C8D60`). Client recovers `skey = masked_skey ^ 0x453AAF39`. |
+| `0x07`..`0x0A` | `uint32` | `masked_ckey` | `ckey ^ 0x177EDF12` (`394193426` from `sub_5C8D60`). Client recovers `ckey = masked_ckey ^ 0x177EDF12`. |
+| `0x0B`..`0x0F+` | `uint8[5+]` | `pad_tail` | Ignored random/padding bytes (at least `5` bytes so total `payload_len >= 16`). |
+
+> **Critical Implementation Note (`C2S 12` is Plaintext!):**  
+> In `CTCPClient::ProcessCoderPacket` (`0x00C72F40`), the client sets `m_bCodedRecv = 1` **before** sending `C2S 12`, and sets `m_bCodedSend = 1` **after** `sub_C72AF0(this, 12, 0, 0, 0)` returns. Therefore:
+> - **`C2S 12` is ALWAYS sent unencrypted** (`00 00 00 00 0C 00 00 00`).
+> - Any S2C packet sent by the server **immediately after `S2C 11`** (even before `C2S 12` arrives) **MUST be encrypted** because `m_bCodedRecv` is already `1`.
+> - Every C2S packet sent by the client **after `C2S 12`** (e.g., `C2S 15001` Login or `C2S 1003` Game Login) **IS encrypted**.
+
+---
+
+### 2.3 Key Schedule & State Initialization (`0x00C73070`, `0x00C73420`, `0x00C73480`)
+
+Given the two 32-bit unsigned integers `skey` and `ckey` recovered from `S2C 11` (all shifts verified via `objdump` at `0x00C73420`–`0x00C73619` as **unsigned logical shifts `shr` / `shl`**):
+
+```text
+x      = (skey ^ ckey) & 0xFFFFFFFF
+c_enc  = (x ^ 0xAAAAAAAA) & 0xFFFFFFFF
+s_dec  = (x ^ 0x55555555) & 0xFFFFFFFF
+
+rx_seq = x & 0x00000FFF
+tx_seq = rx_seq ^ 0x00000CCC
+```
+
+*(Note: `sub_C73420` also computes `coder[+0x18] = rol32(skey ^ 0x001DA2C7, 25)`, which is a legacy dead field never referenced during `EncodePacket` or `DecodePacket`.)*
+
+#### Initial Rolling Keys & Step Increments
+
+| Direction | State Variable | `CTCPPacketCoder` Offset | Width | Initial Value Formula | Step Delta Variable | `CTCPPacketCoder` Offset | Width | Initial Delta |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **C2S (Client TX)** | `tx_k1` | `+0x5C` (`+92`) | `uint8` | `(c_enc >> 5) & 0xFF` | `tx_d1` | `+0xF8` (`+248`) | `uint8` | `5` |
+| **C2S (Client TX)** | `tx_k2` | `+0x5E` (`+94`) | `uint16` | `(c_enc >> 9) & 0xFFFF` | `tx_d2` | `+0xFA` (`+250`) | `uint16` | `1` |
+| **C2S (Client TX)** | `tx_k3` | `+0x64` (`+100`) | `uint8` | `(c_enc >> 17) & 0xFF` | `tx_d3` | `+0xFC` (`+252`) | `uint8` | `9` |
+| **C2S (Client TX)** | `tx_k4` | `+0x68` (`+104`) | `uint32` | `((c_enc << 11) \| (ckey >> 21)) & 0xFFFFFFFF` | `tx_d4` | `+0x108` (`+264`) | `uint32` | `1023` (`0x3FF`) |
+| **S2C (Client RX)** | `rx_k1` | `+0x74` (`+116`) | `uint8` | `(s_dec >> 3) & 0xFF` | `rx_d1` | `+0x10C` (`+268`) | `uint8` | `31` |
+| **S2C (Client RX)** | `rx_k2` | `+0x76` (`+118`) | `uint16` | `(s_dec >> 7) & 0xFFFF` | `rx_d2` | `+0x10E` (`+270`) | `uint16` | `12` |
+| **S2C (Client RX)** | `rx_k3` | `+0x78` (`+120`) | `uint8` | `(s_dec >> 2) & 0xFF` | `rx_d3` | `+0x114` (`+276`) | `uint8` | `3` |
+| **S2C (Client RX)** | `rx_k4` | `+0x84` (`+132`) | `uint32` | `((s_dec << 27) \| (skey >> 5)) & 0xFFFFFFFF` | `rx_d4` | `+0x118` (`+280`) | `uint32` | `11` |
+
+---
+
+### 2.4 Asymmetric 8-Byte Header Scrambling & Sequence Tag (`0x00C78660`–`0x00C78EC6`)
+
+Unlike the unencrypted header, encrypted C2S and S2C headers use **different byte permutations** of the 4-byte sequence tag `tag`, 2-byte XORed opcode `ox`, and 2-byte XORed length `lx`:
+
+#### Step 1: Increment Sequence Counter & Compute 32-bit Tag (`0x00C78E90` / `0x00C78E50`)
+- **For C2S (`EncodePacket` `0x00C78BA0`):**
+  ```text
+  tx_seq = (tx_seq + 1) & 0xFFFFFFFF
+  tag    = tx_seq ^ x
+  ox     = (opcode ^ tx_k2) & 0xFFFF
+  lx     = (payload_len ^ tx_k2) & 0xFFFF
+  ```
+- **For S2C (`DecodePacket` `0x00C78740`):**
+  ```text
+  rx_seq = (rx_seq + 1) & 0xFFFFFFFF
+  expected_tag = rx_seq ^ x     // Client enforces: rx_seq == (tag ^ x); mismatch -> disconnect!
+  ox     = (opcode ^ rx_k2) & 0xFFFF
+  lx     = (payload_len ^ rx_k2) & 0xFFFF
+  ```
+
+Let the Little-Endian bytes of `tag`, `ox`, and `lx` be:
+- `t0 = tag & 0xFF`, `t1 = (tag >> 8) & 0xFF`, `t2 = (tag >> 16) & 0xFF`, `t3 = (tag >> 24) & 0xFF`
+- `o0 = ox & 0xFF`, `o1 = (ox >> 8) & 0xFF`
+- `l0 = lx & 0xFF`, `l1 = (lx >> 8) & 0xFF`
+
+#### Step 2: Permute Header Bytes (`hdr[0..7]`)
+
+| Wire Byte | **C2S Encrypted Header (`0x00C78BA0`)** | **S2C Encrypted Header (`0x00C78660` / `0x00C78740`)** |
+| :---: | :---: | :---: |
+| `hdr[0]` | `t0` (`tag[7:0]`) | `o1` (`ox[15:8]`) |
+| `hdr[1]` | `o0` (`ox[7:0]`) | `t2` (`tag[23:16]`) |
+| `hdr[2]` | `t2` (`tag[23:16]`) | `l0` (`lx[7:0]`) |
+| `hdr[3]` | `t1` (`tag[15:8]`) | `t0` (`tag[7:0]`) |
+| `hdr[4]` | `l1` (`lx[15:8]`) | `l1` (`lx[15:8]`) |
+| `hdr[5]` | `t3` (`tag[31:24]`) | `t3` (`tag[31:24]`) |
+| `hdr[6]` | `o1` (`ox[15:8]`) | `o0` (`ox[7:0]`) |
+| `hdr[7]` | `l0` (`lx[7:0]`) | `t1` (`tag[15:8]`) |
+
+> **Stream Peek Note (`sub_C78660`):** Before full packet arrival on TCP stream reassembly, the client peeks `S2C` wire bytes `hdr[2]` (`l0`) and `hdr[4]` (`l1`), computes `payload_len = ((hdr[4] << 8) | hdr[2]) ^ rx_k2`, and waits until at least `8 + payload_len` bytes are buffered in the 32 KB ring buffer. A server reading `C2S` packets peeks `hdr[7]` (`l0`) and `hdr[4]` (`l1`) and computes `payload_len = ((hdr[4] << 8) | hdr[7]) ^ tx_k2`.
+
+---
+
+### 2.5 Payload Encryption / Decryption & Rolling Key Advance
+
+Payload encryption and decryption are identical symmetric XOR operations using `(tx_k1..tx_k4)` for C2S and `(rx_k1..rx_k4)` for S2C:
+
+1. **4-Byte Aligned Body (`payload_len >= 4`):**  
+   Every full 32-bit Little-Endian word at offset `0, 4, 8, ..., 4 * (payload_len // 4) - 4` is XORed with the **same** `k4` for the entire packet (`*(uint32*)(payload + i) ^= k4`). *(In assembly, the loop is unrolled 2× for 8-byte chunks, then 1× for a remaining 4-byte chunk, using the same `k4` throughout the packet.)*
+2. **Trailing Remainder (`rem = payload_len % 4` at `tail = payload + 4 * (payload_len // 4)`):**
+   - `rem == 0`: No tail operation.
+   - `rem == 1`: `tail[0] ^= k1`
+   - `rem == 2`: `*(uint16*)(tail) ^= k2`
+   - `rem == 3`: `*(uint16*)(tail) ^= k2` **AND** `tail[2] ^= k3`
+3. **Post-Packet Rolling Key Mutation (Executed unconditionally after EVERY coded packet, even when `payload_len == 0`!):**
+   ```c
+   // C post-increment semantics: k_i += d_i; d_i += 1; (wrapping modulo 2^8 / 2^16 / 2^32)
+   k1 = (k1 + d1) & 0xFF;        d1 = (d1 + 1) & 0xFF;
+   k2 = (k2 + d2) & 0xFFFF;      d2 = (d2 + 1) & 0xFFFF;
+   k3 = (k3 + d3) & 0xFF;        d3 = (d3 + 1) & 0xFF;
+   k4 = (k4 + d4) & 0xFFFFFFFF;  d4 = (d4 + 1) & 0xFFFFFFFF;
+   ```
+   *(Since `k_i` advances by an arithmetic progression `d_i, d_i+1, d_i+2, ...`, `k_i` follows a quadratic polynomial mod $2^w$ across packet index $n$.)*
+
+---
+
+### 2.6 Complete Verified Reference Implementation (Python 3, Client & Server)
+
+The following self-contained reference implementation reproduces `CTCPPacketCoder` (`0x00C72F40`–`0x00C78EC6`) bit-for-bit for both Client and Server roles:
+
+```python
+import struct
+from typing import Tuple
+
+
+class FSSBTCPCoder:
+    """Bit-exact implementation of FreeStyle TW 2013-04-16 CTCPPacketCoder (0x00C78640)."""
+
+    SKEY_MASK = 0x453AAF39  # sub_5C8D60 (*a1 = 1161474809)
+    CKEY_MASK = 0x177EDF12  # sub_5C8D60 (*a2 = 394193426)
+
+    def __init__(self) -> None:
+        self.coded_c2s = False
+        self.coded_s2c = False
+        self.skey = 0
+        self.ckey = 0
+        self.x = 0
+        self.tx_seq = 0
+        self.rx_seq = 0
+        self.tx_k1 = self.tx_k2 = self.tx_k3 = self.tx_k4 = 0
+        self.tx_d1 = self.tx_d2 = self.tx_d3 = self.tx_d4 = 0
+        self.rx_k1 = self.rx_k2 = self.rx_k3 = self.rx_k4 = 0
+        self.rx_d1 = self.rx_d2 = self.rx_d3 = self.rx_d4 = 0
+
+    def init_keys(self, skey: int, ckey: int) -> None:
+        self.skey = skey & 0xFFFFFFFF
+        self.ckey = ckey & 0xFFFFFFFF
+        self.x = (self.skey ^ self.ckey) & 0xFFFFFFFF
+
+        c_enc = (self.x ^ 0xAAAAAAAA) & 0xFFFFFFFF
+        s_dec = (self.x ^ 0x55555555) & 0xFFFFFFFF
+
+        self.tx_k1 = (c_enc >> 5) & 0xFF
+        self.tx_k2 = (c_enc >> 9) & 0xFFFF
+        self.tx_k3 = (c_enc >> 17) & 0xFF
+        self.tx_k4 = (((c_enc << 11) & 0xFFFFFFFF) | (self.ckey >> 21)) & 0xFFFFFFFF
+        self.tx_d1, self.tx_d2, self.tx_d3, self.tx_d4 = 5, 1, 9, 1023
+
+        self.rx_k1 = (s_dec >> 3) & 0xFF
+        self.rx_k2 = (s_dec >> 7) & 0xFFFF
+        self.rx_k3 = (s_dec >> 2) & 0xFF
+        self.rx_k4 = (((s_dec << 27) & 0xFFFFFFFF) | (self.skey >> 5)) & 0xFFFFFFFF
+        self.rx_d1, self.rx_d2, self.rx_d3, self.rx_d4 = 31, 12, 3, 11
+
+        self.rx_seq = self.x & 0xFFF
+        self.tx_seq = self.rx_seq ^ 0xCCC
+
+    @classmethod
+    def build_s2c_11_handshake(cls, skey: int, ckey: int, pad_head: bytes = b"\x00\x00\x00", pad_tail: bytes = b"\x00" * 5) -> bytes:
+        assert len(pad_head) == 3 and len(pad_tail) >= 5
+        body = bytearray(pad_head)
+        body += struct.pack("<II", (skey ^ cls.SKEY_MASK) & 0xFFFFFFFF, (ckey ^ cls.CKEY_MASK) & 0xFFFFFFFF)
+        body += pad_tail
+        return struct.pack("<IHH", 0, 11, len(body)) + bytes(body)
+
+    def parse_s2c_11_payload(self, payload: bytes) -> None:
+        if len(payload) < 16:
+            raise ValueError("S2C 11 payload must be >= 16 bytes")
+        masked_s, masked_c = struct.unpack_from("<II", payload, 3)
+        self.init_keys(masked_s ^ self.SKEY_MASK, masked_c ^ self.CKEY_MASK)
+
+    @staticmethod
+    def _xor_body(buf: bytearray, k1: int, k2: int, k3: int, k4: int) -> None:
+        n = len(buf)
+        off = 0
+        while n - off >= 4:
+            w = struct.unpack_from("<I", buf, off)[0] ^ k4
+            struct.pack_into("<I", buf, off, w)
+            off += 4
+        rem = n - off
+        if rem == 1:
+            buf[off] ^= k1
+        elif rem == 2:
+            w = struct.unpack_from("<H", buf, off)[0] ^ k2
+            struct.pack_into("<H", buf, off, w)
+        elif rem == 3:
+            w = struct.unpack_from("<H", buf, off)[0] ^ k2
+            struct.pack_into("<H", buf, off, w)
+            buf[off + 2] ^= k3
+
+    def _step_tx(self) -> None:
+        self.tx_k1 = (self.tx_k1 + self.tx_d1) & 0xFF;       self.tx_d1 = (self.tx_d1 + 1) & 0xFF
+        self.tx_k2 = (self.tx_k2 + self.tx_d2) & 0xFFFF;     self.tx_d2 = (self.tx_d2 + 1) & 0xFFFF
+        self.tx_k3 = (self.tx_k3 + self.tx_d3) & 0xFF;       self.tx_d3 = (self.tx_d3 + 1) & 0xFF
+        self.tx_k4 = (self.tx_k4 + self.tx_d4) & 0xFFFFFFFF; self.tx_d4 = (self.tx_d4 + 1) & 0xFFFFFFFF
+
+    def _step_rx(self) -> None:
+        self.rx_k1 = (self.rx_k1 + self.rx_d1) & 0xFF;       self.rx_d1 = (self.rx_d1 + 1) & 0xFF
+        self.rx_k2 = (self.rx_k2 + self.rx_d2) & 0xFFFF;     self.rx_d2 = (self.rx_d2 + 1) & 0xFFFF
+        self.rx_k3 = (self.rx_k3 + self.rx_d3) & 0xFF;       self.rx_d3 = (self.rx_d3 + 1) & 0xFF
+        self.rx_k4 = (self.rx_k4 + self.rx_d4) & 0xFFFFFFFF; self.rx_d4 = (self.rx_d4 + 1) & 0xFFFFFFFF
+
+    def peek_c2s_frame_len(self, hdr8: bytes) -> int:
+        if not self.coded_c2s:
+            return 8 + struct.unpack_from("<H", hdr8, 6)[0]
+        lx = hdr8[7] | (hdr8[4] << 8)
+        return 8 + ((lx ^ self.tx_k2) & 0xFFFF)
+
+    def peek_s2c_frame_len(self, hdr8: bytes) -> int:
+        if not self.coded_s2c:
+            return 8 + struct.unpack_from("<H", hdr8, 6)[0]
+        lx = hdr8[2] | (hdr8[4] << 8)
+        return 8 + ((lx ^ self.rx_k2) & 0xFFFF)
+
+    def encode_c2s(self, opcode: int, payload: bytes) -> bytes:
+        plen = len(payload)
+        if not self.coded_c2s:
+            return struct.pack("<IHH", 0, opcode, plen) + payload
+        self.tx_seq = (self.tx_seq + 1) & 0xFFFFFFFF
+        tag = (self.tx_seq ^ self.x) & 0xFFFFFFFF
+        t0, t1, t2, t3 = tag & 0xFF, (tag >> 8) & 0xFF, (tag >> 16) & 0xFF, (tag >> 24) & 0xFF
+        ox = (opcode ^ self.tx_k2) & 0xFFFF
+        lx = (plen ^ self.tx_k2) & 0xFFFF
+        hdr = bytes([t0, ox & 0xFF, t2, t1, (lx >> 8) & 0xFF, t3, (ox >> 8) & 0xFF, lx & 0xFF])
+        body = bytearray(payload)
+        if plen:
+            self._xor_body(body, self.tx_k1, self.tx_k2, self.tx_k3, self.tx_k4)
+        self._step_tx()
+        return hdr + bytes(body)
+
+    def decode_c2s(self, frame: bytes) -> Tuple[int, bytes]:
+        if not self.coded_c2s:
+            _, op, plen = struct.unpack_from("<IHH", frame, 0)
+            return op, frame[8 : 8 + plen]
+        b = frame[:8]
+        plen = ((b[7] | (b[4] << 8)) ^ self.tx_k2) & 0xFFFF
+        tag = b[0] | (b[3] << 8) | (b[2] << 16) | (b[5] << 24)
+        self.tx_seq = (self.tx_seq + 1) & 0xFFFFFFFF
+        if self.tx_seq != ((tag ^ self.x) & 0xFFFFFFFF):
+            raise ValueError(f"C2S sequence tag mismatch: got {tag:#x}")
+        op = ((b[1] | (b[6] << 8)) ^ self.tx_k2) & 0xFFFF
+        body = bytearray(frame[8 : 8 + plen])
+        if plen:
+            self._xor_body(body, self.tx_k1, self.tx_k2, self.tx_k3, self.tx_k4)
+        self._step_tx()
+        return op, bytes(body)
+
+    def encode_s2c(self, opcode: int, payload: bytes) -> bytes:
+        plen = len(payload)
+        if not self.coded_s2c:
+            return struct.pack("<IHH", 0, opcode, plen) + payload
+        self.rx_seq = (self.rx_seq + 1) & 0xFFFFFFFF
+        tag = (self.rx_seq ^ self.x) & 0xFFFFFFFF
+        t0, t1, t2, t3 = tag & 0xFF, (tag >> 8) & 0xFF, (tag >> 16) & 0xFF, (tag >> 24) & 0xFF
+        ox = (opcode ^ self.rx_k2) & 0xFFFF
+        lx = (plen ^ self.rx_k2) & 0xFFFF
+        hdr = bytes([(ox >> 8) & 0xFF, t2, lx & 0xFF, t0, (lx >> 8) & 0xFF, t3, ox & 0xFF, t1])
+        body = bytearray(payload)
+        if plen:
+            self._xor_body(body, self.rx_k1, self.rx_k2, self.rx_k3, self.rx_k4)
+        self._step_rx()
+        return hdr + bytes(body)
+
+    def decode_s2c(self, frame: bytes) -> Tuple[int, bytes]:
+        if not self.coded_s2c:
+            _, op, plen = struct.unpack_from("<IHH", frame, 0)
+            return op, frame[8 : 8 + plen]
+        b = frame[:8]
+        plen = ((b[2] | (b[4] << 8)) ^ self.rx_k2) & 0xFFFF
+        tag = b[3] | (b[7] << 8) | (b[1] << 16) | (b[5] << 24)
+        self.rx_seq = (self.rx_seq + 1) & 0xFFFFFFFF
+        if self.rx_seq != ((tag ^ self.x) & 0xFFFFFFFF):
+            raise ValueError(f"S2C CheckTag failed: number={tag:#x}")
+        op = ((b[6] | (b[0] << 8)) ^ self.rx_k2) & 0xFFFF
+        body = bytearray(frame[8 : 8 + plen])
+        if plen:
+            self._xor_body(body, self.rx_k1, self.rx_k2, self.rx_k3, self.rx_k4)
+        self._step_rx()
+        return op, bytes(body)
+```
+
+---
+
+### 2.7 `B_COM_SEND` Error Telemetry Packet (`C2S 32118` / `0x7D76`)
+
+Whenever `B_COM_SEND` (`sub_C6E600` → `sub_C72AF0`) fails to send all bytes in a single `WSASend` (`ret == -1` socket error or `ret == -2` short write), `sub_C6E650` immediately invokes `CTCPClient::SendErrorReport` (`0x00C72940`) to send a `10`-byte diagnostic packet with opcode **`32118` (`0x7D76`)** in a blocking retry loop:
+
+| Offset | Type | Field | Description |
+| :--- | :--- | :--- | :--- |
+| `0x00` | `uint16` | `failed_opcode` | Original C2S opcode whose `WSASend` failed (`a3`). |
+| `0x02` | `int32` | `wsa_error` | `WSAGetLastError()` returned by the failed `WSASend` (`a4`). |
+| `0x06` | `int32` | `send_ret_code` | `-1` (`WSASend` returned error) or `-2` (`NumberOfBytesSent != frameLen`) (`a5`). |
+
+---
+
+## 3. UDP / P2P Datagram Envelopes & Inner Framing
+
+Real-time match traffic uses two layers of framing:
+1. **Outer UDP Datagram Type Prefix (`1` to `20` bytes)** handled by `IFSP2PNet*` (`0x00C6FA00` ENet / `0x00C70940` RakNet) and the Lurker UDP transport (`0x00C820C0`).
+2. **Inner `CPacketComposer` / `CPacketDecomposer` Frame (`5`-byte header + payload)** (`0x00C6EE80`–`0x00C6F920`).
+
+### 3.1 Outer UDP Datagram Envelopes
+
+| First Byte(s) | Envelope Type | Outer Layout | Description |
+| :--- | :--- | :--- | :--- |
+| **`0xD1`** | Direct P2P Game Frame | `[uint8 0xD1][uint16 peerId / seq][...inner_frame...]` (or raw Lurker `16`-byte reliable/unreliable header + inner frame) | Direct peer-to-peer UDP game packet between match participants (`1000`–`20006`). |
+| **`0xD2`** | UDP Relay / Fallback Frame | `[uint8 0xD2][uint32 srcOrDstUserKey / relayHdr][...inner_frame...]` (`20`-byte outer header) | Relayed P2P packet forwarded through the dedicated UDP Relay Server (`32112`/`32113`, registered via `45`-byte UDP `0x35` `'5'` ticket) when direct symmetric-NAT hole punching fails between two peers. |
+| **`0x30` / `0x31` / `0x61` / `0x35`** | `FSGameStartProcessMgr` ASCII Probes | `'0'` (`27` B STUN), `'1'` (`24` B Peer Hole-Punch), `'a'` (`200` B Upload Benchmark), `'5'` (`45` B Relay Ticket) | Pre-match NAT discovery, peer RTT probing, upload bandwidth test, and Relay registration (`0x00AEB090`–`0x00AF01A0`; see Volume 8 Section 1.2). |
+| **`0x0A` / `00 * 5`** | Socket Keepalive / Zero Probe | `[uint8 0x0A][...]` or `5` zero bytes | Lightweight UDP keepalive / initial socket reachability ping prior to peer binding. |
+
+### 3.2 Inner `CPacketComposer` / `CPacketDecomposer` Frame (`5`-Byte Header)
+
+Every P2P packet (`1000`–`20006`)—whether sent over `0xD1` Direct UDP, `0xD2` Relayed UDP, or wrapped inside Observer TCP `9004`/`9005`—uses the exact `5`-byte inner header constructed by `CPacketComposer` (`0x00C6EE80`) and validated by `CPacketDecomposer` (`0x00C6F320`):
+
+```text
+ 0                   1                   2                   3                   4
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|   Checksum    |        Opcode (uint16 LE)     |     Payload Len (uint16 LE)   |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                         Payload (0 .. 1019 bytes)                           ...
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+
+| Offset | Type | Field | Formula / Description |
+| :--- | :--- | :--- | :--- |
+| `0x00` | `uint8` | `checksum` | `sum(frame[1 : 5 + payload_len]) & 0xFF` — unsigned 8-bit sum of both the `opcode` (`2B`), `payload_len` (`2B`), and all `payload_len` payload bytes! |
+| `0x01` | `uint16` | `opcode` | P2P command ID (`1000`–`20006`), Little-Endian. |
+| `0x03` | `uint16` | `payload_len` | Byte length of the inner payload (`max = 1019` bytes inside a `1024`-byte `CPacketComposer` buffer), Little-Endian. |
+| `0x05` | `uint8[payload_len]` | `payload` | Sequentially packed fields written via `CPacketComposer::Add` and read via `CPacketDecomposer::Read`. |
+
+### 3.3 Application-Layer Reliable P2P Queue (`0x00A31730`–`0x00A31C90`) & `P2P 20006` ACK
+
+Critical state-transition P2P packets (scoring, quarter start/end, shot clock / 3s / 5s / 8s / backcourt violations, substitutions, possession changes) are queued in `CReliablePacketQueue` (`0x00A31730`) with a monotonically increasing `uint32 reliableSeqId` and retransmitted every tick window until each remote peer replies with **`P2P 20006` (`0x4E26`)** acknowledging that sequence number.
+
+---
+
+## 4. Custom 16-Bit Floating-Point Format (`float16`, `[1s | 4e (bias 7) | 11m]`)
+
+FreeStyle **does NOT use IEEE-754 binary16** (`[1s | 5e (bias 15) | 10m]`). Instead, when `CClientOption::m_Udpsizepacking` (`dword_11B696C == 1`, **ACTIVE in TW `2013-04-16`**) is enabled, court positions and velocities in selected high-frequency P2P packets are packed into a custom **1-4-11 half-float** (`uint16`) optimized for basketball court coordinates (`[-256.0, +256.0]` meters with 11 bits of mantissa precision ≈ `0.0005` m):
+
+```text
+  Bit:  15   14  13  12  11   10   9   8   7   6   5   4   3   2   1   0
+      +----+----------------+--------------------------------------------+
+      | S  |  Exp (bias 7)  |              Mantissa (11 bits)            |
+      +----+----------------+--------------------------------------------+
+```
+
+### 4.1 Exact Encoder (`sub_9A7F70` at `0x009A7F70`) & Decoder (`sub_A424B0` at `0x00A424B0`)
+
+```python
+import struct
+
+
+def encode_fssb_f16(val: float) -> int:
+    """Exact bit-level match to sub_9A7F70(float a1) -> uint16."""
+    bits = struct.unpack("<I", struct.pack("<f", val))[0]
+    sign = (bits >> 31) & 1
+    unbiased_exp = ((bits >> 23) & 0xFF) - 127
+    exp4 = unbiased_exp + 7
+    if exp4 < 0:
+        # |val| < 2^-7 (0.0078125) underflows cleanly to 0x0000 (+0.0)
+        return 0
+    mant11 = (bits & 0x7FFFFF) >> 12  # Truncates lower 12 bits of IEEE-754 mantissa
+    return ((sign << 15) | ((exp4 & 0x0F) << 11) | mant11) & 0xFFFF
+
+
+def decode_fssb_f16(h: int) -> float:
+    """Exact bit-level match to sub_A424B0(uint16 a1) -> float."""
+    h &= 0xFFFF
+    if h == 0:
+        return 0.0
+    sign32 = (h & 0x8000) << 16
+    exp32 = (((h & 0x7FFF) >> 11) - 7 + 127) << 23  # bias +120
+    mant32 = (h & 0x07FF) << 12
+    return struct.unpack("<f", struct.pack("<I", sign32 | exp32 | mant32))[0]
+```
+
+### 4.2 Exact Scope of `float16` Packing in TW `2013-04-16`
+
+Two distinct `CClientOption` flags gate UDP float packing across the codebase:
+1. **`m_Udpsizepacking` (`dword_11B696C == 1` in TW):** Packs `float32` → `float16` (`uint16`) in **ONLY three P2P opcodes**:
+   - **`P2P 1001`** (`StateChange` / Character State): `3 × float16` (`posX, posY, posZ`) = `6` bytes instead of `12` bytes.
+   - **`P2P 1018`** (`BallPhysics` / Loose Ball Sync): `9 × float16` (3× 3D vectors: ball pos, vel, angVel/target) = `18` bytes instead of `36` bytes.
+   - **`P2P 1021`** (`MoveSync` / Continuous Joystick Tick): `5 × float16` (`posX, posY, posZ, dirX, dirZ`) = `10` bytes instead of `20` bytes.
+2. **`opt_idx_158` (`dword_11B6A68 == 0` in TW):** Secondary UDP compression flag checked in `P2P 1002`, `1003`, `1004`, `1005`, `1006`, `1009`, `1011`, `1014`, etc. Because `dword_11B6A68 == 0` in `TW 2013-04-16`, **all other P2P opcodes transmit full 32-bit IEEE-754 `float32` values** on the Taiwan client!
+
+---
+
+## 5. Polymorphic `CLogicLayer_Game` Virtual S2C & P2P Dispatch Matrix
+
+Inside an active match, `CLogicLayer_Game::TCP` (`0x00A28430`) is shared by all three match logic hierarchies via `vtable + 32` (`0x00A0F4D0`), but dispatches **20 S2C opcodes** through virtual slots `vtable + 264` .. `vtable + 432` so that standard PVP (`CLogicLayer_Game`, vtable `0x010B00D4`), Street PlayGround (`CLogicLayer_GamePlayGround`, vtable `0x010ACF9C`), and Practice/Challenge (`CLogicLayer_GamePractice`, vtable `0x010AD484`) execute mode-specific deserializers (with base-class no-op `{ ; }` stubs at `0x00978AD0`–`0x00978B20` and `0x009850D0`–`0x00985100`):
+
+| Vtable Slot | S2C Opcode | `CLogicLayer_Game` (`0x010B00D4`) | `CLogicLayer_GamePlayGround` (`0x010ACF9C`) | `CLogicLayer_GamePractice` (`0x010AD484`) |
+| :---: | :---: | :---: | :---: | :---: |
+| `+264` | `5002` | `0x00A2ED20` | `0x0097C940` *(Layer 60 `cmdId=0`)* | `0x009A0DA0` *(Layer 52 `cmdId=0`)* |
+| `+268` | `9158` | `0x00A3D700` | `0x00A3D700` | `0x00A3D700` |
+| `+272` | `7052` | `0x00A2E090` | `0x00A2E090` | `0x009A0800` *(Layer 52 `cmdId=8`)* |
+| `+276` | `7043` | `0x00A2E5E0` | `0x00A2E5E0` | `0x009A0930` |
+| `+280` | `3012` | `0x00A2D540` | `0x00A2D540` | `0x009A0780` *(Layer 52 `cmdId=16`)* |
+| `+284` | `5202` | `0x00A2ED80` | `0x0097C9A0` *(Layer 60 `cmdId=20`)* | `0x009A0E00` *(Layer 52 `cmdId=20`)* |
+| `+288` | `6340` | `0x00A2EDE0` | `0x0097CA00` *(Layer 60 `cmdId=22`)* | `0x009A0E60` *(Layer 52 `cmdId=22`)* |
+| `+292` | `6172` | `0x00A2EE40` | `0x0097CA60` *(Layer 60 `cmdId=23`)* | `0x009A0EC0` *(Layer 52 `cmdId=23`)* |
+| `+300` | `6060` | `0x00A2FC90` | `0x00A2FC90` | `0x00A2FC90` |
+| `+304` | `8202` | `0x00978AD0` *(no-op)* | `0x00978AD0` *(no-op)* | **`0x009A4BE0`** *(`10` B → `C2S 8251`)* |
+| `+308` | `8252` | `0x00978AE0` *(no-op)* | `0x00978AE0` *(no-op)* | **`0x009A4DD0`** *(`1 + 8*N` B bitmask)* |
+| `+312` | `8204` | `0x00978AF0` *(no-op)* | `0x00978AF0` *(no-op)* | **`0x009A7590`** *(blob → `C2S 8201`)* |
+| `+316` | `8206` | `0x00978B00` *(no-op)* | `0x00978B00` *(no-op)* | **`0x009A7750`** *(`4` B live score)* |
+| `+320` | `8264` | `0x00978B10` *(no-op)* | `0x00978B10` *(no-op)* | **`0x0099F700`** *(`17` B win/lose)* |
+| `+324` | `8803` | `0x00978B20` *(no-op)* | `0x00978B20` *(no-op)* | **`0x0099F910`** *(`0` B stage reset)* |
+| `+328` | `6017` | `0x009850D0` *(no-op)* | **`0x00982800`** *(`Process_FC_TeamMemberInfoInGame`)* | `0x009850D0` *(no-op)* |
+| `+332` | `4002` | `0x009850E0` *(no-op)* | **`0x00982FE0`** *(`4` B court exit)* | `0x009850E0` *(no-op)* |
+| `+336` | `6030` | `0x009850F0` *(no-op)* | **`0x009822F0`** *(`4 + 113*N` B roster)* | `0x009850F0` *(no-op)* |
+| `+340` | `8715` | `0x00A29D60` | `0x00A29D60` | `0x009A0F80` *(Layer 52 `cmdId=62`)* |
+| `+432` | `6036` | `0x00985100` *(no-op)* | **`0x00984A30`** *(`8 + 8*N` B team lineup)* | `0x00985100` *(no-op)* |
+| `+436` | *(UI getter)* | `0x00A0DA50` *(Layer 12)* | `0x009838E0` *(Layer 60)* | `0x009A7D50` *(Layer 52)* |
+
+Similarly, P2P UDP match dispatch is separated across the authoritative Host layer and the three polymorphic Peer match layers:
+- **`CLogicLayer_Host::sub_A4BE60` (`0x00A4BE60`, via `IFSP2PNetEventHandler::sub_A58E70` `a2 == 6`)**: Authoritative match Host P2P receiver (`72` RX switch cases; validates Peer-to-Host requests and relays broadcasts to connected peers).
+- **`CLogicLayer_Game::sub_A25300` (`0x00A25300`)**: Standard PVP Peer P2P receiver (`82` RX switch cases across jump-tables `1001..1304` and `6501..6708` plus `5014..5015` and `20005`).
+- **`CLogicLayer_GamePlayGround::sub_979E30` (`0x00979E30`)**: Street PlayGround Peer P2P receiver (`63` RX switch cases; adds `P2P 1305` and `6620..6633`, and overrides `P2P 1101` → `0x0097EB90` `ProcessPacket_UserLogin` and `P2P 1103` → `0x0097F360` `ProcessPacket_UserRequest`).
+- **`CLogicLayer_GamePractice::sub_989D30` (`0x00989D30`)**: Practice/Challenge Peer P2P receiver (`58` RX switch cases; shares `P2P 1305`, overrides `vtable + 244` `P2P 1300` → `0x00989B00`, and emits TX-only `P2P 1036` / `1037`).
+
+---
+
+## 6. Complete `108`-Layer `CInterfaceLayer` Factory (`0x0059B7B0`) & Virtual `Command` / `TCP` Dispatch Catalog
+
+When `CLogicLayer_*` or an active screen handler resolves a UI target via `CGTaskManager::GetInterfaceLayer(int nLayerID)` (`vtable + 44`), the integer `nLayerID` (`0`–`107`) indexes the `108` singleton `CInterfaceLayer` instances instantiated by the central UI factory `sub_59B7B0` (`0x0059B7B0`). Every `CInterfaceLayer` subclass exposes two primary network-facing virtual dispatch slots on its primary vtable (`offset 0`):
+
+- **`vtable + 160` (`slot 40`) — `CInterfaceLayer::Command(int nID, void *pBuffer, uint16 usSize)`** (base stub `0x00C398E0`): Binary inter-layer message bus invoked by `S2C` logic handlers and peer `P2P` handlers (`798` distinct `(LayerID, cmdId)` switch targets across the binary) to push unpacked structs or trigger UI state transitions without coupling logic layers to `.bml` widget pointers.
+- **`vtable + 172` (`slot 43`) — `CInterfaceLayer::ProcessTCPPacket(uint16 usPacketNum, char *pBuffer, uint16 usLen)`** (base stub `0x00C39900`): Screen-scoped S2C TCP packet router. Almost every active screen's `ProcessTCPPacket` begins by invoking **`CInterfaceLayer::ProcessCommonTCPPacket` (`0x005EB290`)**, which handles global whisper/megaphone/level-up/tournament-forward (`0x005EB9C0` → `Layer 76` `CInterfaceLayer_Tournament`) opcodes alongside **`CLogicLayer::ProcessCommonTCPPacket` (`0x005ECE70`)**.
+
+| Layer ID | RTTI Class Name (`0x0059B7B0`) | `sizeof` (Bytes) | Primary Vtable VA | `vtable + 160` (`Command`) | `vtable + 172` (`ProcessTCPPacket`) |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| `0` | `CInterfaceLayer_Login` | `0x1E0` (`480`) | `0x010949EC` | **`0x0072C7C0`** | **`0x0072AE20`** |
+| `1` | `CInterfaceLayer_Channel` | `0x1E44` (`7748`) | `0x01089BC4` | **`0x00618C30`** | **`0x00617160`** |
+| `2` | `CInterfaceLayer_Lobby` | `0x37C` (`892`) | `0x01093684` | **`0x006F1310`** | **`0x006F4690`** |
+| `3` | `CInterfaceLayer_Room` | `0x8D0` (`2256`) | `0x0109F1CC` | **`0x0082DBC0`** | **`0x0080D250`** |
+| `4` | `CInterfaceLayer_Loading` | `0x10C` (`268`) | `0x01093074` | **`0x006EB7A0`** | **`0x006E75D0`** |
+| `5` | `CInterfaceLayer_Game` | `0x7D0` (`2000`) | `0x0108EEFC` | **`0x00685F30`** | **`0x00685DD0`** |
+| `6` | `CInterfaceLayer_Notice` | `0x148` (`328`) | `0x01096B14` | **`0x007746F0`** | **`0x007746E0`** |
+| `7` | `CInterfaceLayer_Rank` | `0xA94` (`2708`) | `0x0109CDDC` | **`0x007D21A0`** | **`0x007D2BF0`** |
+| `8` | `CInterfaceLayer_CreateChar_1` | `0x118` (`280`) | `0x0108C864` | **`0x0065F7C0`** | **`0x0065FDC0`** |
+| `9` | `CInterfaceLayer_CreateChar_2` | `0x2D0` (`720`) | `0x0108CA8C` | **`0x006615D0`** | **`0x00662810`** |
+| `10` | `CInterfaceLayer_CreateChar_Special1` | `0x298` (`664`) | `0x0108D464` | **`0x00668510`** | **`0x00668C50`** |
+| `11` | `CInterfaceLayer_CreateChar_Special2` | `0x218` (`536`) | `0x0108DF24` | **`0x00671420`** | **`0x00671E00`** |
+| `12` | `CInterfaceLayer_CreateChar_PCBang` | `0x17C` (`380`) | `0x010A42F4` | **`0x00897FC0`** | **`0x008984B0`** |
+| `13` | `CInterfaceLayer_Result` | `0x744` (`1860`) | `0x0109E324` | **`0x007FE1C0`** | **`0x007F1AB0`** |
+| `14` | `CInterfaceLayer_BackGround` | `0xDC` (`220`) | `0x010899EC` | **`0x00611FB0`** | **`0x00611A20`** |
+| `15` | `CInterfaceLayer_ItemShop` | `0x14C0` (`5312`) | `0x0109257C` | **`0x006C9C10`** | **`0x006CD310`** |
+| `16` | `CInterfaceLayer_MyItemShop` | `0x53C` (`1340`) | `0x0109542C` | **`0x0073F650`** | **`0x00740BF0`** |
+| `17` | `CInterfaceLayer_ItemPopup` | `0x9EC` (`2540`) | `0x01091DD4` | **`0x006B52A0`** | **`0x006B4F30`** |
+| `18` | `CInterfaceLayer_RoomJoin` | `0x16C` (`364`) | `0x010A1144` | **`0x0084B4F0`** | **`0x00845700`** |
+| `19` | `CInterfaceLayer_Popup` | `0x44C` (`1100`) | `0x0109812C` | **`0x00782BA0`** | **`0x00782570`** |
+| `20` | `CInterfaceLayer_SkillShop` | `0x700` (`1792`) | `0x010A19AC` | **`0x00855760`** | **`0x00856660`** |
+| `21` | `CInterfaceLayer_Option` | `0x518` (`1304`) | `0x01096E54` | **`0x00777CD0`** | **`0x00778150`** |
+| `22` | `CInterfaceLayer_UserMenu` | `0x118` (`280`) | `0x010A3604` | **`0x0088F250`** | **`0x0088F1F0`** |
+| `23` | `CInterfaceLayer_Invite` | `0xF0` (`240`) | `0x01091B0C` | **`0x006B2EE0`** | **`0x006B1A90`** |
+| `24` | `CInterfaceLayer_PopupInviteTournament` | `0x13C` (`316`) | `0x010A4AD4` | **`0x0089EE40`** | **`0x0089EA60`** |
+| `25` | `CInterfaceLayer_Position` | `0xC4` (`196`) | `0x0109CC24` | **`0x007D09B0`** | **`0x007D0240`** |
+| `26` | `CInterfaceLayer_PopCmpt` | `0xFC` (`252`) | `0x01097EEC` | **`0x00781590`** | **`0x00781450`** |
+| `27` | `CInterfaceLayer_MySkillShop` | `0x745C` (`29788`) | `0x01095D54` | **`0x0075A4C0`** | **`0x0075C0F0`** |
+| `28` | `CInterfaceLayer_UserList` | `0x120` (`288`) | `0x010A3444` | **`0x008886F0`** | **`0x00887ED0`** |
+| `29` | `CInterfacePopupSelect` | `0x524` (`1316`) | `0x010A398C` | **`0x00893360`** | **`0x00890DC0`** |
+| `30` | `CInterfaceLayer_PopupCreate` | `0x470` (`1136`) | `0x010995E4` | **`0x0079BCA0`** | **`0x007953E0`** |
+| `31` | `CInterfaceLayer_PopupSpecialAvatarSupply` | `0x4C4` (`1220`) | `0x0109C874` | **`0x007CD6C0`** | **`0x007953E0`** |
+| `32` | `CInterfaceLayer_UserInfo` | `0x4E0` (`1248`) | `0x010A230C` | **`0x0086B790`** | **`0x0086B410`** |
+| `33` | `CInterfaceLayer_PopupFriend` | `0xC8` (`200`) | `0x0109A6CC` | **`0x007A0220`** | **`0x007A01C0`** |
+| `34` | `CInterfaceLayer_PopupPaper` | `0xCC` (`204`) | `0x0109B79C` | **`0x007B68A0`** | **`0x007B6840`** |
+| `35` | `CInterfaceLayer_PopupPresent` | `0x628` (`1576`) | `0x0109B984` | **`0x007B7BE0`** | **`0x007B7B30`** |
+| `36` | `CInterfaceLayer_PopupMailBox` | `0x4B0` (`1200`) | `0x0109AF34` | **`0x007AB0D0`** | **`0x007AB010`** |
+| `37` | `CInterfaceLayer_PopupCash` | `0x108` (`264`) | `0x01098A3C` | **`0x0078DE40`** | **`0x0078DD70`** |
+| `38` | `CInterfaceLayer_PopupAnim` | `0xD4` (`212`) | `0x010A4064` | **`0x00896DC0`** | **`0x00897090`** |
+| `39` | `CInterfaceLayer_PopupMyMacro` | `0xC4` (`196`) | `0x0109B34C` | **`0x007B47F0`** | **`0x007B3D90`** |
+| `40` | `CInterfaceLayer_PopupRename` | `0xF4` (`244`) | `0x0109C054` | **`0x007C2830`** | **`0x007C33D0`** |
+| `41` | `CInterfaceLayer_PopupRenameConfirm` | `0x2E8` (`744`) | `0x0109C2FC` | **`0x007C4500`** | **`0x007C4D80`** |
+| `42` | `CInterfaceLayer_IDCheck` | `0xE8` (`232`) | `0x01091724` | **`0x006AD7E0`** | **`0x006AD9F0`** |
+| `43` | `CInterfaceLayer_ClubList` | `0x1A8` (`424`) | `0x0108B02C` | **`0x00634CD0`** | **`0x00635580`** |
+| `44` | `CInterfaceLayer_MyClub` | `0x2A4` (`676`) | `0x01094FC4` | **`0x007387B0`** | **`0x0072F360`** |
+| `45` | `CInterfaceLayer_PopupClub` | `0x1C0` (`448`) | `0x01098C2C` | **`0x00790710`** | **`0x00790700`** |
+| `46` | `CInterfaceLayer_PopupPromotion` | `0xC0` (`192`) | `0x0109BC6C` | **`0x007BF8D0`** | **`0x007BF470`** |
+| `47` | `CInterfaceLayer_ClubManage` | `0x154` (`340`) | `0x0108C564` | **`0x0065DF40`** | **`0x0065AD90`** |
+| `48` | `CInterfaceLayer_ViolationTime` | `0xE8` (`232`) | `0x010A37A4` | **`0x00890280`** | **`0x00890220`** |
+| `49` | `CInterfaceLayer_SkillPopup` | `0x23C` (`572`) | `0x010A179C` | **`0x0084D4D0`** | **`0x0084D260`** |
+| `50` | `CInterfaceLayer_Dropdown` | `0x108` (`264`) | `0x0108E15C` | **`0x0067B7C0`** | **`0x00678670`** |
+| `51` | `CInterfaceLayer_ChannelList` | `0x140` (`320`) | `0x0108ACB4` | **`0x00631050`** | **`0x00630F80`** |
+| `52` | `CInterfaceLayer_GamePractice` | `0xC80` (`3200`) | `0x010AAFAC` | **`0x00937D00`** | **`0x00685DD0`** |
+| `53` | `CInterfaceLayer_Room_AI` | `0x564` (`1380`) | `0x010AC48C` | **`0x00950BA0`** | **`0x00951980`** |
+| `54` | `CInterfaceLayer_PopupAISelect` | `0x458` (`1112`) | `0x010AC164` | **`0x0094ED00`** | **`0x00782570`** |
+| `55` | `CInterfaceLayer_ResultPractice` | `0x748` (`1864`) | `0x010AC2BC` | **`0x00950710`** | **`0x007F1AB0`** |
+| `56` | `CInterfaceLayer_Episode` | `0x1DC` (`476`) | `0x010AA3EC` | **`0x0092B030`** | **`0x0092AFD0`** |
+| `57` | `CInterfaceLayer_ClubLobby` | `0x2A8` (`680`) | `0x0108B924` | **`0x00644C40`** | **`0x00642EC0`** |
+| `58` | `CInterfaceLayer_UserListClub` | `0x108` (`264`) | `0x0108911C` | **`0x00607560`** | **`0x00607150`** |
+| `59` | `CInterfaceLayer_MatchRecord` | `0xE0` (`224`) | `0x01088EBC` | **`0x00605D90`** | **`0x00605AF0`** |
+| `60` | `CInterfaceLayer_GamePlayGround` | `0x858` (`2136`) | `0x010AA964` | **`0x00933F60`** | **`0x00685DD0`** |
+| `61` | `CInterfaceLayer_PopAbility` | `0x210` (`528`) | `0x01097C14` | **`0x007801B0`** | **`0x00780150`** |
+| `62` | `CInterfaceLayer_VSLobby` | `0x9CC` (`2508`) | `0x010B2524` | **`0x00A91D30`** | **`0x00A879E0`** |
+| `63` | `CInterfaceLayer_VisualLobbyList` | `0x12C` (`300`) | `0x010B234C` | **`0x00A7B530`** | **`0x00A7B460`** |
+| `64` | `CInterfaceLayer_VSLobbyFriendList` | `0xC8` (`200`) | `0x010B40EC` | **`0x00AB61C0`** | **`0x00AB6160`** |
+| `65` | `CInterfaceLayer_VSLobbyMiniGame` | `0x1E0` (`480`) | `0x010B569C` | **`0x00AE4ED0`** | **`0x00AE0D30`** |
+| `66` | `CInterfaceLayer_Mission` | `0x16C` (`364`) | `0x010B4ECC` | **`0x00AD9760`** | **`0x00ADC410`** |
+| `67` | `CInterfaceLayer_PopupPresentIDCheck` | `0xDC` (`220`) | `0x0109BB0C` | **`0x007BEB20`** | **`0x007BEAC0`** |
+| `68` | `CInterfaceLayer_PopupItemBag` | `0x290` (`656`) | `0x0109A87C` | **`0x007A1CA0`** | **`0x007A1070`** |
+| `69` | `CInterfaceLayer_PopupItemSetup` | `0x1A4` (`420`) | `0x0109AA94` | **`0x007A97B0`** | **`0x007A89D0`** |
+| `70` | `CInterfaceLayer_PopupSkillBag` | `0x50C` (`1292`) | `0x0109C4C4` | **`0x007C6400`** | **`0x007C4E60`** |
+| `71` | `CInterfaceLayer_PopupClubJoinManage` | `0x17C` (`380`) | `0x01098FBC` | **`0x00792F30`** | **`0x00792760`** |
+| `72` | `CInterfaceLayer_PopupRelax` | `0x288` (`648`) | `0x0109BDDC` | **`0x007C1170`** | **`0x007BF9B0`** |
+| `73` | `CInterfaceLayer_SpecialTeamList` | `0x1E8` (`488`) | `0x010A1F94` | **`0x00866FF0`** | **`0x00867CB0`** |
+| `74` | `CInterfaceLayer_MySpecialTeam` | `0x1F0` (`496`) | `0x0109652C` | **`0x007728C0`** | **`0x00771450`** |
+| `75` | `CInterfaceLayer_PopupSpecialTeam` | `0x150` (`336`) | `0x0109C9F4` | **`0x007CEFF0`** | **`0x007CED10`** |
+| `76` | `CInterfaceLayer_Tournament` | `0x24C` (`588`) | `0x010A52CC` | **`0x008A4E30`** | **`0x008A9510`** |
+| `77` | `CInterfaceLayer_TournamentMatchList` | `0x158` (`344`) | `0x010A67E4` | **`0x008B66C0`** | **`0x008B7850`** |
+| `78` | `CInterfaceLayer_TOTournamentWholeList` | `0x2C0` (`704`) | `0x010A6EEC` | **`0x008C7800`** | **`0x008C8540`** |
+| `79` | `CInterfaceLayer_PopupLevelup` | `0xD8` (`216`) | `0x0109ACDC` | **`0x007AA5E0`** | **`0x007AA510`** |
+| `80` | `CInterfaceLayer_ReplayRoom` | `0x46C` (`1132`) | `0x0109DBB4` | **`0x007EBEE0`** | **`0x007EC0B0`** |
+| `81` | `CInterfaceLayer_ChannelEntrance` | `0xD0` (`208`) | `0x0108AB3C` | **`0x00630C70`** | **`0x00630ED0`** |
+| `82` | `CInterfaceLayer_PopupNoticeMaxLevel` | `0xEC` (`236`) | `0x0109B574` | **`0x007B4A80`** | **`0x007B5A70`** |
+| `83` | `CInterfaceLayer_AllUserPaper` | `0xBC` (`188`) | `0x01089824` | **`0x006119C0`** | **`0x006119D0`** |
+| `84` | `CInterfaceLayer_PopupJoinTournament` | `0x130` (`304`) | `0x010A4C1C` | **`0x008A0B50`** | **`0x008A1000`** |
+| `85` | `CInterfaceLayer_PopupCreateTournament` | `0xD4` (`212`) | `0x010A4714` | **`0x0089D280`** | **`0x0089D0A0`** |
+| `86` | `CInterfaceLayer_PopupQuickJoinTournament` | `0xC4` (`196`) | `0x010A4F5C` | **`0x008A2670`** | **`0x008A2640`** |
+| `87` | `CInterfaceLayer_PopupWaitingQuickJoinTournament` | `0xEC` (`236`) | `0x010A5124` | **`0x008A2E40`** | **`0x008A2CE0`** |
+| `88` | `CInterfaceLayer_RandomCardShop` | `0x2590` (`9616`) | `0x0107ABE4` | **`0x00451760`** | **`0x00452800`** |
+| `89` | `CInterfaceLayer_PopupRandomCard` | `0x11C` (`284`) | `0x0107A96C` | **`0x0044F5C0`** | **`0x0044EE10`** |
+| `90` | `CInterfaceLayer_SpecialClothesShop` | `0xB44` (`2884`) | `0x0107BD54` | **`0x00460E00`** | **`0x00462070`** |
+| `91` | `CInterfaceLayer_SpecialShopPopup` | `0x518` (`1304`) | `0x0107CC3C` | **`0x0046E300`** | **`0x0046E2A0`** |
+| `92` | `CInterfaceLayer_CoachCardShop` | `0x1220` (`4640`) | `0x010A761C` | **`0x008D7260`** | **`0x008D82B0`** |
+| `93` | `CInterfaceLayer_MyCoachCard` | `0x2DC` (`732`) | `0x010A79A4` | **`0x008E4810`** | **`0x008E8590`** |
+| `94` | `CInterfaceLayer_PopupCoachCardBag` | `0x140` (`320`) | `0x010A7C44` | **`0x008F1BA0`** | **`0x008F1610`** |
+| `95` | `CInterfaceLayer_CoachCardPopup` | `0x32C` (`812`) | `0x010A73A4` | **`0x008D3EA0`** | **`0x008D3D90`** |
+| `96` | `CInterfaceLayer_PopupCompensation` | `0x130` (`304`) | `0x0109925C` | **`0x007939A0`** | **`0x007936D0`** |
+| `97` | `CInterfaceLayer_GroupBattle` | `0xC8` (`200`) | `0x010A7F94` | **`0x008F7770`** | **`0x008F7640`** |
+| `98` | `CInterfaceLayer_PopupGroupBattleBuff` | `0xFC` (`252`) | `0x010A492C` | **`0x0089DF80`** | **`0x0089E090`** |
+| `99` | `CInterfaceLayer_PopupGroupbattleInfo` | `0x114` (`276`) | `0x010A88EC` | **`0x00901F10`** | **`0x00901D90`** |
+| `100` | `CInterfaceLayer_GroupBattleList` | `0x120` (`288`) | `0x010A8744` | **`0x008FD2C0`** | **`0x008FCCC0`** |
+| `101` | `CInterfaceLayer_PopupBuyMultiStatItem` | `0xA6C` (`2668`) | `0x010B699C` | **`0x00AFDFC0`** | **`0x00AFDF60`** |
+| `102` | `CInterfaceLayer_PopupPresentMultiStatItem` | `0x6A8` (`1704`) | `0x010B6C5C` | **`0x00B045B0`** | **`0x00B04550`** |
+| `103` | `CInterfaceLayer_SwearChatban` | `0xF4` (`244`) | `0x0107CF5C` | **`0x004710F0`** | **`0x00470D90`** |
+| `104` | `CInterfaceLayer_Swearuser` | `0xC4` (`196`) | `0x0107D17C` | **`0x00474320`** | **`0x00474180`** |
+| `105` | `CInterfaceLayer_GroupBattleResult` | `0xE0` (`224`) | `0x0107A0FC` | **`0x004492D0`** | **`0x00449210`** |
+| `106` | `CInterfaceLayer_PopupFrameCheck` | `0x118` (`280`) | `0x01079EEC` | **`0x00448240`** | **`0x00448D70`** |
+| `107` | `CInterfaceLayer_PopupKurupon` | `0x188` (`392`) | `0x0107A524` | **`0x0044B780`** | **`0x0044B720`** |
+
