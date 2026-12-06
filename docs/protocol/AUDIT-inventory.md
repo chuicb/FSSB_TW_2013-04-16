@@ -1,6 +1,6 @@
 # Cross-Checked Inventory: Defects, Doubts, and Hardcoded Constants
 
-**Target:** `FreeStyleU_DEVM.exe` (`TW 2013-04-16`) + `10` companion PE modules (`1,068` opcodes, `38` rules)
+**Target:** `FreeStyleU_DEVM.exe` (`TW 2013-04-16`) + `10` companion PE modules (`1,070` opcodes, `38` rules)
 **Method:** three independent sweeps — documentation markers, binary string provenance, and address/constant type-checking — then hand-verification of every disagreement.
 **Scope note:** this file records *what is known, what is doubtful, and what is hardcoded*. It is not a correctness claim. Each entry states the evidence and its strength.
 
@@ -940,3 +940,71 @@ Critically, **the client decodes bits the Lua never names.** Bits `12`, `20`, `2
 The semantic meaning of the unnamed bits is unknown. The Korean comments on the `22` named ones describe precise gameplay actions (shot fake, fadeaway, hook shot, tip-in, alley-oop…), but nothing in the binary or the Lua labels bits `12`, `20`–`23`, `26`, or `28`–`31`. They are documented as **live but unnamed**, which is the honest state.
 
 Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). No defect found; this pass reclassified a data table as a protocol structure and corrected the width and channel count.
+
+---
+
+## 22. Pass 50 — `S2C 6030` was missing entirely
+
+Pass 49 documented the `SKILL_*` bitmask and its four-channel decoder but stopped at the client-side arrays (`+744`, `+808`). This pass asked the obvious next question — *where do those masks come from on the wire?* — and found an opcode the specification never contained.
+
+### 22.1 The finding
+
+`S2C 6030` (`0x178E`) is a real frame handled by `sub_64CA30` (`0x0064CA30`, `144` lines), dispatched from `CInterfaceLayer_ClubLobby@0x00642EC0`, `case 0x178Eu:`. Its log tag is `"CInterfaceLayer_ClubLobby::Process_LoadGame"` (assertion `3210`). It was **absent from the specification in every previous pass** — a plain documentation gap, not a mis-statement.
+
+It carries five 32-bit skill masks per member, which is precisely what feeds the decoder documented in Pass 49.
+
+### 22.2 Why a composer search missed it
+
+`sub_64CA30` contains **no `sub_C6E600` / `sub_C6F4C0` call and no reference to `+744`/`+808`** — a search for those offsets near a `CPacketComposer` writer returns `0` hits. The frame is not composed; it is parsed by reading `*(_DWORD *)Src` and advancing a raw pointer. The masks reach `+744`/`+808` only *after* passing through `sub_5B9560`. So both of the obvious searches fail, and the only way in was to trace the decoder's **callers** upward.
+
+That is the Pass 48 rule applied in the opposite direction: Pass 48 said *find the writers to verify a value*; here the useful move was *find the readers, then walk up to the frame that feeds them*.
+
+### 22.3 Layout, derived twice
+
+Frame header is `22` bytes: `__int128` (`16`) + `uint16` (`2`) + `int32 memberCount` (`4`). Each member record is **`113` bytes**:
+
+| Record offset | Size | Field |
+| :---: | :---: | :--- |
+| `+0x00` | `15` | `memberId` (`char[15]`) |
+| `+0x0F` | `1` | `flagA` → `obj+712` |
+| `+0x10` | `1` | `flagB` → `obj+713` |
+| `+0x11` | `4` | `stat179` → `v18[179]` |
+| `+0x15` | `4` | `stat5` → `v18[5]` |
+| `+0x19` | `4` | `stat4` → `v18[4]` |
+| `+0x1D` | `4` | `stat8` → `v18[8]` |
+| `+0x21` | `4` | **skipped, never stored** |
+| `+0x25` | `56` | `memberStats[14]` |
+| `+0x5D` | `20` | five skill masks |
+| **`+0x71`** | | **`113` total** |
+
+This layout was derived **twice and the first derivation was wrong** (Pass 50 reported `96`, then `101`, both from mis-adding the advance sequence). The correct value came from summing the parts explicitly: `15 + 1 + 1 + 16 + 4 + 56 + 20 = 113`. A raw "sum every `Src +=` in the loop body" script undercounts to `65`-ish because the `j`-loop body appears once in the source but executes `14` times — **a static scan cannot measure a loop; multiply by the trip count.**
+
+### 22.4 The wire order is not the destination order
+
+| Wire offset | Decoder channel | Destination |
+| :---: | :---: | :--- |
+| `+0x5D` (`v14`) | `3` | `obj + 744` |
+| `+0x61` (`v16`) | `4` | `obj + 744` |
+| `+0x65` (`v15`) | `0` | `obj + 808` |
+| `+0x69` (`v13`) | `1` | `obj + 808` |
+| `+0x6D` (`v17`) | `2` | `obj + 808` |
+
+The two dwords destined for `+744` arrive **first**; the three destined for `+808` arrive **last**. An implementation that assumes wire order matches destination order swaps the two masks silently. `skillMaskE` (`+0x6D`) uses channel `2`, which is only `20` bits wide, so bits `20`–`31` of that dword are discarded by the client.
+
+### 22.5 A parse hazard worth flagging
+
+The decode is gated on a member lookup:
+
+```c
+memcpy(Str1, Src, 0xF); Src += 15;
+v18 = sub_5A8980(v4, (char *)Str1);
+if ( v18 != nullptr ) { /* ...decode the remaining 98 bytes... */ }
+```
+
+If the 15-byte id does not resolve, **the remaining `98` bytes of that record are not consumed at all**, and every subsequent record is misaligned. Sending an unknown id therefore does not drop one member — it corrupts the parse of all members after it. A sender must only emit ids the client already knows; a receiver must bound `memberCount × 113 + 22` against the payload length, since `memberCount` is attacker-controlled and the `memcpy` has no visible bound.
+
+### 22.6 Status
+
+New section added to Vol `06` (§`S2C 6030`), placed before `S2C 6302` to keep opcode order. Volume `02` §2 cross-references it as the wire source of the mask arrays.
+
+Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). This pass adds an opcode rather than correcting one — the inventory's defect count is unchanged, but the specification's opcode coverage grew by one real S2C frame.
