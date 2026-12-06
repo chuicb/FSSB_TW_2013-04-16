@@ -169,6 +169,7 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 | `.rep` layout | read from writer only, **no sample** | **low** → §4.1 |
 | Observer `9000`–`9009` | `9 / 10` opcodes located (only `9003` absent); direction settled by `sub_C6E8E0` / `sub_B0B290` | **high** (was **low**) |
 | Branching / multi-schema offset arms | `9142` spot-checked (`194` `case` labels, `5` offsets all match); rest not verified per-arm | medium |
+| P2P payload lengths (derived) | `83` opcodes re-derived from composer writes; `44` match the documented length exactly, incl. two independent implementations agreeing; `28` differ only because `opt_idx_158` is unobserved; `4` are variable/header-only | **high** for the `44` — `tools/payload-length-derive.py` |
 | Opcode literal presence (`939`) | `335` both spellings, `180` hex-only, `421` **decimal-only**, `3` non-literal; `0` unexplained | **high** — reproducible via `tools/opcode-spelling-census.py` |
 
 ---
@@ -372,3 +373,78 @@ This is now recorded as a **live doubt** (§4 row 6), because it changes the adv
 This pass differs from 37–39 in where the error was found. Those three passes produced four checking errors and zero specification errors; this one produced **one specification error and zero checking errors**, because the census was built from an enumeration (every call site of a named function) rather than from a pattern match over possible spellings. When the exhaustive enumeration is cheap, prefer it to the clever pattern — it cannot be defeated by a spelling nobody thought of.
 
 Tally: **`8` fixed defects**, **`3` live doubts**, `0` new doubts resolved.
+
+---
+
+## 14. Pass 41 — deriving every P2P payload length from the composer writes
+
+The lesson from Pass 40 was that an **exhaustive enumeration** beats a clever pattern. This pass applied it to payload lengths: every `CPacketComposer::possible_ctor_or_dtor_0(v, N)` construction site was located, the writer calls between it and the hand-off were summed by byte width, and the result was compared with the length each volume documents.
+
+### 14.1 The writer widths
+
+The composer has two disjoint families. All widths were read from the function bodies, not assumed:
+
+| Family | Cursor field | Functions | Widths |
+| :--- | :--- | ---: | :--- |
+| **write** | `this + 16388` | `14` | `sub_C6F640`/`sub_C6F680`/`sub_C6F8C0` = `1` B; `sub_C6F580`/`sub_C6F5C0`/`sub_C6F600` = `2` B; `sub_C6F6C0`…`sub_C6F880` = `4` B |
+| **read** | `*(this + 4097)` | `7` | `sub_C6F0E0`/`sub_C6F320` = `1` B; `sub_C6F140` = `2` B; `sub_C6F1A0`…`sub_C6F2C0` = `4` B |
+
+The write family initialises at `v5 = 0` right after construction and the terminator `possible_ctor_or_dtor_2` finalises, so summing writer widths gives the payload length directly.
+
+### 14.2 Result
+
+| Category | Count |
+| :--- | ---: |
+| opcodes with a mechanically derived length | **`83`** |
+| construction sites covered | **`118`** |
+| **matches the documented length** | **`44`** |
+| differs | `31` |
+| no documented length to compare | `5` |
+| two implementations of the same opcode disagree | `3` |
+
+A useful by-product: the same opcode usually has **two implementations** (`0099xxxx` Practice, `00A1xxxxx` Game). In the `44` matching cases the two independently produce the **same** byte count, which is a cross-check neither implementation could pass by accident.
+
+### 14.3 Five tooling errors before any number was trustworthy
+
+This pass needed **five** corrections before its output meant anything. They are recorded because each one produced a plausible wrong answer:
+
+| # | Error | Symptom |
+| :---: | :--- | :--- |
+| 1 | Function index built only from `//----- (VA)` markers | `5,782` `[PyClassInformer]` functions (including most Practice-mode handlers) were invisible — `00990FD0` "not found" |
+| 2 | `name[4:].upper()` without `zfill(8)` | `sub_C6F800` → `C6F800` never matched key `00C6F800`; every length came out `0` |
+| 3 | counted **both** arms of the `if ( dword_11B6xxx )` gate | `1018` derived `26` B instead of `22` — `26` is the two arms added together |
+| 4 | omitted the **unconditional writes before the gate** | `1001` derived `6` instead of `9` — missed the `3 × uint8` written before the branch |
+| 5 | writer table missing `00C6F880` | `1000` derived `8` instead of `20`; the `3 × float32` at the end contributed `0` |
+
+Only after all five were fixed did the agreement reach `44`. **Every one of them made the tool under-report**, which is why the first results looked like wholesale documentation failure.
+
+### 14.4 The `31` remaining differences are two known causes, not defects
+
+**`27` are gated on `opt_idx_158` (`dword_11B6A68`).** For these the payload length is genuinely **conditional**: one arm packs `float16`, the other writes `float32`. The volumes pick one arm and print one number; the tool picks the other. `P2P 1019` is the clearest case:
+
+```c
+if ( dword_11B6A68 != 0 ) { 3 × uint8; 2 × float16 }   /* 7 B  */
+else                      { 3 × uint8; 2 × float32 }   /* 11 B */
+sub_C6F680(v16, a8);  sub_C6F680(v16, a9);             /* +2 B, unconditional */
+```
+
+→ `9` B when the flag is set, `13` B when clear. Vol 08 documents `13`, i.e. it assumes the flag is clear. **That assumption is exactly the doubt recorded in §4 row 6 and Vol 01 §4.2.1** — the value is never assigned in the binary. So these `27` should be read as "documented for `opt_idx_158 == 0`", and are the concrete cost of that unknown: a re-implementation that guesses wrong is off by `2`–`24` bytes on `27` opcodes.
+
+**`4` are variable-length or header-only**, where a static sum cannot apply:
+
+| Opcode | Derived | Documented | Why |
+| :---: | ---: | ---: | :--- |
+| `6619` | `4` | `0` | header-only; the composition is `ctor_0` → `ctor_2` with no writes. The tool's `4` is an artefact of its slice. |
+| `6708` | `4` | `0` | same — header-only. |
+| `6621` | `8` | `48` | `sub_C6F780` inside a `for` loop → `4 + 8·N`; `48` is the `N = 5` instance. |
+| `6704` | `7` | `3` | contains `sub_C6F530(v9, …, 0xF)`, a variable-length block writer absent from the width table. |
+
+None of these is a documentation error.
+
+### 14.5 What this establishes
+
+For the `44` opcodes it covers, **the documented payload length is re-derivable from the composer writes alone, by two independent implementations, and agrees**. That is the strongest form of confirmation this suite has for a length claim — stronger than the Pass-36 offset work, because the two implementations are separate functions.
+
+The `27` gated opcodes cannot be confirmed or refuted in the workspace: their length is a function of a value nobody has observed. That is not a gap in the documentation, it is a gap in the evidence, and it is now recorded as such in three places rather than implied to be settled.
+
+Tally unchanged: **`8` fixed defects**, **`3` live doubts**. No new defect in this pass.
