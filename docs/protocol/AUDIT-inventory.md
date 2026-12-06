@@ -1008,3 +1008,54 @@ If the 15-byte id does not resolve, **the remaining `98` bytes of that record ar
 New section added to Vol `06` (§`S2C 6030`), placed before `S2C 6302` to keep opcode order. Volume `02` §2 cross-references it as the wire source of the mask arrays.
 
 Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). This pass adds an opcode rather than correcting one — the inventory's defect count is unchanged, but the specification's opcode coverage grew by one real S2C frame.
+
+---
+
+## 23. Pass 51 — exhaustive two-way dispatch reconciliation
+
+Pass 50 found `S2C 6030` completely absent. One missing opcode raises the question the standing request has been asking since Pass 37: **how many more are missing?** This pass answers it by reconciling the binary's dispatchers against the documentation in both directions.
+
+### 23.1 Method
+
+Rather than searching for opcode literals (which the Pass 37–38 work already proved unreliable — `421` of `939` opcodes appear only in decimal), this pass enumerated the **`switch` statements themselves** in every known dispatcher function and resolved each `case` label back to its real opcode.
+
+The arithmetic-biased dispatchers need care. `0x00A25300` contains **three** switches and two biases:
+
+| Segment | Bias | Cases | Real opcodes |
+| :--- | :---: | :---: | :--- |
+| A | `v32 -= 6501;` | `29` | `6501 + case` |
+| B | **none** | `4` | `case` used as-is (`6500`, `1305`, `5011`, `5013`) |
+| C | `v32 -= 1001;` | `47` | `1001 + case` |
+| — | `if ( v32 == 20005/20006 )` ladder before A | `2` | as-is |
+| — | `else if ( v32 == 1300 )` between B and C | `1` | as-is |
+
+**My first three attempts at this all produced wrong answers** — `82`, then `82` again, then a union of `183` containing `29` spurious values in `0..207`. Each failure had the same cause: the bias segment boundaries were computed from a `k > b6501` predicate that selected the *same* switch header, so segment A was scanned as nearly empty and its `case` values leaked through unbucketed. The fix was to locate all three `switch` headers first (`[148, 246, 274]`) and slice between them, rather than to search for the bias lines independently.
+
+### 23.2 Result — `168` dispatched, `0` undocumented
+
+| Dispatcher | Function | Opcodes | Documented |
+| :--- | :--- | :---: | :---: |
+| Host | `0x00A4BE60` | `72` | `72` |
+| Game | `0x00A25300` | `83` | `83` |
+| PlayGround | `0x00979E30` | `63` | `63` |
+| Practice | `0x00989D30` | `58` | `58` |
+| Club Lobby | `0x00642EC0` | `58` | `58` |
+| Observer | `0x00B0B290` | `4` | `4` |
+| **union** | — | **`168`** | **`168`** |
+
+**`0` opcodes are dispatched by the client but absent from the specification.** Every count also reproduces the documented figure exactly — including the previously-recorded `72`/`83`/`63`/`58`, which were arrived at independently in earlier passes. With Pass 50's `S2C 6030` now in place, the coverage gap that motivated this pass is closed.
+
+### 23.3 What this does and does not prove
+
+**Proves:** every opcode the client can *receive and dispatch* is documented. There is no second `S2C 6030`.
+
+**Does not prove:** the converse. The documentation contains `1,079` numeric opcode rows against `168` dispatched ones, because the bulk of the specification describes **`C2S` frames the client *sends*** and `P2P` frames relayed between peers, neither of which appears as a `case` in a receive dispatcher. So `168 ⊂ 1,079` is the expected shape, and a large document-to-binary surplus is normal rather than suspicious.
+
+The remaining asymmetry worth noting: `S2C 6030` was found not by this reconciliation but by tracing a decoder's callers. That means the `168` figure bounds only those frames that reach a `switch` — a handler reached through a **vtable slot** or a **function-pointer table** would not appear, and Pass 27 already recorded that the Practice handlers (most of `5,782` functions, `0x00990FD0`) are reached via `PyClassInformer`-prefixed virtuals rather than a literal switch. That is the one route this census cannot see, and it is stated here as a known limit rather than a clean bill of health.
+
+### 23.4 Two process failures recorded
+
+1. **Four wrong answers before the right one.** Every failure came from the same shortcut — deriving segment boundaries by searching for the bias expressions instead of enumerating the `switch` headers. This is the same family as Passes 42/44/46/48: *assuming the shape of a structure instead of enumerating it.*
+2. **A false defect was nearly filed.** Intermediate output claimed `13` Game opcodes (`6613`, `6620`, `6621`, `6622`, `6627`, `6628`, `6632`, `6633`, `6660`, `6702`–`6705`) were "documented as Game but actually Host". They are indeed Host-only — but the document never claimed them as Game. Volume `08` §4.0's formula `47 + 29 + 4 + 1300 + 20005 + 20006 = 83` was correct throughout, and my `82` was the error. **Checked before reporting, which is why it is a §23 note and not a defect row.**
+
+Tally: **`10` fixed defects**, **`1` live doubt** (`.rep` on-disk layout). No defect found; this pass establishes coverage completeness for the dispatch-visible surface.
