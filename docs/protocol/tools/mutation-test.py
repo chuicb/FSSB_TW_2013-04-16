@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Mutation test: do the verifiers FAIL when their evidence is corrupted?
+
+Every claim in this audit rests on tools exiting 0. But a tool that always exits 0
+is indistinguishable from one that checks nothing, and of the ~16 errors found
+across Passes 63-75, nearly all were IN THE TOOLS rather than in the binary or the
+volumes. Nobody had tested that a tool goes red when it should.
+
+What a mutation test can and cannot show
+----------------------------------------
+CAN: a check is live — corrupt the evidence it claims to verify, and it fails.
+CANNOT: that the evidence is the RIGHT evidence. A tool can reliably notice a
+        mutation of something irrelevant. Green here means "not vacuous", not
+        "correct".
+
+The harness itself was wrong four times before it worked, which is the point:
+ 1. symlinked the inputs, so `os.makedirs` on a symlinked directory wrote
+    THROUGH the link and corrupted the repository (caught by a hash check)
+ 2. redirected inputs by cwd, but the PE tools resolve the binary from `__file__`
+    (`HERE/../../..`), so the corrupted copy was never opened
+ 3. computed the file offset from the section table, whose RawOff coincidentally
+    equals its VA for `.text`; objdump's addresses are `file_offset + 0x400000`
+ 4. patched at the mnemonic's address instead of its immediate's
+
+Each now has an explicit guard: a hash of the repo before and after, a
+`patch_missed` assertion, and a full layout replica so the path resolution used by
+the tool under test is the same one used in production.
+
+Usage:  mutation-test.py            # run everything
+        mutation-test.py --list     # show the cases
+Exit 0 only if every mutation was caught and the repo was left byte-identical.
+"""
+import subprocess, sys, os, shutil, hashlib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+TOOLS = os.path.join(REPO, 'docs', 'protocol', 'tools')
+EXE = 'FreeStyleU_DEVM.exe'
+WORK = '/tmp/.mut-' + str(os.getpid())
+
+WATCH = ['FreeStyleU_DEVM.exe', 'FreeStyleU_DEVM.exe.c',
+         'docs/protocol/02-anticheat-options-and-core-structs.md',
+         'docs/protocol/08-observer-and-p2p-udp-protocol.md',
+         'work_dreamAI/Script/system_const.lua']
+
+def digest():
+    h = hashlib.sha256()
+    for p in WATCH:
+        fp = os.path.join(REPO, p)
+        if os.path.exists(fp):
+            h.update(open(fp, 'rb').read())
+    return h.hexdigest()
+
+def replica(name, need_source=False):
+    """A copy of the repo's exact shape, so __file__-relative paths still resolve."""
+    root = os.path.join(WORK, name)
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root)
+    # copy the data trees FIRST, then refresh just the .py files, so a later
+    # copytree never collides with an already-created directory
+    if need_source:
+        for d in ('docs', 'work_dreamAI'):
+            shutil.copytree(os.path.join(REPO, d), os.path.join(root, d))
+        shutil.copy2(os.path.join(REPO, 'PROTOCOL_SPECIFICATION.md'),
+                     os.path.join(root, 'PROTOCOL_SPECIFICATION.md'))
+    tdir = os.path.join(root, 'docs', 'protocol', 'tools')
+    os.makedirs(tdir, exist_ok=True)
+    for f in os.listdir(TOOLS):
+        if f.endswith('.py'):
+            shutil.copy2(os.path.join(TOOLS, f), tdir)
+    shutil.copy2(os.path.join(REPO, EXE), os.path.join(root, EXE))
+    shutil.copy2(os.path.join(REPO, EXE + '.c'), os.path.join(root, EXE + '.c'))
+    return root
+
+def run(root, tool):
+    p = subprocess.run([sys.executable, os.path.join(root, 'docs', 'protocol',
+                                                     'tools', tool)],
+                       capture_output=True, text=True, cwd=root, timeout=900)
+    return p.returncode
+
+def patch(root, va, new, old):
+    """objdump was run with --adjust-vma=0x400000, so printed = offset + 0x400000."""
+    p = os.path.join(root, EXE)
+    b = bytearray(open(p, 'rb').read())
+    off = va - 0x400000
+    got = bytes(b[off:off + len(old)])
+    if got != old:
+        raise SystemExit('patch missed 0x%X: found %s, expected %s'
+                         % (va, got.hex(), old.hex()))
+    b[off:off + len(new)] = new
+    open(p, 'wb').write(bytes(b))
+
+def edit(root, rel, text, enc='utf-8'):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding=enc, errors='replace').write(text)
+
+# --------------------------------------------------------------------- cases
+# (label, tool, setup(root) -> None)   each setup must corrupt one piece of evidence
+def _b_push(r):   patch(r, 0xA03B86, b'\x6a\x02', b'\x6a\x04')
+def _loop1(r):    patch(r, 0xA0380B, b'\x0d', b'\x0e')
+def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
+def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
+def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
+
+def _op1000(r):
+    # Mutate BOTH builders of opcode 1000. Three lessons are baked into this case:
+    #  1. the width comes from the call TARGET (W[target]), not from the pushed
+    #     argument - mutating the push is a no-op and survives, correctly;
+    #  2. 1000 has two builders, so corrupting one only moves it into the
+    #     "builders disagree" bucket, which is by design NOT a failure;
+    #  3. only when every builder of a fixed-length opcode agrees on a WRONG value
+    #     does it become a `mismatch` - which is the real corruption scenario.
+    patch(r, 0x990F7B, b'\xe8\x00\xe7\x2d\x00', b'\xe8\x00\xe9\x2d\x00')
+    patch(r, 0xA1B0F1, b'\xe8\x8a\x45\x25\x00', b'\xe8\x8a\x47\x25\x00')
+def _slot158(r):  patch(r, 0x0, b'', b'')                            # placeholder, replaced below
+
+def _width(r):
+    # writer 0xC6F580 bumps the cursor by 2; make it 3 so the machine-code width and
+    # the recorded table disagree.
+    patch(r, 0xC6F5AF, b'\x03', b'\x02')
+
+VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+SPEC = 'PROTOCOL_SPECIFICATION.md'
+
+def _spec_total(r):
+    o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
+    edit(r, SPEC, o.replace('covers **`1,074` distinct', 'covers **`1,075` distinct', 1))
+
+def _audit_total(r):
+    p = 'docs/protocol/AUDIT-inventory.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o.replace('`1,074` opcodes', '`1,073` opcodes', 1))
+
+def _doc_len(r):
+    # A first version of this case changed the DOCUMENTED length and survived,
+    # correctly: p2p-tx-rx-crosscheck compares TX machine code against RX machine
+    # code. It reads the volumes only to decide which opcodes have a documented
+    # length, never to compare numbers. Mutating the prose cannot move it.
+    # The real corruption is a reader that reads a different width from the writer.
+    # NOTE: this tool's RX side is parsed from the C SOURCE, not machine code, so
+    # patching the binary's `call` cannot move it. The source text is what counts.
+    # And opcode 1000 still cannot be reached: its only decomposer (sub_A4E430)
+    # does not open with sub_C6F0E0 or sub_C6F140, so the tool skips it entirely -
+    # it is one of the "no paired decomposer" cases, not a failure.
+    # Use opcode 1001, whose decomposer DOES qualify.
+    p = 'FreeStyleU_DEVM.exe.c'
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    edit(r, p, o.replace('sub_C6F0E0(a1, &v14);', 'sub_C6F1A0(a1, &v14);', 1), 'cp936')
+
+def _disp_doc(r):
+    # Delete the opcode-1000 row from the P2P summary table. If 1000 is dispatched,
+    # dispatch-coverage must report it as undocumented and exit 1.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    # opcode 1000 appears in TWO tables: the summary row AND the decomposer map.
+    # Deleting only the first left it documented, which is why the first version of
+    # this case survived - the tool was right, the mutation was incomplete.
+    lines = o.split('\n')
+    out = [l for l in lines
+           if not l.startswith('| **`1000`** | `0x03E8`')
+           and not l.startswith('| `1000` | `0x00A4E430`')]
+    edit(r, p, '\n'.join(out))
+
+def _plane_p2p(r):
+    # plane-coverage reads the volumes; strip every 'TX Builder' mention from the
+    # P2P volume so its builder detector finds nothing and must fail its guard.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    # BUILDER matches any of FOUR labels; renaming only two left the pattern
+    # matching Decomposer, which is why the first version of this case survived.
+    for lbl in ('TX Builder', 'RX Dispatcher', 'Host TX Builder', 'Decomposer'):
+        o = o.replace(lbl, 'Xx')
+    edit(r, p, o)
+
+def _pld(r):
+    # opcode 1045 has ONE builder and TWO 1-byte writes (doc: 2 B). Widen the
+    # second write to a 4-byte writer so the derived length becomes 5 and the
+    # tool must report a difference instead of a match.
+    p = 'FreeStyleU_DEVM.exe.c'
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    # The bare two-line anchor occurs 7 times in the 55 MB source. Anchor on the
+    # opcode literal instead, which is what makes this builder unique.
+    # Changing ONE builder's width makes the value differ and the tool CORRECTLY
+    # still exits 0: the `differ` bucket is deliberately not a failure, because the
+    # 4 known variable-length cases live there. To trip a hard guard the deriver
+    # must break wholesale, which is what the zero-agreement guard catches - and
+    # that guard did not exist before this pass.
+    # Strip every documented length so nothing can agree.
+    import glob as _g
+    for f in sorted(_g.glob(os.path.join(r, 'docs', 'protocol', '0*.md'))):
+        t = open(f, encoding='utf-8').read()
+        open(f, 'w', encoding='utf-8').write(t.replace('Active TW Payload Length', 'Len'))
+
+LUA = 'work_dreamAI/Script/system_const.lua'
+VOL2 = 'docs/protocol/02-anticheat-options-and-core-structs.md'
+
+def _lua_val(r):
+    o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
+    edit(r, LUA, o.replace('STATE_STAND = 1', 'STATE_STAND = 99', 1), 'cp949')
+def _lua_drop(r):
+    o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
+    edit(r, LUA, o.replace('STATE_MOVE = 2\n', '', 1), 'cp949')
+def _lua_add(r):
+    o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
+    edit(r, LUA, o + '\nSTATE_BRANDNEW = 777\n', 'cp949')
+def _vol2_slot(r):
+    o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
+    edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
+
+CASES = [
+    ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
+    ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
+    ('pe-rep-element: loop1 trip 14 -> 13',       'pe-rep-element.py',    _loop1),
+    ('pe-rep-element: loop1 trip 14 -> 0',        'pe-rep-element.py',    _loop1z),
+    ('pe-rep-element: loop2 trip 20 -> 13',       'pe-rep-element.py',    _loop2),
+    ('lua-const-verify: STATE_STAND 1 -> 99',     'lua-const-verify.py',  _lua_val),
+    ('lua-const-verify: drop STATE_MOVE',         'lua-const-verify.py',  _lua_drop),
+    ('lua-const-verify: add undocumented const',  'lua-const-verify.py',  _lua_add),
+    ('option-table-verify: corrupt a slot',       'option-table-verify.py', _vol2_slot),
+    ('pe-all-builders: builder 1000 writes 1->4', 'pe-all-builders.py',   _op1000),
+    ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
+    ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
+    ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
+    ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
+    ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
+    ('plane-coverage: strip P2P builder mentions', 'plane-coverage.py', _plane_p2p),
+    ('payload-length-derive: corpus / derived-opcode census', 'payload-length-derive.py', _pld),
+]
+
+def main():
+    if '--list' in sys.argv:
+        for lab, tool, _ in CASES:
+            print('  %-44s %s' % (lab, tool))
+        return 0
+    before = digest()
+    print('repo digest before: %s' % before[:16])
+    print('%d mutation cases\n' % len(CASES))
+
+    survived = []
+    for i, (label, tool, setup) in enumerate(CASES):
+        # baseline on an untouched replica must be green, or the case proves nothing
+        rb = replica('b%d' % i, need_source=True)
+        base = run(rb, tool)
+        rm = replica('m%d' % i, need_source=True)
+        setup(rm)
+        got = run(rm, tool)
+        if base != 0:
+            verdict = 'BASELINE RED - case invalid'
+            survived.append(label)
+        elif got == 0:
+            verdict = '*** SURVIVED ***'
+            survived.append(label)
+        else:
+            verdict = 'caught'
+        print('  %-44s base=%d mut=%d  %s' % (label, base, got, verdict))
+
+    after = digest()
+    clean = (before == after)
+    print('\nrepo byte-identical: %s' % clean)
+    shutil.rmtree(WORK, ignore_errors=True)
+
+    if survived:
+        print('\n%d case(s) did not catch their mutation:' % len(survived))
+        for s in survived:
+            print('   ' + s)
+    if not clean:
+        print('*** THE HARNESS MODIFIED THE REPOSITORY ***')
+    return 0 if (not survived and clean) else 1
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Re-verify every number in AUDIT-gap-register.md against the binary and the volumes.
+
+The register is the one file that claims to enumerate what is wrong, doubtful,
+hardcoded and unimplemented. If its numbers drift it becomes worse than useless -
+it would be a confident list of stale facts. This tool recomputes each one.
+
+Exit 0 only if every claim still holds.
+"""
+import re, glob, os, sys, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+EXE  = os.path.join(REPO, 'FreeStyleU_DEVM.exe')
+LIST = os.path.join(REPO, 'FreeStyleU_DEVM.exe.c')
+
+def main():
+    for p in (EXE, LIST):
+        if not os.path.exists(p):
+            print('missing', p); return 2
+    img  = open(EXE, 'rb').read()
+    src  = open(LIST, encoding='cp936', errors='replace').read()
+    vols = sorted(glob.glob(os.path.join(REPO, 'docs', 'protocol', '0[3-8]*.md')))
+    docs = ''.join(open(f, encoding='utf-8').read() for f in vols)
+
+    fails = []
+    def chk(cond, msg):
+        print('  %s %s' % ('OK  ' if cond else 'FAIL', msg))
+        if not cond: fails.append(msg)
+
+    # ---- A. section counts
+    print('\n[A] documented sections by plane')
+    secs = collections.defaultdict(set)
+    for m in re.finditer(r'^###\s+(P2P|C2S|S2C)\s*`?(\d{1,5})`?', docs, re.M):
+        secs[m.group(1)].add(int(m.group(2)))
+    chk(len(secs['C2S']) == 413, 'C2S sections = 413 (got %d)' % len(secs['C2S']))
+    chk(len(secs['S2C']) == 526, 'S2C sections = 526 (got %d)' % len(secs['S2C']))
+    chk(len(secs['P2P']) == 111, 'P2P sections = 111 (got %d)' % len(secs['P2P']))
+
+    # ---- B. no purely-prose section
+    print('\n[B] every documented section cites a code address')
+    total = cited = 0
+    for m in re.finditer(r'^###\s+(P2P|C2S|S2C)\s*`?(\d{1,5})`?((?:(?!\n###)[\s\S])*)', docs, re.M):
+        total += 1
+        if re.search(r'0x0[0-9A-F]{7}|sub_[0-9A-F]{6,8}', m.group(3)):
+            cited += 1
+    # 1051 HEADINGS but 1050 DISTINCT (kind,opcode) pairs: S2C 6030 is documented twice.
+    # Both numbers are correct; they count different things.
+    chk(total == 1051, 'section headings = 1051 (got %d)' % total)
+    uniq = {(m.group(1), int(m.group(2))) for m in
+            re.finditer(r'^###\s+(P2P|C2S|S2C)\s*`?(\d{1,5})`?', docs, re.M)}
+    chk(len(uniq) == 1050, 'distinct (plane,opcode) = 1050 (got %d)' % len(uniq))
+    chk(cited == total, 'all %d cite a code address (got %d)' % (total, cited))
+
+    # ---- C. hardcoded constants exist where claimed
+    print('\n[C] hardcoded constants present in the image')
+    for name, val, width in [
+        ('skey XOR',  0x453AB2F9, 4),
+        ('ckey XOR',  0x177EEA12, 4),
+        ('grid sentinel', 720895, 4),
+        ('telemetry op', 0x7D76, 2),
+    ]:
+        n = img.count(val.to_bytes(width, 'little'))
+        chk(n > 0, '%s 0x%X appears in image (%d)' % (name, val, n))
+
+    # ---- D. the two never-present values
+    print('\n[D] values that are NOT seeds of this client')
+    for val in (0x9A11E891, 0x16F56DF7):
+        n = img.count(val.to_bytes(4, 'little'))
+        chk(n == 0, '0x%X occurs 0 times in the image (got %d)' % (val, n))
+
+    # ---- E. the listing-uniqueness claim, on the LISTING
+    print('\n[E] 720895 is unique in the listing (scope matters)')
+    chk(src.count('720895') == 1, "'720895' occurs once in the listing (got %d)" % src.count('720895'))
+    chk(img.count((720895).to_bytes(4, 'little')) == 60,
+        'its 4-byte pattern occurs 60 times in the IMAGE (got %d)'
+        % img.count((720895).to_bytes(4, 'little')))
+
+    # ---- F. P2P opcodes with no composer builder
+    print('\n[F] P2P opcodes without a ctor_0 builder')
+    have = {int(x) for x in re.findall(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(\d+)\s*\)', src)}
+    nob = sorted(secs['P2P'] - have)
+    chk(nob == [1200, 6616, 6706, 6707, 20006],
+        'exactly [1200, 6616, 6706, 6707, 20006] (got %s)' % nob)
+
+    # ---- G. 9003 absent, 9009 guarded
+    print('\n[G] Observer surfaces')
+    # A bare substring test is wrong: '9003' occurs once as the address comment
+    # `// 589003: variable ...`, not as an opcode. Test the opcode as a standalone
+    # token used as a message id.
+    op9003 = re.findall(r'\b9003\b(?!\s*:)', src)
+    # the only legitimate occurrence shape would be a ctor literal or a send call
+    chk('possible_ctor_or_dtor_0' not in ''.join(
+            src[max(0,m.start()-60):m.start()] for m in re.finditer(r'\b9003\b', src)),
+        '9003 never appears as a composer opcode argument')
+    chk(not re.search(r'sub_C6E(?:8E0|FF0)\(\s*9003\b', src),
+        '9003 never appears as a send opcode')
+    m = re.search(r'//----- \(00B0BE50\)(.*?)\n//----- \(', src, re.S)
+    chk(bool(m) and 'this + 1' in m.group(1), 'sub_B0BE50 guards on *(this+1)')
+
+    print()
+    if fails:
+        print('%d FAILURE(S)' % len(fails))
+        for f in fails: print('  -', f)
+        return 1
+    print('gap register: every number re-verified against binary + volumes')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
