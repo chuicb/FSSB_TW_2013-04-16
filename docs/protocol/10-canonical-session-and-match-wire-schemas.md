@@ -322,7 +322,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `text_data.pak` | `9/9` tables, `4,099` `T_*` keys, `141` skills, `96` trainings, `87` action slots, `90` coach cards, `18` achievements | row counts extracted from `PGFN` payloads |
 | `item_text.pak` | `1/1` table, `6,414` items over `290` `PakNum` archives | same |
 | P2P host dispatch | `22/22` `switch` targets enumerated (`1000..1026`) | `0x00A4BE60` decompiled prologue |
-| `S2C` zero-byte classification | `37` handlers proven header-only (`0` dereferenced payload bytes), `511` `S2C` bodies carry an exact `Payload Length` | per-handler decompiled `sub_C6F0E0`/`sub_C6F680` read counts |
+| `S2C` payload-length census | `526/526` accounted: `296` exact fixed, `186` fixed-prefix + variable rows, `38` proven header-only, `4` length-parameterised, `2` formula/conditional (see §9.2) | master-table `Payload` column vs. per-section `READ`/`SKIP`/`PAD`/`ADV` rows, `526/526` table rows matched to a section heading |
 | `CTCPPacketCoder` | `50/50` encode→decode round-trips over payload lengths `0..300` B | reference class Vol 1 §2.6 / §2.6.1 |
 | `float16` codec | `20,000`-sample sweep, max abs error `0.007213` over `±16 m`; overflow wraps at `511.875` | Vol 1 §4.1 numeric-envelope table |
 | `C2S` send contract | `946` literal-opcode `B_COM_SEND` call sites over `410` distinct opcodes + `5` variable-opcode sites; `413/413` documented headings accounted for (`3` non-`B_COM_SEND`: `10`, `12`, `32118`) | call-site census, Vol 1 §7.3 |
@@ -332,3 +332,65 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `CPacketComposer` envelope | `6/6` boundary cases reproduce (`16,379` accept / `16,380` reject / `4` B reject / `0`-B accept / corrupt-checksum reject) | Vol 1 §3.2.1 + §3.3.1 |
 | P2P RX dispatcher census | `4` dispatchers, union `107` opcodes = `107` distinct `CPacketComposer` instantiations; `5` RX-only, `4` TX-only, `0` unaccounted | `case`-label count with switch bias (`+1001`/`+6501`), Vol 8 §3/§4.0.1 |
 | `.rep` format | header + `2` counted containers + `N × 138` B roster + frames `[u16][u32][u32][5+len]` (`len` includes the 5-byte inner header) | `0x00A012D0`/`0x00A01360`/`0x00A022C0` bodies, Vol 9 §12 |
+
+### 9.2 `S2C` Payload-Length Census (`526` handlers, all `3` volumes)
+
+The `C2S` side is easy — every sender passes `(char *)&vM - (char *)&vN` as the length (Vol 1 §7). The `S2C` side has no such argument: the length the server must write is the **highest `offset + width` the handler ever touches**, plus whatever its loops consume. Volumes 05–07 §1 now carry a `Payload` column computed mechanically from each section's `READ`/`SKIP`/`PAD`/`ADV` rows. Seven classes cover all `526`:
+
+| Class | Count | Column shape | Meaning |
+| :--- | ---: | :--- | :--- |
+| Exact fixed | `296` | `` `N` B `` | every read sits at an absolute offset; `N` = max(`offset+width`) |
+| Fixed prefix + variable rows | `186` | `` `P` B + var rows (`4/15/33` B)`` | `P` bytes of header, then a loop or `if`/`else` chain whose per-iteration widths are listed |
+| Proven header-only | `38` | `` `0` B `` | handler dereferences zero payload bytes (`Verified 0-Byte Header-Only` note in the section) |
+| Length-parameterised | `4` | `` `a3` B *(var)* `` / `` `a4` B *(var)* `` | `memcpy(dst, Src, a3)` / `(…, a4)` passthrough: `6386` (HackShield pre-login buffer), `6753`, `6762`, `8204` |
+| Conditional | `1` | `` `4 + N·(53…59)` B `` | `6496` — `u32` count, then per record `1+1+4+name+4+1+4+name+4` where each name is `17` B or `20` B ⇒ `53` B (both `17`) … `59` B (both `20`) |
+| Formula | `1` | `` `2 + 4·N` `` | `8713` — `u16` count then `N × (u16, u16)` for `7` independent slots |
+| **Total** | **`526`** | — | `296 + 186 + 38 + 4 + 1 + 1` |
+
+Distribution of every handler with a numeric payload — the `296` fixed non-zero plus the `38` header-only, `334` in all (this is the set a naive server will actually emit):
+
+| Payload | Opcodes | Typical Shape |
+| ---: | ---: | :--- |
+| `4` B | `100` | single `u32` id / enum / result code |
+| `8` B | `42` | `(u32, u32)` pair |
+| `0` B | `38` | pure trigger / reply ack |
+| `12` B | `23` | `3 × u32` |
+| `1` B | `14` | `uint8` toggle |
+| `16` B | `11` | `char[16]` or `4 × u32` |
+| `2` B | `9` | `uint16` |
+| `19` B | `8` | `char[15] + u32` |
+| `20` B | `8` | `5 × u32` |
+| `6` B | `8` | `3 × uint16` |
+| `5` B | `7` | `uint8 + u32` result record |
+| `15` B | `7` | `char[15]` id |
+| … | | `44` distinct values, `43` of them non-zero |
+
+For the `186` mixed handlers the variable row widths are dominated by six shapes:
+
+| Per-row widths | Opcodes | Shape |
+| :--- | ---: | :--- |
+| `4` | `48` | `N × u32` — the classic `[u32 count][u32 × N]` list page |
+| `4 / 15 / 33` | `30` | `[u32 id][u8 kind][char[15] or char[33]]` name record, `kind` selecting `15` vs `33` |
+| `4 / 15` | `12` | name-only variant |
+| `1 / 4` | `10` | `[u8 flag][u32 value]` |
+| `2 / 4` | `9` | `[u16 id][u32 value]` |
+| `1 / 2 / 4` | `8` | tri-modal small record |
+
+Extremes worth knowing when sizing buffers:
+
+| Bound | Opcode | Length | Note |
+| :--- | :--- | ---: | :--- |
+| Largest prefix in the build | `S2C 6080` | `487` B + var | channel-select → item purchase / detail popup |
+| | `S2C 9311` | `305` B | largest *purely* fixed payload — `u32` + `char[301]` VSLobby world string |
+| | `S2C 6009` | `240` B + var | channel select → join / enter response |
+| | `S2C 9199` | `205` B | plaza advisory (`T_MSG_LEAGUE_002`) + roster |
+| | `S2C 15010`, `5314` | `95` B + var | quest dialog result / group-battle advisory |
+| Smallest non-zero exact | — | `1` B | `14` `uint8` toggles |
+| Sum of all `296` fixed non-zero payloads | — | `3,950` B | coverage metric, not a buffer size |
+
+Four rules for an emulator follow:
+
+1. **`0` B is intentional for `38` `S2C` opcodes** (`1302, 1503, 3018, 3052, 3514, 6055, 6060, 6076, 6086, 6171, 6360, 6453, 6877, 7013, 7071, 7095, 7101, 8017, 8064, 8107, 8280, 8281, 8302, 8352, 8405, 8408, 8431, 8610, 8803, 9191, 9201, 9256, 9265, 9322, 9450, 12002, 20000, 20001`). They are proven not to branch on the length; conversely `0` B on a length-reading handler corrupts the **next** frame boundary, because the client trusts `payloadLen`.
+2. **The `char[33]` name prefix is the most under-appreciated shape** — `32` handlers read a `char[33]` at `+0x08` after two `u32`s, i.e. a `41` B prefix copied with `memcpy(dst, src, 0x21)`. `4` of them stop there (`6174` and friends, exactly `41` B); the rest append a count-driven list, so the cell reads `` `41` B + var rows (`4/15/33` B)``. The name is **not** length-prefixed, so a `33`-byte nickname arrives with no NUL on the wire and must be copied as a fixed `33` B block.
+3. **A `var rows` size is a count-driven list, never a fixed string** — the `u32` count at the head of the loop is authoritative; a server that clamps the list must still emit the count it actually wrote.
+4. **Nothing here approaches the `16,379` B `CPacketComposer` ceiling** — the largest documented `S2C` body is `487` B + list. Size reassembly buffers by the format, not by traffic, but expect the server to build these packets by hand (`sub_C6E600` takes an explicit length, exactly like `C2S`).
