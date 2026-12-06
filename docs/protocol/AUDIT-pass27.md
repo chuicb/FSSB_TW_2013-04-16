@@ -334,3 +334,45 @@ My first run reported `5` mismatches. All five were my own error, and the same e
 ### 8.5 Honest ceiling
 
 The offset column is **transcription-consistent** but only partly **transcription-verified**. `53` of `939` sections have at least one mechanically re-derived offset; the other `886` are checkable only by reading each handler's cursor walk by hand — which is a genuine full re-decompilation of `526` S2C and `413` C2S handlers, not a lint. That is the next honest step if the offsets need to be authoritative rather than plausible, and it should be planned as such rather than implied by a green lint.
+
+---
+
+## 9. Pass 33 — cursor-chain verification: a stronger test, and one real error it found
+
+Pass 32 could only re-derive `153` rows, because it needed the decompiler expression to carry a literal offset. There is a second, independent signal: the `ADV` rows state the cursor's **target** (`→ +0xNN`, printed in hex) alongside the step. Stringing those together reconstructs each handler's whole offset sequence without reading the decompiler at all.
+
+### 9.1 The finding
+
+| Check | Result |
+| :--- | :--- |
+| `ADV` rows with an explicit `→ +0xNN` target | `1,809` |
+| `ADV` targets that move the cursor **backward** | `21` |
+| … of which are `a3` (second buffer, cursor restarts) | `13` |
+| … of which are loop-body resets | `4` |
+| … genuine table errors | **`4` → all `S2C 8012`** |
+
+**`S2C 8012` was wrong, and Pass 32 missed it.** The handler is `sub_836890(_DWORD **this, const void **a2, int a3)`. Since `a2` is `const void **` (element size `4`), `Src = a2 + 1` is **`+4`**, but the table said `Advance +1 B (→ +0x01)` and put the following `char[33]` at `+0x01`. The downstream row already gave it away — `memcpy(v26, a2 + 1, 0x21u)` then `Src = (char *)a2 + 37` only closes if the field starts at `+4` (`4 + 33 = 37`). Fixed to `+0x04`; the chain now runs `+0x00`(`4` B) → `+0x04`(`33` B) → `+0x25`.
+
+Why Pass 32 missed it: its check ran only on `READ` rows whose *quoted expression* carried a literal offset. `8012`'s offending row is an `ADV` row, and its `READ` partner references `a2 + 1` — which Pass 32's byte-convention matcher scored as `+1`, agreeing with the (wrong) `+0x01`. Two independent checks failing the same way because they shared one assumption.
+
+### 9.2 The trap that dominated this pass
+
+The `ADV` column is **not internally consistent**, and this produced ~1,500 phantom failures before I stopped to read examples:
+
+- `Advance +4 B (→ +0x04)` — the `+4` is the **absolute cursor position** (`4`), not a step.
+- `Advance +8 B (→ +0x08)` after a `+0x04`/`4` B read — same thing: position `8`.
+- but `Advance +4 B` with no arrow — a **relative** `Src += 4`.
+
+So `+N B` means position when an arrow is present and step when it is absent. Reading it uniformly as a step manufactured `2,302` "no-target" rows plus `2,024` "advance doesn't match read end" rows, none of which were real. The `→ +0xNN` target is the reliable field; the `+N B` prefix is illustrative.
+
+### 9.3 Separating structure from error
+
+A linear cursor chain is only meaningful in straight-line code. `548` of the `789` handler sub-sections contain branch or `switch` rows, where multiple alternative cursor paths are flattened into one table — the chain *cannot* close there, and non-closure carries no information. Restricted to the `241` branch-free sub-sections:
+
+**`0` cursor discontinuities in `241` sub-sections.**
+
+That is a much stronger statement than Pass 32's `153` rows, and it is achieved without consulting the decompiler. It also means the `ADV` targets, the `READ` offsets and the stated widths are mutually coherent across every straight-line handler in Volumes 3–7.
+
+### 9.4 Still not established
+
+The `548` branching sub-sections are unverified by this method, and they are where the schema is most complex. Verifying them means checking each `if`/`switch` arm's cursor independently against the decompiler — a per-arm audit, not a chain. Combined with Pass 32's `886` unmechanised sections, the honest position is unchanged: **the tables are internally coherent and one real error was found and fixed; they are not yet verified against the binary line by line.**
