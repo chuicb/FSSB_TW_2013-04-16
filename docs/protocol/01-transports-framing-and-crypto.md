@@ -279,45 +279,101 @@ That asymmetry is the single most common emulator mistake: a server that starts 
 
 ### 2.4 Asymmetric 8-Byte Header Scrambling & Sequence Tag (`0x00C78660`–`0x00C78EC6`)
 
-Unlike the unencrypted header, encrypted C2S and S2C headers use **different byte permutations** of the 4-byte sequence tag `tag`, 2-byte XORed opcode `ox`, and 2-byte XORed length `lx`:
+Unlike the unencrypted header, encrypted C2S and S2C headers use **different byte permutations** of the 4-byte sequence/tag bytes, the 2-byte XORed opcode `ox`, and the 2-byte XORed length `lx`. Both permutations below were re-derived from the `__int64` / `_QWORD` stores in the two functions, not from the field labels.
 
-#### Step 1: Increment Sequence Counter & Compute 32-bit Tag (`0x00C78E90` / `0x00C78E50`)
-- **For C2S (`EncodePacket` `0x00C78BA0`):**
-  ```text
-  tx_seq = (tx_seq + 1) & 0xFFFFFFFF
-  tag    = tx_seq ^ x
-  ox     = (opcode ^ tx_k2) & 0xFFFF
-  lx     = (payload_len ^ tx_k2) & 0xFFFF
-  ```
-- **For S2C (`DecodePacket` `0x00C78740`):**
-  ```text
-  rx_seq = (rx_seq + 1) & 0xFFFFFFFF
-  expected_tag = rx_seq ^ x     // Client enforces: rx_seq == (tag ^ x); mismatch -> disconnect!
-  ox     = (opcode ^ rx_k2) & 0xFFFF
-  lx     = (payload_len ^ rx_k2) & 0xFFFF
-  ```
+#### Step 1: Sequence Counter & Tag
 
-Let the Little-Endian bytes of `tag`, `ox`, and `lx` be:
-- `t0 = tag & 0xFF`, `t1 = (tag >> 8) & 0xFF`, `t2 = (tag >> 16) & 0xFF`, `t3 = (tag >> 24) & 0xFF`
-- `o0 = ox & 0xFF`, `o1 = (ox >> 8) & 0xFF`
-- `l0 = lx & 0xFF`, `l1 = (lx >> 8) & 0xFF`
+Three functions split the counter work, and they operate on **different fields**:
+
+```c
+sub_C78E90(this):                     /* 0x00C78E90 -- advance tx_seq */
+    v2 = *(this + 35) + 1;            /* dword counter        */
+    *(this + 35) = v2;
+    *(this + 9)  = v2 ^ *(this + 21); /* running tag, kept OUT of band */
+
+sub_C78E50(this, a2):                 /* 0x00C78E50 -- verify an arriving tag */
+    v3 = *(this + 36) + 1;            /* BYTE counter, not the dword above */
+    *(this + 36) = v3;
+    return v3 == (*(this + 21) ^ a2);
+```
+
+So `this + 35` is the 32-bit sequence, `this + 9` is its XORed form, and `this + 36..39` hold the four **wire** sequence bytes. `sub_C78E90` does **not** touch `this + 36..39`; `sub_C78E50` does **not** touch `this + 35`. They are two views of the same logical counter, updated on different paths.
+
+```text
+C2S (encode, 0x00C78BA0):  sub_C78E90 -> *(this+9) = (++seq) ^ key
+                           ox = (opcode      ^ *(u16*)(this+94)) & 0xFFFF
+                           lx = (payload_len ^ *(u16*)(this+94)) & 0xFFFF
+S2C (decode, 0x00C78740):  tag arrives on the wire; sub_C78E50 checks
+                           (++*(u8*)(this+36)) == (key ^ recovered_tag)
+                           ox = (opcode      ^ *(u16*)(this+118)) & 0xFFFF
+                           lx = (payload_len ^ *(u16*)(this+118)) & 0xFFFF
+```
+
+A tag mismatch aborts the socket and writes `YYYY_MM_DD_HH_MM_SS_LogOut_CheckTag_Failed.log` (`0x00C78740` → `sprintf`), so the tag check is fatal, not advisory.
+
+Let the Little-Endian bytes be `t0 = tag & 0xFF`, `t1 = (tag >> 8) & 0xFF`, `t2 = (tag >> 16) & 0xFF`, `t3 = (tag >> 24) & 0xFF`, similarly `o0/o1` for `ox` and `l0/l1` for `lx`.
 
 #### Step 2: Permute Header Bytes (`hdr[0..7]`)
 
-| Wire Byte | **C2S Encrypted Header (`0x00C78BA0`)** | **S2C Encrypted Header (`0x00C78660` / `0x00C78740`)** |
+**C2S — from the single `*(_QWORD *)a2 = Src;` store at `0x00C78BA0`.** The eight `Src` byte slots are assigned one at a time, and the assignment order *is* the wire order:
+
+| `Src` slot | Assigned from | Wire byte |
+| :---: | :--- | :---: |
+| `BYTE0` | `*(this + 36)` → `t0` | `hdr[0]` |
+| `BYTE1` | `*((_BYTE *)a2 + 4)` → `o0` | `hdr[1]` |
+| `BYTE2` | `*(this + 38)` → `t2` | `hdr[2]` |
+| `BYTE3` | `*(this + 37)` → `t1` | `hdr[3]` |
+| `BYTE4` | `*((_BYTE *)a2 + 7)` → `l0` | `hdr[4]` |
+| `BYTE5` | `*(this + 39)` → `t3` | `hdr[5]` |
+| `HIWORD` low | `*((_BYTE *)a2 + 5)` → `o1` | `hdr[6]` |
+| `HIWORD` high | `*((_BYTE *)a2 + 6)` → `l1` | `hdr[7]` |
+
+Note the two asymmetric pairs: the sequence bytes are shuffled `0, 2, 1, 3` and the length is stored **low byte first** at `hdr[4]` and high at `hdr[7]`, whereas the opcode goes low at `hdr[1]`, high at `hdr[6]`. An earlier revision of this table had `hdr[4] = l1` and `hdr[7] = l0`; that swaps the length halves and turns a `20`-byte payload into `0x4551` on decode.
+
+**S2C — from the `v17` byte extraction at `0x00C78740`.** The eight bytes are read into `__int64 v17`, then recombined:
+
+```c
+LOBYTE(v16) = BYTE3(v17);  BYTE1(v16) = BYTE7(v17);
+BYTE2(v16) = BYTE1(v17);   BYTE7(v16) = BYTE5(v17);   /* v16 = tag */
+/* sub_C78E50(this, v16) -- fatal if false */
+LOBYTE(v15) = BYTE6(v17);  HIBYTE(v15) = BYTE0(v17);
+v15 ^= *(_WORD *)(this + 118);                         /* v15 = opcode */
+```
+
+| Recovered field | Source wire byte |
+| :--- | :---: |
+| `t0` (`v16` byte 0) | `hdr[7]` |
+| `t1` (`v16` byte 1) | `hdr[1]` |
+| `t2` (`v16` byte 2) | `hdr[3]` |
+| `t3` (`v16` byte 3) | `hdr[5]` |
+| `o0` (`v15` byte 0) | `hdr[6]` |
+| `o1` (`v15` byte 1) | `hdr[0]` |
+
+The resulting permutation is `hdr = [o1, t1, l0, t2, l1, t3, o0, t0]`. The previous revision placed `t0` at `hdr[3]`, `t1` at `hdr[7]` and `t2` at `hdr[1]`, which is wrong for all three; only `t3` at `hdr[5]`, `o1` at `hdr[0]` and `o0` at `hdr[6]` were correct.
+
+**Corrected permutation table:**
+
+| Wire Byte | **C2S Encrypted Header (`0x00C78BA0`)** | **S2C Encrypted Header (`0x00C78740`)** |
 | :---: | :---: | :---: |
 | `hdr[0]` | `t0` (`tag[7:0]`) | `o1` (`ox[15:8]`) |
-| `hdr[1]` | `o0` (`ox[7:0]`) | `t2` (`tag[23:16]`) |
+| `hdr[1]` | `o0` (`ox[7:0]`) | `t1` (`tag[15:8]`) |
 | `hdr[2]` | `t2` (`tag[23:16]`) | `l0` (`lx[7:0]`) |
-| `hdr[3]` | `t1` (`tag[15:8]`) | `t0` (`tag[7:0]`) |
-| `hdr[4]` | `l1` (`lx[15:8]`) | `l1` (`lx[15:8]`) |
+| `hdr[3]` | `t1` (`tag[15:8]`) | `t2` (`tag[23:16]`) |
+| `hdr[4]` | `l0` (`lx[7:0]`) | `l1` (`lx[15:8]`) |
 | `hdr[5]` | `t3` (`tag[31:24]`) | `t3` (`tag[31:24]`) |
 | `hdr[6]` | `o1` (`ox[15:8]`) | `o0` (`ox[7:0]`) |
-| `hdr[7]` | `l0` (`lx[7:0]`) | `t1` (`tag[15:8]`) |
+| `hdr[7]` | `l1` (`lx[15:8]`) | `t0` (`tag[7:0]`) |
 
-> **Stream Peek Note (`sub_C78660`):** Before full packet arrival on TCP stream reassembly, the client peeks `S2C` wire bytes `hdr[2]` (`l0`) and `hdr[4]` (`l1`), computes `payload_len = ((hdr[4] << 8) | hdr[2]) ^ rx_k2`, and waits until at least `8 + payload_len` bytes are buffered in the 32 KB ring buffer. A server reading `C2S` packets peeks `hdr[7]` (`l0`) and `hdr[4]` (`l1`) and computes `payload_len = ((hdr[4] << 8) | hdr[7]) ^ tx_k2`.
+> **Stream Peek Note (`sub_C78660`):** Before full packet arrival on TCP stream reassembly, the client peeks `S2C` wire bytes `hdr[2]` (`l0`) and `hdr[4]` (`l1`), computes `payload_len = ((hdr[4] << 8 | hdr[2]) ^ *(u16*)(this + 118)) + 8`, and returns `-1` if that exceeds the bytes still in flight. This is why the S2C length is split across `hdr[2]` and `hdr[4]` while the C2S length lives at `hdr[4]`/`hdr[7]`.
 
----
+**Both permutations executed.** `tag = 0x11223344`, `opcode = 6001`, `payload_len = 20`, `k2 = 0xBEEF`:
+
+```text
+C2S wire:  44 9e 22 33 fb 11 a9 be   -> seq 0x11223344, op 6001, len 20
+S2C wire:  a9 33 fb 22 be 11 9e 44   -> tag 0x11223344, op 6001, len 20
+```
+
+Decoding the C2S bytes with the previous table instead yields `l0 = 0xBE`, `l1 = 0xFB` and therefore `len = 0x4551`; the corrected table yields `20`. Round trips for `(0x11223344, 6001, 20)`, `(0x00000001, 2, 0)` and `(0x12345678, 7012, 80)` all pass in both directions.
 
 ### 2.5 Payload Encryption / Decryption & Rolling Key Advance
 
@@ -339,6 +395,15 @@ Payload encryption and decryption are identical symmetric XOR operations using `
    k4 = (k4 + d4) & 0xFFFFFFFF;  d4 = (d4 + 1) & 0xFFFFFFFF;
    ```
    *(Since `k_i` advances by an arithmetic progression `d_i, d_i+1, d_i+2, ...`, `k_i` follows a quadratic polynomial mod $2^w$ across packet index $n$.)*
+
+   **Field offsets (from `sub_C78BA0` / `sub_C78740`, so no guessing is needed).** The rolling state is two parallel arrays of `k` and `d` per direction:
+
+| Direction | `k1` | `k2` | `k3` | `k4` | `d1` | `d2` | `d3` | `d4` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C2S` (`0x00C78BA0`) | `this+92` | `this+94` | `this+100` | `this+104` | `this+248` | `this+250` | `this+252` | `this+264` |
+| `S2C` (`0x00C78740`) | `this+116` | `this+118` | `this+120` | `this+132` | `this+268` | `this+270` | `this+276` | `this+280` |
+
+`k2` is reused for two different jobs, which is easy to miss: it masks the header opcode/length (`a2[2] ^= k2`, `a2[3] ^= k2` at `0x00C78BA0`) **and** XORs the `rem == 2` / `rem == 3` tail. The `d_i` words are exactly the post-increment sources named above, which is why `d_i` itself also advances by one each packet.
 
 ---
 
