@@ -68,8 +68,34 @@ def main():
     if '19001' not in t9:
         fails.append('19001 (the port) vanished from Vol 09; check the section')
 
+    # measure C2S too, rather than trusting the stated 413
+    c2s = set()
+    for f in ('docs/protocol/03-tcp-c2s-opcodes-00002-07099.md',
+              'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'):
+        got = headings(f, 'C2S')
+        print('  %-44s %4d C2S headings' % (f.split('/')[-1][:44], len(got)))
+        c2s |= got
+    if len(c2s) != 413:
+        fails.append('C2S headings total %d, expected 413' % len(c2s))
+
+    # no opcode may be documented under two headings of the same kind
+    from collections import defaultdict
+    occ = defaultdict(list)
+    for f in sorted(glob.glob('docs/protocol/0[3-8]*.md')):
+        t = open(f, encoding='utf-8').read()
+        for m in re.finditer(r'^###\s+(S2C|C2S|P2P)\s+`(\d+)`', t, re.M):
+            occ[(m.group(1), m.group(2))].append(f.split('/')[-1][:9])
+    dups = {k: v for k, v in occ.items() if len(v) > 1}
+    KNOWN_DUPS = {('S2C', '6030')}   # Vol 05 authoritative + Vol 06 detail, by design
+    unexpected = {k: v for k, v in dups.items() if k not in KNOWN_DUPS}
+    if unexpected:
+        fails.append('unexpected duplicate headings: %r' % unexpected)
+    if dups:
+        print('  duplicate headings (whitelisted): %s'
+              % sorted('%s %s' % k for k in dups))
+
     parts = [
-        ('Primary TCP C2S',        413),
+        ('Primary TCP C2S',        len(c2s)),
         ('Primary TCP S2C',        len(s2c)),
         ('local disconnect event', 1),
         ('Observer TCP',           len(observer)),

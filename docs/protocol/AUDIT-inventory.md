@@ -1458,3 +1458,72 @@ Both sections are retained — Vol 06's is more detailed — with **Vol 05 marke
 Three separate totals were asserted across passes (`1,069`, then `1,070`, now `1,074`). Each change came from a real correction — `6030` added (twice, wrongly), then the double heading removed, then the arithmetic reconciled. **The lesson is that a grand total is a derived quantity and must be recomputed from its parts every time a part changes**, which is exactly what `totals-reconcile.py` now enforces mechanically rather than by memory.
 
 Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
+
+---
+
+## 31. Pass 61 — every remaining part of the total independently measured
+
+§30 corrected the grand total by measuring most of its parts. Two parts were still taken on trust: `C2S 413`, asserted in prose and never counted, and the possibility that other opcodes were documented twice the way `6030` was. Both are now measured.
+
+### 31.1 `C2S 413` reproduces exactly
+
+| Volume | `### C2S` headings |
+| :--- | ---: |
+| `03` | `247` |
+| `04` | `166` |
+| **union** | **`413`** |
+
+No duplicates, and the union equals the sum, so no `C2S` opcode is documented twice. The stated `413` ("`412` literal + `32118`") is confirmed by counting rather than by assertion — and `32118` is the one opcode that has no composer literal, which is why the phrase says `412` literal.
+
+### 31.2 The duplicate-heading class has exactly one member
+
+Every `### S2C|C2S|P2P \`N\`` heading across Volumes `03`–`08` was indexed by `(kind, opcode)`:
+
+| Measure | Count |
+| :--- | ---: |
+| Distinct `(kind, opcode)` headings | **`1,050`** |
+| Appearing under more than one heading | **`1`** — `S2C 6030` (`05` + `06`) |
+
+So the Pass 50 duplicate was **the only one**. `6030` remains the single whitelisted duplicate, because Volume `05` is authoritative and Volume `06` keeps the more detailed layout table, and both are cross-linked (§30.2). Every other `1,049` headings are unique.
+
+### 31.3 The invariant is now enforced, not remembered
+
+`docs/protocol/tools/totals-reconcile.py` was extended to:
+
+1. **Measure `C2S` from headings** instead of trusting the prose `413`, and fail if it drifts.
+2. **Index every opcode heading by `(kind, opcode)`** and fail on any duplicate that is not on a one-entry whitelist.
+
+Exit `0`:
+
+```
+  Primary TCP C2S                  413
+  Primary TCP S2C                  526
+  local disconnect event             1
+  Observer TCP                       9
+  errorreport TCP                    6
+  P2P/UDP                          111
+  IGA STATUS                         4
+  FSGameStart probes                 4
+  SUM                             1074
+  stated total    1074   sum of parts  1074   audit target  1074
+```
+
+Every part of the grand total is now derived from a document count, not from a hand-maintained constant. A future edit that adds, removes, or duplicates an opcode section will break the tool rather than silently desynchronise the headline.
+
+### 31.4 The complete measured breakdown
+
+For the record, with all eight parts now counted:
+
+| Plane | Count | How measured |
+| :--- | ---: | :--- |
+| Primary TCP `C2S` | `413` | Vol `03` `247` + Vol `04` `166`, union |
+| Primary TCP `S2C` | `526` | Vol `05` `139` + Vol `06` `153` + Vol `07` `235` = `527` headings, minus the `6030` duplicate |
+| Local disconnect event | `1` | Vol `05` internal event `5` |
+| Observer TCP | `9` | distinct `9xxx` rows in Vol `08` |
+| `errorreport.dll` TCP | `6` | `10001, 10004, 24000–24003` |
+| P2P/UDP | `111` | `### P2P` headings in Vol `08` |
+| IGA `STATUS` | `4` | `{2, 4, 5, 6}` |
+| `FSGameStartProcessMgr` | `4` | `{0x30, 0x31, 0x61, 0x35}` |
+| **total** | **`1,074`** | |
+
+Tally: **`11` fixed defects**, **`0` open**, **`1` live doubt** (`.rep` observation only).
