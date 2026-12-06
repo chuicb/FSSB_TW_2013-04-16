@@ -738,7 +738,7 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 | Function | VA | Serialises |
 | :--- | :--- | :--- |
 | `CDataHandle::sub_A010F0` | `0x00A010F0` | Session clock: `+524 = GetTickCount()`, `+528 = 0`, `+532 = 0` (playback frame cursor) |
-| `sub_A012D0` | `0x00A012D0` | **Header**: `u32 @+0` (`1.1f` as float bits), `u32 @+4`, `u32 @+32`, `u32 @+36`, then the two container walks `sub_A03670(@+20)` and `sub_A039F0(@+8)` |
+| `sub_A012D0` | `0x00A012D0` | **Header**: `u32 @+0` (`1.1f` as float bits), `u32 @+4` (`stageId`), `u32 @+32`, `u32 @+36` (the two `6026` plaza group slots), then the two container walks `sub_A03670(@+20)` and `sub_A039F0(@+8)` |
 | `sub_A01360` | `0x00A01360` | **Dead code.** Same `138` B layout as §12.2, but it has **zero call sites and no pointer reference** — see §12.2.1 |
 | `sub_A022C0` | `0x00A022C0` | **Frame record**: `u16 opcode`, `u32 deltaMs`, `u32 len`, `payload[len]` |
 | `sub_A025B0` | `0x00A025B0` | **Container-A element filler** — the live twin of `sub_A01360`: writes the identical `138` B layout into a `256` B slot (§12.2.1) |
@@ -751,8 +751,8 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 ```c
 write(a2, this + 0x00, 4);   /* 0  float32 version   */
 write(a2, this + 0x04, 4);   /* 1  uint32  stageId   */
-write(a2, this + 0x20, 4);   /* 2  uint32  durationMs, filled at close */
-write(a2, this + 0x24, 4);   /* 3  uint32  modeFlags */
+write(a2, this + 0x20, 4);   /* 2  uint32  groupSlotA (6026 plaza sync, not a duration) */
+write(a2, this + 0x24, 4);   /* 3  uint32  groupSlotB */
 sub_A03670(a2, this + 0x14); /* 4  container A -- 256 B slots, 138 B records */
 sub_A039F0(a2, this + 0x08); /* 5  container B -- 16 B slots  */
 ```
@@ -881,24 +881,51 @@ The same handler also writes the header fields that the earlier revision thought
 | Call | Struct offset | Header field |
 | :--- | :---: | :--- |
 | `sub_A02D90(handle, *(a2 + 4756))` | `+540` | `stageId` |
-| `sub_A02DD0(handle, *(a2 + 6768), *(a2 + 6772))` | `+568`, `+572` | `durationMs`, `modeFlags` |
+| `sub_A02DD0(handle, *(a2 + 6768), *(a2 + 6772))` | `+568`, `+572` | `groupSlotA`, `groupSlotB` (from `S2C 6026`, not match timing) |
 
-All five offsets line up with what `sub_A012D0` serialises, which is the cross-check that makes this more than a plausible reading: `sub_A02120` passes `物件 + 0x218` (`536`) as the header base, and `sub_A012D0` writes `+0`, `+1`, `+8`, `+9`, `+5`, `+2` — i.e. `536` (version), `540` (stageId), `568`/`572` (duration/modeFlags), `556` (container A) and `544` (container B). The producers write exactly those fields on the same base. `sub_A01020` returns `*(dword_11B5ED8 + 264)`, and that pointer **is** the header base (`536`), so `sub_A02D90` / `sub_A02DD0` / `sub_A023C0` / `sub_A022C0` address it as `+135`, `+142`/`+143`, `+139`, `+136` — i.e. `540`, `568`/`572`, `556`, `544`. (`sub_A02120` receives the owning object and adds `0x218` itself, which is why it passes `物件 + 536` into `sub_A012D0`.)
+All five offsets line up with what `sub_A012D0` serialises, which is the cross-check that makes this more than a plausible reading: `sub_A02120` passes `物件 + 0x218` (`536`) as the header base, and `sub_A012D0` writes `+0`, `+1`, `+8`, `+9`, `+5`, `+2` — i.e. `536` (version), `540` (stageId), `568`/`572` (the two group slots), `556` (container A) and `544` (container B). The producers write exactly those fields on the same base. `sub_A01020` returns `*(dword_11B5ED8 + 264)`, and that pointer **is** the header base (`536`), so `sub_A02D90` / `sub_A02DD0` / `sub_A023C0` / `sub_A022C0` address it as `+135`, `+142`/`+143`, `+139`, `+136` — i.e. `540`, `568`/`572`, `556`, `544`. (`sub_A02120` receives the owning object and adds `0x218` itself, which is why it passes `物件 + 536` into `sub_A012D0`.)
 
-**What the recording timeline therefore is.** `sub_A02120` (`0x00A02120`) runs when the court layer is entered — its two callers are `sub_986AA0` (`CLogicLayer_GamePractice`) and `sub_A13B60` (`CLogicLayer_Game`, also `vtable[0x10B00DC]`, reached from `sub_983DF0`). It opens the file, writes the header and resets both containers; `S2C 6025` has already set `stageId`/`durationMs`/`modeFlags` and filled container A by then (see below), and frames accumulate in container B via `sub_A022C0` afterwards. Because the writer emits each element inline rather than by pointer, the frames reach disk as they are appended; the header, however, is written once and never revisited.
+**Header written, then state reset — the order inside `sub_A02120` is the whole story.** This settles the question the previous two revisions argued about. The function serialises first and only then re-initialises:
 
-**Correction to a claim from the previous revision.** It stated that `durationMs` is not populated and that the scrub-bar behaviour is unverified. `sub_A02DD0` does populate it, from `*(a2 + 6768)` / `*(a2 + 6772)` in the `S2C 6025` handler, so the field does carry match data; what remains unproven is only the *ordering* against the single open-time write.
+```c
+sub_A012D0((_DWORD *)this + 134, v9);   /* 1. serialise header + both containers */
+*(this + 134) = 1.1f;                   /* 2. version := 1.1f */
+*(this + 135) = 0.0;                    /* 3. stageId    := 0 */
+*(this + 142) = 0.0;                    /* 4. group slot A := 0 */
+*(this + 143) = 0.0;                    /* 5. group slot B := 0 */
+sub_A03020((int)(this + 139), 0);       /* 6. container A := empty */
+sub_A02F20((int)(this + 136), 0);       /* 7. container B := empty */
+if ( v9 != nullptr )
+  (**(void (__thiscall ***)(_BYTE *, int))v9)(v9, 1);   /* 8. close/flush */
+```
 
+So this is a **snapshot-then-reset**, not a reset-then-record. Step 1 captures whatever was already staged on the handle — the `S2C 6025` roster and header fields — and steps 2–7 wipe the live object so the frame stream starts clean. The previous revision claimed the write must therefore happen *after* `6025`; the code shows something stronger and simpler: the write and the reset are in the same function, in that order, so the ordering constraint is satisfied by construction as long as `6025` has been processed before the court layer is entered — which it has, because `6025` is the start-match command and `sub_986AA0` / `sub_A13B60` run on court entry.
 
-**Why the open-time header is the final header (the ordering question, closed).** The previous revision left this open. The reason it looked impossible is that the header is written once, at open, while `stageId` / `durationMs` / `modeFlags` and the roster are filled by the `S2C 6025` handler. Three facts resolve it, and none of them require finding a second write path:
+**`+568` / `+572` are not a duration and not a mode flag.** `sub_A02DD0(handle, a, b)` stores `a` at `+568`, `b` at `+572`, fed from `*(a2 + 6768)` / `*(a2 + 6772)`. Those two fields are written by **`S2C 6026` (`0x178A`)** — the 3D VSLobby plaza 2-field sync — via `sub_80EEF0` (`0x0080EEF0`, reached from `CInterfaceLayer_Room::sub_80D250` `case 0x178A`) and `sub_A88DA0` (`0x00A88DA0`, from `CInterfaceLayer_VSLobby`). Two integers pushed by the plaza, not match timing.
 
-1. **The writer is unbuffered.** `DFileWriter` holds the `FILE*` at `+16` and writes through it directly; `DFileWriter::sub_B36FC0` (`0x00B36FC0`) is `fclose(*(this + 4))` and nothing else. There is no deferred flush that could rewrite the header at close.
-2. **`archive[8]` is the read/write flag.** `DArchive::possible_ctor_or_dtor_1` (`DFileReader`) sets `*(this + 8) = 1`, while `possible_ctor_or_dtor_3` (`DFileWriter`) leaves it `0`. That is exactly the byte tested by `sub_A03670` / `sub_A039F0`, so the writer always takes the branch that emits `count` **and** every element body, and the reader always consumes `count` element bodies.
-3. **A count of `0` would be unreadable.** Because the reader trusts the stored `count`, a header written before the containers were filled would make every frame unreachable on playback.
+Their single consumer proves the meaning. `sub_A0F0E0` (`0x00A0F0E0`) is the **only** reader of both fields, and it treats them strictly as group indices: it range-checks `v15 < 6` for `+568` and `6 <= v12 < 11` for `+572`, tags each character's `+960` with `1` or `6`, and `sub_A0E5C0` (`0x00A0E5C0`) dispatches on that tag to a per-group spawn position and facing — group 1 at `+632..+640`, group 6 at `+644..+652`, with `+4760` selecting the mirrored copies at `+572..` / `+584..`. These are the two sides' roster slots. Any statement that the header carries a match duration or a scrub-bar basis is withdrawn.
 
-Together these force the ordering: `sub_A02120` (which performs the one and only `sub_A012D0` write) must run **after** the `S2C 6025` handler has set the header fields and filled container A. The dispatch chain is `CInterfaceLayer_Room` (`0x0080D250`) `case 0x1789` → `sub_818590` (`0x00818590`), and `CLogicLayer_VSLobby::TCP` (`0x00A60CD0`) forwards the same opcode through `LABEL_133` → `vtable + 172` on layer `62`. So `6025` is consumed at the room layer and again inside the court layer, and the court layer's entry (`sub_983DF0` → `sub_A13B60` → `sub_A02120`) follows it.
+**The `6025` recording decision, exactly.** Inside `sub_818590`:
 
-One caveat is recorded rather than hidden: a header written at open still cannot contain a `durationMs` measured at the *end* of the match, so either the field carries a scheduled/expected duration supplied by `6025`, or the scrub bar is driven by the last frame's cumulative timestamp instead. Which of the two holds is not settled by the call graph, and the earlier claim that `durationMs` drives the scrub bar should be treated as unverified pending a real `.rep` sample.
+```c
+if ( dword_11B69A8 != 0 )                       /* m_Replay */
+  if ( *(_BYTE *)(v70 + 4830) == 0              /* special mode? */
+    || (v68 = *(_DWORD *)(v69 + 4760)) != 0     /* non-home side? */
+    || (v66 = *(_BYTE *)(v67 + 6744)) != 0      /* observer? */
+    || v56[307] == 5 )                          /* group == 5? */
+    sub_A00C90(dword_11B5ED8, 0);               /* -> do not record */
+  else
+    sub_A00C90(dword_11B5ED8, 1);               /* -> record */
+```
+
+`sub_A00C90` is the replay state-machine setter (`*(this + 67)`), read back by `sub_A01000`. The three observable states are `0` = off, `1` = recording, `2` = playback; `2` is set in exactly one place, `CInterfaceLayer_ReplayRoom::sub_7EC390` (`0x007EC390`), the replay-load handler which then calls `DArchive::possible_ctor_or_dtor` (the `.rep` loader, `0x00A01750`). Recording therefore begins only when `6025` takes the `else` branch, and `sub_986AA0` / `sub_A13B60` open the file only when the state is `1`.
+
+**Frame timing lives in the frames, not the header.** Each frame is stamped at the tap: `sub_A022C0` computes `v8 = GetTickCount() - *(this + 131)` and hands `{u16 opcode, u32 len, u32 ms, blob}` to `sub_A02060`. Times are relative to `+524` and start near zero. Playback rebuilds the clock itself — `sub_A01D10` accumulates `*(this + 528) += a2 * 1000.0` and only pops a queued frame once `+584 + v12 - v9 >= +528` — so no header scalar is needed to drive a timeline. The replay entry point reads `stageId` (`sub_A02DB0`) and the containers, and never touches `+568`/`+572`.
+
+**Container A really is the roster, and it is `138` B on the wire over a `256` B in-memory slot.** `sub_A01BF0` (`0x00A01BF0`), used on playback, copies elements with a `i << 8` stride (`v4[139] + (i << 8)`) bounded by `v4[140]` — the count word. That confirms the slot geometry independently of `sub_A037F0`, and confirms that a file written after `6025` populated the roster carries `countA = N` and `N × 138` bytes of roster. Combined with step 6 above, this also explains why the live handle is empty immediately afterwards: the roster was consumed into the file and then dropped.
+
+**What remains genuinely open.** No `.rep` sample exists in this tree (`replay/` holds only an empty `FS.txt`), so the on-disk layout above is still a reading of the writer rather than an observation of a file. Specifically unverified: whether `countA` is non-zero in practice, i.e. whether `6025` reliably precedes court entry on every path that starts a recording.
+
 ### 12.3 Frame Records (`0x00A022C0` → `sub_A02060`)
 
 ```c
