@@ -10,9 +10,9 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | `7` | closed, listed §2 |
+| **Confirmed defects** (fixed) | `8` | closed, listed §2 |
 | **Open documentation defects** (wrong or misleading as written) | `2` | §3 |
-| **Genuinely doubtful** (evidence insufficient or absent) | `2` live — `5` rows listed, `3` struck through as resolved in Pass 37 | §4 |
+| **Genuinely doubtful** (evidence insufficient or absent) | `3` live — `6` rows listed, `3` struck through as resolved in Pass 37 | §4 |
 | **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
@@ -28,6 +28,7 @@
 | 2 | `S2C 6212` payload cell | `4` B stated; handler does `strcpy(Destination, a2+4)` then advances `strlen+1` | Pass 30 tail scan | fixed → `4` B + NUL-terminated string |
 | 3 | `S2C 9157` payload cell | `20` B stated; trailing string unbounded | Pass 30 | fixed |
 | 4 | `S2C 9158` payload cell | `20` B stated; trailing string unbounded | Pass 30, by hand | fixed |
+| 8 | **`float16` gate scope** (Vol 01 §4.2) | Claimed `opt_idx_158` covered "`1002`,`1003`,`1004`,`1005`,`1006`,`1009`,`1011`,`1014` etc."; the census shows **`29` opcodes**, with `1005`/`1006`/`1014` **not** gated and `1019`/`1024`/`1031`/`1041`/`1042`/`1242` **omitted** | Pass 40, census of all `109` converter-calling functions / `416` call sites, split by gate | fixed; §4.2 rewritten with the exact `11`-vs-`98` split and a new §4.2.1 |
 | 7 | **Observer opcode sweep** (Vol 08 §2.1 note) | The Pass-27 "five of nine opcodes absent" claim searched **hex literals only**, missing every decimal argument and every `case 0x232Du:` (`u`-suffixed) label. Truth: **`9` of `10` exist**, only `9003` absent | Pass 37, re-swept in decimal + `u`-suffix form, cross-checked against the send/receive primitives | fixed; §2.1 note marked WITHDRAWN, per-opcode rows given real sites |
 | 6 | **`float16` overflow row** (Vol 01 §4.1) | `512.0` shown as `0x0000`→`0.0` with a "`e4` mask-and-wrap" that does not exist; truth is `0x8000`→`-0.0078125`, a sign flip | Pass 37, re-derived from `sub_9A7F70`/`sub_A424B0` | fixed; table now shows `512.0`/`600.0`/`8191.0` |
 | 5 | **`S2C 8012` offset** | `+0x01` stated for a `char[33]` field; handler declares `const void **a2` so `a2 + 1` is **`+4`** | **Pass 33** cursor chain | fixed → `+0x04`; chain now `4 + 33 = 37 = +0x25` |
@@ -72,6 +73,7 @@
 | 3 | ~~`float16` overflow behaviour~~ **RESOLVED (Pass 37)** | *Corrected, not merely confirmed.* Overflow is a **sign flip, not a wrap to zero**: `512.0 → 0x8000 → -0.0078125`. The encoder shifts `e16 = e8 - 7` left by `11` with **no `& 0x0F`**, so `e16 >= 16` sets bit 15 (the sign bit), and the decoder reads the exponent only from bits `11..14` (`(a1 & 0x7FFF) >> 11`, where `sub_A432C0()` returns a hardcoded `1024` making the `0x7FF` source mask compile-time constant). Vol 01 §4.1 previously showed `512.0 → 0x0000 → 0.0` and described a mask-and-wrap that does not exist in the code; `8191.0 → 0x9FFF → -0.124969` was right by the wrong mechanism. | resolved by re-deriving from `sub_9A7F70` / `sub_A424B0` |
 | 4 | ~~`9100–9399` handler mapping~~ **RESOLVED (Pass 37)** | *Withdrawn.* Audited: `65` opcodes, `208` `READ` rows, **`0` sections with an unresolvable handler VA**. Only `2` of `65` forward through `vtable+160`, and `9142` is the one genuine multi-schema dispatcher (`194` unique `case` labels) whose `5` offsets all match. Mapping here is as strong as anywhere else in Vol 07. | — (no longer doubtful) |
 | 5 | **`S2C 32118` telemetry** | Documented and proven **dead** (`949/949` call sites dead, `0` live). Correctly labelled; listed here so nobody builds server handling for it. | — (no action; keep dead) |
+| 6 | **Runtime value of `dword_11B6A68` / `dword_11B696C`** (Vol 01 §4.2.1) | Both float16 gates are read but **never assigned** in the decompiled listing (`13` and `238` references, `0` direct writes). The printed `== 0` / `== 1` annotations are inferences about behaviour, not reads of a stored constant. `game.cfg` contains only UI/key/audio settings — no `udpsizepacking`, no `opt_idx_158` — so the values arrive from a **server-side option push**. | read the byte at `0x011B6A68` / `0x011B696C` in a running client after login, or locate the option-parsing write site |
 
 ---
 
@@ -318,3 +320,55 @@ No specification claim was found wrong in this pass. The count remains **`7` fix
 That is now three consecutive passes in which confident negative findings were artefacts — RVA/VA conflation (Pass 37), hex-only spelling (Pass 38), window-and-anchor plus documentation-format and scope errors (Pass 39). The pattern is consistent enough to be stated as a rule:
 
 > **A negative finding from a search is a statement about the search, not about the binary. Before reporting "absent", re-derive it a second way and confirm the two methods agree.**
+
+---
+
+## 13. Pass 40 — the `float16` scope claim, tested by census instead of by eye
+
+Passes 37–39 chased errors in the checking apparatus. This pass went looking for a defect in the specification instead, and found one — in a claim that had survived since the first volume was written.
+
+### 13.1 What the documentation said
+
+Vol 01 §4.2 stated that `m_Udpsizepacking` (`dword_11B696C`) gates `float16` packing in **"ONLY three P2P opcodes"** (`1001`, `1018`, `1021`) — a claim verified in Pass 37 by reading the converters directly — and that the second flag `opt_idx_158` (`dword_11B6A68`) is "checked in `P2P 1002`, `1003`, `1004`, `1005`, `1006`, `1009`, `1011`, `1014`, etc." The "etc." was doing a lot of work: it was an eyeball list, never enumerated.
+
+### 13.2 Census
+
+Every call site of the two converters in the decompiled listing: **`241`** encode calls and **`175`** decode calls, **`416`** sites across **`109` distinct functions**. Each function was then classified by which gate it actually tests:
+
+| Gate | Functions | Opcodes emitted |
+| :--- | ---: | :--- |
+| `dword_11B696C` (`m_Udpsizepacking`) | **`11`** | **exactly `1001`, `1018`, `1021`** — no others |
+| `dword_11B6A68` (`opt_idx_158`) | **`98`** | **`29` distinct**: `1003`, `1004`, `1007`–`1009`, `1011`–`1013`, `1015`–`1017`, `1019`, `1020`, `1022`–`1028`, `1031`, `1033`, `1034`, `1040`–`1044`, `1242` |
+| both | `0` | — |
+| neither | `0` | — |
+
+The split is clean and disjoint. **The headline claim was right** — `m_Udpsizepacking` really does gate exactly three opcodes, and no function mixes the two gates.
+
+### 13.3 The defect
+
+The `opt_idx_158` list was **wrong in both directions**:
+
+- **Falsely included:** `1005`, `1006`, `1014` — these are **not** gated on `dword_11B6A68`; they do not call the converters at all.
+- **Falsely omitted:** `1019`, `1024`, `1031`, `1041`, `1042`, `1242` — `1019` in particular is the opcode Vol 08 §5.3 names as the **authoritative** desync verdict channel.
+
+A re-implementation built from the old list would pack the wrong set of packets in both directions. This is the first specification defect found since `S2C 8012`, and unlike that one it was hiding behind an honest-looking "etc." rather than a wrong number.
+
+### 13.4 A second, larger finding: neither gate has a compile-time value
+
+While confirming which branch TW takes, the more important fact surfaced:
+
+| | `dword_11B696C` | `dword_11B6A68` |
+| :--- | ---: | ---: |
+| textual references | `13` | `238` |
+| **direct assignments** | **`0`** | **`0`** |
+| `game.cfg` entry | none | none |
+
+Neither flag is ever written by an assignment the decompiler recovered, and `game.cfg` (decoded as GB2312, `3,462` B) contains only UI, key-binding and audio settings — no UDP packing option. The `== 0` / `== 1` annotations throughout Vol 01 and Vol 08 are therefore **inferences about observed behaviour, not reads of a stored constant**. Both values arrive from a server-side option push after login.
+
+This is now recorded as a **live doubt** (§4 row 6), because it changes the advice: an emulator must implement **both** branches of all `98` `opt_idx_158` functions and select on the option the server actually pushes, rather than assuming full `float32`.
+
+### 13.5 Method note
+
+This pass differs from 37–39 in where the error was found. Those three passes produced four checking errors and zero specification errors; this one produced **one specification error and zero checking errors**, because the census was built from an enumeration (every call site of a named function) rather than from a pattern match over possible spellings. When the exhaustive enumeration is cheap, prefer it to the clever pattern — it cannot be defeated by a spelling nobody thought of.
+
+Tally: **`8` fixed defects**, **`3` live doubts**, `0` new doubts resolved.

@@ -905,7 +905,7 @@ Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reache
 
 
 
-> **Resolved Exact Wire Offsets (`TW 2013-04-16`)**: Because `dword_11B6A68 == 0` (`opt_idx_158 == 0`), TX & RX both take the uncompressed `float32` branch (**fixed `40` B**: `+0x00..+0x06` `7 × uint8` flags/IDs, `+0x07..+0x26` `8 × float32` start/target/velocity vectors, `+0x27` `int8` tail).
+> **Exact Wire Offsets (`TW 2013-04-16`)** ⚠ *conditional*: assuming `dword_11B6A68 == 0` (`opt_idx_158 == 0`) — a value **inferred, not read**; see Vol 01 §4.2.1 — TX & RX both take the uncompressed `float32` branch (**fixed `40` B**: `+0x00..+0x06` `7 × uint8` flags/IDs, `+0x07..+0x26` `8 × float32` start/target/velocity vectors, `+0x27` `int8` tail).
 ---
 
 ### P2P `1009` (`0x03F1`) — ShotAttempt / ShootCurveSync

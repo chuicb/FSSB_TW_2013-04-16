@@ -807,13 +807,55 @@ Two implementation consequences:
 
 ### 4.2 Exact Scope of `float16` Packing in TW `2013-04-16`
 
-Two distinct `CClientOption` flags gate UDP float packing across the codebase:
-1. **`m_Udpsizepacking` (`dword_11B696C == 1` in TW):** Packs `float32` → `float16` (`uint16`) in **ONLY three P2P opcodes**:
-   - **`P2P 1001`** (`StateChange` / Character State): `3 × float16` (`posX, posY, posZ`) = `6` bytes instead of `12` bytes.
-   - **`P2P 1018`** (`BallPhysics` / Loose Ball Sync): `9 × float16` (3× 3D vectors: ball pos, vel, angVel/target) = `18` bytes instead of `36` bytes.
-   - **`P2P 1021`** (`MoveSync` / Continuous Joystick Tick): `5 × float16` (`posX, posY, posZ, dirX, dirZ`) = `10` bytes instead of `20` bytes.
-2. **`opt_idx_158` (`dword_11B6A68 == 0` in TW):** Secondary UDP compression flag checked in `P2P 1002`, `1003`, `1004`, `1005`, `1006`, `1009`, `1011`, `1014`, etc. Because `dword_11B6A68 == 0` in `TW 2013-04-16`, **all other P2P opcodes transmit full 32-bit IEEE-754 `float32` values** on the Taiwan client!
+> **⚠ Corrected in Pass 40.** Two claims below were previously conflated. The **gate-to-opcode mapping is now verified by census** (see the table), and the earlier "et al." list for `opt_idx_158` was both incomplete and partly wrong. What remains genuinely open is the **runtime value** of `dword_11B6A68` — see §4.2.1.
 
+A census of all `109` functions that call the `float16` converters `sub_9A7F70` (encode) / `sub_A424B0` (decode) — `416` call sites total — shows **two disjoint gates**, with no function using both:
+
+| Gate | Global | `TW 2013-04-16` | Functions | P2P opcodes |
+| :--- | :--- | :---: | ---: | :--- |
+| `m_Udpsizepacking` | `dword_11B696C` | `1` | **`11`** | **exactly `1001`, `1018`, `1021`** |
+| `opt_idx_158` | `dword_11B6A68` | *see §4.2.1* | **`98`** | `1003`, `1004`, `1007`–`1009`, `1011`–`1013`, `1015`–`1017`, `1019`, `1020`, `1022`–`1028`, `1031`, `1033`, `1034`, `1040`–`1044`, `1242` — **`29` distinct opcodes** |
+
+1. **`m_Udpsizepacking` (`dword_11B696C`) — the "only three" claim is confirmed exactly.** Every one of the `11` functions gated on this flag emits one of `1001` / `1018` / `1021`, and **no other opcode appears in any of them**. The counts quoted in earlier revisions hold:
+   - **`P2P 1001`** (`StateChange`): `3 × float16` (`posX, posY, posZ`) = `6` B instead of `12` B.
+   - **`P2P 1018`** (`BallPhysics`): `9 × float16` (ball pos, vel, angVel) = `18` B instead of `36` B.
+   - **`P2P 1021`** (`MoveSync`): `5 × float16` (`posX, posY, posZ, dirX, dirZ`) = `10` B instead of `20` B.
+
+2. **`opt_idx_158` (`dword_11B6A68`) — `29` opcodes, not the five listed previously.** The earlier list (`1002`, `1003`, `1004`, `1005`, `1006`, `1009`, `1011`, `1014`, "etc.") was assembled by eye and is **wrong in both directions**: `1005`, `1006` and `1014` are **not** gated on this flag, while `1019`, `1024`, `1031`, `1041`, `1042` and `1242` **are** and were omitted. Each of the `98` functions takes an `if ( dword_11B6A68 != 0 )` branch that packs via `sub_9A7F70` and an `else` that writes full `float32` via `sub_C6F880`.
+
+**A representative body (this is the pattern in all `98`):**
+
+```c
+CPacketComposer::possible_ctor_or_dtor_0(v13, 1019);
+if ( dword_11B6A68 != 0 ) {          /* opt_idx_158 set -> packed */
+  v12 = sub_9A7F70(a5);  v11 = sub_9A7F70(a7);
+  sub_C6F5C0(v13, v12);  sub_C6F5C0(v13, v11);
+} else {                              /* cleared -> full float32 */
+  sub_C6F880(v13, *(float *)&a5);  sub_C6F880(v13, *(float *)&a7);
+}
+```
+
+### 4.2.1 The open question: the runtime value of `dword_11B6A68`
+
+Earlier revisions asserted that "`dword_11B6A68 == 0` in TW, so all other P2P opcodes transmit full 32-bit `float32`". **That value is not established by any evidence in this workspace.**
+
+What the binary does and does not show, measured directly:
+
+| Fact | `dword_11B696C` | `dword_11B6A68` |
+| :--- | :---: | :---: |
+| total textual references | `13` | `238` |
+| of which a **direct assignment** | **`0`** | **`0`** |
+| initialised from a compile-time literal | **no** | **no** |
+
+Both flags are read far more often than a boolean strictly needs (`238` references for one flag), and **neither is ever written by an assignment the decompiler could recover**. They are populated from the client-options blob — `game.cfg` on disk, or a server-side option push — which is why the decompiler emits `// 11B6A68: using guessed type int` rather than a value. **The `== 0` / `== 1` annotations in this volume and in Vol 08 are therefore inferences about behaviour, not reads of a stored constant.** What is certain:
+
+- If `dword_11B6A68 != 0`, then **`P2P 1019`, `1024`, `1031`, `1041`, `1042`, `1242`** and `23` others switch to packed `float16`, changing their on-wire length.
+- A re-implementation that assumes full `float32` for these opcodes will desync on the first frame if the shipped client has the flag set.
+- **`P2P 1019` matters most**: Vol 08 §5.3 names it as the *authoritative* verdict channel. Getting its packing wrong is worse than getting a cosmetic field wrong.
+
+**How to settle it:** read the byte at `dword_11B6A68` (`0x011B6A68`) from a running `FreeStyleU_DEVM.exe` after login, or locate the option-parsing site that writes it. Until then, treat the packed/full-`float32` choice for the `29` `opt_idx_158` opcodes as **configuration-dependent**, and implement both branches.
+
+---
 ---
 
 ## 5. Polymorphic `CLogicLayer_Game` Virtual S2C & P2P Dispatch Matrix
