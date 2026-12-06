@@ -739,8 +739,9 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 | :--- | :--- | :--- |
 | `CDataHandle::sub_A010F0` | `0x00A010F0` | Session clock: `+524 = GetTickCount()`, `+528 = 0`, `+532 = 0` (playback frame cursor) |
 | `sub_A012D0` | `0x00A012D0` | **Header**: `u32 @+0` (`1.1f` as float bits), `u32 @+4`, `u32 @+32`, `u32 @+36`, then the two container walks `sub_A03670(@+20)` and `sub_A039F0(@+8)` |
-| `sub_A01360` | `0x00A01360` | **Roster record** (`138` B, see below) — present in the snapshot path only, `1` call site |
+| `sub_A01360` | `0x00A01360` | **Dead code.** Same `138` B layout as §12.2, but it has **zero call sites and no pointer reference** — see §12.2.1 |
 | `sub_A022C0` | `0x00A022C0` | **Frame record**: `u16 opcode`, `u32 deltaMs`, `u32 len`, `payload[len]` |
+| `sub_A025B0` | `0x00A025B0` | **Container-A element filler** — the live twin of `sub_A01360`: writes the identical `138` B layout into a `256` B slot (§12.2.1) |
 | `sub_A02060` / `sub_A01FF0` / `sub_A020D0` | `0x00A02060` … | Heap record `{ u32 a, u32 len, u32 b, void* data }` (`16` B, deep copy) used by both containers |
 
 ### 12.1 Header (written once, `0x00A012D0`)
@@ -818,7 +819,7 @@ blob = build_header(1.1, 3, 120000, 5, [bytes(e)], [(1, 2, 3, b"AB"), (3, 0, 9, 
 
 **Consequence.** Container A is fully replayable: every `138` B element of a captured `.rep` round-trips without needing the live `CReplayDataHandle`. The earlier note that container A "cannot be interpreted without the live object" is withdrawn — what is true is narrower: the slot headroom (`+208..+255`) and the zeroed gaps exist in memory but never reach the file, so a writer must re-zero them on read.
 
-### 12.2 Roster Record (`0x00A01360`, `138` B)
+### 12.2 Container-A Element Record (`138` B, logged as `0x00A01360`)
 
 Written with `1` call per byte for the first `14` and `1` call per `u32` thereafter — exactly `14 + 31 × 4 = 138`. Each row below gives both the **struct offset** and the **wire position** (`Δ`), because the two differ:
 
@@ -835,7 +836,47 @@ Written with `1` call per byte for the first `14` and `1` call per `u32` thereaf
 
 `14 + 2 + 2 + 2 + 1 + 20 + 2 + 2 = 45` fields → `14 + 31 × 4 = 138` B. Two corrections against the previous revision: the per-slot array is `20 × u32` spanning struct `+0x24..+0x73` (wire `0x2A..0x79`), not `+0x24..0x70`; and the five out-of-order scalars were previously listed as one `5 × 4` row, which hides that the wire order splits them `2` / `2` / `1` around the array.
 
-This is the `N × 138` roster block already recorded in the `.rep` envelope (Vol 8 §5.4), and it confirms that `playerCount` is implicit in the header count rather than stored per record. Note the element occupies a `256` B struct slot (§12.1) of which only these `138` bytes are serialised; the remaining bytes are constructor-zeroed.
+These `138` B are what `sub_A037F0` puts on the wire for each container-A element, so the layout describes the elements of the header's container A (§12.1), **not** a standalone roster block — there is none (§12.2.1). Byte `+0..+13` is the record's `14`-byte name (`sub_A025B0` fills it with `strcpy`), which is why the wire form pads short names with NULs; the remaining `124` B are the `31` scalars and the `20`-word array. Note the element occupies a `256` B struct slot (§12.1) of which only these `138` bytes are serialised; the remaining bytes are constructor-zeroed.
+
+#### 12.2.1 `sub_A01360` Is Dead Code — There Is No Separate Roster Block
+
+An earlier revision of this volume listed `sub_A01360` as the roster writer with "`1` call site". That is wrong on both counts, and the error matters because it puts a block into the file that the writer never emits.
+
+Three independent scans of `FreeStyleU_DEVM.exe` agree that `0x00A01360` is never entered:
+
+| Scan | Method | Result |
+| :--- | :--- | :--- |
+| Direct call | every `E8` in `.text`, `target = VA(i) + 5 + rel32` (`81,774` distinct targets) | `0x00A01360` **absent** |
+| Indirect | every `dword` in the image equal to `0x00A01360` (IAT/thunk/vtable slot) | **`0` hits** |
+| Virtual | the `CReplayDataHandle` vtable at `0x010AFEC0` (`29` slots, `+0..+28`, immediately followed by the string `".rep"` at `+29`) | **absent** |
+
+The live writer of a `256` B container-A slot is `sub_A025B0` (`0x00A025B0`), reached from `sub_A023C0` (`0x00A023C0`), which first zeroes the slot with `sub_A026B0` and then fills the fields. Its scalar write order is **identical** to the serialisation order of `sub_A037F0`:
+
+```text
+sub_A025B0:  strcpy(this, Src)             /* +0..+13, 14-byte name */
+             +16, +20, +188, +204, +180, +28, +184
+             +36 + 4*i   (i = 0..19)
+             +32, +24, +116, +200
+sub_A037F0:  +0..+13 bytewise              /* same 14 bytes */
+             +16, +20, +188, +204, +180, +28, +184
+             +36 + 4*j   (j = 0..19)
+             +32, +24, +116, +200
+```
+
+The only difference is the head: `sub_A025B0` uses `strcpy` (writes a NUL-terminated name and stops), whereas `sub_A037F0` writes `14` bytes unconditionally, so a short name is space/NUL padded on the wire. `sub_A01360` is a third copy of this same list that nothing calls — dead code left over from a layout iteration.
+
+**Consequence for the file format.** `sub_A012D0` emits `16` B of scalars, then container A, then container B, and nothing else. `sub_A012D0` has exactly **two** callers:
+
+| Caller | Path | What follows |
+| :--- | :--- | :--- |
+| `0x00A021F5` in `sub_A02120` | **write / open**, after `sub_B37120` creates the file and `v9[10] = 0` | header is written, then `*(this+134)=1.1f`, `+135=0`, `+142=0`, `+143=0`, and `sub_A03020` / `sub_A02F20` reset both containers to `count = 0` |
+| `0x00A018ED` in `sub_A01750` | **read**, after `DMemoryReader` is constructed over the whole file | header is decoded; no roster reader is invoked either |
+
+Note the ordering inside `sub_A02120` precisely: `sub_A012D0` writes the counts **first**, and only then are `sub_A03020` / `sub_A02F20` called with `0`. Both helpers are "truncate to `count = a2`" and free element bodies, so that pair resets the **in-memory** containers for the new session; it cannot retroactively change the bytes already on disk. A freshly opened `.rep` therefore records whatever `countA`/`countB` held at open time (in the normal flow, `0`), and frames follow directly, appended by `sub_A022C0`. Either way there is no `N × 138` roster block between the header and the first frame — `sub_A012D0` emits nothing between the two containers and the frame stream.
+
+**Unresolved, and stated as such.** Which code populates container A *during* a live session could not be pinned down: `sub_A023C0`'s three callers (`0x00818590`, `0x00AAB260`, `0x00AAB840`) are character/UI systems, not the replay path, so the fill site is reached indirectly or from a layer not yet traced. What is proven is the negative — `sub_A01360` never runs and no roster block is written — and that `sub_A037F0` is the only serialiser for that slot layout.
+
+**Header fields are fixed at open, not at close.** `sub_A02DD0` (`0x00A02DD0`) is the only setter for the `durationMs` / `modeFlags` pair at struct `+568` / `+572`, and it has exactly one caller (`0x00818590`), which is not in the replay write path. `sub_A012D0` is called only once on the write path (`0x00A021F5`), and `sub_A02120` immediately zeroes `+142` / `+143` (`durationMs`, `modeFlags`) in memory afterwards, so any value those fields carry in the file must already have been set **before** open — nothing writes them afterwards. The earlier note that `durationMs` is "filled at close" is therefore not supported by any call edge: a reader must not assume the field is populated, and the scrub-bar behaviour attributed to it earlier is unverified.
 
 ### 12.3 Frame Records (`0x00A022C0` → `sub_A02060`)
 
