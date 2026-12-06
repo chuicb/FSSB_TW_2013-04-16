@@ -284,3 +284,53 @@ The reason the first check came back empty is structural rather than lucky: **ea
 ### 7.2 What this pass does *not* establish
 
 Consistency is not correctness. The cross-check confirms the documents do not contradict **each other**; it says nothing about whether a unanimously-stated figure matches the binary. That was covered separately for lengths (§6.2, `480` verified against handlers) and for VAs (§1, §4), but the field-level `+0xNN` offsets inside each detail table have only been checked for their **maximum extent**, never re-derived field by field against the decompiled handler body.
+
+---
+
+## 8. Pass 32 — field-level re-derivation of the `+0xNN` offset column
+
+Pass 31 closed by naming the one remaining gap: the `+0xNN` offsets *inside* each detail table had only ever been checked for their **maximum extent** (does the highest offset reach the stated payload length), never re-derived field by field against the handler. This pass does that.
+
+### 8.1 Method
+
+Each `READ` row carries the decompiler expression it was transcribed from, which made mechanical re-derivation possible: extract the constant from `*(T *)(a2 + N)` or `memcpy(dst, a2 + N, LEN)`, then compare it with the `+0xNN` two columns to the left.
+
+| Coverage | Count |
+| :--- | :--- |
+| detail sections | `939` |
+| `READ` rows total | `2,776` |
+| rows whose expression yields a constant offset | `153` |
+| rows with no constant offset (loop-carried `Src`, named locals, `this`-relative stores) | `1,937` |
+| **rows where offset ≠ expression constant** | **`0`** |
+
+Only `5.5 %` of rows (`153` of `2,776`, in `53` of `939` sections) are mechanically checkable this way; the rest read through a moving cursor (`Src`) or a bounds-checked loop, where no single constant is stated in the row. That is a real ceiling on this method, not a result.
+
+### 8.2 The `a2 + N` trap — five false positives, zero real ones
+
+My first run reported `5` mismatches. All five were my own error, and the same error five times:
+
+| Opcode | Row says | Handler declares | Truth |
+| :--- | :--- | :--- | :--- |
+| `6716` | `+0x02` ← `a2 + 1` | `__int16 *a2` | `a2 + 1` = `+2` ✔ |
+| `6885` | `+0x02` ← `a2 + 1` | `__int16 *a2` | `a2 + 1` = `+2` ✔ |
+| `8717` | `+0x02` ← `a2 + 1` | `__int16 *a2` | `a2 + 1` = `+2` ✔ |
+| `32102` | `+0x04` ← `a2 + 1` | `int *a2` | `a2 + 1` = `+4` ✔ |
+| `32114` | `+0x04` ← `a2 + 1` | `int *a2` | `a2 + 1` = `+4` ✔ |
+
+`a2 + N` is **scaled by `sizeof(*a2)`**; `(char *)a2 + N` is not. The documents are right in every case — the arithmetic is not. This is the third time in three passes that a phantom discrepancy came from ignoring pointer element size, so it is now stated explicitly at the top of Volumes 3–7 and as rule `38`.
+
+### 8.3 Two more of my own screening errors, both structural
+
+1. **I applied one `Signature:` per `###` section.** A single opcode section can hold several `#### Handler …` sub-sections (base handler, `vtable+160` leaf, `sub_8A9360` delegate), each with a *different* `a2` type. Applying the first signature to every row in the section manufactured cross-sub-section "mismatches" on `7075`, `7084`, `6009`, `8370` and `32110`. Fixed by scoping each sub-section to its own `####` heading — after which the mismatch count fell from `12` to `5`, and the remaining `5` were the table above.
+2. **I read the type-width table too narrowly.** My first parse rejected multi-type cells (`int32/uint32`, `char[15] / uint8[15]`) and reported all `2,776` rows as "unparsed", which made the overlap/gap diagnostics look catastrophic (`570` overlaps, `32` gaps). Those numbers were entirely an artefact — once alternatives were split on `/`, the type/width check came back `0` mismatches over all `2,776` rows, with only `2` genuinely unclassifiable cells (`uint8[5+]`, a known lower bound; `SRankLeader[3]` = `3 × 19` B).
+
+### 8.4 What holds after this pass
+
+- Type vs stated byte width: **`2,776` / `2,776`** consistent.
+- Offset vs decompiler constant, where a constant exists: **`153` / `153`** consistent.
+- Payload lengths: unchanged from Pass 30 (`482` re-derived, `480` exact, `1` variable, `S2C 11` correct).
+- Cross-volume consistency: unchanged from Pass 31 (`0` conflicts; each opcode detailed in exactly one volume).
+
+### 8.5 Honest ceiling
+
+The offset column is **transcription-consistent** but only partly **transcription-verified**. `53` of `939` sections have at least one mechanically re-derived offset; the other `886` are checkable only by reading each handler's cursor walk by hand — which is a genuine full re-decompilation of `526` S2C and `413` C2S handlers, not a lint. That is the next honest step if the offsets need to be authoritative rather than plausible, and it should be planned as such rather than implied by a green lint.
