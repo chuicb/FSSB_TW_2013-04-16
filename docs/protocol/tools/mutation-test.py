@@ -409,6 +409,22 @@ def _lua_drop(r):
 def _lua_add(r):
     o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
     edit(r, LUA, o + '\nSTATE_BRANDNEW = 777\n', 'cp949')
+def _option_slot_mutator(r):
+    # Append a dead global store to dword_11B6A68 (CClientOption slot 158, byte
+    # offset 632) at top level of the listing. The verifier enumerates every
+    # store to a constructor slot outside the constructor and must fail the
+    # {96,112} premise.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    synthetic = (
+        '\n//----- (00FADE20) --------------------------------------------------------\n'
+        'void sub_FADE20(void)\n'
+        '{\n'
+        '  dword_11B6A68 = 1;\n'
+        '}\n'
+    )
+    edit(r, p, o + synthetic, 'cp936')
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -423,6 +439,7 @@ CASES = [
     ('lua-const-verify: drop STATE_MOVE',         'lua-const-verify.py',  _lua_drop),
     ('lua-const-verify: add undocumented const',  'lua-const-verify.py',  _lua_add),
     ('option-table-verify: corrupt a slot',       'option-table-verify.py', _vol2_slot),
+    ('option-table-verify: dead store to slot 158 (dword_11B6A68)', 'option-table-verify.py', _option_slot_mutator),
     ('pe-all-builders: builder 1000 writes 1->4', 'pe-all-builders.py',   _op1000),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),

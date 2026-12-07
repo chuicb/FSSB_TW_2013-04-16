@@ -14,8 +14,10 @@ Pitfalls encoded (see AUDIT-inventory.md §15):
    matches the latter silently loses slot 0 (the Pass-43 bug).
  - last write wins: slots 2,4,5,... are written twice (zero-fill then the
    country==2 non-zero pass) and only the final value counts.
+ - the runtime-mutator premise is {96,112} -- anything else is a FAILURE, not
+   a note; and a branchy constructor voids last-write-wins outright.
 """
-import re,sys,json
+import re,sys
 
 SRC='FreeStyleU_DEVM.exe.c'
 DOC='docs/protocol/02-anticheat-options-and-core-structs.md'
@@ -29,8 +31,6 @@ def ctor_final_values(src):
         if L[j].startswith('//----- (') and j>i: break
         body.append(L[j])
     t='\n'.join(body)
-    if re.search(r'\bif\s*\(|\bswitch\b|==',t):
-        print('WARNING: constructor is not branch-free; last-write-wins is unsound')
     events=[]
     for m in re.finditer(r'\*this\s*=\s*([^;]+);',t):
         events.append((m.start(),0,m.group(1)))
@@ -50,6 +50,9 @@ def documented():
 def main():
     src=open(SRC,encoding='utf-8',errors='replace').read()
     final,t=ctor_final_values(src)
+    if re.search(r'\bif\s*\(|\bswitch\b|==',t):
+        print('FAIL: constructor is not branch-free; last-write-wins is unsound')
+        return 1
     rows=documented()
     agree=mism=missing=0; bad=[]
     for idx,va,off,name,val in rows:
@@ -70,19 +73,26 @@ def main():
     # Runtime mutators: any assignment to the slot's global outside the ctor.
     # Symbol form is dword_11BXXXX where XXXX is the LOW 16 bits of the VA
     # (NOT '11B'+the whole VA -- that produced '11B11B6970' and a false zero).
+    # One pass over the listing, not one regex scan per slot (the old loop was
+    # O(208 x 55 MB) and never finished inside any reasonable timeout).
     def sym(n):
         return '11B%04X'%((0x011B67F0+4*n) & 0xFFFF)
+    targets={sym(n)[3:]: n for n in final}
+    nl=[m.start() for m in re.finditer('\n', src)]
+    import bisect as _b
     mut={}
-    for n in sorted(final):
-        pat=r'\b(?:dword|byte|word|off)_'+sym(n)+r'\s*=\s*[^=]'
-        lns=[src.count('\n',0,m.start())+1 for m in re.finditer(pat,src)]
-        if lns: mut[n]=lns
+    for m in re.finditer(r'\b(?:dword|byte|word|off)_11B([0-9A-F]{4})\s*=\s*[^=]', src):
+        n=targets.get(m.group(1))
+        if n is None: continue
+        mut.setdefault(n, []).append(_b.bisect_right(nl, m.start()) + 1)
     print('runtime-mutable slots       : %d'%len(mut))
     for n,lns in sorted(mut.items()):
         print('  slot %-4d dword_%s  %d write(s) lines %s'%(n,sym(n),len(lns),lns[:6]))
     expected={96,112}
     if set(mut)!=expected:
-        print('  NOTE: expected mutators %s, found %s'%(sorted(expected),sorted(mut)))
+        print('FAIL: expected exactly slots %s as runtime-mutable, found %s'
+              %(sorted(expected),sorted(mut)))
+        return 1
     return 0 if not bad and not missing and not undocumented else 1
 
 if __name__=='__main__': sys.exit(main())
