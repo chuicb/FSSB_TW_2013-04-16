@@ -28,9 +28,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 19 | `opcode-spelling-census.py` ended with an unconditional `return 0` — a census that could not fail, so it could not detect a broken parse | **tool** | fixed |
 | 20 | **seven `sub_XXXXXX` names cited an address INSIDE another function**, presented as if they were routines of their own | **structural** | fixed |
 | 21 | **bare hex addresses cited as code that were mid-instruction, range ends with no clean endpoint, values masquerading as addresses, or pure invention** — e.g. `0x00C6E520` (`+0xD0` of `sub_C6E450`) as "`TCPClientConnect`", `0x00C39900` (`+0x110` of `sub_C397F0`) as a "base stub" for slot `43`, `0x00CCCF10` as `_AhnHS_HSUpdateEx` (no such symbol in this static image), `0x00B0FA10`–`0x00B0FED0` as a "Loaded Module & Hook Scanner" that does not exist, `0x010B3C24` (ASCII bytes) as the VSLobby vtable with `0x00A5E6E0` (`+0x200` of `sub_A5E4E0`) as its "TCP dispatcher", `0x00A2D910` as the `S2C 7052` handler, `0x00B0F700` as the `CSecureManager` dtor, plus unterminated range ends (`0x00C84000`, `0x00CCCF00`, `0x00CCFF50`), cited values (`0x000AFFFF`, `0x00800000`) treated as sites, and `0x00C70710` cited as the storage of the five-zero hole-punch datagram (they are stack-built inside `sub_C70710` and sent via `sendto`) | **structural** | fixed |
+| 22 | **Pass 84's own rewrite of the C2S `40001` `$tourn` row misattributed the machine code it cited** — it called `0x00AE8D18` (case 11's `je`-to-epilogue guard) "case-10 arm end" and `0x00AE8D1E` "the case-11 arm"; the case-11 member read begins at `0x00AE8CF3`, the arm ends in a redundant second `cmpl $0x0,…; je` at `0x00AE8C74` guarding a dead arm that would print `"Tournament Setting failed!"` (`0x010B6124`) | **narrative** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim.
 
 ---
 
@@ -175,7 +176,7 @@ independently testable.
 
 All seven now name the enclosing function and state the branch offset, e.g.
 `` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
-property and fails if any returns; it is mutation-tested (`23/23`).
+property and fails if any returns; it is mutation-tested (`24/24`).
 
 Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
 as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
@@ -184,12 +185,12 @@ as a function at `0x00B0C140`, while the table at line `190` already recorded th
 ## 5B. Cited bare hex addresses that were not instruction entries or boundaries
 
 Pass 84 asked the question of every **bare** `0x00XXXXXX` the volumes write inline —
-`7,493` citations, `2,759` distinct, after excluding vol `09` (its `0x004xxxxx` citations
-describe **FSLauncher.exe**, a different PE) and the `8` lines citing *file offsets*.
+`7,507` citations, `2,764` distinct, after excluding vol `09` (its `0x004xxxxx` citations
+describe **FSLauncher.exe**, a different PE) and the `9` lines citing *file offsets*.
 `docs/protocol/tools/cited-addr-classify.py` classifies each as **entry** (a `//----- (…)`
-marker, `7,348`), **boundary** (an instruction boundary, `59`), or **annotated interior**
+marker, `7,349`), **boundary** (an instruction boundary, `72`), or **annotated interior**
 (`+0xNN` on the same line, `86`) — anything else is a hard failure. Part B re-verifies the
-wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`23/23`).
+wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`24/24`).
 
 This pass also repaired the register of the previous pass: `AUDIT-pass27.md` cited six
 interior addresses without the enclosing-function delta, and `AUDIT-gap-register.md` itself
@@ -228,10 +229,45 @@ Defect 21, the class this closes:
   `0x00C6E8F0` (`+0x10` of `0x00C6E8E0`), `0x00AE8040` (`+0xC0` of `0x00AE7F80`), `0x009815B6` (`+0x36` of `0x00981580`), `0x00AE8D1C` (`+0xB3C` of `0x00AE81E0`), `0x00CD2000` (`+0x40` of `0x00CD1FC0`) are cited only with
   an explicit `+0xNN` of their containing entry.
 
-Every row above was fixed in vols 01, 02, 06, 08, 09, 10 and `AUDIT-inventory.md` /
-`AUDIT-pass27.md`; vol `07`'s case-10 fall-through row was corrected against the objdump
-decode (`je 0x00AE8DC4` at `0x00AE8D18`; fall-through enters the case-11 arm at
-`0x00AE8D1E`), though the C listing cannot mark that address — it is mid-instruction there too.
+Every row above was fixed in vols 01, 02, 03, 04, 06, 08, 09, 10 and `AUDIT-inventory.md` /
+`AUDIT-pass27.md`. Vol `07`'s case-10 fall-through row was rewritten in Pass 84 and the
+rewrite was wrong (defect 22): the `je 0x00AE8DC4` at `0x00AE8D18` is case 11's own
+`if (v55[21] == 0)` guard jumping to the epilogue, and `0x00AE8D1E` is the second member
+read inside case 11, not "the case-11 arm". Pass 85 re-derived the arm from a fresh
+objdump decode plus the C listing (`0x00AE8C4D` case-10 member read → `je 0x00AE8CF3`;
+print block `0x010B6140` "Tournament Setting Complete"; fall into case 11 at `0x00AE8CF3`;
+dead string arm `0x010B6124` "Tournament Setting failed!" at `0x00AE8C74`) and rewrote the
+row to that.
+
+## 5C. Cited vtable-line data addresses that were not function-pointer sites
+
+Pass 85 aimed Pass 84's check at the other half of the PE: every `.rdata`/`.data` address
+cited **on a line that mentions a vtable** (`vtable` / `vtbl` / `vftable`, case-insensitive),
+in every volume and in the SPEC — `09-launcher-bootstrap-http-and-pak-formats.md` remains
+excluded (its citations describe **FSLauncher.exe**, a different PE), as do `file offset`
+lines. `docs/protocol/tools/cited-vtable-verify.py` parses the PE section headers and puts
+each such citation in exactly one bucket:
+
+- **`.text` pointer site** — the dword at the address lies in `.text`. Covers vtable bases
+  (slot 0 is a function pointer — even a single-slot table like `CMacroChat`'s, whose slot 0
+  is `sub_AE9DA0` `0x00AE9DA0`, directly followed in `.rdata` by unrelated `"animename.txt"`
+  / `"macroanim"` strings), slot cites (`vtable+432`, e.g. `0x010AD634` = `0x010AD484+0x1B0`),
+  and the IAT (`0x0106D4C8`).
+- **annotated** — the same line carries an explicit hatch (`+0xNN`, `ASCII`, `not a vtable`,
+  `non-vtable`): the cite is the documented mis-typed address itself (e.g. `0x010B3C24` in the
+  vol 02 correction note, whose dwords read as ASCII).
+- **BSS storage** — the address lies in `.data`'s `0x60000`-byte virtual tail beyond its raw
+  bytes; the file holds no bytes to judge, and these lines cite storage (e.g. the SPEC's
+  `CSecureManager` singleton `0x011B6B30`).
+- **anything else fails** with `file:line` — an address outside every section, or one whose
+  dword is not a `.text` pointer (the defect-21 VSLobby failure).
+
+Result on the current texts: `42` citations — `27` `.text` pointer sites, `14` annotated,
+`1` BSS storage, **`0` failures**. A first draft of this check demanded `>= 4` `.text` pointers
+in the first six dwords and would have rejected `0x010B641C` (the `CMacroChat` vtable) for the
+wrong reason; the uniform rule is slot 0 only, because slot 0 is all the class declares.
+It is mutation-tested (`24/24`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
+an unannotated `0x010B3C24` ASCII-as-vtable line, the defect-21 failure exactly).
 
 ## 6. What this register does *not* claim
 
@@ -240,4 +276,4 @@ means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the 
 cannot move without new input, and §5's untested tools are the only items that could still
 produce a surprise from existing inputs.
 
-**Tally: `17` fixed defects · `0` open defects · `1` live doubt · `23` mutation cases, all caught.**
+**Tally: `18` fixed defects · `0` open defects · `1` live doubt · `24` mutation cases, all caught.**

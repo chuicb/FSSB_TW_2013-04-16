@@ -235,6 +235,14 @@ def _cited_addr(r):
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     edit(r, p, o + '\nLegacy note: the disconnect helper was once cited as `0x00C6E560`.\n')
 
+def _cited_vtable(r):
+    # Append an un-annotated vtable claim at an address whose dwords read as
+    # ASCII (the defect-21 VSLobby failure). The checker must fail; before Pass
+    # 85 nothing verified vtable-line data sites at all.
+    p = VOL1
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\nLegacy vtable note: the VSLobby vftable is `0x010B3C24`.\n')
+
 LUA = 'work_dreamAI/Script/system_const.lua'
 VOL2 = 'docs/protocol/02-anticheat-options-and-core-structs.md'
 
@@ -275,6 +283,7 @@ CASES = [
     ('opcode-spelling-census: source truncated to a stub', 'opcode-spelling-census.py', _spell),
     ('cited-va-resolve: reintroduce interior address B0C140', 'cited-va-resolve.py', _cited),
     ('cited-addr-classify: bare interior citation, no delta', 'cited-addr-classify.py', _cited_addr),
+    ('cited-vtable-verify: ASCII vtable claim', 'cited-vtable-verify.py', _cited_vtable),
 ]
 
 def main():
