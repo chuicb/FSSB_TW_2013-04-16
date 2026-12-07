@@ -48,6 +48,7 @@ does not implement. They survived eight passes because they read correctly. Defe
 Defect 34 is the deriver that read every composer window from the start of the function — the `6708` `0` B Req was “derived” as the `20005` Ping’s `4` bytes.
 Defect 35 is the front-end table counting the duplicate section, one surface away from the corrected headline.
 Pass 99 found nothing wrong in the §1 volume coverage cells (`247`/`166`/`139`/`152`/`235` all reproduce) — but after defect 35, a front-end table is no longer trusted until it is read by a tool.
+Pass 100 reads the S2C §1 master tables for the first time — every number in Vol `10` §9.2 reproduces exactly; nothing was wrong.
 
 ---
 
@@ -696,10 +697,30 @@ subtraction; `Mutation 39` reverts the Vol `06` cell to `153` and verifies the g
 This is a **hardening, not a defect**: no figure in the §1 table was wrong, and this pass adds no defect. The SPEC
 and register defect tally are unchanged at `31 fixed · 0 open · 1 live doubt`; the suite is now `39/39`, all caught.
 
+
+## 5R. The largest derived census in the specification is now a tool
+
+Vol `10` §9.2 is the specification’s densest accounting claim: `526` distinct S2C handlers in `7` classes
+(`296`/`186`/`38`/`4`/`1`/`1`), a width-distribution table (`4` B → `100`, `8` B → `42`, `0` B → `38`, …), a `3,950` B
+sum of fixed non-zero payloads, an explicit `38`-opcode header-only list, the `293` vs `3` decomposition of the fixed
+non-zero `296` (`6212`/`9157`/`9158` carry a trailing NUL-terminated string), `44` distinct widths (`43` non-zero), and
+the `char[33]` landmarks (`4` pure `41` B cells: `6174`/`6314`/`6315`/`6712`; `28` more with var rows). **Not one of
+those numbers had ever been checked by a tool.**
+
+Pass 100 adds `s2c-payload-census.py`: it parses the three §1 master tables, classifies every `Payload` cell, and
+asserts — per volume header count, hex⇔opcode, `527` headings vs `526` rows with the whitelisted `6030` duplicate — every
+number above, then parses Vol `10`’s own class and distribution tables so the two can never drift in either direction.
+Everything reproduces: `139`/`152`/`235` rows, `293` pure `N` B + `3` string-tail cells = `296`, `3,906` B pure + `44` B
+string fixed parts = **`3,950` B**, the documented `38`-opcode zero list verbatim, both Vol `10` §9.2 tables, and zero
+unclassifiable cells. This is a **hardening, not a defect**; the tally is unchanged.
+
+Two new mutation cases prove the guard is live: `1302` flipped to `4` B (header-only corruption) and Vol `10`’s
+`296` → `297` (document drift). The suite is now `41/41`, all caught. This pass adds no defect.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `31` fixed defects · `0` open defects · `1` live doubt · `39` mutation cases, all caught.**
+**Tally: `31` fixed defects · `0` open defects · `1` live doubt · `41` mutation cases, all caught.**

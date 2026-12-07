@@ -458,6 +458,27 @@ def _vol06_cell(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, new, 1))
 
+def _s2c_zero(r):
+    # S2C 1302 is one of the documented 38 header-only opcodes. Flip its
+    # master-table cell to `4` B -- a server that trusts it corrupts the
+    # frame boundary. The census tool must refuse.
+    p = 'docs/protocol/05-tcp-s2c-opcodes-00010-06299.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `0` B |'
+    row = next(l for l in o.splitlines(keepends=True) if '| **`1302`** |' in l)
+    assert row.rstrip('\n').endswith('| `0` B |')
+    edit(r, p, o.replace(row, row.replace(old, '| `4` B |', 1), 1))
+
+def _s2c_v10class(r):
+    # Vol 10's class accounting claims 296 exact-fixed handlers. Nudge the
+    # documented number; the census tool cross-checks Vol 10 against the
+    # measured tables and must go red.
+    p = 'docs/protocol/10-canonical-session-and-match-wire-schemas.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| Exact fixed | `296` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| Exact fixed | `297` |', 1))
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -479,6 +500,8 @@ CASES = [
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
     ('totals-reconcile: §2 S2C cell 526->527', 'totals-reconcile.py', _s2c_cell),
     ('totals-reconcile: §1 Vol 06 cell 152->153', 'totals-reconcile.py', _vol06_cell),
+    ('s2c-payload-census: header-only op 1302 -> 4 B', 's2c-payload-census.py', _s2c_zero),
+    ('s2c-payload-census: Vol 10 exact-fixed class 296->297', 's2c-payload-census.py', _s2c_v10class),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
