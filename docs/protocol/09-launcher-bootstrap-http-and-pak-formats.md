@@ -21,7 +21,7 @@ Before initializing WinSock2 or opening any network socket, `WinMain` (`0x005C9E
 ### 1.2 `FSLauncher.exe` Process Guard & Child Spawn (`0x0040359A`–`0x0040360D`)
 
 1. **Launcher Binary Identity:** `FSLauncher.exe` (`2,400,256` bytes, PE `ImageBase = 0x00400000`, MD5 = `8a330e42b6e7650a3b15923f1e4e1ef5`).
-2. **Running-Client Enumeration (`0x00405F2D` → `0x0040B840`):** Uses `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` (`0x0040B862`) with `PROCESSENTRY32` (`dwSize = 0x128`) to scan for an active `"FreeStyle.exe"` process; if found, displays `"already game is on running"` (`0x0041F7F8`) and aborts launch.
+2. **Running-Client Enumeration (`0x00405F2D` → `0x0040B840`):** Uses `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` (argument `push $0x2` at `0x0040B862`; `call 0x00415F5E` at `0x0040B86F` → thunk `jmp *0x00419058` → `KERNEL32!CreateToolhelp32Snapshot`) with `PROCESSENTRY32` (`dwSize = 0x128`, stored at `0x0040B883`) to scan for an active `"FreeStyle.exe"` process; if found, displays `"already game is on running"` (`0x0041F7F8`) and aborts launch.
 3. **Argument Formatting (`makefsarg` @ `0x00404729`–`0x00404744`):** Reads `[GAME]` `IP` (`[esi + 0x98]`) and `PORT` (`[esi + 0x9C]`) from `Option.ini` (`0x00404290`) and formats `[esi + 0x794]` using format string **`"%s:%s"`** (`0x0041F358`):
    ```text
    203.73.22.71:10001
@@ -82,7 +82,7 @@ CLUBLOGO=http://www.wasabii.com.tw/freestyle/club/logo.ashx?id=%d
 
 | Section | Key | Consumer | Protocol Role |
 | :--- | :--- | :--- | :--- |
-| `[PATCH]` | `HTTPIP`, `HTTPPATH` | `FSLauncher.exe`, `JCPatchLib.dll` | Base HTTP URL (`%s%s/` → `http://patch2k8.fsonline.com.tw/TWN/` at `0x00402ECB`). |
+| `[PATCH]` | `HTTPIP`, `HTTPPATH` | `FSLauncher.exe`, `JCPatchLib.dll` | Base HTTP URL: runtime-formatted through the `%s%s/` format string at `0x0041F2C8` (`.data`, referenced by `push 0x0041F2C8` at `0x00402ECB`) from `HTTPIP` + `HTTPPATH`; the shipped `Option.ini` yields `http://patch2k8.fsonline.com.tw/TWN/`. The URL is **not** a static string in `FSLauncher.exe` (no `patch2k8`/`fsonline` bytes exist in the image). |
 | `[PATCH]` | `FTPIP`, `FTPID`, `FTPPW`, `FTPPATH`, `FTPMODE` | `FSLauncher.exe` | Legacy FTP patch fallback (`FTPMODE=0` selects HTTP over WinInet). |
 | `[PATCH]` | `PATCHMODE` | `FSLauncher.exe` (`0x00404708`) | `0` = Standard incremental/full check via `JCPatchLib.dll`. |
 | `[GAME]` | `IP`, `PORT` | `FSLauncher.exe` (`0x0040429A`) | Auth/Login TCP server endpoint (`203.73.22.71:10001`) passed to `FreeStyle.exe`. |
@@ -529,7 +529,7 @@ Client (errorreport.dll!SendErrorReport @ 0x10002780)    Crash / Error Report TC
 
 ## 9. In-Game Dynamic Advertising (`IGA`) HTTP/XML Protocol (`CADManager` and `CTricodClient` v2.5)
 
-Because `dword_11B67F8` (`m_bIsAdvertisementEnabled == 1`) is compiled as `1` in `0x00AE8E10`, `FreeStyleU_DEVM.exe` embeds **`Tricod Client SDK v2.5` (`IGAWorks` / MadCow Korea)** (`CTricodClient`, `0x00CBA010`–`0x00CCCF00`) orchestrated by **`CADManager`** (`unk_11B5358`, `sub_9F17A0` @ `0x009F17A0`). This forms the client's **6th distinct network protocol** (*dormant at runtime in `TW 2013-04-16` because `sub_5B86D0()` reads `*(int32*)(CInfoSys + 6012)`, which has `0` writers in TW and always returns `0`, failing the `regionCode == 1 || regionCode == 3` gate in `sub_9F3D30` @ `0x009F3D30`*).
+Because `dword_11B67F8` (`m_bIsAdvertisementEnabled == 1`) is compiled as `1` in `0x00AE8E10`, `FreeStyleU_DEVM.exe` embeds **`Tricod Client SDK v2.5` (`IGAWorks` / MadCow Korea)** (`CTricodClient`, region begins at entry `0x00CBA010`; no end bound verified) orchestrated by **`CADManager`** (`unk_11B5358`, `sub_9F17A0` @ `0x009F17A0`). This forms the client's **6th distinct network protocol** (*dormant at runtime in `TW 2013-04-16` because `sub_5B86D0()` reads `*(int32*)(CInfoSys + 6012)`, which has `0` writers in TW and always returns `0`, failing the `regionCode == 1 || regionCode == 3` gate in `sub_9F3D30` @ `0x009F3D30`*).
 
 ### 9.1 Bootstrap Configuration (`0x01191100` → `sub_CBF950` @ `0x00CBF950`) & `.bml` Map Binding
 

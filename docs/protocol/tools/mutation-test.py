@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 TOOLS = os.path.join(REPO, 'docs', 'protocol', 'tools')
 EXE = 'FreeStyleU_DEVM.exe'
+LAUNCHER = 'FSLauncher.exe'
 WORK = '/tmp/.mut-' + str(os.getpid())
 
 WATCH = ['FreeStyleU_DEVM.exe', 'FreeStyleU_DEVM.exe.c',
@@ -70,6 +71,8 @@ def replica(name, need_source=False):
             shutil.copy2(os.path.join(TOOLS, f), tdir)
     shutil.copy2(os.path.join(REPO, EXE), os.path.join(root, EXE))
     shutil.copy2(os.path.join(REPO, EXE + '.c'), os.path.join(root, EXE + '.c'))
+    if os.path.exists(os.path.join(REPO, LAUNCHER)):
+        shutil.copy2(os.path.join(REPO, LAUNCHER), os.path.join(root, LAUNCHER))
     return root
 
 def run(root, tool):
@@ -122,6 +125,7 @@ def _width(r):
 
 VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
 VOL1 = 'docs/protocol/01-transports-framing-and-crypto.md'
+VOL9 = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
 SPEC = 'PROTOCOL_SPECIFICATION.md'
 
 def _spec_total(r):
@@ -235,6 +239,14 @@ def _cited_addr(r):
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     edit(r, p, o + '\nLegacy note: the disconnect helper was once cited as `0x00C6E560`.\n')
 
+def _launcher_classify(r):
+    # Append a bare citation of a mid-instruction address inside FreeStyleU_DEVM.exe
+    # to vol 09. Game-context .text citations must pass the boundary check; before
+    # Pass 86 there was no check at all for vol 09's game citations.
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\nLegacy note: the disconnect helper was once cited as `0x00C6E560`.\n')
+
 def _cited_vtable(r):
     # Append an un-annotated vtable claim at an address whose dwords read as
     # ASCII (the defect-21 VSLobby failure). The checker must fail; before Pass
@@ -284,6 +296,7 @@ CASES = [
     ('cited-va-resolve: reintroduce interior address B0C140', 'cited-va-resolve.py', _cited),
     ('cited-addr-classify: bare interior citation, no delta', 'cited-addr-classify.py', _cited_addr),
     ('cited-vtable-verify: ASCII vtable claim', 'cited-vtable-verify.py', _cited_vtable),
+    ('cited-launcher-classify: interior cite, no delta', 'cited-launcher-classify.py', _launcher_classify),
 ]
 
 def main():

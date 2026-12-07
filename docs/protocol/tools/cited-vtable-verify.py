@@ -8,8 +8,11 @@ for `.rdata`/`.data` citations that ride on a vtable line: the VSLobby row cited
 or the *code* address, never the data bytes at a cited pointer site.
 
 Rule (uniform): for every bare `0x0106XXXX`-and-above hex address that appears in the books
-on a line matching /vtable|vtbl|vftable/i (case-insensitive), excluding vol `09` (its
-citations describe FSLauncher.exe) and `file offset` lines:
+on a line matching /vtable|vtbl|vftable/i (case-insensitive), excluding only `file offset`
+lines. (Vol `09` was exempted from this check before Pass 86; its handful of vtable-line
+citations — it describes FSLauncher.exe for its launcher material — are all game-side
+`CReplayDataHandle` sites and are verified like any other.) Launcher-context citations
+without any `vtable` word are the business of `cited-launcher-classify.py`.
 
   ANNOTATED  — the same line carries an explicit escape hatch (`+0xNN`, the words
                `ASCII`, `not a vtable`, `non-vtable`): the cite is documented as *not a
@@ -38,7 +41,7 @@ TEXT_LO, TEXT_HI = 0x00401000, 0x0106D000
 DATA_VA  = IMG_BASE + 0x00D81000
 SECTIONS = None  # filled by parse()
 
-SKIP_VOLUMES = {'09-launcher-bootstrap-http-and-pak-formats.md'}
+SKIP_VOLUMES = set()  # vol 09 joined in Pass 86: its few vtable-line citations are all game-side
 ANNOTATION = re.compile(r'(\+0x[0-9A-Fa-f]+|ascii|not a vtable|non-vtable)', re.I)
 VTABLISH   = re.compile(r'vtable|vtbl|vftable', re.I)
 
