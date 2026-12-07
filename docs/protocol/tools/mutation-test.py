@@ -80,9 +80,9 @@ def replica(name, need_source=False):
         shutil.copy2(os.path.join(REPO, UPDATOR), os.path.join(root, UPDATOR))
     return root
 
-def run(root, tool):
+def run(root, tool, args=()):
     p = subprocess.run([sys.executable, os.path.join(root, 'docs', 'protocol',
-                                                     'tools', tool)],
+                                                     'tools', tool), *args],
                        capture_output=True, text=True, cwd=root, timeout=900)
     return p.returncode
 
@@ -251,14 +251,14 @@ def _spec_tally(r):
     # passes. The gap-register verifier now compares SPEC's current tally with
     # the register; corrupt SPEC's fixed-defect count and it must go red.
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
-    edit(r, SPEC, o.replace('**`23` fixed defects**', '**`14` fixed defects**', 1))
+    edit(r, SPEC, o.replace('**`24` fixed defects**', '**`14` fixed defects**', 1))
 
 def _register_mutation_count(r):
     # The register is the advertised source of the executable suite's size; the
     # verifier now reads mutation-test.py's CASES length. Drift the register's
     # mutation count and the tool must go red.
     o = open(os.path.join(REPO, REGISTER), encoding='utf-8').read()
-    edit(r, REGISTER, o.replace('`32` mutation cases', '`31` mutation cases', 1))
+    edit(r, REGISTER, o.replace('`33` mutation cases', '`32` mutation cases', 1))
 
 def _rep_a_wire(r):
     # No .rep sample exists. The tool's evidence is its transcription of the
@@ -274,6 +274,20 @@ def _p2p_slot95_zero(r):
     p = LIST
     o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
     edit(r, p, o.replace('*(this + 95) = 1;', '*(this + 95) = 0;', 1), 'cp936')
+
+def _field_writer_slot158(r):
+    # field-writer-census.py now accepts --expect N and exits 1 when the writer
+    # count differs. Append a dead same-slot write; the expected count must break.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    synthetic = (
+        '\n//----- (00FADE10) --------------------------------------------------------\n'
+        'void sub_FADE10(int *a1)\n'
+        '{\n'
+        '  *(int *)(a1 + 632) = 7;\n'
+        '}\n'
+    )
+    edit(r, p, o + synthetic, 'cp936')
 
 def _byte_semantics_mask(r):
     # byte-semantics.py is a pass/fail verifier, not a census: one function that
@@ -374,11 +388,13 @@ CASES = [
     ('p2p-gate-verify: slot 95 final store 1 -> 0', 'p2p-gate-verify.py', _p2p_slot95_zero),
     ('p2p-gate-verify: write through CClientOption singleton', 'p2p-gate-verify.py', _p2p_singleton_write),
     ('byte-semantics: decomposed byte used as a mask', 'byte-semantics.py', _byte_semantics_mask),
+    ('field-writer-census: added slot-158 writer', 'field-writer-census.py', _field_writer_slot158, ['--slot', '158', '--expect', '16']),
 ]
 
 def main():
     if '--list' in sys.argv:
-        for lab, tool, _ in CASES:
+        for case in CASES:
+            lab, tool = case[:2]
             print('  %-44s %s' % (lab, tool))
         return 0
     before = digest()
@@ -386,13 +402,15 @@ def main():
     print('%d mutation cases\n' % len(CASES))
 
     survived = []
-    for i, (label, tool, setup) in enumerate(CASES):
+    for i, case in enumerate(CASES):
+        label, tool, setup = case[:3]
+        args = case[3] if len(case) > 3 else ()
         # baseline on an untouched replica must be green, or the case proves nothing
         rb = replica('b%d' % i, need_source=True)
-        base = run(rb, tool)
+        base = run(rb, tool, args)
         rm = replica('m%d' % i, need_source=True)
         setup(rm)
-        got = run(rm, tool)
+        got = run(rm, tool, args)
         if base != 0:
             verdict = 'BASELINE RED - case invalid'
             survived.append(label)

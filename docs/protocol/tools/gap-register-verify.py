@@ -161,7 +161,7 @@ def main():
         chk(n_cases == reg_mut,
             'register mutation count matches mutation-test CASES length (%d vs %d)'
             % (reg_mut, n_cases))
-        for stale in (21, 25, 26, 28, 31):
+        for stale in (21, 25, 26, 28, 31, 32):
             chk(f'`{stale}/{stale}`' not in reg,
                 'register contains no stale `%d/%d` suite reference' % (stale, stale))
 
