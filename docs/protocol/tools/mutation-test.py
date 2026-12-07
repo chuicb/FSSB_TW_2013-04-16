@@ -133,6 +133,7 @@ VOL1 = 'docs/protocol/01-transports-framing-and-crypto.md'
 VOL9 = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
 SPEC = 'PROTOCOL_SPECIFICATION.md'
 REGISTER = 'docs/protocol/AUDIT-gap-register.md'
+LIST = 'FreeStyleU_DEVM.exe.c'
 
 def _spec_total(r):
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
@@ -250,14 +251,37 @@ def _spec_tally(r):
     # passes. The gap-register verifier now compares SPEC's current tally with
     # the register; corrupt SPEC's fixed-defect count and it must go red.
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
-    edit(r, SPEC, o.replace('**`21` fixed defects**', '**`14` fixed defects**', 1))
+    edit(r, SPEC, o.replace('**`22` fixed defects**', '**`14` fixed defects**', 1))
 
 def _register_mutation_count(r):
     # The register is the advertised source of the executable suite's size; the
     # verifier now reads mutation-test.py's CASES length. Drift the register's
     # mutation count and the tool must go red.
     o = open(os.path.join(REPO, REGISTER), encoding='utf-8').read()
-    edit(r, REGISTER, o.replace('`28` mutation cases', '`27` mutation cases', 1))
+    edit(r, REGISTER, o.replace('`31` mutation cases', '`30` mutation cases', 1))
+
+def _rep_a_wire(r):
+    # No .rep sample exists. The tool's evidence is its transcription of the
+    # writer's instructions; make the A-wire size self-contradict and the layout
+    # check must go red.
+    p = 'docs/protocol/tools/rep-roundtrip-verify.py'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o.replace('A_WIRE = 138', 'A_WIRE = 137', 1))
+
+def _p2p_slot95_zero(r):
+    # Pass 42's gate premise is load-bearing: changing the constructor's final
+    # m_Udpsizepacking store must make p2p-gate-verify.py report a mismatch.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    edit(r, p, o.replace('*(this + 95) = 1;', '*(this + 95) = 0;', 1), 'cp936')
+
+def _p2p_singleton_write(r):
+    # The no-write-through-the-singleton half of the gate proof is the part
+    # that makes the constructor values reachable only at construction. Append
+    # one same-object write and the tool must go red.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    edit(r, p, o + '\n*(_DWORD *)(&dword_11B67F0 + 380) = 1;\n', 'cp936')
 
 def _cited_addr(r):
     # Append an un-annotated mid-instruction bare citation to a volume. The
@@ -329,6 +353,9 @@ CASES = [
     ('cited-launcher-classify: Updator string-site mismatch', 'cited-launcher-classify.py', _updator_string),
     ('gap-register-verify: SPEC tally drift', 'gap-register-verify.py', _spec_tally),
     ('gap-register-verify: register mutation-count drift', 'gap-register-verify.py', _register_mutation_count),
+    ('rep-roundtrip-verify: A wire size 138 -> 137', 'rep-roundtrip-verify.py', _rep_a_wire),
+    ('p2p-gate-verify: slot 95 final store 1 -> 0', 'p2p-gate-verify.py', _p2p_slot95_zero),
+    ('p2p-gate-verify: write through CClientOption singleton', 'p2p-gate-verify.py', _p2p_singleton_write),
 ]
 
 def main():
