@@ -851,10 +851,32 @@ Two new mutation cases prove the guard is live: a C2S heading’s hex nudged
 `0x2329 → 0x232A` fails `[E]`. The suite stood at `52` going in and is now
 `54`, all caught. The defect tally is unchanged at `47`.
 
+## 5Y. Hardening: Vol 09's wire identities, cross-document
+
+The two out-of-band binary protocols in Vol 09 — the `errorreport.dll`
+crash-upload TCP (`10001..24003`) and the `CTricodClient` IGA `STATUS`
+opcodes (`2, 4, 5, 6`) — had never been re-derived or cross-checked against
+SPEC, whose component accounting (`413+526+1+9+6+4+111+4 = 1,074`) rests on
+both. Pass 108 adds `tools/vol09-wire-verify.py`: the crash-TCP table is
+exactly the documented six (directions `C2S`/`S2C`, `hex == opcode`, prose
+`ERR` pairs agree, `errorreport.dll` S2C switch `0x10003720` cited by both
+SPEC and Vol 09), the IGA `STATUS` table is exactly `{2, 4, 5, 6}` (matching
+the §9.2 prose and SPEC's headline), SPEC's transport-table row lists the
+six with the 3+3 split and item 12's walkthrough names all six, and Vol 09's
+hardcoded constants are self-consistent (`108`=`0x6C`, `4101`=`0x1005`,
+`19001`=`0x4A39`, `16384`=`0x4000`, `268`=`0x10C`, `16116`=`0x3EF4`,
+`5202`=`0x1452`). All clean: hardening, not a defect. The component-total
+math stays where Pass 57 put it (`totals-reconcile.py`).
+
+Two new mutation cases prove the guard is live: `24001`'s hex nudged
+`0x5DC1 → 0x5DC2` fails `[A]`, the IGA `STATUS` table's `6` promoted to `7`
+fails `[C]`. The suite stood at `54` going in and is now `56`, all caught.
+The defect tally is unchanged at `47`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `47` fixed defects · `0` open defects · `1` live doubt · `54` mutation cases, all caught.**
+**Tally: `47` fixed defects · `0` open defects · `1` live doubt · `56` mutation cases, all caught.**

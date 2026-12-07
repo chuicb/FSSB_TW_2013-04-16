@@ -552,6 +552,24 @@ def _vol08_hex(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '| **`9001`** | `0x232A` |', 1))
 
+def _vol09_crash_hex(r):
+    # Pass 108: flip one Vol 09 crash-TCP table hex (24001, 0x5DC1 ->
+    # 0x5DC2). Cross-document check [A] must refuse.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`24001`** | `0x5DC1` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`24001`** | `0x5DC2` |', 1))
+
+def _vol09_iga_status(r):
+    # Pass 108: promote an IGA STATUS table row (**`6`** -> **`7`**).
+    # The {2,4,5,6} set check [C] must refuse.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`6`** | `Request_Schedule` + `Notify_Impression`'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`7`** | `Request_Schedule` + `Notify_Impression`', 1))
+
 def _c2s_hex(r):
     # C2S 15001 is the auth login packet. Nudge its hex one off; the
     # opcode<->hex transcription guard must refuse.
@@ -652,6 +670,8 @@ CASES = [
     ('p2p-closedforms-verify: Vol 01 6707 closed form 104->100', 'p2p-closedforms-verify.py', _p2p_cf_vol01),
     ('heading-hex-verify: C2S heading hex drifted 0x03EB->0x03EC', 'heading-hex-verify.py', _heading_hex),
     ('heading-hex-verify: Vol 08 observer hex 0x2329->0x232A', 'heading-hex-verify.py', _vol08_hex),
+    ('vol09-wire-verify: crash-TCP hex 0x5DC1->0x5DC2 (24001)', 'vol09-wire-verify.py', _vol09_crash_hex),
+    ('vol09-wire-verify: IGA STATUS row 6 -> 7', 'vol09-wire-verify.py', _vol09_iga_status),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
