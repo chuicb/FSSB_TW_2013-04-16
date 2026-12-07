@@ -873,10 +873,32 @@ Two new mutation cases prove the guard is live: `24001`'s hex nudged
 fails `[C]`. The suite stood at `54` going in and is now `56`, all caught.
 The defect tally is unchanged at `47`.
 
+## 5Z. Hardening: the Observer TCP plane, verified on every live surface
+
+The Observer plane (`9000`–`9009`) is the only transport whose component
+accounting lived entirely in one Vol `08` table plus two SPEC rows. Pass 109
+adds `tools/observer-tcp-verify.py`: Vol `08` §2.2's table is exactly the
+documented nine (the reserved gap `9003` is absent, directions `C2S`
+`{9000, 9002, 9004, 9009}` / `S2C` `{9001, 9005–9008}`, size cells `0/8/
+5 + frameLen` and `12/5 + frameLen/0`, `hex == opcode`), SPEC's transport
+table lists the same two sets verbatim (`4` + `5`, matching the headline's
+`4` Observer `C2S` / `5` Observer `S2C` and the Vol `08` component line's
+`9`), §2.2.1's `12 × 12` slot-clear identity holds (`720895` == `0x000AFFFF`,
+`FF FF 0A 00` little-endian), and SPEC / Vol `08` name the same RX family
+(`0x00B0BE80` switch + `0x00B0B290` receive loop). All clean: hardening,
+not a defect. The withdrawn Pass-27 `900x` "absent opcodes" claim stands
+withdrawn — the check-2 table (VA attribution, not presence) is what
+remains flagged.
+
+Two new mutation cases pin the guard: `9001`'s hex nudged `0x2329 → 0x232A`
+fails `[A]`, SPEC's Observer `S2C` cell shrunk `5 → 4` fails `[B]`. The
+suite stood at `56` going in and is now `58`, all caught. The defect tally
+is unchanged at `47`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `47` fixed defects · `0` open defects · `1` live doubt · `56` mutation cases, all caught.**
+**Tally: `47` fixed defects · `0` open defects · `1` live doubt · `58` mutation cases, all caught.**

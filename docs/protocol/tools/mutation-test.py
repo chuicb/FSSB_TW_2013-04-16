@@ -570,6 +570,24 @@ def _vol09_iga_status(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '| **`7`** | `Request_Schedule` + `Notify_Impression`', 1))
 
+def _observer_hex(r):
+    # Pass 109: flip Vol 08 sec 2.2's 9001 hex (0x2329 -> 0x232A).
+    # The Observer identity check [A] must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`9001`** | `0x2329` | S2C |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`9001`** | `0x232A` | S2C |', 1))
+
+def _observer_spec_cell(r):
+    # Pass 109: shrink SPEC's Observer S2C component cell 5 -> 4 while
+    # keeping the opcode list. The [B] cross-document check must refuse.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **Observer Broadcast TCP** | `S2C` | **`5`** (`9001, 9005..9008`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **Observer Broadcast TCP** | `S2C` | **`4`** (`9001, 9005..9008`) |', 1))
+
 def _c2s_hex(r):
     # C2S 15001 is the auth login packet. Nudge its hex one off; the
     # opcode<->hex transcription guard must refuse.
@@ -672,6 +690,8 @@ CASES = [
     ('heading-hex-verify: Vol 08 observer hex 0x2329->0x232A', 'heading-hex-verify.py', _vol08_hex),
     ('vol09-wire-verify: crash-TCP hex 0x5DC1->0x5DC2 (24001)', 'vol09-wire-verify.py', _vol09_crash_hex),
     ('vol09-wire-verify: IGA STATUS row 6 -> 7', 'vol09-wire-verify.py', _vol09_iga_status),
+    ('observer-tcp-verify: 9001 hex 0x2329->0x232A', 'observer-tcp-verify.py', _observer_hex),
+    ('observer-tcp-verify: SPEC S2C observer cell 5->4', 'observer-tcp-verify.py', _observer_spec_cell),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
