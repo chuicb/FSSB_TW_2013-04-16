@@ -391,7 +391,7 @@ All P2P packets are framed inside the **5-byte inner header** `[uint8 checksum, 
 | **`6705`** | `0x1A31` | Peer → Host | `1` B | PreStartGuardNotice | `H` |
 | **`6706`** | `0x1A32` | RX-Only | `4` B | HostSyncTokenA (RX-Only) | `G·P·R` |
 | **`6707`** | `0x1A33` | RX-Only | `4 + 104·N` B (`N` = player count) | HostSyncTokenB (RX-Only) | `G·R` |
-| **`6708`** | `0x1A34` | Host → All Peers | `0` B (Req) / `98 + 44·N` B (Snapshot, `+8` when `dword_11B6A6C`) | FullMatchStateSnapshot (LateJoin / Observer) | `G` |
+| **`6708`** | `0x1A34` | Host → All Peers | `0` B (Req) / `102 + 48·N` B (Snapshot; `110 + 48·N` with the `dword_11B6A6C` TW tail) | FullMatchStateSnapshot (LateJoin / Observer) | `G` |
 | **`20005`** | `0x4E25` | Peer → Host → All Peers | `4` B (timer echo) / `8` B (ping w/ echoed stamp) | P2P_PingRttProbe | `H·G` |
 | **`20006`** | `0x4E26` | Host → All Peers | `12` B | PongEcho (re-stamped from the same `CPacketComposer` via `sub_A57A80`) | `G` |
 
@@ -549,7 +549,7 @@ The **RX Dispatcher** column in the §3 master index is generated from this cens
 > **Bidirectional Asymmetric Payload Invariant:** Four P2P opcodes carry **different wire layouts depending on direction (`Peer → Host` vs. `Host → All Peers`)** despite sharing the same `uint16` opcode number:
 > 1. **`P2P 1103` (`0x044F`)**: `Peer → Host` request (`0x00A2FF60`) is **`4` B** (`[int32 requesterId]`); `Host → All Peers` reply (`0x00A4DEE0` → `0x00A30BF0` / `0x0097F360`) is **`4 + userCount × stride` B** (full active peer roster + equipment paths + RGB colors).
 > 2. **`P2P 6633` (`0x19E9`)**: `Host-Client → CLogicLayer_Host` (`0x009848B0` → `0x00A580D0`) is **`2` B** (`mode != 1`) or **`19` B** (`mode == 1`, AI sub profile); `CLogicLayer_Host → All PlayGround Peers` (`0x00A580D0` → `0x00979E30` `case 0x19E9`) is a **`0`-byte payload** barrier-completion signal (`sub_932D70(Layer60, 0)`) — the `5`-byte inner header is of course still present, since `CPacketDecomposer` rejects any datagram shorter than `5` B (Vol 1 §3.2.1).
-> 3. **`P2P 6708` (`0x1A34`)**: `Peer → Host` snapshot request is **`0` B**; `Host → Peer` snapshot reply is **`>= 118` B**.
+> 3. **`P2P 6708` (`0x1A34`)**: `Peer → Host` snapshot request is **`0` B**; `Host → Peer` snapshot reply is **`>= 110` B** (smallest *legal* TW form: `N = 0` + TW tail).
 > 4. **`P2P 20005` (`0x4E25`)**: `Ping` is **`4` B**; `Pong` is **`8` B**.
 
 
@@ -564,13 +564,13 @@ Six P2P opcodes do not have a fixed payload; §3 listed them as `Var (>=N B)`. E
 | `6601` | Host → Peers | **`12 + 8·N`** (min) … **`12 + 12·N`** (max) | `sub_A468A0` — `3 × u32` prefix, then per player: `u32 playerId` + `u32 selfFlag` + **one or two** `u32` (the `dword_11B6A6C` branch can emit `+1` extra when `CInfoSys+6604 == 1` and a save slot is armed) |
 | `6704` | Peer → Host | **`3`** or **`22`** | `sub_A378D0` — `u8` ×`3`; if `sub_A389A0()` (all peers ready) returns non-zero, `+u32` `+char[15]` ⇒ `22` |
 | `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `u32 N`, then `N × (u32 playerId + u32 flag + 23 × u32 stats)` = `104` B per player |
-| `6708` | Host → Peers | **`0`** (req) / **`98 + 44·N`** (`+8` when `dword_11B6A6C`) | `sub_A3A220` — `2×u32 + 2×u8 + 2×u32 + 17×u32` = `98` prefix, then per player `u32 id + 10×u32 + 3` (`u32`,`u32`) = `44`, then the optional `2 × u32` TW tail (§3) |
+| `6708` | Host → Peers | **`0`** (req) / **`102 + 48·N`** (`110 + 48·N` with the TW tail) | `sub_A3A220` — `2×i32 + 2×u8 + 2×u32 + 17×f32 + 4×i32` = `102`-B fixed prefix ending at `+0x62 int32 actorCount` (the `for (i = 0; i < v50; ++i)` bound), then per player `u32 + 6×f32 + 3×i32 + u32 + f32` = `48` B at a `48`-B stride, then the optional `2 × u32` TW tail (`+8` when `dword_11B6A6C`) (§3) |
 
 Two of these were previously mis-bounded and are now exact:
 
 - **`6704` cannot exceed `22` B.** It is a two-shape packet, not a list: the short form is `3` B and the long form `22` B, gated on the local `all-peers-ready` predicate `sub_A389A0` — a server must never send a length between the two.
 - **`6707` is `104` B per player, not `>=108`.** The former lower bound came from reading the loop body without subtracting the `u32` count that precedes it; with `N = 1` the packet is exactly `108` B, which is how the bound was originally (accidentally) right for a full 1v1 court.
-- **`6708` is `98 + 44·N`**, so the documented `>= 118` B corresponds to `N = 0` with the `+8` TW tail — the smallest *legal* snapshot. A 6-player court is `98 + 264 = 362` B (`+8` ⇒ `370`).
+- **`6708` is `102 + 48·N` (`110 + 48·N` with the TW tail)** — the formerly documented `98 + 44·N` undercounted the fixed prefix by `4` B and the actor record by `4` B, and the `>= 118` B lower bound was never derivable from the RX schema. The smallest *legal* TW snapshot is `110` B (`N = 0` + `+8` TW tail); a 6-player court is `102 + 288 = 390` B (`+8` ⇒ `398`). The listing confirms all three widths (`sub_A3A220`), as does the resolved-offsets note in §4.0.2.
 
 #### 4.0.3 `P2P 20005` Ping / `P2P 20006` Pong — the RTT Probe and Its Echo, With a TCP Mirror
 
@@ -4082,7 +4082,7 @@ Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reache
 ### P2P `6708` (`0x1A34`) — FullMatchStateSnapshot (LateJoin / Observer)
 
 - **Direction / Authority:** Host → All Peers  
-- **Active TW Payload Length:** `0` B (Req) / `98 + 44·N` B (Snapshot; `+8` when `dword_11B6A6C`) *(excluding 5-byte inner `[sum, op, len]` header)* — see §4.0.2
+- **Active TW Payload Length:** `0` B (Req) / `102 + 48·N` B (Snapshot; `110 + 48·N` with the `dword_11B6A6C` TW tail) *(excluding 5-byte inner `[sum, op, len]` header)* — see §4.0.2
 - **Peer/Game TX Builder (`0x00A15760`):** `void __userpurge CLogicLayer_Game::sub_A15760(int a1@<ecx>, int a2@<edi>, float a3)`
   - **Payload:** Empty (`0` bytes).
 - **RX Dispatcher (`CLogicLayer_Game::P2P@0x00A25300`):** `-> ['sub_A3A220((int)v33, a3);']`

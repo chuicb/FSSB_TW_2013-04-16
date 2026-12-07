@@ -517,6 +517,25 @@ def _reg_table(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, 'to `527` and verifies the guard | **documentation / synchronization** | open |', 1))
 
+def _p2p6708_cell(r):
+    # Vol 08 master-table cell reverts to the superseded formula the audit
+    # removed; the 6708 schema verifier must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `0` B (Req) / `102 + 48·N` B (Snapshot; `110 + 48·N` with the `dword_11B6A6C` TW tail) |'
+    new = '| `0` B (Req) / `98 + 44·N` B (Snapshot, `+8` when `dword_11B6A6C`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _p2p6708_stride(r):
+    # one actor-record offset stride silently narrows from 48 to 44; the
+    # schema derivation (not the surface wording) must catch it.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `28` | `+0x66+48*i+0x00` | `uint32` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| `28` | `+0x66+44*i+0x00` | `uint32` |', 1))
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -543,6 +562,8 @@ CASES = [
     ('c2s-payload-census: variant cell op 7900 -> plain 4 B', 'c2s-payload-census.py', _c2s_variant),
     ('totals-reconcile: §2 Total 1069->1070', 'totals-reconcile.py', _sec2_total),
     ('gap-register-verify: defect-table drift 35->open', 'gap-register-verify.py', _reg_table),
+    ('p2p-6708-verify: master cell reverts to 98+44', 'p2p-6708-verify.py', _p2p6708_cell),
+    ('p2p-6708-verify: actor stride 48->44', 'p2p-6708-verify.py', _p2p6708_stride),
     ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
