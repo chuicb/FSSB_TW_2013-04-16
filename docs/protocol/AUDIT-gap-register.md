@@ -30,9 +30,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 21 | **bare hex addresses cited as code that were mid-instruction, range ends with no clean endpoint, values masquerading as addresses, or pure invention** — e.g. `0x00C6E520` (`+0xD0` of `sub_C6E450`) as "`TCPClientConnect`", `0x00C39900` (`+0x110` of `sub_C397F0`) as a "base stub" for slot `43`, `0x00CCCF10` as `_AhnHS_HSUpdateEx` (no such symbol in this static image), `0x00B0FA10`–`0x00B0FED0` as a "Loaded Module & Hook Scanner" that does not exist, `0x010B3C24` (ASCII bytes) as the VSLobby vtable with `0x00A5E6E0` (`+0x200` of `sub_A5E4E0`) as its "TCP dispatcher", `0x00A2D910` as the `S2C 7052` handler, `0x00B0F700` as the `CSecureManager` dtor, plus unterminated range ends (`0x00C84000`, `0x00CCCF00`, `0x00CCFF50`), cited values (`0x000AFFFF`, `0x00800000`) treated as sites, and `0x00C70710` cited as the storage of the five-zero hole-punch datagram (they are stack-built inside `sub_C70710` and sent via `sendto`) | **structural** | fixed |
 | 22 | **Pass 84's own rewrite of the C2S `40001` `$tourn` row misattributed the machine code it cited** — it called `0x00AE8D18` (case 11's `je`-to-epilogue guard) "case-10 arm end" and `0x00AE8D1E` "the case-11 arm"; the case-11 member read begins at `0x00AE8CF3`, the arm ends in a redundant second `cmpl $0x0,…; je` at `0x00AE8C74` guarding a dead arm that would print `"Tournament Setting failed!"` (`0x010B6124`) | **narrative** | fixed |
 | 23 | **vol `09` hid behind a blanket exclusion from both citation checkers.** Re-checking it line by line found the `Tricod` region end `0x00CCCF00` (`+0x214` of `0x00CCCCEC`, mid-instruction — the exact unterminated end Pass 84 removed from vols 01/10) still cited as a bound, and `0x00402ECB` cited as the address holding `http://patch2k8.fsonline.com.tw/TWN/` when it is the `push` site of the `%s%s/` format string at `0x0041F2C8` — the URL is runtime-formatted from `Option.ini` `[PATCH]` and exists nowhere in `FSLauncher.exe`; and `0x0040B862` (the `push $0x2` of `TH32CS_SNAPPROCESS`) cited as the `CreateToolhelp32Snapshot` call site — the `call` is `0x0040B86F` → thunk `0x00415F5E` → IAT `0x00419058` | **structural** | fixed |
+| 24 | **the Pass-87 updater chain was treated as one image when vol `09` cites two launcher-family PEs.** Its first `09` revision conflated the MD5 of the shipped `FSLauncher.exe` **file bytes** with the MD5 of the literal ASCII bytes `FSLauncher.exe`; described the launcher spawn range as process exit even though the range calls `0x00404AD0`, a shim to `MFC42.DLL` ordinal `4376`; treated the timer comparison as the post-increment value; treated worker result `1` as permission to proceed with the file swap instead of the `jne` path; and misfiled `_splitpath`/`sprintf` as part of the swap block. The `FSLauncherUpdator.exe` PE was also absent from the volume-09 classifier's image split until this pass, and absent from the mutation replica. The volume was rewritten from disassembly, `vol 01` line `29` now states that `FSLauncherVck_TWN.vck` Line 2 is the file-byte MD5, and the mutation harness copies both `FSLauncher.exe` and `FSLauncherUpdator.exe` | **structural / tool** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility.
 
 ---
 
@@ -177,7 +178,7 @@ independently testable.
 
 All seven now name the enclosing function and state the branch offset, e.g.
 `` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
-property and fails if any returns; it is mutation-tested (`25/25`).
+property and fails if any returns; it is mutation-tested (`26/26`).
 
 Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
 as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
@@ -189,9 +190,9 @@ Pass 84 asked the question of every **bare** `0x00XXXXXX` the volumes write inli
 `7,532` citations, `2,778` distinct, after excluding vol `09` (its `0x004xxxxx` citations
 describe **FSLauncher.exe**, a different PE) and the `9` lines citing *file offsets*.
 `docs/protocol/tools/cited-addr-classify.py` classifies each as **entry** (a `//----- (…)`
-marker, `7,353`), **boundary** (an instruction boundary, `74`), or **annotated interior**
-(`+0xNN` on the same line, `105`) — anything else is a hard failure. Part B re-verifies the
-wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`25/25`).
+marker, `7,353`), **boundary** (an instruction boundary, `79`), or **annotated interior**
+(`+0xNN` on the same line, `110`) — anything else is a hard failure. Part B re-verifies the
+wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`26/26`).
 
 This pass also repaired the register of the previous pass: `AUDIT-pass27.md` cited six
 interior addresses without the enclosing-function delta, and `AUDIT-gap-register.md` itself
@@ -268,25 +269,26 @@ Result on the current texts: `45` citations — `30` `.text` pointer sites, `14`
 `1` BSS storage, **`0` failures**. A first draft of this check demanded `>= 4` `.text` pointers
 in the first six dwords and would have rejected `0x010B641C` (the `CMacroChat` vtable) for the
 wrong reason; the uniform rule is slot 0 only, because slot 0 is all the class declares.
-It is mutation-tested (`25/25`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
+It is mutation-tested (`26/26`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
 an unannotated `0x010B3C24` ASCII-as-vtable line, the defect-21 failure exactly).
 
 ## 5D. Volume 09 — the last blanket exemption, and what it was hiding
 
 Pass 84 exempted `09-launcher-bootstrap-http-and-pak-formats.md` from both citation checkers
-because it cites **two different executables** — its `0x004xxxxx` citations describe
-**FSLauncher.exe** (`ImageBase 0x00400000`; `.text` at `0x00401000`, vsize `0x173F2`, instruction
+because it cites different executables. Pass 86 removed the original game/launcher exemption
+and re-derived the claims against `FSLauncher.exe` (`ImageBase 0x00400000`; `.text` at `0x00401000`, vsize `0x173F2`, instruction
 bytes end at `0x004183F2` (`+0x173F2` from the `.text` base) — everything after that is zero
 padding in the raw section; `.rdata` `0x00419000` (`+0x0`) through `0x0041E2BE` (`+0x52BE`);
 `.data` `0x0041F000` (`+0x0`) through `0x004217AC` (`+0x27AC`); `.rsrc` `0x00422000` (`+0x0`)
 through `0x006499B0` (`+0x2279B0`); no exports; entry `0x00415DBA` (`+0x15DBA`, the RVA)),
-while its `0x005xxxxx`+ citations describe `FreeStyleU_DEVM.exe`. Pass 85 fixed vtables in the
-rest of the volumes; Pass 86 removes the exemption instead of narrowing it.
+while its `0x005xxxxx`+ citations describe `FreeStyleU_DEVM.exe`. Pass 87 widens that same
+split to the third executable, `FSLauncherUpdator.exe`; see §5E.
 
 `docs/protocol/tools/cited-launcher-classify.py` assigns each citation to a **context** — the
-governing markdown heading (`#`…) is launcher context when it names the launcher
+governing markdown heading (`#`…) is Updator context when it names
+`FSLauncherUpdator`/`Updator.exe` (checked first), launcher context when it names the launcher
 (`FSLauncher`, `launcher`, `makefsarg`, `CreateProcess`, `Option.ini`, `JCPatchLib`, `.vck`,
-`Launcher.mst`, `wasabii`, `updater`, case-insensitive) and game context otherwise — and
+`Launcher.mst`, `wasabii`, `update`, case-insensitive), and game context otherwise — and
 verifies it against the PE that context describes:
 
 - **Launcher context.** `.text` citations must be instruction starts in an `objdump` sweep of
@@ -294,17 +296,19 @@ verifies it against the PE that context describes:
   `0x004183F2` (`+0x173F2`) or later is zero padding), or carry
   `+0xNN`. `.rdata`/`.data`/`.rsrc` citations must lie inside the cited section — and a data
   citation paired with a double-quoted `[ -~]{4,}` literal on the same line must have the
-  literal as a **byte-for-byte prefix** of the bytes at the site. `2` such string sites
-  verify exactly: `"FreeStyle.exe"` at `0x0041F104` (`+0x104` from the `.data` base) and
-  `"%s:%s"` at `0x0041F358` (`+0x358`). The third, `"already game is on running"` at `0x0041F7F8`
-  (`+0x7F8`), is byte-verified by hand (`already game is on running\0` at raw `0x1F7F8`) but not
-  by the tool — the Toolhelp precision fix on the same line moved the IAT slot `0x00419058` onto
-  it, and the rule machine-checks a string site only when it is the line's sole cited data
-  address. The abort message of the single-instance guard stands.
+  literal as a **byte-for-byte prefix** of the bytes at the site. That byte-for-byte rule fires
+  only when no other launcher-family data citation is on the line. In the current text only
+  `"FreeStyle.exe"` at `0x0041F104` (`+0x104` from the `.data` base) is machine-string
+  verified. `"%s:%s"` at `0x0041F358` (`+0x358`) and `"already game is on running"` at
+  `0x0041F7F8` (`+0x7F8`) are byte-verified by hand (`%s:%s\0` at raw `0x1F358`;
+  `already game is on running\0` at raw `0x1F7F8`) but not by the tool — the former line
+  overlaps the Updator `.rdata` in three places, and the latter line also cites the launcher
+  import address table; in either case the rule requires the string site to be the line's sole
+  launcher-family data citation. The abort message of the single-instance guard stands.
 - **Game context.** The game-`.text` rule of §5B (marker / instruction boundary of the
   containing function / `+0xNN`) — this closes the second blind spot, since vol `09`'s game-side
   citations (the `WinMain` table, `0x005C9EF0` et al.) had never been classified at all:
-  `145` entries, `7` boundaries, `10` annotated interiors. Game data citations must lie in
+  `144` entries, `7` boundaries, `9` annotated interiors. Game data citations must lie in
   `.rdata`/`.data`/`.rsrc` (or be BSS storage).
 - `0x00800000` (`128 << 16`, the CryptoAPI `dwFlags` value) is whitelisted by name as a
   *value, never a site*, exactly as in §5B.
@@ -325,12 +329,64 @@ and `movl $0x128, 0x18(%esp)` at `0x0040B883` confirms the `dwSize = 0x128` the 
 
 Vol `09`'s vtable-line citations (`CReplayDataHandle`, §12) are now checked by §5C's tool as
 well: `0x010AFEC0` / `0x010AFE6C` hold `.text` pointers, `0` failures. The full census for the
-volume (the tool's own buckets): `145` game entries, `7` game boundaries, `10` annotated game
-interiors, `22` game-data citations contained in `.rdata`/`.data`/`.rsrc`, `23` launcher
-`.text` boundary citations, `2` string-verified launcher string sites, `6` other contained
-launcher data citations, `97` counted values, `0` unexplained. The suite is mutation-tested
-for this path too (`25/25`, case “cited-launcher-classify: interior cite, no delta” — a bare
-`0x00C6E560` (`+0x20` of `0x00C6E540`) appended to vol `09` must fail).
+current tree (the tool's own buckets): `144` game entries, `7` game boundaries, `9` annotated game
+interiors, `22` game-data citations contained in `.rdata`/`.data`/`.rsrc`; `12` Updator
+`.text` boundary citations and `20` Updator data citations contained in its sections; `93` launcher
+`.text` boundary citations, `1` string-verified launcher string site, `15` other contained
+launcher data citations, `100` counted values, `0` unexplained. The suite is mutation-tested
+for this path too (`26/26`, case “cited-launcher-classify: interior cite, no delta” — a bare
+`0x00C6E560` (`+0x20` of `0x00C6E540`) appended to vol `09` must fail; plus “cited-launcher-classify:
+Updator string-site mismatch” — a deliberately wrong literal at that Updator site must fail).
+
+## 5E. Volume 09 — the updater PE that the launcher spawns
+
+Pass 87 followed vol `09`'s own target-binary table to a PE it had not checked:
+`FSLauncherUpdator.exe` (`24,576` B, MD5 `b2abe8452317a03ea6b5b7af33d4221d`, `PE32`,
+`ImageBase 0x00400000`, MFC42, no exports). The address-exact derivation lives in
+vol `09` §2.2a; this section records what the re-derivation established and which
+prior claims moved.
+
+- **`FSLauncherVck_TWN.vck` is `48` B**: `/FSLauncher.exe` `LF`, then the `32`-hex MD5 of
+  the checked-in `FSLauncher.exe` **file bytes**; `md5sum FSLauncher.exe` prints
+  `8a330e42b6e7650a3b15923f1e4e1ef5`. The digest of the literal ASCII bytes
+  `FSLauncher.exe` is `1de12792e198601940aa2fa915e2b3f9` and is not the manifest value.
+  Vol `01` line `29` now says the same thing.
+- **The launcher-side spawn block removes/renames the suffixed `_` companion, pushes the
+  updater path, and calls `CreateProcessA`.** Its startup-info block has
+  `dwFlags = 1` (`STARTF_USESHOWWINDOW`) and `wShowWindow = 5` (`SW_SHOW`), the
+  `GetStartupInfoA` argument thunk is used for the startup-info argument, and
+  `lpProcessInformation` is a stack-slot pointer. On success the launcher calls a
+  pass-through shim to `MFC42.DLL` ordinal `4376`; the cited range does not contain a
+  direct process-exit instruction.
+- **The Updator timer compares the pre-increment counter**, not the post-increment value.
+  Below the threshold, the handler jumps to the outer routine that checks/kills the old
+  launcher and performs the swap. Above it, the handler kills the timer and issues
+  `Update Fail!` through MFC42 ordinal `#1200`; it still reaches the outer routine once
+  more before returning to the dispatcher.
+- **The worker result controls the swap.** The worker scans the Toolhelp list, normalizes
+  `szExeFile` through imported `toupper`, and searches it with `strstr`. If the wedged
+  launcher is found it is force-killed and the worker returns `1`; the caller skips the
+  file swap on that tick. If the worker returns `0`, the caller stops the timer and runs
+  two `fopen`/`fclose`/`remove`/`rename` pairs, proving the two pairs
+  `FSLauncher.exe`/`FSLauncher.exe_` and `interface.dll`/`interface.dll_`.
+- **`_splitpath` and `sprintf` are not in the swap path.** They process the Toolhelp
+  `szExeFile` copy when it contains a drive separator.
+- **The named import set is exact**, not sampled: `9` `KERNEL32.dll` imports, `25` `MSVCRT.dll`
+  imports, `9` `USER32.dll` imports, `SHELL32.dll!ShellExecuteA` (`1`), plus `91` ordinal-imported
+  `MFC42.DLL` symbols — `135` imports total, no exports. The `.data` string bytes are exactly
+  `Update Fail!`, `interface.dll`, `open`, `s`, `r`, `_`, `FSLauncher.exe`, and `%s%s`;
+  the one-byte `s` literal is the `lpParameters` argument at both `ShellExecuteA` calls.
+- **`cited-launcher-classify.py` now knows all three PEs.** It checks launcher-context claims
+  against `FSLauncher.exe`, Updator-context claims against `FSLauncherUpdator.exe`, and
+  game-context claims against the game PE; both launcher-family images are accepted in
+  either context because they overlap in address space. The mutation harness previously
+  copied only `FSLauncher.exe` into its replica, so the current baseline exited `2`
+  (`missing FSLauncherUpdator.exe`) rather than running; it now copies both, and the
+  `cited-launcher-classify` suite is `26/26`, including the new Updator string-site case.
+- **Checks on this pass:** `cited-launcher-classify.py` PASS, `mutation-test.py` PASS
+  (`26/26`), `cited-addr-classify.py` PASS, `gap-register-verify.py` PASS,
+  `totals-reconcile.py` PASS. The `.rep` file was not opened, and the `FSLauncherVck_TWN.vck`
+  bytes were untouched.
 
 ## 6. What this register does *not* claim
 
@@ -339,4 +395,4 @@ means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the 
 cannot move without new input, and §5's untested tools are the only items that could still
 produce a surprise from existing inputs.
 
-**Tally: `19` fixed defects · `0` open defects · `1` live doubt · `25` mutation cases, all caught.**
+**Tally: `20` fixed defects · `0` open defects · `1` live doubt · `26` mutation cases, all caught.**

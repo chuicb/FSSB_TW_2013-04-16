@@ -37,6 +37,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 TOOLS = os.path.join(REPO, 'docs', 'protocol', 'tools')
 EXE = 'FreeStyleU_DEVM.exe'
 LAUNCHER = 'FSLauncher.exe'
+UPDATOR = 'FSLauncherUpdator.exe'
 WORK = '/tmp/.mut-' + str(os.getpid())
 
 WATCH = ['FreeStyleU_DEVM.exe', 'FreeStyleU_DEVM.exe.c',
@@ -73,6 +74,8 @@ def replica(name, need_source=False):
     shutil.copy2(os.path.join(REPO, EXE + '.c'), os.path.join(root, EXE + '.c'))
     if os.path.exists(os.path.join(REPO, LAUNCHER)):
         shutil.copy2(os.path.join(REPO, LAUNCHER), os.path.join(root, LAUNCHER))
+    if os.path.exists(os.path.join(REPO, UPDATOR)):
+        shutil.copy2(os.path.join(REPO, UPDATOR), os.path.join(root, UPDATOR))
     return root
 
 def run(root, tool):
@@ -230,6 +233,15 @@ def _cited(r):
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     edit(r, p, o.replace('sub_B0BE80', 'sub_B0C140', 1))
 
+def _updator_string(r):
+    # Pass 87: append a string-site claim to vol 09 under an Updator heading,
+    # but with a literal that is not present at the cited Updator .data address.
+    # The third PE makes this check possible; the existing Pass 86 case only covers
+    # a game-side mid-instruction cite.
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\n### FSLauncherUpdator string-site mutation\nLegacy note: `"Update Fail!!"` lives at `0x00403020`.\n')
+
 def _cited_addr(r):
     # Append an un-annotated mid-instruction bare citation to a volume. The
     # classifier must fail Part A; before Pass 84 nothing classified bare
@@ -297,6 +309,7 @@ CASES = [
     ('cited-addr-classify: bare interior citation, no delta', 'cited-addr-classify.py', _cited_addr),
     ('cited-vtable-verify: ASCII vtable claim', 'cited-vtable-verify.py', _cited_vtable),
     ('cited-launcher-classify: interior cite, no delta', 'cited-launcher-classify.py', _launcher_classify),
+    ('cited-launcher-classify: Updator string-site mismatch', 'cited-launcher-classify.py', _updator_string),
 ]
 
 def main():
