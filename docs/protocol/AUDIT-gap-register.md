@@ -35,9 +35,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 26 | **the mutation ledger itself named a tool that was not in it.** `AUDIT-inventory.md` Pass 76/77/78/79/80 recorded `rep-roundtrip-verify` as mutation-tested, but `mutation-test.py`’s `CASES` never contained a case for it; the gate premise check `p2p-gate-verify.py`—the one that proves the P2P arms are fixed at construction and never written through the CClientOption singleton—had no mutation coverage either. `rep-roundtrip-verify.py` now has an A-wire-size self-consistency case, and `p2p-gate-verify.py` has both a constructor-store case and a singleton-write case; the stale suite list now also rejects the `28`-of-`28` total | **tool / documentation synchronization** | fixed |
 | 27 | **the “untestable” pass/fail verifier was excused on a false premise.** Pass 89 wrote that no source mutation could manufacture a masked wire byte without changing semantics, but `byte-semantics.py` does not require a realistic binary—it requires one function-scoped destination that a decomposer fills and that is then combined with a mask. One synthetic dead function appended to the listing makes its `[1]` bucket non-empty and must make it exit `1`. `byte-semantics.py` now has that case; the verifier also rejects the `31`-of-`31` stale suite total | **tool / documentation synchronization** | fixed |
 | 28 | **the “manual census” was a broken writer finder, not merely an unclassified tool.** Its regexes accepted `==` as an assignment, captured across new-line boundaries, resolved the listing relative to the caller’s working directory, read it with the wrong encoding, and returned the number of writes as the process exit status. It now resolves the listing from its own path, reads cp936, requires an assignment operator (`=` not part of a comparison), limits right-hand sides to one line, suppresses zero/`nullptr` stores, exits `0` for a completed census, and accepts `--expect N` to make the result falsifiable. A dead slot-158 writer appended in a mutation must make it exit `1`; the verifier also rejects the `32`-of-`32` stale suite total | **tool** | fixed |
+| 29 | **the harness’s “repo byte-identical” witness was narrower than its claim.** `mutation-test.py` hashed a named handful of files (the game PE/listing, the SPEC, the register, two volumes and the Lua constants) but not the launcher-family PEs, the tool sources, or the rest of the documentation/evidence tree; a modification anywhere else would still print `repo byte-identical: True`. It now hashes every evidence file in `docs/`, `work_dreamAI/`, the launcher-family PEs, the game PE/listing and top-level Markdown. The asset/pak archives remain outside the replica and outside this witness by construction; the check prints `evidence files byte-identical`, not an unqualified repository claim | **tool / documentation synchronization** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had.
 
 ---
 
@@ -477,10 +478,31 @@ The mutation case appends a dead function with one extra writer to the CClientOp
 byte offset and supplies `--expect 16`; the tool must go red. The suite is `33/33`, all caught.
 Every pass/fail verifier in `tools/` is in the mutation suite.
 
+## 5J. The harness’s byte-identical witness was too narrow
+
+Pass 92 audited `mutation-test.py`’s own claim. The harness is not itself in the suite; it is
+the runner. Its closing proof, however, rested on a watched subset. The subset covered the
+game PE/listing, `PROTOCOL_SPECIFICATION.md`, this register, two volumes and the Lua constants,
+but omitted `FSLauncher.exe`, `FSLauncherUpdator.exe`, the rest of `docs/`, the tool sources and
+the remaining top-level Markdown. The process would still have printed a clean result for a
+modification anywhere outside that subset.
+
+The watch now covers all documentation and script evidence, the launcher-family PEs, the game
+PE/listing, and top-level Markdown. The multi-gigabyte `.pak`/`.zip` asset archives are not
+present in the mutation replica and no tool under test reads them; they are excluded rather
+than silently claimed as hashed. The final line now says `evidence files byte-identical`, which
+is what the witness actually proves.
+
+The first expanded-witness run also caught `_spec_tally` still pinned to the previous SPEC
+fixed-defect literal, so it no longer mutated the SPEC at all. The SPEC and register corruption
+cases now use regular expressions over the current numbers rather than fixed literals.
+
+The mutation suite remains `33/33`, all caught. This pass adds defect `29`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `24` fixed defects · `0` open defects · `1` live doubt · `33` mutation cases, all caught.**
+**Tally: `25` fixed defects · `0` open defects · `1` live doubt · `33` mutation cases, all caught.**

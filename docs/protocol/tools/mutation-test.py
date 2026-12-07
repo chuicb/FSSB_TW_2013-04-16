@@ -22,15 +22,17 @@ The harness itself was wrong four times before it worked, which is the point:
     equals its VA for `.text`; objdump's addresses are `file_offset + 0x400000`
  4. patched at the mnemonic's address instead of its immediate's
 
-Each now has an explicit guard: a hash of the repo before and after, a
+Each now has an explicit guard: a hash of every evidence file before and after
+(the asset/pak tree is outside the replica and therefore outside this witness), a
 `patch_missed` assertion, and a full layout replica so the path resolution used by
 the tool under test is the same one used in production.
 
 Usage:  mutation-test.py            # run everything
         mutation-test.py --list     # show the cases
-Exit 0 only if every mutation was caught and the repo was left byte-identical.
+Exit 0 only if every mutation was caught and every evidence file was left byte-identical.
+The asset/pak archives are outside the replica and are not evidence for these tools.
 """
-import subprocess, sys, os, shutil, hashlib, re
+import subprocess, sys, os, shutil, hashlib, re, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -40,19 +42,27 @@ LAUNCHER = 'FSLauncher.exe'
 UPDATOR = 'FSLauncherUpdator.exe'
 WORK = '/tmp/.mut-' + str(os.getpid())
 
-WATCH = ['FreeStyleU_DEVM.exe', 'FreeStyleU_DEVM.exe.c',
-         'PROTOCOL_SPECIFICATION.md',
-         'docs/protocol/AUDIT-gap-register.md',
-         'docs/protocol/02-anticheat-options-and-core-structs.md',
-         'docs/protocol/08-observer-and-p2p-udp-protocol.md',
-         'work_dreamAI/Script/system_const.lua']
+# Hash every evidence file the suite could touch. The asset/pak tree is excluded
+# deliberately: the replicas never contain those files, so they cannot be modified
+# by a tool under test, and hashing 2.5 GB on every case buys nothing.
+def watched():
+    paths = [EXE, EXE + '.c', LAUNCHER, UPDATOR]
+    for base in ('docs', 'work_dreamAI'):
+        for root, dirs, files in os.walk(os.path.join(REPO, base)):
+            dirs[:] = [d for d in dirs if d != '__pycache__']
+            for name in files:
+                paths.append(os.path.relpath(os.path.join(root, name), REPO))
+    paths.extend(os.path.relpath(p, REPO) for p in glob.glob(os.path.join(REPO, '*.md')))
+    return sorted(set(paths))
 
 def digest():
     h = hashlib.sha256()
-    for p in WATCH:
-        fp = os.path.join(REPO, p)
-        if os.path.exists(fp):
-            h.update(open(fp, 'rb').read())
+    for rel in watched():
+        fp = os.path.join(REPO, rel)
+        h.update(rel.encode('utf-8', 'surrogateescape'))
+        h.update(b'\0')
+        h.update(open(fp, 'rb').read())
+        h.update(b'\0')
     return h.hexdigest()
 
 def replica(name, need_source=False):
@@ -250,15 +260,19 @@ def _spec_tally(r):
     # PROTOCOL_SPECIFICATION.md §3A advertised stale defect totals for several
     # passes. The gap-register verifier now compares SPEC's current tally with
     # the register; corrupt SPEC's fixed-defect count and it must go red.
+    import re as _re
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
-    edit(r, SPEC, o.replace('**`24` fixed defects**', '**`14` fixed defects**', 1))
+    o2 = _re.sub(r'\*\*`\d+` fixed defects\*\*', '**`14` fixed defects**', o, count=1)
+    edit(r, SPEC, o2)
 
 def _register_mutation_count(r):
     # The register is the advertised source of the executable suite's size; the
     # verifier now reads mutation-test.py's CASES length. Drift the register's
     # mutation count and the tool must go red.
+    import re as _re
     o = open(os.path.join(REPO, REGISTER), encoding='utf-8').read()
-    edit(r, REGISTER, o.replace('`33` mutation cases', '`32` mutation cases', 1))
+    o2 = _re.sub(r'`\d+` mutation cases', '`0` mutation cases', o, count=1)
+    edit(r, REGISTER, o2)
 
 def _rep_a_wire(r):
     # No .rep sample exists. The tool's evidence is its transcription of the
@@ -423,7 +437,7 @@ def main():
 
     after = digest()
     clean = (before == after)
-    print('\nrepo byte-identical: %s' % clean)
+    print('\nevidence files byte-identical: %s' % clean)
     shutil.rmtree(WORK, ignore_errors=True)
 
     if survived:
@@ -431,7 +445,7 @@ def main():
         for s in survived:
             print('   ' + s)
     if not clean:
-        print('*** THE HARNESS MODIFIED THE REPOSITORY ***')
+        print('*** THE HARNESS MODIFIED THE EVIDENCE SET ***')
     return 0 if (not survived and clean) else 1
 
 if __name__ == '__main__':
