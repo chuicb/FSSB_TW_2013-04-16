@@ -436,6 +436,17 @@ def _pld2(r):
     o = o.replace('          CPacketComposer::possible_ctor_or_dtor_2(v79);\n', '', 1)
     edit(r, p, o, 'cp936')
 
+def _s2c_cell(r):
+    # The §2 plane table claimed 527 "distinct" opcodes while the headlines,
+    # Vol 10 and the measured headings all say 526. Re-introduce the drift:
+    # the tool must refuse its own breakdown.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **Primary Game TCP** | `S2C` | **`526`** (+ local `5`) |'
+    new = '| **Primary Game TCP** | `S2C` | **`527`** (+ local `5`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -455,6 +466,7 @@ CASES = [
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
+    ('totals-reconcile: §2 S2C cell 526->527', 'totals-reconcile.py', _s2c_cell),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),

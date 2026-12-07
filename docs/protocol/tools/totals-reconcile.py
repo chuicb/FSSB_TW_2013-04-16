@@ -126,6 +126,19 @@ def main():
         fails.append('headline says %d but the parts sum to %d (delta %+d)'
                      % (stated, total, stated - total))
 
+    # --- the §2 plane table must state the same distinct count -----------
+    print('\n=== §2 plane table')
+    m3 = re.search(r'\|\s*\*\*Primary Game TCP\*\*\s*\|\s*`S2C`\s*\|\s*\*\*`(\d+)`\*\*', spec)
+    if not m3:
+        fails.append('§2 plane table S2C cell not found')
+        print('  stated S2C distinct: cell missing')
+    else:
+        said = int(m3.group(1))
+        print('  stated S2C distinct %5d vs measured %5d' % (said, len(s2c)))
+        if said != len(s2c):
+            fails.append('§2 plane table says %d distinct S2C opcodes but the headings measure %d'
+                         % (said, len(s2c)))
+
     # --- the audit header must agree too ----------------------------------
     a = open('docs/protocol/AUDIT-inventory.md', encoding='utf-8').read()
     m2 = re.search(r'`([\d,]+)` opcodes, `(\d+)` rules', a)
