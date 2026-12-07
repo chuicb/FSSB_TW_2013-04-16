@@ -32,7 +32,7 @@ Usage:  mutation-test.py            # run everything
 Exit 0 only if every mutation was caught and every evidence file was left byte-identical.
 The asset/pak archives are outside the replica and are not evidence for these tools.
 """
-import subprocess, sys, os, shutil, hashlib, re, glob
+import subprocess, sys, os, shutil, hashlib, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -42,17 +42,34 @@ LAUNCHER = 'FSLauncher.exe'
 UPDATOR = 'FSLauncherUpdator.exe'
 WORK = '/tmp/.mut-' + str(os.getpid())
 
-# Hash every evidence file the suite could touch. The asset/pak tree is excluded
-# deliberately: the replicas never contain those files, so they cannot be modified
-# by a tool under test, and hashing 2.5 GB on every case buys nothing.
+# Hash every evidence file the suite could touch. Completeness is by
+# ENUMERATION, not by a curated list: git tracks every file the audit can cite,
+# and a curated list is exactly how Passes 81-92 kept missing things
+# (work_dreamAI yes, the shipped .lub bytecode in dreamAI/ no; the PEs yes,
+# HackShield/HSUpdate.env no -- the volumes cite both). The only exclusions are
+# the multi-hundred-MB asset archives, which never appear in the replica and
+# which no tool reads. Enumeration failure is a hard error, never a quiet
+# fallback to a narrower set.
+ASSET_RE = re.compile(r'\.(pak|zip)$|res\.zip\.\d{3}$', re.I)
+MAX_WATCHED_BYTES = 16 * 1024 * 1024   # the listing (always watched) exceeds this
+
 def watched():
     paths = [EXE, EXE + '.c', LAUNCHER, UPDATOR]
-    for base in ('docs', 'work_dreamAI'):
-        for root, dirs, files in os.walk(os.path.join(REPO, base)):
-            dirs[:] = [d for d in dirs if d != '__pycache__']
-            for name in files:
-                paths.append(os.path.relpath(os.path.join(root, name), REPO))
-    paths.extend(os.path.relpath(p, REPO) for p in glob.glob(os.path.join(REPO, '*.md')))
+    p = subprocess.run(['git', 'ls-files', '-z'], cwd=REPO,
+                       capture_output=True, check=False)
+    if p.returncode != 0:
+        raise SystemExit('git ls-files failed; refusing to watch a curated subset')
+    for raw in p.stdout.split(b'\0'):
+        rel = raw.decode('utf-8', 'surrogateescape')
+        if not rel or ASSET_RE.search(rel):
+            continue
+        try:
+            sz = os.path.getsize(os.path.join(REPO, rel))
+        except OSError:
+            raise SystemExit('tracked file vanished: %r' % rel)
+        if sz > MAX_WATCHED_BYTES:   # only the listing exceeds this; already watched
+            continue
+        paths.append(rel)
     return sorted(set(paths))
 
 def digest():
@@ -440,6 +457,8 @@ def main():
             lab, tool = case[:2]
             print('  %-44s %s' % (lab, tool))
         return 0
+    ev = watched()
+    print('evidence files watched: %d' % len(ev))
     before = digest()
     print('repo digest before: %s' % before[:16])
     print('%d mutation cases\n' % len(CASES))
