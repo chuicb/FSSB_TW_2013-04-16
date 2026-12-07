@@ -47,6 +47,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts.
 Defect 34 is the deriver that read every composer window from the start of the function — the `6708` `0` B Req was “derived” as the `20005` Ping’s `4` bytes.
 Defect 35 is the front-end table counting the duplicate section, one surface away from the corrected headline.
+Pass 99 found nothing wrong in the §1 volume coverage cells (`247`/`166`/`139`/`152`/`235` all reproduce) — but after defect 35, a front-end table is no longer trusted until it is read by a tool.
 
 ---
 
@@ -680,10 +681,25 @@ cell was never read. The tool now parses that cell (`§2 plane table S2C distinc
 the measured headings again — and a new mutation case (`527`) proves the guard is live. The suite is now `38/38`, all
 caught. This pass adds defect `35`.
 
+
+## 5Q. The pass after a defect checks the adjacent surface, and reads it this time
+
+Defect 35 was born in a table the grand-total check never opened. Pass 99 applied the same reading to the table
+**next to** it — §1’s per-volume coverage column — and found it clean: Vol `03` `247`, Vol `04` `166`, Vol `05` `139`,
+Vol `06` `152` (measured `153` headings minus the whitelisted `6030` duplicate), Vol `07` `235`, all equal to what the
+headings measure.
+
+“Found correct” is not a reason to leave a surface unread, so `totals-reconcile.py` now parses those five cells too
+(`§1 volume table`) and fails if any ever disagrees with the measured heading counts or the known `6030` duplicate
+subtraction; `Mutation 39` reverts the Vol `06` cell to `153` and verifies the guard is live.
+
+This is a **hardening, not a defect**: no figure in the §1 table was wrong, and this pass adds no defect. The SPEC
+and register defect tally are unchanged at `31 fixed · 0 open · 1 live doubt`; the suite is now `39/39`, all caught.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `31` fixed defects · `0` open defects · `1` live doubt · `38` mutation cases, all caught.**
+**Tally: `31` fixed defects · `0` open defects · `1` live doubt · `39` mutation cases, all caught.**

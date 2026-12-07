@@ -32,10 +32,12 @@ def main():
 
     # --- measure the planes that live in headings -------------------------
     s2c = set()
+    s2c_by_file = {}
     for f in ('docs/protocol/05-tcp-s2c-opcodes-00010-06299.md',
               'docs/protocol/06-tcp-s2c-opcodes-06300-07999.md',
               'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'):
         got = headings(f, 'S2C')
+        s2c_by_file[f] = len(got)
         print('  %-44s %4d S2C headings' % (f.split('/')[-1][:44], len(got)))
         dup = got & s2c
         if dup:
@@ -70,9 +72,11 @@ def main():
 
     # measure C2S too, rather than trusting the stated 413
     c2s = set()
+    c2s_by_file = {}
     for f in ('docs/protocol/03-tcp-c2s-opcodes-00002-07099.md',
               'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'):
         got = headings(f, 'C2S')
+        c2s_by_file[f] = len(got)
         print('  %-44s %4d C2S headings' % (f.split('/')[-1][:44], len(got)))
         c2s |= got
     if len(c2s) != 413:
@@ -125,6 +129,31 @@ def main():
     if stated != total:
         fails.append('headline says %d but the parts sum to %d (delta %+d)'
                      % (stated, total, stated - total))
+
+    # --- the §1 volume coverage cells must equal the measured heading sets -
+    print('\n=== §1 volume table')
+    vol_cells = [
+        ('03', 'C2S', c2s_by_file['docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'], 0),
+        ('04', 'C2S', c2s_by_file['docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'], 0),
+        ('05', 'S2C', s2c_by_file['docs/protocol/05-tcp-s2c-opcodes-00010-06299.md'], 0),
+        ('06', 'S2C', s2c_by_file['docs/protocol/06-tcp-s2c-opcodes-06300-07999.md'], 1),  # 6030 retained from Vol 05
+        ('07', 'S2C', s2c_by_file['docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'], 0),
+    ]
+    for vol, kind, measured, dups in vol_cells:
+        m = re.search(r'\|\s*\*\*Vol\. ' + vol +
+                      r'\*\*\s*\|[^|]*\|[^|]*\|\s*(?:\*\*)?`?(\d+)`? ' + kind + r' wire opcodes', spec)
+        if not m:
+            fails.append('§1 Vol %s coverage cell not found' % vol)
+            print('  Vol %s %s cell: NOT FOUND' % (vol, kind))
+            continue
+        said = int(m.group(1))
+        want = measured - dups
+        ok = said == want
+        print('  Vol %s %-3s stated %4d vs measured %4d - dup %d = %4d  %s'
+              % (vol, kind, said, measured, dups, want, 'OK' if ok else 'MISMATCH'))
+        if not ok:
+            fails.append('§1 Vol %s cell says %d but the headings measure %d (dup %d)'
+                         % (vol, said, want, dups))
 
     # --- the §2 plane table must state the same distinct count -----------
     print('\n=== §2 plane table')

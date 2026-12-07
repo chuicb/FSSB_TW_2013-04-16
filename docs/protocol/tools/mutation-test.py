@@ -447,6 +447,17 @@ def _s2c_cell(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, new, 1))
 
+def _vol06_cell(r):
+    # The Vol 06 coverage cell counts opcode-headings minus the whitelisted
+    # 6030 duplicate (153 sections, 152 distinct S2C). Flip it to 153 and the
+    # tool must refuse: the §1 table would then contradict its own total.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `152` S2C wire opcodes |'
+    new = '| `153` S2C wire opcodes |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -467,6 +478,7 @@ CASES = [
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
     ('totals-reconcile: §2 S2C cell 526->527', 'totals-reconcile.py', _s2c_cell),
+    ('totals-reconcile: §1 Vol 06 cell 152->153', 'totals-reconcile.py', _vol06_cell),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
