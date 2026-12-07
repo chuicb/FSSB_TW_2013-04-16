@@ -31,9 +31,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 22 | **Pass 84's own rewrite of the C2S `40001` `$tourn` row misattributed the machine code it cited** — it called `0x00AE8D18` (case 11's `je`-to-epilogue guard) "case-10 arm end" and `0x00AE8D1E` "the case-11 arm"; the case-11 member read begins at `0x00AE8CF3`, the arm ends in a redundant second `cmpl $0x0,…; je` at `0x00AE8C74` guarding a dead arm that would print `"Tournament Setting failed!"` (`0x010B6124`) | **narrative** | fixed |
 | 23 | **vol `09` hid behind a blanket exclusion from both citation checkers.** Re-checking it line by line found the `Tricod` region end `0x00CCCF00` (`+0x214` of `0x00CCCCEC`, mid-instruction — the exact unterminated end Pass 84 removed from vols 01/10) still cited as a bound, and `0x00402ECB` cited as the address holding `http://patch2k8.fsonline.com.tw/TWN/` when it is the `push` site of the `%s%s/` format string at `0x0041F2C8` — the URL is runtime-formatted from `Option.ini` `[PATCH]` and exists nowhere in `FSLauncher.exe`; and `0x0040B862` (the `push $0x2` of `TH32CS_SNAPPROCESS`) cited as the `CreateToolhelp32Snapshot` call site — the `call` is `0x0040B86F` → thunk `0x00415F5E` → IAT `0x00419058` | **structural** | fixed |
 | 24 | **the Pass-87 updater chain was treated as one image when vol `09` cites two launcher-family PEs.** Its first `09` revision conflated the MD5 of the shipped `FSLauncher.exe` **file bytes** with the MD5 of the literal ASCII bytes `FSLauncher.exe`; described the launcher spawn range as process exit even though the range calls `0x00404AD0`, a shim to `MFC42.DLL` ordinal `4376`; treated the timer comparison as the post-increment value; treated worker result `1` as permission to proceed with the file swap instead of the `jne` path; and misfiled `_splitpath`/`sprintf` as part of the swap block. The `FSLauncherUpdator.exe` PE was also absent from the volume-09 classifier's image split until this pass, and absent from the mutation replica. The volume was rewritten from disassembly, `vol 01` line `29` now states that `FSLauncherVck_TWN.vck` Line 2 is the file-byte MD5, and the mutation harness copies both `FSLauncher.exe` and `FSLauncherUpdator.exe` | **structural / tool** | fixed |
+| 25 | **two surfaces that authority depends on drifted apart without any check noticing.** `PROTOCOL_SPECIFICATION.md` §3A still advertised `14` fixed defects / Pass-80 accounting after the register had advanced to `20`, while `docs/protocol/tools/gap-register-verify.py` claimed to re-verify the register but did not read it, the SPEC’s tally line, or the mutation-test case list; §5.3 also still advertised the old `21`-of-`21` suite total. The tool now cross-checks the SPEC tally against the register tally and the register’s mutation count against `mutation-test.py`’s `CASES`, rejects the stale slash-form suite totals for `21`, `25` and `26`, and the SPEC no longer claims a fixed `11`+3 tooling breakdown | **tool / documentation sync** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count.
 
 ---
 
@@ -137,7 +138,7 @@ invisible — the same "computed then discarded" shape as the unprinted `impls d
 
 ### 5.3 Tools that were outside mutation testing
 
-All four are now covered; the suite is **`21/21`, all caught**:
+All four are now covered; the suite is **`28/28`, all caught**:
 
 | Tool | Mutation that proves the check is live |
 | :--- | :--- |
@@ -178,7 +179,7 @@ independently testable.
 
 All seven now name the enclosing function and state the branch offset, e.g.
 `` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
-property and fails if any returns; it is mutation-tested (`26/26`).
+property and fails if any returns; it is mutation-tested (`28/28`).
 
 Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
 as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
@@ -192,7 +193,7 @@ describe **FSLauncher.exe**, a different PE) and the `9` lines citing *file offs
 `docs/protocol/tools/cited-addr-classify.py` classifies each as **entry** (a `//----- (…)`
 marker, `7,353`), **boundary** (an instruction boundary, `79`), or **annotated interior**
 (`+0xNN` on the same line, `110`) — anything else is a hard failure. Part B re-verifies the
-wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`26/26`).
+wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`28/28`).
 
 This pass also repaired the register of the previous pass: `AUDIT-pass27.md` cited six
 interior addresses without the enclosing-function delta, and `AUDIT-gap-register.md` itself
@@ -269,7 +270,7 @@ Result on the current texts: `45` citations — `30` `.text` pointer sites, `14`
 `1` BSS storage, **`0` failures**. A first draft of this check demanded `>= 4` `.text` pointers
 in the first six dwords and would have rejected `0x010B641C` (the `CMacroChat` vtable) for the
 wrong reason; the uniform rule is slot 0 only, because slot 0 is all the class declares.
-It is mutation-tested (`26/26`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
+It is mutation-tested (`28/28`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
 an unannotated `0x010B3C24` ASCII-as-vtable line, the defect-21 failure exactly).
 
 ## 5D. Volume 09 — the last blanket exemption, and what it was hiding
@@ -334,7 +335,7 @@ interiors, `22` game-data citations contained in `.rdata`/`.data`/`.rsrc`; `12` 
 `.text` boundary citations and `20` Updator data citations contained in its sections; `93` launcher
 `.text` boundary citations, `1` string-verified launcher string site, `15` other contained
 launcher data citations, `100` counted values, `0` unexplained. The suite is mutation-tested
-for this path too (`26/26`, case “cited-launcher-classify: interior cite, no delta” — a bare
+for this path too (`28/28`, case “cited-launcher-classify: interior cite, no delta” — a bare
 `0x00C6E560` (`+0x20` of `0x00C6E540`) appended to vol `09` must fail; plus “cited-launcher-classify:
 Updator string-site mismatch” — a deliberately wrong literal at that Updator site must fail).
 
@@ -382,11 +383,38 @@ prior claims moved.
   either context because they overlap in address space. The mutation harness previously
   copied only `FSLauncher.exe` into its replica, so the current baseline exited `2`
   (`missing FSLauncherUpdator.exe`) rather than running; it now copies both, and the
-  `cited-launcher-classify` suite is `26/26`, including the new Updator string-site case.
+  `cited-launcher-classify` suite was `26` cases at Pass 87; it is `28/28` now, including the new Updator string-site case.
 - **Checks on this pass:** `cited-launcher-classify.py` PASS, `mutation-test.py` PASS
-  (`26/26`), `cited-addr-classify.py` PASS, `gap-register-verify.py` PASS,
+  (`26` cases at Pass 87), `cited-addr-classify.py` PASS, `gap-register-verify.py` PASS,
   `totals-reconcile.py` PASS. The `.rep` file was not opened, and the `FSLauncherVck_TWN.vck`
   bytes were untouched.
+
+## 5F. The register was not being checked by the check that claims to own it
+
+Pass 88 audited the audit’s own synchronization surface. `PROTOCOL_SPECIFICATION.md` §3A
+still advertised **`14` fixed defects** with an `11` documentation / `3` tooling split long
+after the register had advanced to `20`; `docs/protocol/AUDIT-gap-register.md` §5.3 still
+advertised the old `21`-of-`21` suite total; and `gap-register-verify.py` described itself
+as re-verifying the register even though it never opened it, the SPEC’s tally line, or the
+mutation-test case list. The only cross-file guarantee was human memory.
+
+The current check now enforces the synchronization that can be checked mechanically:
+
+- the register’s tally line must be machine-readable;
+- the SPEC’s §3A current-tally line must match its `fixed` / `open` / `doubt` counts;
+- the register’s mutation count must equal the `CASES` list length parsed from
+  `mutation-test.py`;
+- the stale slash-form suite totals for `21`, `25` and `26` (the same number twice,
+  separated by a slash) are rejected.
+
+It does **not** invent or re-derive the defect-table accounting — the register remains the
+authority for that, as intended. Its contribution is narrower and stronger: the SPEC and the
+executable suite cannot silently disagree with the register’s advertised numbers.
+
+The mutation suite covers both directions of the drift: `gap-register-verify: SPEC tally drift`
+corrupts the SPEC’s `fixed defects` count, and `gap-register-verify: register mutation-count drift`
+corrupts the register’s `mutation cases` count. Either must make the verifier exit `1`.
+The two cases brought the suite from `26` to `28`; the suite is `28/28`, all caught.
 
 ## 6. What this register does *not* claim
 
@@ -395,4 +423,4 @@ means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the 
 cannot move without new input, and §5's untested tools are the only items that could still
 produce a surprise from existing inputs.
 
-**Tally: `20` fixed defects · `0` open defects · `1` live doubt · `26` mutation cases, all caught.**
+**Tally: `21` fixed defects · `0` open defects · `1` live doubt · `28` mutation cases, all caught.**

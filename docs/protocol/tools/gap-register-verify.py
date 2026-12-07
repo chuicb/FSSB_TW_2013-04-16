@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Re-verify every number in AUDIT-gap-register.md against the binary and the volumes.
+"""Re-verify the claims summarized by AUDIT-gap-register.md.
 
 The register is the one file that claims to enumerate what is wrong, doubtful,
-hardcoded and unimplemented. If its numbers drift it becomes worse than useless -
-it would be a confident list of stale facts. This tool recomputes each one.
+hardcoded and unimplemented. This tool checks the binary/volume claims that can
+be recomputed, and checks the register's own advertised tally against the SPEC
+and the mutation-test case list so the three cannot drift apart silently.
+
+It does not pretend to derive the defect-table arithmetic itself; that accounting
+is documented in the register. What it does enforce is that the SPEC, the register
+and the executable suite agree on the same current numbers.
 
 Exit 0 only if every claim still holds.
 """
-import re, glob, os, sys, collections
+import ast, re, glob, os, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 EXE  = os.path.join(REPO, 'FreeStyleU_DEVM.exe')
 LIST = os.path.join(REPO, 'FreeStyleU_DEVM.exe.c')
+REGISTER = os.path.join(REPO, 'docs', 'protocol', 'AUDIT-gap-register.md')
+SPEC     = os.path.join(REPO, 'PROTOCOL_SPECIFICATION.md')
+MUTATION = os.path.join(REPO, 'docs', 'protocol', 'tools', 'mutation-test.py')
 
 def main():
     for p in (EXE, LIST):
@@ -123,6 +131,39 @@ def main():
         '9003 never appears as a send opcode')
     m = re.search(r'//----- \(00B0BE50\)(.*?)\n//----- \(', src, re.S)
     chk(bool(m) and 'this + 1' in m.group(1), 'sub_B0BE50 guards on *(this+1)')
+
+    # ---- H. advertised tally, SPEC and mutation-test case list agree
+    print('\n[H] register / SPEC / mutation-test synchronization')
+    reg = open(REGISTER, encoding='utf-8').read()
+    spec = open(SPEC, encoding='utf-8').read()
+    mut_src = open(MUTATION, encoding='utf-8').read()
+    rt = re.search(r'\*\*Tally: `(\d+)` fixed defects · `(\d+)` open defects · `(\d+)` live doubt · `(\d+)` mutation cases, all caught\.\*\*', reg)
+    if not rt:
+        chk(False, 'register tally line is present and machine-readable')
+    else:
+        reg_fixed, reg_open, reg_doubt, reg_mut = map(int, rt.groups())
+        st = re.search(r'Current tally: \*\*`(\d+)` fixed defects\*\*, \*\*`(\d+)` open defects\*\*,\s*\*\*`(\d+)` live doubt\*\*', spec, re.S)
+        chk(bool(st), 'SPEC §3A has a machine-readable current tally')
+        if st:
+            spec_fixed, spec_open, spec_doubt = map(int, st.groups())
+            chk((spec_fixed, spec_open, spec_doubt) == (reg_fixed, reg_open, reg_doubt),
+                'SPEC tally matches register (%d/%d/%d vs %d/%d/%d)'
+                % (spec_fixed, spec_open, spec_doubt, reg_fixed, reg_open, reg_doubt))
+        try:
+            tree = ast.parse(mut_src)
+            cases = next((node.value for node in ast.walk(tree)
+                          if isinstance(node, ast.Assign)
+                          and any(isinstance(t, ast.Name) and t.id == 'CASES' for t in node.targets)),
+                         None)
+            n_cases = len(cases.elts) if isinstance(cases, ast.List) else -1
+        except SyntaxError:
+            n_cases = -1
+        chk(n_cases == reg_mut,
+            'register mutation count matches mutation-test CASES length (%d vs %d)'
+            % (reg_mut, n_cases))
+        for stale in (21, 25, 26):
+            chk(f'`{stale}/{stale}`' not in reg,
+                'register contains no stale `%d/%d` suite reference' % (stale, stale))
 
     print()
     if fails:

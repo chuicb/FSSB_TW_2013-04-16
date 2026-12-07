@@ -82,12 +82,15 @@ Every network call site and dispatcher jump table across `FreeStyleU_DEVM.exe` a
 ## 3A. Defect, Doubt and Hardcoded-Constant Inventory
 
 **Start with [`docs/protocol/AUDIT-gap-register.md`](docs/protocol/AUDIT-gap-register.md)** — a
-single consolidated register of what is wrong, doubtful, hardcoded and unimplemented, every
-number re-verified by `docs/protocol/tools/gap-register-verify.py` (exit `0`).
+single consolidated register of what is wrong, doubtful, hardcoded and unimplemented. The
+register, this SPEC section and the mutation-test case list are kept in agreement by
+`docs/protocol/tools/gap-register-verify.py` (exit `0`): the tool compares the advertised
+tally across the three files.
 
-Current tally: **`14` fixed defects** (`11` documentation + `3` tooling), **`0` open defects**,
-**`1` live doubt** (only the `.rep` on-disk observation — the format itself is derived from the
-writer's instructions in Audit §42–43), and the provenance of every hardcoded constant.
+Current tally: **`21` fixed defects**, **`0` open defects**, **`1` live doubt** (only the
+`.rep` on-disk observation — the format itself is derived from the writer's instructions
+in Audit §42–43), and the provenance of every hardcoded constant. See the register for the
+complete defect table and verification claims.
 
 Three findings from the register are worth calling out because they are easy to get wrong:
 

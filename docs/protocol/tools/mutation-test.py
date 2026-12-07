@@ -41,6 +41,8 @@ UPDATOR = 'FSLauncherUpdator.exe'
 WORK = '/tmp/.mut-' + str(os.getpid())
 
 WATCH = ['FreeStyleU_DEVM.exe', 'FreeStyleU_DEVM.exe.c',
+         'PROTOCOL_SPECIFICATION.md',
+         'docs/protocol/AUDIT-gap-register.md',
          'docs/protocol/02-anticheat-options-and-core-structs.md',
          'docs/protocol/08-observer-and-p2p-udp-protocol.md',
          'work_dreamAI/Script/system_const.lua']
@@ -130,6 +132,7 @@ VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
 VOL1 = 'docs/protocol/01-transports-framing-and-crypto.md'
 VOL9 = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
 SPEC = 'PROTOCOL_SPECIFICATION.md'
+REGISTER = 'docs/protocol/AUDIT-gap-register.md'
 
 def _spec_total(r):
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
@@ -242,6 +245,20 @@ def _updator_string(r):
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     edit(r, p, o + '\n### FSLauncherUpdator string-site mutation\nLegacy note: `"Update Fail!!"` lives at `0x00403020`.\n')
 
+def _spec_tally(r):
+    # PROTOCOL_SPECIFICATION.md §3A advertised stale defect totals for several
+    # passes. The gap-register verifier now compares SPEC's current tally with
+    # the register; corrupt SPEC's fixed-defect count and it must go red.
+    o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
+    edit(r, SPEC, o.replace('**`21` fixed defects**', '**`14` fixed defects**', 1))
+
+def _register_mutation_count(r):
+    # The register is the advertised source of the executable suite's size; the
+    # verifier now reads mutation-test.py's CASES length. Drift the register's
+    # mutation count and the tool must go red.
+    o = open(os.path.join(REPO, REGISTER), encoding='utf-8').read()
+    edit(r, REGISTER, o.replace('`28` mutation cases', '`27` mutation cases', 1))
+
 def _cited_addr(r):
     # Append an un-annotated mid-instruction bare citation to a volume. The
     # classifier must fail Part A; before Pass 84 nothing classified bare
@@ -310,6 +327,8 @@ CASES = [
     ('cited-vtable-verify: ASCII vtable claim', 'cited-vtable-verify.py', _cited_vtable),
     ('cited-launcher-classify: interior cite, no delta', 'cited-launcher-classify.py', _launcher_classify),
     ('cited-launcher-classify: Updator string-site mismatch', 'cited-launcher-classify.py', _updator_string),
+    ('gap-register-verify: SPEC tally drift', 'gap-register-verify.py', _spec_tally),
+    ('gap-register-verify: register mutation-count drift', 'gap-register-verify.py', _register_mutation_count),
 ]
 
 def main():
