@@ -14,7 +14,7 @@ FreeStyle `TW 2013-04-16` implements **three independent anti-cheat layers** on 
 
 Because `m_hackShield_off == 0` (`dword_11B69E8`), `m_Hsserverinterlock == 1` (`dword_11B6844`), and `m_Hsconfignouse == 1` (`dword_11B684C`) in `TW 2013-04-16`, **AhnLab HackShield is fully active in both client initialization and server interlock** (note that `sub_5A4BE0` at `0x005A4BE0` with `1004` / `"AE4E1F007A8D1700"` has **`0` callers** in the binary and is unreferenced dead code):
 
-1. **Stage A — `WinMain` (`0x005C9EF0`) Pre-Update (`sub_5C87D0` at `0x005C87D0`):** Calls `_AhnHS_HSUpdateEx` (`0x00CCCF10`) on `<ExeDir>\HackShield` with Taiwan `GameCode = 1017` (`0x03F9`).
+1. **Stage A — `WinMain` (`0x005C9EF0`) Pre-Update (`sub_5C87D0` at `0x005C87D0`):** Calls `sub_CCFEE1` (`0x00CCFEE1`) with Taiwan `GameCode = 1017` (`0x03F9`) and timeout `600000`, storing the result to `dword_11B13D4`; that routine spawns `HackShield\HSUpdate.exe` via `CreateProcessA` inside `sub_CCD686` (`0x00CCD686`) with command line `"<dir>\HSUpdate.exe" <GameCode>`. **Correction (Pass 84):** the previous revision cited `_AhnHS_HSUpdateEx` (`0x00CCCF10`) — no such symbol exists in this statically-linked image and `0x00CCCF10` is `+0x224` of `0x00CCCCEC`, mid-instruction.
 2. **Stage B — Post-Login Engine Startup (`0x0072CB10` → `sub_5A4F80` at `0x005A4F80`):** Because `dword_11B684C` (`m_Hsconfignouse`) is **`1`** in TW, `sub_5A4F80` bypasses `hs_config.pak` parsing and uses hardcoded Taiwan production credentials directly in C++ (which match the shipped `hs_config.pak` → `hs_config.bml` XML `<updateserver>TRUE</updateserver><gamekey>1017</gamekey><licensekey>8AC69DCB2DC90E845A573344</licensekey>`), invoking `_AhnHS_InitializeA` (`sub_C6BAE2`) followed by `_AhnHS_StartService`:
 
 | Parameter | Active TW Value (`0x005C87D0` / `0x005A4F80`) | Notes |
@@ -67,9 +67,9 @@ During live matches (`CLogicLayer_Game`), the server may send **`S2C 7071` (`0x1
 
 #### `CSecureManager` (`0x011B6B30`, `0x00B0F650`–`0x00B0FED0`) Internal Anti-Tamper Architecture
 
-Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, destructor `0x00B0F700`) runs continuous local integrity and speed-hack checks alongside `CSecureVar`:
+Global singleton `dword_11B6B30` (`CSecureManager`, constructor `0x00B0F650`, destructor `0x00B0F6F0` (the `CSecureManager` virtual dtor; the `0x00B0F700` cited by earlier revisions is `+0x10` of it, mid-instruction)) runs continuous local integrity and speed-hack checks alongside `CSecureVar`:
 - **Dual-Clock Speed-Hack Detector (`0x00B0F760` / `0x00B0F8B0`):** Cross-checks `QueryPerformanceCounter` / `timeGetTime()` / `GetTickCount()` deltas over sliding windows to detect user-mode timer hooks (`SetSystemTimeAdjustment` / CheatEngine Speedhack).
-- **Loaded Module & Hook Scanner (`0x00B0FA10`–`0x00B0FED0`):** Enumerates process modules (`CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, 0)`) and verifies critical import/API prologues (`WS2_32.dll`, `d3d9.dll`, `kernel32.dll`) against inline `0xE9` JMP / `0xFF 0x25` IAT detours.
+- **Hook scanner does not exist in this build.** The previous revision claimed a "Loaded Module & Hook Scanner (`0x00B0FA10`–`0x00B0FED0`)" enumerating modules via `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, 0)` and verifying `WS2_32.dll`/`d3d9.dll`/`kernel32.dll` prologues against inline `0xE9` JMP / `0xFF 0x25` IAT detours. That code is not present: `0x00B0FA10`–`0x00B0FED0` is occupied by inlined math helpers (`sub_B0FAA0`…`sub_B0FEA0`) referencing no Toolhelp32/module API at all (`0x00B0FA10` is `+0xF0` of `sub_B0F920`, mid-instruction), and the image contains exactly one `CreateToolhelp32Snapshot` call — `sub_5C85B0` (`0x005C85B0`) with `TH32CS_SNAPPROCESS` (`2`) — a single-instance guard that detects a second running `FreeStyle.exe`. No import-prologue or inline-JMP/IAT detour verification was found in this build.
 
 ---
 
@@ -214,7 +214,7 @@ A re-implementation that assumes the normal network path will diverge if the cli
 | `93` | `0x011B6964` | `+372` (`0x174`) | `m_Clubresourceoff` | **`0`** | Disable Club resources & tabs (`C2S 7415`, `CInterfaceLayer_ChannelList` `button_club`). (`8` xrefs across `8` fns). |
 | `94` | `0x011B6968` | `+376` (`0x178`) | `m_Eportscardoff` | **`0`** | Disable e-Sports card UI (`CInterfaceLayer_ItemShop` / `Lobby`). (`7` xrefs across `7` fns). |
 | `95` | `0x011B696C` | `+380` (`0x17C`) | `m_Udpsizepacking` | **`1`** | **ACTIVE (`1`)**: Compresses 3D position/velocity floats to custom 16-bit `float16` (`[1s / 4e(bias 7) / 11m]`) in `P2P 1001` (`3*u16`), `P2P 1018` (`9*u16`), and `P2P 1021` (`5*u16`). |
-| `96` | `0x011B6970` | `+384` (`0x180`) | `m_Onemanteam` | **`0`** *(mutable)* | Initialized to `0` in `0x00AE8E10`; **one of the two runtime-mutable slots** (written by `0x00AE80A0`, reached from `C2S 40001` GM cmd `11`; the `0x00AE8040` cited by earlier revisions has **`0` call sites** and is not a mutator). Slot `112` is the other — see §2. |
+| `96` | `0x011B6970` | `+384` (`0x180`) | `m_Onemanteam` | **`0`** *(mutable)* | Initialized to `0` in `0x00AE8E10`; **one of the two runtime-mutable slots** (written by `0x00AE80A0`, reached from `C2S 40001` GM cmd `11`; the `0x00AE8040` cited by earlier revisions (`+0xC0` of `0x00AE7F80`, mid-instruction) has **`0` call sites** and is not a mutator). Slot `112` is the other — see §2. |
 | `97` | `0x011B6974` | `+388` (`0x184`) | `m_SequentPopup` | **`1`** | Sequential modal popup queue (`CInterfaceLayer_Popup` `0x00782BA0`, `0x00783950`). (`16` xrefs across `11` fns). |
 | `98` | `0x011B6978` | `+392` (`0x188`) | `m_EmoticonDefaultOn` | **`0`** | Enable chat emoticons by default (`0x005AA590`). (`1` xrefs across `1` fns). |
 | `99` | `0x011B697C` | `+396` (`0x18C`) | `m_AlphabetUse` | **`0`** | Force Gulim / ASCII alphabet font fallback (`0x00C3CE70`, `0x00C3D940`). (`3` xrefs across `2` fns). |
@@ -534,7 +534,9 @@ Forty-nine (49) Primary TCP S2C handlers deserialize a packet buffer or repackag
 | `1` | `CLogicLayer_Game` | `0x504` (`1,284` B) | `0x00A0A4D0` | `0x010B00D4` | `0x00A28430` | `0x00A25300` |
 | `2` | `CLogicLayer_GamePractice` | `0x285C` (`10,332` B) | `0x00985110` | `0x010AD484` | `0x00A28430` *(virtual)* | `0x00989D30` (`58` cases) |
 | `3` | `CLogicLayer_GamePlayGround` | `0x92C` (`2,348` B) | `0x00978B30` | `0x010ACF9C` | `0x00A28430` *(virtual)* | `0x00979E30` (`63` cases) |
-| `4` | `CLogicLayer_VSLobby` | `0x78` (`120` B) | `0x00A5CED0` | `0x010B3C24` | `0x00A5E6E0` | *(3D Plaza TCP)* |
+| `4` | `CLogicLayer_VSLobby` | `0x78` (`120` B) | `0x00A5CED0` | `0x010B0D94` | `—` | *(3D Plaza TCP)* |
+
+**Correction (Pass 84) — Logic Layer `4` (`CLogicLayer_VSLobby`) row:** `0x010B3C24` is not a vtable — the bytes at that address read as ASCII (`Char…`) and the listing's guessed type is `0x010B0D94`, whose five slots (`0x00A5CFF0`, `0x00A5D130`, `0x00A5D100`, `0x00A5E4E0`, `0x00A5CFE0`) are all true entries. `0x00A5E6E0` is `+0x200` of `sub_A5E4E0`, mid-instruction; no distinct VSLobby TCP dispatcher exists in this build (the Game/Practice/PlayGround dispatcher `0x00A28430` is shared by the match hierarchies only), so the TCP Dispatcher cell is now `—`.
 
 ---
 

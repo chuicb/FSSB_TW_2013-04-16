@@ -27,9 +27,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 18 | `payload-length-derive.py` had no zero-agreement guard — a broken parse would print `agree 0` and exit `0` | **tool** | fixed |
 | 19 | `opcode-spelling-census.py` ended with an unconditional `return 0` — a census that could not fail, so it could not detect a broken parse | **tool** | fixed |
 | 20 | **seven `sub_XXXXXX` names cited an address INSIDE another function**, presented as if they were routines of their own | **structural** | fixed |
+| 21 | **bare hex addresses cited as code that were mid-instruction, range ends with no clean endpoint, values masquerading as addresses, or pure invention** — e.g. `0x00C6E520` (`+0xD0` of `sub_C6E450`) as "`TCPClientConnect`", `0x00C39900` (`+0x110` of `sub_C397F0`) as a "base stub" for slot `43`, `0x00CCCF10` as `_AhnHS_HSUpdateEx` (no such symbol in this static image), `0x00B0FA10`–`0x00B0FED0` as a "Loaded Module & Hook Scanner" that does not exist, `0x010B3C24` (ASCII bytes) as the VSLobby vtable with `0x00A5E6E0` (`+0x200` of `sub_A5E4E0`) as its "TCP dispatcher", `0x00A2D910` as the `S2C 7052` handler, `0x00B0F700` as the `CSecureManager` dtor, plus unterminated range ends (`0x00C84000`, `0x00CCCF00`, `0x00CCFF50`), cited values (`0x000AFFFF`, `0x00800000`) treated as sites, and `0x00C70710` cited as the storage of the five-zero hole-punch datagram (they are stack-built inside `sub_C70710` and sent via `sendto`) | **structural** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as.
 
 ---
 
@@ -174,11 +175,63 @@ independently testable.
 
 All seven now name the enclosing function and state the branch offset, e.g.
 `` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
-property and fails if any returns; it is mutation-tested (`22/22`).
+property and fails if any returns; it is mutation-tested (`23/23`).
 
 Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
 as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
 `+0x2C0` inside `sub_B0BE80`.
+
+## 5B. Cited bare hex addresses that were not instruction entries or boundaries
+
+Pass 84 asked the question of every **bare** `0x00XXXXXX` the volumes write inline —
+`7,493` citations, `2,759` distinct, after excluding vol `09` (its `0x004xxxxx` citations
+describe **FSLauncher.exe**, a different PE) and the `8` lines citing *file offsets*.
+`docs/protocol/tools/cited-addr-classify.py` classifies each as **entry** (a `//----- (…)`
+marker, `7,348`), **boundary** (an instruction boundary, `59`), or **annotated interior**
+(`+0xNN` on the same line, `86`) — anything else is a hard failure. Part B re-verifies the
+wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`23/23`).
+
+This pass also repaired the register of the previous pass: `AUDIT-pass27.md` cited six
+interior addresses without the enclosing-function delta, and `AUDIT-gap-register.md` itself
+cited fifteen more — the section now annotates every one with `+0xNN` of its containing entry.
+
+Defect 21, the class this closes:
+
+- **Invented routines.** The "Loaded Module & Hook Scanner" (`0x00B0FA10` `+0xF0` of `0x00B0F920`–`0x00B0FED0`)
+  contained no module/Toolhelp32/prologue code at all — twelve inlined math helpers. The only
+  `CreateToolhelp32Snapshot` in the image is `sub_5C85B0` (`0x005C85B0`), `TH32CS_SNAPPROCESS`
+  — a single-instance guard. `_AhnHS_HSUpdateEx` (`0x00CCCF10`, `+0x224` of `sub_CCCCEC`) does
+  not exist in this statically-linked image; the real pre-update path is `sub_5C87D0` →
+  `sub_CCFEE1` (`GameCode = 1017`, timeout `600000`) → `sub_CCD686` → `CreateProcessA` of
+  `HackShield\HSUpdate.exe`.
+- **Mid-instruction citations written as functions.** `0x00C6E520` (`+0xD0` of
+  `sub_C6E450`) as "`TCPClientConnect`"; `0x00C39900` (`+0x110` of `0x00C397F0`)/`0x00C398E0` as "base stubs" for the
+  base `CInterfaceLayer` (its vtable `0x01087744` slots `40`/`43` hold the import jump thunk
+  `0x00FE0D9C` — both methods are pure virtual; no stub exists); `0x00A2D910` (`+0xB0` of `0x00A2D860`) as the
+  `S2C 7052` handler (the real route is `sub_A28430` `case 33` → Game vtable slot `+272` →
+  `CLogicLayer_Game::sub_A2E090`, whose slot-40 call passes `cmdId = 8`); `0x00A5E6E0` (`+0x200` of `0x00A5E4E0`) as the
+  "VSLobby TCP dispatcher" (`+0x200` of `sub_A5E4E0`); `0x00B0F700` as the `CSecureManager`
+  destructor (the virtual dtor is `sub_B0F6F0`).
+- **Not a vtable.** `0x010B3C24` (VSLobby) reads as ASCII; the real guessed vtable is
+  `0x010B0D94` (five slots, all verified entries). The Game row's `P2P` cell survived because
+  its vtable (`0x010B00D4`) does contain the cited pointer.
+- **Unverifiable or unreachable ends.** Range ends `0x00C84000` (`+0x2B0` of `0x00C83D50`) and `0x00CCCF00` (`+0x214` of `0x00CCCCEC`) had no clean
+  endpoint and were dropped in Pass 84; `0x00CCFF50` (`+0x6F` of `0x00CCFEE1`) likewise. Section-extent citations
+  (`0x00401000` `.text` base) and **values cited as if addresses** (`0x000AFFFF` 720895,
+  `0x00800000` = `128 << 16`, the CryptoAPI flag) are whitelisted by name as *values, never
+  sites*.
+- **Address cited as a data constant.** `0x00C70710` (vol `08`) was cited as if it were the
+  address of the five zero hole-punch bytes. Those bytes do not exist at that address — they
+  are built on the stack inside `IFSP2PNetServer::sub_C70710` (`0x00C70710`, an entry) and sent
+  by `sendto(…, 5, …)`; the citation named the builder as if it were the storage.
+- **Kept, with deltas.** `0x00C78CF0` (`+0x150` of `0x00C78BA0`)/`0x00C78BE0` (`+0x40` of `0x00C78BA0`) (coder halves), `0x00C6E560` (`+0x20` of `0x00C6E540`),
+  `0x00C6E8F0` (`+0x10` of `0x00C6E8E0`), `0x00AE8040` (`+0xC0` of `0x00AE7F80`), `0x009815B6` (`+0x36` of `0x00981580`), `0x00AE8D1C` (`+0xB3C` of `0x00AE81E0`), `0x00CD2000` (`+0x40` of `0x00CD1FC0`) are cited only with
+  an explicit `+0xNN` of their containing entry.
+
+Every row above was fixed in vols 01, 02, 06, 08, 09, 10 and `AUDIT-inventory.md` /
+`AUDIT-pass27.md`; vol `07`'s case-10 fall-through row was corrected against the objdump
+decode (`je 0x00AE8DC4` at `0x00AE8D18`; fall-through enters the case-11 arm at
+`0x00AE8D1E`), though the C listing cannot mark that address — it is mid-instruction there too.
 
 ## 6. What this register does *not* claim
 
@@ -187,4 +240,4 @@ means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the 
 cannot move without new input, and §5's untested tools are the only items that could still
 produce a surprise from existing inputs.
 
-**Tally: `16` fixed defects · `0` open defects · `1` live doubt · `22` mutation cases, all caught.**
+**Tally: `17` fixed defects · `0` open defects · `1` live doubt · `23` mutation cases, all caught.**

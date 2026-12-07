@@ -609,7 +609,7 @@ The root workspace file **`HackShield.hsb` (`11,368` bytes)** is the AhnLab **`H
 | **`[3]`** | `"FILEHASH"` | `0x00002308` | `2,400` B | **`100 × 24`-byte** (`2,400` B exact) allowed PE/module hash records: `[uint32 buildOrModuleId, uint32 fileByteLength, uint8 digest[16]]` (e.g. Record `0`: `id=0x002DA489`, `size=1,085,376` B; Record `1`: `id=0x002ED2A8`, `size=1,008,064` B). |
 | **`[4]`** | `""` (`\0`) | `0x00000000` | `0` B | Null-terminator sentinel entry (`0x2308 + 2,400 = 0x2C68 = 11,368` B EOF). |
 
-In addition, `FreeStyleU_DEVM.exe` statically links AhnLab's **`HSUpdate` bootstrapper (`[AHNHSUPDA]` / `[AHNHSUPDW]`, `0x00CCD018`–`0x00CCFF50`)**, which invokes `HackShield\HSUpdate.exe` (or `env\HSUpdate.env`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`) with an event synchronization handle prior to `_AhnHS_InitializeA` (`0x005A4F80`; note `0x005A4BE0` is unreferenced dead code).
+In addition, `FreeStyleU_DEVM.exe` statically links AhnLab's **`HSUpdate` bootstrapper (`[AHNHSUPDA]` / `[AHNHSUPDW]`, region beginning at entry `0x00CCD018`)**, which invokes `HackShield\HSUpdate.exe` (or `env\HSUpdate.env`) via `sub_5C87D0` (`0x005C87D0`, `GameCode = 1017`) with an event synchronization handle prior to `_AhnHS_InitializeA` (`0x005A4F80`; note `0x005A4BE0` is unreferenced dead code).
 
 > **Note on how these strings exist (verified Pass 57).** `[AHNHSUPDA]`, `[AHNHSUPDW]`, `HSUpdate.exe`, `Software\AhnLab\Autoup\TemporarySettings`, `AlwaysShowRebootMsg` and the AhnLab diagnostic formats are **not present as contiguous bytes anywhere in the file**. They are assembled at run time by consecutive `movb $imm8,disp(%ebp)` instructions — one byte per instruction, into adjacent stack slots — then passed to a formatter. Thirteen such literals live in `sub_CCD686` alone.
 >
@@ -687,7 +687,7 @@ The `HM` group is the HackShield manifest `(buildId, version, gameCode, flag)` a
 
 ### 10.3 Complete `HackShield/` Update-Stack Binary Inventory & String Map
 
-The game links the AhnLab update stack in **two generations**: the legacy static one compiled into `FreeStyleU_DEVM.exe` (`[AHNHSUPDA]`/`[AHNHSUPDW]`, `0x00CCD018`–`0x00CCFF50`) and the **on-disk `HackShield/` + `HackShield/Update/` tree** actually shipped with `TW 2013-04-16`. The tree is `18` PE32 modules totalling `3,238,152` B:
+The game links the AhnLab update stack in **two generations**: the legacy static one compiled into `FreeStyleU_DEVM.exe` (`[AHNHSUPDA]`/`[AHNHSUPDW]`, region beginning at entry `0x00CCD018`) and the **on-disk `HackShield/` + `HackShield/Update/` tree** actually shipped with `TW 2013-04-16`. The tree is `18` PE32 modules totalling `3,238,152` B:
 
 | Module | Bytes | MD5 | Role / Distinguishing Strings |
 | :--- | ---: | :--- | :--- |

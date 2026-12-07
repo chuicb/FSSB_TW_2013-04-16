@@ -121,6 +121,7 @@ def _width(r):
     patch(r, 0xC6F5AF, b'\x03', b'\x02')
 
 VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+VOL1 = 'docs/protocol/01-transports-framing-and-crypto.md'
 SPEC = 'PROTOCOL_SPECIFICATION.md'
 
 def _spec_total(r):
@@ -225,6 +226,15 @@ def _cited(r):
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     edit(r, p, o.replace('sub_B0BE80', 'sub_B0C140', 1))
 
+def _cited_addr(r):
+    # Append an un-annotated mid-instruction bare citation to a volume. The
+    # classifier must fail Part A; before Pass 84 nothing classified bare
+    # addresses at all. The chosen address is mid-instruction of sub_C6E540
+    # (+0x20), and the appended line deliberately carries no +0xNN delta.
+    p = VOL1
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\nLegacy note: the disconnect helper was once cited as `0x00C6E560`.\n')
+
 LUA = 'work_dreamAI/Script/system_const.lua'
 VOL2 = 'docs/protocol/02-anticheat-options-and-core-structs.md'
 
@@ -264,6 +274,7 @@ CASES = [
     ('pe-call-sequence: builder 1000 writer width changed', 'pe-call-sequence.py', _callseq),
     ('opcode-spelling-census: source truncated to a stub', 'opcode-spelling-census.py', _spell),
     ('cited-va-resolve: reintroduce interior address B0C140', 'cited-va-resolve.py', _cited),
+    ('cited-addr-classify: bare interior citation, no delta', 'cited-addr-classify.py', _cited_addr),
 ]
 
 def main():

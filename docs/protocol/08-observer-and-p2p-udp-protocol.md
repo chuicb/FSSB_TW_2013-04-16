@@ -93,15 +93,15 @@ Clients (Peers 1..6)                                  Primary Game Server + STUN
 >
 > The `-9.8`/`float16` and other Pass 46 findings are unaffected.
 
-### 1.1 `IFSP2PNetClient` / `IFSP2PNetServer` Pluggable Transport Backends (`0x00C6F970`–`0x00C84000`)
+### 1.1 `IFSP2PNetClient` / `IFSP2PNetServer` Pluggable Transport Backends (from `0x00C6F970`)
 
 `FSGameStartProcessMgr::sub_AEB500` (`0x00AEB500`) instantiates one of two active C++ P2P transport backends according to `*(mgr + 552)` (`p2pNetEngine` from `S2C 32100 +0x08`), alongside the legacy Lurker UDP engine in `CLurkerTimer` / `CUDPClient` / `CUDPServer`:
 
 | `p2pNetEngine` | `sub_AEBDD0` Mode IDs | Concrete C++ Classes & Vtable / Factory VAs | Wire Framing, MTU, & Envelope Details |
 | :---: | :---: | :--- | :--- |
-| **`0`** *(RakNet)* | `1` (Client)<br>`2` (Server) | `FSP2PNetRaknetClient` (`0x00C70940`)<br>`FSP2PNetRaknetServer` (`0x00C71330`) | RakNet reliability layer (`ID_USER_PACKET_ENUM` + custom `0xD1` Direct / `0xD2` Relay / `0x10..0x2A` connection events); dispatches unified callback events `1..7`. |
+| **`0`** *(RakNet)* | `1` (Client)<br>`2` (Server) | `FSP2PNetRaknetClient` (vtable `0x010C215C`)<br>`FSP2PNetRaknetServer` (`0x00C71260`) | RakNet reliability layer (`ID_USER_PACKET_ENUM` + custom `0xD1` Direct / `0xD2` Relay / `0x10..0x2A` connection events); dispatches unified callback events `1..7`. |
 | **`1`** *(Reserved UDP)* | `3` (Client)<br>`4` (Server) | Legacy `CUDPClient` / `CUDPServer` (`0x00C820C0`, active when `(*(CInfoSys+4740) & 0x2F) != 0` or `dword_11B69B0 == 1`) | `16`-byte Lurker UDP header (`0xD1` Direct Peer, `0xD2` Relay Server, `0xAF` Reliable ACK, `0xFA` Peer Connect). |
-| **`2`** *(ENet)* | `5` (Client)<br>`6` (Server) | `FSP2PNetEnetClient` (`0x00C6FA00`)<br>`FSP2PNetEnetServer` (`0x00C70160`) | Modified **ENet** protocol: `MTU = 1400`, `2` channels (`0` = Reliable, `1` = Unreliable), custom protocol command `0xFF82` for OOB/hole-punch frames (`0x0A` → event `5`, `0xD1` → event `6` Direct, `0xD2` → event `7` Relay), plus `5`-byte zero hole-punch datagrams (`00 00 00 00 00` @ `0x00C70710`). |
+| **`2`** *(ENet)* | `5` (Client)<br>`6` (Server) | `FSP2PNetEnetClient` (`0x00C6FA00`)<br>`FSP2PNetEnetServer` (`0x00C70120`) | Modified **ENet** protocol: `MTU = 1400`, `2` channels (`0` = Reliable, `1` = Unreliable), custom protocol command `0xFF82` for OOB/hole-punch frames (`0x0A` → event `5`, `0xD1` → event `6` Direct, `0xD2` → event `7` Relay), plus `5`-byte zero hole-punch datagrams (stack-built `buf[4]` + `v11 = 0`, sent by `sendto` inside `IFSP2PNetServer::sub_C70710` (`0x00C70710`)). |
 
 All `IFSP2PNetClient` / `IFSP2PNetServer` implementations emit the same `7` callback event codes into `FSGameStartProcessMgr`'s thread-safe event ring (`sub_AEACE0`):
 - `1` = Connected, `2` = ConnectFailed, `3` = AlreadyConnected, `4` = Disconnected, `5` = Out-Of-Band Probe (`0x0A` / `0x30` / `0x31` / `0x61`), `6` = Direct P2P Payload (`0xD1`), `7` = Relay P2P Payload (`0xD2`).
@@ -131,10 +131,10 @@ Before gameplay opcodes (`1000`–`20006`) begin, `FSGameStartProcessMgr` exchan
 | **`32107`** | `0x7D6B` | **C2S** | `12 + 41*N` B / `4` B | `0x00AEF630` / `0x0083D520` | `[int32 sessionToken][int32 param139][int32 peerCount N]` + `N × [char gameID[15], char connIP[16], u16 connPort, int32 rttMs, int32 probeCnt]` (`41` B/peer); `4` B mismatch: `[i32 0]`. |
 | **`32108`** | `0x7D6C` | **S2C** | `8` B | `0x0083DB10`, `0x00AA5F20` → `0x00AEE8E0` | `[int32 sessionToken (+0x00)][int32 targetUploadKbps (+0x04)]` — Starts State `4` bandwidth burst (`0x61`). |
 | **`32109`** | `0x7D6D` | **C2S** | `8 + 19*N` B / `4` B | `0x00AEFA40` / `0x0083DB10` | `[int32 sessionToken][int32 peerCount N]` + `N × [char gameID[15], int32 measuredUploadKbps]` (`19` B/peer); `4` B mismatch: `[i32 0]`. |
-| **`32110`** | `0x7D6E` | **S2C** | `213` B | `0x0083DC70`, `0x00AA6010` | `[int32 sessionToken][int32 isRelayHost][char hostGameID[15]]` + `10 × [char gameID[15], int32 pingGrade]` (`190` B; grades `1..8` → `1..5` bars). |
+| **`32110`** | `0x7D6E` | **S2C** | `213` B | `0x0083DC70`, `0x00AA6080` | `[int32 sessionToken][int32 isRelayHost][char hostGameID[15]]` + `10 × [char gameID[15], int32 pingGrade]` (`190` B; grades `1..8` → `1..5` bars). |
 | **`32112`** | `0x7D70` | **S2C** | `44` B | `0x0083E120`, `0x00AA61B0` | `[i32 token, i32 isRelayMode, u16 hostPort, char relayIP[16], u16 relayPort, i32 relaySessID, i32 matchRule, i32 goldenBall, i32 threeSecRule]`. |
 | **`32113`** | `0x7D71` | **C2S** | `10` B | `0x00AEFD10`, `0x0083E120` | `[int32 sessionToken (+0x00)][int32 status (+0x04: 0=OK, -1=fail)][uint16 boundLocalPort (+0x08)]`. |
-| **`32114`** | `0x7D72` | **S2C** | `22` B | `0x0083E6C0`, `0x00AA6660` → `0x00AEEB40` | `[int32 sessionToken (+0x00)][char hostIP[16] (+0x04)][uint16 hostPort (+0x14)]` — Direct P2P Client connect (State `6`). |
+| **`32114`** | `0x7D72` | **S2C** | `22` B | `0x0083E6C0`, `0x00AA6690` → `0x00AEEB40` | `[int32 sessionToken (+0x00)][char hostIP[16] (+0x04)][uint16 hostPort (+0x14)]` — Direct P2P Client connect (State `6`). |
 | **`32115`** | `0x7D73` | **C2S** | `8` B | `0x00AEFE90`, `0x0083E6C0` | `[int32 sessionToken (+0x00)][int32 status (+0x04: 0=connected, -1=timeout, -2=mismatch)]`. |
 | **`32118`** | `0x7D76` | **C2S** | `10` B | `0x00C6E650` → `0x00C72940` | `[uint16 failedOpcode (+0x00)][int32 wsaError (+0x02)][int32 sendRet (+0x06: `-1` send error / `-2` short write)]` — send-failure telemetry, **unreachable in this build** (`949/949` call sites dead; Vol 1 §2.7). |
 

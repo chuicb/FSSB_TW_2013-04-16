@@ -110,7 +110,7 @@ then `lea -0x534(%ebp),%ecx; push %ecx; push $0x104` — the string is handed to
 | `%s Start ` | progress log |
 | `%s CM_SMS 0x%x in 0x%x`, `%s CM_SMS_EAE …`, `%s CE_SEHF …`, `%s CE_SEHF_EAE …`, `%s 0x%x in 0x%x` | AhnLab diagnostic formats |
 
-**Correction to Pass 56.** That pass asserted the `movb` construction, then withdrew it after failing to find the sequence — because the search window ended at `0x00CD2000` while the bytes are at `0x00CCEF45`, **just past it**. The original assertion was right; the withdrawal was wrong. Restored here with the exact addresses. Recorded because a wrong *withdrawal* is as damaging as a wrong claim: it discards a true result.
+**Correction to Pass 56.** That pass asserted the `movb` construction, then withdrew it after failing to find the sequence — because the search window ended at `0x00CD2000` (`+0x40` of `0x00CD1FC0`, mid-instruction — a search bound, not a function entry) while the bytes are at `0x00CCEF45`, **just past it**. The original assertion was right; the withdrawal was wrong. Restored here with the exact addresses. Recorded because a wrong *withdrawal* is as damaging as a wrong claim: it discards a true result.
 
 **Standing rule (now fully earned):** a literal present in `FreeStyleU_DEVM.exe.c` is compiled into the binary, but may exist **only as instruction immediates**, never as data. Byte-scanning sections, or scanning the raw file, cannot find it. **Scan the disassembly for `movb`/`movl` immediate runs** before concluding a listing literal is not compiled. This is a scan-scope error, not a decompiler error: **`find(b"ASRY")` over `.rdata` or over the raw PE returns `-1` even though the string is present in the listing.**
 
@@ -1279,7 +1279,7 @@ Volume 09's notice listed "the `wasabii.com.tw` URLs" among values **not compile
 
 ### 27.2 The `/ASRY` mechanism — RESOLVED in Pass 57, and the withdrawal was my error
 
-Pass 55's entry asserted the string is built by `movb` immediates. Pass 56 withdrew that assertion after failing to reproduce it. **Pass 56 was wrong; Pass 55 was right.** The bytes are at `0x00CCEF45`, six consecutive `movb $imm8,-0x534..-0x52f(%ebp)` instructions spelling `/ASRY\0`. The Pass 56 search window ended at `0x00CD2000` — the target sits at `0x00CCEF45`, **just outside it**. A 4 KB window was mistaken for the whole function.
+Pass 55's entry asserted the string is built by `movb` immediates. Pass 56 withdrew that assertion after failing to reproduce it. **Pass 56 was wrong; Pass 55 was right.** The bytes are at `0x00CCEF45`, six consecutive `movb $imm8,-0x534..-0x52f(%ebp)` instructions spelling `/ASRY\0`. The Pass 56 search window ended at `0x00CD2000` (`+0x40` of `0x00CD1FC0`) — the target sits at `0x00CCEF45`, **just outside it**. A 4 KB window was mistaken for the whole function.
 
 Full detail, including the thirteen sibling strings constructed the same way, is in §3.2.
 
@@ -1844,7 +1844,7 @@ m_Udpsizepacking  (slot 95, displacement 0x17c, expected 1)
 
 Reading `0x28000` as the raw size makes `.data` appear to end at `0x011A9000`, which puts the `CClientOption` singleton storage `0x011B67F0` **outside every section** — it printed `NO SECTION CONTAINS 0x011B67F0`, which reads like the singleton does not exist and would overturn §35. It does not: the section simply has a `0x60000` **BSS tail**, present in VirtualSize and absent from the file, which is exactly the `vsize > rsize ⇒ BSS` case recorded in Pass 54. Use `SizeOfRawData` for file mapping, `VirtualSize` for address containment.
 
-The same pass also nearly recorded a wrong result from the mirror-image mistake: mapping the absolute VA `0x00AE8E10` as if it were an RVA lands `0x400000` bytes too far along and yields `4d fc 33` where the real prologue `55 8b ec` lives at `0x006E8E10`. **Section headers store RVAs.** The tool now verifies the `55 8b ec` prologue at the computed offset and **refuses to proceed** if it is absent — a mapping bug can no longer pass silently as a data result.
+The same pass also nearly recorded a wrong result from the mirror-image mistake: mapping the absolute VA `0x00AE8E10` as if it were an RVA lands `0x400000` bytes too far along and yields `4d fc 33` where the real prologue `55 8b ec` lives at file offset `0x006E8E10` (not a VA). **Section headers store RVAs.** The tool now verifies the `55 8b ec` prologue at the computed offset and **refuses to proceed** if it is absent — a mapping bug can no longer pass silently as a data result.
 
 ### 36.4 Where the chain now stands
 

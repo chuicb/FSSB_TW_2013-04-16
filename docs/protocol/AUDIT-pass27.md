@@ -39,7 +39,7 @@ and `sub_5C8D60` (`0x005C8D60`) is a two-store constant loader:
 
 ### 1.2 The two coder entry points were misaddressed
 
-`PROTOCOL_SPECIFICATION.md` §1 (the transport summary table) attributed the C2S coder to `0x00C78CF0` and the S2C coder to `0x00C78BE0`. Both addresses lie **inside the same function**, `sub_C78BA0` (entry `0x00C78BA0`, `ret $0x8` at `0x00C78E1D`). Corrected to `0x00C78BA0` (C2S/TX) and `0x00C78740` (S2C/RX), which is what Vol 1 had used all along. This was confined to two cells of one table, but it would have sent an implementer to the wrong half of a function.
+`PROTOCOL_SPECIFICATION.md` §1 (the transport summary table) attributed the C2S coder to `0x00C78CF0` (`+0x150` of `0x00C78BA0`) and the S2C coder to `0x00C78BE0` (`+0x40` of `0x00C78BA0`). Both addresses lie **inside the same function**, `sub_C78BA0` (entry `0x00C78BA0`, `ret $0x8` at `0x00C78E1D`). Corrected to `0x00C78BA0` (C2S/TX) and `0x00C78740` (S2C/RX), which is what Vol 1 had used all along. This was confined to two cells of one table, but it would have sent an implementer to the wrong half of a function.
 
 ### 1.3 The Observer opcode table (Vol 8 §2.2) — five of nine opcodes are absent from the binary
 
@@ -82,7 +82,7 @@ The rest of Vol 8 §2.2 now carries explicit `**not found in code**` / `*unverif
 
 ### 1.4 `TCPClientDisconnect` — invented behaviour
 
-Vol 1 listed `0x00C6E560` as `TCPClientDisconnect()`, and claimed it "calls `CTCPClient::Disconnect` (`0x00C728F0`), closes the WinSock handle, sets `m_bConnected = 0`, and enqueues internal local event `5` (`sub_C72E70(this, 5)`)".
+Vol 1 listed `0x00C6E560` (`+0x20` of `0x00C6E540`) as `TCPClientDisconnect()`, and claimed it "calls `CTCPClient::Disconnect` (`0x00C728F0`), closes the WinSock handle, sets `m_bConnected = 0`, and enqueues internal local event `5` (`sub_C72E70(this, 5)`)".
 
 Disassembly of the enclosing function `sub_C6E540` shows a single indirect call and no more:
 
@@ -95,7 +95,7 @@ c6e57d: movl $0x0,0x11faa60      ; clear the global
 
 ### 1.5 `ObsTCPConnect` — wrong function entirely
 
-Vol 1 listed `0x00C6E8F0` as `ObsTCPConnect(ip, port)`, described as connecting a second `CTCPClient` without the cipher handshake. `0x00C6E8F0` is inside `sub_C6E8E0`, whose full body is:
+Vol 1 listed `0x00C6E8F0` (`+0x10` of `0x00C6E8E0`) as `ObsTCPConnect(ip, port)`, described as connecting a second `CTCPClient` without the cipher handshake. `0x00C6E8F0` is inside `sub_C6E8E0`, whose full body is:
 
 ```c
 int __cdecl sub_C6E8E0(__int16 a1, unsigned __int16 a2, void *a3) {
@@ -116,7 +116,7 @@ That is a three-argument **send** forwarder (opcode, length, buffer) with a null
 - **`0x00C6E600`** (`B_COM_SEND`), **`0x00C72AF0`** (`CTCPClient::Send`), **`0x00C72F40`** (`ProcessCoderPacket`), **`0x005ECE70`** (`CInterfaceLayer::CommonTCP`), **`0x00C78660`** (peek), **`0x00C78E90`** (TX seq), **`0x00C78E50`** (RX tag check) — all exact function entries.
 - **Opcode counts**: `C2S = 247 + 166 = 413`, `S2C = 139 + 152 + 235 = 526`, matching the SPEC.
 - **`.rep` record layout**: the `138` B container-A element was re-derived from instructions in Pass 26 and matches the Vol 9 §12.2 table exactly (`14 + 31 × 4`).
-- **Numeric constants `16379` and `6621`** each occur exactly once in the image (`0x0107E4F6` in `.rdata`, `0x009815B6` in `.text`), and `48000.0f` exactly once (`0x010AFD2C`). These are traceable, not invented.
+- **Numeric constants `16379` and `6621`** each occur exactly once in the image (`0x0107E4F6` in `.rdata`, `0x009815B6` (`+0x36` of `0x00981580`) in `.text`), and `48000.0f` exactly once (`0x010AFD2C`). These are traceable, not invented.
 
 ---
 
@@ -127,7 +127,7 @@ That is a three-argument **send** forwarder (opcode, length, buffer) with a null
 3. **Observer opcode `9008`.** No code, no literal, no candidate function. Only the claim that it exists.
 4. **`9006` / `9007` semantics.** The literals exist as `case` labels in `sub_B0B290`, but their bodies were not traced in this pass; the "Stream Ready" and "Stream Error" descriptions are carried over and unconfirmed.
 5. **The `1.1f` version literal.** `sub_A02E60` returns the constant and `sub_A02E40` reads the stored field; the replay load path rejects any file whose stored version differs (`T_MSG_REPLAY_03`). No `.rep` sample exists to confirm what version real files carry.
-6. **`0x008937A5`, `0x00AE8D1C`** and similar remain in the non-entry list; they sit in large functions compiled with jump tables where a linear disassembly sweep loses synchronisation, so they are most likely call-site or data references rather than mis-attributed entry points. They are cited as *addresses within* a function, not as function identities, so no correction was applied.
+6. **`0x008937A5`, `0x00AE8D1C` (`+0xB3C` of `0x00AE81E0`)** and similar remain in the non-entry list; they sit in large functions compiled with jump tables where a linear disassembly sweep loses synchronisation, so they are most likely call-site or data references rather than mis-attributed entry points. They are cited as *addresses within* a function, not as function identities, so no correction was applied.
 
 ---
 
@@ -140,7 +140,7 @@ Values the client bakes in, as opposed to negotiating or deriving:
 | `0x453AB2F9`, `0x177EEA12` | `sub_5C8D60` (`0x005C8D60`) | Fixed cipher seed words; one `mov` each. Not negotiated. |
 | `1.1f` | `sub_A02E60`, `sub_A02E80` path | `.rep` version; also re-stamped by `sub_A02120` after serialising. |
 | `0x4000` (`16384`) | `CPacketComposer` | Buffer cap ⇒ `16,379` payload ceiling. Appears 1,457 times as a dword, so the cap value itself is not uniquely locatable by scan. |
-| `6621` | `0x009815B6` | Single occurrence; P2P max frame figure quoted in the SPEC. |
+| `6621` | `0x009815B6` (`+0x36` of `0x00981580`) | Single occurrence; P2P max frame figure quoted in the SPEC. |
 | `48000.0f` | `0x010AFD2C` | Audio sample rate used by `sub_A006E0`. Single occurrence. |
 | `0x212` (`530`) — actually `48000.0 × dt` | `sub_A006E0` | Rate conversion, not a magic constant of its own. |
 | `4000` / `2000` / `100` / `0x14` (`20`) | `sub_B0B290` | Observer adaptive-playback thresholds and sample counts. |
