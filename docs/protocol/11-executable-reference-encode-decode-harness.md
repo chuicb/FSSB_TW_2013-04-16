@@ -24,7 +24,7 @@ A server can be individually correct at all three layers and still desynchronise
 Each opcode gets a deterministic `N`-byte pattern where `N` is its documented payload length:
 
 - **`S2C`:** the fixed-length handlers of the Volume 10 §9.2 census (row-derived max `offset + width`) — `296` non-zero plus the `38` header-only, which are run as a **separate pass** so a `len == 0` regression cannot hide inside the non-zero set.
-- **`C2S`:** the `395` handlers whose master-table cell is a plain `` `N` B `` (the formula/variable senders are excluded by construction, see §3.2).
+- **`C2S`:** the `394` handlers whose master-table cell is a plain `` `N` B `` — plus `C2S 9156`, carried in the executed `395` (its cell is `20 + msgLen` B since Pass 105 and now classifies formula/variant, see §3.2).
 
 Two properties make this a real test rather than a tautology:
 
@@ -96,7 +96,7 @@ for op, n in S2C_SIZES:                       # 296 entries, Vol 10 sec 9.2
 
 ```python
 srv, cli = arm_pair()
-for op, n in C2S_SIZES:                       # 395 entries, Vol 3-4 sec 1
+for op, n in C2S_SIZES:                       # 395 entries as executed (Vol 3-4 sec 1 at the time; see sec 3.2)
     pl = bytes((i * 13 + op) & 0xFF for i in range(n))
     srv.decode_c2s(cli.encode_c2s(op, pl)) == (op, pl)
 ```
@@ -108,7 +108,7 @@ for op, n in C2S_SIZES:                       # 395 entries, Vol 3-4 sec 1
 | Largest payload in the set | `2,049` B (`C2S 20002` error-log upload) ⇒ `2,057` B frame |
 | `0`-payload frame size | `8` B (`C2S 2` / `C2S 10` / `C2S 12`) |
 
-**The excluded `C2S` senders.** The `18` senders whose cell is `K + ΣM_i·count_i` (`5001`, `5509`, `6035`, `6143`, `6147`, `6211`, `6310`, `6382`, `7900`, `8019`, `9302`, `10021`, `32107`, `32109`, …) are not skipped out of caution: their length is a function of runtime counts, so the meaningful test is the boundary `count = 0 / 1 / MAX`, which is exactly what a server must clamp. They are covered structurally in Vol 3–4 §2 and arithmetically in the same section's formula cells.
+**The excluded `C2S` senders.** The `19` senders whose cell is `K + ΣM_i·count_i` (`5001`, `5509`, `6035`, `6143`, `6147`, `6211`, `6310`, `6382`, `7900`, `8019`, `9302`, `10021`, `32107`, `32109`, … — the census pins the set) are not skipped out of caution: their length is a function of runtime counts, so the meaningful test is the boundary `count = 0 / 1 / MAX`, which is exactly what a server must clamp. They are covered structurally in Vol 3–4 §2 and arithmetically in the same section's formula cells. **`C2S 9156`** joined this set in Pass 105: its master-table cell described fixed `15` / `19` B sizes — the `+0x0F` and `+0x13` byte offsets misread as lengths; the sender emits `20 + msgLen` B (`1 <= msgLen <= 1023`), matching the section body, Vol 10 and the row's own short description. The run's own premise (plain cells) carried it; the recorded `395 / 395` is retained as the executed record, and the enforced classification is now `394` plain + `19` formula/variant cells (census-checked).
 
 ### 3.3 Every `S2C` payload as a `.rep` frame
 

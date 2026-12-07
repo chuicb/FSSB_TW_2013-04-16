@@ -409,7 +409,7 @@ Payload encryption and decryption are identical symmetric XOR operations using `
 
 ### 2.6 Complete Verified Reference Implementation (Python 3, Client & Server)
 
-> **Executed end-to-end in Volume 11:** this class was run against every documented payload (`334` `S2C` incl. the `38` header-only handlers, `395` fixed `C2S`) — `729/729` round-trips, `0` failures, from two armed sessions (`334` `S2C` frames incl. the `38` header-only, `395` `C2S`).
+> **Executed end-to-end in Volume 11:** this class was run against every documented payload (`334` `S2C` incl. the `38` header-only handlers, `395` fixed-body `C2S` as classified at run time) — `729/729` round-trips, `0` failures, from two armed sessions (`334` `S2C` frames incl. the `38` header-only, `395` `C2S`).
 
 The following self-contained reference implementation reproduces `CTCPPacketCoder` (`0x00C72F40`–`0x00C78EC6`) bit-for-bit for both Client and Server roles:
 

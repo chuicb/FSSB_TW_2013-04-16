@@ -40,7 +40,11 @@ def main():
     print('\n[A] arithmetic identities')
     chk(296 + 38 == 334, '296 + 38 == 334 sized S2C bodies')
     chk(334 * 15 + 3950 == 8960, '334 x 15 + 3,950 == 8,960 synthetic .rep bytes')
-    chk(296 + 38 + 395 == 729, '296 + 38 + 395 == 729 total round-trips')
+    # The executed run covered 395 C2S entries under the plain-cell premise as
+    # it stood at run time; `9156` was reclassified formula/variant in
+    # Pass 105 (cell `20 + msgLen` B), so the census now pins 394 plain +
+    # 19 variant. The executed 395 / 729 figures are kept as the run record.
+    chk(296 + 38 + 395 == 729, '296 + 38 + 395 == 729 total round-trips (executed run)')
 
     # ---- B. the census, re-derived from the master tables ----------------
     print('\n[B] master-table re-derivation (Vols 05-07)')

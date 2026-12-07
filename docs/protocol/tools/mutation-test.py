@@ -480,15 +480,37 @@ def _s2c_v10class(r):
     edit(r, p, o.replace(old, '| Exact fixed | `297` |', 1))
 
 def _c2s_variant(r):
-    # S2C 7900 is one of the 18 formula-cell senders excluded from Vol 11's
-    # 395-handler run. Make it look like a plain `4` B sender; the census
-    # must notice the count went 395 -> 396.
+    # C2S 7900 is one of the 19 formula-cell senders excluded from Vol 11's
+    # run. Make it look like a plain `4` B sender; the census
+    # must notice the count went 394 -> 395.
     p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     old = '| `4 + 4*count` B (`count <= 200`) | `0x00A2B7F0` |'
     new = '| `4` B (`0x4`) | `0x00A2B7F0` |'
     assert o.count(old) == 1
     edit(r, p, o.replace(old, new, 1))
+
+def _c2s_cell_unsupported(r):
+    # Pass 105, defect 40: 6053's master cell promised 15/19 B; both
+    # senders stage into a 17-byte buffer (17/21 with the Room int32).
+    # Re-introduce the 15 B literal; the detail-section coverage check
+    # [E] must refuse.
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `17` B (`0x11`) or `21` B (`0x15`) | `0x0081BD40`, `0x00A95C90` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| `15` B (`0x0F`) or `21` B (`0x15`) | `0x0081BD40`, `0x00A95C90` |', 1))
+
+def _c2s_formula_drift(r):
+    # Pass 105, defect 47: the 32107 subsystem formula drifted to
+    # 12 + 23*N while the section and Vol 10 document 12 + 41*N
+    # (41-byte per-peer records). Revert it; the subsystem-formula
+    # check [F] must refuse.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = 'P2P Peer Mesh RTT & Reachability Matrix Report (`12 + 41*N` B) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, 'P2P Peer Mesh RTT & Reachability Matrix Report (`12 + 23*N` B) |', 1))
 
 def _c2s_hex(r):
     # C2S 15001 is the auth login packet. Nudge its hex one off; the
@@ -584,6 +606,8 @@ CASES = [
     ('p2p-6708-verify: actor stride 48->44', 'p2p-6708-verify.py', _p2p6708_stride),
     ('payload-length-derive: uncounted residual 4->5', 'payload-length-derive.py', _pld3, ('--expect-uncounted', '4')),
     ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
+    ('c2s-payload-census: master cell re-promises 15 B (6053)', 'c2s-payload-census.py', _c2s_cell_unsupported),
+    ('c2s-payload-census: 32107 subsystem formula 41->23*N', 'c2s-payload-census.py', _c2s_formula_drift),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
