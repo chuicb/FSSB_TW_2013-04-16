@@ -171,17 +171,34 @@ def _doc_len(r):
     edit(r, p, o.replace('sub_C6F0E0(a1, &v14);', 'sub_C6F1A0(a1, &v14);', 1), 'cp936')
 
 def _disp_doc(r):
-    # Delete the opcode-1000 row from the P2P summary table. If 1000 is dispatched,
-    # dispatch-coverage must report it as undocumented and exit 1.
+    # Delete the opcode-1000 rows from the P2P summary tables AND its section
+    # heading. If 1000 is dispatched, dispatch-coverage must report it as
+    # undocumented and exit 1.
     p = VOL8
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
-    # opcode 1000 appears in TWO tables: the summary row AND the decomposer map.
-    # Deleting only the first left it documented, which is why the first version of
-    # this case survived - the tool was right, the mutation was incomplete.
+    # opcode 1000 appears in TWO tables: the master-index row AND the decomposer
+    # map, plus a `### P2P `1000`` section heading. Deleting only the first left
+    # it documented, which is why the first version of this case survived - the
+    # tool was right, the mutation was incomplete. The tightened witness now
+    # honours headings, so the heading must go too.
     lines = o.split('\n')
     out = [l for l in lines
            if not l.startswith('| **`1000`** | `0x03E8`')
-           and not l.startswith('| `1000` | `0x00A4E430`')]
+           and not l.startswith('| `1000` | `0x00A4E430`')
+           and not l.startswith('### P2P `1000`')]
+    assert len(out) == len(lines) - 3, 'expected to drop 3 lines, dropped %d' % (len(lines) - len(out))
+    edit(r, p, '\n'.join(out))
+
+def _disp_obs9001(r):
+    # Observer S2C opcodes exist ONLY as bold master-table rows in Vol 08 (no
+    # `###` heading), and they carry the dispatcher under test (sub_B0B290).
+    # Delete the 9001 row; the tightened witness must report it dispatched but
+    # undocumented and exit 1.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    lines = o.split('\n')
+    out = [l for l in lines if not l.startswith('| **`9001`** |')]
+    assert len(out) == len(lines) - 1, 'expected to drop 1 line, dropped %d' % (len(lines) - len(out))
     edit(r, p, '\n'.join(out))
 
 def _plane_p2p(r):
@@ -395,6 +412,7 @@ CASES = [
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
+    ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
     ('plane-coverage: strip P2P builder mentions', 'plane-coverage.py', _plane_p2p),
     ('payload-length-derive: corpus / derived-opcode census', 'payload-length-derive.py', _pld),
     ('pe-gate-bytecode-verify: slot 95 final store 1->0', 'pe-gate-bytecode-verify.py', _gate_slot95),

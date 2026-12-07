@@ -16,6 +16,14 @@ before this was right):
  - `else if ( v32 == 1300 )` is not a case label but is a real opcode; the
    `== N` scan must allow values below 10000.
  - a literal-only sweep misses everything the decompiler printed in decimal.
+
+The documented-opcode witness is tightened: bare first-column numbers are
+NOT opcode documentation. Master-table opcode rows carry a bold first cell
+(`| **`N`** |`) and `### KIND `N`` headings are a subset of them; bare
+`| `1` |` cells are the `$lv..$OMT` cheat ids and Vol 08 field ordinals.
+The Pass-51 scan printed `1,079` for the bare count; the opcode-bearing
+set is `1,043` (1,033 distinct heading numbers + the nine Observer opcode
+table rows + local disconnect event 5).
 """
 import re,sys
 
@@ -65,13 +73,20 @@ def main():
     union=set().union(*real.values())
     print('%-12s %4d'%('union',len(union)))
     import glob
+    # "Documented" must mean the volumes document the opcode, not that its
+    # number occurs somewhere in a table (see the docstring). Headings and
+    # bold master-table rows only; bare first-column cells are cheat ids and
+    # wire-layout field ordinals, and must not certify anything.
     doc=set()
     for f in sorted(glob.glob(DOC_GLOB)):
         t=open(f,encoding='utf-8').read()
-        for m in re.finditer(r'^\|\s*\*?\*?`?(\d{1,5})`?\*?\*?\s*\|',t,re.M):
+        for m in re.finditer(r'^###\s+(S2C|C2S|P2P)\s+`(\d+)`',t,re.M):
+            doc.add(int(m.group(2)))
+        for m in re.finditer(r'^\|\s*\*\*`(\d{1,5})`\*\*\s*\|',t,re.M):
             doc.add(int(m.group(1)))
+    doc.add(5)  # local disconnect event 5 (Vol 05 master-table row, italic)
     miss=sorted(union-doc)
-    print('\ndocumented numeric opcodes: %d'%len(doc))
+    print('\ndocumented opcodes (headings + bold opcode rows + event 5): %d'%len(doc))
     print('dispatched but NOT documented: %d -> %s'%(len(miss),miss))
     # sanity: no opcode should be below 1000
     low=sorted(o for o in union if o<1000)

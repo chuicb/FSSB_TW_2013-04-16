@@ -903,7 +903,7 @@ Inside an active match, `CLogicLayer_Game::TCP` (`0x00A28430`) is shared by all 
 
 Similarly, P2P UDP match dispatch is separated across the authoritative Host layer and the three polymorphic Peer match layers:
 - **`CLogicLayer_Host::sub_A4BE60` (`0x00A4BE60`, via `IFSP2PNetEventHandler::sub_A58E70` `a2 == 6`)**: Authoritative match Host P2P receiver (`72` RX switch cases; validates Peer-to-Host requests and relays broadcasts to connected peers).
-- **`CLogicLayer_Game::sub_A25300` (`0x00A25300`)**: Standard PVP Peer P2P receiver (`82` RX switch cases across jump-tables `1001..1304` and `6501..6708` plus `5014..5015` and `20005`).
+- **`CLogicLayer_Game::sub_A25300` (`0x00A25300`)**: Standard PVP Peer P2P receiver (`83` RX switch cases: jump-tables `1001..1304` (`47`) and `6501..6708` (`29`), direct-switch `1305`/`5011`/`5013`/`6500` (`4`), plus `1300`, `20005`, `20006` (`3`)).
 - **`CLogicLayer_GamePlayGround::sub_979E30` (`0x00979E30`)**: Street PlayGround Peer P2P receiver (`63` RX switch cases; adds `P2P 1305` and `6620..6633`, and overrides `P2P 1101` → `0x0097EB90` `ProcessPacket_UserLogin` and `P2P 1103` → `0x0097F360` `ProcessPacket_UserRequest`).
 - **`CLogicLayer_GamePractice::sub_989D30` (`0x00989D30`)**: Practice/Challenge Peer P2P receiver (`58` RX switch cases; shares `P2P 1305`, overrides `vtable + 244` `P2P 1300` → `0x00989B00`, and emits TX-only `P2P 1036` / `1037`).
 
