@@ -536,6 +536,24 @@ def _p2p6708_stride(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '| `28` | `+0x66+44*i+0x00` | `uint32` |', 1))
 
+def _pld3(r):
+    # Append a dead builder whose only writer is a runtime-width memcpy.
+    # The uncounted residual drifts 4 -> 5 and --expect-uncounted 4 must exit 1.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='utf-8', errors='replace').read()
+    dead = ('\n//----- (DEADBEEF) ------------------------------------------------\n'
+            'int __thiscall sub_DEADBEEF(int this, _DWORD *a2)\n'
+            '{\n'
+            '  unsigned __int16 v4[8192];\n'
+            '  int v5;\n'
+            '  v5 = 0;\n'
+            '  CPacketComposer::possible_ctor_or_dtor_0(v4, 1246);\n'
+            '  sub_C6F530((int)v4, dword_11B6CEC, v5);\n'
+            '  v5 = -1;\n'
+            '  return CPacketComposer::possible_ctor_or_dtor_2(v4);\n'
+            '}\n')
+    open(os.path.join(r, 'FreeStyleU_DEVM.exe.c'), 'a', encoding='utf-8', errors='replace').write(dead)
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -564,6 +582,7 @@ CASES = [
     ('gap-register-verify: defect-table drift 35->open', 'gap-register-verify.py', _reg_table),
     ('p2p-6708-verify: master cell reverts to 98+44', 'p2p-6708-verify.py', _p2p6708_cell),
     ('p2p-6708-verify: actor stride 48->44', 'p2p-6708-verify.py', _p2p6708_stride),
+    ('payload-length-derive: uncounted residual 4->5', 'payload-length-derive.py', _pld3, ('--expect-uncounted', '4')),
     ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),

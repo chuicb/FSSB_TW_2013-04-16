@@ -28,6 +28,14 @@ Pitfalls this encodes, all of which produced wrong answers before:
  - the writer table must be complete (00C6F880 was once missing);
  - writes whose size is a call-site argument, not a function constant
    (00C6F530 == memcpy, 3rd arg Size), are counted from the literal argument;
+   Call sites whose Size is NOT a literal are collected and now PRINTED as
+   the uncounted residual: `1101` (fn 0x00A30000, two `sub_C6F530` calls) is
+   the stage blob L_s and per-lobby L_p of the documented formula
+   `40 + L_s + sum(4 + L_p)`; `1244` (fn 0x00A4C900, two `sub_C6F0E0`
+   decomposer reads inside a TX window) is the echo builder that opens a
+   composer, reads two bytes of the incoming frame, stashes one in this+64
+   and emits zero composer writes. The expected residual is 4 writer calls;
+   `--expect-uncounted N` exits 1 when the count drifts.
  - a `for ( i = 0; i < CONST; ++i )` around writer calls multiplies the body by
    CONST -- 6621's 48 B is 6 x 8 B of straight-looking loop code;
  - ZERO-WRITE builders are reported, not dropped; an opcode with an empty
@@ -173,7 +181,6 @@ def derive(src,L,W):
             pos = after_end
         rem=seq[pos:]
         r_tot,r_n,r_unk=body_sum(rem); tot+=r_tot; n+=r_n; unknown+=r_unk
-        if n: out_unknown=unknown
         # Loop counts are constants in the listing; record them so an
         # op whose writes sit inside `for (...)` can be distinguished from
         # straight-line code -- the sum of a loop body's writes over-counts
@@ -271,6 +278,20 @@ def main():
         for r in sorted(ng): print(f'  op {r[0]:<6} derived {r[1]:<4} doc {r[2]}')
     for op, det in und:
         print(f'    op {op:<6} arm-dependent  {det}')
+    total_unknown = sum(len(e['unknown']) for entries in out.values() for e in entries)
+    print('\n=== uncounted non-literal widths (RX-family reads and runtime-width memcpys)')
+    print('  writer calls in composer windows whose size is not a literal: %d' % total_unknown)
+    for op in sorted(out):
+        for e in out[op]:
+            if e['unknown']:
+                print('    op %-6s fn 0x%s  %dx %s' % (op, e['fn'], len(e['unknown']), ', '.join(e['unknown'])))
+    if '--expect-uncounted' in sys.argv:
+        want = int(sys.argv[sys.argv.index('--expect-uncounted') + 1])
+        if total_unknown != want:
+            print('\n*** uncounted writes = %d, expected %d ***' % (total_unknown, want))
+            return 1
+        print('  expectation met: %d uncounted' % total_unknown)
+
     if '--explain' in sys.argv:
         print('\nper-builder detail for the unresolved ops:')
         for op in (6619,6621,6704,6708,1027,1031,20005):

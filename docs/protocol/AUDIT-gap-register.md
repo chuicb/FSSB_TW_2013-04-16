@@ -751,10 +751,23 @@ rows (prefix, stride, tail) and requires every surface to agree on the corrected
 keeps the historical figure, and the in-volume correction note is marked `formerly documented`. The
 suite stood at `45` going in; two new cases bring it to `47`, all caught. This pass adds defect `38`.
 
+## 5U. The deriver’s runtime-width residual is now printed and pinned
+
+The payload-length deriver has always *collected* the writer calls whose size is not a literal; it
+just never said so, and nothing could fail if that list changed. Pass 104 measures it: exactly **`4`**
+uncounted widths in **2** builders — `1101` (fn `0x00A30000`, two `sub_C6F530` calls) is `L_s` (stage
+blob) and `L_p` (per-lobby path), the runtime terms of Vol `08`’s `40 + L_s + Σ(4 + L_p)`; `1244`
+(fn `0x00A4C900`, two `sub_C6F0E0` RX-family reads inside a TX window) is the echo builder that opens
+a composer, stashes two bytes of the incoming frame in `this+64` and emits zero composer writes. The
+deriver now prints the residual table, carries a falsifiable `--expect-uncounted N` guard (`1` on
+drift), and a new mutation case appends a dead builder whose only writer is a runtime-width
+`sub_C6F530` (residual `4 → 5`). Hardening, not a defect — the suite stood at `47` going in and is
+now `48`, all caught. The defect tally is unchanged at `36`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `36` fixed defects · `0` open defects · `1` live doubt · `47` mutation cases, all caught.**
+**Tally: `36` fixed defects · `0` open defects · `1` live doubt · `48` mutation cases, all caught.**
