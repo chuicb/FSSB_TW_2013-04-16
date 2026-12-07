@@ -161,9 +161,24 @@ def main():
         chk(n_cases == reg_mut,
             'register mutation count matches mutation-test CASES length (%d vs %d)'
             % (reg_mut, n_cases))
-        for stale in (21, 25, 26, 28, 31, 32):
+        for stale in (21, 25, 26, 28, 31, 32, 41, 43, 44):
             chk(f'`{stale}/{stale}`' not in reg,
                 'register contains no stale `%d/%d` suite reference' % (stale, stale))
+        # H2. the advertised fixed count must be derivable from the table
+        if rt:
+            n_fixed = 0
+            for line in reg.splitlines():
+                m2 = re.match(r'^\| (\d+)(?:\u2013(\d+))? \| .* \| (fixed|retracted) \|$', line)
+                if not m2:
+                    continue
+                if m2.group(3) != 'fixed':
+                    continue
+                a = int(m2.group(1))
+                b = int(m2.group(2)) if m2.group(2) else a
+                n_fixed += b - a + 1
+            chk(n_fixed == reg_fixed,
+                'defect table re-derives the advertised tally (%d vs %d)'
+                % (n_fixed, reg_fixed))
 
     print()
     if fails:

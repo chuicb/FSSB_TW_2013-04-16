@@ -41,7 +41,7 @@ Every network call site and dispatcher jump table across `FreeStyleU_DEVM.exe` a
 | **Crash-Upload TCP (`errorreport.dll`)** | `3` `C2S` + `3` `S2C` | **`6`** (`C2S 10001, 24000, 24002`; `S2C 10004, 24001, 24003`) | `CDump` (`0x00FD5E80`/`0x00FD6490`/`0x00FD7010`, SEH `0x00FD8860`) → `errorreport.dll!SendErrorReport` (`0x10002780`, S2C switch `0x10003720`) | **Plaintext** `8`-byte Lurker TCP header (`SO_SNDBUF - 0x10C` chunks, `16 KB` cap; default `report.fsonline.com.tw:19001`) |
 | **In-Game Dynamic Ad (`CTricodClient` v2.5)** | `HTTP POST/GET` | **`4`** (`STATUS` `2, 4, 5, 6` + `?aaa=`) | `CADManager` (`0x009F1500`) → `CTricodClient` (region begins at entry `0x00CBA010`, `worker.igaworks.com:80`; *dormant in TW: `CInfoSys+6012 == 0`*) | `HTTP/1.0` `x-www-form-urlencoded` + `32`-hex MD5 `SIGN_KEY` → `<tricod_response>` XML |
 | **Match P2P / UDP (`IFSP2PNet*` / `Lurker`)** | `Bidirectional` | **`111`** (+ `4` `0x30/31/61/35` probes) | `IFSP2PNet*` (`0x00C6FA00` ENet / `0x010C215C` RakNet client vtable), `CLogicLayer_Game::P2P` (`0x00A25300`), `CLogicLayer_Host::P2P` (`0x00A4BE60`) | Per-match `RakNet` (`0`) / `UDP` (`1`) / `ENet` (`2`, cmd `0xFF82`) + `5`B `[sum, op, len]` inner hdr |
-| **Total Across Client Suite** | — | **`1,069` Wire / HTTP Opcodes** (+ `4` UDP probes) | — | — |
+| **Total Across Client Suite** | — | **`1,069` Wire / HTTP Opcodes** (+ `1` local disconnect event `5` + `4` UDP probes = **`1,074`** §1 headline) | — | — |
 
 ---
 
@@ -85,9 +85,9 @@ Every network call site and dispatcher jump table across `FreeStyleU_DEVM.exe` a
 single consolidated register of what is wrong, doubtful, hardcoded and unimplemented. The
 register, this SPEC section and the mutation-test case list are kept in agreement by
 `docs/protocol/tools/gap-register-verify.py` (exit `0`): the tool compares the advertised
-tally across the three files.
+tally across the three files and re-derives the fixed count from the register’s defect table itself.
 
-Current tally: **`31` fixed defects**, **`0` open defects**, **`1` live doubt** (only the
+Current tally: **`35` fixed defects**, **`0` open defects**, **`1` live doubt** (only the
 `.rep` on-disk observation — the format itself is derived from the writer's instructions
 in Audit §42–43), and the provenance of every hardcoded constant. See the register for the
 complete defect table and verification claims.

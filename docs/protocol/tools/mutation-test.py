@@ -499,6 +499,24 @@ def _c2s_hex(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '| **`15001`** | `0x3A9A` |', 1))
 
+def _sec2_total(r):
+    # the §2 Total row reverts to a figure its own component cells cannot
+    # produce; the totals-reconcile §2 check must refuse.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '**`1,069` Wire / HTTP Opcodes**'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '**`1,070` Wire / HTTP Opcodes**', 1))
+
+def _reg_table(r):
+    # one defect-table row flips from fixed to open. Register and SPEC tallies
+    # still agree, so only the new table re-derivation can catch it.
+    p = 'docs/protocol/AUDIT-gap-register.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = 'to `527` and verifies the guard | **documentation / synchronization** | fixed |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, 'to `527` and verifies the guard | **documentation / synchronization** | open |', 1))
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -523,6 +541,8 @@ CASES = [
     ('s2c-payload-census: header-only op 1302 -> 4 B', 's2c-payload-census.py', _s2c_zero),
     ('s2c-payload-census: Vol 10 exact-fixed class 296->297', 's2c-payload-census.py', _s2c_v10class),
     ('c2s-payload-census: variant cell op 7900 -> plain 4 B', 'c2s-payload-census.py', _c2s_variant),
+    ('totals-reconcile: §2 Total 1069->1070', 'totals-reconcile.py', _sec2_total),
+    ('gap-register-verify: defect-table drift 35->open', 'gap-register-verify.py', _reg_table),
     ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),

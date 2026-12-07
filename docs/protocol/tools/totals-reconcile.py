@@ -168,6 +168,67 @@ def main():
             fails.append('§2 plane table says %d distinct S2C opcodes but the headings measure %d'
                          % (said, len(s2c)))
 
+    # --- the §2 'Total Across Client Suite' row must sum its cells -------
+    print('\n=== §2 Total row')
+    cell_res = {}
+    cell_patterns = [
+        ('Primary C2S', r'\|\s*\*\*Primary Game TCP\*\*\s*\|\s*`C2S`\s*\|\s*\*\*`(\d+)`'),
+        ('Primary S2C', r'\|\s*\*\*Primary Game TCP\*\*\s*\|\s*`S2C`\s*\|\s*\*\*`(\d+)`'),
+        ('Observer C2S', r'\|\s*\*\*Observer Broadcast TCP\*\*\s*\|\s*`C2S`\s*\|\s*\*\*`(\d+)`'),
+        ('Observer S2C', r'\|\s*\*\*Observer Broadcast TCP\*\*\s*\|\s*`S2C`\s*\|\s*\*\*`(\d+)`'),
+        ('crash TCP', r'\*\*Crash-Upload TCP \(`errorreport\.dll`\)\*\*[^|]*\|[^|]*\|\s*\*\*`(\d+)`\*\*'),
+        ('IGA STATUS', r'\*\*In-Game Dynamic Ad \(`CTricodClient` v2\.5\)\*\*[^|]*\|[^|]*\|\s*\*\*`(\d+)`\*\*'),
+        ('P2P/UDP', r'\*\*Match P2P / UDP \(`IFSP2PNet\*` / `Lurker`\)\*\*[^|]*\|[^|]*\|\s*\*\*`(\d+)`\*\*'),
+    ]
+    for name, pat in cell_patterns:
+        m = re.search(pat, spec)
+        if not m:
+            fails.append('§2 cell for %s not found' % name)
+            print('  %-14s NOT FOUND' % name)
+            continue
+        cell_res[name] = int(m.group(1))
+        print('  %-14s %5d' % (name, cell_res[name]))
+    if len(cell_res) != len(cell_patterns):
+        print('  §2 component cells missing; total row not checked')
+    else:
+        want = {'Primary C2S': len(c2s), 'Primary S2C': len(s2c),
+                'Observer C2S': 4, 'Observer S2C': 5,
+                'crash TCP': len(err_ops), 'IGA STATUS': 4,
+                'P2P/UDP': len(p2p)}
+        for name, w in want.items():
+            if cell_res[name] != w:
+                fails.append('§2 %s cell says %d but measurement says %d'
+                             % (name, cell_res[name], w))
+        if len(observer) != 4 + 5:
+            fails.append('observer rows measure %d, expected 4 + 5' % len(observer))
+        srow = re.search(r'\|\s*\*\*Primary Game TCP\*\*\s*\|\s*`S2C`\s*\|[^\n]*', spec).group(0)
+        if 'local `5`' not in srow:
+            fails.append('§2 S2C row no longer names the excluded local event `5`')
+        comp_sum = sum(cell_res.values())
+        mtot = re.search(r'\*\*Total Across Client Suite\*\*[^|]*\|[^|]*\|\s*\*\*`([\d,]+)` Wire / HTTP Opcodes\*\*([^|]*)\|', spec)
+        if not mtot:
+            fails.append('§2 Total row not found')
+            print('  Total row      NOT FOUND')
+        else:
+            stated_total = int(mtot.group(1).replace(',', ''))
+            paren = mtot.group(2)
+            print('  component cells sum to %5d' % comp_sum)
+            print('  stated total          %5d' % stated_total)
+            if comp_sum != stated_total:
+                fails.append('§2 Total row says %d but its own component cells sum to %d'
+                             % (stated_total, comp_sum))
+            for token in ('local disconnect event', 'UDP probes'):
+                if token not in paren:
+                    fails.append('§2 Total row parenthetical omits the excluded %r' % token)
+            mhead = re.search(r'covers \*\*`([\d,]+)` distinct wire/HTTP opcodes\*\*', spec)
+            headline = int(mhead.group(1).replace(',', '')) if mhead else None
+            if headline is not None:
+                delta = headline - stated_total
+                print('  headline              %5d  (delta %d)' % (headline, delta))
+                if headline != stated_total + 1 + 4:
+                    fails.append('§2 total %d + local event 5 + 4 probes = %d, but the headline says %d'
+                                % (stated_total, stated_total + 5, headline))
+
     # --- the audit header must agree too ----------------------------------
     a = open('docs/protocol/AUDIT-inventory.md', encoding='utf-8').read()
     m2 = re.search(r'`([\d,]+)` opcodes, `(\d+)` rules', a)
