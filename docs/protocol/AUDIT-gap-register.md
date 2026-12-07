@@ -715,7 +715,27 @@ string fixed parts = **`3,950` B**, the documented `38`-opcode zero list verbati
 unclassifiable cells. This is a **hardening, not a defect**; the tally is unchanged.
 
 Two new mutation cases prove the guard is live: `1302` flipped to `4` B (header-only corruption) and Vol `10`’s
-`296` → `297` (document drift). The suite is now `41/41`, all caught. This pass adds no defect.
+`296` → `297` (document drift). The suite was `41/41`, all caught. This pass adds no defect.
+
+## 5S. The C2S 395-handler premise is now a tool as well
+
+Vol `11` round-trips “the `395` handlers whose master-table cell is a plain `` `N` B ``” and never checks one: `395`
+entries (“`395 entries, Vol 3-4 sec 1`”), `395/395` round-trips, the largest body `2,049` B (`C2S 20002`,
+`2049` B / `0x801` ⇒ `2,057` B frame), the uncoded `0`-B handshake pair `C2S 2/10/12`, and the `18` excluded senders
+whose cell is `K + ΣM_i·count_i` (`5001`…`32109`). Vol `10`’s frame-layer-harness row and the SPEC’s `729/729` rest on
+the same number. **Nothing had ever verified that the cell classification it relies on is correct.**
+
+Pass 101 adds `c2s-payload-census.py`: it parses the Vol `03`/`04` §1 master tables (`247` + `166`, header-matching),
+requires `413` rows / `413` distinct opcodes, hex⇔opcode, and an exact match between the documented detail headings and
+the master opcode set — then classifies every `Payload Size` cell. Exactly `395` are plain `` `N` B `` (including
+`2`/`10`/`12` at `0` B) and exactly `18` are variant/formula cells, their opcode set pinned to
+`{5001, 5509, 6035, 6143, 6147, 6211, 6310, 6316, 6382, 6440, 6444, 6450, 7900, 8019, 9302, 10021, 32107, 32109}` —
+the four Vol `11` does not spell out (`6316`, `6440`, `6444`, `6450`) being hidden in its own “…”, and every named op
+accounted for. The worked numbers reproduce: the largest plain body is `2,049` B (`C2S 20002`), frame `2,057` B;
+`0x801 = 2,049` ✓. Everything reproduces exactly — this is a **hardening, not a defect**; the tally is unchanged.
+
+Two new mutation cases prove the guard is live: `7900`’s variant cell flipped to a plain `4` B cell (counts `395`→`396`)
+and `15001`’s hex nudged `0x3A99`→`0x3A9A` (hex⇔opcode). The suite is now `43/43`, all caught. This pass adds no defect.
 
 ## 6. What this register does *not* claim
 
@@ -723,4 +743,4 @@ It is not a correctness proof. A row absent from §1 does not mean the claim is 
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `31` fixed defects · `0` open defects · `1` live doubt · `41` mutation cases, all caught.**
+**Tally: `31` fixed defects · `0` open defects · `1` live doubt · `43` mutation cases, all caught.**

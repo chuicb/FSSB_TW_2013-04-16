@@ -479,6 +479,26 @@ def _s2c_v10class(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '| Exact fixed | `297` |', 1))
 
+def _c2s_variant(r):
+    # S2C 7900 is one of the 18 formula-cell senders excluded from Vol 11's
+    # 395-handler run. Make it look like a plain `4` B sender; the census
+    # must notice the count went 395 -> 396.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `4 + 4*count` B (`count <= 200`) | `0x00A2B7F0` |'
+    new = '| `4` B (`0x4`) | `0x00A2B7F0` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _c2s_hex(r):
+    # C2S 15001 is the auth login packet. Nudge its hex one off; the
+    # opcode<->hex transcription guard must refuse.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`15001`** | `0x3A99` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`15001`** | `0x3A9A` |', 1))
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -502,6 +522,8 @@ CASES = [
     ('totals-reconcile: §1 Vol 06 cell 152->153', 'totals-reconcile.py', _vol06_cell),
     ('s2c-payload-census: header-only op 1302 -> 4 B', 's2c-payload-census.py', _s2c_zero),
     ('s2c-payload-census: Vol 10 exact-fixed class 296->297', 's2c-payload-census.py', _s2c_v10class),
+    ('c2s-payload-census: variant cell op 7900 -> plain 4 B', 'c2s-payload-census.py', _c2s_variant),
+    ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),

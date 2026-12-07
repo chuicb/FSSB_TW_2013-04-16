@@ -217,6 +217,7 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 | Axis | Coverage | Confidence |
 | :--- | :--- | :--- |
 | Payload lengths (`526` S2C) | `482` re-derived from detail rows; `480` exact, `1` variable, `1` known-special; §1 master tables census-checked by `tools/s2c-payload-census.py` — classes `296/186/38/4/1/1`, width distribution, `3,950` B fixed sum, `38` header-only list, `6030` duplicate rule, Vol `10` cross-check | **high** |
+| Payload lengths (`413` C2S) | `395` plain `N` B cells + `18` variant/formula cells (`5001`…`32109`); census-checked by `tools/c2s-payload-census.py` — `247`/`166` header counts, `413` rows/distinct, hex⇔opcode, detail-heading set match, excluded-sender set, Vol `11` worked numbers (`2,049` B `20002` ⇒ `2,057` B frame) | **high** |
 | C2S lengths (`413`) | stated vs master table, `0` conflicts | high |
 | Straight-line cursor chains | `241` sub-sections, `0` discontinuities | **high** |
 | Offsets vs handler bodies | `1,794 / 1,849` (`97.0 %`); residual `55` behind runtime-dependent starts, `0` shown wrong | high for the `97 %` |
