@@ -532,6 +532,26 @@ def _p2p_cf_vol01(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '`6707` `4 + 100·N`', 1))
 
+def _heading_hex(r):
+    # Pass 107: flip one C2S detail heading's hex transcription
+    # (### C2S `1003` (`0x03EB`) -> 0x03EC); the heading-hex check [B]
+    # must refuse.
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '### C2S `1003` (`0x03EB`)'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '### C2S `1003` (`0x03EC`)', 1))
+
+def _vol08_hex(r):
+    # Pass 107: flip one Vol 08 master-row hex (Observer 9001, 0x2329
+    # -> 0x232A) — the only master table the suite hex-checked nowhere.
+    # The new check [E] must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`9001`** | `0x2329` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`9001`** | `0x232A` |', 1))
+
 def _c2s_hex(r):
     # C2S 15001 is the auth login packet. Nudge its hex one off; the
     # opcode<->hex transcription guard must refuse.
@@ -630,6 +650,8 @@ CASES = [
     ('c2s-payload-census: 32107 subsystem formula 41->23*N', 'c2s-payload-census.py', _c2s_formula_drift),
     ('p2p-closedforms-verify: 6707 record reverts to 23 x u32 stats', 'p2p-closedforms-verify.py', _p2p_cf_6707_23),
     ('p2p-closedforms-verify: Vol 01 6707 closed form 104->100', 'p2p-closedforms-verify.py', _p2p_cf_vol01),
+    ('heading-hex-verify: C2S heading hex drifted 0x03EB->0x03EC', 'heading-hex-verify.py', _heading_hex),
+    ('heading-hex-verify: Vol 08 observer hex 0x2329->0x232A', 'heading-hex-verify.py', _vol08_hex),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),

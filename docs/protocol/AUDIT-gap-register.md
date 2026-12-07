@@ -830,10 +830,31 @@ Two new mutation cases pin the guard: re-adding `23 × u32 stats` must make
 must make `[C]` exit `1`. The suite stood at `50` going in and is now `52`,
 all caught. The defect tally moves `46 → 47`.
 
+## 5X. Hardening: every detail heading states its own opcode, cross-document
+
+Pass 106 left one transcription of the opcode space unchecked: the detail
+headings themselves (`### S2C `1302` (`0x0516`)`). The §1 master tables’
+`hex == opcode` guard covers the table; the headings are a second,
+independent transcription nothing read. Pass 107 adds
+`tools/heading-hex-verify.py`: it censuses all `1051` headings by plane
+(`413`/`527`/`111`), requires `hex == opcode` on each, requires the distinct
+`(plane, opcode)` heading set to equal each master table’s set (P2P := Vol
+`08` rows whose plane cell is not `C2S`/`S2C`; the `6030` duplicate stands),
+requires every TCP-tagged Vol `08` master row to name an opcode documented
+somewhere (`Vols 03–07`, or Vol `08` §2.2 for the `9000`–`9009` Observer
+range), and requires every Vol `08` master-row hex to be its opcode — the
+only master table nothing else hex-checked. All `1051` headings and `135`
+Vol `08` rows re-verify clean; this pass adds **no** defect.
+
+Two new mutation cases prove the guard is live: a C2S heading’s hex nudged
+`0x03EB → 0x03EC` fails `[B]`, Vol `08`’s Observer `9001` row nudged
+`0x2329 → 0x232A` fails `[E]`. The suite stood at `52` going in and is now
+`54`, all caught. The defect tally is unchanged at `47`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `47` fixed defects · `0` open defects · `1` live doubt · `52` mutation cases, all caught.**
+**Tally: `47` fixed defects · `0` open defects · `1` live doubt · `54` mutation cases, all caught.**

@@ -161,7 +161,7 @@ def main():
         chk(n_cases == reg_mut,
             'register mutation count matches mutation-test CASES length (%d vs %d)'
             % (reg_mut, n_cases))
-        for stale in (21, 25, 26, 28, 31, 32, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51):
+        for stale in (21, 25, 26, 28, 31, 32, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53):
             chk(f'`{stale}/{stale}`' not in reg,
                 'register contains no stale `%d/%d` suite reference' % (stale, stale))
         # H2. the advertised fixed count must be derivable from the table
