@@ -251,14 +251,14 @@ def _spec_tally(r):
     # passes. The gap-register verifier now compares SPEC's current tally with
     # the register; corrupt SPEC's fixed-defect count and it must go red.
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
-    edit(r, SPEC, o.replace('**`22` fixed defects**', '**`14` fixed defects**', 1))
+    edit(r, SPEC, o.replace('**`23` fixed defects**', '**`14` fixed defects**', 1))
 
 def _register_mutation_count(r):
     # The register is the advertised source of the executable suite's size; the
     # verifier now reads mutation-test.py's CASES length. Drift the register's
     # mutation count and the tool must go red.
     o = open(os.path.join(REPO, REGISTER), encoding='utf-8').read()
-    edit(r, REGISTER, o.replace('`31` mutation cases', '`30` mutation cases', 1))
+    edit(r, REGISTER, o.replace('`32` mutation cases', '`31` mutation cases', 1))
 
 def _rep_a_wire(r):
     # No .rep sample exists. The tool's evidence is its transcription of the
@@ -274,6 +274,23 @@ def _p2p_slot95_zero(r):
     p = LIST
     o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
     edit(r, p, o.replace('*(this + 95) = 1;', '*(this + 95) = 0;', 1), 'cp936')
+
+def _byte_semantics_mask(r):
+    # byte-semantics.py is a pass/fail verifier, not a census: one function that
+    # reads a wire byte and then tests it against a mask is enough to make [1]
+    # non-empty. Append a synthetic dead function and the tool must go red.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    synthetic = (
+        '\n//----- (00FADE00) --------------------------------------------------------\n'
+        'int sub_FADE00(int a1)\n'
+        '{\n'
+        '  int v1 = 0;\n'
+        '  sub_C6F0E0(a1, &v1);\n'
+        '  return v1 & 0x80;\n'
+        '}\n'
+    )
+    edit(r, p, o + synthetic, 'cp936')
 
 def _p2p_singleton_write(r):
     # The no-write-through-the-singleton half of the gate proof is the part
@@ -356,6 +373,7 @@ CASES = [
     ('rep-roundtrip-verify: A wire size 138 -> 137', 'rep-roundtrip-verify.py', _rep_a_wire),
     ('p2p-gate-verify: slot 95 final store 1 -> 0', 'p2p-gate-verify.py', _p2p_slot95_zero),
     ('p2p-gate-verify: write through CClientOption singleton', 'p2p-gate-verify.py', _p2p_singleton_write),
+    ('byte-semantics: decomposed byte used as a mask', 'byte-semantics.py', _byte_semantics_mask),
 ]
 
 def main():

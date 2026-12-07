@@ -33,9 +33,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 24 | **the Pass-87 updater chain was treated as one image when vol `09` cites two launcher-family PEs.** Its first `09` revision conflated the MD5 of the shipped `FSLauncher.exe` **file bytes** with the MD5 of the literal ASCII bytes `FSLauncher.exe`; described the launcher spawn range as process exit even though the range calls `0x00404AD0`, a shim to `MFC42.DLL` ordinal `4376`; treated the timer comparison as the post-increment value; treated worker result `1` as permission to proceed with the file swap instead of the `jne` path; and misfiled `_splitpath`/`sprintf` as part of the swap block. The `FSLauncherUpdator.exe` PE was also absent from the volume-09 classifier's image split until this pass, and absent from the mutation replica. The volume was rewritten from disassembly, `vol 01` line `29` now states that `FSLauncherVck_TWN.vck` Line 2 is the file-byte MD5, and the mutation harness copies both `FSLauncher.exe` and `FSLauncherUpdator.exe` | **structural / tool** | fixed |
 | 25 | **two surfaces that authority depends on drifted apart without any check noticing.** `PROTOCOL_SPECIFICATION.md` §3A still advertised `14` fixed defects / Pass-80 accounting after the register had advanced to `20`, while `docs/protocol/tools/gap-register-verify.py` claimed to re-verify the register but did not read it, the SPEC’s tally line, or the mutation-test case list; §5.3 also still advertised the old `21`-of-`21` suite total. The tool now cross-checks the SPEC tally against the register tally and the register’s mutation count against `mutation-test.py`’s `CASES`, rejects the stale slash-form suite totals for `21`, `25` and `26`, and the SPEC no longer claims a fixed `11`+3 tooling breakdown | **tool / documentation sync** | fixed |
 | 26 | **the mutation ledger itself named a tool that was not in it.** `AUDIT-inventory.md` Pass 76/77/78/79/80 recorded `rep-roundtrip-verify` as mutation-tested, but `mutation-test.py`’s `CASES` never contained a case for it; the gate premise check `p2p-gate-verify.py`—the one that proves the P2P arms are fixed at construction and never written through the CClientOption singleton—had no mutation coverage either. `rep-roundtrip-verify.py` now has an A-wire-size self-consistency case, and `p2p-gate-verify.py` has both a constructor-store case and a singleton-write case; the stale suite list now also rejects the `28`-of-`28` total | **tool / documentation synchronization** | fixed |
+| 27 | **the “untestable” pass/fail verifier was excused on a false premise.** Pass 89 wrote that no source mutation could manufacture a masked wire byte without changing semantics, but `byte-semantics.py` does not require a realistic binary—it requires one function-scoped destination that a decomposer fills and that is then combined with a mask. One synthetic dead function appended to the listing makes its `[1]` bucket non-empty and must make it exit `1`. `byte-semantics.py` now has that case; the verifier also rejects the `31`-of-`31` stale suite total | **tool / documentation synchronization** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test.
 
 ---
 
@@ -139,7 +140,7 @@ invisible — the same "computed then discarded" shape as the unprinted `impls d
 
 ### 5.3 Tools that were outside mutation testing
 
-All four are now covered; the suite is **`31/31`, all caught**:
+All four are now covered; the suite is **`32/32`, all caught**:
 
 | Tool | Mutation that proves the check is live |
 | :--- | :--- |
@@ -180,7 +181,7 @@ independently testable.
 
 All seven now name the enclosing function and state the branch offset, e.g.
 `` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
-property and fails if any returns; it is mutation-tested (`31/31`).
+property and fails if any returns; it is mutation-tested (`32/32`).
 
 Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
 as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
@@ -194,7 +195,7 @@ describe **FSLauncher.exe**, a different PE) and the `9` lines citing *file offs
 `docs/protocol/tools/cited-addr-classify.py` classifies each as **entry** (a `//----- (…)`
 marker, `7,353`), **boundary** (an instruction boundary, `79`), or **annotated interior**
 (`+0xNN` on the same line, `110`) — anything else is a hard failure. Part B re-verifies the
-wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`31/31`).
+wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`32/32`).
 
 This pass also repaired the register of the previous pass: `AUDIT-pass27.md` cited six
 interior addresses without the enclosing-function delta, and `AUDIT-gap-register.md` itself
@@ -271,7 +272,7 @@ Result on the current texts: `45` citations — `30` `.text` pointer sites, `14`
 `1` BSS storage, **`0` failures**. A first draft of this check demanded `>= 4` `.text` pointers
 in the first six dwords and would have rejected `0x010B641C` (the `CMacroChat` vtable) for the
 wrong reason; the uniform rule is slot 0 only, because slot 0 is all the class declares.
-It is mutation-tested (`31/31`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
+It is mutation-tested (`32/32`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
 an unannotated `0x010B3C24` ASCII-as-vtable line, the defect-21 failure exactly).
 
 ## 5D. Volume 09 — the last blanket exemption, and what it was hiding
@@ -336,7 +337,7 @@ interiors, `22` game-data citations contained in `.rdata`/`.data`/`.rsrc`; `12` 
 `.text` boundary citations and `20` Updator data citations contained in its sections; `93` launcher
 `.text` boundary citations, `1` string-verified launcher string site, `15` other contained
 launcher data citations, `100` counted values, `0` unexplained. The suite is mutation-tested
-for this path too (`31/31`, case “cited-launcher-classify: interior cite, no delta” — a bare
+for this path too (`32/32`, case “cited-launcher-classify: interior cite, no delta” — a bare
 `0x00C6E560` (`+0x20` of `0x00C6E540`) appended to vol `09` must fail; plus “cited-launcher-classify:
 Updator string-site mismatch” — a deliberately wrong literal at that Updator site must fail).
 
@@ -384,7 +385,7 @@ prior claims moved.
   either context because they overlap in address space. The mutation harness previously
   copied only `FSLauncher.exe` into its replica, so the current baseline exited `2`
   (`missing FSLauncherUpdator.exe`) rather than running; it now copies both, and the
-  `cited-launcher-classify` suite was `26` cases at Pass 87; it is `31/31` now, including the new Updator string-site case.
+  `cited-launcher-classify` suite was `26` cases at Pass 87; it is `32/32` now, including the new Updator string-site case.
 - **Checks on this pass:** `cited-launcher-classify.py` PASS, `mutation-test.py` PASS
   (`26` cases at Pass 87), `cited-addr-classify.py` PASS, `gap-register-verify.py` PASS,
   `totals-reconcile.py` PASS. The `.rep` file was not opened, and the `FSLauncherVck_TWN.vck`
@@ -430,23 +431,35 @@ size, and `p2p-gate-verify.py` has both a constructor-store mutation (`*(this + 
 and a synthetic same-object write through `dword_11B67F0` appended to the listing. Either must
 make the relevant tool exit `1`.
 
-The suite is `31/31`, all caught. This pass adds defect `26`; it does **not** rewrite the
+The suite was `31` at Pass 89. This pass adds defect `26`; it does **not** rewrite the
 historical inventory—its tallies remain an appendix of what each pass believed at the time.
 
-Two tool files remain outside the mutation suite, deliberately:
+At Pass 89, two tool files remained outside the mutation suite. Pass 90 re-examines the first
+of them in §5H; the second remains deliberately outside:
 
-- `byte-semantics.py` has a claim, but no source mutation can manufacture a masked/signed wire
-  byte without changing the semantics it is measuring; it stays documented, not counted.
+- `byte-semantics.py` was listed as untestable, but its claim is pass/fail and is falsifiable by
+  appending one decomposed byte used as a mask (§5H).
 - `field-writer-census.py` is a manual census whose exit status is the number of writes it
   finds, not a pass/fail verdict; it stays documented, not counted.
 
-No pass/fail verifier in `tools/` is now unrepresented in the suite.
+## 5H. The “untestable” verifier was not untestable
+
+Pass 90 challenged the one remaining pass/fail tool excused in §5G. `byte-semantics.py`
+prints whether any decomposer destination is later used with `& 0xNN` inside its own
+function. That predicate can be falsified with a dead function; realism is not required for
+a mutation case, only that the tool reaches the same code path it exists to check.
+
+The case appends a synthetic `sub_FADE00` that calls `sub_C6F0E0`, then combines the result
+with `0x80`. The tool’s `[1]` masked-destination census must become non-empty and the tool
+must exit `1`. The mutation is caught.
+
+The suite is `32/32`, all caught. This pass adds defect `27`. `field-writer-census.py` remains
+documented as a non-verifier; every pass/fail verifier in `tools/` is now in the suite.
 
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
-cannot move without new input; the two non-verifier tool files named in §5G are the only tools
-without mutation cases.
+cannot move without new input; `field-writer-census.py` is the only tool file without a mutation case, and it is not a pass/fail verifier.
 
-**Tally: `22` fixed defects · `0` open defects · `1` live doubt · `31` mutation cases, all caught.**
+**Tally: `23` fixed defects · `0` open defects · `1` live doubt · `32` mutation cases, all caught.**
