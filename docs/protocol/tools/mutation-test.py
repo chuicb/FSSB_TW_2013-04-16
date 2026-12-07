@@ -512,6 +512,26 @@ def _c2s_formula_drift(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, 'P2P Peer Mesh RTT & Reachability Matrix Report (`12 + 23*N` B) |', 1))
 
+def _p2p_cf_6707_23(r):
+    # Pass 106, defect 49: 6707's per-peer record was decomposed as
+    # "u32 playerId + u32 flag + 23 x u32 stats" = 100 B, contradicting
+    # its own 104 B claim. Re-introduce it; the check [A] must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `int32 N` (`+0x00`), then at `+0x04 + 104*i` per peer: `uint32` (`+0x00`) + `int32` (`+0x04`) + `24 × float32` (`+0x08..+0x64`) = `26` fields × `4` B = `104` B per player |'
+    new = '| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `u32 N`, then `N × (u32 playerId + u32 flag + 23 × u32 stats)` = `104` B per player |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _p2p_cf_vol01(r):
+    # Pass 106: Vol 01's frame-table note carries every closed form.
+    # Re-claim 6707 as 4 + 100·N; the surface cross-check [C] must refuse.
+    p = 'docs/protocol/01-transports-framing-and-crypto.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '`6707` `4 + 104·N`'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '`6707` `4 + 100·N`', 1))
+
 def _c2s_hex(r):
     # C2S 15001 is the auth login packet. Nudge its hex one off; the
     # opcode<->hex transcription guard must refuse.
@@ -608,6 +628,8 @@ CASES = [
     ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
     ('c2s-payload-census: master cell re-promises 15 B (6053)', 'c2s-payload-census.py', _c2s_cell_unsupported),
     ('c2s-payload-census: 32107 subsystem formula 41->23*N', 'c2s-payload-census.py', _c2s_formula_drift),
+    ('p2p-closedforms-verify: 6707 record reverts to 23 x u32 stats', 'p2p-closedforms-verify.py', _p2p_cf_6707_23),
+    ('p2p-closedforms-verify: Vol 01 6707 closed form 104->100', 'p2p-closedforms-verify.py', _p2p_cf_vol01),
     ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
     ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),

@@ -563,7 +563,7 @@ Six P2P opcodes do not have a fixed payload; §3 listed them as `Var (>=N B)`. E
 | `1300` | Peer → Host → Peers | **`2 + 2·slotCount`** | `sub_A1C920` — `u8 formationKind` + `u8 slotCountRaw` (`>> 1`), then `(u8 slot, u8 value)` per list node; `slotCount = 0..255` |
 | `6601` | Host → Peers | **`12 + 8·N`** (min) … **`12 + 12·N`** (max) | `sub_A468A0` — `3 × u32` prefix, then per player: `u32 playerId` + `u32 selfFlag` + **one or two** `u32` (the `dword_11B6A6C` branch can emit `+1` extra when `CInfoSys+6604 == 1` and a save slot is armed) |
 | `6704` | Peer → Host | **`3`** or **`22`** | `sub_A378D0` — `u8` ×`3`; if `sub_A389A0()` (all peers ready) returns non-zero, `+u32` `+char[15]` ⇒ `22` |
-| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `u32 N`, then `N × (u32 playerId + u32 flag + 23 × u32 stats)` = `104` B per player |
+| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `int32 N` (`+0x00`), then at `+0x04 + 104*i` per peer: `uint32` (`+0x00`) + `int32` (`+0x04`) + `24 × float32` (`+0x08..+0x64`) = `26` fields × `4` B = `104` B per player |
 | `6708` | Host → Peers | **`0`** (req) / **`102 + 48·N`** (`110 + 48·N` with the TW tail) | `sub_A3A220` — `2×i32 + 2×u8 + 2×u32 + 17×f32 + 4×i32` = `102`-B fixed prefix ending at `+0x62 int32 actorCount` (the `for (i = 0; i < v50; ++i)` bound), then per player `u32 + 6×f32 + 3×i32 + u32 + f32` = `48` B at a `48`-B stride, then the optional `2 × u32` TW tail (`+8` when `dword_11B6A6C`) (§3) |
 
 Two of these were previously mis-bounded and are now exact:
