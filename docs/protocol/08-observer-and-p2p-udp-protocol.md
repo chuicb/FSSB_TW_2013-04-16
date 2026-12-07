@@ -149,10 +149,10 @@ Enabled in Taiwan by `m_Observer == 1` (`dword_11B69A0`) and `m_FullObserver == 
 
 1. **Broadcaster Role (Match Host uploading live match stream):**
    - Connects plaintext TCP to `(obsIp, obsPort)` from Primary TCP `S2C 8060` and immediately sends **`OBS C2S 9000`** (`0` bytes) (`sub_B0AEE0` at `0x00B0AEE0`).
-   - Observer Server replies with **`OBS S2C 9001`** (`12` bytes: `[uint32 unk0, uint32 roomStreamIdA, uint32 roomStreamIdB]`) (`sub_B0C140` at `0x00B0C140`).
+   - Observer Server replies with **`OBS S2C 9001`** (`12` bytes: `[uint32 unk0, uint32 roomStreamIdA, uint32 roomStreamIdB]`) (`sub_B0BE80` (`+0x2C0`) at `0x00B0C140`).
    - Upon receiving `OBS S2C 9001`, the Broadcaster **immediately forwards `(roomStreamIdA, roomStreamIdB)` over Primary Encrypted TCP via `C2S 8061`** (`8` bytes: `[uint32 roomStreamIdA, uint32 roomStreamIdB]`) so the Game Server can advertise the live match stream to spectators!
    - Throughout the match, every P2P packet sent/processed by the Host is mirrored to the Observer Server inside **`OBS C2S 9004`** (`sub_B0BD80` at `0x00B0BD80`).
-   - When the match ends, the Broadcaster sends **`OBS C2S 9009`** (`0` bytes) (`sub_B0BE70`) and closes Observer TCP.
+   - When the match ends, the Broadcaster sends **`OBS C2S 9009`** (`0` bytes) (`sub_B0BE50` (`+0x20`)) and closes Observer TCP.
 
 2. **Viewer / Spectator Role (Client watching a delayed or live match):**
    - Requests spectating on Primary TCP (`C2S 8062` / `8064`), receives `(obsIp, obsPort, streamIdA, streamIdB)` via Primary TCP (`S2C 8063` / `8065`).

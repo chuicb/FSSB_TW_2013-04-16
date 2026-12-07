@@ -26,6 +26,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 17 | `rep-roundtrip-verify.py` declared `B_SLOT` and never asserted it | **tool** | fixed |
 | 18 | `payload-length-derive.py` had no zero-agreement guard — a broken parse would print `agree 0` and exit `0` | **tool** | fixed |
 | 19 | `opcode-spelling-census.py` ended with an unconditional `return 0` — a census that could not fail, so it could not detect a broken parse | **tool** | fixed |
+| 20 | **seven `sub_XXXXXX` names cited an address INSIDE another function**, presented as if they were routines of their own | **structural** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code.
@@ -150,6 +151,35 @@ count and that the non-literal residual stays small. That is defect 19.
 `1,051` section headings (`1,050` distinct — `S2C 6030` is documented twice), and **every
 one cites at least one code address**. There are no purely-prose opcode sections.
 
+## 5A. Cited function names that were not function entries
+
+Pass 83 added the first check of a property nobody had tested: **does every `sub_XXXXXX` the
+volumes cite point at a function entry?** Of `1,697` distinct cited names, **seven were interior
+addresses** — branch targets written up as if they were standalone routines.
+
+| Cited | Actually inside | Delta |
+| :--- | :--- | ---: |
+| `sub_5B84B0` | `sub_5B8380` | `+0x130` |
+| `sub_5BD3E0` | `sub_5BD390` | `+0x50` |
+| `sub_601DE0` | `sub_601480` | `+0x960` |
+| `sub_8EEFE0` | `sub_8EEFA0` | `+0x40` |
+| `sub_953BE0` | `sub_953790` | `+0x450` |
+| `sub_B0BE70` | `sub_B0BE50` | `+0x20` |
+| `sub_B0C140` | `sub_B0BE80` | `+0x2C0` |
+
+**Why it matters beyond tidiness.** A re-implementation that copies `sub_B0C140` looks for a
+routine at `0x00B0C140` and finds the middle of `sub_B0BE80`. The behaviour is real, but it lives
+in the enclosing function reached through a branch — not callable from outside, and not
+independently testable.
+
+All seven now name the enclosing function and state the branch offset, e.g.
+`` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
+property and fails if any returns; it is mutation-tested (`22/22`).
+
+Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
+as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
+`+0x2C0` inside `sub_B0BE80`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
@@ -157,4 +187,4 @@ means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the 
 cannot move without new input, and §5's untested tools are the only items that could still
 produce a surprise from existing inputs.
 
-**Tally: `15` fixed defects · `0` open defects · `1` live doubt · `21` mutation cases, all caught.**
+**Tally: `16` fixed defects · `0` open defects · `1` live doubt · `22` mutation cases, all caught.**

@@ -83,6 +83,13 @@ def main():
     chk(nob == [1200, 6616, 6706, 6707, 20006],
         'exactly [1200, 6616, 6706, 6707, 20006] (got %s)' % nob)
 
+    # ---- B2. every cited sub_ name is a real function ENTRY (Pass 83, defect 20)
+    print('\n[B2] cited function names resolve to entry points')
+    entries = {m.group(1).upper()[-6:] for m in re.finditer(r'//----- \(([0-9A-F]{8})\)', src)}
+    cited = {m.group(1).upper() for m in re.finditer(r'sub_([0-9A-Fa-f]{6})\b', docs)}
+    interior = sorted(cited - entries)
+    chk(not interior, 'no cited name is an interior address (found %s)' % interior)
+
     # ---- F2. the 5 builder-less P2P opcodes: each has a documented path
     print('\n[F2] why those 5 have no ctor_0 session')
     chk(len(re.findall(r'\b6616\b', src)) == 0,

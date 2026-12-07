@@ -218,6 +218,13 @@ def _spell(r):
     # guard at all and would have exited 0 on exactly this corruption.
     edit(r, 'FreeStyleU_DEVM.exe.c', 'int main(void){return 0;}\n')
 
+def _cited(r):
+    # Reintroduce one of the seven interior addresses as if it were a function. The
+    # resolver must fail; before Pass 83 nothing checked cited-name resolution at all.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o.replace('sub_B0BE80', 'sub_B0C140', 1))
+
 LUA = 'work_dreamAI/Script/system_const.lua'
 VOL2 = 'docs/protocol/02-anticheat-options-and-core-structs.md'
 
@@ -256,6 +263,7 @@ CASES = [
     ('pe-gate-compare-forms: gate compare $0x0 -> $0x1', 'pe-gate-compare-forms.py', _gate_form),
     ('pe-call-sequence: builder 1000 writer width changed', 'pe-call-sequence.py', _callseq),
     ('opcode-spelling-census: source truncated to a stub', 'opcode-spelling-census.py', _spell),
+    ('cited-va-resolve: reintroduce interior address B0C140', 'cited-va-resolve.py', _cited),
 ]
 
 def main():
