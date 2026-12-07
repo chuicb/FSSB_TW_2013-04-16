@@ -256,6 +256,16 @@ def _updator_string(r):
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
     edit(r, p, o + '\n### FSLauncherUpdator string-site mutation\nLegacy note: `"Update Fail!!"` lives at `0x00403020`.\n')
 
+def _harness_roundtrip(r):
+    # Vol 11 was added without re-accounting for it; the front page advertised
+    # `730` and everywhere else inflated the `38` header-only handlers. The new
+    # verifier now re-derives the census from the master tables and pins the
+    # SPEC's round-trip total. Drift it and the tool must go red.
+    import re as _re
+    o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
+    o2 = _re.sub(r'`\d+` opcode round-trips', '`730` opcode round-trips', o, count=1)
+    edit(r, SPEC, o2)
+
 def _spec_tally(r):
     # PROTOCOL_SPECIFICATION.md §3A advertised stale defect totals for several
     # passes. The gap-register verifier now compares SPEC's current tally with
@@ -403,6 +413,7 @@ CASES = [
     ('p2p-gate-verify: write through CClientOption singleton', 'p2p-gate-verify.py', _p2p_singleton_write),
     ('byte-semantics: decomposed byte used as a mask', 'byte-semantics.py', _byte_semantics_mask),
     ('field-writer-census: added slot-158 writer', 'field-writer-census.py', _field_writer_slot158, ['--slot', '158', '--expect', '16']),
+    ('harness-accounting-verify: SPEC round-trip drift 729->730', 'harness-accounting-verify.py', _harness_roundtrip),
 ]
 
 def main():

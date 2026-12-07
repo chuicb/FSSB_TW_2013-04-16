@@ -222,7 +222,7 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 | Offsets vs handler bodies | `1,794 / 1,849` (`97.0 %`); residual `55` behind runtime-dependent starts, `0` shown wrong | high for the `97 %` |
 | Type vs stated width | `2,776 / 2,776` consistent | high |
 | Cross-volume consistency | `0` length/hex/handler-VA/label conflicts; each opcode detailed in exactly one volume | high |
-| Header permutations + key schedule | round-trip on `3` vectors; `767/767` harness frames | **high** |
+| Header permutations + key schedule | round-trip on `3` vectors; `729/729` harness frames | **high** |
 | `HSUpdate.env` cipher | `18/18` records, `348/348` bytes | **high** |
 | `.rep` layout | read from writer only, **no sample** | **low** → §4.1 |
 | Observer `9000`–`9009` | `9 / 10` opcodes located (only `9003` absent); direction settled by `sub_C6E8E0` / `sub_B0B290` | **high** (was **low**) |

@@ -78,7 +78,7 @@ def read_record(buf, off=0):                  # -> (op, payload, ms, next_off)
 ```python
 srv, cli = arm_pair()
 ok = 0
-for op, n in S2C_SIZES:                       # 334 entries, Vol 10 sec 9.2
+for op, n in S2C_SIZES:                       # 296 entries, Vol 10 sec 9.2
     pl = bytes((i * 7 + op) & 0xFF for i in range(n))
     fr = srv.encode_s2c(op, pl)               # 8-byte coded header + body
     ok += cli.decode_s2c(fr) == (op, pl)
@@ -86,8 +86,8 @@ for op, n in S2C_SIZES:                       # 334 entries, Vol 10 sec 9.2
 
 | Metric | Result |
 | :--- | ---: |
-| Non-zero opcodes exercised | `334` |
-| Round-trips exact (`op` + payload) | **`334 / 334`** |
+| Non-zero opcodes exercised | `296` |
+| Round-trips exact (`op` + payload) | **`296 / 296`** |
 | Header-only opcodes exercised | `38` |
 | Round-trips exact (`op` + empty payload) | **`38 / 38`** |
 | Frame growth | `+8` B always: `0` B ⇒ `8` B, `9` B ⇒ `17` B, `487` B ⇒ `495` B |
@@ -112,12 +112,12 @@ for op, n in C2S_SIZES:                       # 395 entries, Vol 3-4 sec 1
 
 ### 3.3 Every `S2C` payload as a `.rep` frame
 
-Feeding all `372` sized `S2C` bodies (`334` non-zero + `38` header-only) through the `.rep` writer — the format is opcode-agnostic (Vol 9 §12) — yields:
+Feeding all `334` sized `S2C` bodies (`296` non-zero + `38` header-only) through the `.rep` writer — the format is opcode-agnostic (Vol 9 §12) — yields:
 
 | Metric | Result |
 | :--- | ---: |
-| Records written | `372` |
-| Synthetic `.rep` size | `9,530` B (= `372 × 15` B framing + summed payloads) |
+| Records written | `334` |
+| Synthetic `.rep` size | `8,960` B (= `334 × 15` B framing + `3,950` B summed payloads) |
 | Cursor desynchronisations on read-back | **`0`** |
 
 `len` in each record is `payloadLen + 5`, and the embedded blob is byte-identical to a live `CPacketComposer` frame, so the same buffer feeds straight back into `sub_C6EF10` with no translation.
@@ -127,7 +127,7 @@ Feeding all `372` sized `S2C` bodies (`334` non-zero + `38` header-only) through
 ## 4. Interop Contract Extracted From the Run
 
 1. **`S2C 11` must be built by `build_s2c_11_handshake`, never re-framed.** Its body is `[3 pad][u32 skey^0x453AB2F9][u32 ckey^0x177EEA12][5 pad]` and it travels **uncoded** (`[u32 0][u16 11][u16 len]`). Running those 16+ bytes through `encode_s2c` produces a frame the client rejects *before* it can derive keys, because RX is armed only after this packet parses.
-2. **The coder is stateless per frame, stateful per session.** `tx_seq`/`rx_seq` step on every frame, so a server that skips a frame (a dropped heartbeat) desynchronises the **tag**, not the payload. The harness serves `372` `S2C` frames from a single armed pair with no reset (and a second pair for `395` `C2S` frames) — the only usage pattern the client supports.
+2. **The coder is stateless per frame, stateful per session.** `tx_seq`/`rx_seq` step on every frame, so a server that skips a frame (a dropped heartbeat) desynchronises the **tag**, not the payload. The harness serves `334` `S2C` frames from a single armed pair with no reset (and a second pair for `395` `C2S` frames) — the only usage pattern the client supports.
 3. **`0`-byte payloads are first-class on both planes.** `C2S 2/10/12` and the `38` header-only `S2C` encode to a bare header; there is no "empty means absent" convention anywhere in the coder, the composer or the `.rep` writer.
 
 ---
@@ -160,7 +160,7 @@ Volume 9 §12 derives the `.rep` layout from the **writer**, because no sample f
 
 | Layer | Status before | This pass |
 | :--- | :--- | :--- |
-| Frame record (`sub_A022C0`) | tested (§12.5, `372` records, `9,530` B, `0` desyncs) | re-exercised inside the new harness |
+| Frame record (`sub_A022C0`) | tested (§12.5, `334` records, `8,960` B, `0` desyncs) | re-exercised inside the new harness |
 | **Scalar header + container A + container B** | **never round-tripped** | **proved (8 cases)** |
 | **Element-A 45-write / 138-byte layout** | asserted from the writer | **re-derived part-by-part and asserted in code** |
 

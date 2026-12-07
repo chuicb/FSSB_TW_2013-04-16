@@ -36,9 +36,10 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 27 | **the “untestable” pass/fail verifier was excused on a false premise.** Pass 89 wrote that no source mutation could manufacture a masked wire byte without changing semantics, but `byte-semantics.py` does not require a realistic binary—it requires one function-scoped destination that a decomposer fills and that is then combined with a mask. One synthetic dead function appended to the listing makes its `[1]` bucket non-empty and must make it exit `1`. `byte-semantics.py` now has that case; the verifier also rejects the `31`-of-`31` stale suite total | **tool / documentation synchronization** | fixed |
 | 28 | **the “manual census” was a broken writer finder, not merely an unclassified tool.** Its regexes accepted `==` as an assignment, captured across new-line boundaries, resolved the listing relative to the caller’s working directory, read it with the wrong encoding, and returned the number of writes as the process exit status. It now resolves the listing from its own path, reads cp936, requires an assignment operator (`=` not part of a comparison), limits right-hand sides to one line, suppresses zero/`nullptr` stores, exits `0` for a completed census, and accepts `--expect N` to make the result falsifiable. A dead slot-158 writer appended in a mutation must make it exit `1`; the verifier also rejects the `32`-of-`32` stale suite total | **tool** | fixed |
 | 29 | **the harness’s “repo byte-identical” witness was narrower than its claim.** `mutation-test.py` hashed a named handful of files (the game PE/listing, the SPEC, the register, two volumes and the Lua constants) but not the launcher-family PEs, the tool sources, or the rest of the documentation/evidence tree; a modification anywhere else would still print `repo byte-identical: True`. It now hashes every evidence file in `docs/`, `work_dreamAI/`, the launcher-family PEs, the game PE/listing and top-level Markdown. The asset/pak archives remain outside the replica and outside this witness by construction; the check prints `evidence files byte-identical`, not an unqualified repository claim | **tool / documentation synchronization** | fixed |
+| 30 | **the front page was never re-accounted for Volume 11.** The SPEC lists Vol `11` under “Volume”, yet the intro still claimed “**`10`** modular volumes” (there are **`11`**, both as table rows and as `docs/protocol/` files), and every harness number Vol `01`, Vol `10`, Vol `11`, the SPEC and the inventory’s confidence ledger carried was inflated by the same slip: the `38` header-only `S2C` handlers were counted twice — `334` were treated as non-zero and added to `38` again, yielding `372` sized bodies, a `372 × 15 + 3,950 = `9,530` B` synthetic `.rep`, `767/767` round-trips (`334+38+395`, counting the `38` twice) and a SPEC Vol-11 row advertising `730` opcode round-trips (matching nothing). The census both files quote as their authority was self-consistent — `296` exact fixed (`293` pure `N B` + `3` `N B + NUL-terminated string` whose `READ` rows are fixed) + `38` header-only = `334` in all, fixed non-zero payload sum `3,950` B, `296 + 38 + 395 = `729` round-trips, `334 × 15 + 3,950 = `8,960` B` — and the master tables re-derive it mechanically. All occurrences corrected; `harness-accounting-verify.py` now re-derives the census from the three `S2C` master tables and pins the corrected figures in all five files | **numeric / documentation synchronization** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
-does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had.
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`).
 
 ---
 
@@ -499,10 +500,52 @@ cases now use regular expressions over the current numbers rather than fixed lit
 
 The mutation suite remains `33/33`, all caught. This pass adds defect `29`.
 
+
+## 5K. The Vol-11 harness accounting was inflated by counting the header-only set twice
+
+Pass 93 re-derived the Volume 11 numbers from the census in Vol 10 §9.2 and from the three `S2C`
+master tables. The census is self-consistent and mechanically reproducible:
+
+- `526` handlers: `296` exact fixed non-zero (`293` pure `` `N` B `` cells + `6212`/`9157`/`9158`,
+  whose `N B + NUL-terminated string` shape is read through `READ` rows of fixed width),
+  `38` proven header-only (`` `0` B ``), `186` prefix + variable rows,
+  `4` length-parameterised (`a3`/`a4`), `2` conditional/formula (`6496`, `8713`).
+- The fixed non-zero payload bytes sum to `3,950` B — the same figure Vol 10 prints as a coverage
+  metric — and `334 × 15 + 3,950 = `8,960` B`.
+
+Vol 11 §2 quoted this split correctly. Every other surface that quoted the totals quoted them wrong,
+all in the same direction — the `38` header-only handlers were counted twice:
+
+- **Vol 11** §3 annotated `S2C_SIZES` as `# 334 entries` and reported `334 / 334` non-zero round-trips;
+  §3.3 fed `372` sized bodies (`334` “non-zero” + `38` header-only) and billed the synthetic `.rep` at
+  `9,530` B (`372 × 15 + 3,950`); §4 served `372` frames from the armed pair; §7.2 recorded `372`
+  records / `9,530` B.
+- **Vol 10** §6’s confidence table advertised `334/334` + `38/38` + `395/395` and `372` records /
+  `9,530` B (double-adding the `38` to the `334`).
+- **Vol 01** §2.6 advertised `767/767` round-trips.
+- **The SPEC** front page advertised `730` opcode round-trips in the Vol-11 row while its §34
+  advertised `767/767`, `334/334` + `38/38`, `372` sized bodies and `9,530` B — and still claimed
+  `10` modular volumes while listing Vol `11`.
+- **The inventory** confidence ledger advertised `767/767` harness frames. That one token was
+  corrected to `729/729`; the inventory remains otherwise unchanged, as historical.
+
+The corrected figures are forced by the census: **`296/296` fixed `S2C`, `38/38` header-only and
+`395/395` `C2S` — `729/729` in total**; **`334` sized bodies** through the `.rep` writer;
+**`334 × 15 + 3,950 = `8,960` B`**; **`334` records**, `0` cursor desynchronisations.
+
+A new tool, `harness-accounting-verify.py`, re-derives the census from the three master tables,
+asserts the arithmetic identities, and then requires the corrected literals in the SPEC (front
+page, Vol-11 row, §34), Vols 01/10/11 and the inventory ledger while forbidding the stale ones —
+including the front-page volume count (`11` table rows == `11` numbered volumes == the stated
+`11`). It reads no binary; these numbers are documentation accounting, and the tool says so. Its
+mutation case corrupts the SPEC’s round-trip total (`729` → `730`); the tool must exit `1`.
+
+The suite is now `34/34`, all caught. This pass adds defect `30`.
+
 ## 6. What this register does *not* claim
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `25` fixed defects · `0` open defects · `1` live doubt · `33` mutation cases, all caught.**
+**Tally: `26` fixed defects · `0` open defects · `1` live doubt · `34` mutation cases, all caught.**

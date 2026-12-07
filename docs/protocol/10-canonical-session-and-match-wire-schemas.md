@@ -329,7 +329,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `32118` telemetry guard | `949/949` call sites dead (guard variable only ever literal `0`; `0` live) | machine census, Vol 1 §2.7 / §7.1 |
 | `CTCPPacketCoder` field image | `66/66` constant stores located; `10/10` key-extraction shifts matched to `tx_k1..k4`/`rx_k1..k4` | `0x00C73070`–`0x00C73480` + `objdump`, Vol 1 §2.3.1 |
 | Coder arming order | `+0x08` (RX) armed **before** the plaintext `C2S 12`, `+0x04` (TX) after | `0x00C72F40` body, Vol 1 §2.3.2 |
-| Frame-layer harness | `334/334` `S2C` + `38/38` header-only + `395/395` `C2S` coder round-trips; `372` `.rep` records (`9,530` B) with `0` cursor desyncs | Vol 1 §2.6 coder + §3.2 composer executed over the Vol 10 §9.2 census — see Vol 11 |
+| Frame-layer harness | `296/296` fixed + `38/38` header-only + `395/395` `C2S` coder round-trips; `334` `.rep` records (`8,960` B) with `0` cursor desyncs | Vol 1 §2.6 coder + §3.2 composer executed over the Vol 10 §9.2 census — see Vol 11 |
 | `CPacketComposer` envelope | `6/6` boundary cases reproduce (`16,379` accept / `16,380` reject / `4` B reject / `0`-B accept / corrupt-checksum reject) | Vol 1 §3.2.1 + §3.3.1 |
 | P2P RX dispatcher census | `4` dispatchers, union `107` opcodes = `107` distinct `CPacketComposer` instantiations; `5` RX-only, `4` TX-only, `0` unaccounted | `case`-label count with switch bias (`+1001`/`+6501`), Vol 8 §3/§4.0.1 |
 | `.rep` format | header + `2` counted containers + `N × 138` B roster + frames `[u16][u32][u32][5+len]` (`len` includes the 5-byte inner header) | `0x00A012D0`/`0x00A01360`/`0x00A022C0` bodies, Vol 9 §12 |
