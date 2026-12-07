@@ -25,7 +25,19 @@ Pitfalls this encodes, all of which produced wrong answers before:
    between Pass 38 and Pass 62 (only `8` of those gaps were multiples of 4,
    which is the giveaway: a dropped tail is 1- and 4-byte writes, not a
    clean float16->float32 width change);
- - the writer table must be complete (00C6F880 was once missing).
+ - the writer table must be complete (00C6F880 was once missing);
+ - writes whose size is a call-site argument, not a function constant
+   (00C6F530 == memcpy, 3rd arg Size), are counted from the literal argument;
+ - a `for ( i = 0; i < CONST; ++i )` around writer calls multiplies the body by
+   CONST -- 6621's 48 B is 6 x 8 B of straight-looking loop code;
+ - ZERO-WRITE builders are reported, not dropped; an opcode with an empty
+   Peer builder and a 4-byte Host relay has TWO builders and must be seen
+   from both sides.
+
+The Pass-97 derivation also fixes the per-opcode span: the previous code
+anchored every ctor match to the FIRST ctor in the function, so a function
+with two ctor calls (sub_A15760: 20005 then 6708) reported the 20005 span
+for BOTH opcodes -- the 6708 "4 bytes" was really the 20005 Ping's write.
 """
 import re,json,glob,sys,bisect
 
@@ -70,9 +82,14 @@ def derive(src,L,W):
         k=bisect.bisect_right(bounds,ln)-1
         if k<0: continue
         va=va_at[bounds[k]]; b=bounds[k]; e=bounds[k+1] if k+1<len(bounds) else len(L)
-        t='\n'.join(L[b-1:e]); op=int(m.group(1))
-        c0=re.search(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*\d+\s*\)',t)
-        rest=t[c0.end():]
+        f_start = sum(len(l)+1 for l in L[:b-1])
+        t='\n'.join(L[b-1:e])
+        op=int(m.group(1))
+        # anchor the span to THIS ctor match, not the first one in the
+        # function: shift the match into function-local coordinates.
+        rel = m.start() - f_start
+        cend = rel + len(m.group(0))
+        rest=t[cend:]
         # ---- gate handling, corrected Pass 63 -------------------------------
         # Two independent bugs lived here and together produced every one of the
         # 28 phantom "gated" mismatches in AUDIT-inventory 14.4:
@@ -115,11 +132,75 @@ def derive(src,L,W):
             mm=re.search(p,seq)
             if mm: stop=min(stop,mm.start())
         seq=seq[:stop]
-        tot=0;n=0
-        for cm in re.finditer(r'\b(sub_C6F[0-9A-Fa-f]{3})\s*\(',seq):
-            v=by(cm.group(1))
-            if v: tot+=v;n+=1
-        if n: out.setdefault(op,[]).append({'fn':va,'bytes':tot,'writes':n})
+        # Structural invariant: a composer window must never contain another
+        # composer ctor. The Pass-97 span fix exists because such a window was
+        # silently produced and happily "derived" 4 bytes for op 6708.
+        if re.search(r'possible_ctor_or_dtor_0\(', seq):
+            print('\n*** window for op %d (fn 0x%s) contains another composer ctor; bailing out rather than emitting garbage ***' % (op, va))
+            sys.exit(1)
+        # Variable-width writers: sub_C6F530(this, Src, Size) is a memcpy whose
+        # Size is a call-site argument, not a function constant. Count the
+        # literal argument (hex or decimal); anything not a literal stays
+        # uncounted and is reported.
+        LIT=r'(?:0x[0-9A-Fa-f]+|\d+)'
+        def call_width(cm):
+            if cm.group(1).upper() != 'SUB_C6F530': return None
+            seg=seq[cm.start():cm.start()+260]
+            mm2=re.match(r'sub_C6F530\s*\(\s*[^,]{1,80}?,\s*[^,]{1,160}?,\s*('+LIT+r')', seg, re.S)
+            return int(mm2.group(1), 0) if mm2 else None
+        def body_sum(s):
+            tot=0;n=0;unknown=[]
+            for cm in re.finditer(r'\b(sub_C6F[0-9A-Fa-f]{3})\s*\(', s):
+                v=by(cm.group(1))
+                if v is not None: tot+=v; n+=1; continue
+                w=call_width(cm)
+                if w is not None: tot+=w; n+=1; continue
+                unknown.append(cm.group(1))
+            return tot,n,unknown
+        # Multiply writer calls inside a constant-bound for-loop by the trip
+        # count. 6621's payload is 6 x 8 B. Non-constant bounds are counted
+        # once and flagged, never silently multiplied.
+        tot=0;n=0;unknown=[];undecidable=0
+        pos=0
+        for fm in re.finditer(r'for\s*\([^)]{0,200}?;\s*\w+\s*<\s*('+LIT+r')\s*;[^)]{0,80}?\)\s*\{', seq):
+            pre=seq[pos:fm.start()]
+            p_tot,p_n,p_unk=body_sum(pre); tot+=p_tot; n+=p_n; unknown+=p_unk
+            body,after_end = brace(seq, fm.end()-1)
+            b_tot,b_n,b_unk=body_sum(body)
+            trip=int(fm.group(1), 0)
+            tot += b_tot*trip; n += b_n*trip
+            if b_unk: unknown.append(b_unk[0])
+            pos = after_end
+        rem=seq[pos:]
+        r_tot,r_n,r_unk=body_sum(rem); tot+=r_tot; n+=r_n; unknown+=r_unk
+        if n: out_unknown=unknown
+        # Loop counts are constants in the listing; record them so an
+        # op whose writes sit inside `for (...)` can be distinguished from
+        # straight-line code -- the sum of a loop body's writes over-counts
+        # nothing, but ALSO under-counts by the trip count, and a 6621-shaped
+        # mismatch is only decidable with both.
+        loops=re.findall(r'for\s*\([^;]{0,120};[^;]{0,120}<\s*(\d+)\s*;', t)
+        varbranch=False
+        for bm in re.finditer(r'if\s*\(', seq):
+            # depth-aware: find the closing paren of this condition
+            depth=0; j=bm.end()-1
+            while j < len(seq):
+                c=seq[j]
+                if c=='(': depth+=1
+                elif c==')':
+                    depth-=1
+                    if depth==0: break
+                j+=1
+            cond=seq[bm.end():j]
+            if re.search(r'dword_11B696C|dword_11B6A68', cond): continue  # known gates
+            after=seq[j+1:j+64]
+            km=re.match(r'\s*\{', after)
+            if not km: continue
+            blk,_=brace(seq, j)
+            bt,bn,_ = body_sum(blk)
+            if bn: varbranch=True; break
+        out.setdefault(op,[]).append({'fn':va,'bytes':tot,'writes':n,'loops':loops,
+                                      'unknown':unknown,'undecidable':varbranch})
     return out
 
 def documented():
@@ -141,9 +222,12 @@ def main():
     print(f'writer functions: {len(W)}')
     out=derive(src,src.split('\n'),W)
     get=documented()
-    agree=[];mism=[];nodoc=[];dis=[]
+    agree=[];mism=[];nodoc=[];dis=[];und=[]
     for op in sorted(out):
-        vals={x['bytes'] for x in out[op]}
+        entries=out[op]
+        if any(e.get('undecidable') for e in entries):
+            und.append((op, [(e['fn'],e['bytes'],e['writes']) for e in entries])); continue
+        vals={x['bytes'] for x in entries}
         dl,g=get(op)
         if len(vals)>1: dis.append((op,sorted(vals),dl,g)); continue
         dv=vals.pop()
@@ -154,6 +238,7 @@ def main():
     print(f'  differ          : {len(mism)}')
     print(f'  no doc length   : {len(nodoc)}')
     print(f'  impls disagree  : {len(dis)}')
+    print(f'  undecidable arm : {len(und)}')
     for op, lens, dl, g in sorted(dis):
         print(f'    op {op:<6} builders give {lens}  doc={dl}  gate={g}')
     import collections
@@ -168,7 +253,7 @@ def main():
     if len(out) and not agree:
         print('\n*** zero agreements -- the deriver is broken, not the volumes ***')
         return 1
-    total_check = len(agree)+len(mism)+len(nodoc)+len(dis)
+    total_check = len(agree)+len(mism)+len(nodoc)+len(dis)+len(und)
     if total_check != len(out):
         print('\n*** BUCKET TOTAL %d != %d derived opcodes ***'
               % (total_check, len(out)))
@@ -184,6 +269,13 @@ def main():
     if ng:
         print('\nnon-gated differences (inspect these):')
         for r in sorted(ng): print(f'  op {r[0]:<6} derived {r[1]:<4} doc {r[2]}')
+    for op, det in und:
+        print(f'    op {op:<6} arm-dependent  {det}')
+    if '--explain' in sys.argv:
+        print('\nper-builder detail for the unresolved ops:')
+        for op in (6619,6621,6704,6708,1027,1031,20005):
+            for e in out.get(op, []):
+                print(f'  op {op:<6} fn 0x{e["fn"]}  writes={e["writes"]}  bytes={e["bytes"]}  loops={e.get("loops")}')
     return 0
 
 if __name__=='__main__': sys.exit(main())

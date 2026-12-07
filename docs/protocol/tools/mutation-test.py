@@ -425,6 +425,17 @@ def _option_slot_mutator(r):
     )
     edit(r, p, o + synthetic, 'cp936')
 
+def _pld2(r):
+    # Delete the terminators of the 20005 composer window in sub_A15760
+    # (the sender and the dtor). The window then runs into the 6708 ctor,
+    # which the span guard must reject rather than derive a bogus length.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    before = o.count('sub_A1A8D0((_DWORD **)a1, (unsigned __int16 *)v79, 1);')
+    o = o.replace('          sub_A1A8D0((_DWORD **)a1, (unsigned __int16 *)v79, 1);\n', '', 1)
+    o = o.replace('          CPacketComposer::possible_ctor_or_dtor_2(v79);\n', '', 1)
+    edit(r, p, o, 'cp936')
+
 def _vol2_slot(r):
     o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
     edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
@@ -449,6 +460,7 @@ CASES = [
     ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
     ('plane-coverage: strip P2P builder mentions', 'plane-coverage.py', _plane_p2p),
     ('payload-length-derive: corpus / derived-opcode census', 'payload-length-derive.py', _pld),
+    ('payload-length-derive: window terminator removed (span guard)', 'payload-length-derive.py', _pld2),
     ('pe-gate-bytecode-verify: slot 95 final store 1->0', 'pe-gate-bytecode-verify.py', _gate_slot95),
     ('pe-gate-compare-forms: gate compare $0x0 -> $0x1', 'pe-gate-compare-forms.py', _gate_form),
     ('pe-call-sequence: builder 1000 writer width changed', 'pe-call-sequence.py', _callseq),
