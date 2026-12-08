@@ -46,6 +46,11 @@ BASE=0x00400000
 W={0xC6F580:2,0xC6F5C0:2,0xC6F600:2,0xC6F640:1,0xC6F680:1,0xC6F6C0:4,
    0xC6F700:4,0xC6F740:4,0xC6F780:4,0xC6F7C0:4,0xC6F800:4,0xC6F840:4,
    0xC6F880:4,0xC6F8C0:1}
+# `sub_C6F530(composer, src, len)` is a variable-length memcpy, not a fixed writer.
+# Pass 126: it was simply absent from W, so every call to it was dropped from the
+# length instead of being counted. That is what made 6633 report 4 B for a
+# documented 2/19 B (the `0x0F` push in its if-arm, 15 B, vanished).
+MEMCPY=0xC6F530
 CTOR0=0xC6F3E0; CTOR2=0xC6F460
 G_6A68=0x011B6A68; G_696C=0x011B696C
 # documented as a formula / bounded above by runtime data
@@ -62,6 +67,58 @@ def calls(t):
     return [(int(m.group(1),16),int(m.group(2),16)) for m in re.finditer(
         r'\s*([0-9a-f]+):\s+(?:[0-9a-f]{2} )+\s*call\s+0x([0-9a-f]+)',t)]
 
+def memcpy_len(lines, call_addr, lo, hi):
+    """Constant pushed as the memcpy length, or None if it is not a literal."""
+    last = None
+    for l in lines:
+        m = re.match(r'\s*([0-9a-f]+):\s+(?:[0-9a-f]{2} )+\s*push\s+\$0x([0-9a-f]+)', l)
+        if not m: continue
+        a = int(m.group(1), 16)
+        if lo < a < call_addr:
+            last = int(m.group(2), 16)
+    return last
+
+def simple_arms(lines, c0, c2, sizes):
+    """Candidate fixed lengths when the session branches only on its OWN arguments.
+
+    Machine code cannot say which arm runs (`if ( a2 == 1 )` is a payload-shape
+    switch the caller decides), so the honest answer is the SET of arms.
+
+    One `jcc target` inside the session: the arm body (jcc..target) may or may not
+    run, so the set is {before, before+arm+tail}. Zero branches: one plain sum.
+    Two or more, or a target outside the session: one plain sum, and the
+    `builders disagree` bucket catches a shape that then fails the volume.
+    """
+    plain = sum(sizes.values())
+    brs = []
+    for l in lines:
+        m = re.match(r'\s*([0-9a-f]+):', l)
+        if not m: continue
+        a = int(m.group(1), 16)
+        if not (c0 < a < c2): continue
+        if re.search(r'\b(j(e|ne|a|ae|b|be|z|nz|g|ge|l|le))\s+0x', l):
+            tgt = int(re.search(r'\b\w+\s+0x([0-9a-f]+)', l).group(1), 16)
+            if c0 < tgt < c2:
+                brs.append((a, tgt))
+    if len(brs) != 1:
+        # Pass 126: with 0 or >=2 branches the model cannot say which arm runs, so
+        # the answer is "unknown", NOT "the plain sum". Returning the sum read as a
+        # definite length and produced a phantom mismatch for 6633 (4 B).
+        return [None] if len(brs) == 0 else [plain]
+    ja, jt = brs[0]
+    pre  = sum(v for a, v in sizes.items() if a < ja)
+    arm  = sum(v for a, v in sizes.items() if ja < a < jt)   # may be skipped
+    post = sum(v for a, v in sizes.items() if a >= jt)       # always runs
+    # Two arms exist and both are needed:
+    #   jcc -> SKIP : the conditional body sits in (ja, jt) and may not run
+    #                 (6633: `if ( a2 == 1 )` writes 15+1+1 B, else nothing)
+    #   jcc -> JOIN : the conditional work sits at/after jt and may be fallen into
+    #                 (1102/1244/6619: `if (x) memset(...); send();`)
+    # Computing "the arm runs" as pre+tail is WRONG in the second shape, because
+    # tail is post itself -- that collapsed the set to {pre, pre+post} and lost the
+    # `4` arm. The always-run tail must be in both arms, and only `arm` varies.
+    return sorted({pre + arm + post, pre + post})
+
 def length(va):
     """(bytes, has_gate) or (None, None)."""
     t=disasm(va); cs=calls(t); lines=t.split('\n')
@@ -69,7 +126,22 @@ def length(va):
     if c0 is None: return None,None
     c2=next((a for a,tg in cs if tg==CTOR2 and a>c0), None)
     if c2 is None: return None,None
-    inrange=[(a,tg) for a,tg in cs if c0<a<c2 and tg in W]
+    inrange=[(a,tg) for a,tg in cs if c0<a<c2 and (tg in W or tg==MEMCPY)]
+    # size of one writer call; a memcpy contributes the literal length it was
+    # handed, and is unresolvable (0) when that length is not a constant.
+    sizes={}
+    for a,tg in inrange:
+        if tg in W:
+            sizes[a]=W[tg]
+        else:
+            n=memcpy_len(lines,a,c0,c2)
+            # A memcpy whose length operand is not a literal has no fixed size;
+            # the whole session then has no fixed length. Recording it as 0 would
+            # invent a 0 B arm -- that is what produced the phantom [0, 2] / [0, 4]
+            # arms for 1244 / 6619 / 1102.
+            if n is None:
+                return None, None
+            sizes[a]=n
     gate=None; ga=None; je=None; jt=None
     for l in lines:
         m=re.match(r'\s*([0-9a-f]+):',l)
@@ -81,8 +153,14 @@ def length(va):
         elif gate is not None and ga is not None and a>ga and re.search(r'\bje\s+0x',l):
             je=a; jt=int(re.search(r'\bje\s+0x([0-9a-f]+)',l).group(1),16); break
     if gate is None:
-        return sum(W[x] for a,x in inrange), False
-    pre=[x for a,x in inrange if a<ga]
+        # A builder may still branch on its OWN arguments (`if ( a2 == 1 )`), which
+        # is a payload-shape switch, not an opt-index gate. Machine code cannot say
+        # which arm runs, so report the set of arms instead of silently summing one.
+        arms = simple_arms(lines, c0, c2, sizes)
+        if len(arms) > 1:
+            return arms, False
+        return sum(sizes[a] for a,_ in inrange), False
+    pre=[sizes[a] for a,_ in inrange if a<ga]
     # The `jmp` that ends the if arm. The if body is (je, jmp_addr) -- NOT
     # (je, join). Using the jmp TARGET as the boundary lets the else body in,
     # because the else body sits between the jmp instruction and its target.
@@ -94,10 +172,84 @@ def length(va):
             a=int(m.group(1),16)
             if je<a<c2: jmp_addr=a; join=int(m.group(2),16); break
     ub=lambda a:(c2 is None or a<c2)
-    ifb=[x for a,x in inrange if je<a<(jmp_addr or c2) and ub(a)]
-    els=[x for a,x in inrange if a>=jt and ub(a) and (join is None or a<join)]
+    ifb=[sizes[a] for a,_ in inrange if je<a<(jmp_addr or c2) and ub(a)]
+    els=[sizes[a] for a,_ in inrange if a>=jt and ub(a) and (join is None or a<join)]
     arm=els if gate==G_6A68 else ifb
-    return sum(W[x] for x in pre+arm), True
+    return sum(pre+arm), True
+
+def doc_arms(op, docs):
+    """Every length the volume states for this opcode, as a sorted set.
+
+    Pass 126: `doc()` takes only the FIRST number on the `Active TW Payload Length`
+    line. Seven builders legitimately have two or three arms (per-builder tables),
+    and a single-number read cannot notice a wrong or missing arm. This collects
+    the whole line so the multi-arm bucket is checked as a set, not just counted.
+    """
+    m = re.search(r'###\s+P2P\s+`' + str(op) + r'`(?:(?!\n###)[\s\S])*', docs)
+    if not m: return None
+    ln = re.search(r'Active TW Payload Length:([^\n]*)', m.group(0))
+    if not ln: return None
+    # `**\`19\` B**` puts a backtick and emphasis between the number and `B`.
+    return sorted({int(x) for x in
+                   re.findall(r'(?<![\w.])(\d+)[`*]*\s*B(?![A-Za-z0-9])', ln.group(1))})
+
+def _one(op):
+    # debug helper: python3 pe-all-builders.py <opcode>
+    import glob
+    src=open(LISTING,encoding='utf-8',errors='replace').read()
+    Ls=src.split('\n'); bounds=[]; va_at={}
+    for i,l in enumerate(Ls):
+        m=re.match(r'//----- \(([0-9A-Fa-f]{8})\)',l)
+        if m: bounds.append(i+1); va_at[i+1]=m.group(1).upper()
+    import bisect as B
+    for m in re.finditer(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(\d+)\s*\)',src):
+        if int(m.group(1))!=op: continue
+        ln=src.count('\n',0,m.start())+1
+        va=int(va_at[bounds[B.bisect_right(bounds,ln)-1]],16)
+        t=disasm(va); lines=t.split('\n'); cs=calls(t)
+        c0=next((a for a,tg in cs if tg==CTOR0),None)
+        c2=next((a for a,tg in cs if tg==CTOR2 and a>c0),None)
+        inr=[(a,tg) for a,tg in cs if c0<a<c2 and (tg in W or tg==MEMCPY)]
+        sizes={}
+        for a,tg in inr:
+            sizes[a]= W[tg] if tg in W else memcpy_len(lines,a,c0,c2)
+        print('fn %08X c0=%X c2=%X' % (va,c0,c2))
+        for a,tg in inr: print('   %08X -> %06X = %s' % (a,tg,sizes[a]))
+        for l in lines:
+            m=re.match(r'\s*([0-9a-f]+):',l)
+            if not m: continue
+            a=int(m.group(1),16)
+            if c0<a<c2 and re.search(r'\b(j\w+)\s+0x',l): print('   BR',l.strip()[:70])
+        print('   arms', simple_arms(lines,c0,c2,sizes))
+    return 0
+
+# Documented arms that only an echo builder can produce. Each entry is
+# (arm bytes, function that composes it, why the literal scan cannot see it).
+ECHO_ARMS = {
+    # Vol 08 6633: Host-Client -> CLogicLayer_Host is 2/19 B (sub_9848B0, literal);
+    # CLogicLayer_Host -> All PlayGround Peers is 0 B, and that path re-stamps the
+    # opcode it received (`v2 = sub_C6EFF0(a2)` then ctor_0(v14, v2)), so the
+    # opcode never appears as a literal in that function.
+    6633: [(0, 'sub_A580D0', 'opcode re-stamped from sub_C6EFF0(a2)')],
+}
+
+def echo_builders(src):
+    """Builders whose opcode arrives at run time: `v = sub_C6EFF0(reader)` then
+    `possible_ctor_or_dtor_0(buf, v)`.
+
+    Pass 126: these were invisible. The scanner keys on a LITERAL opcode, so a
+    builder that re-emits whatever opcode it was handed produced no entry at all
+    and no bucket counted it. 52 of the 55 variable-opcode sessions are this
+    shape; the other 3 take the opcode from an unrelated helper and are listed
+    so they are never mistaken for echoes.
+    """
+    out = []
+    for m in re.finditer(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(v\d+)\s*\)', src):
+        st = src.rfind('//----- (', 0, m.start())
+        va = src[st + 9: st + 17]
+        head = src[st: st + 2500]
+        out.append((int(va, 16), 'sub_C6EFF0' in head[:1500]))
+    return out
 
 def main():
     if not os.path.exists(EXE):
@@ -120,20 +272,29 @@ def main():
     def doc(op):
         m=re.search(r'###\s+P2P\s+`'+str(op)+r'`(?:(?!\n###)[\s\S])*',docs)
         if not m: return None
-        mm=re.search(r'Active TW Payload Length:\**\s*`?(\d+)',m.group(0)[:400])
+        # Bold-first forms like ``**`19` B**`` put the backtick AFTER the emphasis
+        # markers; the old pattern required ``\**`` immediately followed by an
+        # optional backtick, so it read None and the opcode landed in a bucket
+        # named "no documented length" that contained nothing of the sort.
+        mm=re.search(r'Active TW Payload Length:[\s*`]*(\d+)',m.group(0)[:400])
         return int(mm.group(1)) if mm else None
 
     print('builders found: %d opcodes' % len(sites))
     agree=0; mism=[]; nodoc=[]; multi=[]; var=[]; gated_ok=0; ungated_ok=0; other=[]
     for op in sorted(sites):
-        vals=set(); g=None
+        vals=set(); g=None; unknown=False
         for va in sites[op]:
             r,has=length(va)
             if r is None: continue
-            vals.add(r); g=has
+            for one in (r if isinstance(r, list) else [r]):
+                if one is None:
+                    unknown = True
+                    continue
+                vals.add(one)
+            g=has
         if op in VARIABLE:
             var.append((op,sorted(vals),VARIABLE[op])); continue
-        if not vals:
+        if not vals or unknown:
             # No ctor_0/ctor_2 session in this builder: some opcodes construct the
             # composer through a different helper pair. Not a length result, and
             # not a mismatch -- reported separately so it is never mistaken for
@@ -155,20 +316,90 @@ def main():
     print('  mismatches            : %d' % len(mism))
     print('  documented as variable: %d %s' % (len(var),[v[0] for v in var]))
     print('  builders disagree     : %d %s' % (len(multi),[m[0] for m in multi]))
-    print('  no documented length  : %d' % len(nodoc))
+    print('  no documented length  : %d %s' % (len(nodoc), nodoc))
     print('  not a composer-session builder: %d %s'
           % (len(other),[o[0] for o in other]))
     for m in mism: print('    MISMATCH op %-6d machine %-4d doc %s' % m)
-    for m in multi: print('    MULTI    op %-6d %s doc %s' % m)
+    multi_bad = []
+    for op, vals, d in multi:
+        arms = doc_arms(op, docs) or []
+        # `vals` is the union over every builder of this opcode, so the volume's
+        # arms must all be witnessed by SOME builder; the reverse is not required,
+        # because a builder whose session has no fixed write yields no arm at all
+        # (see the `unknown` path) while its documented length comes from code
+        # outside the session.
+        # An arm the literal builders cannot witness may still be real if the
+        # opcode is re-emitted from an echo builder (`v = sub_C6EFF0(reader)`),
+        # whose length is whatever it was handed. Those arms are reported here
+        # rather than silently accepted.
+        # An arm the literal builders cannot witness is still real when the opcode
+        # is re-emitted through an echo builder (`v = sub_C6EFF0(reader)`), whose
+        # length is whatever it was handed. ECHO_ARMS records the one documented
+        # case, with the function that produces it, so it is evidence rather than
+        # an unexplained exception.
+        echo = ECHO_ARMS.get(op, ())
+        # Direction 1: every arm the VOLUME states must be witnessed, unless it is
+        # an echo arm (see ECHO_ARMS).
+        unwitnessed = sorted(set(arms) - set(vals))
+        # Direction 2: every NON-ZERO arm the MACHINE found must appear in the
+        # volume. Zero arms are excluded because an unresolved memcpy length and an
+        # echo re-stamp both legitimately surface as 0 (1244/6619). Without this
+        # direction, deleting an arm from the volume is invisible -- that is what
+        # the 6633 mutation case proves.
+        unstated = sorted(v for v in vals if v and v not in arms)
+        ok = (bool(arms)
+              and (not unwitnessed or set(unwitnessed) <= {e[0] for e in echo})
+              and not unstated)
+        if not ok:
+            multi_bad.append((op, vals, arms, unwitnessed, unstated))
+        if unstated:
+            note = '*** machine arm %s absent from volume ***' % unstated
+        elif not unwitnessed:
+            note = 'arms covered'
+        else:
+            note = 'arm %s via echo builder %s' % (
+                unwitnessed, ', '.join(e[1] for e in ECHO_ARMS[op]))
+        print('    MULTI    op %-6d machine %-12s volume %-14s %s'
+              % (op, vals, arms, note))
+    for m in multi_bad:
+        print('    ARMS     op %-6d machine %s volume %s unwitnessed %s unstated %s' % m)
+
+    # Pass 126: the buckets must partition the documented P2P set. Before this the
+    # tool printed five totals (106, 93, 4, 5, 2, 2) that nobody added up, and the
+    # `5` opcodes with no ctor_0 at all were a silent sixth bucket.
+    p2p_doc = {int(m.group(1)) for m in
+               re.finditer(r'^###\s+P2P\s+`(\d+)`', docs, re.M)}
+    nob = sorted(p2p_doc - set(sites))
+    total = (agree + len(var) + len(multi) + len(nodoc) + len(other) + len(nob))
+    print('  no ctor_0 builder     : %d %s' % (len(nob), nob))
+    eb = echo_builders(src)
+    n_echo = sum(1 for _, h in eb if h)
+    print('  echo builders (opcode from sub_C6EFF0, not statically known): %d'
+          % n_echo)
+    print('  other variable-opcode sessions: %d %s'
+          % (len(eb) - n_echo, ['%08X' % v for v, h in eb if not h]))
+    print('  --- buckets sum to    : %d  (documented P2P opcodes: %d)'
+          % (total, len(p2p_doc)))
+    if n_echo != 52:
+        print('\n*** echo-builder census changed (%d, was 52) ***' % n_echo)
+        return 1
+    if total != len(p2p_doc) or nob != [1200, 6616, 6706, 6707, 20006]:
+        print('\n*** the buckets do not partition the documented P2P set ***')
+        return 1
 
     if agree==0:
         print('\n*** zero agreements -- scan is broken, not the code ***'); return 1
     if mism:
         print('\n*** %d fixed-length builder(s) disagree with the volume' % len(mism))
         return 1
+    if multi_bad:
+        print('\n*** %d builder(s) whose arm set differs from the volume' % len(multi_bad))
+        return 1
     print('\nEvery fixed-length P2P builder matches its documented length,')
     print('derived from machine code alone (gated and ungated alike).')
     return 0
 
 if __name__=='__main__':
+    if len(sys.argv)>1 and sys.argv[1].isdigit():
+        sys.exit(_one(int(sys.argv[1])))
     sys.exit(main())

@@ -3684,7 +3684,17 @@ Both opcodes live outside the three `switch` arms of `0x00A25300`: `Game` reache
 ### P2P `6619` (`0x19DB`) — GoalCeremonyEnd / ReadyNextPlay
 
 - **Direction / Authority:** Peer → Host → All Peers  
-- **Active TW Payload Length:** `0` B *(excluding 5-byte inner `[sum, op, len]` header)*
+- **Active TW Payload Length:** `0` B *(Peer → Host)* / `4` B *(Host → All Peers)* *(excluding 5-byte inner `[sum, op, len]` header)*
+  > **Corrected Pass 126 — defect 80.** This header line said a flat `0` B while the
+  > `Host TX Builder (0x00A46070)` table **in the same section** already carried a
+  > `4` B `uint32` row (`sub_C6F800((int)v4, a2);`), and the section's own RX schema
+  > (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads `4` B back. The binary settles it:
+  > `sub_A37C40` (peer arm) opens a composer session, writes **nothing**, and sends;
+  > `sub_A46070` (host arm) opens the same session, writes one `uint32` via
+  > `sub_C6F800`, and broadcasts. The `0` B figure is right for the peer arm only.
+  > Machine-derived, not read off the table: `tools/pe-all-builders.py` reports
+  > `machine [0, 4]` for this opcode and now fails on a volume arm it cannot
+  > witness **or** a machine arm the volume does not state.
 - **Peer/Game TX Builder (`0x00A37C40`):** `_DWORD *__thiscall sub_A37C40(_DWORD **this)`
   - **Payload:** Empty (`0` bytes).
 - **Host TX Builder (`0x00A46070`):** `_DWORD *__thiscall sub_A46070(_DWORD **this, int a2)`

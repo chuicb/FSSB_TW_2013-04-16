@@ -86,6 +86,8 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 72 | **The Vols 03–07 `ADV`-notation note's counts did not re-derive from the tables they head.** The note printed `1,078` absolute / `568` stepping / `1,806` rows (and `AUDIT-pass27.md` §12.4 the `1,646`-row rewrite estimate); the five header notes carry no scope, and `Vols 03–04` (C2S) carry `0` `ADV` rows, while `Vols 05–07` carry `4,427` — `4,229` assign the byte cursor with a constant-tail advance, `47` assign it with a runtime-dependent increment (`strlen(...)`, `vNN`, `Size`; no absolute position exists), and `151` assign a second variable (`AUDIT-inventory.md` §7 row `2`, same story). The note in all five volumes now prints exactly these tool-derived numbers and names `tools/adv-convention-check.py`, which pins all five and exits `1` on drift; new mutation case `adv-convention-check: byte-cursor ADV quote flipped to second cursor` (suite `60 → 61`, all caught) | **numeric** | fixed |
 | 77 | **`32` of the `24,066` quoted code rows in Vols `05`-`07` were not verbatim listing text**, found by `tools/vol-quote-census.py` — the first instrument to check *every* quoted row against the cited bodies rather than `2` hand-picked sections (`vol07-8002-quote-check.py`, `vol07-9142-quote-check.py`). Classes: `24` were a different statement than the one cited (`if ( a2[5] == -1 && v7 >= v8 )` in §`5042` is not in any cited body — the listing is `if ( v6 == 1 ) { v5 = a2[5]; v4 = a2[6]; }`, which changes *when* `+0x14`/`+0x18` are read); `5` named a callee the body never calls (§`5205` cited `sub_5BD390(infoSys, *a2)`, the handler calls `sub_5B8D00`; §`6064` cited `sub_5B8380(infoSys, *a2)`, the handler is a `*a2 == 0` layer switch); `2` invented shared locals that do not exist (§`40000`'s `status`/`newValue`; each `case` binds `v100`/`v102`); `1` wrote a range test as code (§`40000`'s `v103 in {1..5, 11} && status_ok`); `1` mis-typed a parameter (§`6030` `const char (*a2)[16]` vs `__int128 *a2`); `1` widened a byte write to an `int32` store (§`8050`'s `*(_DWORD *)(CInfoSys + 4264)` is `*(_BYTE *)(result + 4264)`); and `6` were listing *declarations* pasted into a wire row (`__int16 v4; // ax`, `char NumBorrowedCores; // al`). All `32` rows now quote the listing exactly, and the tool — which derives each section's citation set from the section itself (header block, every `####` heading's VA list, `⇒` leaf rows, and the `**↳** Sub-Handler` anchors that switch context for the rows below) — exits `0` on the corrected tree and `1` on a single altered token. Two mutation cases (suite `73 -> 75`, all caught). No wire offset, length or opcode changes; what changes is that a re-implementation copying a quote now gets a statement the binary actually contains | **narrative** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
+| 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
+| 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
 | 79 | **the `§3` hardcoded-constant table gave occurrence counts with no stated byte width, and the gate that owns it only asked `n > 0`** — so a count could be wrong by any amount and still pass, and a reader re-deriving the row at the obvious width got a different number. Recomputed: telemetry `0x7D76` is `968` at `2` B but `954` at `4` B; the lag ceiling `0x2710` is `86` at `2` B but `57` at `4` B; the `float16` magic `0x3F9` is `423` at `2` B but `37` at `4` B — three of the six rows do not reproduce at `4` B, and nothing in the tree said which width had been counted. The grid sentinel's `60` was already explained (§3.1, "a uniqueness claim must name what it counted"); the same lesson was never applied to the other five rows. Table now carries a `Width` column and `float16`'s decimal form (`1017`); `tools/gap-register-verify.py` `[C]` re-derives all six counts **exactly**, at the stated width, and additionally requires the register's own §3 row to state that width and count cell-wise. One mutation case (`968` → `969`) proves it — suite `77` → `78` | **numeric / tool** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
@@ -1487,9 +1489,51 @@ number cannot be changed in one place and survive in the other. One mutation cas
 at in the image; whether a `2` B immediate means the same thing at a given site is the
 usual instruction-level question, unchanged here. The `.rep` doubt (§2) is untouched.
 
+## 5AO. Pass 126 — the census that could not see half its own subject (defect `80`)
+
+`tools/pe-all-builders.py` is the tool that derives every P2P payload length from
+machine code. Its headline was "Every fixed-length P2P builder matches its documented
+length". That sentence was true and the tool was still wrong, in five separate ways,
+all found in one sitting:
+
+1. **It could not partition its own subject.** The printed totals were `106`, `93`,
+   `4`, `5`, `2`, `2` — five buckets that did not add up to the `111` documented P2P
+   opcodes, because the `5` opcodes with no builder at all were a silent sixth bucket.
+2. **`no documented length: 2` contained nothing of the sort.** Both opcodes had a
+   length; the regex required a backtick immediately after the colon and so missed
+   the bold-first form ``**`19` B**``. The bucket name was a claim the parser made up.
+3. **`sub_C6F530` (variable-length memcpy) was absent from the weight table**, so
+   every call to it was dropped rather than counted. §`6633`'s 15 B `char[15]` write
+   vanished, and the tool reported `4` B against a documented `2`.
+4. **A builder that branches on its own arguments was summed, not split.** `6633`'s
+   `if ( a2 == 1 )` is a payload-shape switch the caller decides; machine code cannot
+   say which arm runs, so the honest answer is the set `{2, 19}`, not a sum.
+5. **`52` builders were never examined at all** — the ones whose opcode arrives at run
+   time (`v = sub_C6EFF0(reader); ctor_0(buf, v)`). They re-emit whatever opcode they
+   were handed, so no literal scan can key on them, and no bucket counted them.
+
+Fixing all five changed one document: **§`6619`'s header claimed a flat `0` B** while
+its own `Host TX Builder` table wrote a `4` B `uint32` and its RX schema read `4` B
+back. `sub_A37C40` (peer) writes nothing; `sub_A46070` (host) writes one `uint32`.
+Defect `80`, corrected to the two arms.
+
+The tool now enforces the partition (`buckets sum to 111`, `no ctor_0 builder ==
+[1200, 6616, 6706, 6707, 20006]`, `echo builders == 52`) and checks arm sets **both
+ways**: a volume arm the machine cannot witness fails, and a machine arm the volume
+does not state fails. Echo arms are the one recorded exception — `6633`'s `0` B
+Host → All Peers arm is real and lives in `sub_A580D0`, where the opcode is re-stamped
+from `sub_C6EFF0(a2)` — and that exception is a named table (`ECHO_ARMS`), not a
+comment.
+
+**What this pass does not claim.** The echo path still cannot be measured statically:
+a builder that copies an opcode it was handed has no fixed length of its own, and the
+`52` of them are counted, not derived. `1101` joined the `not a composer-session
+builder` bucket because its memcpy length is not a literal — that is reported, not
+resolved. The `.rep` doubt (§2) is untouched.
+
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`78`, all caught** (re-verified Pass 125), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`79`, all caught** (re-verified Pass 126); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1497,8 +1541,8 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `77` fixed defects · `0` open defects · `1` live doubt · `78` mutation cases, all caught.**
+**Tally: `79` fixed defects · `0` open defects · `1` live doubt · `79` mutation cases, all caught.**
 
-Of the `78` cases, `77` are proven by a mutation that turns its tool red; the `0x011B696C` arm of
+Of the `79` cases, `78` are proven by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
 "every pass/fail verifier is mutation-tested" sentence in §6 above.

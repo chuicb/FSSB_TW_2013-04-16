@@ -1,0 +1,13 @@
+# Third-party dependencies of the tools in this directory.
+#
+# Until Pass 126 nothing declared these. Five tools import `capstone` directly
+# (pe-gate-compare-forms, slot-disp-scan, option-loader-keys,
+# singleton-store-scan, gate-site-census) plus one import path in
+# byte-semantics; when it was absent they failed with ModuleNotFoundError and
+# the mutation suite reported `BASELINE RED - case invalid`, which reads as a
+# tooling defect rather than an environment one. mutation-test.py now runs a
+# preflight() and refuses to start instead of misreporting.
+#
+# Install:  pip install --break-system-packages -r requirements.txt
+# Everything else in tools/ is standard library plus `objdump` from binutils.
+capstone>=5.0

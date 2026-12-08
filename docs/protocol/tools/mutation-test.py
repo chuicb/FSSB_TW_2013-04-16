@@ -141,6 +141,16 @@ def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
 
+def _pe_arm_set(r):
+    # Vol 08 6633 documents arms 2 / 19 B. Deleting the 19 B arm from the volume
+    # leaves every remaining number correct, so only an arm-SET check can see it --
+    # which is exactly what Pass 126 added. A single-number doc() read passes this.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '**`2` B** (`a2 != 1`) / **`19` B** (`a2 == 1`)'
+    assert o.count(a) == 1, 'vol08 6633 arm line not unique'
+    edit(r, p, o.replace(a, '**`2` B** (`a2 != 1`) / **`2` B** (`a2 == 1`)', 1))
+
 def _op1000(r):
     # Mutate BOTH builders of opcode 1000. Three lessons are baked into this case:
     #  1. the width comes from the call TARGET (W[target]), not from the pushed
@@ -864,6 +874,7 @@ CASES = [
     ('option-table-verify: corrupt a slot',       'option-table-verify.py', _vol2_slot),
     ('option-table-verify: dead store to slot 158 (dword_11B6A68)', 'option-table-verify.py', _option_slot_mutator),
     ('pe-all-builders: builder 1000 writes 1->4', 'pe-all-builders.py',   _op1000),
+    ('pe-all-builders: 6633 loses its 19 B arm in Vol 08', 'pe-all-builders.py', _pe_arm_set),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
@@ -933,12 +944,34 @@ CASES = [
     ('gate-site-census: gate2 compare displacement redirected', 'gate-site-census.py', _gate_site_census_flip),
 ]
 
+def preflight():
+    """Fail loudly on a missing THIRD-PARTY dependency.
+
+    Pass 126: `capstone` was absent from the interpreter and five cases reported
+    `BASELINE RED - case invalid` -- which reads as "the tools are broken" when the
+    truth was "the environment is". A missing module is not a test result.
+    """
+    missing = []
+    for mod in ('capstone',):
+        try:
+            __import__(mod)
+        except ImportError:
+            missing.append(mod)
+    if missing:
+        print('missing dependency: %s' % ', '.join(missing))
+        print('install with: pip install --break-system-packages %s' % ' '.join(missing))
+        print('refusing to run: a missing module is not a failing test')
+        return False
+    return True
+
 def main():
     if '--list' in sys.argv:
         for case in CASES:
             lab, tool = case[:2]
             print('  %-44s %s' % (lab, tool))
         return 0
+    if not preflight():
+        return 2
     ev = watched()
     print('evidence files watched: %d' % len(ev))
     before = digest()
