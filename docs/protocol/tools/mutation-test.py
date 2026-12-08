@@ -147,6 +147,15 @@ def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
 
+def _inventory_stale_bound(r):
+    # AUDIT-inventory's summary cell once said the register held "defects 17-76"
+    # while the register had reached 94. A closed range is a claim that expires.
+    p = 'docs/protocol/AUDIT-inventory.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = 'Defects `17` onward are recorded'
+    assert o.count(a) == 1, 'inventory defect-range sentence not unique'
+    edit(r, p, o.replace(a, 'Defects `17`\u2013`76` are recorded', 1))
+
 def _addr_phantom(r):
     # Vol 02 once cited sub_4F540 as the MSXML node lookup; 0x4F540 is below the
     # image base and has no function boundary.
@@ -986,6 +995,7 @@ CASES = [
     ('float16-check: exponent mask re-introduced', 'float16-check.py', _float16_mask),
     ('composer-check: phantom sub_C6F3E0 seal restored', 'composer-check.py', _composer_phantom),
     ('addr-boundary-census: phantom sub_4F540 node lookup restored', 'addr-boundary-census.py', _addr_phantom),
+    ('audit-doc-sync: stale defect upper bound restored', 'audit-doc-sync.py', _inventory_stale_bound),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
