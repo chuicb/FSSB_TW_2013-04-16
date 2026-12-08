@@ -93,6 +93,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 87 | **Volume 02 documented HackShield Stage B's engine start but not the return-code table `0x0072CB10` derives from it — an 11-row mapping with an off-by-258 rebase that no surface stated.** Stage B stores `sub_5A4F80`'s result in `dword_11B13D4`, sleeps `100` ms, and maps the code to `T_MSG_HS_xxx`. The mapping lives in three `switch` arms; the `258..516` arm runs on `v31 - 258`, so `case 3` there means code `261` → `T_MSG_HS_003`, while code `3` in the `<= 257` arm means `T_MSG_HS_035`. The two arms overlap in raw value and the prose said nothing about it, so a reader re-deriving the table from the code by eye lands on the wrong message for `3` / `261`. Also undocumented: `0` and `66819` / `67332` return `1` with no message at all, and `805306512` (`0x30000090`) is the same `LastError` that drives the `/ASRY` relaunch. Table added to Vol `02` §1.1 (one row per code, no abbreviations — the first draft's `_001`/`_003`/`_004` shorthand was itself unparseable). New tool `tools/hs-returncode-check.py` parses the three arms structurally and refuses unless the documented table equals the parsed one; one mutation case proves it can fail. Row count `84` → `85`, suite `81` → `82` | **doc / tool** | fixed |
 | 88 | **Volume 09 §10.3.1 described `Update/patch/` and `Update/win/` as "empty in this snapshot"; they hold `9` + `27` files and `7.3` MB, and the staging is already applied.** `patch/39/` has `8` bzip2 streams (`BZh91AY&SY…`) whose final extension character is replaced by `-`; `psapi.dl-`, `ahnrpt.ex-` and `hslogmgr.ex-` inflate **byte-identical** to the installed `psapi.dll` / `ahnrpt.exe` / `hslogmgr.exe` (`29d44581…`, `aaee15f5…`, `ceb6c2c0…`). Sizes recorded are file-byte sums (`5,152,838` / `2,180,351`) — the first draft used `du -sb`, which adds directory headers and gave `5,156,994` / `2,185,123`; the tool caught that too | **doc / tool** | fixed |
 | 89 | **The installed `HackShield/ehsvc.dll` is a third-party bypass shim, and §10.3 called it "the `EhSvc` interlock service".** The genuine module exists only as the bzip2 payload of `patch/39/ehsvc.dl-` — `3,917,520` B with AhnLab's packed sections (`bhahmhmw`, `qsgoyutm`) and an `EHSvc.dll` import. The installed file is `196,608` B with a plain MSVC layout, imports `imagehlp.dll`, strings `\hshield\ehsvc_old.dll`, and its PDB is `…\HackShield-bypass-master\Release\ehsvc.pdb`; `HSUpdate.exe` carries the matching `…\Release\hsupdate.pdb`. §4's `HSUpdate.exe` row also implied "progress-only stub" — it has no network surface (verified: `109` imports across `10` DLLs, zero file/registry/socket APIs) but `sub_CCD686` `CreateProcessA`s it and on exit `0` reads `<cwd>\Update` as a directory, so `/ASRY` has a real file-system side effect. New §10.3.4 | **doc / tool** | fixed |
+| 90 | **Volume 09 §6.2 described the `PGFN` cipher as a per-extension rule and never mentioned `camera.pak`, whose `11` `.xml` entries are `0xFF`-obfuscated while the other `64` `.xml` in the same archive are plaintext.** The extension table listed only `*.bml` → `^0xFF`, `*.mp3` → `^0x98` and `*.txt` → plain, and `camera.pak` appeared in no volume at all. An implementer keying off the extension emits mojibake for those `11`; one keying off "camera archives are compressed" corrupts the other `64`. Measuring it also exposed a method trap: byte-value heuristics mis-score cp950 payloads in **both** directions (`0xFF` maps space to `0xDF`, while cp950 trail bytes occupy `0xF2`/`0xF5`), which produced `6,345` false "ambiguous" entries on the first attempt. Scoring by text-structure markers instead gives a clean split of `10,947` obfuscated / `150` plaintext / `1` undecidable (`item32.pak`'s `0`-byte `bml`). §6.2 now states the exception, the method and the totals; `tools/pak-census-check.py` re-derives all of it from the `811` archives | **doc / tool** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -1580,7 +1581,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`84`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`85`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1588,7 +1589,7 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `87` fixed defects · `0` open defects · `1` live doubt · `84` mutation cases, all caught.**
+**Tally: `88` fixed defects · `0` open defects · `1` live doubt · `85` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
@@ -1663,4 +1664,50 @@ that an emulator must tolerate or fail cleanly. "No network" is not "nothing to 
 installed copies, re-derives both PE section layouts, and checks Vol `09` states all
 of it — including the §10.3.4 heading, which the first version of the check missed
 and the mutation run exposed.
+
+## §5AS Pass 128 — the .pak cipher is per entry, not per extension
+
+The previous two passes kept finding defects in surfaces that *were* documented.
+This pass started from the opposite end: which tracked files had never been
+mentioned in any volume. `811` of them are `.pak` archives — `1.9` GB, `46,369`
+entries — and although Vol `09` §6.1 describes the container correctly, nothing
+had ever parsed all of them at once.
+
+The container holds up perfectly. All `811` files are `PGFN` v2, the reserved
+header bytes are zero, every `dataStart == pos + 0x10 + nameLen`, every
+`nextEntryOffset == dataStart + dataSize`, every archive ends with the `ICUS`
+trailer, and the declared `entryCount` equals the real entry count in `811` of
+`811` cases. The extension census also matches (§6.4's per-archive counts are
+right). Two claims did not survive:
+
+**Defect 90** — §6.2's cipher table is keyed by extension (`*.bml` → `^0xFF`,
+`*.mp3` → `^0x98`, `*.txt` → plain) and `camera.pak` appears in no volume. But
+`camera.pak` holds `11` `.xml` entries that are `0xFF`-obfuscated *and* `64`
+`.xml` entries that are plaintext, in the same archive. Extension-keyed code
+mangles one group or the other; archive-keyed code does the same. Only sniffing
+each entry works.
+
+Measuring it took three attempts, and the first two were wrong in instructive
+ways. A printable-ratio test scored `137` plaintext / `10,940` obfuscated and
+looked clean — until `camera.pak` showed `58` obfuscated entries, which turned
+out to be `45` `.bml` + `2` `.bml_old` + `11` `.xml`, i.e. my own arithmetic, not
+the data. A cp950-aware scorer then produced `6,345` "ambiguous" entries, because
+XOR-`0xFF` turns cp950 text into bytes that also parse as cp950 — Chinese defeats
+byte-value scoring in **both** directions. Scoring by text-structure markers
+(`<?xml`, `<root`, `</`, tab, `=`, `[`, `;`) settles it: `10,947` obfuscated,
+`150` plaintext, and one genuinely undecidable entry — `item32.pak`'s
+`i0»èÁ¦±ÝÁö.bml`, which is `0` bytes long.
+
+`tools/pak-census-check.py` re-derives the container invariants, the extension
+census, the cipher split, `camera.pak`'s internal mix, and the `hs_config.pak`
+decode (`<gamekey>1017</gamekey>`, licence `8AC69DCB2DC90E845A573344`) from the
+archives themselves. The mutation harness now symlinks the `.pak` set into each
+case's sandbox — linking, because copying `1.9` GB per case is not viable.
+
+Recorded as a method note: a structural claim ("all archives are v2") and a
+representative-list claim ("`ActionSlot.pak`, `hs_config.pak`, … use v2") look
+identical on the page but only the second is checkable by spot-reading. The
+enumeration in §6.1 listed small archives and omitted `skill.pak` (`40` MB, the
+largest in the tree); it happened to be true anyway, which is exactly why the
+census had to be run rather than reasoned about.
 

@@ -364,6 +364,22 @@ Unlike directory-at-EOF archive formats, each `PGFN` v2 entry header is **immedi
 
 ### 6.2 Inner Payload XOR Stream Ciphers (`0xFF` `.bml` & `0x98` Licensed `.mp3` BGM) vs. Plaintext TSVs
 
+> **The cipher is chosen per entry by extension, not by archive — but `camera.pak` is the one archive whose
+> `.xml` entries are `0xFF`-obfuscated too (Pass 128).** Across all `811` `.pak` files there are `11` entries
+> whose extension is `.xml` and whose payload is *not* plaintext; **all `11` live in `camera.pak`**
+> (`st_djburning_scene.xml`, `st_end_intro_1_scene.xml`, `st_end_intro_2_scene.xml`, `st_end_win_2_1.xml`,
+> `st_end_win_2_scene.xml`, `st_end_win_3_1.xml`, `st_end_win_3_scene.xml`, `st_ent_dj_3_1_scene.xml`,
+> `st_ent_homeaway_2_1_scene.xml`, `st_ent_home_1_2_scene.xml`, `st_ent_intro_1_1_scene.xml`). The other
+> `64` `.xml` entries in the same archive *are* plaintext, so this is a per-entry property even inside one
+> `.pak`. An implementer who keys only off the extension will emit mojibake for these `11` files; one who
+> keys off "the archive is a camera archive" will corrupt the other `64`. Sniffing the first `64` bytes is
+> the only reliable rule. Scored by text-structure markers (`<?xml`, `<root`, `</`, tab, `=`, `[`, `;`)
+> rather than by byte-value frequency — cp950 Chinese defeats printable-ratio tests in both directions —
+> the `11,097` `.bml`/`.txt`/`.xml` entries split cleanly: `10,947` are `0xFF`-obfuscated and `150` are
+> plaintext, with a single undecidable entry — `item32.pak`'s `i0»èÁ¦±ÝÁö.bml`, which is a 0-byte file. Byte-value
+> heuristics mis-score this set; `0xFF` maps space to `0xDF` while cp950 trail bytes occupy `0xF2`/`0xF5`,
+> so counting whitespace bytes produces false positives in both classes.
+
 | File Extension / Archive | Reader VA | Cipher Rule in `TW 2013-04-16` | Detection / Encoding Details |
 | :--- | :--- | :--- | :--- |
 | **`*.bml`** (`hs_config.pak`, `ui_*.pak`, `script.pak`, `Item*.pak`, `minigame.pak`, `npc.pak`, `simulator.pak`, `specialcharacter_info.pak`, `title.pak`, etc.) | `0x0058E1D0` | **`plain[i] = raw[i] ^ 0xFF`** *(Active: `dword_11B67F0 == 1` `m_Client_pak_use`)* | Triggered when `bEncrypted = (dword_11B67F0 == 1)` and bitwise NOT reveals XML (`<root>`): leading byte is `0xC3` (`'<' ^ 0xFF`), `0xF5` (`'\n' ^ 0xFF`), `0xF2` (`'\r' ^ 0xFF`), `0xF6` (`'\t' ^ 0xFF`, `charactermotion.bml`), or `0xDF` (`' ' ^ 0xFF`). |

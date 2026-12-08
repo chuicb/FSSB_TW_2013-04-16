@@ -105,6 +105,12 @@ def replica(name, need_source=False):
         shutil.copy2(os.path.join(REPO, LAUNCHER), os.path.join(root, LAUNCHER))
     if os.path.exists(os.path.join(REPO, UPDATOR)):
         shutil.copy2(os.path.join(REPO, UPDATOR), os.path.join(root, UPDATOR))
+    # pak-census-check reads all 811 PGFN archives; without them its baseline is red
+    n_pak = 0
+    for f in os.listdir(REPO):
+        if f.endswith('.pak'):
+            os.symlink(os.path.join(REPO, f), os.path.join(root, f))
+            n_pak += 1
     if os.path.exists(os.path.join(REPO, 'Fullfileinfo.patch')):
         shutil.copy2(os.path.join(REPO, 'Fullfileinfo.patch'),
                      os.path.join(root, 'Fullfileinfo.patch'))
@@ -140,6 +146,15 @@ def _loop1(r):    patch(r, 0xA0380B, b'\x0d', b'\x0e')
 def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
+
+def _pak_camera_xml(r):
+    # camera.pak's 11 .xml entries are 0xFF-obfuscated while the other 64 are
+    # plaintext. Scattering that claim must fail pak-census-check.
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '**all `11` live in `camera.pak`**'
+    assert o.count(a) == 1, 'vol09 camera.pak claim not unique'
+    edit(r, p, o.replace(a, '**they are scattered across the archive set**', 1))
 
 def _hs_staging_empty(r):
     # Vol 09 §10.3.1 once said the staging trees were empty. Restoring that claim
@@ -928,6 +943,7 @@ CASES = [
     ('gap-register-verify: HackShield polarity inverted in Vol 02', 'gap-register-verify.py', _hackshield_polarity),
     ('hs-returncode-check: 261 mapped to the wrong message', 'hs-returncode-check.py', _hs_returncode_row),
     ('hs-staging-check: staging described as empty again', 'hs-staging-check.py', _hs_staging_empty),
+    ('pak-census-check: camera.pak .xml exception scattered', 'pak-census-check.py', _pak_camera_xml),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
