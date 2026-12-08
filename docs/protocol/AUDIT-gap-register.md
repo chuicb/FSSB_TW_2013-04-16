@@ -94,6 +94,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 88 | **Volume 09 §10.3.1 described `Update/patch/` and `Update/win/` as "empty in this snapshot"; they hold `9` + `27` files and `7.3` MB, and the staging is already applied.** `patch/39/` has `8` bzip2 streams (`BZh91AY&SY…`) whose final extension character is replaced by `-`; `psapi.dl-`, `ahnrpt.ex-` and `hslogmgr.ex-` inflate **byte-identical** to the installed `psapi.dll` / `ahnrpt.exe` / `hslogmgr.exe` (`29d44581…`, `aaee15f5…`, `ceb6c2c0…`). Sizes recorded are file-byte sums (`5,152,838` / `2,180,351`) — the first draft used `du -sb`, which adds directory headers and gave `5,156,994` / `2,185,123`; the tool caught that too | **doc / tool** | fixed |
 | 89 | **The installed `HackShield/ehsvc.dll` is a third-party bypass shim, and §10.3 called it "the `EhSvc` interlock service".** The genuine module exists only as the bzip2 payload of `patch/39/ehsvc.dl-` — `3,917,520` B with AhnLab's packed sections (`bhahmhmw`, `qsgoyutm`) and an `EHSvc.dll` import. The installed file is `196,608` B with a plain MSVC layout, imports `imagehlp.dll`, strings `\hshield\ehsvc_old.dll`, and its PDB is `…\HackShield-bypass-master\Release\ehsvc.pdb`; `HSUpdate.exe` carries the matching `…\Release\hsupdate.pdb`. §4's `HSUpdate.exe` row also implied "progress-only stub" — it has no network surface (verified: `109` imports across `10` DLLs, zero file/registry/socket APIs) but `sub_CCD686` `CreateProcessA`s it and on exit `0` reads `<cwd>\Update` as a directory, so `/ASRY` has a real file-system side effect. New §10.3.4 | **doc / tool** | fixed |
 | 90 | **Volume 09 §6.2 described the `PGFN` cipher as a per-extension rule and never mentioned `camera.pak`, whose `11` `.xml` entries are `0xFF`-obfuscated while the other `64` `.xml` in the same archive are plaintext.** The extension table listed only `*.bml` → `^0xFF`, `*.mp3` → `^0x98` and `*.txt` → plain, and `camera.pak` appeared in no volume at all. An implementer keying off the extension emits mojibake for those `11`; one keying off "camera archives are compressed" corrupts the other `64`. Measuring it also exposed a method trap: byte-value heuristics mis-score cp950 payloads in **both** directions (`0xFF` maps space to `0xDF`, while cp950 trail bytes occupy `0xF2`/`0xF5`), which produced `6,345` false "ambiguous" entries on the first attempt. Scoring by text-structure markers instead gives a clean split of `10,947` obfuscated / `150` plaintext / `1` undecidable (`item32.pak`'s `0`-byte `bml`). §6.2 now states the exception, the method and the totals; `tools/pak-census-check.py` re-derives all of it from the `811` archives | **doc / tool** | fixed |
+| 91 | **Volume 01 §7's variable-opcode `B_COM_SEND` list named a non-function and two vague "`sub_4xxxx`" wrappers.** The census it summarises is otherwise exact — re-derived independently: `946` literal call sites and `410` distinct opcodes both match to the digit, and the opcode range is `2..40002`. What was wrong is the `5`-site claim: there are `4` variable-opcode sites, all `sub_C6E600`, namely `sub_647D60` (`a1`), its byte-identical sibling `sub_836BF0` (`a1`), and the two P2P dispatch decomposers `sub_9898B0` / `sub_A28000` (`v8`, taken from the received frame's `v12 == 7` arm). The text's `sub_647E80` **is not a function boundary at all** — `0x647E80` falls inside `sub_647D60`, whose single `sub_C6E600(a1, …)` call is the very site the text was describing, so the correct name and the phantom name refer to the same call. "two `sub_4xxxx` wrappers" pointed at nothing: the remaining addresses are `0x836BF0`, `0x9898B0` and `0xA28000`, none of which is in the `0x4xxxx` range. Corrected in §7 with the reason; `tools/bcomsend-census-check.py` re-derives the counts, the four boundaries, and the fact that `0x647E80` has no boundary | **doc / tool** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -1581,7 +1582,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`85`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`86`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1589,7 +1590,7 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `88` fixed defects · `0` open defects · `1` live doubt · `85` mutation cases, all caught.**
+**Tally: `89` fixed defects · `0` open defects · `1` live doubt · `86` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
@@ -1710,4 +1711,47 @@ identical on the page but only the second is checkable by spot-reading. The
 enumeration in §6.1 listed small archives and omitted `skill.pak` (`40` MB, the
 largest in the tree); it happened to be true anyway, which is exactly why the
 census had to be run rather than reasoned about.
+
+## §5AT Pass 128 — auditing the census numbers themselves
+
+The request this pass came from names hardcoded values and unimplemented surfaces.
+Working that list produced one real defect and, more usefully, two negative results
+worth recording so they are not re-litigated.
+
+**Two false alarms, run to ground and discarded.** A grep for `case N:` labels whose
+values appear in no volume turned up `18` candidates (`1071`, `1075`, `1076`, `1081`,
+`1082`, `1111`, `2031`, `2033`–`2036`, `2061`, `2063`–`2066`, `3107`, `3108`). All
+`18` live in three functions — `sub_994950`, `sub_946A10`, `sub_6F1310` — whose
+`switch` expressions are `*(v111 + 1644)`, `a3` and `v23`, with case values `0..111`,
+i.e. animation/state-machine dispatchers, not opcode dispatch. **Not a defect**, and
+recorded here so a future pass does not "discover" them again.
+
+Likewise the hardcoded-string sweep found only `4` IPv4 literals (`1.0.0.0`,
+`10.255.255.153`, `127.0.0.1`, `203.73.22.88`), `3` real URLs
+(`gateway.fsbb.jp/game/sso.asp`, the `flash` builtins) and `4` game domains
+(`report.fsonline.com.tw`, `worker.igaworks.com`, `club.fsbb`…), and every one of them
+is already documented (`10.255.255.153` is the `QuickConnection.bml` dev-LAN override
+in Vol 09 §8; `203.73.22.88` is the HackShield update server in Vol 02 §1.1).
+
+**Defect 91** came from checking a number rather than a prose claim. Vol `01` §7
+summarises a `B_COM_SEND` census: `946` literal-opcode invocations covering `410`
+distinct opcodes, plus some variable-opcode sites. Re-derived from scratch, `946`
+and `410` are both exact, and the opcode range is `2..40002` — the census was sound.
+The variable-site list was not: it claimed `5` sites, naming `sub_647D60` (`a1`),
+`sub_647E80` (`v8`), and "two `sub_4xxxx` wrappers". There are `4`, and `sub_647E80`
+is **not a function boundary** — `0x647E80` sits inside `sub_647D60`, whose one
+`sub_C6E600(a1, …)` call is the site being described, so the phantom and the real
+name denote the same call. The remaining addresses are `sub_836BF0` (`a1`) and
+`sub_9898B0` / `sub_A28000` (`v8`, opcode taken from the received frame's `v12 == 7`
+arm) — none in the `0x4xxxx` range.
+
+The lesson is the same one this whole pass series keeps re-teaching: a document that
+states a count is auditable, and a document that sketches addresses in prose is not.
+Had §7 written all four addresses the error would have been impossible; had it
+written only the count, nothing would have been wrong.
+
+> Note: `capstone` was missing from this container and the mutation harness refused
+> to run rather than report failures — "a missing module is not a failing test" is
+> the right behaviour, and it is why the first suite run this pass exited `2` with
+> zero cases reported instead of a wall of false negatives.
 
