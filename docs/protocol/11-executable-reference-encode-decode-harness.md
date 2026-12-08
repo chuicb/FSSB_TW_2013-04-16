@@ -12,7 +12,7 @@ Every number below is program output, not a hand-written expectation: the code i
 | Layer | Function | Failure it causes | Where the check lives |
 | :--- | :--- | :--- | :--- |
 | Coder | `sub_C78BA0` (TX) / `sub_C78740` (RX) | wrong key step ⇒ every later packet is garbage | Vol 1 §2.3, §2.6 |
-| Composer | `sub_C6F3E0` / `sub_C6EF10` | wrong checksum ⇒ datagram dropped silently | Vol 1 §3.2, §3.3.1 |
+| Composer | `sub_C6F4C0` (seal) with `sub_C6F480` (init) / `sub_C6F530` (append), and `sub_C6EF10` (decompose) | wrong checksum ⇒ datagram dropped silently | Vol 1 §3.2, §3.3.1 |
 | Replay | `sub_A022C0` / `.rep` reader | wrong `len` ⇒ replay cursor desync | Vol 9 §12.5 |
 
 A server can be individually correct at all three layers and still desynchronise, because the layers feed each other: the coder's `tx_seq`/`rx_seq` step on *every* frame regardless of payload, and the composer's `payload_len` is exactly what `.rep` records. The harness therefore exercises the three layers **in sequence over the same payload set**.
@@ -50,7 +50,12 @@ def arm_pair():
     cli.parse_s2c_11_payload(hs[8:])          # strip the 8-byte uncoded header
     return srv, cli
 
-def compose(op, payload):                     # sub_C6F3E0
+# (Corrected Pass 128: this was labelled sub_C6F3E0, which is only the
+#  CPacketComposer ctor: it sets the vftable and calls sub_C6F480, and never
+#  touches the checksum. The seal is sub_C6F4C0 -- len = cursor - 5, zero the
+#  checksum byte, then sum bytes 1..len+5 -- fed by sub_C6F480 (init, cursor=5)
+#  and sub_C6F530 (append at this+4+cursor, cursor += size).)
+def compose(op, payload):                     # sub_C6F4C0 + sub_C6F480 + sub_C6F530
     body = struct.pack("<HH", op, len(payload)) + payload
     return bytes([sum(body) & 0xFF]) + body   # checksum covers op+len+payload
 
