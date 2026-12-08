@@ -1177,6 +1177,55 @@ def _corpus_zero(r):
                             '`0` times', 1))
 
 
+def _vslot_cell(r):
+    # Vol 01's matrix said slot `+328` of `CLogicLayer_GamePlayGround` dispatches
+    # `sub_982800` (Process_FC_TeamMemberInfoInGame). Move the citation one slot:
+    # the neighbouring slot holds a code pointer too, so cited-vtable-verify.py
+    # still passes -- only a check that reads the dword at base+slot refuses it.
+    p = VOL1
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '| `+328` | `6017`'
+    assert o.count(a) == 1, 'the 6017 matrix row is not unique'
+    edit(r, p, o.replace(a, '| `+324` | `6017`', 1))
+
+def _vslot_noop(r):
+    # A `no-op` mark on a cell that resolves to real code sends a reader looking
+    # for a stub that does not exist. Mark the 6017 PlayGround override no-op.
+    p = VOL1
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '**`0x00982800`** *(`Process_FC_TeamMemberInfoInGame`)*'
+    assert o.count(a) == 1, 'the 6017 override cell is not unique'
+    edit(r, p, o.replace(a, '`0x00982800` *(no-op)*', 1))
+
+def _vslot_head(r):
+    # The heading claims `vtable+320` of `CLogicLayer_GamePractice` is the 8264
+    # override `0x0099F700`. Slot +320 of that table is not it; +320 is 8264's
+    # BASE slot in `CLogicLayer_Game`. Move the slot by four.
+    p = VOL7
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '#### Polymorphic `CLogicLayer_GamePractice` Override (`vtable+324` → `0x0099F910`)'
+    assert o.count(a) == 1, 'the 8803 override heading is not unique'
+    edit(r, p, o.replace(a, a.replace('+324', '+320'), 1))
+
+def _vslot_forwards(r):
+    # `sub_97C9A0` forwards with `cmdId = 20`, not `0`; the cmdId in the prose is
+    # a literal in the body and nothing else reads it.
+    p = VOL5
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = "notice payload via `vtable+160` (`cmdId = 20`) to Layer `60`"
+    assert o.count(a) == 1, 'the 97C9A0 Forwards row is not unique'
+    edit(r, p, o.replace(a, "notice payload via `vtable+160` (`cmdId = 0`) to Layer `60`", 1))
+
+def _vslot_p2p(r):
+    # Vol 08 says the Practice layer overrides `P2P 1300` at `vtable + 244`.
+    # `CLogicLayer_GamePractice`+244 is `0x00989B00`; `CLogicLayer_Game`+244 is
+    # `0x00A1CBE0`. Swap the quoted base so the cite points at the base class.
+    p = VOL8
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'vtable `0x010AD484 + 244`'
+    assert o.count(a) == 1, 'the P2P practice slot cite is not unique'
+    edit(r, p, o.replace(a, 'vtable `0x010B00D4 + 244`', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1214,6 +1263,11 @@ CASES = [
     ('p2p-quote: builder VA moved off the function', 'p2p-quote-census.py', _p2p_builder),
     ('corpus-occurrence: stale 848 corpus size', 'corpus-occurrence-census.py', _corpus_count),
     ('corpus-occurrence: zero claim for a shipped value', 'corpus-occurrence-census.py', _corpus_zero),
+    ('vtable-slot: matrix row moved one slot', 'vtable-slot-census.py', _vslot_cell),
+    ('vtable-slot: override cell marked no-op', 'vtable-slot-census.py', _vslot_noop),
+    ('vtable-slot: heading names the wrong slot', 'vtable-slot-census.py', _vslot_head),
+    ('vtable-slot: Forwards cmdId altered', 'vtable-slot-census.py', _vslot_forwards),
+    ('vtable-slot: P2P cite points at the base class', 'vtable-slot-census.py', _vslot_p2p),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),

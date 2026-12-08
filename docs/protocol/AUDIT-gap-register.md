@@ -112,6 +112,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 103 | **Vols 03–04, the whole C2S surface, had no transcription verifier — and four rows in it quoted a wrapper's parameter names that the listing does not use.** `vol-quote-census.py` checks `24,064` quoted rows in Vols 05–07; Vols 03–04 were skipped because their reader tables carry no `Op` classification column, leaving `829` offset rows of transcribed decompiler output unchecked — the largest such surface in the specification. `tools/c2s-quote-census.py` now resolves every row against a function the section cites and classifies it: `770` verbatim, `44` a resolved `sizeof` substitution (“`memcpy(v3, Destination, sizeof(v3))`” written “`…, 15`”), `15` reader-facing pseudocode (“`v2[0] = cmdType;`” for “`v2[0] = 1;`”), `0` unresolved. Two kinds of row were real defects: `§6147` quoted `v62[0] = v63[0];` where the listing writes `*(_BYTE *)v62 = v63[n];` inside the two-slot loop (dot-notation read as indexed), and `§6316` variant 2 cited `v149 = v167;`, which is `memcpy(&v149, &v167, sizeof(v149))` in `sub_7AE380` where `v149` is a `char` — not the `_DWORD *v149` of the same name in `sub_7AB0D0`. `§4001` variant 2 and `§6121` variant 2 also printed `sub_836BF0` / `sub_647D60` as `(unsigned __int16 usPacketNum, int iArg)`; both bodies are `(__int16 a1, int Src)` with `v3 = Src;`. Three mutation cases pin the checker (off-by-one size, fabricated `vNN`, citation removed) | **doc / tool** | fixed |
 | 104 | **Vol 08 — `111` P2P opcode sections and the entire P2P wire layout — had no transcription verifier either.** `vol-quote-census.py` covers Vols 05–07, defect `103` added Vols 03–04; Vol 08 was the last unchecked surface, and it is the one that matters most for the wire: each of its `111` sections is a table of *composer calls* (`sub_C6F680((int)v8, a2)`) that is the sole evidence for the P2P layout. `tools/p2p-quote-census.py` attributes every row to the TX builder its own section names and requires it verbatim: `772` rows across `83` sections with real tables, `0` unresolved, `28` header-only sections (empty payload, no rows to check). The attribution is per-*table*, not per-section — `1027` carries two TX builders with different signatures and two RX decomposer tables, and a per-section rule attributed the second builder's `19`-byte table to the first, which is how four sections initially looked like their builder was missing from the listing. Two mutation cases (a misquoted composer local, a builder VA moved off its function) | **doc / tool** | fixed |
 | 105 | **Vol 09 §11's opening notice named a corpus that does not exist (`848`) and paired a shipped value with a zero-occurrence claim.** The sentence read: *"`23514` …, `203.73.22.71` (ships in `Option.ini`), `patch2k8.fsonline.com.tw`, and the `HSUpdate` version strings are external or runtime-derived — `0` byte-level occurrences across all `848` binaries and archives in the tree."* The tree holds `871` modules and archives (`60` `PE`/`.hsb` + `811` `.pak`), or `1,029` counting the shipped configs — never `848`. And `203.73.22.71` **is** in the tree: it occurs exactly once, in `Option.ini` `[GAME] IP=`, which the same sentence says it ships in. The zero claim is true only of the executables. Re-derived: `23514` occurs nowhere in `1,029` files; `patch2k8.fsonline.com.tw` and `203.73.22.71` occur only in `Option.ini`; the two `wasabii` URLs occur `4` times in `text_data.pak` and never in a module. The notice now states all of that with the measured counts. `tools/corpus-occurrence-census.py` re-counts the corpus, re-runs each literal search, and reads only the *live* claim so the correction note recording `848` does not re-flag itself | **numeric** | fixed |
+| 106 | **The vtable-slot citations — `60` matrix cells, `11` override headings, two P2P slot cites — had no verifier, and the one checker that reads those lines asks a weaker question.** `cited-vtable-verify.py` asks "is the cited address a `.text` pointer site?"; every slot is one, so a citation that is **one slot off** passes. `stub-override-census.py` reads the `10` base `{ ; }` slots and their overrides, but only `20` of the matrix's `60` cells. Nobody had compared a cited slot to the dword at `vtable_base + N`. `tools/vtable-slot-census.py` does: `[A]` the four tables are real (slot 0 in `.text`, three distinct bases); `[B]` all `60` matrix cells equal the dword at base+slot; `[C]` every `no-op` mark is an empty `{ ; }` body and every unmarked cell resolves to real code (`20` no-op / `40` real / `0` unverifiable) — this is what makes the `40` override cells meaningful, since a `no-op` mark on real code sends a reader looking for a stub that is not there; `[D]` all `11` override headings match, including the `3` that name two classes and the `6` that print no VA at all; `[E]` Vol 08's two `vtable + 244` P2P cites parse class→handler→slot from the prose and resolve to `0x00A1CBE0` (`Game`) and `0x00989B00` (`Practice`), plus the Host layer's `0x010B0A18` interface pointer `0x00A58E70`; `[F]` the `6` `Forwards … cmdId = N … Layer M` rows carry the same two literals as their bodies; `[G]` all `44` cited VAs are `//----- (VA)` boundaries, with a `+1` probe proving the test can fail. **The result is clean** — all `60` cells, all `11` headings, both P2P cites. Five mutation cases pin it, and one of them corrected the checker: the P2P case first died on the "the cite is still printed" guard rather than on the slot comparison, because `[E]` compared a hardcoded handler against a hardcoded base; it now parses both from the line it is checking | **tool** | fixed |
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts. Defects 39–47 are the §1 **summary** tables transcribed from an earlier, unmeasured draft and never re-derived — the detail sections they summarize had already been beaten into agreement with the binary in Passes 81–104; only the front table was stale, and it is where a reader skims first. Defect 48 is the same class aimed at this file’s own bookkeeping, one document further out — the ledger row that certifies the tally was itself a stale tally. Defect 49 is the class’s purest specimen: a self-flagged “closed form” whose own justification didn’t add up — the three integers in the parenthetical had never been multiplied.
 Defects 50–66 are the same failure at the wire-citation layer: every `.pak` catalog and most byte-string rows in the volumes named opcode bands as the carriers of their packed IDs — none of the bands existed. The pak catalogs were written from “which opcodes sound right” instead of from the sender/dispatcher census; the `S2C 9185` advisory retitle (defect 62) is the same class applied to a handler pair this pass had already annotated twice — the `resultCode == 1` branch is in exactly one of the two, and the two had been introduced as “byte-identical copies”.
@@ -1629,7 +1630,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`104`, all caught** (re-verified Pass 132); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`109`, all caught** (re-verified Pass 133); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1637,9 +1638,9 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `103` fixed defects · `0` open defects · `1` live doubt · `104` mutation cases, all caught.**
+**Tally: `104` fixed defects · `0` open defects · `1` live doubt · `109` mutation cases, all caught.**
 
-Of the `104` cases, `104` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
+Of the `109` cases, `109` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
 "every pass/fail verifier is mutation-tested" sentence in §6 above.
 
@@ -2293,3 +2294,75 @@ the split count.
 
 Suite: `102 → 104` cases, all caught, evidence byte-identical. Register `105`,
 tally `103` fixed · `0` open · `1` doubt · `104` cases.
+
+## §5BC Pass 133 — the layer of claims that is one pointer deep
+
+Every pass since 129 has verified *text*: the volumes quote a decompiled line,
+and a checker finds that line in the function the volume says it came from. Vols
+`03`–`08` are now covered that way, `25,665` rows. This pass asked what else the
+volumes assert that no checker reads, and the answer was one indirection away
+from that text: **the claim that a virtual slot holds a particular function.**
+
+Three surfaces make it, and all three are load-bearing:
+
+* **Vol 01's dispatcher matrix** — `20` rows × `3` columns. Each cell says slot
+  `+NNN` of `CLogicLayer_Game` / `GamePlayGround` / `GamePractice` is a specific
+  function. It is the only place the specification says which class handles
+  which of the `20` in-match S2C opcodes.
+* **`11` `#### Polymorphic … Override (`vtable+N` → `0x00…`)` headings** across
+  Vols `05` and `07`, one per overridden opcode.
+* **Vol 08's P2P peer-RX dispatch**, which cites `vtable 0x010B00D4 + 244` and
+  `vtable 0x010AD484 + 244` for `P2P 1300`.
+
+Two existing tools read those lines and neither asks the right question.
+`cited-vtable-verify.py` asks *"is the cited address a `.text` pointer site?"* —
+and every slot of a vtable is one, so a citation that is **one slot off** passes
+it. `stub-override-census.py` does compare slot contents, but only for the `10`
+base `{ ; }` slots and their overrides: `20` of the matrix's `60` cells. The
+other `40`, and every heading, had never been compared to the bytes.
+
+`tools/vtable-slot-census.py` asks the question the prose asks — **is the dword
+at `vtable_base + N` the function the row names?** — and the answer is clean
+across all of it:
+
+| Surface | Claims | Result |
+| :--- | ---: | :--- |
+| Vol 01 matrix cells | `60` | all match the image |
+| `no-op` / real classification | `60` | `20` no-op / `40` real / `0` unverifiable |
+| Override headings | `11` (→ `14` class-slot pairs) | all match |
+| Vol 08 P2P slot cites | `2` | `0x00A1CBE0`, `0x00989B00` |
+| Vol 08 Host interface pointer | `1` | `0x010B0A18` → `0x00A58E70` |
+| `Forwards … cmdId / Layer` rows | `6` | both literals in the body |
+| Cited VAs that are function boundaries | `44` | all are `//-----` entries |
+
+The `no-op`/real classification is the part worth arguing for. Half the matrix
+is overrides that do real work and half is stubs, and the only thing telling a
+reader which is which is the annotation in the cell. A `no-op` mark on a cell
+that dispatches `sub_9A4BE0` would send someone looking for a `{ ; }` body that
+does not exist — the same failure as defect 102, in the other direction. The
+check pairs each mark with the body: `20` cells say no-op and are empty, `40` say
+nothing and are not.
+
+`[E]` is where the tool was wrong first. It compared a hardcoded handler against
+a hardcoded base, so when the P2P mutation swapped the base class in the prose
+the case died on *"is the cite still printed?"* rather than on the slot
+comparison — caught for the wrong reason, which is indistinguishable from not
+being caught at the next edit. It now parses the dispatcher class, the target
+class, the handler VA, the base and the slot **out of the line it is checking**,
+and asserts both that `base + slot` holds the handler and that the target class's
+own table puts it there.
+
+Five mutation cases pin the tool: a matrix row moved one slot, an override cell
+marked `no-op`, a heading naming the wrong slot, a `Forwards` `cmdId` altered,
+and the P2P cite pointed at the base class. Each fails on the check that names
+the defect.
+
+The deferred item from Pass 132 closes here as well: `BASE_SLOTS`' `8202` /
+`8252` override addresses (`0x009A4BE0`, `0x009A4DD0`) were the only two entries
+in that table matching *neither* the Vol 01 matrix's Practice column *nor* an
+override heading — because those two opcodes have their overrides documented in
+Vol 07 §`8202`/§`8252` instead. Both are now verified from the image
+(`Practice + 304` → `0x009A4BE0`, `Practice + 308` → `0x009A4DD0`) and by `[D]`.
+
+Suite `104 → 109` cases, all caught, evidence byte-identical. Register `106`,
+tally `104` fixed · `0` open · `1` doubt · `109` cases.
