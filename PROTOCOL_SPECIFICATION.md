@@ -87,7 +87,7 @@ register, this SPEC section and the mutation-test case list are kept in agreemen
 `docs/protocol/tools/gap-register-verify.py` (exit `0`): the tool compares the advertised
 tally across the three files and re-derives the fixed count from the register’s defect table itself.
 
-Current tally: **`84` fixed defects**, **`0` open defects**, **`1` live doubt** (only the
+Current tally: **`85` fixed defects**, **`0` open defects**, **`1` live doubt** (only the
 `.rep` on-disk observation — the format itself is derived from the writer's instructions
 in Audit §42–43), and the provenance of every hardcoded constant. See the register for the
 complete defect table and verification claims.

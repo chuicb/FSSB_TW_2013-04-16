@@ -141,6 +141,15 @@ def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
 
+def _hs_returncode_row(r):
+    # The 258-rebased arm is the trap: code 261 -> T_MSG_HS_003 while code 3 ->
+    # T_MSG_HS_035. Corrupting one documented row must fail hs-returncode-check.
+    p = VOL2
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '| `261` | `T_MSG_HS_003` |'
+    assert o.count(a) == 1, 'vol02 row 261 not unique'
+    edit(r, p, o.replace(a, '| `261` | `T_MSG_HS_030` |', 1))
+
 def _hackshield_polarity(r):
     # Vol 02 documented m_hackShield_off as 0 = ENABLED. Flipping that cell to the
     # inverted reading must fail gap-register-verify [G]; the register alone said
@@ -898,6 +907,7 @@ CASES = [
     ('pe-all-builders: 6633 loses its 19 B arm in Vol 08', 'pe-all-builders.py', _pe_arm_set),
     ('observer-tcp-verify: 9009 condition clause removed', 'observer-tcp-verify.py', _obs9009_condition),
     ('gap-register-verify: HackShield polarity inverted in Vol 02', 'gap-register-verify.py', _hackshield_polarity),
+    ('hs-returncode-check: 261 mapped to the wrong message', 'hs-returncode-check.py', _hs_returncode_row),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),

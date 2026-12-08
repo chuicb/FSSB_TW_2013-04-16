@@ -27,6 +27,30 @@ Because `m_hackShield_off == 0` (`dword_11B69E8`), `m_Hsserverinterlock == 1` (`
 | **Option Flags (`dwOption`)** | `42483134` (`0x02883D5E`) | Standard production bitmask. *(QA tournament bypass: if `dword_11B69E4 != 0` and `c:\windows\fsbtest\fsbtest.txt` begins with `"FSBTOURNAMETTEST"`, switches `dwOption` to `540094` / `0x00083DBE`.)* |
 | **SpeedHack Sensing Ratio** | `1` (`AHNHS_SPEEDHACK_SENSING_RATIO_HIGHEST`) | Passed as 6th argument to `_AhnHS_InitializeA`. |
 
+**Stage B's return-code table (`0x0072CB10`, verified Pass 128).** Stage B stores `sub_5A4F80`'s result in `dword_11B13D4`, sleeps `100` ms, then maps that code to a user-facing `T_MSG_HS_xxx` string before pushing it into the chat/notice pane. No other function reads `dword_11B13D4` for this purpose, so this is the complete table an emulator has to satisfy:
+
+| `dword_11B13D4` | Message | Reached via |
+| :--- | :--- | :--- |
+| `0` | *(none — returns `1` immediately)* | `if ( dword_11B13D4 == 0 ) return 1;` |
+| `66819` (`0x10503`), `67332` (`0x10704`) | *(none — returns `1` immediately)* | `if ( dword_11B13D4 == 66819 \|\| *(_DWORD *)v55 == 67332 ) return 1;` |
+| `516` | `T_MSG_HS_031` | `if ( v31 == 516 )` |
+| `258` | `T_MSG_HS_006` | `v31 -= 258` → `case 0` |
+| `259` | `T_MSG_HS_001` | `v31 -= 258` → `case 1` |
+| `261` | `T_MSG_HS_003` | `v31 -= 258` → `case 3` |
+| `263` | `T_MSG_HS_004` | `v31 -= 258` → `case 5` |
+| `518` | `T_MSG_HS_034` | `switch ( v31 ) { case 518 }` |
+| `805306416` (`0x30000030`) | `T_MSG_HS_007` | `case 805306416` |
+| `805306512` (`0x30000090`) | `T_MSG_HS_008` | `case 805306512` |
+| `3` | `T_MSG_HS_035` | `if ( v31 <= 257 )` → `case 3` |
+| `4` | `T_MSG_HS_005` | `case 4` |
+| `257` | `T_MSG_HS_002` | `case 257` |
+| anything else | `T_MSG_HS_009` | the shared `default:` / `LABEL_34` tail |
+
+Two things this table makes explicit, both easy to get wrong from the prose alone:
+
+* **The `258..516` arm is rebased, not absolute.** The `switch` runs on `v31 - 258`, so the messages `T_MSG_HS_006`/`_001`/`_003`/`_004` belong to `258`/`259`/`261`/`263`. A reader who takes `case 3` in that arm at face value will attribute `T_MSG_HS_003` to code `3` — which is *also* a real case, but in the `<= 257` arm, and it maps to `T_MSG_HS_035` instead. The two arms overlap in raw value and must not be merged.
+* **`805306512` (`0x30000090`) is the `/ASRY` code.** It is the same `LastError` that `sub_CCD686` tests before `TerminateProcess(…, 1)`, so the relaunch described below and this message share one return value.
+
 **The `/ASRY` self-recovery relaunch (verified Pass 55).** HackShield's engine is started, watched, and — on a specific failure — restarted in-process. The chain is:
 
 `0x005C87D0` (init, timeout `600000` ms, GameCode `1017`) → `sub_CCFEE1` (`0x00CCFEE1`) → `sub_CCD018` (`0x00CCD018`) → **`sub_CCD686` (`0x00CCD686`)**.

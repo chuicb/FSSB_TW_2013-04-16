@@ -90,6 +90,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 84 | **register §4's "two gated opcodes with no paired decomposer (`1000` among them)" was produced by a bad pairing test.** The test was "the decomposer opens with `sub_C6F0E0`/`sub_C6F140`"; `1000`'s handler `sub_A4E430` opens with `sub_C6F260`/`sub_C6F1A0`/`sub_C6F2C0` and reads `5` fields before re-composing — a complete echo path, not a missing one. A row that labels a functioning handler "unimplemented" is the most expensive kind of error here, because an emulator author would skip it. The count of two is retired; §4 states what is actually true (lengths that the TX/RX cross-check cannot pair, for reasons of *arm selection*, not absence) | **narrative** | fixed |
 | 85 | **Vol `08` §2.1 stated the `9009` stream-end send flatly — "when the match ends, the Broadcaster sends `OBS C2S 9009`" — while the code gates it twice.** `sub_B0BE50` is one line: `if ( *(this + 1) != 0 ) return sub_C6E8E0(9009, 0, nullptr);`, and `*(this+1)` is only set by `OBS S2C 9001`. Its sole call site (`sub_A0C6D0`) additionally requires `dword_11B687C != 0` **and** the spectator flag `CInfoSys + 6744 != 0`. An operator whose stream never registered therefore never sends `9009`. §4 already told a server not to treat `9009` as mandatory, but §2.1 — the narration an implementer actually follows — said the opposite. Sentence now carries the condition, the gate field and the call-site requirements, and `tools/observer-tcp-verify.py` section `[E]` re-derives all `8` of those facts from the listing plus the sentence. One mutation case (delete the condition clause) proves `[E]` can refuse — suite `79` → `80` | **narrative / tool** | fixed |
 | 86 | **register §4 declared the HackShield engine path *not taken* by writing `m_hackShield_off == 0` → "the whole engine path is skipped" — the polarity is inverted.** The field is `dword_11B69E8` (slot `126`, `CClientOption +504`), and Vol `02` §2 had already documented it correctly as **`0` (HackShield ENABLED)**. The code agrees with Vol `02`: `sub_5C9EF0` runs `if ( dword_11B69E8 == 0 ) sub_5C87D0();` — the startup work happens on a stock install, which is why `/ASRY` is reachable at all. Two surfaces described one boolean in opposite directions for several passes and nothing compared them. Row corrected; `tools/gap-register-verify.py` section `[G]` now re-derives the polarity from the listing (exactly two occurrences of `dword_11B69E8`, the `== 0` branch calling `sub_5C87D0`), from Vol `02`'s cell, and from the register's own row. One mutation case (flip Vol `02`'s `ENABLED` to `DISABLED`) proves `[G]` can refuse — suite `80` → `81` | **narrative / tool** | fixed |
+| 87 | **Volume 02 documented HackShield Stage B's engine start but not the return-code table `0x0072CB10` derives from it — an 11-row mapping with an off-by-258 rebase that no surface stated.** Stage B stores `sub_5A4F80`'s result in `dword_11B13D4`, sleeps `100` ms, and maps the code to `T_MSG_HS_xxx`. The mapping lives in three `switch` arms; the `258..516` arm runs on `v31 - 258`, so `case 3` there means code `261` → `T_MSG_HS_003`, while code `3` in the `<= 257` arm means `T_MSG_HS_035`. The two arms overlap in raw value and the prose said nothing about it, so a reader re-deriving the table from the code by eye lands on the wrong message for `3` / `261`. Also undocumented: `0` and `66819` / `67332` return `1` with no message at all, and `805306512` (`0x30000090`) is the same `LastError` that drives the `/ASRY` relaunch. Table added to Vol `02` §1.1 (one row per code, no abbreviations — the first draft's `_001`/`_003`/`_004` shorthand was itself unparseable). New tool `tools/hs-returncode-check.py` parses the three arms structurally and refuses unless the documented table equals the parsed one; one mutation case proves it can fail. Row count `84` → `85`, suite `81` → `82` | **doc / tool** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -1577,7 +1578,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`81`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`82`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1585,8 +1586,43 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `84` fixed defects · `0` open defects · `1` live doubt · `81` mutation cases, all caught.**
+**Tally: `85` fixed defects · `0` open defects · `1` live doubt · `82` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
 "every pass/fail verifier is mutation-tested" sentence in §6 above.
+
+## §5AQ Pass 128 — the HackShield return-code table
+
+Two defects came out of asking one question about a column that had been on the
+page since Pass 55: Vol `02` §1.1 documented Stage B as "`0x0072CB10` → `sub_5A4F80`"
+and stopped there. What the function does with `sub_5A4F80`'s return value was
+never written down anywhere, in any volume.
+
+Defect **86** was the polarity row in §4 — `m_hackShield_off == 0` described as
+"the engine path is skipped" when `0` means ENABLED and Vol `02` had said so all
+along. The interesting part is not the word, it is that **two surfaces described
+one boolean in opposite directions and nothing compared them**. `[G]` in
+`gap-register-verify.py` now reads the listing, Vol `02` and the register row
+independently and requires all three to agree.
+
+Defect **87** was the missing table. Eleven codes map to messages across three
+`switch` arms, and the `258..516` arm runs on `v31 - 258`, so `case 3` there is
+code `261` (`T_MSG_HS_003`) while bare code `3` in the `<= 257` arm is
+`T_MSG_HS_035`. Reading the two arms as one list gives a plausible table that is
+wrong for two of eleven rows. My own first draft of the prose made the same class
+of mistake in a different way: it wrote the `258..263` rows as
+"`_006` / `_001` / `_003` / `_004`", which no reader can look up and which the new
+tool could not parse — the tool caught that, and the table became one row per code.
+
+`tools/hs-returncode-check.py` parses the three arms structurally, compares against
+the documented table cell by cell, and also pins the two early-return codes
+(`0`, `66819`, `67332`) and the fact that `805306512` (`0x30000090`) is the same
+`LastError` that drives the `/ASRY` relaunch. Its mutation case changes documented
+row `261` to a message that appears nowhere in the function, and the tool refuses.
+
+Two tool bugs were found by attempting the mutation, not by running the suite:
+the first `[E]` used a substring test that the prose bullets satisfied, and the
+first table parser rejected the `\`805306416\` (\`0x30000030\`)` cell form. Neither
+would have surfaced without deliberately trying to break the checker.
+
