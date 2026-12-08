@@ -1097,6 +1097,26 @@ def _c2s_cites(r):
                                           '*(none)*  ', 1), 1))
 
 
+def _p2p_row(r):
+    # Vol 08's P2P tables are composer calls; a wrong local must fail.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    sec = o[o.index('### P2P `1032`'):o.index('### P2P `1033`',
+                                              o.index('### P2P `1032`'))]
+    a = '| `1` | `+0x00` | `uint8` | `1` | `sub_C6F680((int)v8, a2);` |'
+    assert sec.count(a) == 1, 'the 1032 first row is not unique within its section'
+    edit(r, p, o.replace(sec, sec.replace(a, a.replace('v8', 'v99'), 1), 1))
+
+
+def _p2p_builder(r):
+    # the section's evidence is the builder VA; moving it must fail.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '- **Peer/Game TX Builder (`0x00A23D60`):**'
+    assert o.count(a) == 1, 'the 1032 builder line is not unique'
+    edit(r, p, o.replace(a, '- **Peer/Game TX Builder (`0x00A23D6A`):**', 1))
+
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1130,6 +1150,8 @@ CASES = [
     ('c2s-quote: size off by one', 'c2s-quote-census.py', _c2s_size),
     ('c2s-quote: fabricated decompiler local', 'c2s-quote-census.py', _c2s_var),
     ('c2s-quote: section cites no function', 'c2s-quote-census.py', _c2s_cites),
+    ('p2p-quote: misquoted composer local', 'p2p-quote-census.py', _p2p_row),
+    ('p2p-quote: builder VA moved off the function', 'p2p-quote-census.py', _p2p_builder),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
