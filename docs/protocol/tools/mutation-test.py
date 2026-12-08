@@ -94,6 +94,23 @@ def replica(name, need_source=False):
             shutil.copytree(os.path.join(REPO, d), os.path.join(root, d))
         shutil.copy2(os.path.join(REPO, 'PROTOCOL_SPECIFICATION.md'),
                      os.path.join(root, 'PROTOCOL_SPECIFICATION.md'))
+    # Every other tracked top-level file a tool might open (Option.ini,
+    # HackShield.hsb, JCPatchLib.dll, the .pak-sibling manifests). Curating a
+    # list here is how a case ends up 'BASELINE RED' for a reason that has
+    # nothing to do with the mutation: the tool cannot even find its evidence.
+    if need_source:
+        tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=REPO,
+                                 capture_output=True, check=True).stdout
+        for raw in tracked.split(b'\0'):
+            rel = raw.decode('utf-8', 'surrogateescape')
+            if not rel or os.sep in rel:
+                continue
+            if ASSET_RE.search(rel) or rel in (EXE, EXE + '.c', LAUNCHER, UPDATOR):
+                continue
+            src = os.path.join(REPO, rel)
+            if not os.path.isfile(src):
+                continue
+            shutil.copy2(src, os.path.join(root, rel))
     tdir = os.path.join(root, 'docs', 'protocol', 'tools')
     os.makedirs(tdir, exist_ok=True)
     for f in os.listdir(TOOLS):
@@ -973,6 +990,53 @@ def _offset_handler_vol_pin(r):
     assert o.count(target) == 1, 'anchor row missing in Vol 06'
     edit(r, p, o.replace(target, '| `READ` | int32/uint32 | `v80 = a2[6];` |', 1))
 
+def _literal_heading(r):
+    # §5.1's heading advertised `274`, which no corpus rule reproduces. Putting a
+    # stale distinct-count back must fail the literal census.
+    p = 'docs/protocol/AUDIT-inventory.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '### 5.1 String literals: `280` distinct documented'
+    assert o.count(a) == 1, 'inventory §5.1 heading not unique'
+    edit(r, p, o.replace(a, '### 5.1 String literals: `274` distinct documented', 1))
+
+
+def _literal_home(r):
+    # The table filed `4.12` under a camera.pak fragment; the value really ships
+    # in ui_login.pak/skin.bml. A wrong home must fail the row check.
+    p = 'docs/protocol/AUDIT-inventory.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '| `PAK=ui_login.pak:skin.bml` | inside `[version]Ver4.12[/version]`'
+    assert o.count(a) == 1, 'the 4.12 row is not unique'
+    edit(r, p, o.replace(a, '| `FILE=camera.pak` | inside `[version]Ver4.12[/version]`', 1))
+
+
+def _literal_section(r):
+    # §5.3 put four `.rdata` literals in `.data`. The section table must catch it.
+    p = 'docs/protocol/AUDIT-inventory.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '`1`× in `.rdata` `0x0108822C`'
+    assert o.count(a) == 1, 'the build-token row is not unique'
+    edit(r, p, o.replace(a, '`13`× in `.data` `0x0108822C`', 1))
+
+
+def _rt_phantom(r):
+    # Vol 02 cited 0x00811150 as the //rt gate; that address is not a boundary.
+    p = VOL2
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = 'gates the `rt` chat command -> `C2S 40002` in `0x00702D30` and `0x00825E40`'
+    assert o.count(a) == 1, 'the vol02 //rt gate sentence is not unique'
+    edit(r, p, o.replace(a, 'gates `"//rt <gameID>"` -> `C2S 40002` in `0x00811150`', 1))
+
+
+def _omt_phantom(r):
+    # Vol 04 cited 0x00AE80A0 for "$OMT %d"; that function holds no such text.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '| `11` | `"$OMT %d"` | `0x00AE71D0` |'
+    assert o.count(a) == 1, 'the $OMT row is not unique'
+    edit(r, p, o.replace(a, '| `11` | `"$OMT %d"` | `0x00AE80A0` |', 1))
+
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -996,6 +1060,11 @@ CASES = [
     ('composer-check: phantom sub_C6F3E0 seal restored', 'composer-check.py', _composer_phantom),
     ('addr-boundary-census: phantom sub_4F540 node lookup restored', 'addr-boundary-census.py', _addr_phantom),
     ('audit-doc-sync: stale defect upper bound restored', 'audit-doc-sync.py', _inventory_stale_bound),
+    ('literal-provenance: §5.1 heading back to 274', 'literal-provenance-census.py', _literal_heading),
+    ('literal-provenance: 4.12 routed to camera.pak again', 'literal-provenance-census.py', _literal_home),
+    ('literal-provenance: build token back in .data with 13x', 'literal-provenance-census.py', _literal_section),
+    ('literal-provenance: //rt gate phantom 0x00811150 restored', 'literal-provenance-census.py', _rt_phantom),
+    ('literal-provenance: $OMT literal cited at sub_AE80A0', 'literal-provenance-census.py', _omt_phantom),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),

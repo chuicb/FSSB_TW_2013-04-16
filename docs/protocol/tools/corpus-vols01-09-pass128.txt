@@ -1,0 +1,284 @@
+# Literal corpus of Volumes 01-09 as it stood before Pass 129.
+# Rule: every `"..."` span inside backticks, length >= 2, in that text.
+# Frozen so a correction to a volume cannot move the yardstick it is
+# measured against; see literal-provenance-census.py.
+$OMT 
+$OMT %d
+$buyskillslot
+$cash %d
+$champ %d
+$lv %d
+$point %d
+$skill
+$style
+$tourn %d
+$tr %d
+$train
+%02X
+%02x
+%s %d/%d
+%s is hosting the game.
+%s:%s
+.exe
+.rep
+//rt <gameID>
+/ASRY
+/Gee
+/Hoot
+/Oh!
+/더보이즈
+/런데빌런
+000
+203.73.22.71:10001
+203.73.22.71\0
+203.73.22.88
+23514
+250
+2mad
+4.12
+8AC69DCB2DC90E845A573344
+A187FC0631150D53
+A187FC0631150D53\0
+AE4E1F007A8D1700
+All freestyle get
+All skill get
+All training get
+Buying SkillSlot failed!
+Buying SkillSlot succeeded
+C:\\WINDOWS\\system32\\CheatSetting.txt
+CInterfaceLayer_ClubLobby::Process_LoadGame
+CItemTextList
+CLogicLayer_GamePlayGround::ProcessPacket_UserLogin
+CLogicLayer_GamePlayGround::ProcessPacket_UserRequest
+CObserverSystem::Process_RoomUserList
+Cash change failed!
+Cash has changed to %d
+ChampionCount change failed!
+ChampionCount has changed to %d
+FILEHASH
+FSBTOURNAMETTEST
+FSB_TWN
+FreeStyle
+FreeStyle.exe
+FreeStyle_TWN
+GameENDPacket-----------------\n
+GameEnd Gamemode: %d  \n
+Getting all freestyle failed!
+Getting all skill failed!
+Getting all training failed!
+GoldenBall : %d, 3sce : %d\n
+HM
+HSBGen.exe:1.0.5.8\|HSBGen.dll:1.0.11.0
+HSUpdate.env
+HTMLWnd
+Handler Schema 2
+Host was not found. The host-server is now hosting.
+ICUS
+IGAWebServer2.5/request_response.aspx
+IP
+InterfaceLayer_ClubLobby.cpp
+JCEntertainment
+JcMsgList Table
+Level change failed!
+Level value is not appropriate
+Loading GameModeInfo 2: %d\n
+LogicLayer_GamePlayGround.cpp
+MEMCRC
+OneManTeam Off!!
+OneManTeam On!!
+PGFN
+PacketDecompose_Play error C2H_CHARACTER_MOVE dwUserID = %d
+PacketLog%i.csv
+Point change failed!
+Point has changed to %d
+Report Fail [ErrorCode : %d]
+Report Success
+SOFTWARE\\JCEntertainment\\FreeStyle2008
+SUCI
+SVRCONF
+TOOLINFO
+T_MSG_GM_001
+The level of the player has changed to %d
+The number of trophy has changed to %d
+Tournament Setting Complete
+Tournament Setting failed!
+Trophy number change failed!
+UE
+Ver
+Ver4.12
+Version 2.0 (hs version 5.7.6.502)
+[cheat] Quest Cheat OK!!
+\\error.log
+already game is on running
+button_Ready
+button_ReadyCancel
+button_automatch
+button_autoteamselect
+button_back
+button_backtomain
+button_basic_episode
+button_board_del_
+button_cancel
+button_canceladmin
+button_cancelfind
+button_cancelregister
+button_cancelteamgame
+button_cancleautomatch
+button_cardselect_radio
+button_challenge
+button_change_pass
+button_changeteamname
+button_channel_refresh
+button_character_top_create
+button_character_top_propensity_left
+button_character_top_propensity_right
+button_character_top_upper_left
+button_character_top_upper_right
+button_chat_shout_org
+button_close
+button_club
+button_club_joinmanage
+button_club_next
+button_club_prev
+button_clubrank
+button_coachcard
+button_cooperation
+button_detailinfo_complete
+button_exit
+button_gameskill_radio
+button_giveup
+button_golobby
+button_goroom
+button_groupbattle_list
+button_groupbattlepopup_show
+button_groupmark_show
+button_icon_goback
+button_icon_gomain
+button_icon_swear
+button_item
+button_item_next
+button_item_prev
+button_item_restore
+button_joincancel
+button_joinok
+button_kbl_episode
+button_list_club
+button_lobby_characterinfo_original
+button_map_left
+button_map_right
+button_match_create_team
+button_match_waitteam
+button_match_wholeteam
+button_matchroom_cancelautomatch
+button_matchroom_cancelteamgame
+button_matchroom_changepwd
+button_matchroom_gamepause
+button_matchteam_page_left
+button_matchteam_page_right
+button_message_radio
+button_minigame_join
+button_msg_accept
+button_msg_cancel
+button_msg_yes
+button_myitem
+button_myskill
+button_myskill_radio
+button_next
+button_notice_delete
+button_notice_next
+button_notice_prev
+button_notifyplaycount
+button_observe_
+button_observer_left
+button_observer_right
+button_ok
+button_original
+button_players_left
+button_pos_p
+button_pos_s
+button_practice_method_detail_next
+button_prev
+button_quickinventory
+button_quickstart
+button_radio_infotab
+button_rank
+button_ranking_next
+button_ranking_prev
+button_recommend
+button_recommendmentor
+button_refresh
+button_replay_first
+button_room_next
+button_room_prev
+button_roomlist_quickjoin
+button_scroll_up
+button_select_pos
+button_setadmin
+button_setmaster
+button_skill
+button_skill_bottom
+button_skill_equip
+button_skill_reset
+button_skillbag
+button_specialshop
+button_specialteam
+button_startGame
+button_stinvite_ok
+button_submit
+button_team_next
+button_team_prev
+button_teamchallenge
+button_teamchange
+button_teamchange_cancel
+button_teamchange_close
+button_teamrank
+button_teamregister
+button_teamshortcut
+button_testcatchtail
+button_testox
+button_testrunaway
+button_tot_audience
+button_use_
+button_userlist_next
+button_userlist_prev
+button_userview_radio
+button_view_myclubranking
+button_view_radio
+button_waitteam
+button_wholeteam
+button_wonder_episode
+c:\\windows\\fsbtest\\fsbtest.txt
+call_relax
+call_straight_victory
+changeentrancepw
+checkbutton_connected
+dreamAI/Script/init.lub
+dynamaic
+error.log
+ghdtjddlf
+http://gateway.fsbb.jp/game/sso.asp?session=%s&redirect=http%3A%2F%2Fclub%2Efsbb%2Ejp
+kick
+kickall
+libdft.dll
+madc0w
+report.fsonline.com.tw
+rt
+s%d_c%d
+scroll_ranking_list
+sprite_shoutmbg1
+sprite_shoutmbg2
+text_groupbattle_winpoint
+text_lobby_userinfo_bp
+text_lobby_userinfo_champion_count
+text_lobby_userinfo_level
+text_lobby_userinfo_sp
+text_lobby_userinfo_trophy
+text_recordstep_status1
+text_recordstep_status7
+text_shout
+textinput_charid
+textscroll_chat
+ui_chatshout.bml
+vartexture_effect_text
+w0cdam
+worker.igaworks.com

@@ -960,7 +960,7 @@ Throughout `FreeStyleU_DEVM.exe`, network senders and S2C handlers access the si
 
 | `CInfoSys` Offset | Relative to `+1416` (`Src`) | Type | Field Name & Wire Role |
 | :---: | :---: | :--- | :--- |
-| `+63` | — | `uint8` | `bIsOperator` (GM/Operator privilege flag set by `S2C 1024`; gates `"//rt <gameID>"` -> `C2S 40002` in `0x00811150`) |
+| `+63` | — | `uint8` | `bIsOperator` (GM/Operator privilege flag set by `S2C 1024`; gates the `rt` chat command -> `C2S 40002` in `0x00702D30` and `0x00825E40` *(corrected Pass 129 — defect `99`: `0x00811150` is not a function boundary; it lies `0xE60` bytes into the function that starts at `0x008102F0`, whose body never mentions `40002` or `"rt"`. See §4 defect `99`)*) |
 | `+260` (`+65*4`) | — | `int32` | `dwCountryCode` (`0`=KOR, `1`=CHN, **`2`=TWN**, `3`=JPN, `4`=USA, `5`=PHP — from `ui_login/skin.bml`) |
 | `+288` | — | `char[16]` | `szSkinVersion` (`"4.12"` in TW `2013-04-16` — parsed from `<version>Ver4.12</version>`) |
 | `+304` / `+320` | — | `char[16]` / `uint16` | `szLocalPeerIP` / `uLocalPeerPort` (`sub_5A7C70` / `sub_5A7CB0`) |

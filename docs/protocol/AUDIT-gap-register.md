@@ -99,6 +99,11 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 93 | **Volume 11 §3 labelled its `compose()` with `sub_C6F3E0`, which is only the `CPacketComposer` constructor and never touches the checksum.** The *semantics* were right — re-derived against the real three-stage path, the documented `compose()` emits byte-identical frames for every case tried (`1019`/3 B, `1023`/0 B, `20006`/20 B, `9004`/2 B, `1000`/100 B, `6600`/2 B) — but the address pointed at a function whose entire body is `*this = &vftable; sub_C6F480(this, a2); return this;`. The seal is `sub_C6F4C0` (`len = cursor - 5`, zero the checksum, then sum bytes `1..len+5`), fed by `sub_C6F480` (init: `[this+5]=op`, `[this+7]=0`, cursor `5`) and `sub_C6F530` (append at `unknown_libname_828(this) + cursor`, i.e. `this+4+cursor`). The §2 table repeated the same wrong pairing. Both corrected; `tools/composer-check.py` transliterates all three functions, proves the documented `compose`/`decompose` round-trip, and pins the address label attached to the code | **doc / tool** | fixed |
 | 94 | **Volume 02 cited two helper addresses for the `game.cfg` XML path that hold neither a node lookup nor a `BSTR` converter: `sub_4F540` does not exist, and `0x00479A20` is interior to a card-slot method.** The sentence read "`sub_4F540` node lookup, `sub_479A20` `BSTR` → `bool`/`int`". In the listing `sub_4F540` has **no function boundary at all** and `0x004F540` is not even inside `.text` (`0x00401000`–`0x0106C900`) — it is a bare `0x4F540`, below the image base. `0x00479A20` is `+0x140` into `sub_4798E0`, which the decompiler annotates `CRandomCardSlot::sub_4798E0` and which manipulates card-slot state (`this+932`, `this+1108`, `NumBorrowedCores`, `sub_47A450`) with **no** `BSTR`/`WideCharToMultiByte`/`SysStringLen` anywhere in `2,596` bytes. The node lookup is done through the `IXMLDOMDocument` vtable, so neither address was needed. Found by a new whole-document census: of `1,163` distinct cited `sub_` addresses, `1,139` are exact function boundaries, `10` are interior addresses that the documents annotate as such (`+0xNN of sub_Y`, vtable tables), `4` are `HSInst.dll`/`hsdevc` `0x1000xxxx` addresses, and exactly the `sub_4F540` / `sub_479A20` pair was wrong. `tools/addr-boundary-census.py` re-runs that census and fails on any new unannotated phantom | **doc / tool** | fixed |
 | 95 | **`AUDIT-inventory.md`'s summary cell hard-coded an upper bound that had gone stale: it said the register held "defects `17`–`76`" while the register had reached `94`, and advertised `74` fixed against a live `92`.** The cell *did* defer to the register in prose ("the authoritative figure is the register's tally line"), so the intent was right — but a **closed range is a claim**, and it expired eighteen defects ago with nothing to notice. A reader checking coverage would conclude the register documented `17`–`76` and that `77`–`94` were unaccounted for. Fixed by replacing the range with open-ended wording (`17` onward), labelling the `74` explicitly as a frozen Pass-63 snapshot rather than a count, and keeping the live figure in a "currently N" note that the new tool re-derives. `tools/audit-doc-sync.py` now checks that this cell carries snapshot wording, that no closed range survives, that the frozen number is genuinely below the live tally, and that `AUDIT-pass27.md` remains a dated record with no live tally of its own | **doc / tool** | fixed |
+| 96 | **`AUDIT-inventory.md` §5.1's literal census was not reproducible and its provenance table named the wrong files.** The heading read `274` distinct documented, which no corpus rule reproduces; the table under it carried sub-counts that summed to `30` but enumerated fewer literals than that; the `4.12` value was routed to a `camera.pak`/`skill2.pak` "fragment" when both archives only contain longer floats such as `4.1238` and the value actually ships in `ui_login.pak` entry `skin.bml` (`<version>Ver4.12</version>`, `0xFF`-xored); and `//rt <gameID>` was missing from the corpus entirely because a span regex stops at the `>`. Re-derived: `280` distinct, `245` located by the raw-byte rule (`244` published, the one-literal difference being this pass's own full quotation of the gateway URL), `26` absent once table escaping is allowed for. §5.1 is now one machine-checked row per absent literal. | **doc / tool** | fixed |
+| 97 | **`AUDIT-inventory.md` §5.3 put four security literals in `.data` and reported the listing's occurrence count as the image's.** The image's own section table places `0x0108822C`, `0x01084174`, `0x010B9F20` and `0x010B9F38` in `.rdata` (`0x0106D000`–`0x01181000`; `.data` starts at `0x01181000`), and the string bytes verify at each named VA. The protocol build token is `1×` in the image, not `13×` — `13` is the count in the decompiled listing. `tools/literal-provenance-census.py [D]` re-classifies the §5.2 table against the section table on every run. | **numeric** | fixed |
+| 98 | **`AUDIT-inventory.md` §5.1's "Another PE or `HackShield.hsb`" row claimed the `mtx_hsupdate` mutex pair lived only in the updater, with a count of `2` that matched neither file.** `"mtx_hsupdate"` is absent from `FreeStyleU_DEVM.exe` and `1×` in `HackShield/HSUpdate.exe`; `"Global\EF81BA4B-…"` is `1×` in *both* — at `.data` `0x01191504` in the game client, referenced from `0x00CCDD43` inside `sub_CCD686` (the same HackShield self-recovery driver that owns `/ASRY`) immediately before a `CreateMutexA`-shaped call. Neither literal is written as a span in Vols `01`–`09`, so neither belonged in the table at all; the row is replaced by a statement of where they really are. | **doc** | fixed |
+| 99 | **Two volumes cited `0x00811150` as the site of the `//rt` operator command's operator gate, and three volumes presented `"//rt <gameID>"` as the compiled command string.** `0x00811150` is not a function boundary: it lies `0xE60` bytes into the function that starts at `0x008102F0`, whose body contains neither `40002` nor `"rt"`. The command really is matched by `strcmp(v, "rt")` at `0x00702D30` and `0x00825E40`, and the image contains no `//rt` byte sequence anywhere — the leading slash is consumed by the chat parser before the comparison. Vols 02/04/07 now state the token the image holds, and request `40002`'s details name both real senders. | **numeric** | fixed |
+| 100 | **Vol 04 §2's `$OMT` row cited `0x00AE80A0` as the site of the `"$OMT %d"` format string, but that function contains no `$OMT` text.** The format strings are at `.rdata` `0x010B6058` (`"$OMT %d"`) and `0x010B6060` (`"$OMT "`), pushed from `0x00AE7533` and `0x00AE74F6` inside `sub_AE71D0`, which is the command parser (`sscanf(Str1, "$OMT %d", &v14)`). `sub_AE80A0` is the function that *does the work* — it sets `dword_11B6970` and sends `C2S 40001` — but holds no literal, and the on/off server strings `"OneManTeam On!!"` / `"OneManTeam Off!!"` live in `sub_AE81E0`. The row also described it as `40001`'s toggle without naming `40001`. | **numeric** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -1594,7 +1599,7 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `93` fixed defects · `0` open defects · `1` live doubt · `90` mutation cases, all caught.**
+**Tally: `98` fixed defects · `0` open defects · `1` live doubt · `95` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
@@ -1928,3 +1933,83 @@ The general lesson, which is the third variation on this pass series' theme: pro
 that points at the right place can still carry a number that points at the wrong
 place, and only a tool that re-derives the number can tell the difference.
 
+
+## §5AY Pass 129 — the yardstick moved with the thing it measured
+
+Passes 113–128 checked *addresses*: that every `sub_XXXX` cited is a function
+boundary, that every literal cited at a `.rdata` VA is at those bytes. Pass 129
+turned the same instrument on the one surface no tool had yet re-derived whole:
+`AUDIT-inventory.md` §5.1, the census of **what the specification documents that
+the image does not contain**. Six defects came out of it, and one of them was in
+the instrument itself.
+
+**Defect 96 — the census was not reproducible by any rule.** The heading read
+`274` distinct documented. Counting spans that look like literals in Vols `01`–`09`
+gives `280`, and of those the raw-byte rule locates `245`, not `274`. The table
+beneath the heading carried sub-counts summing to `30` while enumerating fewer rows
+than that. Two rows were outright wrong: `4.12` was routed to a `camera.pak`/
+`skill2.pak` "fragment" when both archives hold only longer floats (`4.1238`) and
+the value actually ships in `ui_login.pak` entry `skin.bml`; and `//rt <gameID>` was
+missing from the corpus entirely because the span regex stops at the `>`.
+
+**The instrument was wrong in the interesting way.** The checker originally
+re-derived its expected corpus *from the documents it was checking*. Fixing a row
+therefore moved the yardstick: quoting the gateway URL in full (defect `101`) moved
+the located count and turned previously-green checks red for a reason that had
+nothing to do with a defect. The corpus is now **frozen** at
+`tools/corpus-vols01-09-pass128.txt` — `280` literals as the documents read *before*
+this pass — and every check measures today's volumes against that snapshot. A
+document that stops quoting a snapshot literal fails; a document that adds accurate
+detail does not.
+
+**The published `244` does not reproduce, and the document now says so.** Raw bytes
+over the frozen snapshot: `247` located. Dropping all-digit literals: `245`. One
+un-escape pass (markdown doubles backslashes): `254`, leaving `26` absent. None is
+`244`. Rather than back-fit a rule to the published number, §5.1 states both figures
+and labels one **published**, the other **measured**. Back-fitting a rule to a number
+is how a census stops being one.
+
+**Defects 97–101 — five claims the section table and the listing settled.**
+
+* `97`: §5.3 put four security literals in `.data`. The image's section table puts
+  `0x0108822C`, `0x01084174`, `0x010B9F20`, `0x010B9F38` in `.rdata`, and the bytes
+  verify at each VA. The `13×` was the listing's occurrence count; the image has `1`.
+* `98`: §5.1 filed the `mtx_hsupdate` mutex pair under "another PE". `"mtx_hsupdate"`
+  is absent from the game client and `1×` in `HSUpdate.exe`; the `Global\EF81BA4B-…`
+  GUID is `1×` in *both*, at `.data 0x01191504` here, referenced from `0x00CCDD43`
+  inside the same HackShield self-recovery driver that owns `/ASRY`. Neither appears
+  as a span in Vols `01`–`09`, so neither belonged in the table.
+* `99`: `0x00811150` is not a function boundary — it is `0xE60` bytes into the
+  function starting at `0x008102F0`, which never mentions `40002` or `"rt"`. The
+  command is matched by `strcmp(v, "rt")` at `0x00702D30` and `0x00825E40`, and the
+  image holds **no `//rt` byte sequence at all**: the leading slash is consumed by the
+  chat parser before comparison. Three volumes presented `"//rt <gameID>"` as a
+  compiled literal.
+* `100`: Vol 04 cited `0x00AE80A0` for `"$OMT %d"`; that function holds no `$OMT`
+  text. The formats are `.rdata 0x010B6058` / `0x010B6060`, pushed from `0x00AE7533`
+  / `0x00AE74F6` inside `sub_AE71D0`, which is the parser
+  (`sscanf(Str1, "$OMT %d", &v14)`). `sub_AE80A0` is the worker that sends `40001`.
+* `101`: Vol 09's dormant-JP-gateway row quoted the URL as `...`. It is
+  `http://gateway.fsbb.jp/game/sso.asp?session=%s&redirect=http%%3A%%2F%%2Fclub%%2Efsbb%%2Ejp%%2F`
+  at `.rdata 0x0108B780`, one occurrence, with a trailing `%%2F` before the NUL.
+
+**Five mutation cases, and the harness bug they found.** On the first full run all
+five literal-provenance cases reported **BASELINE RED** — the untouched replica
+already failed. The replica copied `docs/`, the PEs and the paks, but not
+`Option.ini`, `HackShield.hsb` or `JCPatchLib.dll`, which §5.1's rows name as
+evidence. Worse, three of the five cases stayed green *even when the mutation
+applied*, because the checks were substring greps: `'0x00AE71D0' in vol4` stays true
+when the same file cites a different function elsewhere. The checks now **parse** the
+row and compare the parsed value, and the replica copies every tracked top-level file
+the repo has, so a case that goes red goes red because of the mutation.
+
+The pattern across `96`–`101` is one shape: **a document that describes its own
+coverage is the last place anyone re-derives the number from the evidence.** §5.1
+described the whole audit's negative space, and it had drifted in six independent
+ways at once — a count no rule reproduces, a table that does not sum, two literals in
+the wrong archive, a mutex in the wrong file, a phantom function address cited by
+three volumes, a format string attributed to the function that used it rather than
+the one that held it. All six were invisible to every address-boundary and
+literal-byte check, because those check the addresses the documents *do* cite. Only a
+census of what the documents claim is *absent* — measured against a frozen corpus —
+surfaced them.

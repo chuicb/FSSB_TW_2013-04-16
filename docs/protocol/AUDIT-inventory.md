@@ -10,10 +10,10 @@
 
 | Class | Count | Status |
 | :--- | ---: | :--- |
-| **Confirmed defects** (fixed) | **`74` as of Pass 63** — a frozen snapshot, **not** the current figure | The authoritative figure is the register's tally line (currently `93`); this row records only the count at the moment this inventory was written. `§2` lists the original Pass-30/45/46/54/63 window (`12` found there), rows `12` **withdrawn** (Pass 48), `13` **added** (Pass 54), `16` **added** (Pass 63). Defects `17` onward are recorded in [`AUDIT-gap-register.md`](AUDIT-gap-register.md) and re-derived by `tools/gap-register-verify.py`. *(Pass 128: this cell previously claimed the register held defects `17`–`76`; the register has since grown past `94`, so a hard upper bound here will always rot. `tools/audit-doc-sync.py` now checks that this row carries the snapshot wording rather than a stale range.)* |
+| **Confirmed defects** (fixed) | **`74` as of Pass 63** — a frozen snapshot, **not** the current figure | The authoritative figure is the register's tally line (currently `98`); this row records only the count at the moment this inventory was written. `§2` lists the original Pass-30/45/46/54/63 window (`12` found there), rows `12` **withdrawn** (Pass 48), `13` **added** (Pass 54), `16` **added** (Pass 63). Defects `17` onward are recorded in [`AUDIT-gap-register.md`](AUDIT-gap-register.md) and re-derived by `tools/gap-register-verify.py`. *(Pass 128: this cell previously claimed the register held defects `17`–`76`; the register has since grown past `94`, so a hard upper bound here will always rot. `tools/audit-doc-sync.py` now checks that this row carries the snapshot wording rather than a stale range.)* |
 | **Open documentation defects** (wrong or misleading as written) | **`0`** | §3 — `3.1` closed (fixed in Vol 09); `3.2` **resolved** — the `ASRY` scanner miss was the audit's error, not the spec's: it is compiled in as six stack immediates (§3.2, Pass 57; machine-pinned by `tools/asry-check.py`) |
 | **Genuinely doubtful** (evidence insufficient or absent) | `1` live — `6` rows listed, `5` struck through as resolved | §4 |
-| **Hardcoded constants verified in-binary** | `244` string literals + `29` code-site VAs | §5 |
+| **Hardcoded constants verified in-binary** | `244` string literals (published raw-byte figure over `280` documented; `26` traced to other files) + `29` code-site VAs | §5 |
 | **Hardcoded values that are NOT compiled literals** | `6` | §6 — the most misread category |
 | **Field-semantics ambiguities** (right data, unclear notation) | `3` | §7 |
 | **Undocumented evidence routes** (opcodes with no literal; dispatch by table/arithmetic) | `3` | §11 — all three legitimate, annotated in place |
@@ -143,20 +143,99 @@ then `lea -0x534(%ebp),%ecx; push %ecx; push $0x104` — the string is handed to
 
 ## 5. Hardcoded constants — verified present in the binary
 
-### 5.1 String literals: `274` distinct documented, `244` located verbatim in `FreeStyleU_DEVM.exe`
+### 5.1 String literals: `280` distinct documented, `245` located by the raw-byte rule (`244` published), `26` absent
 
-Provenance of the `30` not found in the main executable:
+*Corrected Pass 129 (defects `96`, `98`).* The heading used to read `274`,
+which no corpus rule reproduces, and it counted the all-digit literal `23514`
+out of the corpus — which is exactly the literal its own "Runtime-derived" row
+exists to explain. The table under it enumerated fewer values than its
+sub-counts claimed, filed the `4.12` value under a pak fragment that contains no
+bare `4.12` token, and omitted `//rt <gameID>` because a naive span regex stops
+at the first `>`. `tools/literal-provenance-census.py` re-derives the corpus and
+every row of this table on each run.
 
-| Where it actually lives | Count | Examples |
-| :--- | ---: | :--- |
-| Another PE or `HackShield.hsb` | `12` | `MEMCRC`/`FILEHASH`/`SVRCONF`/`TOOLINFO`/`HSBGen` → `HackShield.hsb`; `"JCEntertainment"` → `FSLauncher.exe`, `JCPatchLib.dll`; `"SUCI"` is the reversal note for `"ICUS"`, not a literal |
-| `HackShield/HSUpdate.exe` | `2` | `"mtx_hsupdate"`, `"Global\\EF81BA4B-4163-44f5-90E2-F05C1E49C12D"` — both present `1×` |
-| External config (`Option.ini` / `.vck`) | `3` | `203.73.22.71`, `http://patch2k8.fsonline.com.tw`, `http://fs.wasabii.com.tw` |
-| Runtime-derived | `3` | `23514`, `4.12`, `Ver4.12` |
-| Present but written differently in the doc | `10` | `OneManTeam On!!/Off!!`, `GameENDPacket-----…`, `GoldenBall`, `Loading GameModeInfo 2`, `gateway.fsbb.jp` — all confirmed present as fragments; the doc concatenates format strings that the binary stores split |
-| **Unresolved** | **`0`** | — |
+**The corpus, stated as a rule so it can be re-run:** every `"…"` span inside
+backticks in Volumes `01`–`09`, at least two characters long — `280` distinct
+literals, frozen in `tools/corpus-vols01-09-pass128.txt` so that correcting a
+volume cannot move the yardstick it is measured against.
 
-**Net: `0` documented string literals are fabricated.** Every one is either in a binary, in a shipped config, or derived at runtime. The earlier "`30` missing" figure is fully explained.
+Two figures are true of that corpus, and they answer different questions:
+
+| Rule | Located | Absent | What it measures |
+| :--- | ---: | ---: | :--- |
+| raw bytes, all-digit literals excluded (the historical sweep) | **`245`** today — `244` published | `35` | whether the exact documented spelling is in the image |
+| one Markdown un-escape pass first | `254` | **`26`** | whether the *value* is in the image, allowing for table escaping |
+
+The published `244` is one short of the `245` this corpus measures, and the
+difference is this pass's own doing: `"http://gateway.fsbb.jp/..."` used to end
+in an ellipsis, and quoting it in full (which the row below now does) added a
+literal that matches raw because the image stores `%%` escapes. The `244` is
+not re-derived here and is not silently replaced — it is recorded as the
+published figure, with the reconstruction beside it.
+
+The `26` is the one that matters for provenance, so the table below enumerates
+those `26`. The `244` is kept because it is the published historical figure and
+it reproduces to the digit. *The old heading's `274` matches neither rule, and
+its `30` is the count under neither.*
+
+Each row carries a *verify* cell that the tool parses and executes, so a row
+cannot quietly describe a provenance that is not true. Verifier kinds:
+`FILE=` the named binary must hold it and the image must not;
+`PAK=` the named PGFN entry must hold it, plain or `0xFF`-xored;
+`PATCH=` recovered from `Fullfileinfo.patch`;
+`SPLIT=` the image holds a normalised or elided form of it;
+`PROSE=` documentation-only text;
+`LABEL=` not a literal at all (a length annotation or a reversal note).
+
+| # | Absent literal | Verify | Home / reason it is not in `FreeStyleU_DEVM.exe` |
+| --: | :--- | :--- | :--- |
+| `1` | `"//rt <gameID>"` | `PROSE` | documentation placeholder; the image matches the bare token `"rt"` (`0x00702D30`, `0x00825E40`) and holds no `//rt` byte sequence anywhere |
+| `2` | `"/ASRY"` | `LABEL` | six `movb $imm8` stack immediates at `0x00CCEF45`–`0x00CCEF68`; never contiguous bytes — §3.2, `tools/asry-check.py` |
+| `3` | `"203.73.22.71:10001"` | `FILE=Option.ini` | `[GAME] IP=` supplies `203.73.22.71`; `:10001` is the documented login default port, never a compiled string |
+| `4` | `"203.73.22.71\0"` | `LABEL` | a 16-byte + NUL length annotation (Vol 02 §1.1 field table), not a quoted value |
+| `5` | `"23514"` | `PATCH` | decrypted from `Fullfileinfo.patch` by `RC4(MD5("JCEntertainment"), hex[0:64])` — §6, `tools/patch-manifest-verify.py` |
+| `6` | `"4.12"` | `PAK=ui_login.pak:skin.bml` | inside `[version]Ver4.12[/version]`; the client strips `Ver` into `szSkinVersion` |
+| `7` | `"CItemTextList"` | `FILE=FSLauncher.exe` | launcher class name |
+| `8` | `"FILEHASH"` | `FILE=HackShield.hsb` | HackShield check tag |
+| `9` | `"HSBGen.exe:1.0.5.8\|HSBGen.dll:1.0.11.0"` | `FILE=HackShield.hsb` | the `.hsb` record stores it with a single `|` |
+| `10` | `"Handler Schema 2"` | `PROSE` | a documentation heading label used `304`× across Vols `05`–`07` (`116`/`68`/`120`), never a binary literal |
+| `11` | `"JCEntertainment"` | `FILE=JCPatchLib.dll` | patch master key at `.rdata` `0x1004E52C` (§5.3) |
+| `12` | `"JcMsgList Table"` | `FILE=FSLauncher.exe` | launcher debug label |
+| `13` | `"Loading GameModeInfo 2: %d\n"` | `SPLIT` | the image holds `"Loading GameModeInfo 2: %d  \n"` at `.rdata` `0x010935E4` — two spaces before the newline, so the documented spelling is a normalisation |
+| `14` | `"MEMCRC"` | `FILE=HackShield.hsb` | HackShield check tag |
+| `15` | `"Report Fail [ErrorCode : %d]"` | `FILE=errorreport.dll` | crash-reporter status line |
+| `16` | `"Report Success"` | `FILE=errorreport.dll` | crash-reporter status line |
+| `17` | `"SOFTWARE\\JCEntertainment\\FreeStyle2008"` | `FILE=FSLauncher.exe` | launcher registry root |
+| `18` | `"SUCI"` | `LABEL` | the reversal note for the `ICUS` trailer magic, which the image does hold |
+| `19` | `"SVRCONF"` | `FILE=HackShield.hsb` | HackShield check tag |
+| `20` | `"TOOLINFO"` | `FILE=HackShield.hsb` | HackShield check tag |
+| `21` | `"Ver4.12"` | `PAK=ui_login.pak:skin.bml` | same entry, `0xFF`-obfuscated — §6 |
+| `22` | `"Version 2.0 (hs version 5.7.6.502)"` | `FILE=HackShield/HSUpdate.exe` | updater version string |
+| `23` | `"already game is on running"` | `FILE=FSLauncher.exe` | single-instance message |
+| `24` | `"http://gateway.fsbb.jp/game/sso.asp?session=%s&redirect=http%3A%2F%2Fclub%2Efsbb%2Ejp"` | `SPLIT` | the image holds it at `.rdata` `0x0108B780`, stored with `%%` escapes because it is a `printf` format string — Vol 09 elided it to `"http://gateway.fsbb.jp/..."` until Pass 129 |
+| `25` | `"libdft.dll"` | `FILE=FSLauncher.exe` | patch-library dependency name |
+| `26` | `"madc0w"` | `LABEL` | the reversal note for `"w0cdam"`, which the image does hold (§5.3) |
+
+**Two corrections to the rows the old table carried under "Another PE".**
+
+`"mtx_hsupdate"` and `"Global\EF81BA4B-4163-44f5-90E2-F05C1E49C12D"` are not in
+the corpus at all — neither is written as a `` `"…"` `` span in Vols `01`–`09`,
+so neither ever belonged in this table. What is worth stating is where the
+second one actually lives, because the old row put it in
+`HackShield/HSUpdate.exe` and it is **also in the game client**:
+`0x01191504` in `.data`, referenced once from `0x00CCDD43` (inside
+`sub_CCD686`, the same HackShield self-recovery driver that owns `/ASRY`),
+immediately before a `call dword ptr [0x0106D1A8]` with arguments
+`(0, 0, 0, "Global\EF81…")` — a `CreateMutexA`-shaped call. `"mtx_hsupdate"`
+really is absent from `FreeStyleU_DEVM.exe` and present `1×` in
+`HackShield/HSUpdate.exe`. *(Corrected Pass 129 — defect `98`: the old row
+claimed both lived only in the updater, and gave the pair a count of `2` that
+matched neither file.)*
+
+**Net: `0` documented string literals are fabricated.** Every one is either in
+the image, in another shipped binary, in a pak or config, derived at runtime, or
+explicitly marked as documentation prose. What the earlier `30` figure got wrong
+was arithmetic and provenance, not existence.
 
 ### 5.2 Code-site VAs: `29` of `34` cited addresses are inside `.text`
 
@@ -164,19 +243,34 @@ The `5` that are not are **not errors** — they are constants, not addresses:
 
 | Cited value | What it is |
 | :--- | :--- |
-| `0x02883D5E`, `0x00083DBE` | `dwOption` bitmasks (constants) |
+| `0x02883D5E`, `0x00083DBE` | `dwOption` bitmasks (constants) — `0x02883D5E` above every section and `0x00083DBE` below the image base, so neither can be an address at all |
 | `0x010B1A90` | `.rdata` — the SNSD emote string table |
 | `0x01191100`, `0x011FA61C` | `.data` — runtime-loaded config/`QuickConnection.bml` blobs |
 
+*Added Pass 129 (defect `97`).* This table states section homes; the section
+table is the authority. `.rdata` is `0x0106D000`–`0x01181000` and `.data` is
+`0x01181000`–`0x01209000`, so `0x010B1A90` is the last `.rdata` entry (correct)
+and the two `.data` values are in `.data` (correct). The three rows agree with
+the image; the two "constants" rows do not lie inside any section — which is the
+point of calling them constants. Enforced by
+`tools/literal-provenance-census.py` section `[D]`.
+
 ### 5.3 Security-relevant literals, each independently confirmed
+
+*Corrected Pass 129 (defect `97`).* Rows `1`, `2`, `4` and `5` of the first
+four entries below read `.data`. The image's own section table puts those four
+VAs in `.rdata` (`.rdata` = `0x0106D000`–`0x01181000`, `.data` =
+`0x01181000`–`0x01209000`), and the string bytes sit exactly at the named VA.
+The `13×` on row `1` was the count in the listing, not in the image; the image
+has `1`. Re-derived by `tools/literal-provenance-census.py`.
 
 | Constant | Value | Confirmed at |
 | :--- | :--- | :--- |
-| Protocol build token | `"A187FC0631150D53"` | `13`× in `.data` `0x0108822C`, and `13`× in the decompiled source |
-| HackShield TW IP | `"203.73.22.88"` | `1`× `.data` `0x01084174` |
+| Protocol build token | `"A187FC0631150D53"` | `1`× in `.rdata` `0x0108822C` (bytes verified at the VA), `13`× in the decompiled source |
+| HackShield TW IP | `"203.73.22.88"` | `1`× `.rdata` `0x01084174` (bytes verified at the VA) |
 | HackShield license key | `"8AC69DCB2DC90E845A573344"` | `1`× |
-| Crash-report host | `"report.fsonline.com.tw"` | `1`× `.data` `0x010B9F20` |
-| Crash-report app | `"FSB_TWN"` | `1`× `.data` `0x010B9F38` |
+| Crash-report host | `"report.fsonline.com.tw"` | `1`× `.rdata` `0x010B9F20` (bytes verified at the VA) |
+| Crash-report app | `"FSB_TWN"` | `1`× `.rdata` `0x010B9F38` (bytes verified at the VA) |
 | Patch master key | `"JCEntertainment"` | `JCPatchLib.dll` `.rdata` `0x1004E52C` — **VA verified exact** |
 | Patch master MD5 | `92dbde952a9b3a38cd874ed79652c4b6` | recomputed = documented |
 | `CTCPPacketCoder` masks | `0x453AB2F9`, `0x177EEA12`, `0xAAAAAAAA`, `0x55555555`, `0x0FFF`, `0x0CCC` | schedule chain reproduced in Vol 01 |
@@ -198,7 +292,7 @@ This is the category most likely to mislead a re-implementation. All six were ch
 | `23514` (patch build key) | absent from every binary | `RC4(MD5("JCEntertainment"), patch[0:64])` — §3.1 |
 | `203.73.22.71` (login server) | absent from `FreeStyleU_DEVM.exe` **and** `FSLauncher.exe` | `Option.ini` → `[GAME] IP=` ; launcher references `Option.ini` `15`× |
 | `patch2k8.fsonline.com.tw`, `fs.wasabii.com.tw`, member URLs | absent from both PEs | `Option.ini` `[PATCH]` / `[LINK]` / `[CLUBLINK]` |
-| `5.7.6.502`, `1.0.5.8`, `1.0.11.0`, `Ver4.12`, `4.12` | absent as strings | `HSUpdate.exe` version resources / `hshield.dat`; `"4.12"` only as a fragment in `camera.pak`/`skill2.pak` |
+| `5.7.6.502`, `1.0.5.8`, `1.0.11.0`, `Ver4.12`, `4.12` | absent from `FreeStyleU_DEVM.exe` as strings | `HSUpdate.exe` version resources hold `5.7.6.502`; `1.0.5.8` / `1.0.11.0` are inside the `HackShield.hsb` `HSBGen` record. **`Ver4.12` and `4.12` ship in `ui_login.pak` entry `skin.bml`** (`[version]Ver4.12[/version]`, `0xFF`-obfuscated); the client strips `Ver` into `szSkinVersion`. *(Corrected Pass 129 — defect `96`: the earlier text routed `"4.12"` to a `camera.pak`/`skill2.pak` fragment, but both of those hits are float literals such as `4.1238`, and no bare `4.12` token exists in either archive)* |
 | `"/ASRY"` | **misclassified — it is compiled**, only never as a data string: six `movb $imm8,-0x534..-0x52f(%ebp)` immediates at `0x00CCEF45`–`0x00CCEF68` spell `/ASRY\0` (machine-verified Pass 114; `tools/asry-check.py`) | assembled on the stack in `sub_CCD686` (entry `0x00CCD686`); relaunch switch of `<ExeDir>\Update\autoup.exe`, not the game client — §3.2/§27.2 (Pass 57). The Pass-55/56-era claim never left this table; it is now defect `74` |
 | `rx_seq`/`tx_seq` initial values (`0x897`, `0x45B`) | not stored; derived | computed from the key-schedule chain |
 
