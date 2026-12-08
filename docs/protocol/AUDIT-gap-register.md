@@ -85,6 +85,9 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 73 | **Vols 01 & 02 stated as established machine-code fact that `dword_11B67F0` (the TW `CClientOption`) is initialised at startup by "the CRT dynamic initializer `sub_105CE60`". The image is VM-packed** (entry `0xFE1556` dispatches through an absolute jump table; `EXCEPTION`/`LOAD_CONFIGURATION` directories absent; `.reloc` absent), so no startup call chain can be traced from x86 disassembly at all — the attribution rests on the `.rdata` static-ctor table evidence and must be labelled as inference. The entry is real and consistent: the VA `0x0105CE60` occurs exactly once in the file, at `.rdata` `0x0106DC00` (file offset `0xC6DC00`), inside a zero-terminated run of aligned `.text` ctors (group `0x0106DBB0`: `0x0105BB40`/`0x0105BB60`/`0x0105BBB0`/`0x0105BC00`/`0x0105BC30` — CLogicBall family; the next dword is `0x0105D370`, `CSecureManager`), and the listing body of `sub_105CE60` is exactly `return sub_AE8E10(&dword_11B67F0);`. Both volumes now state the inference, the evidence, and the packed-image limit explicitly, and `tools/crt-init-table.py` pins every element (new mutation case: the `.rdata` entry dword flipped from `0x0105CE60` to `0x0105CE61` must be refused; suite `61 → 62`, all caught) | **narrative** | fixed |
 | 72 | **The Vols 03–07 `ADV`-notation note's counts did not re-derive from the tables they head.** The note printed `1,078` absolute / `568` stepping / `1,806` rows (and `AUDIT-pass27.md` §12.4 the `1,646`-row rewrite estimate); the five header notes carry no scope, and `Vols 03–04` (C2S) carry `0` `ADV` rows, while `Vols 05–07` carry `4,427` — `4,229` assign the byte cursor with a constant-tail advance, `47` assign it with a runtime-dependent increment (`strlen(...)`, `vNN`, `Size`; no absolute position exists), and `151` assign a second variable (`AUDIT-inventory.md` §7 row `2`, same story). The note in all five volumes now prints exactly these tool-derived numbers and names `tools/adv-convention-check.py`, which pins all five and exits `1` on drift; new mutation case `adv-convention-check: byte-cursor ADV quote flipped to second cursor` (suite `60 → 61`, all caught) | **numeric** | fixed |
 | 77 | **`32` of the `24,066` quoted code rows in Vols `05`-`07` were not verbatim listing text**, found by `tools/vol-quote-census.py` — the first instrument to check *every* quoted row against the cited bodies rather than `2` hand-picked sections (`vol07-8002-quote-check.py`, `vol07-9142-quote-check.py`). Classes: `24` were a different statement than the one cited (`if ( a2[5] == -1 && v7 >= v8 )` in §`5042` is not in any cited body — the listing is `if ( v6 == 1 ) { v5 = a2[5]; v4 = a2[6]; }`, which changes *when* `+0x14`/`+0x18` are read); `5` named a callee the body never calls (§`5205` cited `sub_5BD390(infoSys, *a2)`, the handler calls `sub_5B8D00`; §`6064` cited `sub_5B8380(infoSys, *a2)`, the handler is a `*a2 == 0` layer switch); `2` invented shared locals that do not exist (§`40000`'s `status`/`newValue`; each `case` binds `v100`/`v102`); `1` wrote a range test as code (§`40000`'s `v103 in {1..5, 11} && status_ok`); `1` mis-typed a parameter (§`6030` `const char (*a2)[16]` vs `__int128 *a2`); `1` widened a byte write to an `int32` store (§`8050`'s `*(_DWORD *)(CInfoSys + 4264)` is `*(_BYTE *)(result + 4264)`); and `6` were listing *declarations* pasted into a wire row (`__int16 v4; // ax`, `char NumBorrowedCores; // al`). All `32` rows now quote the listing exactly, and the tool — which derives each section's citation set from the section itself (header block, every `####` heading's VA list, `⇒` leaf rows, and the `**↳** Sub-Handler` anchors that switch context for the rows below) — exits `0` on the corrected tree and `1` on a single altered token. Two mutation cases (suite `73 -> 75`, all caught). No wire offset, length or opcode changes; what changes is that a re-implementation copying a quote now gets a statement the binary actually contains | **narrative** | fixed |
+| 82 | **register §4's `1019` row said "`1019` is never client-originated" — which deletes the host's mandatory rebroadcast.** Vol `08` §5.3 states the correct, narrower rule: `1019` is never composed by a **non-host** client. The host composes it on every receipt: `sub_A52CC0` (the `case 1019` handler in `0x00A4BE60`) reads all `7` fields via `sub_C6F0E0`/`sub_C6F140`, re-stamps the opcode with `sub_C6EFF0`, re-writes the same `7` fields, and broadcasts via `sub_A57890` — `13` B on the TW (`opt_idx_158 == 0`) arm, `9` B on the other. It is also an **echo builder**, which is why the literal-opcode scan never saw it: the opcode is never a constant in that function. Row now states the non-host rule and the host echo, and `tools/pe-all-builders.py` carries the claim in `ECHO_PROVEN` so it is re-derived on every run | **narrative** | fixed |
+| 83 | **`tools/pe-all-builders.py` under-counted echo builders by `2` because its opcode matcher required `ctor_0(identifier, op)`.** Two real echo builders pass an **offset buffer** — `possible_ctor_or_dtor_0((char *)v7 + 1, v2)` in `sub_A4F6B0`, `((char *)v6 + 1, v2)` in `sub_A4F820` — so a textual pattern could not see them and the census read `52` where the truth is `54`. The matcher now parses the argument list with balanced parentheses (`ctor0_sites()`), which is the only form that cannot be fooled by a cast or an offset. `BUILDERS` echo assertion pinned at `54`. Side-finding while proving it: `ctor_0` has a **1-argument overload** `ctor_0(v)` that appears `563` times and, in three functions, precedes the opcode-bearing session — so "take the first `ctor_0`" picks the wrong session. That affects the debug helper only; the `6600`/`6601` builders are correctly excluded from the census because they really do use `0xC6EDA0`/`0xC6EE60` (§4), exactly as documented | **tool** | fixed |
+| 84 | **register §4's "two gated opcodes with no paired decomposer (`1000` among them)" was produced by a bad pairing test.** The test was "the decomposer opens with `sub_C6F0E0`/`sub_C6F140`"; `1000`'s handler `sub_A4E430` opens with `sub_C6F260`/`sub_C6F1A0`/`sub_C6F2C0` and reads `5` fields before re-composing — a complete echo path, not a missing one. A row that labels a functioning handler "unimplemented" is the most expensive kind of error here, because an emulator author would skip it. The count of two is retired; §4 states what is actually true (lengths that the TX/RX cross-check cannot pair, for reasons of *arm selection*, not absence) | **narrative** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -170,11 +173,11 @@ occurrence in the listing" and "only occurrence in the image" are different and 
 | :--- | :--- | :--- |
 | `9003` (Observer) | absent from the binary entirely (`9` of `10` exist) | must not be sent |
 | `9009` terminator | `sub_B0BE50` sends **only if** `*(this+1) != 0` | a server must **not** treat it as mandatory |
-| `1019` local fabrication | a client that fabricates `1019` is desynced by the next host `1023` | `1019` is never client-originated |
+| `1019` local fabrication | a **non-host** client that fabricates `1019` is desynced by the next host `1023`; the host itself *echoes* every `1019` it receives (`sub_A52CC0`: read `7` fields → `sub_C6EFF0` → re-compose → `sub_A57890` broadcast) | `1019` must not be **originated** by a non-host client — the host rebroadcast is mandatory, not forbidden |
 | HackShield engine | `m_hackShield_off == 0` → the whole engine path is skipped | stubbing startup alone will not reproduce `/ASRY` |
 | `HSUpdate.exe` | imports no `WININET`/`WS2_32`; progress-only stub (`179,712` B) | no network behaviour to emulate |
 | P2P `6600` / `6601` | use `0xC6EDA0` / `0xC6EE60`, not the composer session pair | not composer-session messages (§P70) |
-| Two gated opcodes with no paired decomposer (`1000` among them) | decomposers do not open with `sub_C6F0E0`/`sub_C6F140` | RX length cannot be cross-checked for these; they are *excluded*, not failed |
+| Gated opcodes whose length the TX/RX cross-check cannot pair | the *pairing test* was "the decomposer opens with `sub_C6F0E0`/`sub_C6F140`", which is wrong: `1000`'s handler `sub_A4E430` reads 5 fields via `sub_C6F260`/`sub_C6F1A0`/`sub_C6F2C0` and re-composes, so it is a full echo path, not a missing one | these are **not** unimplemented; the earlier count of "two" came from the faulty pairing test and is retired (§5AP) |
 
 ### 4.1 Stub-declared opcodes
 
@@ -1531,6 +1534,45 @@ a builder that copies an opcode it was handed has no fixed length of its own, an
 builder` bucket because its memcpy length is not a literal — that is reported, not
 resolved. The `.rep` doubt (§2) is untouched.
 
+## 5AP. Pass 127 — three claims about "what the client never does" (defects `82`–`84`)
+
+Every row in §4 answers the question "what does the client *not* do", and all three
+survivors of this pass were wrong in the same direction: **they declared something
+absent that the client actually does**, which is the error an emulator author pays for
+by omitting a path.
+
+**`1019` (defect `82`).** The row read "`1019` is never client-originated". Vol `08`
+§5.3 had the narrow, correct rule — never composed by a **non-host** client — and the
+host's rebroadcast is the mechanism by which the verdict reaches peers at all.
+`sub_A52CC0` reads `7` fields, re-stamps the opcode with `sub_C6EFF0`, re-writes the
+same `7`, and broadcasts. `13` B on the TW arm (`opt_idx_158 == 0`), `9` B on the
+other. Machine-derived: `length(0xA1FC90) == 13, gated=True`.
+
+**Echo census (defect `83`).** Proving the above required finding `sub_A52CC0` in the
+builder census, and it was not there — nor were two more. The matcher required
+`ctor_0(ident, op)`; two builders pass an offset buffer
+(`possible_ctor_or_dtor_0((char *)v7 + 1, v2)`). Census `52` → `54`. The fix is
+structural rather than another pattern: parse the argument list with balanced
+parentheses.
+
+**"No paired decomposer" (defect `84`).** The pairing test was "the decomposer opens
+with `sub_C6F0E0`/`sub_C6F140`". `1000`'s handler `sub_A4E430` opens with
+`sub_C6F260`/`sub_C6F1A0`/`sub_C6F2C0` instead and reads `5` fields before
+re-composing — a complete echo path. The row said "unimplemented". It is retired.
+
+**What went wrong in this pass, recorded.** While checking `6600`/`6601` I searched the
+listing for `0xC6EDA0` in **upper case**, found zero hits, and concluded §4's row was
+fabricated — then edited the register *and* the inventory to say so. The listing prints
+the target in lower case (`call 0xc6eda0`), and `objdump` shows the call plainly in
+`sub_A46110`. Both edits were reverted in full. The lesson is the register's own: a
+zeroth-result from a case-sensitive search is not evidence of absence, and a correction
+is a change like any other — it needs the same three-way check as the claim it replaces.
+
+**What this pass does not claim.** `1000` being a functioning echo path does **not**
+mean its length is verified: its handler re-reads whatever it received, so its wire
+length is whatever the sender wrote. That remains in the "cannot be paired" set. The
+`.rep` doubt (§2) is untouched.
+
 ## 6. What this register does *not* claim
 
 **Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`79`, all caught** (re-verified Pass 126); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
@@ -1541,8 +1583,8 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `79` fixed defects · `0` open defects · `1` live doubt · `79` mutation cases, all caught.**
+**Tally: `82` fixed defects · `0` open defects · `1` live doubt · `79` mutation cases, all caught.**
 
-Of the `79` cases, `78` are proven by a mutation that turns its tool red; the `0x011B696C` arm of
+Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
 "every pass/fail verifier is mutation-tested" sentence in §6 above.

@@ -122,6 +122,11 @@ def simple_arms(lines, c0, c2, sizes):
 def length(va):
     """(bytes, has_gate) or (None, None)."""
     t=disasm(va); cs=calls(t); lines=t.split('\n')
+    # A function may open several sessions; the 1-argument form `ctor_0(v)` is a
+    # different overload that carries no opcode. Pass 127: taking the FIRST ctor_0
+    # matched that overload in sub_A46110 / sub_A15760 / sub_A31960, so the session
+    # boundaries landed on the wrong pair and 6600 / 20005 were reported as "not a
+    # composer-session builder" when both are ordinary ones.
     c0=next((a for a,tg in cs if tg==CTOR0), None)
     if c0 is None: return None,None
     c2=next((a for a,tg in cs if tg==CTOR2 and a>c0), None)
@@ -194,33 +199,30 @@ def doc_arms(op, docs):
                    re.findall(r'(?<![\w.])(\d+)[`*]*\s*B(?![A-Za-z0-9])', ln.group(1))})
 
 def _one(op):
-    # debug helper: python3 pe-all-builders.py <opcode>
-    import glob
-    src=open(LISTING,encoding='utf-8',errors='replace').read()
-    Ls=src.split('\n'); bounds=[]; va_at={}
-    for i,l in enumerate(Ls):
-        m=re.match(r'//----- \(([0-9A-Fa-f]{8})\)',l)
-        if m: bounds.append(i+1); va_at[i+1]=m.group(1).upper()
+    """Debug helper: `python3 pe-all-builders.py <opcode>`.
+
+    Pass 127: this re-implemented the length logic inline and drifted from
+    `length()` -- it summed both gate arms (22 for `1019`) while `length()` returns
+    the 13 B TW arm. It now calls `length()` so the helper can never disagree with
+    the tool.
+    """
+    src = open(LISTING, encoding='utf-8', errors='replace').read()
+    Ls = src.split('\n'); bounds = []; va_at = {}
+    for i, l in enumerate(Ls):
+        mm = re.match(r'//----- \(([0-9A-Fa-f]{8})\)', l)
+        if mm: bounds.append(i + 1); va_at[i + 1] = mm.group(1).upper()
     import bisect as B
-    for m in re.finditer(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(\d+)\s*\)',src):
-        if int(m.group(1))!=op: continue
-        ln=src.count('\n',0,m.start())+1
-        va=int(va_at[bounds[B.bisect_right(bounds,ln)-1]],16)
-        t=disasm(va); lines=t.split('\n'); cs=calls(t)
-        c0=next((a for a,tg in cs if tg==CTOR0),None)
-        c2=next((a for a,tg in cs if tg==CTOR2 and a>c0),None)
-        inr=[(a,tg) for a,tg in cs if c0<a<c2 and (tg in W or tg==MEMCPY)]
-        sizes={}
-        for a,tg in inr:
-            sizes[a]= W[tg] if tg in W else memcpy_len(lines,a,c0,c2)
-        print('fn %08X c0=%X c2=%X' % (va,c0,c2))
-        for a,tg in inr: print('   %08X -> %06X = %s' % (a,tg,sizes[a]))
-        for l in lines:
-            m=re.match(r'\s*([0-9a-f]+):',l)
-            if not m: continue
-            a=int(m.group(1),16)
-            if c0<a<c2 and re.search(r'\b(j\w+)\s+0x',l): print('   BR',l.strip()[:70])
-        print('   arms', simple_arms(lines,c0,c2,sizes))
+    found = False
+    for mm in re.finditer(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(\d+)\s*\)', src):
+        if int(mm.group(1)) != op:
+            continue
+        found = True
+        ln = src.count('\n', 0, mm.start()) + 1
+        va = int(va_at[bounds[B.bisect_right(bounds, ln) - 1]], 16)
+        r, gated = length(va)
+        print('fn %08X  length=%s  gated=%s' % (va, r, gated))
+    if not found:
+        print('op %d has no literal ctor_0 site (see the buckets in a full run)' % op)
     return 0
 
 # Documented arms that only an echo builder can produce. Each entry is
@@ -233,23 +235,63 @@ ECHO_ARMS = {
     6633: [(0, 'sub_A580D0', 'opcode re-stamped from sub_C6EFF0(a2)')],
 }
 
+def split_args(s):
+    """Split a C argument list on top-level commas."""
+    depth = 0; args = []; cur = ''
+    for ch in s:
+        if ch == ',' and depth == 0:
+            args.append(cur.strip()); cur = ''; continue
+        if ch == '(': depth += 1
+        elif ch == ')': depth -= 1
+        cur += ch
+    args.append(cur.strip())
+    return args
+
+def ctor0_sites(src):
+    """Every `possible_ctor_or_dtor_0(...)` call as (function VA, opcode expr).
+
+    Pass 127: matching `ctor_0(ident, op)` textually misses the offset-buffer form
+    `ctor_0((char *)v7 + 1, v2)`, which is how two real echo builders pass their
+    composer. Parsing with balanced parentheses removes the guessing.
+    """
+    out = []
+    for m in re.finditer(r'possible_ctor_or_dtor_0\(', src):
+        i = m.end(); depth = 1; j = i
+        while j < len(src) and depth:
+            if src[j] == '(': depth += 1
+            elif src[j] == ')': depth -= 1
+            j += 1
+        args = split_args(src[i:j - 1])
+        st = src.rfind('//----- (', 0, m.start())
+        out.append((src[st + 9: st + 17], args[1] if len(args) > 1 else ''))
+    return out
+
 def echo_builders(src):
     """Builders whose opcode arrives at run time: `v = sub_C6EFF0(reader)` then
     `possible_ctor_or_dtor_0(buf, v)`.
 
-    Pass 126: these were invisible. The scanner keys on a LITERAL opcode, so a
-    builder that re-emits whatever opcode it was handed produced no entry at all
-    and no bucket counted it. 52 of the 55 variable-opcode sessions are this
-    shape; the other 3 take the opcode from an unrelated helper and are listed
-    so they are never mistaken for echoes.
+    Pass 126 found that these were invisible to a literal-opcode scanner; Pass 127
+    found the matcher itself had missed the offset-buffer form, so the census reads
+    54, not 52.
     """
-    out = []
-    for m in re.finditer(r'possible_ctor_or_dtor_0\(\s*\w+\s*,\s*(v\d+)\s*\)', src):
-        st = src.rfind('//----- (', 0, m.start())
-        va = src[st + 9: st + 17]
-        head = src[st: st + 2500]
-        out.append((int(va, 16), 'sub_C6EFF0' in head[:1500]))
+    seen = set(); out = []
+    for va, opexpr in ctor0_sites(src):
+        if not re.fullmatch(r'v\d+', opexpr.split('(')[0].strip()):
+            continue
+        if va in seen:
+            continue
+        seen.add(va)
+        st = src.rfind('//----- (' + va, 0)
+        out.append((int(va, 16), 'sub_C6EFF0' in src[st: st + 1500]))
     return out
+
+# Echo entries proven to be *host rebroadcast* paths rather than passive copies.
+ECHO_PROVEN = {
+    # Received-1019 handler: reads 7 fields per arm, re-stamps the opcode it
+    # received and broadcasts. `reads` counts decompiler calls, so the two-arm
+    # gate counts 7 x 2 = 14.
+    0xA52CC0: {'op': '1019', 'reads': 14, 'broadcast': 'sub_A57890'},
+}
 
 def main():
     if not os.path.exists(EXE):
@@ -376,12 +418,25 @@ def main():
     n_echo = sum(1 for _, h in eb if h)
     print('  echo builders (opcode from sub_C6EFF0, not statically known): %d'
           % n_echo)
-    print('  other variable-opcode sessions: %d %s'
-          % (len(eb) - n_echo, ['%08X' % v for v, h in eb if not h]))
+    other = sorted({v for v, h in eb if not h})
+    print('  other variable-opcode functions: %d %s'
+          % (len(other), ['%08X' % v for v in other]))
     print('  --- buckets sum to    : %d  (documented P2P opcodes: %d)'
           % (total, len(p2p_doc)))
-    if n_echo != 52:
-        print('\n*** echo-builder census changed (%d, was 52) ***' % n_echo)
+    # every ECHO_PROVEN entry must actually look like what it claims
+    for va, spec in ECHO_PROVEN.items():
+        body = src[src.find('//----- (%08X)' % va):]
+        body = body[:body.find('//----- (', 10)]
+        chk = ('sub_C6EFF0' in body)
+        reads = len(re.findall(r'sub_C6F(0E0|140|1A0|260|2C0)\(', body))
+        sends = spec['broadcast'] in body
+        print('  echo-proven %-8s %08X: re-stamps=%s reads=%d/%d broadcast=%s'
+              % (spec['op'], va, chk, reads, spec['reads'], sends))
+        if not (chk and reads >= spec['reads'] and sends):
+            print('\n*** echo-proven entry %08X no longer matches its claim ***' % va)
+            return 1
+    if n_echo != 54:
+        print('\n*** echo-builder census changed (%d, was 54) ***' % n_echo)
         return 1
     if total != len(p2p_doc) or nob != [1200, 6616, 6706, 6707, 20006]:
         print('\n*** the buckets do not partition the documented P2P set ***')
