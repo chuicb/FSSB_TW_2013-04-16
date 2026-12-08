@@ -147,6 +147,15 @@ def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
 
+def _float16_mask(r):
+    # sub_9A7F70 shifts (v2+7)<<11 with no 4-bit mask, so 512.0 -> 0x8000 (sign
+    # flip). Re-introducing the mask must fail float16-check.
+    p = VOL1
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = 'return ((sign << 15) | (exp4 << 11) | mant11) & 0xFFFF'
+    assert o.count(a) == 1, 'vol01 encoder return not unique'
+    edit(r, p, o.replace(a, 'return ((sign << 15) | ((exp4 & 0x0F) << 11) | mant11) & 0xFFFF', 1))
+
 def _bcomsend_phantom(r):
     # Vol 01 §7 once named sub_647E80 as a variable-opcode site; 0x647E80 is not a
     # function boundary, it lies inside sub_647D60. Restoring the phantom name
@@ -955,6 +964,7 @@ CASES = [
     ('hs-staging-check: staging described as empty again', 'hs-staging-check.py', _hs_staging_empty),
     ('pak-census-check: camera.pak .xml exception scattered', 'pak-census-check.py', _pak_camera_xml),
     ('bcomsend-census-check: phantom sub_647E80 restored', 'bcomsend-census-check.py', _bcomsend_phantom),
+    ('float16-check: exponent mask re-introduced', 'float16-check.py', _float16_mask),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),

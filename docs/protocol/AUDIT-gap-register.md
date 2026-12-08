@@ -95,6 +95,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 89 | **The installed `HackShield/ehsvc.dll` is a third-party bypass shim, and §10.3 called it "the `EhSvc` interlock service".** The genuine module exists only as the bzip2 payload of `patch/39/ehsvc.dl-` — `3,917,520` B with AhnLab's packed sections (`bhahmhmw`, `qsgoyutm`) and an `EHSvc.dll` import. The installed file is `196,608` B with a plain MSVC layout, imports `imagehlp.dll`, strings `\hshield\ehsvc_old.dll`, and its PDB is `…\HackShield-bypass-master\Release\ehsvc.pdb`; `HSUpdate.exe` carries the matching `…\Release\hsupdate.pdb`. §4's `HSUpdate.exe` row also implied "progress-only stub" — it has no network surface (verified: `109` imports across `10` DLLs, zero file/registry/socket APIs) but `sub_CCD686` `CreateProcessA`s it and on exit `0` reads `<cwd>\Update` as a directory, so `/ASRY` has a real file-system side effect. New §10.3.4 | **doc / tool** | fixed |
 | 90 | **Volume 09 §6.2 described the `PGFN` cipher as a per-extension rule and never mentioned `camera.pak`, whose `11` `.xml` entries are `0xFF`-obfuscated while the other `64` `.xml` in the same archive are plaintext.** The extension table listed only `*.bml` → `^0xFF`, `*.mp3` → `^0x98` and `*.txt` → plain, and `camera.pak` appeared in no volume at all. An implementer keying off the extension emits mojibake for those `11`; one keying off "camera archives are compressed" corrupts the other `64`. Measuring it also exposed a method trap: byte-value heuristics mis-score cp950 payloads in **both** directions (`0xFF` maps space to `0xDF`, while cp950 trail bytes occupy `0xF2`/`0xF5`), which produced `6,345` false "ambiguous" entries on the first attempt. Scoring by text-structure markers instead gives a clean split of `10,947` obfuscated / `150` plaintext / `1` undecidable (`item32.pak`'s `0`-byte `bml`). §6.2 now states the exception, the method and the totals; `tools/pak-census-check.py` re-derives all of it from the `811` archives | **doc / tool** | fixed |
 | 91 | **Volume 01 §7's variable-opcode `B_COM_SEND` list named a non-function and two vague "`sub_4xxxx`" wrappers.** The census it summarises is otherwise exact — re-derived independently: `946` literal call sites and `410` distinct opcodes both match to the digit, and the opcode range is `2..40002`. What was wrong is the `5`-site claim: there are `4` variable-opcode sites, all `sub_C6E600`, namely `sub_647D60` (`a1`), its byte-identical sibling `sub_836BF0` (`a1`), and the two P2P dispatch decomposers `sub_9898B0` / `sub_A28000` (`v8`, taken from the received frame's `v12 == 7` arm). The text's `sub_647E80` **is not a function boundary at all** — `0x647E80` falls inside `sub_647D60`, whose single `sub_C6E600(a1, …)` call is the very site the text was describing, so the correct name and the phantom name refer to the same call. "two `sub_4xxxx` wrappers" pointed at nothing: the remaining addresses are `0x836BF0`, `0x9898B0` and `0xA28000`, none of which is in the `0x4xxxx` range. Corrected in §7 with the reason; `tools/bcomsend-census-check.py` re-derives the counts, the four boundaries, and the fact that `0x647E80` has no boundary | **doc / tool** | fixed |
+| 92 | **Volume 01 §4's shipped `encode_fssb_f16` snippet did not match `sub_9A7F70`, and contradicted the table printed on the same page.** The encoder masked the exponent with `(exp4 & 0x0F) << 11`; the binary does `(v2 + 7) << 11` **unmasked**, so `e4 >= 16` spills into bit 15 and flips the **sign** bit instead of wrapping to a small positive value. Concretely the snippet returned `0x0000` for `512.0` where the binary returns `0x8000` (and `0x0160` vs `0x8160` for `600.0`, `0x1FFF` vs `0x9FFF` for `8191.0`). The specimen table eight lines below already printed the correct `0x8000` / `0x8160` / `0x9FFF`, so the page disagreed with itself: copying the code gave different bytes from reading the table. Over a `20,000`-sample sweep in `±2000`, the masked snippet disagreed with the binary on `7,402` inputs. The 12 court-bound constants were correct throughout, as was the `decode_fssb_f16` decoder. Encoder fixed and annotated; `tools/float16-check.py` execs the snippet **out of the document**, transliterates both binary functions, and requires agreement on the table, the envelope, eight decode points and a random sweep | **doc / tool** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -1582,7 +1583,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`86`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`87`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1590,7 +1591,7 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `89` fixed defects · `0` open defects · `1` live doubt · `86` mutation cases, all caught.**
+**Tally: `90` fixed defects · `0` open defects · `1` live doubt · `87` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
@@ -1754,4 +1755,42 @@ written only the count, nothing would have been wrong.
 > to run rather than report failures — "a missing module is not a failing test" is
 > the right behaviour, and it is why the first suite run this pass exited `2` with
 > zero cases reported instead of a wall of false negatives.
+
+## §5AU Pass 128 — the float16 snippet disagreed with its own table
+
+Vol `01` §4 is the most executable section of the whole specification: it defines
+the custom `[1s | 4e (bias 7) | 11m]` format, ships a Python encoder and decoder,
+and prints a specimen table with encoded **and** decoded values. That is exactly
+the shape that can be verified mechanically instead of read.
+
+The 12 court-bound constants (`X_Rim` `12.0` → `0x5400` … `TZMinX` `4.0` → `0x4800`)
+and all 14 rows of the numeric envelope are arithmetically correct, verified both
+from first principles and against a transliteration of `sub_9A7F70` / `sub_A424B0`.
+
+**Defect 92** was in the code, not the tables. The shipped encoder masked the
+exponent:
+
+```python
+return ((sign << 15) | ((exp4 & 0x0F) << 11) | mant11) & 0xFFFF   # wrong
+```
+
+`sub_9A7F70` does not mask — it computes `(v2 + 7) << 11`, so any `e4 >= 16`
+spills into bit 15 and **flips the sign**. The page's own table eight lines below
+already showed the consequence (`512.0` → `0x8000` → `-0.0078125`, annotated
+"sign flip, not zero"), so the document contradicted itself: a reader copying the
+snippet got `0x0000` while a reader trusting the table got `0x8000`. The blast
+radius is not academic — over `20,000` random distances in `±2000` the masked
+snippet disagreed with the binary on **`7,402`** of them, i.e. any position beyond
+`±512` m encodes differently than the client sends it.
+
+`tools/float16-check.py` does not carry a copy of the snippet. It **execs the
+Python fence out of the document** and compares that against transliterations of
+both binary functions, so the document cannot drift from the tool: editing either
+one breaks the check. It pins the encoder shape (no mask, truncating `>>12`, the
+`e4 < 0` flush), all 12 constants, all 14 envelope rows, eight decode points and
+a 20,000-sample sweep. The mutation case re-introduces the mask and is caught.
+
+Worth stating plainly, because it cuts against the instinct to trust prose: on
+this page the *tables* were right and the *code* was wrong, and the code is what
+an implementer copies. Executable spec text needs an executable check.
 

@@ -766,7 +766,11 @@ def encode_fssb_f16(val: float) -> int:
         # |val| < 2^-7 (0.0078125) underflows cleanly to 0x0000 (+0.0)
         return 0
     mant11 = (bits & 0x7FFFFF) >> 12  # Truncates lower 12 bits of IEEE-754 mantissa
-    return ((sign << 15) | ((exp4 & 0x0F) << 11) | mant11) & 0xFFFF
+    # NOTE: do NOT mask exp4 down to 4 bits. sub_9A7F70 computes (v2 + 7) << 11
+    # unmasked, so e4 >= 16 spills into bit 15 and flips the sign bit instead of
+    # wrapping to a small positive value. An earlier revision of this snippet
+    # masked, and produced 0x0000 for 512.0 where the binary produces 0x8000.
+    return ((sign << 15) | (exp4 << 11) | mant11) & 0xFFFF
 
 
 def decode_fssb_f16(h: int) -> float:
