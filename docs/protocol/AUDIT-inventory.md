@@ -60,7 +60,7 @@
 
 The inventory carried this as open long after the document was corrected. `docs/protocol/09` line `745` now states: **`"23514"` — NOT a compiled literal; `0` occurrences in every binary**, and line `736` opens the section by naming all six non-compiled values up front. The `Patch Manifest Master Key` row retains only `"JCEntertainment"` → `MD5 = 92dbde952a9b3a38cd874ed79652c4b6`, which *is* compiled (`.rdata` `0x1004E52C`).
 
-The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37. Re-verified from the shipped `Fullfileinfo.patch` byte-for-byte in Pass 120 (`tools/patch-manifest-verify.py`: `K1`/`pw2`/`K2`, XML preamble, `2,655` entries, the five documented pins, and no shipped `.rep`); registered in Pass 120 as a new verifier (mutation suite `68/68`).
+The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37. Re-verified from the shipped `Fullfileinfo.patch` byte-for-byte in Pass 120 (`tools/patch-manifest-verify.py`: `K1`/`pw2`/`K2`, XML preamble, `2,655` entries, the five documented pins, and no shipped `.rep`); registered in Pass 120 as a new verifier (suite was 68 at the time; `71` from Pass 121 — see the register's §5AJ).
 
 **No action outstanding.** Struck from the open list.
 
@@ -211,7 +211,7 @@ This is the category most likely to mislead a re-implementation. All six were ch
 | # | Ambiguity | Measured split | Where recorded |
 | :---: | :--- | :--- | :--- |
 | 1 | `a2 + N` is **scaled** by `sizeof(*a2)`; `(char *)a2 + N` is not | `6` opcodes found with non-byte `a2` | rule `38`; Vol 3–7 headers |
-| 2 | `→ +0xNN` in an `ADV` row means **absolute position** when the target is the byte cursor, but a **relative step** when it is a second variable (`v197`, `v153`, `Source`) | re-derived Pass 112: Vols 3–4 (C2S) carry no `ADV` rows; Vols 5–7 carry `4,427` — `4,229` byte-cursor/constant-tail (absolute) · `47` byte-cursor/runtime-increment (`strlen(...)`, `vNN`, `Size`) · `151` second-variable stepping (`AUDIT-pass27.md` §11.2/§12.4's `1,078`/`568`/`1,806` and the `1,646` rewrite estimate are historical and do not re-derive) | Vol 3–7 headers + `tools/adv-convention-check.py` (+1 mutation case) |
+| 2 | `→ +0xNN` in an `ADV` row means **absolute position** when the target is the byte cursor, but a **relative step** when it is a second variable (`v197`, `v153`, `Source`) | re-derived Pass 112: Vols 3–4 (C2S) carry no `ADV` rows; Vols 5–7 carry `4,427` — `4,229` byte-cursor/constant-tail (absolute) · `47` byte-cursor/runtime-increment (`strlen(...)`, `vNN`, `Size`) · `151` second-variable stepping (`AUDIT-pass27.md` §11.2/§12.4's `1,078`/`568`/`1,806` and the `1,646` rewrite estimate are historical and do not re-derive) | Vol 3–7 headers + `tools/adv-convention-check.py` (+1 mutation case; Pass 121: all `4,427` rows additionally carry inline `**[ABS]**`/`**[DYN]**`/`**[STEP]**` markers, enforced by the same tool) |
 | 3 | Offsets inside a `switch`/`case` arm are relative to **that arm's start**, not to the section | `548` of `789` handler sub-sections contain branch rows | Vol 3–7 headers |
 
 These three caused **every** phantom discrepancy in audit Passes 32–36 (roughly `3,500` false positives in total, all eventually traced to one of these three). No offset was actually wrong except §2 defect 5.

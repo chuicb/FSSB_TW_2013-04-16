@@ -29,6 +29,11 @@ Method
     "Decomposer" lines -- located by VA, then sliced from the listing.
  5. Report per-opcode agreement, and fail if any opcode has zero agreeing
     decomposers.
+ 6. An opcode with two TX builders of DIFFERENT length (`1027`, `1031`) is
+    excluded from the "all builders confirmed" headline, but since Pass 121 it
+    is NOT excluded from checking: the RX figure(s) must still agree with at
+    least one TX arm, and at least one decomposer must be found. Silence is a
+    failure, not a pass.
 
 Pitfalls encoded (all of these produced wrong results before):
  - Do NOT bound a section regex with `{0,N}`: the bounded quantifier satisifies
@@ -130,19 +135,12 @@ def main():
     for f in sorted(glob.glob(os.path.join(HERE,'..','0*.md'))):
         docs+=open(f,encoding='utf-8').read()
 
-    pairs=[]; no_rx=[]; rx_spread=[]; multi_tx=[]
-    for op in sorted(tx):
-        # An opcode with two TX builders of DIFFERENT length cannot be paired against
-        # a single RX figure. This was a bare `continue` until Pass 81, which made the
-        # 30-of-32 coverage gap invisible in the output - the same "computed and then
-        # discarded" shape as the unprinted impls-disagree list.
-        if len(tx[op])!=1:
-            multi_tx.append((op, sorted(tx[op])))
-            continue
-        tv=next(iter(tx[op]))
-        # unbounded, heading-terminated section (see docstring pitfall)
+    pairs=[]; no_rx=[]; rx_spread=[]; multi_tx=[]; excluded_fail=[]
+
+    def rx_figures(op):
+        """Decomposer VAs named in the op's P2P section, with RX arm totals."""
         m=re.search(r'###\s+P2P\s+`'+str(op)+r'`(?:(?!\n###)[\s\S])*',docs)
-        if not m: continue
+        if not m: return None
         vas=[]
         for line in m.group(0).split('\n'):
             if 'ecomposer' in line:
@@ -157,6 +155,31 @@ def main():
             pre,arm,tail=g
             tot=tally(pre,byr)+tally(arm,byr)+tally(tail,byr)
             if tot: got.append((va,tot))
+        return got
+
+    for op in sorted(tx):
+        # An opcode with two TX builders of DIFFERENT length cannot be paired against
+        # a single RX figure. This was a bare `continue` until Pass 81, which made the
+        # 30-of-32 coverage gap invisible in the output - the same "computed and then
+        # discarded" shape as the unprinted impls-disagree list.
+        #
+        # Pass 121: the exclusion still applies to the "all confirmed" headline, but
+        # the RX side is no longer ignored. The decomposers the volume names are
+        # measured, and the opcode FAILS if none is found or none of their figures
+        # agrees with at least one TX arm. Silence is not a pass.
+        got = rx_figures(op)
+        if len(tx[op])!=1:
+            multi_tx.append((op, sorted(tx[op])))
+            if not got:
+                excluded_fail.append('op %d: no decomposer evidence found for the two TX builders %s'
+                                     % (op, sorted(tx[op])))
+                continue
+            if not any(tot in tx[op] for _,tot in got):
+                excluded_fail.append('op %d: RX figures %s agree with NONE of the TX arms %s'
+                                     % (op, sorted({tot for _,tot in got}), sorted(tx[op])))
+            continue
+        tv=next(iter(tx[op]))
+        if got is None: continue   # no P2P section documented for this opcode
         if not got: no_rx.append(op); continue
         if len({x[1] for x in got})>1: rx_spread.append((op,sorted({x[1] for x in got})))
         for va,tot in got: pairs.append((op,tv,tot,va))
@@ -180,7 +203,18 @@ def main():
         print('opcodes EXCLUDED (two TX builders of different length):')
         for op,vals in multi_tx: print('   op %-6s tx lengths %s' % (op,vals))
     if no_rx: print('  no decomposer found for:',no_rx)
+    if multi_tx:
+        for op, lens in multi_tx:
+            got=rx_figures(op) or []
+            figs=sorted({tot for _,tot in got})
+            match=sorted({tot for _,tot in got if tot in set(lens)})
+            print('excluded multi-TX op %-6s tx arms %s  RX figures %s  RX matches arm(s) %s'
+                  % (op, lens, figs, match))
 
+    if excluded_fail:
+        print('\n*** excluded multi-TX opcodes failed their RX evidence check:')
+        for x in excluded_fail: print('    '+x)
+        return 1
     if not pairs:
         print('\n*** ZERO pairs compared -- the doc lookup is broken, not the code. ***')
         print('    A confident zero is not evidence; refusing to report success.')

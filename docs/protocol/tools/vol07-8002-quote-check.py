@@ -55,7 +55,7 @@ def main():
         if m:
             cur = m.group(1)
             continue
-        m = re.match(r'\| `?(?:READ|ADV|ACTION|SUB_CALL)`? \|[^|]*\| `(.+?)` \|', raw) or \
+        m = re.match(r'\| `?(?:READ|ADV|ACTION|SUB_CALL)`? \|[^|]*\| `(.+?)`(?: \*\*\[(?:ABS|DYN|STEP)\]\*\*)? \|', raw) or \
             re.match(r'\| \*branch\* \|[^|]*\| `(.+?)` \|', raw)
         if not m:
             continue

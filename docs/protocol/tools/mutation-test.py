@@ -744,15 +744,48 @@ def _crt_entry_flip(r):
     # refuse: the sole file-wide occurrence no longer matches.
     patch(r, 0x0106DC00, b'\x61\xce\x05\x01', b'\x60\xce\x05\x01')
 
+def _p2p_multi_tx_rx(r):
+    # Pass 121: the two excluded multi-builder opcodes are no longer exempt from
+    # checking. Corrupt BOTH named decomposers for 1027 in the replica listing
+    # (the float32 reader sub_C6F2C0 -> the float16 reader sub_C6F140 in each
+    # else-arm), so their RX arm totals become 3 + 4*2 = 11 B, which agrees with
+    # NEITHER TX arm ({15, 19}). The new guard must refuse with exit 1.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    a = '    sub_C6F2C0(a1, a5);\n    sub_C6F2C0(a1, (_DWORD *)a5 + 2);\n    sub_C6F2C0(a1, a6);\n    sub_C6F2C0(a1, a7);'
+    b = '    sub_C6F140(a1, v8);\n    sub_C6F140(a1, v5);\n    sub_C6F140(a1, v6);\n    sub_C6F140(a1, v7);'
+    a2 = '    sub_C6F2C0(a2, v9);\n    sub_C6F2C0(a2, &v10);\n    sub_C6F2C0(a2, v15);\n    sub_C6F2C0(a2, &v16);'
+    b2 = '    sub_C6F140(a2, &v8);\n    sub_C6F140(a2, v5);\n    sub_C6F140(a2, v6);\n    sub_C6F140(a2, v7);'
+    assert o.count(a) == 1 and o.count(a2) == 1
+    edit(r, p, o.replace(a, b).replace(a2, b2), 'cp936')
+
+def _p2p_multi_tx_no_evidence(r):
+    # Pass 121: retarget Vol 08's two named 1027 decomposer VAs so no decomposer
+    # can be located. Silence is a failure for an excluded opcode now, not a pass.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    o = o.replace('0x00A22860', '0x00A2FF60').replace('0x00A542D0', '0x00A5FF70')
+    edit(r, p, o)
+
+def _adv_marker_flip(r):
+    # Pass 121: every ADV row carries an inline ` **[CLASS]**` marker and
+    # adv-convention-check.py enforces that the marker matches its classifier.
+    # Flip one ABS marker to DYN; the tool must refuse.
+    p = 'docs/protocol/05-tcp-s2c-opcodes-00010-06299.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `ADV` | Advance `+128` B | `Src = (char *)Src + 128;` **[ABS]** |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| `ADV` | Advance `+128` B | `Src = (char *)Src + 128;` **[DYN]** |', 1))
+
 def _adv_quote_flip(r):
     # Pass 112: Vol 07's lone parenthetical ADV row quotes `Src = a2 + 1;`;
     # flip its LHS to a second variable so the byte-cursor (absolute) census
     # drops by one. The pinned `adv-convention-check.py` must refuse.
     p = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
     o = open(os.path.join(REPO, p), encoding='utf-8').read()
-    old = '| `ADV` | Advance `+4` B (`→ +0x04`) | `Src = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) |'
+    old = '| `ADV` | Advance `+4` B (`→ +0x04`) | `Src = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) **[ABS]** |'
     assert o.count(old) == 1
-    edit(r, p, o.replace(old, '| `ADV` | Advance `+4` B (`→ +0x04`) | `v99 = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) |', 1))
+    edit(r, p, o.replace(old, '| `ADV` | Advance `+4` B (`→ +0x04`) | `v99 = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) **[ABS]** |', 1))
 
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
@@ -822,7 +855,10 @@ CASES = [
     ('vol07-9142-quote-check: READ quote no longer in function', 'vol07-9142-quote-check.py', _vol07_9142_quote),
     ('option-loader-keys: clientoption key byte flipped', 'option-loader-keys.py', _optkey_pak),
     ('singleton-store-scan: loader store redirected off the singleton', 'singleton-store-scan.py', _singleton_loader_redirect),
-    ('patch-manifest-verify: stage-2 ciphertext byte 3064 -> 0x01', 'patch-manifest-verify.py', _patch_manifest_flip),
+    ('patch-manifest-verify: stage-2 ciphertext byte flips /ActionSlot.pak CRC digit', 'patch-manifest-verify.py', _patch_manifest_flip),
+    ('p2p-tx-rx-crosscheck: excluded-op RX agrees with no TX arm', 'p2p-tx-rx-crosscheck.py', _p2p_multi_tx_rx),
+    ('p2p-tx-rx-crosscheck: excluded-op decomposer evidence removed', 'p2p-tx-rx-crosscheck.py', _p2p_multi_tx_no_evidence),
+    ('adv-convention-check: ABS inline marker flipped to DYN', 'adv-convention-check.py', _adv_marker_flip),
 ]
 
 def main():
@@ -856,6 +892,9 @@ def main():
         else:
             verdict = 'caught'
         print('  %-44s base=%d mut=%d  %s' % (label, base, got, verdict))
+        # free the replica now; accumulating them filled a 21 GB disk on a full run
+        shutil.rmtree(rb, ignore_errors=True)
+        shutil.rmtree(rm, ignore_errors=True)
 
     after = digest()
     clean = (before == after)

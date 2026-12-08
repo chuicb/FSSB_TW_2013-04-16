@@ -1132,7 +1132,7 @@ The `.rdata` flip uses a direct file offset, not the `patch()` `.text`
 `.text`. All four cases were probed against scratch copies
 (`/tmp/poc115*`) before inclusion: each turned the target tool red with the
 expected failure; none was included unverified. The suite is now
-**`68`, all caught**; the tally line at the end of this file is authoritative.
+**`71`, all caught**; the tally line at the end of this file is authoritative.
 
 Two of the six remain informational; the suite stays honest about which tools
 can refuse and which only report.
@@ -1192,16 +1192,71 @@ correctly **SURVIVED** (`base=0 mut=0`, caught by the suite itself) — the
 envelope checks don't depend on that byte; (2) the retargeted case flips
 the ciphertext byte at `offset 64+84` (the RC4 stream offset of the
 `/ActionSlot.pak` crc's first hex digit) and IS caught; (3) the suite then
-ran green `68/68` with repo files byte-identical. Suite now `68`, all caught.
+ran green with repo files byte-identical (the suite was at 68 cases at that point;
+§5AJ advances it to `71`).
 `replica()` now copies `Fullfileinfo.patch` so the tool sees the same
 evidence in the mutated replica.
 
+## 5AJ. Pass 121 — the `ADV` census is inline now, and the two excluded multi-TX opcodes are checked
+
+This pass closes the last two items the register and inventory both flagged as *labelled but not
+enforced*, and one tooling robustness gap the suite itself exposed.
+
+**1. Every one of the `4,427` `ADV` rows now carries its class inline.** Vols `05`–`07` used to rely
+on `tools/adv-convention-check.py` being run to know which of the three conventions a row followed.
+Since Pass 121, each row ends its last cell with ` **[ABS]**` / ` **[DYN]**` / ` **[STEP]**` —
+`1,587`/`1,018`/`1,624` `ABS`, `19`/`18`/`10` `DYN`, `30`/`100`/`21` `STEP` — a marker for every
+row, not a note about most of them. The tool now *requires* the marker, requires it to match the
+class its own quote implies, and keeps the Pass-112 pinned totals (`4,229`/`47`/`151`/`0`/`4,427`)
+unchanged. `vol07-8002-quote-check.py` and `vol07-9142-quote-check.py` were updated to tolerate the
+marker (their quoted-row regexes now accept an optional trailing ` **[CLASS]**`); both still report
+the Pass-111 numbers verbatim (`122` rows; `1,225` rows / `1,175` aligned labels).
+
+**2. The two opcodes excluded from TX/RX pairing are no longer excluded from checking.**
+`1027` (`15` B Peer TX vs `19` B Game TX) and `1031` (`17` B vs `21` B) cannot be paired against a
+single RX figure, so `p2p-tx-rx-crosscheck.py` reports them as `EXCLUDED`. Until now the RX side was
+never measured for them at all — silence, not a result. The tool now measures the named decomposers
+for both ops and **fails** if none is located or if no RX figure agrees with at least one TX arm.
+Current truth, now printed every run: `1027` RX `19` B (`sub_A22860`, `sub_A542D0` — both `float32`
+`else` arms, agreeing with the `0x00A225E0` builder only); `1031` RX `21` B (`sub_A23BE0`, `sub_A54CB0`
+— agreeing with the larger arm only). The headline is unchanged (`30` of `32` gated opcodes confirmed
+by an independent RX decomposer) — but the excluded two are checked, not waived.
+
+**3. The mutation-suite harness filled the disk and died mid-run.** A full suite run rebuilds a fresh
+repository replica per case (the `55` MB listing included) and never deleted the per-case replicas
+until the very end; `/tmp/.mut-*` accumulated to `14.9` GB on this host and, with the workspace volume
+at `100 %`, the rerun died silently after roughly the first `68` cases with exit `120` and an empty
+log. All stale replicas were removed (`15` GB reclaimed), and `mutation-test.py` now deletes each
+case's replica as soon as its verdict is printed, so a full run peaks at roughly two replica trees.
+
+**4. Honest admissions, in order.** (a) The ADV per-row tag pass initially broke `_adv_quote_flip` —
+the mutation case asserted a byte pattern the tag then rewrote — and the suite crashed at `setup()`
+with an `AssertionError` *before* touching the replica (the repo was unaffected; the assert fires on
+the read, not the write). The case now anchors on the tagged row. (b) The first `68 → 71` rerun then
+reported three `gap-register-verify` cases as `BASELINE RED - case invalid`, because the untouched
+replica failed its own `CASES length == register tally` check once the suite grew — correctly refusing
+to let the register drift. The tallies were updated in the same pass. (c) The suite's previously stale
+case label for `patch-manifest-verify` (`3064 → 0x01`) was corrected to what the case actually flips,
+even though the register keeps the Pass-120 SURVIVED-draft narrative verbatim. (d) ADV `STEP` rows are
+**labelled, not re-derived** — `151` rows step a second variable and their semantics remain exactly
+what Pass 112 recorded (arm-relative, reader chooses the variable). (e) The markers assert the
+classifier's own reading of the row's quote; they are not independent confirmation of the decompiler
+or of the listing. The classifier reads the row's quote only.
+
+**What did not change, honestly:** the `.rep` live doubt (§2) is untouched — this pass produced no new
+`.rep` artifact and none can be synthesized from the tree; the `886`-of-`939` sections without a
+mechanically re-derived offset and the `42` opcodes with at least one unlocated offset are unchanged —
+closing those needs a general offset-derivation engine, which does not exist and would itself have to
+be built and mutation-tested; pushing/PR remains unauthorized. The suite is now **`71`, all caught**
+(`3` new cases — the two excluded-opcode guards and the ADV marker flip — every case verified caught
+on scratch replicas before inclusion; repo files byte-identical).
+
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`68`, all caught** (re-verified Pass 120), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`71`, all caught** (re-verified Pass 121), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `68` mutation cases, all caught.**
+**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `71` mutation cases, all caught.**

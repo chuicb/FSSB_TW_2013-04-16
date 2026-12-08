@@ -23,8 +23,12 @@ non-empty table cell of the row (a trailing parenthetical there may contain
 further backticks, e.g. Vol 07 `Src = a2 + 1;` (`a2` is `const void **`,
 ...)`, and must not win).
 
-Exit 0 only if EVERY ADV row is classifiable and the pinned totals hold.
-Prints every DYN row so the runtime-dependent limit is visible.
+Exit 0 only if EVERY ADV row is classifiable, the pinned totals hold, and every
+row carries the inline ` **[ABS]**` / ` **[DYN]**` / ` **[STEP]**` marker at the
+end of its last cell, matching the class the row was assigned by the classifier
+(the markers are part of the volume text since Pass 121, so a reader sees the
+class without running this tool). Prints every DYN and STEP row so the
+runtime-dependent limit and the second-cursor rows are both visible.
 """
 import re, sys, collections
 
@@ -39,6 +43,7 @@ EXPECT = {'ABS': 4229, 'DYN': 47, 'STEP': 151, 'UNCLASSIFIED': 0, 'TOTAL': 4427}
 RUNTIME = re.compile(r'\b(strlen\w*|v\d+|[Ss]ize|result)\b')
 ASSIGN = re.compile(r'^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\+=|-=|\*=|=)\s*(.*)$')
 ADV_LABEL = '| `ADV` |'
+MARK = re.compile(r'\*\*\[(ABS|DYN|STEP)\]\*\*\s*\|\s*$')
 
 def classify(quote):
     m = ASSIGN.match(quote)
@@ -67,6 +72,11 @@ def main():
                 rows.append((path, i, 'UNCLASSIFIED', '<no quote>'))
                 continue
             tag, _ = classify(m.group(1))
+            mm = MARK.search(line.rstrip('\n'))
+            marker = mm.group(1) if mm else None
+            if marker != tag:
+                rows.append((path, i, 'MARKER_MISMATCH', m.group(1)))
+                continue
             rows.append((path, i, tag, m.group(1)))
 
     by_file = collections.Counter(r[0].split('/')[-1] for r in rows)
@@ -81,6 +91,13 @@ def main():
     for f, i, tag, q in rows:
         if tag == 'DYN':
             print('  %s:%d  %s' % (f.split('/')[-1], i, q[:95]))
+    print('\nSTEP rows (second variable stepped; offsets are arm-relative):')
+    for f, i, tag, q in rows:
+        if tag == 'STEP':
+            print('  %s:%d  %s' % (f.split('/')[-1], i, q[:95]))
+    mm = [r for r in rows if r[2] == 'MARKER_MISMATCH']
+    for f, i, tag, q in mm:
+        print('  MARKER MISMATCH %s:%d  %s' % (f.split('/')[-1], i, q[:80]))
     un = [r for r in rows if r[2] == 'UNCLASSIFIED']
     for f, i, tag, q in un:
         print('  UNCLASSIFIED %s:%d  %s' % (f.split('/')[-1], i, q[:95]))

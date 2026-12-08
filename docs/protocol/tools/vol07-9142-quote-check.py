@@ -56,7 +56,7 @@ def main():
     # 1) every quoted line appears verbatim in a cited function
     rows = []
     for raw in sec.splitlines():
-        m = re.match(r'\| `?(?:READ|ADV|ACTION|SUB_CALL)`? \|[^|]*\| `(.+?)` \|', raw) or \
+        m = re.match(r'\| `?(?:READ|ADV|ACTION|SUB_CALL)`? \|[^|]*\| `(.+?)`(?: \*\*\[(?:ABS|DYN|STEP)\]\*\*)? \|', raw) or \
             re.match(r'\| \*branch\* \|[^|]*\| `(.+?)` \|', raw)
         if not m:
             continue
