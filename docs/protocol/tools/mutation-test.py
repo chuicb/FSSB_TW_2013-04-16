@@ -158,6 +158,7 @@ def _width(r):
     # the recorded table disagree.
     patch(r, 0xC6F5AF, b'\x03', b'\x02')
 
+VOL5 = 'docs/protocol/05-tcp-s2c-opcodes-00010-06299.md'
 VOL6 = 'docs/protocol/06-tcp-s2c-opcodes-06300-07999.md'
 VOL7 = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
 VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
@@ -186,6 +187,24 @@ def _vol07_9142_quote(r):
     new = sec.replace('`v6 = *a2;`', '`v6 = *a2 ***;`', 1)
     assert new != sec, '9142 READ anchor not found'
     edit(r, VOL7, o[:i] + new + o[j:])
+
+def _vol_census_quote(r):
+    # The whole-surface quote census (Vols 05-07, 24,064 code rows) must refuse a
+    # single altered token inside any one quote. Vol 05 S2C 3016's READ row is the
+    # anchor: `Src = a3 + 1` is what sub_89EA60 actually executes.
+    o = open(os.path.join(REPO, VOL5), encoding='utf-8').read()
+    a = '`v12 = *a3; Src = a3 + 1;`'
+    assert o.count(a) == 1, 'vol-census quote anchor not unique'
+    edit(r, VOL5, o.replace(a, '`v12 = *a3; Src = a3 + 2;`', 1))
+
+def _vol_census_drop_anchor(r):
+    # Removing a `**↳** Sub-Handler` anchor must move the rows below it back into
+    # the outer context, where they can no longer be found. This is the check that
+    # the anchor rule is load-bearing rather than decorative.
+    o = open(os.path.join(REPO, VOL7), encoding='utf-8').read()
+    a = '| **↳** | **Sub-Handler `sub_ADFC40`**'
+    assert o.count(a) == 1, 'vol-census anchor not unique'
+    edit(r, VOL7, o.replace(a, '| *note* | *not a sub-handler*', 1))
 
 def _optkey_pak(r):
     # A byte flip inside the '.rdata' key string 'm_Client_pak_use' — the
@@ -870,6 +889,8 @@ CASES = [
     ('asry-check: /ASRY immediate 0x2F -> 0x30', 'asry-check.py', _asry_imm_flip),
     ('vol07-8002-quote-check: READ quote no longer in function', 'vol07-8002-quote-check.py', _vol07_8002_quote),
     ('vol07-9142-quote-check: READ quote no longer in function', 'vol07-9142-quote-check.py', _vol07_9142_quote),
+    ('vol-quote-census: one token of a Vol 05 quote altered', 'vol-quote-census.py', _vol_census_quote),
+    ('vol-quote-census: a sub-handler anchor removed', 'vol-quote-census.py', _vol_census_drop_anchor),
     ('option-loader-keys: clientoption key byte flipped', 'option-loader-keys.py', _optkey_pak),
     ('singleton-store-scan: loader store redirected off the singleton', 'singleton-store-scan.py', _singleton_loader_redirect),
     ('patch-manifest-verify: stage-2 ciphertext byte flips /ActionSlot.pak CRC digit', 'patch-manifest-verify.py', _patch_manifest_flip),

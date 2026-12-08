@@ -84,6 +84,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 76 | **`AUDIT-inventory.md` front-matter carried a Pass-42/43-era current-state table with two stale cells, found post-117**: (a) `§1 Summary` said **Confirmed defects (fixed) = `12`**, long contradicted by its own `§8` defect-tally row and the register (`73` at the time of writing) — `§2` holds only the Pass-30/45/46/54/63 window, and defects `17`–`75` live solely in the register; (b) `§1` said `§3.2` was "withdrawn as a false positive (Pass 55)" and `§3.2`'s heading called `/ASRY` a **FALSE POSITIVE** — terminology that Pass 57 inverted (the scanner was wrong, the spec was right; machine-verified Pass 114 by `tools/asry-check.py`). Both cells corrected to the current state (defects `17`–`76` now tracked in `§8`/register; `§3.2` heading now **RESOLVED (Pass 57)**); a standing boundary note was added to `§1` stating that `§2`, `§5`, `§11`, `§26` are dated to their originating passes and the standing tallies are `§8`'s and the register's | **narrative** | fixed |
 | 73 | **Vols 01 & 02 stated as established machine-code fact that `dword_11B67F0` (the TW `CClientOption`) is initialised at startup by "the CRT dynamic initializer `sub_105CE60`". The image is VM-packed** (entry `0xFE1556` dispatches through an absolute jump table; `EXCEPTION`/`LOAD_CONFIGURATION` directories absent; `.reloc` absent), so no startup call chain can be traced from x86 disassembly at all — the attribution rests on the `.rdata` static-ctor table evidence and must be labelled as inference. The entry is real and consistent: the VA `0x0105CE60` occurs exactly once in the file, at `.rdata` `0x0106DC00` (file offset `0xC6DC00`), inside a zero-terminated run of aligned `.text` ctors (group `0x0106DBB0`: `0x0105BB40`/`0x0105BB60`/`0x0105BBB0`/`0x0105BC00`/`0x0105BC30` — CLogicBall family; the next dword is `0x0105D370`, `CSecureManager`), and the listing body of `sub_105CE60` is exactly `return sub_AE8E10(&dword_11B67F0);`. Both volumes now state the inference, the evidence, and the packed-image limit explicitly, and `tools/crt-init-table.py` pins every element (new mutation case: the `.rdata` entry dword flipped from `0x0105CE60` to `0x0105CE61` must be refused; suite `61 → 62`, all caught) | **narrative** | fixed |
 | 72 | **The Vols 03–07 `ADV`-notation note's counts did not re-derive from the tables they head.** The note printed `1,078` absolute / `568` stepping / `1,806` rows (and `AUDIT-pass27.md` §12.4 the `1,646`-row rewrite estimate); the five header notes carry no scope, and `Vols 03–04` (C2S) carry `0` `ADV` rows, while `Vols 05–07` carry `4,427` — `4,229` assign the byte cursor with a constant-tail advance, `47` assign it with a runtime-dependent increment (`strlen(...)`, `vNN`, `Size`; no absolute position exists), and `151` assign a second variable (`AUDIT-inventory.md` §7 row `2`, same story). The note in all five volumes now prints exactly these tool-derived numbers and names `tools/adv-convention-check.py`, which pins all five and exits `1` on drift; new mutation case `adv-convention-check: byte-cursor ADV quote flipped to second cursor` (suite `60 → 61`, all caught) | **numeric** | fixed |
+| 77 | **`32` of the `24,066` quoted code rows in Vols `05`-`07` were not verbatim listing text**, found by `tools/vol-quote-census.py` — the first instrument to check *every* quoted row against the cited bodies rather than `2` hand-picked sections (`vol07-8002-quote-check.py`, `vol07-9142-quote-check.py`). Classes: `24` were a different statement than the one cited (`if ( a2[5] == -1 && v7 >= v8 )` in §`5042` is not in any cited body — the listing is `if ( v6 == 1 ) { v5 = a2[5]; v4 = a2[6]; }`, which changes *when* `+0x14`/`+0x18` are read); `5` named a callee the body never calls (§`5205` cited `sub_5BD390(infoSys, *a2)`, the handler calls `sub_5B8D00`; §`6064` cited `sub_5B8380(infoSys, *a2)`, the handler is a `*a2 == 0` layer switch); `2` invented shared locals that do not exist (§`40000`'s `status`/`newValue`; each `case` binds `v100`/`v102`); `1` wrote a range test as code (§`40000`'s `v103 in {1..5, 11} && status_ok`); `1` mis-typed a parameter (§`6030` `const char (*a2)[16]` vs `__int128 *a2`); `1` widened a byte write to an `int32` store (§`8050`'s `*(_DWORD *)(CInfoSys + 4264)` is `*(_BYTE *)(result + 4264)`); and `6` were listing *declarations* pasted into a wire row (`__int16 v4; // ax`, `char NumBorrowedCores; // al`). All `32` rows now quote the listing exactly, and the tool — which derives each section's citation set from the section itself (header block, every `####` heading's VA list, `⇒` leaf rows, and the `**↳** Sub-Handler` anchors that switch context for the rows below) — exits `0` on the corrected tree and `1` on a single altered token. Two mutation cases (suite `73 -> 75`, all caught). No wire offset, length or opcode changes; what changes is that a re-implementation copying a quote now gets a statement the binary actually contains | **narrative** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts. Defects 39–47 are the §1 **summary** tables transcribed from an earlier, unmeasured draft and never re-derived — the detail sections they summarize had already been beaten into agreement with the binary in Passes 81–104; only the front table was stale, and it is where a reader skims first. Defect 48 is the same class aimed at this file’s own bookkeeping, one document further out — the ledger row that certifies the tally was itself a stale tally. Defect 49 is the class’s purest specimen: a self-flagged “closed form” whose own justification didn’t add up — the three integers in the parenthetical had never been multiplied.
@@ -1328,12 +1329,63 @@ boundary are unchanged. The suite is now **`73`, all caught** (`2` new cases; re
 byte-identical on the clean re-run).
 
 
+## 5AL. Pass 123 — the transcription axis, checked whole instead of by sample (defect `77`)
+
+Every pass since Pass 55 has verified *values*: offsets, lengths, opcodes, gate
+constants. Every one of them checks numbers against the binary. Nothing until
+now checked the **sentences quoted beside those numbers** across the whole
+surface — and `2` of `789` handler sub-sections had a quote checker at all,
+each carrying a hand-written list of "the functions this section cites".
+
+That is the same shape as defect `23` (a blanket exemption is a choice never to
+look) and defect `27` (an exemption written instead of a test), one axis over.
+`tools/vol-quote-census.py` removes both: it derives each section's citation
+set **from the section** — the header block (`Handler (…)`,
+`Registered Dispatchers`, fenced listings), every `####` heading's own VA list,
+the `⇒` resolution rows naming the leaf body, and the `**↳** Sub-Handler`
+anchors that switch context for the rows below them — and then requires every
+quoted code row to appear, after a shared normalisation, in that context.
+
+`32` of `24,066` rows did not. The classes matter, because only four of them
+are typographical:
+
+| class | n | example |
+| --- | ---: | --- |
+| a **different statement** than the one cited | `24` | `§5042` printed `if ( a2[5] == -1 && v7 >= v8 )`; the body is `if ( v6 == 1 ) { v5 = a2[5]; v4 = a2[6]; }` — which changes *when* `+0x14`/`+0x18` are read |
+| a **callee the body never calls** | `5` | `§5205` printed `sub_5BD390(infoSys, *a2)`; the handler calls `sub_5B8D00`, and has no `infoSys` local |
+| **invented shared locals** | `2` | `§40000` printed `status`/`newValue`; each `case` binds its own `v100`/`v102` |
+| a **range test written as code** | `1` | `§40000` printed `if ( v103 in {1..5, 11} && status_ok )`; the body is a `switch` whose `case 1` alone tests `== 1` |
+| a **mis-typed parameter** | `1` | `§6030` printed `const char (*a2)[16]`; the signature is `__int128 *a2` |
+| a **narrower write widened to `int32`** | `1` | `§8050` printed `*(_DWORD *)(CInfoSys + 4264) = *a2`; the body writes `*(_BYTE *)(result + 4264)` |
+| **declarations pasted into a wire row** | `6` | `__int16 v4; // ax`, `char NumBorrowedCores; // al`, `__int16 result; // ax` |
+
+None of the `32` moved a documented offset, length or opcode. What they moved is
+what an implementer copies: `§8050` advertised a 4-byte store where the client
+writes one byte — a re-implementation following the table would have written
+`0`/`1` into `CInfoSys + 4267` as well. `§5042` advertised an unconditional
+read of `a2[5]` where the client reads it only when `a2[4] == 1`.
+
+All `32` now quote the listing exactly, and the census exits `0`. Two mutation
+cases make the gate real: one altered token in any Vol `05` quote must turn it
+red, and deleting one `↳` anchor must do the same by pushing its rows back into
+the outer context. Both were probed on scratch copies before inclusion; the
+suite is **`75`, all caught**, and the tally line at the end of this file is
+authoritative.
+
+**What this pass does *not* claim.** A quote that is verbatim is a quote the
+binary contains *somewhere in the cited function* — not proof that the row's
+offset assignment is the right one (that is `offset-handler-check.py`'s axis),
+nor that the annotation beside it is complete. And the `↳` anchor mechanism is
+itself an interpretive act: where a section's anchor is absent, the rows below
+fall back to the outer body, which is why one of the two mutation cases is
+exactly that deletion.
+
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`73`, all caught** (re-verified Pass 122), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`75`, all caught** (re-verified Pass 123), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `73` mutation cases, all caught.**
+**Tally: `75` fixed defects · `0` open defects · `1` live doubt · `75` mutation cases, all caught.**
