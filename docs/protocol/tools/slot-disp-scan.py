@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Register-indirect scan for slot-158-sized displacements into the singleton.
+
+singleton-store-scan.py censuses ABSOLUTE (`mov [imm32], ...`) stores only.
+This scan decodes `.text` and lists every instruction whose memory operand has
+displacement 0x278 (632 = slot 158 x 4), and separately 0x17C/0x180/0x1C0
+(slots 95/96/112) for cross-check, printed as func -> mnemonic operands.
+
+A `mov [reg+0x278], reg` whose `reg` holds the singleton base would be an
+ABSOLUTE-EQUIVALENT store invisible to the absolute scan. Whether `reg` holds
+the singleton base is decided by inspection of each candidate, not by this
+tool; the tool only surfaces the candidates.
+"""
+import re, sys
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from capstone.x86 import X86_OP_MEM
+
+EXE = 'FreeStyleU_DEVM.exe'
+LIST = 'FreeStyleU_DEVM.exe.c'
+BASE = 0x00400000
+RAWOFF = 0x1000
+TSIZE = 0x00C6C000
+DISPS = {0x278: 'slot 158', 0x17C: 'slot 95', 0x180: 'slot 96', 0x1C0: 'slot 112'}
+
+# Mnemonics whose first (Intel operand order) memory operand is WRITTEN.
+# capstone does not flag implicit operand writability, so a handwhitelist is
+# required; `cmp`/`test`/`fld`/`fsub`/`fild`/`idiv` all read memory only.
+WRITERS = {
+    'mov', 'movabs', 'or', 'and', 'xor', 'add', 'sub', 'sbb', 'adc',
+    'inc', 'dec', 'neg', 'not', 'shl', 'shr', 'sar', 'rol', 'ror',
+    'xchg', 'xadd', 'cmpxchg', 'fst', 'fstp', 'fist', 'fistp',
+}
+
+def main():
+    d = open(EXE, 'rb').read()
+    code = d[RAWOFF:RAWOFF + TSIZE]
+    lines = open(LIST, encoding='utf-8', errors='replace').read().splitlines()
+    MARK = re.compile(r'^//----- \(([0-9A-F]{8})\)')
+    marks = sorted(int(m.group(1), 16)
+                   for l in lines if (m := MARK.match(l)))
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    md.skipdata = True
+    md.detail = True
+    hits = {d_: [] for d_ in DISPS}
+    for k, fva in enumerate(marks):
+        s = fva - BASE - RAWOFF
+        e = (marks[k + 1] - BASE - RAWOFF) if k + 1 < len(marks) else TSIZE
+        e = min(e, TSIZE)
+        if s < 0 or s >= e:
+            continue
+        for ins in md.disasm(code[s:e], fva):
+            if ins.id == 0:            # CS_ERR_SKIPDATA pseudo-instruction
+                continue
+            if ins.mnemonic not in WRITERS:
+                continue
+            ops = ins.operands
+            if not ops or ops[0].type != X86_OP_MEM:
+                continue                 # memory operand is not the destination
+            if ops[0].mem.disp in DISPS:
+                hits[ops[0].mem.disp].append(
+                    (ins.address, fva, ins.mnemonic, ins.op_str, True))
+    for disp in sorted(hits):
+        rows = hits[disp]
+        stores = [r for r in rows if r[4]]
+        print('=== disp 0x%X (%s): %d memory refs, %d potential stores ==='
+              % (disp, DISPS[disp], len(rows), len(stores)))
+        for a, f, mn, ops, st in rows:
+            if st:
+                print('  STORE  0x%08X fn 0x%08X  %s %s' % (a, f, mn, ops))
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

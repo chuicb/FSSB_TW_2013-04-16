@@ -1,0 +1,858 @@
+#!/usr/bin/env python3
+"""Mutation test: do the verifiers FAIL when their evidence is corrupted?
+
+Every claim in this audit rests on tools exiting 0. But a tool that always exits 0
+is indistinguishable from one that checks nothing, and of the ~16 errors found
+across Passes 63-75, nearly all were IN THE TOOLS rather than in the binary or the
+volumes. Nobody had tested that a tool goes red when it should.
+
+What a mutation test can and cannot show
+----------------------------------------
+CAN: a check is live — corrupt the evidence it claims to verify, and it fails.
+CANNOT: that the evidence is the RIGHT evidence. A tool can reliably notice a
+        mutation of something irrelevant. Green here means "not vacuous", not
+        "correct".
+
+The harness itself was wrong four times before it worked, which is the point:
+ 1. symlinked the inputs, so `os.makedirs` on a symlinked directory wrote
+    THROUGH the link and corrupted the repository (caught by a hash check)
+ 2. redirected inputs by cwd, but the PE tools resolve the binary from `__file__`
+    (`HERE/../../..`), so the corrupted copy was never opened
+ 3. computed the file offset from the section table, whose RawOff coincidentally
+    equals its VA for `.text`; objdump's addresses are `file_offset + 0x400000`
+ 4. patched at the mnemonic's address instead of its immediate's
+
+Each now has an explicit guard: a hash of every evidence file before and after
+(the asset/pak tree is outside the replica and therefore outside this witness), a
+`patch_missed` assertion, and a full layout replica so the path resolution used by
+the tool under test is the same one used in production.
+
+Usage:  mutation-test.py            # run everything
+        mutation-test.py --list     # show the cases
+Exit 0 only if every mutation was caught and every evidence file was left byte-identical.
+The asset/pak archives are outside the replica and are not evidence for these tools.
+"""
+import subprocess, sys, os, shutil, hashlib, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+TOOLS = os.path.join(REPO, 'docs', 'protocol', 'tools')
+EXE = 'FreeStyleU_DEVM.exe'
+LAUNCHER = 'FSLauncher.exe'
+UPDATOR = 'FSLauncherUpdator.exe'
+WORK = '/tmp/.mut-' + str(os.getpid())
+
+# Hash every evidence file the suite could touch. Completeness is by
+# ENUMERATION, not by a curated list: git tracks every file the audit can cite,
+# and a curated list is exactly how Passes 81-92 kept missing things
+# (work_dreamAI yes, the shipped .lub bytecode in dreamAI/ no; the PEs yes,
+# HackShield/HSUpdate.env no -- the volumes cite both). The only exclusions are
+# the multi-hundred-MB asset archives, which never appear in the replica and
+# which no tool reads. Enumeration failure is a hard error, never a quiet
+# fallback to a narrower set.
+ASSET_RE = re.compile(r'\.(pak|zip)$|res\.zip\.\d{3}$', re.I)
+MAX_WATCHED_BYTES = 16 * 1024 * 1024   # the listing (always watched) exceeds this
+
+def watched():
+    paths = [EXE, EXE + '.c', LAUNCHER, UPDATOR]
+    p = subprocess.run(['git', 'ls-files', '-z'], cwd=REPO,
+                       capture_output=True, check=False)
+    if p.returncode != 0:
+        raise SystemExit('git ls-files failed; refusing to watch a curated subset')
+    for raw in p.stdout.split(b'\0'):
+        rel = raw.decode('utf-8', 'surrogateescape')
+        if not rel or ASSET_RE.search(rel):
+            continue
+        try:
+            sz = os.path.getsize(os.path.join(REPO, rel))
+        except OSError:
+            raise SystemExit('tracked file vanished: %r' % rel)
+        if sz > MAX_WATCHED_BYTES:   # only the listing exceeds this; already watched
+            continue
+        paths.append(rel)
+    return sorted(set(paths))
+
+def digest():
+    h = hashlib.sha256()
+    for rel in watched():
+        fp = os.path.join(REPO, rel)
+        h.update(rel.encode('utf-8', 'surrogateescape'))
+        h.update(b'\0')
+        h.update(open(fp, 'rb').read())
+        h.update(b'\0')
+    return h.hexdigest()
+
+def replica(name, need_source=False):
+    """A copy of the repo's exact shape, so __file__-relative paths still resolve."""
+    root = os.path.join(WORK, name)
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root)
+    # copy the data trees FIRST, then refresh just the .py files, so a later
+    # copytree never collides with an already-created directory
+    if need_source:
+        for d in ('docs', 'work_dreamAI'):
+            shutil.copytree(os.path.join(REPO, d), os.path.join(root, d))
+        shutil.copy2(os.path.join(REPO, 'PROTOCOL_SPECIFICATION.md'),
+                     os.path.join(root, 'PROTOCOL_SPECIFICATION.md'))
+    tdir = os.path.join(root, 'docs', 'protocol', 'tools')
+    os.makedirs(tdir, exist_ok=True)
+    for f in os.listdir(TOOLS):
+        if f.endswith('.py'):
+            shutil.copy2(os.path.join(TOOLS, f), tdir)
+    shutil.copy2(os.path.join(REPO, EXE), os.path.join(root, EXE))
+    shutil.copy2(os.path.join(REPO, EXE + '.c'), os.path.join(root, EXE + '.c'))
+    if os.path.exists(os.path.join(REPO, LAUNCHER)):
+        shutil.copy2(os.path.join(REPO, LAUNCHER), os.path.join(root, LAUNCHER))
+    if os.path.exists(os.path.join(REPO, UPDATOR)):
+        shutil.copy2(os.path.join(REPO, UPDATOR), os.path.join(root, UPDATOR))
+    return root
+
+def run(root, tool, args=()):
+    p = subprocess.run([sys.executable, os.path.join(root, 'docs', 'protocol',
+                                                     'tools', tool), *args],
+                       capture_output=True, text=True, cwd=root, timeout=900)
+    return p.returncode
+
+def patch(root, va, new, old):
+    """objdump was run with --adjust-vma=0x400000, so printed = offset + 0x400000."""
+    p = os.path.join(root, EXE)
+    b = bytearray(open(p, 'rb').read())
+    off = va - 0x400000
+    got = bytes(b[off:off + len(old)])
+    if got != old:
+        raise SystemExit('patch missed 0x%X: found %s, expected %s'
+                         % (va, got.hex(), old.hex()))
+    b[off:off + len(new)] = new
+    open(p, 'wb').write(bytes(b))
+
+def edit(root, rel, text, enc='utf-8'):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding=enc, errors='replace').write(text)
+
+# --------------------------------------------------------------------- cases
+# (label, tool, setup(root) -> None)   each setup must corrupt one piece of evidence
+def _b_push(r):   patch(r, 0xA03B86, b'\x6a\x02', b'\x6a\x04')
+def _loop1(r):    patch(r, 0xA0380B, b'\x0d', b'\x0e')
+def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
+def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
+def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
+
+def _op1000(r):
+    # Mutate BOTH builders of opcode 1000. Three lessons are baked into this case:
+    #  1. the width comes from the call TARGET (W[target]), not from the pushed
+    #     argument - mutating the push is a no-op and survives, correctly;
+    #  2. 1000 has two builders, so corrupting one only moves it into the
+    #     "builders disagree" bucket, which is by design NOT a failure;
+    #  3. only when every builder of a fixed-length opcode agrees on a WRONG value
+    #     does it become a `mismatch` - which is the real corruption scenario.
+    patch(r, 0x990F7B, b'\xe8\x00\xe7\x2d\x00', b'\xe8\x00\xe9\x2d\x00')
+    patch(r, 0xA1B0F1, b'\xe8\x8a\x45\x25\x00', b'\xe8\x8a\x47\x25\x00')
+def _slot158(r):  patch(r, 0x0, b'', b'')                            # placeholder, replaced below
+
+def _width(r):
+    # writer 0xC6F580 bumps the cursor by 2; make it 3 so the machine-code width and
+    # the recorded table disagree.
+    patch(r, 0xC6F5AF, b'\x03', b'\x02')
+
+VOL7 = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
+VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+VOL1 = 'docs/protocol/01-transports-framing-and-crypto.md'
+VOL9 = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+def _vol07_8002_quote(r):
+    # Flip one quoted listing line inside the S2C 8002 schema-1 READ row to a
+    # line that cannot occur in the listing; the vol 07 quote check must refuse.
+    o = open(os.path.join(REPO, VOL7), encoding='utf-8').read()
+    i = o.index('### S2C `8002`')
+    j = o.index('### S2C `8004`', i)
+    sec = o[i:j]
+    new = sec.replace('`v32 = *a2;`', '`v32 = *a2 ***;`', 1)
+    assert new != sec, '8002 READ anchor not found'
+    edit(r, VOL7, o[:i] + new + o[j:])
+
+def _vol07_9142_quote(r):
+    # Same shape for the S2C 9142 table: the v6 = *a2; READ row is corrupted to
+    # something the cited functions cannot contain; the check must refuse.
+    o = open(os.path.join(REPO, VOL7), encoding='utf-8').read()
+    i = o.index('### S2C `9142`')
+    j = o.find('\n### ', i + 1)
+    if j == -1:
+        j = len(o)
+    sec = o[i:j]
+    new = sec.replace('`v6 = *a2;`', '`v6 = *a2 ***;`', 1)
+    assert new != sec, '9142 READ anchor not found'
+    edit(r, VOL7, o[:i] + new + o[j:])
+
+def _optkey_pak(r):
+    # A byte flip inside the '.rdata' key string 'm_Client_pak_use' — the
+    # documented slot-0 clientoption.opt key. Direct file offset (not the
+    # .text va->fileoff formula patch() uses). The loader scan must report it.
+    p = os.path.join(r, EXE)
+    b = bytearray(open(p, 'rb').read())
+    off = 0xC85DB8
+    cur = bytes(b[off:off + len('m_Client_pak_use')])
+    assert cur == b'm_Client_pak_use', cur
+    b[off] = ord('n')
+    open(p, 'wb').write(bytes(b))
+
+def _singleton_loader_redirect(r):
+    # Redirect the loader store's absolute operand bytes at 0x005C8FDC
+    # (instruction starts at 0x005C8FDB: `a3 f4 67 1b 01` — `mov [0x011B67F4],
+    # eax`) from 0x011B67F4 (inside the `828`-B singleton block) to
+    # 0x011B7FF4 (outside it) — the documented absolute-store set no longer
+    # re-derives; the census must refuse.
+    patch(r, 0x005C8FDC, b'\xf4\x7f\x1b\x01', b'\xf4\x67\x1b\x01')
+SPEC = 'PROTOCOL_SPECIFICATION.md'
+REGISTER = 'docs/protocol/AUDIT-gap-register.md'
+LIST = 'FreeStyleU_DEVM.exe.c'
+
+def _spec_total(r):
+    o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
+    edit(r, SPEC, o.replace('covers **`1,074` distinct', 'covers **`1,075` distinct', 1))
+
+def _audit_total(r):
+    p = 'docs/protocol/AUDIT-inventory.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o.replace('`1,074` opcodes', '`1,073` opcodes', 1))
+
+def _doc_len(r):
+    # A first version of this case changed the DOCUMENTED length and survived,
+    # correctly: p2p-tx-rx-crosscheck compares TX machine code against RX machine
+    # code. It reads the volumes only to decide which opcodes have a documented
+    # length, never to compare numbers. Mutating the prose cannot move it.
+    # The real corruption is a reader that reads a different width from the writer.
+    # NOTE: this tool's RX side is parsed from the C SOURCE, not machine code, so
+    # patching the binary's `call` cannot move it. The source text is what counts.
+    # And opcode 1000 still cannot be reached: its only decomposer (sub_A4E430)
+    # does not open with sub_C6F0E0 or sub_C6F140, so the tool skips it entirely -
+    # it is one of the "no paired decomposer" cases, not a failure.
+    # Use opcode 1001, whose decomposer DOES qualify.
+    p = 'FreeStyleU_DEVM.exe.c'
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    edit(r, p, o.replace('sub_C6F0E0(a1, &v14);', 'sub_C6F1A0(a1, &v14);', 1), 'cp936')
+
+def _disp_doc(r):
+    # Delete the opcode-1000 rows from the P2P summary tables AND its section
+    # heading. If 1000 is dispatched, dispatch-coverage must report it as
+    # undocumented and exit 1.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    # opcode 1000 appears in TWO tables: the master-index row AND the decomposer
+    # map, plus a `### P2P `1000`` section heading. Deleting only the first left
+    # it documented, which is why the first version of this case survived - the
+    # tool was right, the mutation was incomplete. The tightened witness now
+    # honours headings, so the heading must go too.
+    lines = o.split('\n')
+    out = [l for l in lines
+           if not l.startswith('| **`1000`** | `0x03E8`')
+           and not l.startswith('| `1000` | `0x00A4E430`')
+           and not l.startswith('### P2P `1000`')]
+    assert len(out) == len(lines) - 3, 'expected to drop 3 lines, dropped %d' % (len(lines) - len(out))
+    edit(r, p, '\n'.join(out))
+
+def _disp_obs9001(r):
+    # Observer S2C opcodes exist ONLY as bold master-table rows in Vol 08 (no
+    # `###` heading), and they carry the dispatcher under test (sub_B0B290).
+    # Delete the 9001 row; the tightened witness must report it dispatched but
+    # undocumented and exit 1.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    lines = o.split('\n')
+    out = [l for l in lines if not l.startswith('| **`9001`** |')]
+    assert len(out) == len(lines) - 1, 'expected to drop 1 line, dropped %d' % (len(lines) - len(out))
+    edit(r, p, '\n'.join(out))
+
+def _plane_p2p(r):
+    # plane-coverage reads the volumes; strip every 'TX Builder' mention from the
+    # P2P volume so its builder detector finds nothing and must fail its guard.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    # BUILDER matches any of FOUR labels; renaming only two left the pattern
+    # matching Decomposer, which is why the first version of this case survived.
+    for lbl in ('TX Builder', 'RX Dispatcher', 'Host TX Builder', 'Decomposer'):
+        o = o.replace(lbl, 'Xx')
+    edit(r, p, o)
+
+def _pld(r):
+    # opcode 1045 has ONE builder and TWO 1-byte writes (doc: 2 B). Widen the
+    # second write to a 4-byte writer so the derived length becomes 5 and the
+    # tool must report a difference instead of a match.
+    p = 'FreeStyleU_DEVM.exe.c'
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    # The bare two-line anchor occurs 7 times in the 55 MB source. Anchor on the
+    # opcode literal instead, which is what makes this builder unique.
+    # Changing ONE builder's width makes the value differ and the tool CORRECTLY
+    # still exits 0: the `differ` bucket is deliberately not a failure, because the
+    # 4 known variable-length cases live there. To trip a hard guard the deriver
+    # must break wholesale, which is what the zero-agreement guard catches - and
+    # that guard did not exist before this pass.
+    # Strip every documented length so nothing can agree.
+    import glob as _g
+    for f in sorted(_g.glob(os.path.join(r, 'docs', 'protocol', '0*.md'))):
+        t = open(f, encoding='utf-8').read()
+        open(f, 'w', encoding='utf-8').write(t.replace('Active TW Payload Length', 'Len'))
+
+def _gate_slot95(r):
+    # slot 95 (m_Udpsizepacking) is stored twice; the highest address wins (=1).
+    # Force that final store to 0 so the machine code disagrees with the table.
+    patch(r, 0xAE9961, b'\x00', b'\x01')
+
+def _gate_form(r):
+    # pe-gate-compare-forms checks that every gate compare uses `cmpl $0x0` + je.
+    # Turn one gate compare immediate into 1 so the form census must object.
+    patch(r, 0x991052, b'\x01', b'\x00')
+
+def _callseq(r):
+    # Opcode 1000 is NOT gated, and pe-call-sequence analyses only the 32 GATED
+    # builders. Mutating 1000 could never move it - the same "input you did not
+    # reach" trap. Use 1001, which has two gated builders (gate=696C, if=9 else=15),
+    # and widen the first 1-byte write in each so both report a wrong `if` arm.
+    patch(r, 0x991027, b'\xe8\x54\xe8\x2d\x00', b'\xe8\x54\xe6\x2d\x00')
+    patch(r, 0xA1B241, b'\xe8\x3a\x46\x25\x00', b'\xe8\x3a\x44\x25\x00')
+
+def _spell(r):
+    # The tool builds its hex/decimal sets from the C SOURCE, not from the volumes:
+    # mutating the docs changed nothing (that was the first version of this case).
+    # Replace the source with a tiny stub so almost every opcode lands in "neither
+    # spelling" and the new >10 guard must fire. Before Pass 81 this tool had no
+    # guard at all and would have exited 0 on exactly this corruption.
+    edit(r, 'FreeStyleU_DEVM.exe.c', 'int main(void){return 0;}\n')
+
+def _cited(r):
+    # Reintroduce one of the seven interior addresses as if it were a function. The
+    # resolver must fail; before Pass 83 nothing checked cited-name resolution at all.
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o.replace('sub_B0BE80', 'sub_B0C140', 1))
+
+def _updator_string(r):
+    # Pass 87: append a string-site claim to vol 09 under an Updator heading,
+    # but with a literal that is not present at the cited Updator .data address.
+    # The third PE makes this check possible; the existing Pass 86 case only covers
+    # a game-side mid-instruction cite.
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\n### FSLauncherUpdator string-site mutation\nLegacy note: `"Update Fail!!"` lives at `0x00403020`.\n')
+
+def _harness_roundtrip(r):
+    # Vol 11 was added without re-accounting for it; the front page advertised
+    # `730` and everywhere else inflated the `38` header-only handlers. The new
+    # verifier now re-derives the census from the master tables and pins the
+    # SPEC's round-trip total. Drift it and the tool must go red.
+    import re as _re
+    o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
+    o2 = _re.sub(r'`\d+` opcode round-trips', '`730` opcode round-trips', o, count=1)
+    edit(r, SPEC, o2)
+
+def _spec_tally(r):
+    # PROTOCOL_SPECIFICATION.md §3A advertised stale defect totals for several
+    # passes. The gap-register verifier now compares SPEC's current tally with
+    # the register; corrupt SPEC's fixed-defect count and it must go red.
+    import re as _re
+    o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
+    o2 = _re.sub(r'\*\*`\d+` fixed defects\*\*', '**`14` fixed defects**', o, count=1)
+    edit(r, SPEC, o2)
+
+def _register_mutation_count(r):
+    # The register is the advertised source of the executable suite's size; the
+    # verifier now reads mutation-test.py's CASES length. Drift the register's
+    # mutation count and the tool must go red.
+    import re as _re
+    o = open(os.path.join(REPO, REGISTER), encoding='utf-8').read()
+    o2 = _re.sub(r'`\d+` mutation cases', '`0` mutation cases', o, count=1)
+    edit(r, REGISTER, o2)
+
+def _rep_a_wire(r):
+    # No .rep sample exists. The tool's evidence is its transcription of the
+    # writer's instructions; make the A-wire size self-contradict and the layout
+    # check must go red.
+    p = 'docs/protocol/tools/rep-roundtrip-verify.py'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o.replace('A_WIRE = 138', 'A_WIRE = 137', 1))
+
+def _p2p_slot95_zero(r):
+    # Pass 42's gate premise is load-bearing: changing the constructor's final
+    # m_Udpsizepacking store must make p2p-gate-verify.py report a mismatch.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    edit(r, p, o.replace('*(this + 95) = 1;', '*(this + 95) = 0;', 1), 'cp936')
+
+def _field_writer_slot158(r):
+    # field-writer-census.py now accepts --expect N and exits 1 when the writer
+    # count differs. Append a dead same-slot write; the expected count must break.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    synthetic = (
+        '\n//----- (00FADE10) --------------------------------------------------------\n'
+        'void sub_FADE10(int *a1)\n'
+        '{\n'
+        '  *(int *)(a1 + 632) = 7;\n'
+        '}\n'
+    )
+    edit(r, p, o + synthetic, 'cp936')
+
+def _byte_semantics_mask(r):
+    # byte-semantics.py is a pass/fail verifier, not a census: one function that
+    # reads a wire byte and then tests it against a mask is enough to make [1]
+    # non-empty. Append a synthetic dead function and the tool must go red.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    synthetic = (
+        '\n//----- (00FADE00) --------------------------------------------------------\n'
+        'int sub_FADE00(int a1)\n'
+        '{\n'
+        '  int v1 = 0;\n'
+        '  sub_C6F0E0(a1, &v1);\n'
+        '  return v1 & 0x80;\n'
+        '}\n'
+    )
+    edit(r, p, o + synthetic, 'cp936')
+
+def _p2p_singleton_write(r):
+    # The no-write-through-the-singleton half of the gate proof is the part
+    # that makes the constructor values reachable only at construction. Append
+    # one same-object write and the tool must go red.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    edit(r, p, o + '\n*(_DWORD *)(&dword_11B67F0 + 380) = 1;\n', 'cp936')
+
+def _cited_addr(r):
+    # Append an un-annotated mid-instruction bare citation to a volume. The
+    # classifier must fail Part A; before Pass 84 nothing classified bare
+    # addresses at all. The chosen address is mid-instruction of sub_C6E540
+    # (+0x20), and the appended line deliberately carries no +0xNN delta.
+    p = VOL1
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\nLegacy note: the disconnect helper was once cited as `0x00C6E560`.\n')
+
+def _launcher_classify(r):
+    # Append a bare citation of a mid-instruction address inside FreeStyleU_DEVM.exe
+    # to vol 09. Game-context .text citations must pass the boundary check; before
+    # Pass 86 there was no check at all for vol 09's game citations.
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\nLegacy note: the disconnect helper was once cited as `0x00C6E560`.\n')
+
+def _cited_vtable(r):
+    # Append an un-annotated vtable claim at an address whose dwords read as
+    # ASCII (the defect-21 VSLobby failure). The checker must fail; before Pass
+    # 85 nothing verified vtable-line data sites at all.
+    p = VOL1
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    edit(r, p, o + '\nLegacy vtable note: the VSLobby vftable is `0x010B3C24`.\n')
+
+LUA = 'work_dreamAI/Script/system_const.lua'
+VOL2 = 'docs/protocol/02-anticheat-options-and-core-structs.md'
+
+def _lua_val(r):
+    o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
+    edit(r, LUA, o.replace('STATE_STAND = 1', 'STATE_STAND = 99', 1), 'cp949')
+def _lua_drop(r):
+    o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
+    edit(r, LUA, o.replace('STATE_MOVE = 2\n', '', 1), 'cp949')
+def _lua_add(r):
+    o = open(os.path.join(REPO, LUA), encoding='cp949', errors='replace').read()
+    edit(r, LUA, o + '\nSTATE_BRANDNEW = 777\n', 'cp949')
+def _option_slot_mutator(r):
+    # Append a dead global store to dword_11B6A68 (CClientOption slot 158, byte
+    # offset 632) at top level of the listing. The verifier enumerates every
+    # store to a constructor slot outside the constructor and must fail the
+    # {96,112} premise.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    synthetic = (
+        '\n//----- (00FADE20) --------------------------------------------------------\n'
+        'void sub_FADE20(void)\n'
+        '{\n'
+        '  dword_11B6A68 = 1;\n'
+        '}\n'
+    )
+    edit(r, p, o + synthetic, 'cp936')
+
+def _pld2(r):
+    # Delete the terminators of the 20005 composer window in sub_A15760
+    # (the sender and the dtor). The window then runs into the 6708 ctor,
+    # which the span guard must reject rather than derive a bogus length.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='cp936', errors='replace').read()
+    before = o.count('sub_A1A8D0((_DWORD **)a1, (unsigned __int16 *)v79, 1);')
+    o = o.replace('          sub_A1A8D0((_DWORD **)a1, (unsigned __int16 *)v79, 1);\n', '', 1)
+    o = o.replace('          CPacketComposer::possible_ctor_or_dtor_2(v79);\n', '', 1)
+    edit(r, p, o, 'cp936')
+
+def _s2c_cell(r):
+    # The §2 plane table claimed 527 "distinct" opcodes while the headlines,
+    # Vol 10 and the measured headings all say 526. Re-introduce the drift:
+    # the tool must refuse its own breakdown.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **Primary Game TCP** | `S2C` | **`526`** (+ local `5`) |'
+    new = '| **Primary Game TCP** | `S2C` | **`527`** (+ local `5`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _vol06_cell(r):
+    # The Vol 06 coverage cell counts opcode-headings minus the whitelisted
+    # 6030 duplicate (153 sections, 152 distinct S2C). Flip it to 153 and the
+    # tool must refuse: the §1 table would then contradict its own total.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `152` S2C wire opcodes |'
+    new = '| `153` S2C wire opcodes |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _s2c_zero(r):
+    # S2C 1302 is one of the documented 38 header-only opcodes. Flip its
+    # master-table cell to `4` B -- a server that trusts it corrupts the
+    # frame boundary. The census tool must refuse.
+    p = 'docs/protocol/05-tcp-s2c-opcodes-00010-06299.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `0` B |'
+    row = next(l for l in o.splitlines(keepends=True) if '| **`1302`** |' in l)
+    assert row.rstrip('\n').endswith('| `0` B |')
+    edit(r, p, o.replace(row, row.replace(old, '| `4` B |', 1), 1))
+
+def _s2c_v10class(r):
+    # Vol 10's class accounting claims 296 exact-fixed handlers. Nudge the
+    # documented number; the census tool cross-checks Vol 10 against the
+    # measured tables and must go red.
+    p = 'docs/protocol/10-canonical-session-and-match-wire-schemas.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| Exact fixed | `296` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| Exact fixed | `297` |', 1))
+
+def _c2s_variant(r):
+    # C2S 7900 is one of the 19 formula-cell senders excluded from Vol 11's
+    # run. Make it look like a plain `4` B sender; the census
+    # must notice the count went 394 -> 395.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `4 + 4*count` B (`count <= 200`) | `0x00A2B7F0` |'
+    new = '| `4` B (`0x4`) | `0x00A2B7F0` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _c2s_cell_unsupported(r):
+    # Pass 105, defect 40: 6053's master cell promised 15/19 B; both
+    # senders stage into a 17-byte buffer (17/21 with the Room int32).
+    # Re-introduce the 15 B literal; the detail-section coverage check
+    # [E] must refuse.
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `17` B (`0x11`) or `21` B (`0x15`) | `0x0081BD40`, `0x00A95C90` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| `15` B (`0x0F`) or `21` B (`0x15`) | `0x0081BD40`, `0x00A95C90` |', 1))
+
+def _c2s_formula_drift(r):
+    # Pass 105, defect 47: the 32107 subsystem formula drifted to
+    # 12 + 23*N while the section and Vol 10 document 12 + 41*N
+    # (41-byte per-peer records). Revert it; the subsystem-formula
+    # check [F] must refuse.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = 'P2P Peer Mesh RTT & Reachability Matrix Report (`12 + 41*N` B) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, 'P2P Peer Mesh RTT & Reachability Matrix Report (`12 + 23*N` B) |', 1))
+
+def _p2p_cf_6707_23(r):
+    # Pass 106, defect 49: 6707's per-peer record was decomposed as
+    # "u32 playerId + u32 flag + 23 x u32 stats" = 100 B, contradicting
+    # its own 104 B claim. Re-introduce it; the check [A] must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `int32 N` (`+0x00`), then at `+0x04 + 104*i` per peer: `uint32` (`+0x00`) + `int32` (`+0x04`) + `24 × float32` (`+0x08..+0x64`) = `26` fields × `4` B = `104` B per player |'
+    new = '| `6707` | RX-Only | **`4 + 104·N`** | `sub_A31A50` — `u32 N`, then `N × (u32 playerId + u32 flag + 23 × u32 stats)` = `104` B per player |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _p2p_cf_vol01(r):
+    # Pass 106: Vol 01's frame-table note carries every closed form.
+    # Re-claim 6707 as 4 + 100·N; the surface cross-check [C] must refuse.
+    p = 'docs/protocol/01-transports-framing-and-crypto.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '`6707` `4 + 104·N`'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '`6707` `4 + 100·N`', 1))
+
+def _heading_hex(r):
+    # Pass 107: flip one C2S detail heading's hex transcription
+    # (### C2S `1003` (`0x03EB`) -> 0x03EC); the heading-hex check [B]
+    # must refuse.
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '### C2S `1003` (`0x03EB`)'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '### C2S `1003` (`0x03EC`)', 1))
+
+def _vol08_hex(r):
+    # Pass 107: flip one Vol 08 master-row hex (Observer 9001, 0x2329
+    # -> 0x232A) — the only master table the suite hex-checked nowhere.
+    # The new check [E] must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`9001`** | `0x2329` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`9001`** | `0x232A` |', 1))
+
+def _vol09_crash_hex(r):
+    # Pass 108: flip one Vol 09 crash-TCP table hex (24001, 0x5DC1 ->
+    # 0x5DC2). Cross-document check [A] must refuse.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`24001`** | `0x5DC1` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`24001`** | `0x5DC2` |', 1))
+
+def _vol09_iga_status(r):
+    # Pass 108: promote an IGA STATUS table row (**`6`** -> **`7`**).
+    # The {2,4,5,6} set check [C] must refuse.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`6`** | `Request_Schedule` + `Notify_Impression`'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`7`** | `Request_Schedule` + `Notify_Impression`', 1))
+
+def _observer_hex(r):
+    # Pass 109: flip Vol 08 sec 2.2's 9001 hex (0x2329 -> 0x232A).
+    # The Observer identity check [A] must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`9001`** | `0x2329` | S2C |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`9001`** | `0x232A` | S2C |', 1))
+
+def _observer_spec_cell(r):
+    # Pass 109: shrink SPEC's Observer S2C component cell 5 -> 4 while
+    # keeping the opcode list. The [B] cross-document check must refuse.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **Observer Broadcast TCP** | `S2C` | **`5`** (`9001, 9005..9008`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **Observer Broadcast TCP** | `S2C` | **`4`** (`9001, 9005..9008`) |', 1))
+
+def _c2s_hex(r):
+    # C2S 15001 is the auth login packet. Nudge its hex one off; the
+    # opcode<->hex transcription guard must refuse.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| **`15001`** | `0x3A99` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| **`15001`** | `0x3A9A` |', 1))
+
+def _sec2_total(r):
+    # the §2 Total row reverts to a figure its own component cells cannot
+    # produce; the totals-reconcile §2 check must refuse.
+    p = 'PROTOCOL_SPECIFICATION.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '**`1,069` Wire / HTTP Opcodes**'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '**`1,070` Wire / HTTP Opcodes**', 1))
+
+def _reg_table(r):
+    # one defect-table row flips from fixed to open. Register and SPEC tallies
+    # still agree, so only the new table re-derivation can catch it.
+    p = 'docs/protocol/AUDIT-gap-register.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = 'to `527` and verifies the guard | **documentation / synchronization** | fixed |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, 'to `527` and verifies the guard | **documentation / synchronization** | open |', 1))
+
+def _p2p6708_cell(r):
+    # Vol 08 master-table cell reverts to the superseded formula the audit
+    # removed; the 6708 schema verifier must refuse.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `0` B (Req) / `102 + 48·N` B (Snapshot; `110 + 48·N` with the `dword_11B6A6C` TW tail) |'
+    new = '| `0` B (Req) / `98 + 44·N` B (Snapshot, `+8` when `dword_11B6A6C`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, new, 1))
+
+def _p2p6708_stride(r):
+    # one actor-record offset stride silently narrows from 48 to 44; the
+    # schema derivation (not the surface wording) must catch it.
+    p = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `28` | `+0x66+48*i+0x00` | `uint32` |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| `28` | `+0x66+44*i+0x00` | `uint32` |', 1))
+
+def _pld3(r):
+    # Append a dead builder whose only writer is a runtime-width memcpy.
+    # The uncounted residual drifts 4 -> 5 and --expect-uncounted 4 must exit 1.
+    p = LIST
+    o = open(os.path.join(REPO, p), encoding='utf-8', errors='replace').read()
+    dead = ('\n//----- (DEADBEEF) ------------------------------------------------\n'
+            'int __thiscall sub_DEADBEEF(int this, _DWORD *a2)\n'
+            '{\n'
+            '  unsigned __int16 v4[8192];\n'
+            '  int v5;\n'
+            '  v5 = 0;\n'
+            '  CPacketComposer::possible_ctor_or_dtor_0(v4, 1246);\n'
+            '  sub_C6F530((int)v4, dword_11B6CEC, v5);\n'
+            '  v5 = -1;\n'
+            '  return CPacketComposer::possible_ctor_or_dtor_2(v4);\n'
+            '}\n')
+    open(os.path.join(r, 'FreeStyleU_DEVM.exe.c'), 'a', encoding='utf-8', errors='replace').write(dead)
+
+def _vol2_slot(r):
+    o = open(os.path.join(REPO, VOL2), encoding='utf-8').read()
+    edit(r, VOL2, o.replace('| `35` |', '| `999` |', 1))
+
+def _pak_carrier_trainingshop(r):
+    # Pass 110: revert Vol 09's trainingshop carrier to a nonexistent band
+    # member (S2C 6135 -> S2C 6138). The pak-carrier check [A] must refuse.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = 'S2C 6135` result syncs'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, 'S2C 6138` result syncs', 1))
+
+def _pak_carrier_9185_heading(r):
+    # Pass 110: revert Vol 07's S2C 9185 heading to the old advisory title.
+    # The pak-carrier check [D] must refuse.
+    p = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = "### S2C `9185` (`0x23E1`) — Channel Select — Game Server IP/Port Redirect"
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, "### S2C `9185` (`0x23E1`) — Channel Select — Advisory", 1))
+
+def _asry_imm_flip(r):
+    # Pass 114: flip the first immediate byte of the /ASRY stack run
+    # ('/' -> '0'). asry-check must refuse: imm8 2F no longer spells '/'.
+    patch(r, 0x00CCEF4B, b'\x30', b'\x2f')
+
+def _crt_entry_flip(r):
+    # Pass 113: flip the static-ctor table entry dword from 0x0105CE60
+    # (sub_105CE60) to 0x0105CE61. The pinned crt-init-table evidence must
+    # refuse: the sole file-wide occurrence no longer matches.
+    patch(r, 0x0106DC00, b'\x61\xce\x05\x01', b'\x60\xce\x05\x01')
+
+def _adv_quote_flip(r):
+    # Pass 112: Vol 07's lone parenthetical ADV row quotes `Src = a2 + 1;`;
+    # flip its LHS to a second variable so the byte-cursor (absolute) census
+    # drops by one. The pinned `adv-convention-check.py` must refuse.
+    p = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    old = '| `ADV` | Advance `+4` B (`→ +0x04`) | `Src = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) |'
+    assert o.count(old) == 1
+    edit(r, p, o.replace(old, '| `ADV` | Advance `+4` B (`→ +0x04`) | `v99 = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) |', 1))
+
+CASES = [
+    ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
+    ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
+    ('pe-rep-element: loop1 trip 14 -> 13',       'pe-rep-element.py',    _loop1),
+    ('pe-rep-element: loop1 trip 14 -> 0',        'pe-rep-element.py',    _loop1z),
+    ('pe-rep-element: loop2 trip 20 -> 13',       'pe-rep-element.py',    _loop2),
+    ('lua-const-verify: STATE_STAND 1 -> 99',     'lua-const-verify.py',  _lua_val),
+    ('lua-const-verify: drop STATE_MOVE',         'lua-const-verify.py',  _lua_drop),
+    ('lua-const-verify: add undocumented const',  'lua-const-verify.py',  _lua_add),
+    ('option-table-verify: corrupt a slot',       'option-table-verify.py', _vol2_slot),
+    ('option-table-verify: dead store to slot 158 (dword_11B6A68)', 'option-table-verify.py', _option_slot_mutator),
+    ('pe-all-builders: builder 1000 writes 1->4', 'pe-all-builders.py',   _op1000),
+    ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
+    ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
+    ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
+    ('totals-reconcile: §2 S2C cell 526->527', 'totals-reconcile.py', _s2c_cell),
+    ('totals-reconcile: §1 Vol 06 cell 152->153', 'totals-reconcile.py', _vol06_cell),
+    ('s2c-payload-census: header-only op 1302 -> 4 B', 's2c-payload-census.py', _s2c_zero),
+    ('s2c-payload-census: Vol 10 exact-fixed class 296->297', 's2c-payload-census.py', _s2c_v10class),
+    ('c2s-payload-census: variant cell op 7900 -> plain 4 B', 'c2s-payload-census.py', _c2s_variant),
+    ('totals-reconcile: §2 Total 1069->1070', 'totals-reconcile.py', _sec2_total),
+    ('gap-register-verify: defect-table drift 35->open', 'gap-register-verify.py', _reg_table),
+    ('p2p-6708-verify: master cell reverts to 98+44', 'p2p-6708-verify.py', _p2p6708_cell),
+    ('p2p-6708-verify: actor stride 48->44', 'p2p-6708-verify.py', _p2p6708_stride),
+    ('payload-length-derive: uncounted residual 4->5', 'payload-length-derive.py', _pld3, ('--expect-uncounted', '4')),
+    ('c2s-payload-census: hex⇔opcode 15001 0x3A99->0x3A9A', 'c2s-payload-census.py', _c2s_hex),
+    ('c2s-payload-census: master cell re-promises 15 B (6053)', 'c2s-payload-census.py', _c2s_cell_unsupported),
+    ('c2s-payload-census: 32107 subsystem formula 41->23*N', 'c2s-payload-census.py', _c2s_formula_drift),
+    ('p2p-closedforms-verify: 6707 record reverts to 23 x u32 stats', 'p2p-closedforms-verify.py', _p2p_cf_6707_23),
+    ('p2p-closedforms-verify: Vol 01 6707 closed form 104->100', 'p2p-closedforms-verify.py', _p2p_cf_vol01),
+    ('heading-hex-verify: C2S heading hex drifted 0x03EB->0x03EC', 'heading-hex-verify.py', _heading_hex),
+    ('heading-hex-verify: Vol 08 observer hex 0x2329->0x232A', 'heading-hex-verify.py', _vol08_hex),
+    ('vol09-wire-verify: crash-TCP hex 0x5DC1->0x5DC2 (24001)', 'vol09-wire-verify.py', _vol09_crash_hex),
+    ('vol09-wire-verify: IGA STATUS row 6 -> 7', 'vol09-wire-verify.py', _vol09_iga_status),
+    ('observer-tcp-verify: 9001 hex 0x2329->0x232A', 'observer-tcp-verify.py', _observer_hex),
+    ('observer-tcp-verify: SPEC S2C observer cell 5->4', 'observer-tcp-verify.py', _observer_spec_cell),
+    ('p2p-tx-rx-crosscheck: RX reads 4 B where TX reads 1', 'p2p-tx-rx-crosscheck.py', _doc_len),
+    ('dispatch-coverage: delete documented op 1000', 'dispatch-coverage.py', _disp_doc),
+    ('dispatch-coverage: delete documented Observer op 9001', 'dispatch-coverage.py', _disp_obs9001),
+    ('plane-coverage: strip P2P builder mentions', 'plane-coverage.py', _plane_p2p),
+    ('payload-length-derive: corpus / derived-opcode census', 'payload-length-derive.py', _pld),
+    ('payload-length-derive: window terminator removed (span guard)', 'payload-length-derive.py', _pld2),
+    ('pe-gate-bytecode-verify: slot 95 final store 1->0', 'pe-gate-bytecode-verify.py', _gate_slot95),
+    ('pe-gate-compare-forms: gate compare $0x0 -> $0x1', 'pe-gate-compare-forms.py', _gate_form),
+    ('pe-call-sequence: builder 1000 writer width changed', 'pe-call-sequence.py', _callseq),
+    ('opcode-spelling-census: source truncated to a stub', 'opcode-spelling-census.py', _spell),
+    ('cited-va-resolve: reintroduce interior address B0C140', 'cited-va-resolve.py', _cited),
+    ('cited-addr-classify: bare interior citation, no delta', 'cited-addr-classify.py', _cited_addr),
+    ('cited-vtable-verify: ASCII vtable claim', 'cited-vtable-verify.py', _cited_vtable),
+    ('cited-launcher-classify: interior cite, no delta', 'cited-launcher-classify.py', _launcher_classify),
+    ('cited-launcher-classify: Updator string-site mismatch', 'cited-launcher-classify.py', _updator_string),
+    ('gap-register-verify: SPEC tally drift', 'gap-register-verify.py', _spec_tally),
+    ('gap-register-verify: register mutation-count drift', 'gap-register-verify.py', _register_mutation_count),
+    ('rep-roundtrip-verify: A wire size 138 -> 137', 'rep-roundtrip-verify.py', _rep_a_wire),
+    ('p2p-gate-verify: slot 95 final store 1 -> 0', 'p2p-gate-verify.py', _p2p_slot95_zero),
+    ('p2p-gate-verify: write through CClientOption singleton', 'p2p-gate-verify.py', _p2p_singleton_write),
+    ('byte-semantics: decomposed byte used as a mask', 'byte-semantics.py', _byte_semantics_mask),
+    ('field-writer-census: added slot-158 writer', 'field-writer-census.py', _field_writer_slot158, ['--slot', '158', '--expect', '16']),
+    ('harness-accounting-verify: SPEC round-trip drift 729->730', 'harness-accounting-verify.py', _harness_roundtrip),
+    ('pak-carrier-verify: trainingshop reverts to S2C 6138', 'pak-carrier-verify.py', _pak_carrier_trainingshop),
+    ('pak-carrier-verify: 9185 heading reverts to Advisory', 'pak-carrier-verify.py', _pak_carrier_9185_heading),
+    ('adv-convention-check: byte-cursor ADV quote flipped to second cursor', 'adv-convention-check.py', _adv_quote_flip),
+    ('crt-init-table: static-ctor entry 0x0105CE60 -> 0x0105CE61', 'crt-init-table.py', _crt_entry_flip),
+    ('asry-check: /ASRY immediate 0x2F -> 0x30', 'asry-check.py', _asry_imm_flip),
+    ('vol07-8002-quote-check: READ quote no longer in function', 'vol07-8002-quote-check.py', _vol07_8002_quote),
+    ('vol07-9142-quote-check: READ quote no longer in function', 'vol07-9142-quote-check.py', _vol07_9142_quote),
+    ('option-loader-keys: clientoption key byte flipped', 'option-loader-keys.py', _optkey_pak),
+    ('singleton-store-scan: loader store redirected off the singleton', 'singleton-store-scan.py', _singleton_loader_redirect),
+]
+
+def main():
+    if '--list' in sys.argv:
+        for case in CASES:
+            lab, tool = case[:2]
+            print('  %-44s %s' % (lab, tool))
+        return 0
+    ev = watched()
+    print('evidence files watched: %d' % len(ev))
+    before = digest()
+    print('repo digest before: %s' % before[:16])
+    print('%d mutation cases\n' % len(CASES))
+
+    survived = []
+    for i, case in enumerate(CASES):
+        label, tool, setup = case[:3]
+        args = case[3] if len(case) > 3 else ()
+        # baseline on an untouched replica must be green, or the case proves nothing
+        rb = replica('b%d' % i, need_source=True)
+        base = run(rb, tool, args)
+        rm = replica('m%d' % i, need_source=True)
+        setup(rm)
+        got = run(rm, tool, args)
+        if base != 0:
+            verdict = 'BASELINE RED - case invalid'
+            survived.append(label)
+        elif got == 0:
+            verdict = '*** SURVIVED ***'
+            survived.append(label)
+        else:
+            verdict = 'caught'
+        print('  %-44s base=%d mut=%d  %s' % (label, base, got, verdict))
+
+    after = digest()
+    clean = (before == after)
+    print('\nevidence files byte-identical: %s' % clean)
+    shutil.rmtree(WORK, ignore_errors=True)
+
+    if survived:
+        print('\n%d case(s) did not catch their mutation:' % len(survived))
+        for s in survived:
+            print('   ' + s)
+    if not clean:
+        print('*** THE HARNESS MODIFIED THE EVIDENCE SET ***')
+    return 0 if (not survived and clean) else 1
+
+if __name__ == '__main__':
+    sys.exit(main())

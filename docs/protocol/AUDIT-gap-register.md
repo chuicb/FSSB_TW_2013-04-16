@@ -1,0 +1,1187 @@
+# Gap Register — defects, doubts, hardcodes and unimplemented surfaces
+
+**Purpose.** The volumes state what the client does. `AUDIT-inventory.md` records how each
+claim was derived. Neither answers the question a re-implementer actually asks:
+
+> *What in this specification is known to be wrong, what is merely unverified, what is
+> hardcoded, and what the client does not implement at all?*
+
+This file is that answer. Every row was cross-checked three ways — the volumes, the
+binary/listing, and a tool output — in Pass 81. Nothing here is copied from memory.
+
+---
+
+## 1. Defects — claims that were wrong and are now fixed
+
+| # | Defect | Class | Status |
+| :--: | :--- | :--- | :--- |
+| 1–9 | Numeric/structural errors in the original volumes: wrong offsets, wrong counts, wrong gate scope, misaddressed coder entries, five of nine Observer opcodes with absent literals | **numeric** | fixed |
+| 10 | `9006`/`9007` given invented semantics | **narrative** | fixed |
+| 11 | Playback-rate bands (`0.85×`/`1.00×`/`1.10×`) did not exist; the controller is integer-millisecond | **narrative** | fixed |
+| 12 | NAT millisecond literals declared "fabricated" — they were real | **withdrawn** | retracted |
+| 13 | `sub_A1A8D0` outer guard dropped, changing observable send behaviour | structural | fixed |
+| 14 | `6621` counted as `8` B; it is a `6 × 8` loop = `48` B | numeric | fixed |
+| 15 | *(unassigned — numbering skips)* | — | — |
+| 16 | `P2P 1027` TX table stopped at `15` B; the wire truth is `19` B (four `float32`) | numeric | fixed |
+| 17 | `rep-roundtrip-verify.py` declared `B_SLOT` and never asserted it | **tool** | fixed |
+| 18 | `payload-length-derive.py` had no zero-agreement guard — a broken parse would print `agree 0` and exit `0` | **tool** | fixed |
+| 19 | `opcode-spelling-census.py` ended with an unconditional `return 0` — a census that could not fail, so it could not detect a broken parse | **tool** | fixed |
+| 20 | **seven `sub_XXXXXX` names cited an address INSIDE another function**, presented as if they were routines of their own | **structural** | fixed |
+| 21 | **bare hex addresses cited as code that were mid-instruction, range ends with no clean endpoint, values masquerading as addresses, or pure invention** — e.g. `0x00C6E520` (`+0xD0` of `sub_C6E450`) as "`TCPClientConnect`", `0x00C39900` (`+0x110` of `sub_C397F0`) as a "base stub" for slot `43`, `0x00CCCF10` as `_AhnHS_HSUpdateEx` (no such symbol in this static image), `0x00B0FA10`–`0x00B0FED0` as a "Loaded Module & Hook Scanner" that does not exist, `0x010B3C24` (ASCII bytes) as the VSLobby vtable with `0x00A5E6E0` (`+0x200` of `sub_A5E4E0`) as its "TCP dispatcher", `0x00A2D910` as the `S2C 7052` handler, `0x00B0F700` as the `CSecureManager` dtor, plus unterminated range ends (`0x00C84000`, `0x00CCCF00`, `0x00CCFF50`), cited values (`0x000AFFFF`, `0x00800000`) treated as sites, and `0x00C70710` cited as the storage of the five-zero hole-punch datagram (they are stack-built inside `sub_C70710` and sent via `sendto`) | **structural** | fixed |
+| 22 | **Pass 84's own rewrite of the C2S `40001` `$tourn` row misattributed the machine code it cited** — it called `0x00AE8D18` (case 11's `je`-to-epilogue guard) "case-10 arm end" and `0x00AE8D1E` "the case-11 arm"; the case-11 member read begins at `0x00AE8CF3`, the arm ends in a redundant second `cmpl $0x0,…; je` at `0x00AE8C74` guarding a dead arm that would print `"Tournament Setting failed!"` (`0x010B6124`) | **narrative** | fixed |
+| 23 | **vol `09` hid behind a blanket exclusion from both citation checkers.** Re-checking it line by line found the `Tricod` region end `0x00CCCF00` (`+0x214` of `0x00CCCCEC`, mid-instruction — the exact unterminated end Pass 84 removed from vols 01/10) still cited as a bound, and `0x00402ECB` cited as the address holding `http://patch2k8.fsonline.com.tw/TWN/` when it is the `push` site of the `%s%s/` format string at `0x0041F2C8` — the URL is runtime-formatted from `Option.ini` `[PATCH]` and exists nowhere in `FSLauncher.exe`; and `0x0040B862` (the `push $0x2` of `TH32CS_SNAPPROCESS`) cited as the `CreateToolhelp32Snapshot` call site — the `call` is `0x0040B86F` → thunk `0x00415F5E` → IAT `0x00419058` | **structural** | fixed |
+| 24 | **the Pass-87 updater chain was treated as one image when vol `09` cites two launcher-family PEs.** Its first `09` revision conflated the MD5 of the shipped `FSLauncher.exe` **file bytes** with the MD5 of the literal ASCII bytes `FSLauncher.exe`; described the launcher spawn range as process exit even though the range calls `0x00404AD0`, a shim to `MFC42.DLL` ordinal `4376`; treated the timer comparison as the post-increment value; treated worker result `1` as permission to proceed with the file swap instead of the `jne` path; and misfiled `_splitpath`/`sprintf` as part of the swap block. The `FSLauncherUpdator.exe` PE was also absent from the volume-09 classifier's image split until this pass, and absent from the mutation replica. The volume was rewritten from disassembly, `vol 01` line `29` now states that `FSLauncherVck_TWN.vck` Line 2 is the file-byte MD5, and the mutation harness copies both `FSLauncher.exe` and `FSLauncherUpdator.exe` | **structural / tool** | fixed |
+| 25 | **two surfaces that authority depends on drifted apart without any check noticing.** `PROTOCOL_SPECIFICATION.md` §3A still advertised `14` fixed defects / Pass-80 accounting after the register had advanced to `20`, while `docs/protocol/tools/gap-register-verify.py` claimed to re-verify the register but did not read it, the SPEC’s tally line, or the mutation-test case list; §5.3 also still advertised the old `21`-of-`21` suite total. The tool now cross-checks the SPEC tally against the register tally and the register’s mutation count against `mutation-test.py`’s `CASES`, rejects the stale slash-form suite totals for `21`, `25` and `26`, and the SPEC no longer claims a fixed `11`+3 tooling breakdown | **tool / documentation sync** | fixed |
+| 26 | **the mutation ledger itself named a tool that was not in it.** `AUDIT-inventory.md` Pass 76/77/78/79/80 recorded `rep-roundtrip-verify` as mutation-tested, but `mutation-test.py`’s `CASES` never contained a case for it; the gate premise check `p2p-gate-verify.py`—the one that proves the P2P arms are fixed at construction and never written through the CClientOption singleton—had no mutation coverage either. `rep-roundtrip-verify.py` now has an A-wire-size self-consistency case, and `p2p-gate-verify.py` has both a constructor-store case and a singleton-write case; the stale suite list now also rejects the `28`-of-`28` total | **tool / documentation synchronization** | fixed |
+| 27 | **the “untestable” pass/fail verifier was excused on a false premise.** Pass 89 wrote that no source mutation could manufacture a masked wire byte without changing semantics, but `byte-semantics.py` does not require a realistic binary—it requires one function-scoped destination that a decomposer fills and that is then combined with a mask. One synthetic dead function appended to the listing makes its `[1]` bucket non-empty and must make it exit `1`. `byte-semantics.py` now has that case; the verifier also rejects the `31`-of-`31` stale suite total | **tool / documentation synchronization** | fixed |
+| 28 | **the “manual census” was a broken writer finder, not merely an unclassified tool.** Its regexes accepted `==` as an assignment, captured across new-line boundaries, resolved the listing relative to the caller’s working directory, read it with the wrong encoding, and returned the number of writes as the process exit status. It now resolves the listing from its own path, reads cp936, requires an assignment operator (`=` not part of a comparison), limits right-hand sides to one line, suppresses zero/`nullptr` stores, exits `0` for a completed census, and accepts `--expect N` to make the result falsifiable. A dead slot-158 writer appended in a mutation must make it exit `1`; the verifier also rejects the `32`-of-`32` stale suite total | **tool** | fixed |
+| 29 | **the harness’s “repo byte-identical” witness was narrower than its claim.** `mutation-test.py` hashed a named handful of files (the game PE/listing, the SPEC, the register, two volumes and the Lua constants) but not the launcher-family PEs, the tool sources, or the rest of the documentation/evidence tree; a modification anywhere else would still print `repo byte-identical: True`. It now hashes every evidence file in `docs/`, `work_dreamAI/`, the launcher-family PEs, the game PE/listing and top-level Markdown. The asset/pak archives remain outside the replica and outside this witness by construction; the check prints `evidence files byte-identical`, not an unqualified repository claim | **tool / documentation synchronization** | fixed |
+| 30 | **the front page was never re-accounted for Volume 11.** The SPEC lists Vol `11` under “Volume”, yet the intro still claimed “**`10`** modular volumes” (there are **`11`**, both as table rows and as `docs/protocol/` files), and every harness number Vol `01`, Vol `10`, Vol `11`, the SPEC and the inventory’s confidence ledger carried was inflated by the same slip: the `38` header-only `S2C` handlers were counted twice — `334` were treated as non-zero and added to `38` again, yielding `372` sized bodies, a `372 × 15 + 3,950 = `9,530` B` synthetic `.rep`, `767/767` round-trips (`334+38+395`, counting the `38` twice) and a SPEC Vol-11 row advertising `730` opcode round-trips (matching nothing). The census both files quote as their authority was self-consistent — `296` exact fixed (`293` pure `N B` + `3` `N B + NUL-terminated string` whose `READ` rows are fixed) + `38` header-only = `334` in all, fixed non-zero payload sum `3,950` B, `296 + 38 + 395 = `729` round-trips, `334 × 15 + 3,950 = `8,960` B` — and the master tables re-derive it mechanically. All occurrences corrected; `harness-accounting-verify.py` now re-derives the census from the three `S2C` master tables and pins the corrected figures in all five files | **numeric / documentation synchronization** | fixed |
+| 31 | **the dispatcher census drifted in two directions at once.** (a) **Three surfaces still claimed the `Game` P2P receiver dispatches `82` opcodes** — Vol `01` §5 (a dispatch summary that also credited Game with `5014..5015`, Host-only opcodes by the documented top-end disjointness), the SPEC Vol-08 row (`[`82`]`) and the SPEC §14 item (`82` P2P RX cases) — against the reconciled `83` that Vol `08`, `dispatch-coverage.py` and `AUDIT-inventory.md` §23.2 all state (`47` `1001`-based + `29` `6501`-based + `4` direct-switch `1305`/`5011`/`5013`/`6500`, plus `1300`, `20005`, `20006`). All corrected; Vol `01` now enumerates the split. (b) **the `dispatch-coverage.py` documented-opcode witness accepted any numeric first-column cell as documentation** — its regex matched the `$lv..$OMT` cheat-command ids and the Vol `08` wire-layout field ordinals — so the printed `1,079` denominator the inventory cited as “numeric opcode rows” was not opcodes, and a dispatched opcode could have been certified by an unrelated table row. The witness now admits only `### C2S`/`### S2C`/`### P2P` headings, bold master-table opcode rows and local disconnect event `5` — `1,043` documented opcode numbers (`1,033` distinct heading numbers + nine Observer opcode-table rows + event `5`) against `168` dispatched — and the inventory §23.3 sentence was corrected to match | **numeric / documentation synchronization + tool witness** | fixed |
+| 32 | **the harness witness was still a curated list, one level down.** Pass 92 expanded the watch to `docs/`, `work_dreamAI/`, top-level Markdown and the game PE/listing — but the volumes and SPEC cite more evidence than that: the shipped DreamAI bytecode (`dreamAI/script/*.lub`, the files whose `a2` values and `.lub`-to-minigame table Vol `08` prints), the whole `HackShield/` update stack (Vol `09` §10 prints the size and MD5 of every file in it), and the root-level configuration the volumes quote (`Option.ini`, `game.cfg`, `project.xml`, `Launcher.mst`, `Fullfileinfo.patch`, `HackShield.hsb`, `JCPatchLib.dll`, `libdfp.dll`, `errorreport.dll`, `BugTrap.dll`, `DSETUP.dll`, `cwebpage.dll`). None was hashed, so a tool or harness bug could have modified any of them with `evidence files byte-identical` still printing `True`. `watched()` no longer curates: it enumerates `git ls-files -z` and hashes every tracked file except the `.pak`/`.zip` archives and the `res.zip.NNN` bundle (never in the replica, never read), hashing up to `16 MB` per file; the game listing is watched regardless of size. A failed enumeration or a vanished tracked file is a hard error, not a fallback. The run now prints `evidence files watched: N` — currently `1,980` files (~`458` MB, digest ~`1.5 s`) | **tool / documentation synchronization** | fixed |
+| 33 | **the option-table verifier could neither finish nor fail.** (a) The runtime-mutator scan issued **`208` full-file regex passes** over the `55` MB listing plus an O(file) newline count per match — a full tool run never completed inside a `120 s` timeout, and this tool’s two suite baselines dominated the entire mutation suite. It now does one pass over the listing with a newline index (`bisect`); the whole tool runs in ~`1.3 s`. (b) Its two load-bearing premises were advisory: a non-branch-free constructor only printed `WARNING` and certified last-write-wins anyway, and a runtime-mutable slot set other than `{96,112}` only printed `NOTE` and still exited `0`. Both are hard failures now — `{96,112}` is the documented premise of Vol `02` §2, and a third mutable slot is a spec bug to surface, not a remark. The new mutation case appends a dead `dword_11B6A68 = 1;` store (slot `158`, byte offset `632`); the tool must report `{96,112,158}` and exit `1` | **tool** | fixed |
+| 34 | **the payload-length deriver read one composer window once, for every opcode in its function.** Every `possible_ctor_or_dtor_0` match was paired with the span from the **first** ctor in the function to the first dtor, so a two-ctor function reported the first opcode’s span for both: `sub_A15760` (the `20005` Ping `sub_C6F800` → `4` B, then the `6708` snapshot built via `sub_A39B30`) reported `6708` as a `4`-byte builder and a “differ” against Vol `08`’s documented `0` B (Req). Three companion defects in the same tool: (a) **zero-write builders were silently dropped** (`if n:`), so the `24` opcodes whose only builders are empty (`1037`, `1245`, `5011`–`5015`, `6606`–`6662`, `6708`) never entered the census — the derived census printed `83` against the `106` distinct literal opcodes §41.1 documents; (b) **constant-bound `for` bodies were counted once** (`6621` is `6 × 8 = 48` B, not `8`); (c) **variable-width `sub_C6F530(…, Size)` memcpy width was uncountable** (the size is a call-site argument), which is why `6704` derived `7` B instead of `22`. And a non-gate conditional arm (`6704`’s `this+878`, `6601`/`6633`) was silently counted instead of reported `arm-dependent`. After the fix: **`106` derived / `95` agree / `0` differ / `3` no doc length (`1101`, `1103`, `1300` — Vol `08` documents them as formulas, not numerals) / `5` builders disagree (`1027` `[15,19]`, `1031` `[17,21]`, `1244` `[0,2]`, `6619` `[0,4]`, `20005` `[4,8]` — all five in Vol `08`’s per-builder tables) / `3` arm-dependent (`6601`, `6633`, `6704` — all three documented as variable length)**. A new mutation case deletes the `20005` window terminators (`sub_A1A8D0` + `possible_ctor_or_dtor_2(v79)`) so the window runs into the `6708` ctor; a structural invariant (no composer ctor inside a window) bails out with exit `1` rather than deriving it | **tool** | fixed |
+| 35 | **the SPEC still advertised the duplicate as distinct opcodes.** `Vol 05` and `Vol 06` both document `S2C 6030` (`0x178E`) — `139 + 153 + 235 = 527` section headings over the three S2C volumes, one opcode documented twice (Vol `05` is the authoritative entry, cross-linked from Vol `06` by design; `totals-reconcile.py` whitelists the dup). Vol `10` §9.2 classifies `526` handlers; the SPEC headline sentence correctly says `526` distinct — but the SPEC’s own **§2 plane table** said the `Primary Game TCP` `S2C` plane carries **`527`** distinct opcodes and **§14 item `33`** opened “All `527` Are Now Classified”, against its own formula (`296 + 186 + 38 + 4 + 2 = 526`), the inventory §30.2/§40.2 subtraction (Vol `06` `153` headings − `6030` = `152`), and the measured headings. Both surfaces now say `526` distinct with `527` explicitly scoped to **section headings**. The drift survived because `totals-reconcile.py` measured the per-plane parts and asserted only the grand total — nothing read the §2 cell. The tool now parses that cell and fails when it disagrees with the measured `526`; a new mutation case reverts it to `527` and verifies the guard | **documentation / synchronization** | fixed |
+| 36 | **the SPEC’s own §2 “Total Across Client Suite” row could not reproduce its own headline.** It read **`1,069` Wire / HTTP Opcodes** (+ `4` UDP probes) — but `1,069` is the sum of the table’s own component cells (`413` + `526` + `4` + `5` + `6` + `4` + `111`), which excludes BOTH the `4` UDP probes AND the S2C local disconnect event `5` the S2C cell excludes in writing (**`526`** (+ local **`5`**)). Adding only the probes yields `1,073`, never the `1,074` the §1 headline states. The row was read by no tool, so nothing had a chance to notice. The row now names both exclusions (`+ 1 local disconnect event 5 + 4 UDP probes = 1,074`), and `totals-reconcile.py` now parses every component cell, asserts the cells sum to the stated total, re-checks the `+1 +4` delta against the headline, pins the S2C row’s `+ local 5` exclusion, and requires both exclusions to be named in the Total row; a new mutation case reverts the stated total to `1,070` and verifies the guard | **numeric / documentation synchronization** | fixed |
+| 37 | **the advertised fixed-defect tally was itself stale and unchecked — it said `31` while its own table held `33`.** Defects `32`–`35` were added in later passes and the tally line / SPEC §3A were never advanced past `31`; the tool whose contract is “the register, this SPEC section and the mutation-test case list are kept in agreement” compared only the register and SPEC copies of `31` with each other and never re-derived the count from the defect table it summarizes. The verifier now expands range rows (`1–9` ⇒ `9`), counts the table’s `fixed` rows, and requires the result to equal the advertised tally (`33` before this pass, `35` after it) — and the stale-suite lint now also rejects the obsolete suite references from the two previous passes; a new mutation case flips one table row’s status to `open` and verifies the guard | **numeric / documentation synchronization + tool** | fixed |
+| 38 | **every front-end surface carried a `6708` closed form its own volume contradicted.** Vol `08`’s master table, its §4.0.2 closed-form table and two summary bullets, Vol `01`’s framing note and SPEC §14 items `16`/`35` all stated `98 + 44·N` for `FullMatchStateSnapshot` (floor `>= 118` B), while the authoritative §4.0.2 “Resolved Exact Wire Offsets” note and the RX rows it summarizes re-derive **`102`-B fixed prefix** (`+0x62 int32 actorCount`, bound `for (i = 0; i < v50; ++i)`) **+ `48`-B actor records** (`+0x66+48*i`, twelve `4`-B fields) **+ `8`-B TW footer** (`dword_11B6A6C != 0`, the TW `opt_idx_159 == 1` case) ⇒ **`102 + 48·N`** bare, **`110 + 48·N`** in TW. The listing confirms all three in `sub_A3A220` (`2*i32 + 2*u8 + 2*u32 + 17*f32 + 4*i32`, `i < v50`, `if (dword_11B6A6C != 0)`). The smallest *legal* TW snapshot is `110` B; a 6-player court is `390` B (`398` with the tail). All live surfaces corrected (`AUDIT-pass27.md` retained as historical); `p2p-6708-verify.py` re-derives the closed form from the RX rows — prefix cumulativeness ending at `0x66`, actorCount at `+0x62`, `17` `float32`, twelve loop rows tiling `+0x00..+0x2C`, the `dword_11B6A6C` gate, the `2 × u32` tail — and bans the stale formula/bounds outside the explicitly-marked historical note; two new mutation cases revert the master cell and one loop stride. | **numeric / documentation synchronization** | fixed |
+| 39 | **the Vol `03` master table's `1003` cell promised sizes no sender emits.** It read `246` B (`0xF6`) Zone Handoff / `250` B (`0xFA`) Auth Login (`262` B w/ PCBang); the detail section and the listing back exactly `246` B (Variant 1: `v13[205]` header + `16` B `inet_ntoa` + `4` B `uClientNetFlag` + `21` B `szServerAuthTicket`), `226` B (Variant 2: `205` B header + `char localIP[16]` + `uint32 uClientNetFlag` + `uint8 bIsReconnect`) and `176` B (Variant 3: `135` B compact header + `localIP[16]` + `uClientNetFlag` + `szServerAuthTicket[21]`); Vol `10` agrees, and the initial auth login is `15001` (`197` B). No `250`/`262` path exists anywhere in the repo (the only `250` occurrences are crypto/transport offset tables, not packet bodies). Cell corrected to the three variant sizes | **numeric / documentation synchronization** | fixed |
+| 40 | **the Vol `03` master table's `6053` cell under-called both senders by `2` B.** It read `15` B (`0x0F`) or `19` B (`0x13`); both senders stage into a `_BYTE v177[17]` / `v253[17]` buffer filled by `memcpy(..., sizeof(staging))`, so the Room variant (`0x0081BD40`) sends `17` B, or `21` B when it appends `int32 roomOptionParam` (`4` B, `roomMode in {0, 5}`), and the VSLobby variant (`0x00A95C90`) always sends `17` B. The section's write rows already showed `17` B staging; only the cell disagreed. Cell corrected to `17` B (`0x11`) or `21` B (`0x15`) | **numeric / documentation synchronization** | fixed |
+| 41 | **the Vol `03` master table's `6440` cell was off by one.** It read `7 + strLen` B while the row's own short description, the detail section and the listing all give `8 + strLen` B: `+0x00 int32 clubID` + `+0x04 uint8 action` + `+0x05 uint8 lenPlus1` (`v12 = strlen(Str) + 1`) + `+0x06 char str[v12 + 1]` (`strLen + 2` B via `memcpy(v10, Str, v12 + 1)`) = `6 + (strLen + 2) = 8 + strLen` B. Cell corrected to `8 + strLen` B | **numeric / documentation synchronization** | fixed |
+| 42 | **the Vol `03` master table's `6892` cell invented two sizes.** It read `12` B (`0x0C`) or `16` B (`0x10`); the only documented sender (`0x00769B10`, `sub_769B10`) stages `_BYTE v9[2]` (`slotCategory`, `isEquip`) + `int v10` (`itemOrCardCode`) and, when `a3 == 1`, an extra `char v11` (`v11 = ++v14`) written before the send, so the body is `6` B (`a3 != 1`) or `7` B (`a3 == 1`) — exactly what the row's own short description already said. Cell corrected to `6` B (`0x06`) or `7` B (`0x07`) | **numeric / documentation synchronization** | fixed |
+| 43 | **the Vol `04` master table's `8005` cell promised a `9` B packet that no sender emits.** It read `8` B (`0x08`) or `9` B (`0x09`); all eight send sites enumerated in the listing emit `8` B (`0x00645C50` / `0x0069F880` / `0x00712AE0`'s `a2 != -1` arm — `v4[2]` int32 pairs), `12` B (`0x00645C50` / `0x00AAD920` — `[mode, a2, a3]` int32 triples), `14` B (`0x00712AE0`, `a2 == -1` with TW `dword_11B6A84 != 0`: `int32 quickMatchMode` + `1` B filter + `4` B + `4` B + `1` B flag), or `13` / `21` B (`0x00AAD920`, TW `dword_11B6A84 == 1` / `dword_11B6B20 == 0`: `int32` + `(int32 7, int32 7, uint8)` = `13` B, or `int32` + `(uint64[2], uint8)` = `21` B). Cell corrected to `8` B (`0x08`) / `12` B (`0x0C`) / `13` B (`0x0D`) / `14` B (`0x0E`) / `21` B (`0x15`) | **numeric / documentation synchronization** | fixed |
+| 44 | **the Vol `04` master table's `8007` cell carried a phantom `` `0 + 4*1` B (Dynamic) `` clause.** All four send paths (`0x005E10A0`, `0x008124F0`, `0x00AAE220` direct, and the generic `4`-B wrapper `sub_836BF0` at `0x0082EA75`) emit a fixed `4` B `int32` `0`; no variable-width code path exists anywhere. Cell corrected to `4` B (`0x4`) — the phantom clause also contradicted the row's own short description (`(4` B)`). | **numeric / documentation synchronization** | fixed |
+| 45 | **the Vol `04` master table's `9156` cell read byte offsets as sizes.** It read `15` B (`0x0F`) or `19` B (`0x13`); those are the `+0x0F` (`msgLen`) and `+0x13` (string) field offsets of the documented layout, not sizes. The only sender (`0x00A690C0`, `sub_A690C0`) emits `15` B `targetGameID` + `4` B `int32 msgLen` (`1 <= msgLen <= 1023`) + `msgLen + 1` B NUL-terminated `szMessage` = `20 + msgLen` B — matching the section, Vol `10` and the row's own short description. Cell corrected to `20 + msgLen` B (`1 <= msgLen <= 1023`), and the row reclassified `formula/variant` (census plain `395 → 394`, variant `18 → 19`); Vol `11`'s executed `395 / 395` is retained as the historical record and `9156` documented as joining the excluded-sender set (Vol `11` §3.2, census docstring) | **numeric / documentation synchronization** | fixed |
+| 46 | **the Vol `03` master table's `6069` cell implied a discrete `21` B variant and under-described an opcode with seven documented sub-forms.** It read `20` B (`0x14`) or `21` B (`0x15`); no discrete `21` B send exists — `21` B arises only as the `i = 1` member of the documented `17 + 4*i` B family (`0 <= i <= 12`); the documented surface is `8` / `12` / `16` / `17 + 4*i` / `20` / `24` B and `55 + 4*slotCount + msgLen` B (Item Gift / Present Request). Cell rewritten as the full enumeration | **numeric / documentation synchronization** | fixed |
+| 47 | **the Vol `04` master table's `32107` subsystem cell and the `### C2S `32107`` heading both advertised `12 + 23*N` B.** The per-peer record is `41` B (`char peerGameID[15]` + `char connectedIP[16]` + `uint16 connectedPort` + `int32 rttMs` + `int32 probeCount`), so Variant 2's body is `12 + 41*peerCount` B (`0x00AEF630`; `Variant 1`, `0x0083D520` / `0x00AA5B70`, sends `4` B on `sessionToken` mismatch). Vol `10` and the master cell itself already said `41*N` — only the two summary surfaces said `23*N`. Both corrected to `12 + 41*N` B | **numeric / documentation synchronization** | fixed |
+| 48 | **the inventory's confidence ledger still advertised the defect tally `35` while the register had advanced to `36`** (Pass 103, defect `38`). The row claiming "the advertised `35` equals the derived `35`" was the same synchronization-class failure as defects `25`/`37`, one document further out — a number no tool read. Updated to the current `46` (this pass) and re-stated in the same cell | **numeric / documentation synchronization** | fixed |
+| 49 | **the Vol `08` §4.0.2 closed-form table decomposed its own `6707` closed form wrong.** The row read `u32 playerId + u32 flag + 23 × u32 stats = 104 B per player` — an arithmetic contradiction (`4 + 4 + 23 × 4 = 100`) and a schema contradiction (the RX rows tile `+0x04+104*i+0x00..+0x64`: `uint32` + `int32` + `24 × float32` = `4 + 4 + 96` = `104` B). Both the closed form and the `>= 108` residual defect note were right; the parenthetical example was not. All other §4.0.2 decompositions re-check clean (`1101`: `4+4+4+5×4+4+4 = 40`; `1300`: `1+1` + `2·slotCount`; `6601`: `3×u32` + `2..3×u32`; `6704`: `3×u8` (+`u32`+`char[15]`) ⇒ `3`/`22`). Row corrected; `tools/p2p-closedforms-verify.py` added — pins the five closed forms (`1101`, `1300`, `6601`, `6704`, `6707`) across Vol `08` (master, §4.0.2, detail section), Vol `01` and SPEC item `35`, re-derives the `6707` record from its RX rows, and bans `23 × u32 stats` repo-wide | **numeric / documentation synchronization** | fixed |
+
+| 50 | **Vol `10` §6.1 cited `C2S 7005`/`7025` as the loading-progress report and left the broadcaster mirror unannotated `C2S 9004`.** `7005` does not exist as an opcode and `7025` is the `3D VSLobby Plaza` advisory `T_MSG_MATCH_001`. The real report is `C2S 7303` (`4` B `int32`, every `10%`) with `S2C 7304` (`19` B `[char gameID[15], int32 percent]`) broadcast to the loading layer, matching §5 of the same volume; `C2S 9004` annotated as Broadcaster Upload Frame (`sub_B0BD80`, `OBS`/Observer plane) | **citation / documentation synchronization** | fixed |
+| 51 | **Vol `09` named `C2S 6025`/`S2C 6026` (equip), `C2S 5003`/`S2C 5004` (inventory), `C2S 6106`–`6130` (shop purchase) and `S2C 7052` (match result drops) as the `itemshop.txt` ItemCode carriers.** Wrong direction and nonexistent opcodes throughout: `6025` is `S2C`-only, `5003`/`5004` do not exist, the `C2S 6106`–`6130` shop band does not exist (`6106` is `S2C`-only), and `7052` is `Extended Match Box-Score & Reward Result`. The documented carriers are `itemCount × uint32 itemCode` in `S2C 6017`, `+0x04 int32 itemCode` in the `S2C 7084`/`S2C 7090` treasure-outcome parser (Vol `10` §3A), `itemOrCardCode` in `C2S 6892`, and the purchase family `C2S 6065`/`S2C 6066`, `C2S 6351`/`S2C 6352`, `C2S 6361`/`S2C 6362` | **citation / documentation synchronization** | fixed |
+| 52 | **Vol `09` cited `S2C 8008`, `C2S 8011`, `S2C 7002` (inventory row) and `S2C 6041`, `S2C 7002`, `S2C 8008`, `P2P 1101` (§6.5C catalog intro) as the `stage.txt`/`StageIndex` wire carriers.** `8008` is a `3D VSLobby Plaza` advisory, `8011` is a `C2S` cancel-team-match push, and `7002` does not exist. The actual carriers are `C2S 6040` (map cycle) ↔ `S2C 6041` (Court Map Cycle Sync) | **citation / documentation synchronization** | fixed |
+| 53 | **Vol `09` cited `S2C 6880`–`6889` and `C2S 6882` as the mission/quest wire IDs** (`mission.pak` row). The `S2C 6880`–`6889` band does not exist in any wire master (`6880`/`6882` are `C2S`). The real family is `C2S 15007`/`C2S 15009`/`C2S 15011` ↔ `S2C 15008`/`S2C 15010`/`S2C 15012` | **citation / documentation synchronization** | fixed |
+| 54 | **Vol `09` cited `S2C 8490`–`8499` / `C2S 8491`–`8496` as the Coach Card texture wire IDs** (`coachcard.pak` row). That band is `3D VSLobby Plaza`/`Global Session` signals (`8496` `T_MSG_MATCH_058` advisory, `8498` `2`-Field Sync) and `8499` an unlabelled `In-Game Match` push — none carries a `CardCode`. The real band is `S2C 6803`–`S2C 6828` / `C2S 6800`–`C2S 6830` | **citation / documentation synchronization** | fixed |
+| 55 | **Vol `09` cited `S2C 6001`, `S2C 7004`, `S2C 8008`, `S2C 6890`–`6899` as the `title.pak` `titleId` carriers.** `6001` and `6899` do not exist, `7004`/`6890` are `C2S`, `8008` is a `3D VSLobby Plaza` advisory. No documented wire opcode carries `titleId`; titles render through the Achievement & Baller Title emblem system (`opt_idx_172`, `ui_achievement.bml` / `sprite_title_icon`) | **citation / documentation synchronization** | fixed |
+| 56 | **Vol `09` §6.5A cited `C2S 3411`, `S2C 3006`, `S2C 6001`, `S2C 7004`, `S2C 8008` as the `FaceID >= 9` carriers.** `3411` and `6001` do not exist, `3006` is Paper Mail Delivery Result, `7004` is a `C2S` `In-Game Match` push, `8008` is the `3D VSLobby Plaza` advisory — none carries a `FaceID`. The real carriers are the special-char creation family `C2S 8043`/`C2S 8051`/`C2S 8053`/`C2S 8716` ↔ `S2C 8044`/`S2C 8052`/`S2C 8054`/`S2C 8717` and the roster syncs `P2P 1101` (explicit `3 × int32 (charId, charType, faceId)` at `+0x0C+nameLen`) / `P2P 1103` | **citation / documentation synchronization** | fixed |
+| 57 | **Vol `09` §6.5 cited `C2S 6113`–`6121`, `S2C 6112`–`6122` and `S2C 8008` skill bitmasks as the `skillshop.txt` carriers.** `6112` does not exist; `8008` is not a skill-bitmask carrier. Actual: `C2S 6113`–`6121` buy requests, `S2C 6114`–`6122` shop result syncs, `S2C 6030` member skill bitmasks (`skillMaskA`–`skillMaskE`, Layer `0x178E`), `P2P 1026` (SkillTrigger / FreestyleActivate) retained | **citation / documentation synchronization** | fixed |
+| 58 | **Vol `09` §6.5 cited `C2S 6131`–`6137` / `S2C 6130`–`6138` as the `trainingshop.txt` carriers.** `6137`/`6138` are unassigned, `6136` is unassigned, `6134` is `C2S`. The only documented training-shop buy triggers are `C2S 6131`/`C2S 6133`, with result syncs `S2C 6130`/`S2C 6132`/`S2C 6135` | **citation / documentation synchronization** | fixed |
+| 59 | **Vol `09` §6.5 cited `C2S 6861`–`C2S 6871` / `S2C 6860`–`S2C 6872` as the `actionslot.txt` carriers, and §6.5 printed `Code` upper bound `20100111`.** The `6860`–`6872` band is unassigned in both directions in every wire master; the only documented wire carrier is `C2S 9110` (`emoteOrActionID`, Vol `04` §9110). And the `Code` span is `10000001`–`20200016` — the `20200011`–`20200016` block holds the `6` `基本連動示威` linked-taunt records (verified against the extracted `actionslot.txt`), which `20100111` omitted | **citation / documentation synchronization** | fixed |
+| 60 | **Vol `09` §6.5 cited `S2C 6803`–`6809`, `S2C 8490`–`8499` and `C2S 8491`–`8496` as the `coachcardshop.txt` carriers** (and the `coachcard.pak` row and `coachcard.pak` carrier repeated the `849x` band). None of the `849x` band carries a `CardCode`: `8496` is `T_MSG_MATCH_058` advisory, `8498` `2`-Field Sync, `8499` an unlabelled `In-Game Match` push. Actual: `S2C 6803`–`S2C 6828` coach-card bag/shop syncs (`6803`/`6807` are `Coach Card Bag Sync` `cmdId=0/1`, `6805` a `10`-Field Sync) and `C2S 6800`–`C2S 6830` coach-card shop requests (`6800` `u32,u32,bytes` push, `6826` `button_use_` equip, `6830` `button_back` exit, paired `S2C 6831`) | **citation / documentation synchronization** | fixed |
+| 61 | **Vol `01` cited `S2C 1004` / `S2C 6007` as the Game Server IP/Port handoff.** `1004` is `Account Login & Zone Handoff Auth Result` — its success path issues the `char[21]` UKey and the `szSessionKey[37]`, not an address; `6007` is the `C2S 6006` Channel Select result — a channel-list table of `char name[41]` rows with a `uint16` port per row, no server IPv4 field. The handoff is `S2C 9185` (`+0x04 char[16] serverIP` + `+0x14 int32 serverPort` on `resultCode == 0`) | **narrative** | fixed |
+| 62 | **Vol `07` documented `S2C 9185` as `Advisory T_MSG_LEAGUE_004` with `0x005FBF60`/`0x00617820` as `byte-identical copies` and `CLogicLayer_VSLobby::TCP` as a registered decode site.** The opcode is the Game→Zone handoff: on `resultCode == 0` the client stores the IP/port (`CInfoSys+1116/+1372`, 4th server slot), sets `CInfoSys+5708 = 2`, reopens TCP and re-handshakes (`sub_5A7E40` / `sub_5E9130`); `10` ⇒ `T_MSG_MATCH_034`; any other non-zero code ⇒ `T_MSG_LEAGUE_004`. `sub_5FBF60` (registered in shared switch `sub_5EB290`) additionally opens channel-list layer `62` (`sub_A8DE30`) on `resultCode == 1` — `sub_617820` (registered in `CInterfaceLayer_Channel::sub_617160`) has **no** `==1` branch (`1` folds into `T_MSG_LEAGUE_004`), so the two are not byte-identical. `CLogicLayer_VSLobby::TCP@0x00A60CD0` never decodes `0x23E1`: it falls into `LABEL_133`, which forwards the raw opcode+payload via `vtable+172` to layer `62`. A third near-duplicate, `sub_A8DED0` (`0x00A8DED0`), has zero references anywhere in the image (dead code) | **narrative** | fixed |
+| 63 | **Vol `02`'s `IPv4String` row listed `S2C 6007`, `S2C 7014`, `S2C 8060`, `C2S 32102`, `S2C 15402` as dotted-quad carriers.** `7014` does not exist as `S2C` (it is `C2S 7014`, `0x1B66`, Practice Match `4` B push), `6007` is the Channel List Table (no IPv4 field), `S2C 8060` (`0x0080F490`) copies a `15` B field into `this+2148` — an opaque endpoint string, not dotted-quad ASCII, `15402` is a localized advisory, and `32102` is `S2C`-only. Real carriers: `C2S 1003` (`szLocalIP[16]`), `C2S 32103` (`publicIP`/`localIP`), `S2C 32102` (`stunEchoIP`), `S2C 32114` (`+0x04 hostIP[16]`), `S2C 9185` (`+0x04 serverIP[16]`) | **citation / documentation synchronization** | fixed |
+| 64 | **Vol `02` option rows `20` (`m_Extendroompositionset`) and `74` (`m_Versioncheck`) cited effects in opcodes that do not exist or are not theirs.** Opt `20` was documented as "extended position filter / slot fields in room creation & room info packets (`C2S 7004`, `S2C 6022`, `S2C 7005`)" — `6022`/`7005` do not exist and `7004` is an unlabelled `In-Game Match` push carrying no slot-position field; the real effect is the `S2C 8002` slot-position remap in `sub_A8B1B0` (`0x00A8B1B0`, positions `20`/`30` → `18`, `21`/`31` → `19`). Opt `74` was documented as "gates `C2S 3`" — opcode `3` does not exist; it gates the version handshake `C2S 3407` → `S2C 3408` | **citation / documentation synchronization** | fixed |
+| 65 | **Vol `02`'s string-buffer rows cited wrong opcodes across the table.** `RoomName` cited `C2S 7004`/`S2C 6022`/`S2C 7005` — the room title is `char[33]` at `+0x08` of `S2C 8002` (`0x00A8B1B0` case `1`/`2`). `RoomPass` cited `C2S 7004`/`C2S 7006` — both unlabelled `In-Game Match` pushes with no password field; the only documented room-password field is `char szRoomPassword[17]` in `C2S 6053` (`0x0081BD40`). `UKey` cited `S2C 6007` — it carries no UKey (Channel List Table); the issuer is `S2C 1004`'s success path (`char[21]`). `ClubName` cited `S2C 7052` — it is `Extended Match Box-Score & Reward Result`. `URLString` cited nonexistent `S2C 10007` — the base URL is built by `0x005B7A60` from `T_URL_EMBLEM_02`/`T_URL_LOGO_02` string-table entries; `10007` is a `vtable+160` UI-command id in `CInterfaceLayer_Lobby` (`0x006F1310`) and `CInterfaceLayer_VSLobby` (`0x00A91D30`) | **citation / documentation synchronization** | fixed |
+| 66 | **Vol `09`'s `[CLUBLINK]` row and §5.1's emblem/logo downloader cited `0x005B7A60` as consuming `Option.ini` `[CLUBLINK]` `CLUBMARK`/`CLUBLOGO` and invented a "Directory-Sharded Static CDN Mode (`dword_11B6968` `m_Clubmarkdir == 1`)" sharding under `./Club/Mark` and `./Club/Logo`.** The binary contains no `Option.ini` literal anywhere. `0x005B7A60` reads `T_URL_EMBLEM_02` (`a2 == 1`) / `T_URL_LOGO_02` (`a2 == 2`) **from the text string table** (`text_data.pak/text.txt` via `sub_42FF80` + `sub_9B9890`) and passes the result verbatim to `sprintf(Buffer, Format)` — no format argument; in `TW 2013-04-16` those keys resolve to the bare tokens `EMBLEM_02`/`LOGO_02`, `URLDownloadToFileA` fails, and the UI falls back to the bundled `ui_club/clubmark.png`. The local cache is `./clubres/<s1>/<s2>/<s3>/<id>.png` with `s1 = (id >> 20) + 1` (unmasked), `s2 = ((id >> 14) & 0x3F) + 1`, `s3 = ((id >> 8) & 0x3F) + 1` (`sub_5B79B0`; directories via `sub_5B7BB0`). `dword_11B6968` is `m_Eportscardoff` (`opt_idx_94`, e-Sports card UI disable) — not a CDN-shard flag. `[CLUBLINK]`'s `CLUBMARK`/`CLUBLOGO` are club portal web deep links (`mark.ashx?id=%d` / `logo.ashx?id=%d`), opened by the Club UI — not consumed by `0x005B7A60` | **narrative** | fixed |
+| 67 | **Vol `01` §1.1 and Vol `02` §2 documented `0x005C8FB0` as an empty `return this;` / `{ ; }` stub.** The function is the client's **unencrypted `.\clientoption.opt` `[CLIENTOPTION]` loader**: a `GetPrivateProfileIntA` loop re-reading `119` `int32` option slots at every startup with the constructor value as `nDefault`, called first by `WinMain` (`0x005C9EF0`, call at `0x005C9F03`). The listing renders it as an empty body; `tools/option-loader-keys.py` verifies `119` sites from machine code (section string pinned to `CLIENTOPTION`, file string to `.\clientoption.opt`; nothing pins slot `158`) | **narrative / machine-code under-decode** | fixed |
+| 68 | **Vol `01` §4.2.1 and Vol `02` §2 stated the option block is `207`-of-`208` immutable and that neither gate global "has a runtime mutator", effectively as a universal claim.** A custom `.\clientoption.opt` can retune any of the `119` loader slots at startup (including slot `95` `m_Udpsizepacking`, the float16 gate; stock `TW 2013-04-16` ships no such file, so behavior is unchanged); slot `158` is never written by the loader. The claim is now scoped to a stock install | **narrative** | fixed |
+| 69 | **Vol `07` §8002 Schema 2 quote transcribed `result = memcpy(&v44, (const void *)a2, 4);`** — the listing reads `result = memcpy(&v44, (const void *)a2, sizeof(v44));` (`sub_A8B1B0`, line `788143`). The sole not-found row under `tools/vol07-8002-quote-check.py`'s first run; tool now exits `0` with `72`/`72` quoted lines verbatim | **transcription** | fixed |
+| 70 | **Vol `07` §8002 Schema 1 merged two handlers that are not the same body into one unannotated schema with one signature.** They share the wire layout (`v24`-frame in `0x00649F70` / `v45`-frame in `0x00719430`: `char[33]` + `char[17]` + `5 x u16` + `100` B `qmemcpy` build) but diverge in the gate layer: remap gate `+356` vs `+188`, `this+644` outer guard, `dword_11B6904` (slot 69) tests, `this+644/648/652` stores, nested `switch (v48)` / `switch (v50)`, and `2`/`2` vs `3`/`3` `while ( 1 )` / `qmemcpy` counts. The divergence is now stated in place as a handler-divergence note; the wire rows are unchanged | **citation / documentation synchronization** | fixed |
+| 71 | **`tools/pe-gate-compare-forms.py` printed `FAIL:` but always exited `0`** (`def bad` rebound a module-global `ok` while `main()` checked a function-local `ok`), so the `60`-case suite's one case aimed at it — `pe-gate-compare-forms: gate compare $0x0 -> $0x1` (flip the `imm8` of the gate compare at line `0x991052` to `1`) — was not caught. Caught by running the suite, not by reading the code; fixed with `nonlocal`, and the case now fails the tool (`imm=0x0 next=je x12` / `imm=0x1 next=je x1`, exit `1`). This falsifies Pass 110's "all `60` caught" claim; the suite is genuinely `60/60` only after this pass | **tool** | fixed |
+| 74 | **The `AUDIT-inventory.md` §6 current-state table still claimed `"/ASRY"` has `` `0` `` occurrences anywhere ("unresolved — §3.2")**, contradicting §3.2/§27.2 (Pass 57), which pinned the six `movb $imm8,-0x534..-0x52f(%ebp)` immediates at `0x00CCEF45` spelling `2F 41 53 52 59 00` (`/ASRY\0`) in `sub_CCD686` (entry `0x00CCD686`) — the HackShield self-recovery relaunch switch for `<ExeDir>\Update\autoup.exe`, present as immediates only, which is exactly why every byte scan returns `-1`. Confirmed byte-for-byte in Pass 114 and pinned by `tools/asry-check.py` (+1 mutation case: one flipped immediate byte in the replica must be refused; suite `62 → 63`, all caught) | **narrative** | fixed |
+| 75 | **Vol `02` §5.1 carried a parenthetical repeating the same withdrawn verdict, found after Defect `74` was declared fixed**: `0x00CCD686` was called "a code address inside `.text` (prologue `55 8B EC`), not a string location" — true — followed by "the self-relaunch switch `"/ASRY"` previously attributed to it **could not be located in any binary in this tree** (`0` occurrences of `ASRY`) **and should not be relied upon**" — the same false negative, in a volume my Pass 114 sweep had already verified. Pass 55/57 established, and Pass 114 machine-checks (`tools/asry-check.py`), that the literal **is** compiled as six `movb $imm8` immediates at `0x00CCEF45`–`0x00CCEF68` (`sub_CCD686`, entry `0x00CCD686`); "should not be relied upon" was stale and the cell contradicted §1 of the same volume. Vol `02` §5.1 parenthetical corrected; the `0`-occurrences figure remains true only of raw byte scans, which cannot see stack immediates. See `AUDIT-inventory.md` §3.2 | **narrative** | fixed |
+| 76 | **`AUDIT-inventory.md` front-matter carried a Pass-42/43-era current-state table with two stale cells, found post-117**: (a) `§1 Summary` said **Confirmed defects (fixed) = `12`**, long contradicted by its own `§8` defect-tally row and the register (`73` at the time of writing) — `§2` holds only the Pass-30/45/46/54/63 window, and defects `17`–`75` live solely in the register; (b) `§1` said `§3.2` was "withdrawn as a false positive (Pass 55)" and `§3.2`'s heading called `/ASRY` a **FALSE POSITIVE** — terminology that Pass 57 inverted (the scanner was wrong, the spec was right; machine-verified Pass 114 by `tools/asry-check.py`). Both cells corrected to the current state (defects `17`–`76` now tracked in `§8`/register; `§3.2` heading now **RESOLVED (Pass 57)**); a standing boundary note was added to `§1` stating that `§2`, `§5`, `§11`, `§26` are dated to their originating passes and the standing tallies are `§8`'s and the register's | **narrative** | fixed |
+| 73 | **Vols 01 & 02 stated as established machine-code fact that `dword_11B67F0` (the TW `CClientOption`) is initialised at startup by "the CRT dynamic initializer `sub_105CE60`". The image is VM-packed** (entry `0xFE1556` dispatches through an absolute jump table; `EXCEPTION`/`LOAD_CONFIGURATION` directories absent; `.reloc` absent), so no startup call chain can be traced from x86 disassembly at all — the attribution rests on the `.rdata` static-ctor table evidence and must be labelled as inference. The entry is real and consistent: the VA `0x0105CE60` occurs exactly once in the file, at `.rdata` `0x0106DC00` (file offset `0xC6DC00`), inside a zero-terminated run of aligned `.text` ctors (group `0x0106DBB0`: `0x0105BB40`/`0x0105BB60`/`0x0105BBB0`/`0x0105BC00`/`0x0105BC30` — CLogicBall family; the next dword is `0x0105D370`, `CSecureManager`), and the listing body of `sub_105CE60` is exactly `return sub_AE8E10(&dword_11B67F0);`. Both volumes now state the inference, the evidence, and the packed-image limit explicitly, and `tools/crt-init-table.py` pins every element (new mutation case: the `.rdata` entry dword flipped from `0x0105CE60` to `0x0105CE61` must be refused; suite `61 → 62`, all caught) | **narrative** | fixed |
+| 72 | **The Vols 03–07 `ADV`-notation note's counts did not re-derive from the tables they head.** The note printed `1,078` absolute / `568` stepping / `1,806` rows (and `AUDIT-pass27.md` §12.4 the `1,646`-row rewrite estimate); the five header notes carry no scope, and `Vols 03–04` (C2S) carry `0` `ADV` rows, while `Vols 05–07` carry `4,427` — `4,229` assign the byte cursor with a constant-tail advance, `47` assign it with a runtime-dependent increment (`strlen(...)`, `vNN`, `Size`; no absolute position exists), and `151` assign a second variable (`AUDIT-inventory.md` §7 row `2`, same story). The note in all five volumes now prints exactly these tool-derived numbers and names `tools/adv-convention-check.py`, which pins all five and exits `1` on drift; new mutation case `adv-convention-check: byte-cursor ADV quote flipped to second cursor` (suite `60 → 61`, all caught) | **numeric** | fixed |
+
+**Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
+does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts. Defects 39–47 are the §1 **summary** tables transcribed from an earlier, unmeasured draft and never re-derived — the detail sections they summarize had already been beaten into agreement with the binary in Passes 81–104; only the front table was stale, and it is where a reader skims first. Defect 48 is the same class aimed at this file’s own bookkeeping, one document further out — the ledger row that certifies the tally was itself a stale tally. Defect 49 is the class’s purest specimen: a self-flagged “closed form” whose own justification didn’t add up — the three integers in the parenthetical had never been multiplied.
+Defects 50–66 are the same failure at the wire-citation layer: every `.pak` catalog and most byte-string rows in the volumes named opcode bands as the carriers of their packed IDs — none of the bands existed. The pak catalogs were written from “which opcodes sound right” instead of from the sender/dispatcher census; the `S2C 9185` advisory retitle (defect 62) is the same class applied to a handler pair this pass had already annotated twice — the `resultCode == 1` branch is in exactly one of the two, and the two had been introduced as “byte-identical copies”.
+Defects 67–71 are one layer further down (Pass 111): prose that the code does not support (67), a determinism conclusion stated as universal when it was only derivable for a stock install (68), a transcription rejected by the quote checker added the same pass (69), a two-function schema whose divergence had never been written down (70), and the new gate census tool itself printing FAIL while exiting `0` — caught only because the mutation suite is run, not read (71). Defect 72 is the same class one level further out (Pass 112): the `ADV`-notation reading note — itself the fix for the notation ambiguity — printed counts that no partition of the shipped tables reproduces; the header note, the volumes and the inventory now carry the census the tool verifies. Defect 73 is the same class applied to Vol `01`/`02` (Pass 113): the startup-reachability claim for the TW `CClientOption` ctor was stated flat, but the image is VM-packed, so at rest it is inference from the `.rdata` static-ctor table — now stated as such, with the machine-checkable bounds pinned by `tools/crt-init-table.py`. Defect 74 is the same class one document further out (Pass 114): the current-state `§6` table kept the pre-Pass-57 `"/ASRY"` verdict — the same "surface stale while detail section was fixed" failure the register already records for defects `39`–`50` — and a re-implementation author scanning current-state tables would have concluded `/ASRY` is absent from the image when it is compiled in as stack immediates. Defect 75 is the same class one volume later (Pass 116): a parenthetical in Vol `02` §5.1 carried the withdrawn verdict after Pass 114 had already stamped Vol `02` as correct — the surface sweep missed a cell the detail sections did not mention. All four defects (72–75) are of that one shape. None of the defects here changes a byte of the documented wire formats; what they change is what an implementer may trust at startup, and what a suite report is worth.
+Defect 34 is the deriver that read every composer window from the start of the function — the `6708` `0` B Req was “derived” as the `20005` Ping’s `4` bytes.
+Defect 35 is the front-end table counting the duplicate section, one surface away from the corrected headline.
+Defect 36 is the sum that never added up in the very row it lived in; defect 37 is the tally that was never re-derived from the table that holds it.
+Defect 38 is the formula that was never added up from the rows printed beneath it.
+Pass 99 found nothing wrong in the §1 volume coverage cells (`247`/`166`/`139`/`152`/`235` all reproduce) — but after defect 35, a front-end table is no longer trusted until it is read by a tool.
+Pass 100 reads the S2C §1 master tables for the first time — every number in Vol `10` §9.2 reproduces exactly; nothing was wrong.
+
+---
+
+## 2. Live doubt — exactly one
+
+| Doubt | Why it cannot be closed | What *is* established |
+| :--- | :--- | :--- |
+| **`.rep` on-disk layout** | no `.rep` sample exists in the workspace; it is not searchable | header `16` B, element A `138` B, element B `12+L` — all three re-derived from the writer's own instructions, each bounded by its `ret` (§42–43) |
+
+The residual risk is stated precisely in §43.2 and is worth repeating here: the listing's hand
+count, the encoder/decoder round-trip, and the instruction-level derivation **all read the same
+writer function**. If that function is not the one that produces shipping `.rep` files, all
+three are wrong together and none would notice. Only a real file can rule that out.
+
+---
+
+## 3. Hardcoded constants — verified in the image
+
+| Constant | Value | Where | Occurrences in image |
+| :--- | :--- | :--- | ---: |
+| `skey` XOR | `0x453AB2F9` | `sub_5C8D60` | `1` |
+| `ckey` XOR | `0x177EEA12` | `sub_5C8D60` | `1` |
+| Observer grid sentinel | `720895` (`0x000AFFFF`) | `sub_B0AEE0` | `60` (see §3.1) |
+| Error telemetry opcode | `0x7D76` (`32118`) | `sub_C72940` | `968` |
+| Lag controller ceiling | `0x2710` (`10000` ms) | `sub_B0B290` | `86` |
+| `float16` magic | `0x3F9` | decoder | `423` |
+
+Additional hardcoded values recorded in the volumes but *not* located by literal search
+because they are computed rather than stored:
+
+| Value | How it is produced |
+| :--- | :--- |
+| `tx_k4` = `((c_enc << 11) \| (ckey >> 21)) & 0xFFFFFFFF` | **computed**, not a stored seed |
+| `rx_k4` = `((s_dec << 27) \| (skey >> 5)) & 0xFFFFFFFF` | **computed**, not a stored seed |
+| `c_enc = (skey ^ ckey) ^ 0xAAAAAAAA` | stored operands `0xAAAAAAAA` / `0x55555555` |
+| `s_dec = (skey ^ ckey) ^ 0x55555555` | same |
+
+> **Correction to a widely-repeated misreading.** `0x9A11E891` and `0x16F56DF7` appear **zero
+> times** in the image. They are not seeds of this client. The rolling-key ladder is seeded from
+> `skey`/`ckey` negotiated at runtime; only the two XOR masks above are literal.
+
+### 3.1 Why `720895` shows `60` occurrences but the volume says "only occurrence"
+
+Vol `08` §2.2.1 says `0x000AFFFF` is *"the only occurrence of that literal in the entire `55 MB`
+listing"*. That is **exactly right** — the decompiled listing (`FreeStyleU_DEVM.exe.c`,
+`55,966,173` bytes) contains `720895` **once**. The *binary* contains the byte pattern
+`FF FF 0A 00` **60** times, but those are coincidental 4-byte alignments in unrelated data, not
+that constant.
+
+**The lesson is about scope, not accuracy:** a uniqueness claim must name what it counted. "Only
+occurrence in the listing" and "only occurrence in the image" are different and both can be true.
+
+---
+
+## 4. Unimplemented surfaces — the client does not execute these
+
+| Surface | Evidence | Consequence for an emulator |
+| :--- | :--- | :--- |
+| `9003` (Observer) | absent from the binary entirely (`9` of `10` exist) | must not be sent |
+| `9009` terminator | `sub_B0BE50` sends **only if** `*(this+1) != 0` | a server must **not** treat it as mandatory |
+| `1019` local fabrication | a client that fabricates `1019` is desynced by the next host `1023` | `1019` is never client-originated |
+| HackShield engine | `m_hackShield_off == 0` → the whole engine path is skipped | stubbing startup alone will not reproduce `/ASRY` |
+| `HSUpdate.exe` | imports no `WININET`/`WS2_32`; progress-only stub (`179,712` B) | no network behaviour to emulate |
+| P2P `6600` / `6601` | use `0xC6EDA0` / `0xC6EE60`, not the composer session pair | not composer-session messages (§P70) |
+| Two gated opcodes with no paired decomposer (`1000` among them) | decomposers do not open with `sub_C6F0E0`/`sub_C6F140` | RX length cannot be cross-checked for these; they are *excluded*, not failed |
+
+### 4.1 Stub-declared opcodes
+
+`7` opcodes carry an explicit *no-op / empty stub* declaration in the volumes:
+`6036`, `7095`, `8204`, `8206`, `8264`, `8302`, `9000`. A re-implementation may accept and
+discard these; they change no state.
+
+---
+
+## 5. Structural gaps — all now explained, and each verified
+
+These were open questions in Pass 81's first draft. Each is now resolved into a
+**documented reason**, and `gap-register-verify.py` asserts the reason rather than the
+count.
+
+### 5.1 Five P2P opcodes with no composer session
+
+| Opcode | Why it has no `possible_ctor_or_dtor_0` | Verified by |
+| :--- | :--- | :--- |
+| `6616` | **zero literal occurrences** in the listing; reachable only by arithmetic/vtable | `\b6616\b` count `== 0` |
+| `6707` | built by `sub_C6E600(6707, …)`, a different send helper | the call is present |
+| `20006` | built by `sub_C6F480(a3, 20006)`, not the session pair | the call is present |
+| `1200` | the number is an **object offset** (`this + 1200`), not an opcode literal | offset form present |
+| `6706` | the number is a **byte-field offset** (`*(_BYTE*)x + 6706`) | offset form present |
+
+None is a failure. Each is a number that means something else, or a message built by a
+path outside the composer-session family.
+
+### 5.2 The two gated opcodes whose RX is not cross-checked
+
+`1027` and `1031` — both have **two TX builders of different length** (`15`/`19` and
+`17`/`21`), so a single RX figure cannot be paired against them. These are the same two
+opcodes as defect 16 and §44. `p2p-tx-rx-crosscheck.py` now prints them under an explicit
+`EXCLUDED` heading; before Pass 81 the exclusion was a bare `continue` and therefore
+invisible — the same "computed then discarded" shape as the unprinted `impls disagree` list.
+
+### 5.3 Tools that were outside mutation testing
+
+All four are now covered; the suite is **`33/33`, all caught**:
+
+| Tool | Mutation that proves the check is live |
+| :--- | :--- |
+| `pe-gate-bytecode-verify` | force slot 95's final store `1 → 0` |
+| `pe-gate-compare-forms` | turn one gate compare immediate `$0x0 → $0x1` |
+| `pe-call-sequence` | widen a writer in **both** gated `1001` builders |
+| `opcode-spelling-census` | truncate the source to a stub |
+
+`opcode-spelling-census` **was** the "asserts nothing" case: it ended with an
+unconditional `return 0`. It now asserts that the spelling buckets sum to the opcode
+count and that the non-literal residual stays small. That is defect 19.
+
+### 5.4 Specification coverage
+
+`1,051` section headings (`1,050` distinct — `S2C 6030` is documented twice), and **every
+one cites at least one code address**. There are no purely-prose opcode sections.
+
+## 5A. Cited function names that were not function entries
+
+Pass 83 added the first check of a property nobody had tested: **does every `sub_XXXXXX` the
+volumes cite point at a function entry?** Of `1,697` distinct cited names, **seven were interior
+addresses** — branch targets written up as if they were standalone routines.
+
+| Cited | Actually inside | Delta |
+| :--- | :--- | ---: |
+| `sub_5B84B0` | `sub_5B8380` | `+0x130` |
+| `sub_5BD3E0` | `sub_5BD390` | `+0x50` |
+| `sub_601DE0` | `sub_601480` | `+0x960` |
+| `sub_8EEFE0` | `sub_8EEFA0` | `+0x40` |
+| `sub_953BE0` | `sub_953790` | `+0x450` |
+| `sub_B0BE70` | `sub_B0BE50` | `+0x20` |
+| `sub_B0C140` | `sub_B0BE80` | `+0x2C0` |
+
+**Why it matters beyond tidiness.** A re-implementation that copies `sub_B0C140` looks for a
+routine at `0x00B0C140` and finds the middle of `sub_B0BE80`. The behaviour is real, but it lives
+in the enclosing function reached through a branch — not callable from outside, and not
+independently testable.
+
+All seven now name the enclosing function and state the branch offset, e.g.
+`` `sub_B0BE80(...)` (branch at `+0x2C0`) ``. `docs/protocol/tools/cited-va-resolve.py` asserts the
+property and fails if any returns; it is mutation-tested (`33/33`).
+
+Vol `08` was self-contradictory on one of them before the fix: line `152` presented `sub_B0C140`
+as a function at `0x00B0C140`, while the table at line `190` already recorded the same address as
+`+0x2C0` inside `sub_B0BE80`.
+
+## 5B. Cited bare hex addresses that were not instruction entries or boundaries
+
+Pass 84 asked the question of every **bare** `0x00XXXXXX` the volumes write inline —
+`7,532` citations, `2,778` distinct, after excluding vol `09` (its `0x004xxxxx` citations
+describe **FSLauncher.exe**, a different PE) and the `9` lines citing *file offsets*.
+`docs/protocol/tools/cited-addr-classify.py` classifies each as **entry** (a `//----- (…)`
+marker, `7,353`), **boundary** (an instruction boundary, `79`), or **annotated interior**
+(`+0xNN` on the same line, `110`) — anything else is a hard failure. Part B re-verifies the
+wrapper call-site table from the PE bytes (`12/12`). It is mutation-tested (`33/33`).
+
+This pass also repaired the register of the previous pass: `AUDIT-pass27.md` cited six
+interior addresses without the enclosing-function delta, and `AUDIT-gap-register.md` itself
+cited fifteen more — the section now annotates every one with `+0xNN` of its containing entry.
+
+Defect 21, the class this closes:
+
+- **Invented routines.** The "Loaded Module & Hook Scanner" (`0x00B0FA10` `+0xF0` of `0x00B0F920`–`0x00B0FED0`)
+  contained no module/Toolhelp32/prologue code at all — twelve inlined math helpers. The only
+  `CreateToolhelp32Snapshot` in the image is `sub_5C85B0` (`0x005C85B0`), `TH32CS_SNAPPROCESS`
+  — a single-instance guard. `_AhnHS_HSUpdateEx` (`0x00CCCF10`, `+0x224` of `sub_CCCCEC`) does
+  not exist in this statically-linked image; the real pre-update path is `sub_5C87D0` →
+  `sub_CCFEE1` (`GameCode = 1017`, timeout `600000`) → `sub_CCD686` → `CreateProcessA` of
+  `HackShield\HSUpdate.exe`.
+- **Mid-instruction citations written as functions.** `0x00C6E520` (`+0xD0` of
+  `sub_C6E450`) as "`TCPClientConnect`"; `0x00C39900` (`+0x110` of `0x00C397F0`)/`0x00C398E0` as "base stubs" for the
+  base `CInterfaceLayer` (its vtable `0x01087744` slots `40`/`43` hold the import jump thunk
+  `0x00FE0D9C` — both methods are pure virtual; no stub exists); `0x00A2D910` (`+0xB0` of `0x00A2D860`) as the
+  `S2C 7052` handler (the real route is `sub_A28430` `case 33` → Game vtable slot `+272` →
+  `CLogicLayer_Game::sub_A2E090`, whose slot-40 call passes `cmdId = 8`); `0x00A5E6E0` (`+0x200` of `0x00A5E4E0`) as the
+  "VSLobby TCP dispatcher" (`+0x200` of `sub_A5E4E0`); `0x00B0F700` as the `CSecureManager`
+  destructor (the virtual dtor is `sub_B0F6F0`).
+- **Not a vtable.** `0x010B3C24` (VSLobby) reads as ASCII; the real guessed vtable is
+  `0x010B0D94` (five slots, all verified entries). The Game row's `P2P` cell survived because
+  its vtable (`0x010B00D4`) does contain the cited pointer.
+- **Unverifiable or unreachable ends.** Range ends `0x00C84000` (`+0x2B0` of `0x00C83D50`) and `0x00CCCF00` (`+0x214` of `0x00CCCCEC`) had no clean
+  endpoint and were dropped in Pass 84; `0x00CCFF50` (`+0x6F` of `0x00CCFEE1`) likewise. Section-extent citations
+  (`0x00401000` `.text` base) and **values cited as if addresses** (`0x000AFFFF` 720895,
+  `0x00800000` = `128 << 16`, the CryptoAPI flag) are whitelisted by name as *values, never
+  sites*.
+- **Address cited as a data constant.** `0x00C70710` (vol `08`) was cited as if it were the
+  address of the five zero hole-punch bytes. Those bytes do not exist at that address — they
+  are built on the stack inside `IFSP2PNetServer::sub_C70710` (`0x00C70710`, an entry) and sent
+  by `sendto(…, 5, …)`; the citation named the builder as if it were the storage.
+- **Kept, with deltas.** `0x00C78CF0` (`+0x150` of `0x00C78BA0`)/`0x00C78BE0` (`+0x40` of `0x00C78BA0`) (coder halves), `0x00C6E560` (`+0x20` of `0x00C6E540`),
+  `0x00C6E8F0` (`+0x10` of `0x00C6E8E0`), `0x00AE8040` (`+0xC0` of `0x00AE7F80`), `0x009815B6` (`+0x36` of `0x00981580`), `0x00AE8D1C` (`+0xB3C` of `0x00AE81E0`), `0x00CD2000` (`+0x40` of `0x00CD1FC0`) are cited only with
+  an explicit `+0xNN` of their containing entry.
+
+Every row above was fixed in vols 01, 02, 03, 04, 06, 08, 09, 10 and `AUDIT-inventory.md` /
+`AUDIT-pass27.md`. Vol `07`'s case-10 fall-through row was rewritten in Pass 84 and the
+rewrite was wrong (defect 22): the `je 0x00AE8DC4` at `0x00AE8D18` is case 11's own
+`if (v55[21] == 0)` guard jumping to the epilogue, and `0x00AE8D1E` is the second member
+read inside case 11, not "the case-11 arm". Pass 85 re-derived the arm from a fresh
+objdump decode plus the C listing (`0x00AE8C4D` case-10 member read → `je 0x00AE8CF3`;
+print block `0x010B6140` "Tournament Setting Complete"; fall into case 11 at `0x00AE8CF3`;
+dead string arm `0x010B6124` "Tournament Setting failed!" at `0x00AE8C74`) and rewrote the
+row to that.
+
+## 5C. Cited vtable-line data addresses that were not function-pointer sites
+
+Pass 85 aimed Pass 84's check at the other half of the PE: every `.rdata`/`.data` address
+cited **on a line that mentions a vtable** (`vtable` / `vtbl` / `vftable`, case-insensitive),
+in every volume and in the SPEC, excluding only `file offset` lines. (Vol `09` was exempted
+from this check before Pass 86; its few vtable-line citations are all game-side
+`CReplayDataHandle` sites and are now verified like any other. Launcher-context citations
+without any `vtable` word are the business of §5D.) `docs/protocol/tools/cited-vtable-verify.py`
+parses the PE section headers and puts each such citation in exactly one bucket:
+
+- **`.text` pointer site** — the dword at the address lies in `.text`. Covers vtable bases
+  (slot 0 is a function pointer — even a single-slot table like `CMacroChat`'s, whose slot 0
+  is `sub_AE9DA0` `0x00AE9DA0`, directly followed in `.rdata` by unrelated `"animename.txt"`
+  / `"macroanim"` strings), slot cites (`vtable+432`, e.g. `0x010AD634` = `0x010AD484+0x1B0`),
+  and the IAT (`0x0106D4C8`).
+- **annotated** — the same line carries an explicit hatch (`+0xNN`, `ASCII`, `not a vtable`,
+  `non-vtable`): the cite is the documented mis-typed address itself (e.g. `0x010B3C24` in the
+  vol 02 correction note, whose dwords read as ASCII).
+- **BSS storage** — the address lies in `.data`'s `0x60000`-byte virtual tail beyond its raw
+  bytes; the file holds no bytes to judge, and these lines cite storage (e.g. the SPEC's
+  `CSecureManager` singleton `0x011B6B30`).
+- **anything else fails** with `file:line` — an address outside every section, or one whose
+  dword is not a `.text` pointer (the defect-21 VSLobby failure).
+
+Result on the current texts: `45` citations — `30` `.text` pointer sites, `14` annotated,
+`1` BSS storage, **`0` failures**. A first draft of this check demanded `>= 4` `.text` pointers
+in the first six dwords and would have rejected `0x010B641C` (the `CMacroChat` vtable) for the
+wrong reason; the uniform rule is slot 0 only, because slot 0 is all the class declares.
+It is mutation-tested (`33/33`, case “cited-vtable-verify: ASCII vtable claim” — the case appends
+an unannotated `0x010B3C24` ASCII-as-vtable line, the defect-21 failure exactly).
+
+## 5D. Volume 09 — the last blanket exemption, and what it was hiding
+
+Pass 84 exempted `09-launcher-bootstrap-http-and-pak-formats.md` from both citation checkers
+because it cites different executables. Pass 86 removed the original game/launcher exemption
+and re-derived the claims against `FSLauncher.exe` (`ImageBase 0x00400000`; `.text` at `0x00401000`, vsize `0x173F2`, instruction
+bytes end at `0x004183F2` (`+0x173F2` from the `.text` base) — everything after that is zero
+padding in the raw section; `.rdata` `0x00419000` (`+0x0`) through `0x0041E2BE` (`+0x52BE`);
+`.data` `0x0041F000` (`+0x0`) through `0x004217AC` (`+0x27AC`); `.rsrc` `0x00422000` (`+0x0`)
+through `0x006499B0` (`+0x2279B0`); no exports; entry `0x00415DBA` (`+0x15DBA`, the RVA)),
+while its `0x005xxxxx`+ citations describe `FreeStyleU_DEVM.exe`. Pass 87 widens that same
+split to the third executable, `FSLauncherUpdator.exe`; see §5E.
+
+`docs/protocol/tools/cited-launcher-classify.py` assigns each citation to a **context** — the
+governing markdown heading (`#`…) is Updator context when it names
+`FSLauncherUpdator`/`Updator.exe` (checked first), launcher context when it names the launcher
+(`FSLauncher`, `launcher`, `makefsarg`, `CreateProcess`, `Option.ini`, `JCPatchLib`, `.vck`,
+`Launcher.mst`, `wasabii`, `update`, case-insensitive), and game context otherwise — and
+verifies it against the PE that context describes:
+
+- **Launcher context.** `.text` citations must be instruction starts in an `objdump` sweep of
+  `.text` (`0x00401000`–`0x004183F1` (`+0x173F1` from the `.text` base); anything at
+  `0x004183F2` (`+0x173F2`) or later is zero padding), or carry
+  `+0xNN`. `.rdata`/`.data`/`.rsrc` citations must lie inside the cited section — and a data
+  citation paired with a double-quoted `[ -~]{4,}` literal on the same line must have the
+  literal as a **byte-for-byte prefix** of the bytes at the site. That byte-for-byte rule fires
+  only when no other launcher-family data citation is on the line. In the current text only
+  `"FreeStyle.exe"` at `0x0041F104` (`+0x104` from the `.data` base) is machine-string
+  verified. `"%s:%s"` at `0x0041F358` (`+0x358`) and `"already game is on running"` at
+  `0x0041F7F8` (`+0x7F8`) are byte-verified by hand (`%s:%s\0` at raw `0x1F358`;
+  `already game is on running\0` at raw `0x1F7F8`) but not by the tool — the former line
+  overlaps the Updator `.rdata` in three places, and the latter line also cites the launcher
+  import address table; in either case the rule requires the string site to be the line's sole
+  launcher-family data citation. The abort message of the single-instance guard stands.
+- **Game context.** The game-`.text` rule of §5B (marker / instruction boundary of the
+  containing function / `+0xNN`) — this closes the second blind spot, since vol `09`'s game-side
+  citations (the `WinMain` table, `0x005C9EF0` et al.) had never been classified at all:
+  `144` entries, `7` boundaries, `9` annotated interiors. Game data citations must lie in
+  `.rdata`/`.data`/`.rsrc` (or be BSS storage).
+- `0x00800000` (`128 << 16`, the CryptoAPI `dwFlags` value) is whitelisted by name as a
+  *value, never a site*, exactly as in §5B.
+
+Defect 23, the class this closes — **an exemption is a choice never to look.** The exemption
+hid three citations: the `Tricod` region end `0x00CCCF00` (`+0x214` of `0x00CCCCEC`, mid-instruction —
+the same unterminated end Pass 84 removed from vols 01/10), and `0x00402ECB` (`+0x1ECB` from the
+launcher `.text` base) cited as the address holding `http://patch2k8.fsonline.com.tw/TWN/`.
+That address is a `push 0x0041F2C8` site; the URL is runtime-formatted at load time from
+`Option.ini` (`[PATCH]` `HTTPIP`/`HTTPPATH`, the shipped file yields
+`http://patch2k8.fsonline.com.tw/TWN/`) and **does not exist anywhere in `FSLauncher.exe`** —
+a literal scan finds no `patch2k8` or `fsonline` bytes. The doc now cites `0x0041F2C8`
+(`+0x2C8` from the `.data` base, the `%s%s/` format string) and says what it is. The third:
+`0x0040B862` was cited as the `CreateToolhelp32Snapshot` call site when it is the
+`push $0x2` of the `TH32CS_SNAPPROCESS` argument; the actual call is `0x0040B86F` (`+0x86F` from the launcher `.text` base)
+(verified against the import thunk table: `0x00415F5E` = `jmp *0x00419058` → `KERNEL32!CreateToolhelp32Snapshot`,
+and `movl $0x128, 0x18(%esp)` at `0x0040B883` confirms the `dwSize = 0x128` the doc claims).
+
+Vol `09`'s vtable-line citations (`CReplayDataHandle`, §12) are now checked by §5C's tool as
+well: `0x010AFEC0` / `0x010AFE6C` hold `.text` pointers, `0` failures. The full census for the
+current tree (the tool's own buckets): `144` game entries, `7` game boundaries, `9` annotated game
+interiors, `22` game-data citations contained in `.rdata`/`.data`/`.rsrc`; `12` Updator
+`.text` boundary citations and `20` Updator data citations contained in its sections; `93` launcher
+`.text` boundary citations, `1` string-verified launcher string site, `15` other contained
+launcher data citations, `100` counted values, `0` unexplained. The suite is mutation-tested
+for this path too (`33/33`, case “cited-launcher-classify: interior cite, no delta” — a bare
+`0x00C6E560` (`+0x20` of `0x00C6E540`) appended to vol `09` must fail; plus “cited-launcher-classify:
+Updator string-site mismatch” — a deliberately wrong literal at that Updator site must fail).
+
+## 5E. Volume 09 — the updater PE that the launcher spawns
+
+Pass 87 followed vol `09`'s own target-binary table to a PE it had not checked:
+`FSLauncherUpdator.exe` (`24,576` B, MD5 `b2abe8452317a03ea6b5b7af33d4221d`, `PE32`,
+`ImageBase 0x00400000`, MFC42, no exports). The address-exact derivation lives in
+vol `09` §2.2a; this section records what the re-derivation established and which
+prior claims moved.
+
+- **`FSLauncherVck_TWN.vck` is `48` B**: `/FSLauncher.exe` `LF`, then the `32`-hex MD5 of
+  the checked-in `FSLauncher.exe` **file bytes**; `md5sum FSLauncher.exe` prints
+  `8a330e42b6e7650a3b15923f1e4e1ef5`. The digest of the literal ASCII bytes
+  `FSLauncher.exe` is `1de12792e198601940aa2fa915e2b3f9` and is not the manifest value.
+  Vol `01` line `29` now says the same thing.
+- **The launcher-side spawn block removes/renames the suffixed `_` companion, pushes the
+  updater path, and calls `CreateProcessA`.** Its startup-info block has
+  `dwFlags = 1` (`STARTF_USESHOWWINDOW`) and `wShowWindow = 5` (`SW_SHOW`), the
+  `GetStartupInfoA` argument thunk is used for the startup-info argument, and
+  `lpProcessInformation` is a stack-slot pointer. On success the launcher calls a
+  pass-through shim to `MFC42.DLL` ordinal `4376`; the cited range does not contain a
+  direct process-exit instruction.
+- **The Updator timer compares the pre-increment counter**, not the post-increment value.
+  Below the threshold, the handler jumps to the outer routine that checks/kills the old
+  launcher and performs the swap. Above it, the handler kills the timer and issues
+  `Update Fail!` through MFC42 ordinal `#1200`; it still reaches the outer routine once
+  more before returning to the dispatcher.
+- **The worker result controls the swap.** The worker scans the Toolhelp list, normalizes
+  `szExeFile` through imported `toupper`, and searches it with `strstr`. If the wedged
+  launcher is found it is force-killed and the worker returns `1`; the caller skips the
+  file swap on that tick. If the worker returns `0`, the caller stops the timer and runs
+  two `fopen`/`fclose`/`remove`/`rename` pairs, proving the two pairs
+  `FSLauncher.exe`/`FSLauncher.exe_` and `interface.dll`/`interface.dll_`.
+- **`_splitpath` and `sprintf` are not in the swap path.** They process the Toolhelp
+  `szExeFile` copy when it contains a drive separator.
+- **The named import set is exact**, not sampled: `9` `KERNEL32.dll` imports, `25` `MSVCRT.dll`
+  imports, `9` `USER32.dll` imports, `SHELL32.dll!ShellExecuteA` (`1`), plus `91` ordinal-imported
+  `MFC42.DLL` symbols — `135` imports total, no exports. The `.data` string bytes are exactly
+  `Update Fail!`, `interface.dll`, `open`, `s`, `r`, `_`, `FSLauncher.exe`, and `%s%s`;
+  the one-byte `s` literal is the `lpParameters` argument at both `ShellExecuteA` calls.
+- **`cited-launcher-classify.py` now knows all three PEs.** It checks launcher-context claims
+  against `FSLauncher.exe`, Updator-context claims against `FSLauncherUpdator.exe`, and
+  game-context claims against the game PE; both launcher-family images are accepted in
+  either context because they overlap in address space. The mutation harness previously
+  copied only `FSLauncher.exe` into its replica, so the current baseline exited `2`
+  (`missing FSLauncherUpdator.exe`) rather than running; it now copies both, and the
+  `cited-launcher-classify` suite was `26` cases at Pass 87; it is `33/33` now, including the new Updator string-site case.
+- **Checks on this pass:** `cited-launcher-classify.py` PASS, `mutation-test.py` PASS
+  (`26` cases at Pass 87), `cited-addr-classify.py` PASS, `gap-register-verify.py` PASS,
+  `totals-reconcile.py` PASS. The `.rep` file was not opened, and the `FSLauncherVck_TWN.vck`
+  bytes were untouched.
+
+## 5F. The register was not being checked by the check that claims to own it
+
+Pass 88 audited the audit’s own synchronization surface. `PROTOCOL_SPECIFICATION.md` §3A
+still advertised **`14` fixed defects** with an `11` documentation / `3` tooling split long
+after the register had advanced to `20`; `docs/protocol/AUDIT-gap-register.md` §5.3 still
+advertised the old `21`-of-`21` suite total; and `gap-register-verify.py` described itself
+as re-verifying the register even though it never opened it, the SPEC’s tally line, or the
+mutation-test case list. The only cross-file guarantee was human memory.
+
+The current check now enforces the synchronization that can be checked mechanically:
+
+- the register’s tally line must be machine-readable;
+- the SPEC’s §3A current-tally line must match its `fixed` / `open` / `doubt` counts;
+- the register’s mutation count must equal the `CASES` list length parsed from
+  `mutation-test.py`;
+- the stale slash-form suite totals for `21`, `25` and `26` were rejected at Pass 88;
+  Pass 89 adds `28` (the same number twice, separated by a slash).
+
+It does **not** invent or re-derive the defect-table accounting — the register remains the
+authority for that, as intended. Its contribution is narrower and stronger: the SPEC and the
+executable suite cannot silently disagree with the register’s advertised numbers.
+
+The mutation suite covers both directions of the drift: `gap-register-verify: SPEC tally drift`
+corrupts the SPEC’s `fixed defects` count, and `gap-register-verify: register mutation-count drift`
+corrupts the register’s `mutation cases` count. Either must make the verifier exit `1`.
+The two cases brought the suite to `28` at Pass 88; Pass 89 extends the ledger itself.
+
+## 5G. The mutation ledger claimed coverage that did not exist
+
+Pass 89 audited the tool list against `mutation-test.py`’s `CASES`. `AUDIT-inventory.md`
+had carried `rep-roundtrip-verify.py` as mutation-tested in Pass 76 and repeated that status
+into Passes 77–80, but the harness never contained a case for it. Separately,
+`p2p-gate-verify.py` — the check that the P2P arms are constructor-fixed and not reachable by
+a write through the `CClientOption` singleton — was not mutation-tested at all.
+
+The current suite now covers both; `rep-roundtrip-verify.py` mutates its transcribed A-wire
+size, and `p2p-gate-verify.py` has both a constructor-store mutation (`*(this + 95) = 1` → `0`)
+and a synthetic same-object write through `dword_11B67F0` appended to the listing. Either must
+make the relevant tool exit `1`.
+
+The suite was `31` at Pass 89. This pass adds defect `26`; it does **not** rewrite the
+historical inventory—its tallies remain an appendix of what each pass believed at the time.
+
+At Pass 89, two tool files remained outside the mutation suite. Pass 90 re-examines the first
+of them in §5H; the second remains deliberately outside:
+
+- `byte-semantics.py` was listed as untestable, but its claim is pass/fail and is falsifiable by
+  appending one decomposed byte used as a mask (§5H).
+- `field-writer-census.py` is a manual census whose exit status is the number of writes it
+  finds, not a pass/fail verdict; it stays documented, not counted.
+
+## 5H. The “untestable” verifier was not untestable
+
+Pass 90 challenged the one remaining pass/fail tool excused in §5G. `byte-semantics.py`
+prints whether any decomposer destination is later used with `& 0xNN` inside its own
+function. That predicate can be falsified with a dead function; realism is not required for
+a mutation case, only that the tool reaches the same code path it exists to check.
+
+The case appends a synthetic `sub_FADE00` that calls `sub_C6F0E0`, then combines the result
+with `0x80`. The tool’s `[1]` masked-destination census must become non-empty and the tool
+must exit `1`. The mutation is caught.
+
+The suite was `32` at Pass 90. This pass adds defect `27`. At that time `field-writer-census.py`
+remained documented as a non-verifier; Pass 91 re-audits it in §5I.
+
+## 5I. The one remaining census was not trustworthy
+
+Pass 91 audited `field-writer-census.py`, the only file still outside the suite after Pass 90.
+It was not merely non-verifier; it was an incorrect verifier that never had to answer for its
+answer. A run showed the same root failure: comparisons such as `a + 536 == 1` were counted as
+writers, multi-line right-hand sides were printed as if they were assignments, the listing was
+opened relative to the caller’s current directory with the wrong encoding, and the number of
+writers was returned as the process exit status.
+
+The tool now:
+
+- resolves `FreeStyleU_DEVM.exe.c` relative to itself and reads cp936;
+- accepts an assignment only when `=` is not the start of a comparison (`==` is rejected);
+- keeps right-hand sides on one line and suppresses zero/`nullptr` stores;
+- exits `0` for a completed census and `1` when `--expect N` does not match the found count.
+
+The mutation case appends a dead function with one extra writer to the CClientOption slot-158
+byte offset and supplies `--expect 16`; the tool must go red. The suite is `33/33`, all caught.
+Every pass/fail verifier in `tools/` is in the mutation suite.
+
+## 5J. The harness’s byte-identical witness was too narrow
+
+Pass 92 audited `mutation-test.py`’s own claim. The harness is not itself in the suite; it is
+the runner. Its closing proof, however, rested on a watched subset. The subset covered the
+game PE/listing, `PROTOCOL_SPECIFICATION.md`, this register, two volumes and the Lua constants,
+but omitted `FSLauncher.exe`, `FSLauncherUpdator.exe`, the rest of `docs/`, the tool sources and
+the remaining top-level Markdown. The process would still have printed a clean result for a
+modification anywhere outside that subset.
+
+The watch now covers all documentation and script evidence, the launcher-family PEs, the game
+PE/listing, and top-level Markdown. The multi-gigabyte `.pak`/`.zip` asset archives are not
+present in the mutation replica and no tool under test reads them; they are excluded rather
+than silently claimed as hashed. The final line now says `evidence files byte-identical`, which
+is what the witness actually proves.
+
+The first expanded-witness run also caught `_spec_tally` still pinned to the previous SPEC
+fixed-defect literal, so it no longer mutated the SPEC at all. The SPEC and register corruption
+cases now use regular expressions over the current numbers rather than fixed literals.
+
+The mutation suite remains `33/33`, all caught. This pass adds defect `29`.
+
+
+## 5K. The Vol-11 harness accounting was inflated by counting the header-only set twice
+
+Pass 93 re-derived the Volume 11 numbers from the census in Vol 10 §9.2 and from the three `S2C`
+master tables. The census is self-consistent and mechanically reproducible:
+
+- `526` handlers: `296` exact fixed non-zero (`293` pure `` `N` B `` cells + `6212`/`9157`/`9158`,
+  whose `N B + NUL-terminated string` shape is read through `READ` rows of fixed width),
+  `38` proven header-only (`` `0` B ``), `186` prefix + variable rows,
+  `4` length-parameterised (`a3`/`a4`), `2` conditional/formula (`6496`, `8713`).
+- The fixed non-zero payload bytes sum to `3,950` B — the same figure Vol 10 prints as a coverage
+  metric — and `334 × 15 + 3,950 = `8,960` B`.
+
+Vol 11 §2 quoted this split correctly. Every other surface that quoted the totals quoted them wrong,
+all in the same direction — the `38` header-only handlers were counted twice:
+
+- **Vol 11** §3 annotated `S2C_SIZES` as `# 334 entries` and reported `334 / 334` non-zero round-trips;
+  §3.3 fed `372` sized bodies (`334` “non-zero” + `38` header-only) and billed the synthetic `.rep` at
+  `9,530` B (`372 × 15 + 3,950`); §4 served `372` frames from the armed pair; §7.2 recorded `372`
+  records / `9,530` B.
+- **Vol 10** §6’s confidence table advertised `334/334` + `38/38` + `395/395` and `372` records /
+  `9,530` B (double-adding the `38` to the `334`).
+- **Vol 01** §2.6 advertised `767/767` round-trips.
+- **The SPEC** front page advertised `730` opcode round-trips in the Vol-11 row while its §34
+  advertised `767/767`, `334/334` + `38/38`, `372` sized bodies and `9,530` B — and still claimed
+  `10` modular volumes while listing Vol `11`.
+- **The inventory** confidence ledger advertised `767/767` harness frames. That one token was
+  corrected to `729/729`; the inventory remains otherwise unchanged, as historical.
+
+The corrected figures are forced by the census: **`296/296` fixed `S2C`, `38/38` header-only and
+`395/395` `C2S` — `729/729` in total**; **`334` sized bodies** through the `.rep` writer;
+**`334 × 15 + 3,950 = `8,960` B`**; **`334` records**, `0` cursor desynchronisations.
+
+A new tool, `harness-accounting-verify.py`, re-derives the census from the three master tables,
+asserts the arithmetic identities, and then requires the corrected literals in the SPEC (front
+page, Vol-11 row, §34), Vols 01/10/11 and the inventory ledger while forbidding the stale ones —
+including the front-page volume count (`11` table rows == `11` numbered volumes == the stated
+`11`). It reads no binary; these numbers are documentation accounting, and the tool says so. Its
+mutation case corrupts the SPEC’s round-trip total (`729` → `730`); the tool must exit `1`.
+
+The suite is now `34/34`, all caught. This pass adds defect `30`.
+
+
+## 5L. The dispatcher census was stale in the volumes and unproven as a witness
+
+Pass 94 started from the open `1079`-vs-`1074` reconciliation lead and landed two findings on the
+dispatcher surface.
+
+**Stale in the volumes.** Three surfaces still claimed `CLogicLayer_Game` (`0x00A25300`) dispatches
+`82` opcodes: Vol `01` §5’s dispatch summary — which also credited Game with `5014..5015`, opcodes the
+documented top-end disjointness assigns to Host — and the SPEC Vol-08 row and §14 item. The reconciled
+authority is `83` (`47` `1001`-based + `29` `6501`-based + `4` direct-switch `1305`/`5011`/`5013`/`6500`
++ `1300`, `20005`, `20006`), stated three times in Vol `08` §4.0/§4.0.1 and reproduced from the listing
+by `dispatch-coverage.py` (Game `83`, union `168`). All three surfaces now say `83` and enumerate the split.
+
+**Unproven as a witness.** `dispatch-coverage.py` certifies that every dispatched opcode is documented,
+so its notion of “documented” must not admit non-opcode cells. Its regex did: `^\|\s*\*?\*?`?(\d{1,5})`?.*$`
+passed the `$lv..$OMT` cheat-command ids (`1..41`) and the Vol `08` wire-layout field ordinals, so its printed
+denominator `1,079` was `36` non-opcode cells over `1,043` opcode-bearing ones, and a dispatched opcode
+could in principle have been certified by an unrelated table row. The witness now admits only:
+
+- `### C2S`/`### S2C`/`### P2P` heading numbers (`1,033` distinct),
+- bold master-table opcode rows (`| **`N`** |`) — which is where the nine Observer opcodes live; they have
+  no `###` headings by design, and their dispatcher (`sub_B0B290`) is under test here,
+- local disconnect event `5` (Vol `05` master-table row, italic).
+
+`dispatched but NOT documented: 0 -> []` still holds under the tightened set. The inventory §23.3 sentence
+(`168 ⊂ 1,079` → `168 ⊂ 1,043`) and its “numeric opcode rows” wording were corrected to match.
+
+Two mutation cases pin the witness. `_disp_doc` (op `1000`) must now also delete the `### P2P `1000``
+section heading, because the tightened witness honours headings; `_disp_obs9001` deletes Vol `08`’s bold
+`9001` row — the entirety of that opcode’s documentation — and the tool must report it dispatched but
+undocumented and exit `1`.
+
+The suite is now `35/35`, all caught. This pass adds defect `31`.
+
+
+## 5M. The witness was a list, not an enumeration
+
+Pass 95 closed the hole Pass 92 left one level down. `watched()` nominated specific roots (`docs/`,
+`work_dreamAI/`) and top-level `*.md` — and missed everything else the volumes cite:
+
+- `dreamAI/` — the `32` shipped `.lub` bytecode files. Vol `08` prints their `a2` values and a
+  mode-dword-to-`.lub` table keyed on exactly these files; Vol `02` quotes `dreamAI/Script/system_functions.lua`.
+- `HackShield/` — Vol `09` §10.2/§10.3 print the file size and MD5 of **every** file in the update stack
+  (`HSUpdate.env`, `ehsvc.dll`, `HSInst.dll`, `AhnUpCtl.dll`, `AhnUpGS.dll`, `HSUpdate.exe`, `autoup.exe`, `3n.mhe`,
+  `v3hunt.dll`, …). Those are exact-byte claims; a one-byte change anywhere under `HackShield/` falsifies them and
+  nothing would have noticed.
+- Root-level configuration the volumes quote: `Option.ini` (`[GAME]`/`[PATCH]`/`[LINK]`), `game.cfg`, `project.xml`,
+  `Launcher.mst`, `Fullfileinfo.patch` (`23514`), `HackShield.hsb`, plus every cited DLL (`JCPatchLib.dll`,
+  `libdfp.dll`, `errorreport.dll`, `BugTrap.dll`, `DSETUP.dll`, `cwebpage.dll`, `minizip.dll`, `mss32.dll`, `msxml4*.dll`,
+  `dbghelp.dll`, `MFC71.dll`, `msvcr71.dll`, `msvcp71.dll`, `msvcr100.dll`, `msvcp100.dll`, `mfc100.dll`, `d3dx9_*.dll`).
+
+`watched()` now enumerates `git ls-files -z` and hashes every tracked file, excluding only `.pak`/`.zip` archives
+and the `res.zip.NNN` multi-part bundle (multi-GB asset archives, never in the mutation replica, never read by any
+tool), and files larger than `16 MB` — the game listing exceeds that bound and is always watched explicitly. A failed
+enumeration, or a tracked file vanishing mid-run, is a hard error, never a fallback to a narrower witness. The run
+prints `evidence files watched: N` (currently **`1,980`** files, ~`458` MB, digest ~`1.5 s`).
+
+The mutation suite remains `35/35`, all caught. This pass adds defect `32`.
+
+
+## 5N. The option-table verifier could neither finish nor fail
+
+Pass 96 audited `option-table-verify.py` on two axes: could it run, and would it ever refuse.
+
+**It could not run usefully.** The runtime-mutator scan issued one regex pass over the `55` MB listing per
+constructor slot — `208` passes — then counted newlines from position `0` for every match. A full tool run never
+finished inside a `120 s` timeout, and the tool’s two suite baselines dominated the mutation suite (it was ~`4×`
+slower with them). The scan is now a single pass with a newline index (`bisect`); the whole tool runs in ~`1.3 s`.
+
+**It would not refuse on its load-bearing premises.** Vol `02` §2 fixes the runtime-mutable slots at exactly
+`{96`, `112}`; the tool computed the actual set and, on finding anything else, printed `NOTE:` and exited `0`.
+Likewise a branchy constructor — the premise last-write-wins depends on — only printed `WARNING:` and certified the
+row set anyway. Both are hard failures (`return 1`), matching every other pass/fail tool in the suite.
+
+A new mutation case appends a dead `dword_11B6A68 = 1;` store (slot `158`, byte offset `632`) at top level of the
+listing; the verifier must report `{96,112,158}` and exit `1` — a third mutable slot is a specification bug to
+surface, not a remark to skip. The suite is now `36/36`, all caught, and ~`4×` faster (`107 s`).
+
+This defect is load-bearing for Vol `02` §2’s headline: “every packet-handler branch gated on `dword_11B6xxx` is
+deterministic for TW `2013-04-16` **except the two mutable slots**.” An advisory-only check meant a third slot could
+be introduced by any build change and the determinism claim would have stayed in the SPEC unchanged.
+
+The suite is now `36/36`, all caught. This pass adds defect `33`.
+
+
+## 5O. The deriver read the function, not the window
+
+Pass 97 audited `payload-length-derive.py` against Vol `08`’s per-opcode tables, and every one of the seven entries the
+Pass-62 fix left standing was a tool artifact, not a documentation error:
+
+**The `6708` Req (`0` B) was never reachable.** The per-opcode span was computed from the **first** ctor match in the
+function to the first `possible_ctor_or_dtor_2`, for **every** ctor in that function. `sub_A15760` holds the `20005` Ping
+(one `sub_C6F800`, `4` B) and the `6708` snapshot (built via `sub_A39B30`, no composer writes of its own). The tool
+attributed the `20005` window to `6708`, so `6708` “differed” from Vol `08`’s documented `0` B — and `6621` looked like
+a `48`-vs-`8` documentation error when it was a `for ( i = 0; i < 6; ++i )` around two `int32` writes.
+
+**Zero-write builders vanished.** The old code emitted an entry only when a window contained at least one writer call,
+so `24` opcodes whose only builders send empty packets never appeared in the census at all — `83` derived against the
+`106` distinct literal opcodes that the corpus demonstrably contains (§41.1 already said `106`). The zero-write builders
+are the `0` B halves of the dual-builder opcodes (`6619` Peer, `6708` Req, `1244` Host relay) and they are the reason
+Vol `08` documents `6619` as `0` B (Peer) with a `4` B Host relay on the same line.
+
+**Variable-width writes were uncountable.** `sub_C6F530(…, Src, Size)` is a `memcpy` whose size is a call-site
+argument — `6704`’s `char[15]` — so the fixed writer table under-counted that arm to `7` B. The width is now read from
+the literal argument at the call site (`0xFu` → `15`), which brings `6704` to the documented `22` B.
+
+**Runtime-variable arms are now labelled, not counted.** `6601` (`12 + 8·N … 12 + 12·N`), `6633` (`2`/`19`/`0`) and
+`6704` (`3`/`22`, runtime `this+878`) are not fixed lengths and are no longer forced through the fixed-number
+comparison — they are reported as `undecidable arm`, which is a census bucket, not a failure.
+
+The bucket identity still holds (`106 = 95 + 0 + 3 + 5 + 3`), and the zero-agreement guard is unchanged. The suite is now
+`37/37`, all caught. This pass adds defect `34`.
+
+
+## 5P. The front-end table counted the duplicate, not the opcodes
+
+`S2C 6030` is documented twice — Vol `05` (`Process_LoadGame`, authoritative) and Vol `06` (a Pass-50 section retained
+for its detail, cross-linked). That yields `527` section headings over `139 + 153 + 235`, of which `526` are distinct
+opcodes. Every census that matters knew this: Vol `10` §9.2 (`526/526`), the inventory (§30.2, §40.2), the SPEC headline
+sentence (`526` distinct, with the `527` explicitly scoped to headings), and `totals-reconcile.py` (which whitelists the
+`6030` dup and measures `526`).
+
+Two surfaces in the SPEC did not know it: the **§2 plane table** (`Distinct Wire Opcodes` column — `527`) and **§14 item
+`33`** (“All `527` Are Now Classified”, arguing against its own arithmetic `296 + 186 + 38 + 4 + 2 = 526`). Both have been
+corrected, with `527` retained only where it means *section headings*.
+
+The omission survived because `totals-reconcile.py` asserted only the grand total against its enumerated parts; the §2
+cell was never read. The tool now parses that cell (`§2 plane table S2C distinct`) and fails if it ever disagrees with
+the measured headings again — and a new mutation case (`527`) proves the guard is live. The suite is now `38/38`, all
+caught. This pass adds defect `35`.
+
+
+## 5Q. The pass after a defect checks the adjacent surface, and reads it this time
+
+Defect 35 was born in a table the grand-total check never opened. Pass 99 applied the same reading to the table
+**next to** it — §1’s per-volume coverage column — and found it clean: Vol `03` `247`, Vol `04` `166`, Vol `05` `139`,
+Vol `06` `152` (measured `153` headings minus the whitelisted `6030` duplicate), Vol `07` `235`, all equal to what the
+headings measure.
+
+“Found correct” is not a reason to leave a surface unread, so `totals-reconcile.py` now parses those five cells too
+(`§1 volume table`) and fails if any ever disagrees with the measured heading counts or the known `6030` duplicate
+subtraction; `Mutation 39` reverts the Vol `06` cell to `153` and verifies the guard is live.
+
+This is a **hardening, not a defect**: no figure in the §1 table was wrong, and this pass adds no defect. The SPEC
+and register defect tally are unchanged at `31 fixed · 0 open · 1 live doubt`; the suite is now `39/39`, all caught.
+
+
+## 5R. The largest derived census in the specification is now a tool
+
+Vol `10` §9.2 is the specification’s densest accounting claim: `526` distinct S2C handlers in `7` classes
+(`296`/`186`/`38`/`4`/`1`/`1`), a width-distribution table (`4` B → `100`, `8` B → `42`, `0` B → `38`, …), a `3,950` B
+sum of fixed non-zero payloads, an explicit `38`-opcode header-only list, the `293` vs `3` decomposition of the fixed
+non-zero `296` (`6212`/`9157`/`9158` carry a trailing NUL-terminated string), `44` distinct widths (`43` non-zero), and
+the `char[33]` landmarks (`4` pure `41` B cells: `6174`/`6314`/`6315`/`6712`; `28` more with var rows). **Not one of
+those numbers had ever been checked by a tool.**
+
+Pass 100 adds `s2c-payload-census.py`: it parses the three §1 master tables, classifies every `Payload` cell, and
+asserts — per volume header count, hex⇔opcode, `527` headings vs `526` rows with the whitelisted `6030` duplicate — every
+number above, then parses Vol `10`’s own class and distribution tables so the two can never drift in either direction.
+Everything reproduces: `139`/`152`/`235` rows, `293` pure `N` B + `3` string-tail cells = `296`, `3,906` B pure + `44` B
+string fixed parts = **`3,950` B**, the documented `38`-opcode zero list verbatim, both Vol `10` §9.2 tables, and zero
+unclassifiable cells. This is a **hardening, not a defect**; the tally is unchanged.
+
+Two new mutation cases prove the guard is live: `1302` flipped to `4` B (header-only corruption) and Vol `10`’s
+`296` → `297` (document drift). The suite stood at `41` then, all caught. This pass adds no defect.
+
+## 5S. The C2S 395-handler premise is now a tool as well
+
+Vol `11` round-trips “the `395` handlers whose master-table cell is a plain `` `N` B ``” and never checks one: `395`
+entries (“`395 entries, Vol 3-4 sec 1`”), `395/395` round-trips, the largest body `2,049` B (`C2S 20002`,
+`2049` B / `0x801` ⇒ `2,057` B frame), the uncoded `0`-B handshake pair `C2S 2/10/12`, and the (then `18`, now `19` since Pass 105 reclassified `9156`) excluded senders
+whose cell is `K + ΣM_i·count_i` (`5001`…`32109`). Vol `10`’s frame-layer-harness row and the SPEC’s `729/729` rest on
+the same number. **Nothing had ever verified that the cell classification it relies on is correct.**
+
+Pass 101 adds `c2s-payload-census.py`: it parses the Vol `03`/`04` §1 master tables (`247` + `166`, header-matching),
+requires `413` rows / `413` distinct opcodes, hex⇔opcode, and an exact match between the documented detail headings and
+the master opcode set — then classifies every `Payload Size` cell. Exactly `395` are plain `` `N` B `` (including
+`2`/`10`/`12` at `0` B) and exactly `18` are variant/formula cells, their opcode set pinned to
+`{5001, 5509, 6035, 6143, 6147, 6211, 6310, 6316, 6382, 6440, 6444, 6450, 7900, 8019, 9302, 10021, 32107, 32109}` —
+the four Vol `11` does not spell out (`6316`, `6440`, `6444`, `6450`) being hidden in its own “…”, and every named op
+accounted for. The worked numbers reproduce: the largest plain body is `2,049` B (`C2S 20002`), frame `2,057` B;
+`0x801 = 2,049` ✓. Everything reproduces exactly — this is a **hardening, not a defect**; the tally is unchanged.
+
+Two new mutation cases prove the guard is live: `7900`’s variant cell flipped to a plain `4` B cell (counts `395`→`396`)
+and `15001`’s hex nudged `0x3A99`→`0x3A9A` (hex⇔opcode). The suite stood at `43` then, all caught. This pass adds no defect.
+
+*(Pass 105: the census gained two further checks — `[E]` every backtick-anchored literal in a master cell must appear in its detail section, and `[F]` every formula in a subsystem cell must match its section modulo the `N` ↔ `count`/`peerCount` alias — and `9156` was reclassified (plain `395 → 394`, variant `18 → 19`); the `7900` mutation’s baseline moved with it (`394 → 395`). See `§5V`.)*
+
+## 5T. The `6708` closed form is now re-derived, not asserted
+
+Vol `08` §4.0.2 printed forty-one RX rows that sum to `102 + 48·N` (`+ 8` in TW) — while its own master
+table, the §4.0.2 summary row, the invariant box, Vol `01` and SPEC §14 all said `98 + 44·N` with a
+`>= 118` B floor that nothing could produce. `p2p-6708-verify.py` re-derives the closed form from those
+rows (prefix, stride, tail) and requires every surface to agree on the corrected one; `AUDIT-pass27.md`
+keeps the historical figure, and the in-volume correction note is marked `formerly documented`. The
+suite stood at `45` going in; two new cases bring it to `47`, all caught. This pass adds defect `38`.
+
+## 5U. The deriver’s runtime-width residual is now printed and pinned
+
+The payload-length deriver has always *collected* the writer calls whose size is not a literal; it
+just never said so, and nothing could fail if that list changed. Pass 104 measures it: exactly **`4`**
+uncounted widths in **2** builders — `1101` (fn `0x00A30000`, two `sub_C6F530` calls) is `L_s` (stage
+blob) and `L_p` (per-lobby path), the runtime terms of Vol `08`’s `40 + L_s + Σ(4 + L_p)`; `1244`
+(fn `0x00A4C900`, two `sub_C6F0E0` RX-family reads inside a TX window) is the echo builder that opens
+a composer, stashes two bytes of the incoming frame in `this+64` and emits zero composer writes. The
+deriver now prints the residual table, carries a falsifiable `--expect-uncounted N` guard (`1` on
+drift), and a new mutation case appends a dead builder whose only writer is a runtime-width
+`sub_C6F530` (residual `4 → 5`). Hardening, not a defect — the suite stood at `47` going in and is
+now `48`, all caught. The defect tally is unchanged at `36`.
+
+## 5V. The C2S §1 summary cells are now checked against their own detail sections
+
+Every pass re-derived the detail sections from the listing; every pass left the
+§1 summary tables — the page a reviewer skims first — unexamined, and they had
+drifted from their own sections. Pass 105 ran the census’s new coverage checks
+(`[E]`: every backtick-anchored literal in a master cell must appear in the
+section’s `Payload Length:` lines — a cell may not promise sizes its section
+cannot back; `[F]`: every formula in a subsystem cell must match its section
+outside the heading line, modulo the `N` ↔ `count`/`peerCount` alias used by the
+summaries) and found **nine** disagreements, each corrected and re-verified
+against the binary:
+
+- `Vol 03` `1003` — `250` B / `262` B w/ PCBang existed nowhere (`246`/`226`/`176`) (defect `39`)
+- `Vol 03` `6053` — `15`/`19` → `17`/`21` B, both senders’ staging buffers are `17` B (defect `40`)
+- `Vol 03` `6440` — `7 + strLen` → `8 + strLen` B (defect `41`)
+- `Vol 03` `6892` — `12`/`16` → `6`/`7` B (defect `42`)
+- `Vol 04` `8005` — phantom `9` B dropped; `8`/`12`/`13`/`14`/`21` B documented forms only (defect `43`)
+- `Vol 04` `8007` — phantom `` `0 + 4*1` B (Dynamic) `` clause dropped; all four paths send fixed `4` B (defect `44`)
+- `Vol 04` `9156` — `15`/`19` B (the `+0x0F`/`+0x13` offsets misread as sizes) → `20 + msgLen` B; the row was reclassified formula/variant, census plain `395 → 394`, variant `18 → 19`; Vol `11`’s executed `395 / 395` is retained as the historical record (defect `45`)
+- `Vol 03` `6069` — flat `21` B implies a discrete variant that does not exist; cell rewritten as the full sub-form enumeration (defect `46`)
+- `Vol 04` `32107` — `12 + 23*N` → `12 + 41*N` B in both the subsystem cell and the `### C2S `32107`` heading (41-B per-peer records; Vol `10` and the master cell already agreed) (defect `47`)
+
+…and the inventory’s Defect-tally ledger row, still advertising `35` through
+Passes 103–104, now reads `46` (defect `48`). The census prints the two new
+coverage tables and fails on any it cannot satisfy; the evidence files are
+byte-identical and all prior figures stand. Two new mutation cases pin the
+checks: `6053`’s cell re-promising `15` B must make `[E]` exit `1`, and
+`32107`’s heading reverting to `12 + 23*N` must make `[F]` exit `1`. The suite
+stood at `48` going in and is now `50`, all caught. The defect tally moves
+`36 → 46`.
+
+## 5W. The P2P closed forms are now verified on every surface
+
+Pass 105 left the five non-`6708` closed forms in Vol `08` §4.0.2 unpaired with
+any tool (Pass 103’s `p2p-6708-verify.py` covered only `6708`). Pass 106
+added `tools/p2p-closedforms-verify.py`: it pins `1101`/`1300`/`6601`/`6704`/
+`6707` across the five surfaces that quote them (Vol `08` master row, Vol `08`
+§4.0.2 row, Vol `08` detail section — token-normalised, so `2 * slotCount`,
+`2 × slotCount` and `2 · slotCount` compare equal — plus Vol `01`’s
+frame-table note and SPEC item `35`), re-derives the `6707` record from its
+RX rows (`26` fields of `4` B each tiling `+0x04+104*i+0x00..+0x64`, `24`
+`float32`, one `int32` prefix), and bans the worked example that broke.
+
+It found one: the §4.0.2 `6707` row explained `104` B per player as
+`u32 playerId + u32 flag + 23 × u32 stats` — an arithmetic contradiction
+(`100` ≠ `104`) and a schema contradiction (the rows say `24 × float32`).
+Corrected (defect `49`). The other four decompositions re-check clean.
+
+Two new mutation cases pin the guard: re-adding `23 × u32 stats` must make
+`[A]` exit `1`, and Vol `01`’s `6707` closed form flipping to `4 + 100·N`
+must make `[C]` exit `1`. The suite stood at `50` going in and is now `52`,
+all caught. The defect tally moves `46 → 47`.
+
+## 5X. Hardening: every detail heading states its own opcode, cross-document
+
+Pass 106 left one transcription of the opcode space unchecked: the detail
+headings themselves (`### S2C `1302` (`0x0516`)`). The §1 master tables’
+`hex == opcode` guard covers the table; the headings are a second,
+independent transcription nothing read. Pass 107 adds
+`tools/heading-hex-verify.py`: it censuses all `1051` headings by plane
+(`413`/`527`/`111`), requires `hex == opcode` on each, requires the distinct
+`(plane, opcode)` heading set to equal each master table’s set (P2P := Vol
+`08` rows whose plane cell is not `C2S`/`S2C`; the `6030` duplicate stands),
+requires every TCP-tagged Vol `08` master row to name an opcode documented
+somewhere (`Vols 03–07`, or Vol `08` §2.2 for the `9000`–`9009` Observer
+range), and requires every Vol `08` master-row hex to be its opcode — the
+only master table nothing else hex-checked. All `1051` headings and `135`
+Vol `08` rows re-verify clean; this pass adds **no** defect.
+
+Two new mutation cases prove the guard is live: a C2S heading’s hex nudged
+`0x03EB → 0x03EC` fails `[B]`, Vol `08`’s Observer `9001` row nudged
+`0x2329 → 0x232A` fails `[E]`. The suite stood at `52` going in and is now
+`54`, all caught. The defect tally is unchanged at `47`.
+
+## 5Y. Hardening: Vol 09's wire identities, cross-document
+
+The two out-of-band binary protocols in Vol 09 — the `errorreport.dll`
+crash-upload TCP (`10001..24003`) and the `CTricodClient` IGA `STATUS`
+opcodes (`2, 4, 5, 6`) — had never been re-derived or cross-checked against
+SPEC, whose component accounting (`413+526+1+9+6+4+111+4 = 1,074`) rests on
+both. Pass 108 adds `tools/vol09-wire-verify.py`: the crash-TCP table is
+exactly the documented six (directions `C2S`/`S2C`, `hex == opcode`, prose
+`ERR` pairs agree, `errorreport.dll` S2C switch `0x10003720` cited by both
+SPEC and Vol 09), the IGA `STATUS` table is exactly `{2, 4, 5, 6}` (matching
+the §9.2 prose and SPEC's headline), SPEC's transport-table row lists the
+six with the 3+3 split and item 12's walkthrough names all six, and Vol 09's
+hardcoded constants are self-consistent (`108`=`0x6C`, `4101`=`0x1005`,
+`19001`=`0x4A39`, `16384`=`0x4000`, `268`=`0x10C`, `16116`=`0x3EF4`,
+`5202`=`0x1452`). All clean: hardening, not a defect. The component-total
+math stays where Pass 57 put it (`totals-reconcile.py`).
+
+Two new mutation cases prove the guard is live: `24001`'s hex nudged
+`0x5DC1 → 0x5DC2` fails `[A]`, the IGA `STATUS` table's `6` promoted to `7`
+fails `[C]`. The suite stood at `54` going in and is now `56`, all caught.
+The defect tally is unchanged at `47`.
+
+## 5Z. Hardening: the Observer TCP plane, verified on every live surface
+
+The Observer plane (`9000`–`9009`) is the only transport whose component
+accounting lived entirely in one Vol `08` table plus two SPEC rows. Pass 109
+adds `tools/observer-tcp-verify.py`: Vol `08` §2.2's table is exactly the
+documented nine (the reserved gap `9003` is absent, directions `C2S`
+`{9000, 9002, 9004, 9009}` / `S2C` `{9001, 9005–9008}`, size cells `0/8/
+5 + frameLen` and `12/5 + frameLen/0`, `hex == opcode`), SPEC's transport
+table lists the same two sets verbatim (`4` + `5`, matching the headline's
+`4` Observer `C2S` / `5` Observer `S2C` and the Vol `08` component line's
+`9`), §2.2.1's `12 × 12` slot-clear identity holds (`720895` == `0x000AFFFF`,
+`FF FF 0A 00` little-endian), and SPEC / Vol `08` name the same RX family
+(`0x00B0BE80` switch + `0x00B0B290` receive loop). All clean: hardening,
+not a defect. The withdrawn Pass-27 `900x` "absent opcodes" claim stands
+withdrawn — the check-2 table (VA attribution, not presence) is what
+remains flagged.
+
+Two new mutation cases pin the guard: `9001`'s hex nudged `0x2329 → 0x232A`
+fails `[A]`, SPEC's Observer `S2C` cell shrunk `5 → 4` fails `[B]`. The
+suite stood at `56` going in and is now `58`, all caught. The defect tally
+is unchanged at `47`.
+
+## 5AA. Hardening: Vol 09's packed-table wire carriers, cross-document
+
+The pak catalogs in Vol `09` §6.5 are the specification's table of which
+wire opcodes carry each packed-table ID, and every carrier band in it was
+wrong: nonexistent opcodes (`S2C 6112`, `S2C 6134/6136/6138`, `S2C 6860`–`6872`,
+`S2C 6880`–`6889`, `S2C 8490`–`8499`, `S2C 6022`, `S2C 7005`, `S2C 5003`/`5004`,
+`S2C 6001`, `S2C 6899`, `S2C 3411`), wrong directions (`6025` is `S2C`, `6880`
+and `6882` are `C2S`, `32102` is `S2C`), or advisories and pushes that carry
+no such field (`8008`, `7004`, `7006`). Defects `50`–`60` fix them all from
+the sender/dispatcher census: `C2S 7303`/`S2C 7304` (load progress, Vol `10`
+§6.1), `C2S 6892` + `S2C 6017`/`7084`/`7090` + the `6065`/`6351`/`6361`
+purchase family (ItemCode), `C2S 6040`/`S2C 6041` (StageIndex), `C2S 15007`… ↔
+`S2C 15008`… (quest family), `S2C 6803`–`6828` / `C2S 6800`–`6830` (coach
+cards), `S2C 6114`–`6122` + `S2C 6030` bitmasks (skills), `C2S 6131`/`6133` +
+`S2C 6130`/`6132`/`6135` (training), `C2S 9110` (action/emote), `C2S 8043`… ↔
+`S2C 8044`… + `P2P 1101`/`1103` (FaceID ≥ 9). Defect `59` also corrects the
+`actionslot.txt` `Code` upper bound (`20100111` → `20200016`), verified
+against the extracted `text_data.pak` (`87` rows, `20200011..20200016` = the
+`6` `基本連動示威` linked-taunt records).
+
+Vol `01`/`02`/`07`/`10` carry the same class at the prose layer (defects
+`61`–`66`): the Game→Zone handoff was documented as `S2C 1004`/`S2C 6007`
+(neither carries an IP/port — `1004` issues the `char[21]` UKey on its success
+path, `6007` is the Channel List Table) and `S2C 9185` as a bare advisory with
+two "byte-identical" handlers; the `IPv4String`/`RoomName`/`RoomPass`/`UKey`/
+`ClubName`/`URLString` rows named opcodes that do not exist, in the wrong
+direction, or are not carriers; Vol `09` §2.1/§5.1 attributed the club
+emblem/logo download (`0x005B7A60`) to `Option.ini` `[CLUBLINK]` and invented a
+"Directory-Sharded Static CDN Mode" — the binary contains no `Option.ini`
+literal, and the real path reads `T_URL_EMBLEM_02`/`T_URL_LOGO_02` from the
+text string table (bare tokens in `TW 2013-04-16`), so `URLDownloadToFileA`
+fails and the UI falls back to `ui_club/clubmark.png`.
+
+Pass 110 adds `tools/pak-carrier-verify.py`: `[A]` Vol `09` pak-catalog rows
+carry the corrected carriers; `[B]` §5.1 documents the `T_URL_EMBLEM_02`/
+`T_URL_LOGO_02` string-table path with the bundled `clubmark.png` fallback
+(the invented CDN-shard section is gone); `[C]` the `[CLUBLINK]` row never
+attributes `0x005B7A60`; `[D]` Vol `07`'s `S2C 9185` heading is Game Server
+IP/Port Redirect; `[E]` Vol `01` cites `S2C 9185` for the handoff; `[F]` Vol
+`10` §6.1 cites `C2S 7303`/`S2C 7304`; `[G]` Vol `02`'s string-buffer rows
+cite direction-correct opcodes. Two new mutation cases pin the guard:
+`S2C 6135` → `S2C 6138` (nonexistent carrier) fails `[A]`, the `S2C 9185`
+heading reverted to `Advisory` fails `[D]`. The suite stood at `58` going in
+and is now `60`, all caught. The defect tally is `64`.
+
+## 5AB. The `0x005C8FB0` "stub" was the option loader (Pass 111)
+
+The audit kept coming back to the same two functions, and both times the volumes had written
+prose the binary could not support:
+
+**`0x005C8FB0`** — cited since Pass 42 as an empty `return this;` stub. In the listing the
+body is `{ ; }`, so every listing-level sweep this session ran treated it as dead. The binary
+is a `GetPrivateProfileIntA` loop: it reads `.\clientoption.opt` `[CLIENTOPTION]` and re-stores
+**`119`** `int32` slots, each with its constructor value as `nDefault` (e.g. slot `95`
+`m_Udpsizepacking` is re-read with default `1`). `tools/option-loader-keys.py` verifies this
+from machine code: `119` `call dword ptr [0x106D16C]` (the IAT entry) sites, section string
+pinned to `CLIENTOPTION` and file string to `.\clientoption.opt`, stores mapped to the
+`CClientOption` block. `WinMain` (`0x005C9EF0`) calls it **first** (call site `0x005C9F03`).
+This refutes the "immutable after construction" phrasing in Vol `01`/`02` (defects 67, 68):
+on a stock install (the audited `TW 2013-04-16` tree, which ships no such file) the block keeps
+every constructor value; a developer opt file can retune any of the `119` at startup.
+Slot `158` (`opt_idx_158`, the float32 gate) is never written by the loader — the only
+absolute store in `.text` is the constructor's `mov dword ptr [ecx + 0x278], 0` at
+`0x00AE9567` — so gate 2 survives any such file. Gate 1 (slot `95`) is opt-reloadable but
+defaults to `1`.
+
+**Vol `07` §8002** — this pass also added `tools/vol07-8002-quote-check.py`, which verifies
+every quoted listing line in the §8002 tables against the cited function. Its first run found
+one not-found row (defect 69): the doc claimed `memcpy(&v44, (const void *)a2, 4)`; the listing
+reads `sizeof(v44))`. Corrected, and the checker now exits `0` (`72`/`72` rows verbatim).
+Reading the cited handler bodies side by side also showed Schema 1 had silently merged two
+non-identical functions behind one schema (defect 70); the divergence is now documented in
+place instead of implied.
+
+**Gate census, closed in machine code** — `tools/pe-gate-compare-forms.py` enumerates every
+absolute reference to both gate globals and classifies it. Gate 1 (`dword_11B696C`,
+`m_Udpsizepacking`): `15` references — `13` `cmp dword ptr [0x11b696c], 0` + `je`, and exactly
+`2` `mov`s in the loader (`0x005C9A87` address-of, `0x005C9A9E` store). Gate 2
+(`dword_11B6A68`, `opt_idx_158`): `125` references, **all** `cmp $0x0` + `je`. **`138`/`138`**
+comparisons are against `0` and branch `je`; **zero** stores to either gate exist outside the
+loader. The `4`-site gap between the listing's `121` and the machine code's `125` is four
+byte-identical folded arms the decompiler does not print — `sub_A1DE50`, `sub_A38F80`,
+`sub_A547D0`, `sub_A54900`, each confirmed to carry a gate test the listing omits. The arm
+rule needs only the constructor values: `11B696C = 1` → `if` (float16), `11B6A68 = 0` →
+`else` (full float32). The §36.4 caveat in `AUDIT-inventory.md` (arm form verified against the
+listing only) is closed, and the `135`/"`122` cmp" windowed-scan numbers there are superseded
+in place.
+
+Defect tally goes **`64 → 69`** (defects `67`–`71`; `71` is the `pe-gate-compare-forms.py` exit-code bug Pass 111 found by running the suite before trusting its "all caught" line — defect `71` means only one of Pass 110's `60` was not actually caught, and it is now). The mutation suite is unchanged at
+**`60`**, genuinely all caught (re-run after the fix: `60` `caught`, `exit 0`).
+
+## 5AC. The `ADV` row census, re-derived (Pass 112)
+
+Pass 36 §12.4 left one task deliberately undone: *tag each `ADV` row as absolute or stepping*
+(`1,646` rows; "a mechanical edit of `1,646` rows… should be done in one pass with a reviewer,
+not folded into an audit"). This pass does the blocker-free half of that — it proves,
+mechanically, what the `ADV` census actually is, and it fixes the one number the spec
+printed that did not reproduce (defect `72`). It does **not** do the blanket per-row rewrite;
+that edit is still open, with full review, if the spec audience wants per-row markers.
+
+What changed:
+
+- **New tool `tools/adv-convention-check.py`.** Classifies every `ADV` detail-table row in
+  Vols 5–7 (`Vol 03`/`04` are C2S and carry one occurrence in prose each — their headers, not
+  their tables, mention `ADV`) from the **quoted assignment's left-hand side** — the exact
+  rule the volumes' header note states — as `ABS` (`Src` with a constant-tail increment,
+  `4,229`), `DYN` (`Src` with a runtime-dependent increment — `strlen(...)`, `vNN`, `Size`,
+  `4,427` total ⇒ `→ +0xNN` is only the constant tail; no absolute position exists there; the
+  tool prints all `47` rows), `STEP` (second variable — `151`) or `UNCLASSIFIED` (`0`).
+  All five numbers are pinned; any drift exits `1`. The quote anchor is the **last non-empty
+  cell** of the row (first backtick inside it), so a trailing parenthetical containing
+  backticks (Vol `07`'s `Src = a2 + 1;` (`a2` is …)` row) cannot misclassify.
+- **New mutation case.** `adv-convention-check: byte-cursor ADV quote flipped to second
+  cursor` — Vol `07`'s lone parenthetical `ADV` row has its quoted LHS flipped
+  (`Src = a2 + 1;` → `v99 = a2 + 1;`); the pinned census refuses (ABS `4,229→4,228`,
+  STEP `151→152`). Suite `60 → 61`, all caught (re-run).
+- **The five Vol headers now state the tool-derived split** instead of the Pass-35 figures
+  `1,078`/`568`/`1,646`, which no partition of the shipped tables reproduces — see
+  `AUDIT-inventory.md` row `7.2` ("Field-semantics ambiguities", ambiguity `2`), updated likewise.
+- **`AUDIT-pass27.md` is kept verbatim.** Its §11.2/§12.4 figures are the record of what
+  Pass 35/36 measured; the volumes' headers, which are the live reading note, were wrong — not
+  the pass log's history. Pass 36's conclusion stands untouched: the offsets are right, the
+  notation was under-specified, and the under-specification is what produced the phantom
+  discrepancies; the only new fact Pass 112 adds is that the *numbers printed in the reading
+  note itself* were never measured on the shipped tables.
+- The advertised defect tally goes **`69 → 70`** (defect `72`, numeric); the offset axis itself
+  is untouched — `97.0 %` coverage stands and the `55` runtime-cursor rows remain the
+  documented theoretical limit from Pass 36. The blanket `4,427`-row tagging remains the one
+  carried-forward annotation TODO, now with a checker that will enforce it if it is done.
+
+## 5AD. The "CRT dynamic initializer" claim, bounded (Pass 113)
+
+Vols 01 and 02 had stated — in plain prose — that the TW `CClientOption`
+(`dword_11B67F0`) is initialised at startup "by the CRT dynamic initializer
+`sub_105CE60` (`0x0105CE60`)". Traced startup order in this image does not
+exist: `FreeStyleU_DEVM.exe` is VM-packed (AddressOfEntryPoint `0xBE1556`
+dispatches through an absolute `jmp [table]` sequence at `0xFE1556`; the
+`EXCEPTION` and `LOAD_CONFIGURATION` directories are empty; `.reloc` is
+absent; the first `.rdata` bytes are a packed jump-stub array), and no x86
+instruction anywhere references the static-ctor table. What is measurable at
+rest is the table itself, and that is now pinned by
+`tools/crt-init-table.py` (exit `0`):
+
+- the VA `0x0105CE60` occurs exactly once in the file, at `.rdata` `0x0106DC00`
+  (file offset `0xC6DC00`);
+- the zero-terminated group at `0x0106DBB0` holds aligned `.text` ctors —
+  `0x0105BB40`, `0x0105BB60`, `0x0105BBB0`, `0x0105BC00`, `0x0105BC30`
+  (CLogicBall family, decompiled as global-object ctors) — and the dword after
+  the entry is `0x0105D370` (`CSecureManager` ctor);
+- the listing body of `sub_105CE60` is exactly `return sub_AE8E10(&dword_11B67F0);`
+  — the `CClientOption` ctor call on `dword_11B67F0`;
+- the image is not a headers-validated MSVC layout (entry replay table,
+  absent directories) — consistent with VM packing, under which the startup
+  walker is VM bytecode, not x86.
+
+So the attribution is **correct as an inference and unprovable as a traced
+fact**, and the volumes now say exactly that (defect `73`). Two caveats an
+emulator author must internalise: (1) every "startup order" property this
+file asserts about the game comes from the same static analysis of a
+VM-packed image, and none of it is recoverable by watching a call chain at
+runtime either — only the wire behaviour and the pinned evidence survive;
+(2) the VM packer is the reason several previously-verified claims are
+*statable only from machine code* — the option-loader, gate census and this
+table are the pinned ones. The defect tally goes **`70 → 71`**; the mutation
+suite is now **`62`**, all caught.
+
+## 5AE. The `/ASRY` leftover echo, hunted down (Pass 114)
+
+`AUDIT-inventory.md` §3.2/§27.2 have correctly documented the self-recovery
+switch since Pass 57 — the string never exists as bytes in the file; it is
+six `movb $imm8` immediates assembled on the stack at
+`0x00CCEF45`–`0x00CCEF68` — but the inventory's own §6 current-state table
+kept the pre-Pass-57 verdict (\`0\` occurrences anywhere, "unresolved") —
+exactly the stale-surface shape as defects `48`, `72`. Verified byte-for-byte
+(`0xC6 0x85 … 0x2f/0x41/0x53/0x52/0x59/0x00` → `/ASRY\0` at
+`-0x534..-0x52F(%ebp)`) and pinned by `tools/asry-check.py` (new mutation
+case: immediate `2F` flipped to `30` in the replica must be refused — the
+`.imm8` pair no longer spells `/`; suite `62 → 63`, all caught). Vol `02`
+and Vol `09` already carried the correct text; only the inventory cell was
+stale. The defect tally goes **`71 → 72`**.
+
+A sweep of the other current-state scarcity claims ("`0` occurrences",
+"absent from every binary", "not compiled anywhere", "fabricated") found
+no further stale cells outside pass-log history; every remaining statement of
+that shape is accurate against its own detail section.
+
+## 5AF. The mutation suite grows again (Pass 115)
+
+The `tools/` inventory (`43` Python files) went into Pass 115 with six tools
+carrying no mutation coverage: `gate-site-census.py` and `slot-disp-scan.py`
+(informational by design — `return 0` everywhere, a mutation case cannot turn
+them red, so they stay out), and the four exclusion-worthy verifiers below.
+Each new case corrupts exactly one piece of evidence and requires the tool to
+exit `1`:
+
+| case | corrupts | caught by |
+| --- | --- | --- |
+| `_vol07_8002_quote` | `Vol 07` §`8002` first `READ` quote rewritten to an unlisted form | `vol07-8002-quote-check.py` — NOT FOUND → exit `1` |
+| `_vol07_9142_quote` | `Vol 07` §`9142` `v6 = *a2;` quote rewritten | `vol07-9142-quote-check.py` — NOT FOUND → exit `1` |
+| `_optkey_pak` | one `.rdata` byte of the `m_Client_pak_use` key string (`fo` `0xC85DB8`, `'m'`→`'n'`) | `option-loader-keys.py` — `slot 0` mismatch → exit `1` |
+| `_singleton_loader_redirect` | loader store at `0x005C8FDB` redirected `0x011B67F4` → `0x011B7FF4` (out of the `828`-B CClientOption block (`0x011B67F0`–`0x011B6B3F`)) | `singleton-store-scan.py` — loader census `119 → 118` → exit `1` |
+
+The `.rdata` flip uses a direct file offset, not the `patch()` `.text`
+`va-0x400000` convention, precisely because that convention only holds for
+`.text`. All four cases were probed against scratch copies
+(`/tmp/poc115*`) before inclusion: each turned the target tool red with the
+expected failure; none was included unverified. The suite is now
+**`67`, all caught**; the tally line at the end of this file is authoritative.
+
+Two of the six remain informational; the suite stays honest about which tools
+can refuse and which only report.
+
+## 5AG. A fourth cell of the `/ASRY` class (Pass 116)
+
+Pass 114 corrected the `AUDIT-inventory.md` §6 cell, stated in its own report that
+Vol `02`/`09` already carried the right text, and added defect `74`. **That
+statement was wrong.** A follow-up sweep found Vol `02` §5.1 still carrying the
+pre-Pass-57 verdict in a parenthetical: correct that `0x00CCD686` is a code VA,
+then the withdrawn claim — `0` occurrences in every binary,
+"should not be relied upon” — which directly contradicts §1 of the same volume
+(verified Pass 55) and `tools/asry-check.py`. The cell is now corrected.
+
+This is recorded as defect `75`, the same class as `39`–`50`, `72` and `74`
+(surface stale while detail section was fixed), and it is logged here rather
+than folded into `74` so that the defect table re-derivation stays honest.
+The registry sweep also confirmed every remaining `/ASRY` occurrence is now
+correct (Vol 02 §1, Vol 09 hardcoded-constants row — function-entry attribution
+consistent with `§3.2` — and the historical `AUDIT-pass27.md` line, retained
+verbatim by rule). The registry-stated Vol `02` coverage in Pass 114's commit
+text is superseded by this note.
+
+## 5AH. The inventory front-matter was four passes stale (Pass 118)
+
+The same sweep that produced defects `74`/`75`, run one level further out,
+found `AUDIT-inventory.md` `§1 Summary` still advertising its Pass-42-era state:
+
+1. **Confirmed defects (fixed) = `12`** — the §2 window only. Defects `17`–`75`
+   live in this register; the standing figure is re-derived by
+   `tools/gap-register-verify.py` from the table above and cross-checked
+   against SPEC §3A. The cell now reads `74` (73 at the time of the find, plus
+   this defect).
+2. **§3.2 was labelled "withdrawn as a false positive (Pass 55)"** in §1's
+   open-defect cell and `§3.2`'s own heading called `ASRY` a **FALSE POSITIVE** —
+   Pass 55 was not a false positive; Pass 56 (failed to reproduce, 4 KB search
+   window) was the wrong pass, Pass 57 re-established Pass 55, and Pass 114
+   machine-pinned the immediates. Both surfaces now read resolved.
+
+The front-matter now carries a standing boundary note (Pass 118): `§2`, `§5`,
+`§11`, `§26` are dated to their originating passes and retained as records; the
+standing tallies are `§8`'s and this register's. Nothing else was found stale.
+
+## 6. What this register does *not* claim
+
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`67`, all caught** (re-verified Pass 115), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+
+It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
+means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
+cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
+
+**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `67` mutation cases, all caught.**
