@@ -111,7 +111,11 @@ def main():
             cited.setdefault(run.upper().zfill(8), set()).add(os.path.basename(f))
 
     print('\n[B] every cited sub_ address resolves')
-    chk(len(cited) == 1165, '1,165 distinct short-form addresses cited (got %d)' % len(cited))
+    # pinned count, re-audited when the volumes legitimately gain citations.
+    # Pass 130 added five: the four empty base slots §4.1 now names
+    # (00978B20, 009850D0, 009850E0, 009850F0) and 00985100 -- all five confirmed
+    # function boundaries before the pin moved.
+    chk(len(cited) == 1170, '1,170 distinct short-form addresses cited (got %d)' % len(cited))
 
     phantom = []
     interior = []

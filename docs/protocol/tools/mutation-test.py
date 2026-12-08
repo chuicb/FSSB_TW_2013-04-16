@@ -1037,6 +1037,66 @@ def _omt_phantom(r):
     edit(r, p, o.replace(a, '| `11` | `"$OMT %d"` | `0x00AE80A0` |', 1))
 
 
+def _stub_discard(r):
+    # §4.1 used to say the overridden opcodes could be discarded; the register
+    # now scopes each to its empty base slot. Reinstating the blanket claim must
+    # fail the census.
+    p = 'docs/protocol/AUDIT-gap-register.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '**The three genuine ones are `7095`, `8302` and `9000`**'
+    assert o.count(a) == 1, 'the genuine-stub sentence is not unique'
+    edit(r, p, o.replace(a, 'A re-implementation `8204` `may be accepted and discarded`; '
+                            'they change no state.\n\n' + a, 1))
+
+
+def _stub_override_row(r):
+    # Vol 01's dispatcher matrix is the evidence for the base slots. Marking one
+    # override slot as the no-op instead must be caught.
+    p = 'docs/protocol/01-transports-framing-and-crypto.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '| `+304` | `8202` | `0x00978AD0` *(no-op)* | `0x00978AD0` *(no-op)* |'
+    assert o.count(a) == 1, 'the 8202 dispatcher row is not unique'
+    edit(r, p, o.replace(a, '| `+304` | `8202` | `0x00978B30` *(no-op)* | `0x00978AD0` *(no-op)* |', 1))
+
+
+def _c2s_size(r):
+    # Vol 03's `memcpy(v13, Src, 0x29u)` is verbatim listing text; an off-by-one
+    # in the size must not pass as a "size substitution".
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    # the same first row appears in several variants; anchor on the section
+    # heading so exactly one occurrence can be mutated
+    # §1003 carries three variants and each opens with the same row; bound the
+    # slice to variant 1 so exactly one occurrence can be mutated
+    sec = o[o.index('### C2S `1003`'):o.index('- **Variant 2 Sender')]
+    a = '| `+0x00` (`+0`) | `char[41]` (`41` B) | `memcpy(v13, Src, 0x29u);` |'
+    assert sec.count(a) >= 1, 'the 1003 variant-1 first row is missing'
+    edit(r, p, o.replace(sec, sec.replace(a, a.replace('0x29u', '0x2Au'), 1), 1))
+
+
+def _c2s_var(r):
+    # a fabricated decompiler local the cited function never declares
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    sec = o[o.index('### C2S `1003`'):o.index('- **Variant 2 Sender')]
+    a = '| `+0x00` (`+0`) | `char[41]` (`41` B) | `memcpy(v13, Src, 0x29u);` |'
+    assert sec.count(a) >= 1, 'the 1003 variant-1 first row is missing'
+    edit(r, p, o.replace(sec, sec.replace(a, a.replace('v13', 'v999'), 1), 1))
+
+
+def _c2s_cites(r):
+    # drop the sender VA line, so the section cites no function and its rows
+    # cannot resolve at all
+    p = 'docs/protocol/03-tcp-c2s-opcodes-00002-07099.md'
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = ('- **Variant 1 Sender VA(s):** `0x005F5330`, `0x00623490`, '
+         '`0x007117B0`, `0x00A735D0`  ')
+    sec = o[o.index('### C2S `1003`'):o.index('- **Variant 2 Sender')]
+    assert sec.count(a) == 1, 'the 1003 variant-1 sender line is not unique'
+    edit(r, p, o.replace(sec, sec.replace(a, '- **Variant 1 Sender VA(s):** '
+                                          '*(none)*  ', 1), 1))
+
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1065,6 +1125,11 @@ CASES = [
     ('literal-provenance: build token back in .data with 13x', 'literal-provenance-census.py', _literal_section),
     ('literal-provenance: //rt gate phantom 0x00811150 restored', 'literal-provenance-census.py', _rt_phantom),
     ('literal-provenance: $OMT literal cited at sub_AE80A0', 'literal-provenance-census.py', _omt_phantom),
+    ('stub-override: blanket discard claim restored', 'stub-override-census.py', _stub_discard),
+    ('stub-override: base slot VA moved to a non-stub', 'stub-override-census.py', _stub_override_row),
+    ('c2s-quote: size off by one', 'c2s-quote-census.py', _c2s_size),
+    ('c2s-quote: fabricated decompiler local', 'c2s-quote-census.py', _c2s_var),
+    ('c2s-quote: section cites no function', 'c2s-quote-census.py', _c2s_cites),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
