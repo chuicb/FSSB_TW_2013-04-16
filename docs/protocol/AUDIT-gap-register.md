@@ -97,6 +97,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 91 | **Volume 01 §7's variable-opcode `B_COM_SEND` list named a non-function and two vague "`sub_4xxxx`" wrappers.** The census it summarises is otherwise exact — re-derived independently: `946` literal call sites and `410` distinct opcodes both match to the digit, and the opcode range is `2..40002`. What was wrong is the `5`-site claim: there are `4` variable-opcode sites, all `sub_C6E600`, namely `sub_647D60` (`a1`), its byte-identical sibling `sub_836BF0` (`a1`), and the two P2P dispatch decomposers `sub_9898B0` / `sub_A28000` (`v8`, taken from the received frame's `v12 == 7` arm). The text's `sub_647E80` **is not a function boundary at all** — `0x647E80` falls inside `sub_647D60`, whose single `sub_C6E600(a1, …)` call is the very site the text was describing, so the correct name and the phantom name refer to the same call. "two `sub_4xxxx` wrappers" pointed at nothing: the remaining addresses are `0x836BF0`, `0x9898B0` and `0xA28000`, none of which is in the `0x4xxxx` range. Corrected in §7 with the reason; `tools/bcomsend-census-check.py` re-derives the counts, the four boundaries, and the fact that `0x647E80` has no boundary | **doc / tool** | fixed |
 | 92 | **Volume 01 §4's shipped `encode_fssb_f16` snippet did not match `sub_9A7F70`, and contradicted the table printed on the same page.** The encoder masked the exponent with `(exp4 & 0x0F) << 11`; the binary does `(v2 + 7) << 11` **unmasked**, so `e4 >= 16` spills into bit 15 and flips the **sign** bit instead of wrapping to a small positive value. Concretely the snippet returned `0x0000` for `512.0` where the binary returns `0x8000` (and `0x0160` vs `0x8160` for `600.0`, `0x1FFF` vs `0x9FFF` for `8191.0`). The specimen table eight lines below already printed the correct `0x8000` / `0x8160` / `0x9FFF`, so the page disagreed with itself: copying the code gave different bytes from reading the table. Over a `20,000`-sample sweep in `±2000`, the masked snippet disagreed with the binary on `7,402` inputs. The 12 court-bound constants were correct throughout, as was the `decode_fssb_f16` decoder. Encoder fixed and annotated; `tools/float16-check.py` execs the snippet **out of the document**, transliterates both binary functions, and requires agreement on the table, the envelope, eight decode points and a random sweep | **doc / tool** | fixed |
 | 93 | **Volume 11 §3 labelled its `compose()` with `sub_C6F3E0`, which is only the `CPacketComposer` constructor and never touches the checksum.** The *semantics* were right — re-derived against the real three-stage path, the documented `compose()` emits byte-identical frames for every case tried (`1019`/3 B, `1023`/0 B, `20006`/20 B, `9004`/2 B, `1000`/100 B, `6600`/2 B) — but the address pointed at a function whose entire body is `*this = &vftable; sub_C6F480(this, a2); return this;`. The seal is `sub_C6F4C0` (`len = cursor - 5`, zero the checksum, then sum bytes `1..len+5`), fed by `sub_C6F480` (init: `[this+5]=op`, `[this+7]=0`, cursor `5`) and `sub_C6F530` (append at `unknown_libname_828(this) + cursor`, i.e. `this+4+cursor`). The §2 table repeated the same wrong pairing. Both corrected; `tools/composer-check.py` transliterates all three functions, proves the documented `compose`/`decompose` round-trip, and pins the address label attached to the code | **doc / tool** | fixed |
+| 94 | **Volume 02 cited two helper addresses for the `game.cfg` XML path that hold neither a node lookup nor a `BSTR` converter: `sub_4F540` does not exist, and `0x00479A20` is interior to a card-slot method.** The sentence read "`sub_4F540` node lookup, `sub_479A20` `BSTR` → `bool`/`int`". In the listing `sub_4F540` has **no function boundary at all** and `0x004F540` is not even inside `.text` (`0x00401000`–`0x0106C900`) — it is a bare `0x4F540`, below the image base. `0x00479A20` is `+0x140` into `sub_4798E0`, which the decompiler annotates `CRandomCardSlot::sub_4798E0` and which manipulates card-slot state (`this+932`, `this+1108`, `NumBorrowedCores`, `sub_47A450`) with **no** `BSTR`/`WideCharToMultiByte`/`SysStringLen` anywhere in `2,596` bytes. The node lookup is done through the `IXMLDOMDocument` vtable, so neither address was needed. Found by a new whole-document census: of `1,163` distinct cited `sub_` addresses, `1,139` are exact function boundaries, `10` are interior addresses that the documents annotate as such (`+0xNN of sub_Y`, vtable tables), `4` are `HSInst.dll`/`hsdevc` `0x1000xxxx` addresses, and exactly the `sub_4F540` / `sub_479A20` pair was wrong. `tools/addr-boundary-census.py` re-runs that census and fails on any new unannotated phantom | **doc / tool** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -1584,7 +1585,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`88`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`89`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1592,7 +1593,7 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `91` fixed defects · `0` open defects · `1` live doubt · `88` mutation cases, all caught.**
+**Tally: `92` fixed defects · `0` open defects · `1` live doubt · `89` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
@@ -1841,4 +1842,48 @@ draft of the checker.
 Two passes, two defects, one pattern: in an executable spec, the *provenance* and
 the *behaviour* need separate checks, because either can be wrong while the other
 is right.
+
+## §5AW Pass 128 — a whole-document address census
+
+The last two passes each found one mislabelled address by following a thread.
+That is not a method; it is luck with extra steps. This pass inverted it: extract
+**every** `sub_XXXXXXX` address cited anywhere in the volumes and check each one
+against the listing's function boundaries (`//----- (00XXXXXX)`), of which there
+are `59,141`.
+
+The result, over `1,165` distinct cited short-form addresses:
+
+| Class | Count | Verdict |
+| :--- | ---: | :--- |
+| Exact function boundary | `1,139` | correct |
+| Interior, and the document says so (`+0xNN of sub_Y`, or a `\| sub_X \| sub_Y \| +0xNN \|` vtable row) | `10` | correct |
+| `0x1000xxxx` — `HSInst.dll` / HackShield shim addresses | `4` | correct, different module |
+| **Wrong** | **`2`** | **defect 94** |
+
+**Defect 94** is one sentence in Vol `02`: *"`sub_4F540` node lookup, `sub_479A20`
+`BSTR` → `bool`/`int`"*. Neither holds.
+
+* `sub_4F540` has **no function boundary anywhere in the listing**, and `0x004F540`
+  is not even inside `.text` (`0x00401000`–`0x0106C900`) — it sits *below* the image
+  base, which means the address as written names nothing at all.
+* `0x00479A20` is `+0x140` into `sub_4798E0`, which the decompiler annotates
+  `CRandomCardSlot::sub_4798E0`. Its `2,596` bytes manipulate card-slot state
+  (`this+932`, `this+1108`, `NumBorrowedCores`, `sub_47A450`) and contain no
+  `BSTR`, no `WideCharToMultiByte`, no `SysStringLen`. It is not a string converter.
+* The lookup is done through the `IXMLDOMDocument` vtable, so the sentence never
+  needed either address. Both were decoration that happened to be false.
+
+`tools/addr-boundary-census.py` makes the census repeatable. It normalises the
+short forms the documents use (`sub_5C87D0` → `005C87D0`), refuses identifier
+tails that only look like addresses (`sub_A993AA0`, which is a mangled name pasted
+next to a real `0x00993AA0`), keeps an explicit allowlist of the interior addresses
+the documents legitimately annotate, and fails on any new unannotated phantom.
+
+Getting the tool honest took four iterations, each caught by running it rather
+than by reading it: ASCII-vs-address confusion, a `zfill` that turned a name into
+a fake address, a threshold that did not match the real distinct count, and — the
+interesting one — the tool's own defect row in this register citing `sub_479A20`,
+which made the census flag the register that documents the census. That last case
+is a genuine hazard of self-referential verification and is why the allowlist
+names the address explicitly instead of widening the rule.
 

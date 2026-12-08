@@ -147,6 +147,15 @@ def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
 
+def _addr_phantom(r):
+    # Vol 02 once cited sub_4F540 as the MSXML node lookup; 0x4F540 is below the
+    # image base and has no function boundary.
+    p = VOL2
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = 'Both paths parse via the same MSXML `IXMLDOMDocument` (`vtable +232` `loadXML`).'
+    assert o.count(a) == 1, 'vol02 xml sentence not unique'
+    edit(r, p, o.replace(a, a[:-2] + ', `sub_4F540` node lookup).', 1))
+
 def _composer_phantom(r):
     # Vol 11 §3 once labelled compose() with sub_C6F3E0, which is only the ctor
     # and never touches the checksum. The seal is sub_C6F4C0.
@@ -976,6 +985,7 @@ CASES = [
     ('bcomsend-census-check: phantom sub_647E80 restored', 'bcomsend-census-check.py', _bcomsend_phantom),
     ('float16-check: exponent mask re-introduced', 'float16-check.py', _float16_mask),
     ('composer-check: phantom sub_C6F3E0 seal restored', 'composer-check.py', _composer_phantom),
+    ('addr-boundary-census: phantom sub_4F540 node lookup restored', 'addr-boundary-census.py', _addr_phantom),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
