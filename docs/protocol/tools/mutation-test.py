@@ -158,6 +158,7 @@ def _width(r):
     # the recorded table disagree.
     patch(r, 0xC6F5AF, b'\x03', b'\x02')
 
+VOL6 = 'docs/protocol/06-tcp-s2c-opcodes-06300-07999.md'
 VOL7 = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
 VOL8 = 'docs/protocol/08-observer-and-p2p-udp-protocol.md'
 VOL1 = 'docs/protocol/01-transports-framing-and-crypto.md'
@@ -787,6 +788,22 @@ def _adv_quote_flip(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, '| `ADV` | Advance `+4` B (`→ +0x04`) | `v99 = a2 + 1;` (`a2` is `const void **`, so `a2 + 1` is `+4`) **[ABS]** |', 1))
 
+def _offset_handler_stub(r):
+    # Pass 122: offset-handler-check.py derives every non-zero READ offset from
+    # the handler bodies in the listing. Gut the listing and the tool must go
+    # red -- it cannot locate anything, let alone hold its pinned floor.
+    edit(r, LIST, 'int main(void){return 0;}\n')
+
+def _offset_handler_vol_pin(r):
+    # Pass 122: the tool pins the per-volume tested counts (1,849 non-zero READ
+    # rows: 731/452/666). Strip the backticked offset from one READ row in
+    # Vol 06 so the row no longer parses and the tested count drifts.
+    p = VOL6
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    target = '| `READ` | `+0x18` · `int32/uint32` (`4` B) | `v80 = a2[6];` |'
+    assert o.count(target) == 1, 'anchor row missing in Vol 06'
+    edit(r, p, o.replace(target, '| `READ` | int32/uint32 | `v80 = a2[6];` |', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -859,6 +876,8 @@ CASES = [
     ('p2p-tx-rx-crosscheck: excluded-op RX agrees with no TX arm', 'p2p-tx-rx-crosscheck.py', _p2p_multi_tx_rx),
     ('p2p-tx-rx-crosscheck: excluded-op decomposer evidence removed', 'p2p-tx-rx-crosscheck.py', _p2p_multi_tx_no_evidence),
     ('adv-convention-check: ABS inline marker flipped to DYN', 'adv-convention-check.py', _adv_marker_flip),
+    ('offset-handler-check: listing evidence removed', 'offset-handler-check.py', _offset_handler_stub),
+    ('offset-handler-check: Vol 06 READ row offset no longer parses', 'offset-handler-check.py', _offset_handler_vol_pin),
 ]
 
 def main():

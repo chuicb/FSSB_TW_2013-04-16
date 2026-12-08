@@ -60,7 +60,7 @@
 
 The inventory carried this as open long after the document was corrected. `docs/protocol/09` line `745` now states: **`"23514"` — NOT a compiled literal; `0` occurrences in every binary**, and line `736` opens the section by naming all six non-compiled values up front. The `Patch Manifest Master Key` row retains only `"JCEntertainment"` → `MD5 = 92dbde952a9b3a38cd874ed79652c4b6`, which *is* compiled (`.rdata` `0x1004E52C`).
 
-The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37. Re-verified from the shipped `Fullfileinfo.patch` byte-for-byte in Pass 120 (`tools/patch-manifest-verify.py`: `K1`/`pw2`/`K2`, XML preamble, `2,655` entries, the five documented pins, and no shipped `.rep`); registered in Pass 120 as a new verifier (suite was 68 at the time; `71` from Pass 121 — see the register's §5AJ).
+The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37. Re-verified from the shipped `Fullfileinfo.patch` byte-for-byte in Pass 120 (`tools/patch-manifest-verify.py`: `K1`/`pw2`/`K2`, XML preamble, `2,655` entries, the five documented pins, and no shipped `.rep`); registered in Pass 120 as a new verifier (suite was 68 at the time; `71` from Pass 121; `73` from Pass 122 — see the register's §5AK).
 
 **No action outstanding.** Struck from the open list.
 
@@ -245,7 +245,7 @@ These three caused **every** phantom discrepancy in audit Passes 32–36 (roughl
 
 ## 9. What this inventory does not claim
 
-1. That the specification is complete. `42` opcodes still have at least one offset not located in a handler body; `886` of `939` sections have no mechanically re-derived offset.
+1. That the specification is complete. The Pass-122 instrument (`tools/offset-handler-check.py`) re-derives all `1,849` non-zero `READ` offset rows in Vols `05`–`07` against the decompiled bodies of the handlers their sections name: **`1,834` located (`99.2 %`); `1,533` by the strong pointer/cursor models alone** (the remaining `301` rely on the weakest bare-literal signal, reported separately and excluded from the strong floor). `15` rows in `10` opcodes (`6306`, `6308`, `6341`, `6740`, `6811`, `6813`, `8060`, `8430`, `9143`, `15016`) remain unlocated — they sit behind runtime-dependent cursor starts or in sections whose cited handlers have no frame access (`6740`, `6811`, `6813`, `8060`). The `886`-of-`939` / `42`-opcode figures were the Pass-32/34 ad-hoc instrument and are superseded as measurements (Pass 36 measured `1,794 of 1,849` located; `29` opcodes with any residual). The branching / multi-schema arms remain unverified by chain method (`548` sub-sections, Pass 33).
 2. That the doubtful items are wrong. §4 lists items whose evidence is *insufficient*, which is a different and weaker statement than "incorrect".
 3. That "present in the binary" means "reached at runtime". `S2C 32118` is compiled-in and proven dead; `sub_5A4BE0` holds HackShield credentials with `0` callers. Presence validates transcription, not execution.
 
@@ -2657,6 +2657,8 @@ The first mutation renamed `TX Builder` and `RX Dispatcher` only. The pattern st
 
 `byte-semantics` *is* testable in principle (a masked destination would trip it), but no mutation of the source can create one without also changing semantics. It is listed as untested rather than tested-and-clean.
 
+> **Pass 122 correction (this section is the Pass-79/80-era record and no longer describes the tree).** Both tools gained failure paths in Pass 81 (`opcode-spelling-census`: the `>10` non-literal guard; register defect `19`) and Pass 89 (`byte-semantics`: the `[1]` bucket is asserted non-empty by a synthetic appended function; register defect `27`), and both are **mutation-tested today** — `mutation-test.py` carries `opcode-spelling-census: source truncated to a stub` and `byte-semantics: decomposed byte used as a mask`, and the standing register tally line reflects that (Pass 122 re-verified). The tables above are kept verbatim as the dated record of what was believed at the time; the standing position is in the register's tally line and `tools/mutation-test.py`'s `CASES`.
+
 ### 49.4 Status of §47.2's gap
 
 | Tool | Now |
@@ -2666,6 +2668,8 @@ The first mutation renamed `TX Builder` and `RX Dispatcher` only. The pattern st
 | `opcode-spelling-census` | **not testable** — asserts nothing |
 
 Tally: **`13` fixed defects**, **`0` open**, **`1` live doubt**. `16` mutation cases, all caught.
+
+> **Pass 122 note on the same page.** The §49 tables above are historical; since Pass 81/Pass 89 both named tools are tested (see the note above), and the suite has grown far beyond `16` cases (Pass 122: `73`, all caught). Rewriting the dated tables in place would falsify the record; the register's tally line is authoritative.
 
 ---
 

@@ -1251,12 +1251,89 @@ be built and mutation-tested; pushing/PR remains unauthorized. The suite is now 
 (`3` new cases — the two excluded-opcode guards and the ADV marker flip — every case verified caught
 on scratch replicas before inclusion; repo files byte-identical).
 
+## 5AK. Pass 122 — the offset-axis instrument is committed, and two stale records corrected
+
+Pass 36 closed its own instrument by hand and left two debts behind: the measurement lived only in
+`AUDIT-pass27.md`’s prose (never committed as a tool), and the ad-hoc figure it recorded still had
+not displaced the Pass-32/34 numbers quoted in the register and the inventory. This pass commits
+the instrument, re-measures, and marks the stale records accordingly.
+
+**1. `tools/offset-handler-check.py` re-derives the offset axis, every run.** Scope, explicitly:
+only Vols `05`–`07` (S2C) carry non-zero `READ` offset rows (`731`/`452`/`666` = `1,849`; Vols
+`03`/`04`/`08` carry none). For each row the tool asks the pass-34 question — does the value appear
+in the decompiled body of a handler the owning section names? — with the pass-35/36 model lessons
+baked in: element size from the parameter’s own type (`_BYTE`/`_WORD`/`_DWORD` are byte/word/dword;
+`_DWORD` is not "`WORD`"), multi-buffer cursor walks (`Src`, byte-exact `(char *)Src + N` chains,
+`a2`/`a3` scaled and indexed forms), and a weakest bare-literal signal that is **reported separately
+and excluded from the strong floor** (`301` rows rely on it; for small offsets any decimal literal
+matches). Measured and pinned this pass: **`1,834` of `1,849` located (`99.2 %`); `1,533` by the
+strong models alone**; `15` rows in `10` opcodes (`6306`, `6308`, `6341`, `6740`, `6811`, `6813`,
+`8060`, `8430`, `9143`, `15016`) remain **unlocated** — they sit behind runtime-dependent cursor
+starts or in sections whose cited handlers have no frame access at all (`6740`, `6811`, `6813`,
+`8060`, printed by name). The run exits `1` if any per-volume tested count drifts from its pin or a
+located total regresses below its floor; unlocated rows are printed as reported-not-wrong. Located by
+model: `a2 783 · cursor 401 · literal 301 · a2idx 137 · a3 115 · a2-b 47 · src 16 · a3-b 25 · a3idx 6
+· raw 3`. Section census: `303` sections carry ≥`1` non-zero `READ` offset; `296` have ≥`1` located;
+`293` fully located. The tool is cwd-independent and its red path was verified on a stub listing
+(exit `1`); the two new mutation cases below cover both guards in the suite.
+
+The Pass-34→36 progression is now a single re-checkable instrument: `1,687` → `1,743` → `1,794` →
+`1,834` located. The `42`-opcode figure (Pass 34) and the `29`-opcode figure (Pass 36) are both
+superseded by the committed measurement (`10` opcodes with ≥`1` unlocated non-zero `READ` offset).
+Nothing here re-opens the correctness question: **zero offsets have been found wrong except `S2C 8012`
+(Pass 33)**; the tool checks located-ness, not arm-correctness. The `548` branching sub-sections
+remain unverified by chain (Pass 33), and the runtime-dependent starts (`6306`/`6341`-class) remain
+unverifiable by any constant method — the tool reports them unlocated rather than guess.
+
+**2. The mutation suite grew `71 → 73`, and the register’s own guard caught the interim drift.** Two
+cases were added for the new verifier; both were green on the untouched replica and red on the
+mutated one in the suite's own replica harness on first inclusion:
+`offset-handler-check: listing evidence removed` (the gutted-listing red path) and
+`offset-handler-check: Vol 06 READ row offset no longer parses` (the pinned tested-count guard). The
+first full run then reported the three `gap-register-verify` cases as `BASELINE RED - case invalid` —
+correctly: the register still advertised a `71`-case suite against a `73`-case `CASES`, exactly the
+drift Pass 121(b) rehearsed. The standing lines were updated to `73` and the suite re-run to a clean
+finish; `gap-register-verify.py`’s stale tuple now also rejects the Pass-121 slash
+form, the same way it already rejected the earlier totals.
+
+**3. Two stale inventory records corrected as dated notes, not rewritten.** §49.3/§49.4’s
+"`opcode-spelling-census` cannot be mutated / `byte-semantics` untested" tables described the
+Pass-79/80 era and have been false since Pass 81 (defect `19`) and Pass 89 (defect `27`): both tools
+exit `1` on their guarded findings and both are in the suite today. §9’s `42`-opcode /
+`886`-of-`939` limitation line is superseded by the Pass-122 instrument as recorded above. The dated
+tables are kept verbatim with correction notes, per the standing practice; the register tally line is
+authoritative.
+
+**4. Honest admissions, in order.** (a) The committed tool can report a branch-guarded position as
+located from a **linear** `Src` walk that merges arms; it shares Pass 36’s definition of
+"located" (the constant appears in the body as some reachable cursor position) and inherits its
+weaknesses, including arm-merging. (b) The bare-literal model (`301` rows) over-matches for small
+offsets and is deliberately **excluded** from the strong floor; removing it would inflate the
+unlocated list to `316` without adding a single true finding, so it is reported, not pinned to zero.
+(c) An earlier draft of the element-size model treated `_DWORD` as "`WORD`" (shell-substring bug),
+which *over*-located by attributing dword offsets to a word-scaled `a2` — caught by the `6704`
+`a2[6..10]` rows reading as unlocated, fixed, and the pins re-measured (`1,834`/`1,533`); the first
+pinned floors were discarded, not ratcheted down. (d) The first suite run of this pass is recorded
+above as red (`3` `gap-register-verify` baseline-invalid cases) with its real cause; the byte-identical
+failure was caused by the same-turns edit of the inventory — the re-run is the one that counts.
+(e) The new verifier is **not** a correctness proof of the tables; it is a transcription guard.
+`.rep` live doubt (§2) is untouched; pushing/PR remains unauthorized.
+
+**What did not change, honestly:** §5AJ’s "`886`-of-`939` sections without a mechanically re-derived
+offset and the `42` opcodes … are unchanged" sentence described the state at Pass 121 and is kept
+verbatim above as the dated record; §5AK supersedes it as a measurement (`1,834/1,849` located;
+`10` opcodes with any unlocated non-zero `READ` offset; `293` sections fully located). The `.rep`
+doubt, the `548` branching sub-sections, the `S2C 32118` dead path, and the push-authorization
+boundary are unchanged. The suite is now **`73`, all caught** (`2` new cases; repo files
+byte-identical on the clean re-run).
+
+
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`71`, all caught** (re-verified Pass 121), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`73`, all caught** (re-verified Pass 122), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `71` mutation cases, all caught.**
+**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `73` mutation cases, all caught.**
