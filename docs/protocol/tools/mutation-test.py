@@ -90,7 +90,7 @@ def replica(name, need_source=False):
     # copy the data trees FIRST, then refresh just the .py files, so a later
     # copytree never collides with an already-created directory
     if need_source:
-        for d in ('docs', 'work_dreamAI'):
+        for d in ('docs', 'work_dreamAI', 'HackShield'):
             shutil.copytree(os.path.join(REPO, d), os.path.join(root, d))
         shutil.copy2(os.path.join(REPO, 'PROTOCOL_SPECIFICATION.md'),
                      os.path.join(root, 'PROTOCOL_SPECIFICATION.md'))
@@ -140,6 +140,25 @@ def _loop1(r):    patch(r, 0xA0380B, b'\x0d', b'\x0e')
 def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
+
+def _hs_staging_empty(r):
+    # Vol 09 §10.3.1 once said the staging trees were empty. Restoring that claim
+    # must fail hs-staging-check, which re-inflates the bzip2 payloads.
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '— **not empty** (corrected Pass 128'
+    assert o.count(a) == 1, 'vol09 staging row not unique'
+    edit(r, p, o.replace(a, '— **empty** (corrected Pass 128', 1))
+
+
+def _hs_ehsvc_shim(r):
+    # The ehsvc.dll in the tree is a bypass shim, not AhnLab's module. Renaming it
+    # back to a plain interlock service must fail hs-staging-check section [D].
+    p = VOL9
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '#### 10.3.4 The installed `ehsvc.dll` is a third-party bypass, not AhnLab\'s (Pass 128)'
+    assert o.count(a) == 1, 'vol09 10.3.4 heading not unique'
+    edit(r, p, o.replace(a, '#### 10.3.4 The installed `ehsvc.dll` is the EhSvc interlock service', 1))
 
 def _hs_returncode_row(r):
     # The 258-rebased arm is the trap: code 261 -> T_MSG_HS_003 while code 3 ->
@@ -908,6 +927,8 @@ CASES = [
     ('observer-tcp-verify: 9009 condition clause removed', 'observer-tcp-verify.py', _obs9009_condition),
     ('gap-register-verify: HackShield polarity inverted in Vol 02', 'gap-register-verify.py', _hackshield_polarity),
     ('hs-returncode-check: 261 mapped to the wrong message', 'hs-returncode-check.py', _hs_returncode_row),
+    ('hs-staging-check: staging described as empty again', 'hs-staging-check.py', _hs_staging_empty),
+    ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),

@@ -739,7 +739,7 @@ The game links the AhnLab update stack in **two generations**: the legacy static
 | `ahnrpt.ini` | `267` | ASCII INI | `[Info]` `SupporterEMail=hs_log@ahnlab.com` (empty `UserName/UserEMail/UserCompany/UserTel/Comment/MailSubject`); `[UserSuspiciousFiles] 00..` empty; `[Attach] 00..` empty; `[Manual]` `SupporterName=HackShield Customer Support`, `SupporterEMail=Customer@ahnlab.com` |
 | `Update/user.dat` | `240` | **Opaque binary** | `7d ca f7 fc 91 87 62 33 …` — `240` high-entropy bytes, **no** ASCII or length framing; a per-install updater state token (regenerated, not protocol-relevant). |
 | `Update/supdate.log` | `613,860` | **Opaque / encrypted log** | `AhnUpGS`'s `supdate.log`; body is a uniform high-entropy stream with a repeating `8`-byte record prefix `_ <Y $ T …` and a constant `15`-byte run visible near `+0x0F`. Written by the encrypted logger, not by `printf` — do **not** expect plaintext `[INFO]` lines. |
-| `Update/patch/`, `Update/win/` | — | directories | Staging trees for `Fullfileinfo.patch`-style downloads (empty in this snapshot). |
+| `Update/patch/`, `Update/win/` | `5,152,838` / `2,180,351` (`9` / `27` files) | **bzip2** staged files | Staging trees for `Fullfileinfo.patch`-style downloads — **not empty** (corrected Pass 128: an earlier revision wrongly described this staging as empty). `patch/39/` holds `9` files, `8` of which are bzip2 streams (`BZh91AY&SY…`) with the last character of the extension replaced by `-`; `win/` holds `27` more. Decompressing proves the staging is **already applied**: `psapi.dl-` → `psapi.dll`, `ahnrpt.ex-` → `ahnrpt.exe`, `hslogmgr.ex-` → `hslogmgr.exe` are each **byte-identical** to the installed copy (MD5 `29d44581…` / `aaee15f5…` / `ceb6c2c0…`). The **only** file that does not match is `ehsvc.dl-`, which inflates to `3,917,520` B of the genuine `EHSvc.dll` while the installed `ehsvc.dll` is `196,608` B — see §10.3.4. `ahn.ui` is the one `patch/39/` member that is not bzip2 (plain `1,131` B). |
 
 #### 10.3.2 `HSUpdate.exe` — Verified Call Graph & GUI Surface
 
@@ -753,6 +753,35 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 | UI strings | `hsupdate`, `hsupdate_class`, `ListBox`, `msctls_progress32`, `Tahoma`, `Error!`, `Failed to create user interface.`, `Exception!`, `An exception occured while trying to update`, `done!` |
 | Version banner | `"Version 2.0 (hs version 5.7.6.502)"` @ `.rdata 0x4D24` |
 | PDB | `C:\Windows.old\Users\kaokao\Desktop\_\HackShield-bypass-master\Release\hsupdate.pdb` |
+
+#### 10.3.4 The installed `ehsvc.dll` is a third-party bypass, not AhnLab's (Pass 128)
+
+Everything in §10.3.2/§10.3.3 describes `HSUpdate.exe`, and the update-stack inventory listed
+`ehsvc.dll` as the `EhSvc` interlock service merely because that is the name the client imports.
+The staged update says otherwise. `Update/patch/39/ehsvc.dl-` is bzip2 and inflates to a
+`3,917,520` B PE with AhnLab's own section layout (`EHSvc.dll` import, packed sections
+`bhahmhmw` / `qsgoyutm`). The installed `HackShield/ehsvc.dll` is `196,608` B, has ordinary
+`.text`/`.rdata`/`.data`/`.rsrc`/`.reloc` sections, and its PDB path is
+
+`C:\Windows.old\Users\kaokao\Desktop\_\HackShield-bypass-master\Release\ehsvc.pdb`
+
+It imports `imagehlp.dll`, strings `\\hshield\\ehsvc_old.dll`. `HSUpdate.exe` carries the matching
+`...\HackShield-bypass-master\Release\hsupdate.pdb`. Both were built from one third-party
+project directory, so **the `HackShield/` tree in this repository is a bypass-hardened drop, not a
+stock AhnLab install.** The same applies to `HSUpdate.exe`: it is a genuine progress-dialog shell
+(zero file, registry, or socket imports — §10.3.2 is correct about that) but its build provenance
+is the bypass tree, not `T:\AhnLab\…` like `HSInst.dll`.
+
+Consequences, and they are the opposite of "nothing to emulate":
+
+* **`ehsvc.dll` is not the AhnLab service.** Any claim about `EhSvc` interlock behaviour drawn
+  from the installed file describes the shim. The genuine module is available in the repository
+  only as the bzip2 payload of `Update/patch/39/ehsvc.dl-`.
+* **The `/ASRY` recovery path is exercised for real.** `sub_CCD686` (`0x00CCD686`) launches
+  `"<cwd>\HSUpdate.exe" <arg>` via `CreateProcessA`, waits on a named event while pumping
+  messages, times out as exit code `258` after `0x4B0` polls, and treats `805306608`
+  (`0x300000F0`) as "no update"; on exit `0` it reads `<cwd>\Update` as a directory. That is a
+  file-system side effect an emulator must either satisfy or fail cleanly, not a stub to ignore.
 
 > **Emulator note:** the `.env` journal, `hshield.dat`, `user.dat`, and `supdate.log` are *state*, not protocol. Nothing in `HSUpdate.exe` reads the network: the only module that performs HTTP is `AhnUpGS.dll`, invoked from `AhnUpCtl.dll`-governed paths that in this build are **not reached** (no patch URL is configured — `AhnUp_SetDefaultPatchURL` is never called with a live host in the shipped tree). A private server can therefore ship the `HackShield/` tree verbatim, or stub `_AhnHS_HSUpdateEx` entirely as described in §10.2.
 

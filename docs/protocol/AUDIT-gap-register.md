@@ -91,6 +91,8 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 85 | **Vol `08` §2.1 stated the `9009` stream-end send flatly — "when the match ends, the Broadcaster sends `OBS C2S 9009`" — while the code gates it twice.** `sub_B0BE50` is one line: `if ( *(this + 1) != 0 ) return sub_C6E8E0(9009, 0, nullptr);`, and `*(this+1)` is only set by `OBS S2C 9001`. Its sole call site (`sub_A0C6D0`) additionally requires `dword_11B687C != 0` **and** the spectator flag `CInfoSys + 6744 != 0`. An operator whose stream never registered therefore never sends `9009`. §4 already told a server not to treat `9009` as mandatory, but §2.1 — the narration an implementer actually follows — said the opposite. Sentence now carries the condition, the gate field and the call-site requirements, and `tools/observer-tcp-verify.py` section `[E]` re-derives all `8` of those facts from the listing plus the sentence. One mutation case (delete the condition clause) proves `[E]` can refuse — suite `79` → `80` | **narrative / tool** | fixed |
 | 86 | **register §4 declared the HackShield engine path *not taken* by writing `m_hackShield_off == 0` → "the whole engine path is skipped" — the polarity is inverted.** The field is `dword_11B69E8` (slot `126`, `CClientOption +504`), and Vol `02` §2 had already documented it correctly as **`0` (HackShield ENABLED)**. The code agrees with Vol `02`: `sub_5C9EF0` runs `if ( dword_11B69E8 == 0 ) sub_5C87D0();` — the startup work happens on a stock install, which is why `/ASRY` is reachable at all. Two surfaces described one boolean in opposite directions for several passes and nothing compared them. Row corrected; `tools/gap-register-verify.py` section `[G]` now re-derives the polarity from the listing (exactly two occurrences of `dword_11B69E8`, the `== 0` branch calling `sub_5C87D0`), from Vol `02`'s cell, and from the register's own row. One mutation case (flip Vol `02`'s `ENABLED` to `DISABLED`) proves `[G]` can refuse — suite `80` → `81` | **narrative / tool** | fixed |
 | 87 | **Volume 02 documented HackShield Stage B's engine start but not the return-code table `0x0072CB10` derives from it — an 11-row mapping with an off-by-258 rebase that no surface stated.** Stage B stores `sub_5A4F80`'s result in `dword_11B13D4`, sleeps `100` ms, and maps the code to `T_MSG_HS_xxx`. The mapping lives in three `switch` arms; the `258..516` arm runs on `v31 - 258`, so `case 3` there means code `261` → `T_MSG_HS_003`, while code `3` in the `<= 257` arm means `T_MSG_HS_035`. The two arms overlap in raw value and the prose said nothing about it, so a reader re-deriving the table from the code by eye lands on the wrong message for `3` / `261`. Also undocumented: `0` and `66819` / `67332` return `1` with no message at all, and `805306512` (`0x30000090`) is the same `LastError` that drives the `/ASRY` relaunch. Table added to Vol `02` §1.1 (one row per code, no abbreviations — the first draft's `_001`/`_003`/`_004` shorthand was itself unparseable). New tool `tools/hs-returncode-check.py` parses the three arms structurally and refuses unless the documented table equals the parsed one; one mutation case proves it can fail. Row count `84` → `85`, suite `81` → `82` | **doc / tool** | fixed |
+| 88 | **Volume 09 §10.3.1 described `Update/patch/` and `Update/win/` as "empty in this snapshot"; they hold `9` + `27` files and `7.3` MB, and the staging is already applied.** `patch/39/` has `8` bzip2 streams (`BZh91AY&SY…`) whose final extension character is replaced by `-`; `psapi.dl-`, `ahnrpt.ex-` and `hslogmgr.ex-` inflate **byte-identical** to the installed `psapi.dll` / `ahnrpt.exe` / `hslogmgr.exe` (`29d44581…`, `aaee15f5…`, `ceb6c2c0…`). Sizes recorded are file-byte sums (`5,152,838` / `2,180,351`) — the first draft used `du -sb`, which adds directory headers and gave `5,156,994` / `2,185,123`; the tool caught that too | **doc / tool** | fixed |
+| 89 | **The installed `HackShield/ehsvc.dll` is a third-party bypass shim, and §10.3 called it "the `EhSvc` interlock service".** The genuine module exists only as the bzip2 payload of `patch/39/ehsvc.dl-` — `3,917,520` B with AhnLab's packed sections (`bhahmhmw`, `qsgoyutm`) and an `EHSvc.dll` import. The installed file is `196,608` B with a plain MSVC layout, imports `imagehlp.dll`, strings `\hshield\ehsvc_old.dll`, and its PDB is `…\HackShield-bypass-master\Release\ehsvc.pdb`; `HSUpdate.exe` carries the matching `…\Release\hsupdate.pdb`. §4's `HSUpdate.exe` row also implied "progress-only stub" — it has no network surface (verified: `109` imports across `10` DLLs, zero file/registry/socket APIs) but `sub_CCD686` `CreateProcessA`s it and on exit `0` reads `<cwd>\Update` as a directory, so `/ASRY` has a real file-system side effect. New §10.3.4 | **doc / tool** | fixed |
 | 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
 | 81 | **`tools/` had five modules importing a third-party package (`capstone`) that no file in the tree declared**, so when the interpreter lacked it the whole binary-patching half of the suite reported `BASELINE RED - case invalid` — which reads as "the tools are broken" when the truth is "the environment is". Nothing in the repo said what to install, and `mutation-test.py` reported the absence of a module as a test result. Fixed: `tools/requirements.txt` declares the dependency and names the five importers; `mutation-test.py` runs a `preflight()` that exits `2` with the exact install line instead of scoring a run. This is the same class as defects `25`/`71`/`78`/`79` — a surface that reports a verdict it cannot actually reach — applied to the harness's own runtime | **tool** | fixed |
 | 80 | **Vol `08` §`6619` advertised a flat `0` B active payload while its own tables and the binary give `0` B (Peer → Host) / `4` B (Host → All Peers)** — the section's `Host TX Builder (0x00A46070)` row already carried a `4` B `uint32` write (`sub_C6F800((int)v4, a2);`) and its RX schema (`sub_A31C90` → `sub_C6F260(a1, &v2);`) reads the same `4` B back, so the header contradicted two tables below it. `sub_A37C40` opens a composer session, writes **nothing** and sends; `sub_A46070` writes one `uint32` and broadcasts. The flat figure is right for the peer arm only. Header line corrected to the two arms. Found by machine, not by reading: the builder census now reports `machine [0, 4]`, and `tools/pe-all-builders.py` fails on a machine arm the volume does not state (this row) **or** a volume arm it cannot witness (§`6633`'s `0` B echo arm, recorded rather than assumed). One mutation case (delete the `19` B arm of §`6633` from Vol `08`) proves the arm-set check is live — suite `78` → `79` | **numeric / narrative** | fixed |
@@ -178,7 +180,7 @@ occurrence in the listing" and "only occurrence in the image" are different and 
 | `9009` terminator | `sub_B0BE50` sends **only if** `*(this+1) != 0` | a server must **not** treat it as mandatory |
 | `1019` local fabrication | a **non-host** client that fabricates `1019` is desynced by the next host `1023`; the host itself *echoes* every `1019` it receives (`sub_A52CC0`: read `7` fields → `sub_C6EFF0` → re-compose → `sub_A57890` broadcast) | `1019` must not be **originated** by a non-host client — the host rebroadcast is mandatory, not forbidden |
 | HackShield engine | **inverted in this row until Pass 128.** `m_hackShield_off` is `dword_11B69E8` (slot `126`, `CClientOption +504`) and `0` means **ENABLED**: `sub_5C9EF0` runs `if ( dword_11B69E8 == 0 ) sub_5C87D0();`, and Vol `02` §2 already documented the field as "`0` (HackShield ENABLED)". The engine path is taken on a stock install | an emulator must expect the `/ASRY` startup work; stubbing startup alone will not reproduce it |
-| `HSUpdate.exe` | imports no `WININET`/`WS2_32`; progress-only stub (`179,712` B) | no network behaviour to emulate |
+| `HSUpdate.exe` | no network imports (`0` hits for `WININET`/`WS2_32`/`WSOCK32`, and the full PE import table is `109` functions across `10` DLLs: `KERNEL32`/`USER32`/`GDI32` + CRT only) — **but it is not "a progress-only stub" in the sense this row first implied.** `sub_CCD686` `CreateProcessA`s it, waits on a named event, and on exit code `0` reads `<cwd>\Update` as a directory, so the `/ASRY` path has a real file-system side effect. Its PDB is `...\HackShield-bypass-master\Release\hsupdate.pdb`, and the installed `ehsvc.dll` is a bypass shim (`...\HackShield-bypass-master\Release\ehsvc.pdb`, imports `imagehlp.dll`, strings `\hshield\ehsvc_old.dll`) replacing AhnLab's `3,917,520` B module | no network to emulate, but the `Update/` directory and the relaunch must be tolerated; the tree is a bypass-hardened drop (§10.3.4) |
 | P2P `6600` / `6601` | use `0xC6EDA0` / `0xC6EE60`, not the composer session pair | not composer-session messages (§P70) |
 | Gated opcodes whose length the TX/RX cross-check cannot pair | the *pairing test* was "the decomposer opens with `sub_C6F0E0`/`sub_C6F140`", which is wrong: `1000`'s handler `sub_A4E430` reads 5 fields via `sub_C6F260`/`sub_C6F1A0`/`sub_C6F2C0` and re-composes, so it is a full echo path, not a missing one | these are **not** unimplemented; the earlier count of "two" came from the faulty pairing test and is retired (§5AP) |
 
@@ -1578,7 +1580,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`82`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`84`, all caught** (re-verified Pass 128); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1586,7 +1588,7 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `85` fixed defects · `0` open defects · `1` live doubt · `82` mutation cases, all caught.**
+**Tally: `87` fixed defects · `0` open defects · `1` live doubt · `84` mutation cases, all caught.**
 
 Of the `79` cases, `79` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
@@ -1625,4 +1627,40 @@ Two tool bugs were found by attempting the mutation, not by running the suite:
 the first `[E]` used a substring test that the prose bullets satisfied, and the
 first table parser rejected the `\`805306416\` (\`0x30000030\`)` cell form. Neither
 would have surfaced without deliberately trying to break the checker.
+
+## §5AR Pass 128 — the HackShield directory is a bypass drop, not a stock install
+
+§4's `HSUpdate.exe` row said "progress-only stub", and it was the only member of
+`HackShield/` that had ever been checked. Pulling that thread found two defects.
+
+**Defect 88** — Vol `09` §10.3.1 called `Update/patch/` and `Update/win/` "empty in
+this snapshot". They hold `9` + `27` files, `7.3` MB. `patch/39/` members are bzip2
+streams with the last extension character replaced by `-`, and three of them —
+`psapi.dl-`, `ahnrpt.ex-`, `hslogmgr.ex-` — inflate **byte-identical** to the
+installed binaries. The staging has already been applied; the directories are the
+evidence of a completed update, not an empty staging area. My first size figures
+(`5,156,994` / `2,185,123`) came from `du -sb`, which counts directory headers; the
+tool caught that and the correct file-byte sums are `5,152,838` / `2,180,351`.
+
+**Defect 89** — the installed `ehsvc.dll` is not AhnLab's `EhSvc` service. The
+genuine module is only present as the bzip2 payload of `patch/39/ehsvc.dl-`:
+`3,917,520` B with AhnLab's packed sections (`bhahmhmw`, `qsgoyutm`). The installed
+file is `196,608` B with a plain MSVC layout, imports `imagehlp.dll`, strings
+`\hshield\ehsvc_old.dll`, and its PDB reads
+`…\HackShield-bypass-master\Release\ehsvc.pdb`. `HSUpdate.exe` carries the matching
+`hsupdate.pdb` from the same directory. Both binaries were built from one
+third-party bypass project, so the whole `HackShield/` tree is a bypass-hardened
+drop — and any claim about interlock behaviour taken from the installed file
+describes the shim.
+
+What survived: `HSUpdate.exe` really has no network surface (full import table:
+`109` functions across `10` DLLs, zero file/registry/socket APIs). What the row got
+wrong is the *conclusion* — `sub_CCD686` `CreateProcessA`s it and, on exit code `0`,
+reads `<cwd>\Update` as a directory, so `/ASRY` has a real file-system side effect
+that an emulator must tolerate or fail cleanly. "No network" is not "nothing to do".
+
+`tools/hs-staging-check.py` re-inflates every bzip2 payload, compares against the
+installed copies, re-derives both PE section layouts, and checks Vol `09` states all
+of it — including the §10.3.4 heading, which the first version of the check missed
+and the mutation run exposed.
 
