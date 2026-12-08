@@ -805,7 +805,7 @@ Consequences, and they are the opposite of "nothing to emulate":
 
 ## 11. Master Hardcoded Constants, Cryptographic Seeds, URLs, & Developer Backdoors Reference
 
-> **⚠ Read this first: these values are not compiled *into an executable*.** `23514` (runtime-derived by `RC4-MD5`), `203.73.22.71` (ships in `Option.ini`), `patch2k8.fsonline.com.tw`, and the `HSUpdate` version strings are external or runtime-derived — `0` byte-level occurrences across all `848` binaries and archives in the tree.
+> **⚠ Read this first: these values are not compiled *into an executable*.** `23514` is derived at runtime by `RC4-MD5` and occurs **nowhere in the tree** — `0` byte-level occurrences across all `1,029` modules, archives and shipped configs (`60` `PE`/`.hsb` + `811` `.pak` + `158` `ini`/`cfg`/`patch`/`env`/`txt`/`.lub`), re-derived by `tools/corpus-occurrence-census.py`. `203.73.22.71` and `patch2k8.fsonline.com.tw` are **not** compiled either, but they are not absent: each occurs exactly once, in `Option.ini`, which is where the launcher reads the endpoints from (§11.0). `HSUpdate`'s version strings live inside the encrypted `HSUpdate.env` journal (§10.2), not as `.rdata` literals. **⚠ Corrected Pass 132 (defect `105`):** this sentence used to say "`0` byte-level occurrences across all `848` binaries and archives", naming a corpus size that matches no count this tree produces, and pairing `203.73.22.71` — which it described, in the same breath, as shipping in `Option.ini` — with the zero-occurrence claim.
 >
 > Two corrections to this notice, both verified by exhaustive scan:
 >

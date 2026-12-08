@@ -156,6 +156,38 @@ def edit(root, rel, text, enc='utf-8'):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding=enc, errors='replace').write(text)
 
+def portfolio(root):
+    """Copy the non-archive files the census counts: 60 modules, 158 configs.
+
+    Every replica symlinks the 811 `.pak` archives, because pak-census-check
+    needs them. That is enough for a checker that reads a handful of named
+    binaries, and not enough for one that counts FILES and states a total: a
+    replica missing `work_dreamAI/*.txt`, `sound/*.txt` and the `HackShield/`
+    configs measures 955 files where the tree has 1,029, so its baseline is red
+    for a reason that is the harness's fault, and a suite run reads that as
+    "the checker is broken". Copy by extension -- `.ini/.cfg/.txt/...` is 5 MB --
+    and skip everything else, which would be 350 MB of `.mp3` and `.wav` that
+    the census never counts. Files over 16 MB are hard-linked rather than
+    copied: the 56 MB listing is watched by digest and must stay untouched.
+    """
+    cfg = ('.ini', '.cfg', '.patch', '.env', '.dat', '.log', '.txt', '.vs',
+           '.lub', '.lua')
+    tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=REPO,
+                             capture_output=True, check=True).stdout
+    for raw in tracked.split(b'\0'):
+        rel = raw.decode('utf-8', 'surrogateescape')
+        if not rel or not rel.lower().endswith(cfg):
+            continue
+        src = os.path.join(REPO, rel)
+        dst = os.path.join(root, rel)
+        if os.path.exists(dst) or not os.path.isfile(src):
+            continue
+        os.makedirs(os.path.dirname(dst) or root, exist_ok=True)
+        if os.path.getsize(src) > 16 * 1024 * 1024:
+            os.link(src, dst)
+        else:
+            shutil.copy2(src, dst)
+
 # --------------------------------------------------------------------- cases
 # (label, tool, setup(root) -> None)   each setup must corrupt one piece of evidence
 def _b_push(r):   patch(r, 0xA03B86, b'\x6a\x02', b'\x6a\x04')
@@ -1117,6 +1149,34 @@ def _p2p_builder(r):
     edit(r, p, o.replace(a, '- **Peer/Game TX Builder (`0x00A23D6A`):**', 1))
 
 
+def _corpus_count(r):
+    # §11's notice must name a corpus the tree actually has; `848` matches none.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    live = o.split('**⚠ Corrected Pass 132')[0]
+    a = 'across all `1,029` modules'
+    assert live.count(a) == 1, 'the corpus-size sentence is not unique'
+    edit(r, p, o.replace(a, 'across all `848` modules', 1))
+
+
+def _corpus_zero(r):
+    # Restore the historical sentence (defect 105): one list that describes
+    # `203.73.22.71` as shipping in `Option.ini` and then claims `0` byte-level
+    # occurrences for it. The corrected text no longer contains that phrasing,
+    # so the mutation has to PUT IT BACK -- rewriting the current sentence is not
+    # a mutation of the defect, and an earlier version of this helper did exactly
+    # that and killed nothing.
+    p = 'docs/protocol/09-launcher-bootstrap-http-and-pak-formats.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = ('`203.73.22.71` and `patch2k8.fsonline.com.tw` are **not** compiled '
+         'either, but they are not absent: each occurs exactly once, in '
+         '`Option.ini`')
+    assert o.count(a) == 1, 'the endpoint placement sentence is not unique'
+    edit(r, p, o.replace(a, '`203.73.22.71` (ships in `Option.ini`) and '
+                            '`patch2k8.fsonline.com.tw` are external and occur '
+                            '`0` times', 1))
+
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1152,6 +1212,8 @@ CASES = [
     ('c2s-quote: section cites no function', 'c2s-quote-census.py', _c2s_cites),
     ('p2p-quote: misquoted composer local', 'p2p-quote-census.py', _p2p_row),
     ('p2p-quote: builder VA moved off the function', 'p2p-quote-census.py', _p2p_builder),
+    ('corpus-occurrence: stale 848 corpus size', 'corpus-occurrence-census.py', _corpus_count),
+    ('corpus-occurrence: zero claim for a shipped value', 'corpus-occurrence-census.py', _corpus_zero),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
@@ -1262,8 +1324,10 @@ def main():
         args = case[3] if len(case) > 3 else ()
         # baseline on an untouched replica must be green, or the case proves nothing
         rb = replica('b%d' % i, need_source=True)
+        portfolio(rb)
         base = run(rb, tool, args)
         rm = replica('m%d' % i, need_source=True)
+        portfolio(rm)
         setup(rm)
         got = run(rm, tool, args)
         if base != 0:

@@ -111,6 +111,7 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 102 | **§4.1's "stub-declared opcodes" row said `7` opcodes — `6036`, `7095`, `8204`, `8206`, `8264`, `8302`, `9000` — "may be accepted and discarded; they change no state", and it named the wrong seven besides.** What the volumes declare empty is a **vtable slot in one class**, not the opcode: `CLogicLayer_Game`'s base handlers at `0x00978AD0`–`0x00978B20` / `0x009850D0`–`0x00985100` are `{ ; }`, and `CLogicLayer_GamePractice` / `CLogicLayer_GamePlayGround` override them with real deserialisers — `8204`'s override `sub_9A7590` `memcpy`s a challenge blob and sends `C2S 8201`, `8264`'s `sub_99F700` reads a `17`-B completion record, `6036`'s `sub_984A30` is a `200`-line `8 + 8·N` lineup deserialiser, `6017`'s `sub_982800` `memcpy`s team-member info. Discarding those loses state in exactly the mode they exist for. The genuinely empty set is **three** — `7095` (forwarded to a handler with no `0x1BB7` arm), `8302` (`{ ; }` once, nowhere overridden), `9000` (empty *payload*, but the handler is the state change: `this[2]=1`, `this[3]=0`, the `12 × 12` slot clear). §4.1 now splits the two, with a per-opcode table of override → effect; `tools/stub-override-census.py` re-derives the empty base bodies, the override bodies and their effects, and fails if a discardable claim lands on an overridden opcode | **narrative / tool** | fixed |
 | 103 | **Vols 03–04, the whole C2S surface, had no transcription verifier — and four rows in it quoted a wrapper's parameter names that the listing does not use.** `vol-quote-census.py` checks `24,064` quoted rows in Vols 05–07; Vols 03–04 were skipped because their reader tables carry no `Op` classification column, leaving `829` offset rows of transcribed decompiler output unchecked — the largest such surface in the specification. `tools/c2s-quote-census.py` now resolves every row against a function the section cites and classifies it: `770` verbatim, `44` a resolved `sizeof` substitution (“`memcpy(v3, Destination, sizeof(v3))`” written “`…, 15`”), `15` reader-facing pseudocode (“`v2[0] = cmdType;`” for “`v2[0] = 1;`”), `0` unresolved. Two kinds of row were real defects: `§6147` quoted `v62[0] = v63[0];` where the listing writes `*(_BYTE *)v62 = v63[n];` inside the two-slot loop (dot-notation read as indexed), and `§6316` variant 2 cited `v149 = v167;`, which is `memcpy(&v149, &v167, sizeof(v149))` in `sub_7AE380` where `v149` is a `char` — not the `_DWORD *v149` of the same name in `sub_7AB0D0`. `§4001` variant 2 and `§6121` variant 2 also printed `sub_836BF0` / `sub_647D60` as `(unsigned __int16 usPacketNum, int iArg)`; both bodies are `(__int16 a1, int Src)` with `v3 = Src;`. Three mutation cases pin the checker (off-by-one size, fabricated `vNN`, citation removed) | **doc / tool** | fixed |
 | 104 | **Vol 08 — `111` P2P opcode sections and the entire P2P wire layout — had no transcription verifier either.** `vol-quote-census.py` covers Vols 05–07, defect `103` added Vols 03–04; Vol 08 was the last unchecked surface, and it is the one that matters most for the wire: each of its `111` sections is a table of *composer calls* (`sub_C6F680((int)v8, a2)`) that is the sole evidence for the P2P layout. `tools/p2p-quote-census.py` attributes every row to the TX builder its own section names and requires it verbatim: `772` rows across `83` sections with real tables, `0` unresolved, `28` header-only sections (empty payload, no rows to check). The attribution is per-*table*, not per-section — `1027` carries two TX builders with different signatures and two RX decomposer tables, and a per-section rule attributed the second builder's `19`-byte table to the first, which is how four sections initially looked like their builder was missing from the listing. Two mutation cases (a misquoted composer local, a builder VA moved off its function) | **doc / tool** | fixed |
+| 105 | **Vol 09 §11's opening notice named a corpus that does not exist (`848`) and paired a shipped value with a zero-occurrence claim.** The sentence read: *"`23514` …, `203.73.22.71` (ships in `Option.ini`), `patch2k8.fsonline.com.tw`, and the `HSUpdate` version strings are external or runtime-derived — `0` byte-level occurrences across all `848` binaries and archives in the tree."* The tree holds `871` modules and archives (`60` `PE`/`.hsb` + `811` `.pak`), or `1,029` counting the shipped configs — never `848`. And `203.73.22.71` **is** in the tree: it occurs exactly once, in `Option.ini` `[GAME] IP=`, which the same sentence says it ships in. The zero claim is true only of the executables. Re-derived: `23514` occurs nowhere in `1,029` files; `patch2k8.fsonline.com.tw` and `203.73.22.71` occur only in `Option.ini`; the two `wasabii` URLs occur `4` times in `text_data.pak` and never in a module. The notice now states all of that with the measured counts. `tools/corpus-occurrence-census.py` re-counts the corpus, re-runs each literal search, and reads only the *live* claim so the correction note recording `848` does not re-flag itself | **numeric** | fixed |
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts. Defects 39–47 are the §1 **summary** tables transcribed from an earlier, unmeasured draft and never re-derived — the detail sections they summarize had already been beaten into agreement with the binary in Passes 81–104; only the front table was stale, and it is where a reader skims first. Defect 48 is the same class aimed at this file’s own bookkeeping, one document further out — the ledger row that certifies the tally was itself a stale tally. Defect 49 is the class’s purest specimen: a self-flagged “closed form” whose own justification didn’t add up — the three integers in the parenthetical had never been multiplied.
 Defects 50–66 are the same failure at the wire-citation layer: every `.pak` catalog and most byte-string rows in the volumes named opcode bands as the carriers of their packed IDs — none of the bands existed. The pak catalogs were written from “which opcodes sound right” instead of from the sender/dispatcher census; the `S2C 9185` advisory retitle (defect 62) is the same class applied to a handler pair this pass had already annotated twice — the `resultCode == 1` branch is in exactly one of the two, and the two had been introduced as “byte-identical copies”.
@@ -1628,7 +1629,7 @@ length is whatever the sender wrote. That remains in the "cannot be paired" set.
 
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`102`, all caught** (re-verified Pass 131); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`104`, all caught** (re-verified Pass 132); `tools/requirements.txt` declares the one third-party dependency, and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
@@ -1636,9 +1637,9 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `102` fixed defects · `0` open defects · `1` live doubt · `102` mutation cases, all caught.**
+**Tally: `103` fixed defects · `0` open defects · `1` live doubt · `104` mutation cases, all caught.**
 
-Of the `102` cases, `102` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
+Of the `104` cases, `104` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
 "every pass/fail verifier is mutation-tested" sentence in §6 above.
 
@@ -2202,3 +2203,93 @@ the specification:
 Between them, every code expression the specification quotes is now compared to
 the listing it claims to come from. That was not true of any volume before Pass
 129, and of two of the four before this pass.
+
+## §5BB Pass 132 — a negative claim in a volume nobody had counted
+
+Passes 129–131 asked which *code* the volumes quote and whether it matches the
+listing. That question has an answer in four checkers now. This pass asked a
+different one: **which claims in the volumes are about the corpus rather than
+about the code?** Counting file totals and literal occurrences rather than
+instructions.
+
+The surface it lands on is Vol 09 §11, the master table of hardcoded constants,
+seeds, URLs and backdoors. Its opening notice exists to stop a reader from
+grepping the executables for values that are not in them, and it does that with a
+negative claim — *"these values are external or runtime-derived, `0` byte-level
+occurrences across all `848` binaries and archives in the tree."*
+
+That sentence contains two errors, and the second is the interesting one.
+
+**`848` is not a corpus this tree has.** The counts are `60` `PE`/`.hsb` +
+`811` `.pak` = `871`, or `1,029` with the `158` shipped configs. `848` matches no
+partition of the tree under any reading I could construct. Vol 09 states `10`
+PE and `811` `.pak` correctly elsewhere, so the number was not derived from the
+volume's own tables either.
+
+**`203.73.22.71` is in the tree.** The same sentence lists it as
+`203.73.22.71` *(ships in `Option.ini`)* and then claims `0` occurrences for the
+list it belongs to. Both halves cannot hold. It occurs exactly once, in
+`Option.ini` `[GAME]`, as the value of `IP=` — which is precisely why the volume
+says it ships there. The zero claim is true only of the executables, and the
+sentence never said so.
+
+Re-derived over the corpus, excluding `docs/` so the volumes' own quotations do
+not count as the corpus containing a literal:
+
+| Literal | Occurrences | Where |
+| :--- | ---: | :--- |
+| `23514` | `0` | — (runtime-derived by `RC4-MD5`) |
+| `patch2k8.fsonline.com.tw` | `1` | `Option.ini` (`[PATCH]`) |
+| `203.73.22.71` | `1` | `Option.ini` (`[GAME] IP=`) |
+| `203.73.22.71:10001` | `0` | — (the `IP=`/`PORT=` pair is the rendering) |
+| `http://fs.wasabii.com.tw` | `4` | `text_data.pak` |
+| `http://www.wasabii.com.tw` | `4` | `text_data.pak` |
+
+The `HSUpdate` version strings are not in the corpus at all: they live in
+`HSUpdate.env`, which is encrypted (§10.2). The notice now carries this table's
+numbers instead of `848`, and states that the two endpoints occur once each in
+`Option.ini` rather than not at all.
+
+`tools/corpus-occurrence-census.py` is the instrument: `[A]` counts the corpus
+(`60`/`811`/`158`), `[B]`–`[C3]` re-runs each literal search and checks the
+placement, `[C2]` verifies the colon-joined endpoint is absent from all `60`
+modules by checking the two `[GAME]` keys separately, and `[D]` requires the
+live notice's file count to equal the measured corpus. `[D]` reads only the
+paragraph *before* the correction note, because a tool that re-scans the whole
+document would flag its own record of the old number and could never exit `0`.
+
+**What this pass cost was the harness, not the checker.** The new cases came back
+as "survived" on a full suite run while the same mutations hand-run in a scratch
+replica exited `1` — the signature of a harness bug, and it was: the two helpers
+read `open(os.path.join(REPO, p))`, the live repository, while every other helper
+takes the replica path. They mutated the workspace, not the copy under test. That
+was fixed first, and the workspace was confirmed clean afterwards.
+
+Then three more survived, each for its own reason, and each is a lesson about
+mutation testing rather than about the tool:
+
+* **The replica was not the corpus.** Replicas symlink the `811` `.pak` files for
+  `pak-census-check`'s benefit and copy the rest of `assets/` only if asked. The
+  census counts *files*, so in a replica missing `work_dreamAI/*.txt` and the
+  `HackShield/` configs it measured `955` files against a claim of `1,029` — the
+  baseline was red for the harness's reason, which a suite reports as the checker
+  being broken. `portfolio()` now copies every tracked config file by extension
+  (`5` MB; the over-`16` MB files are hard-linked, not copied).
+* **A mutation must restore the defect, not rewrite the fix.** The zero-claim case
+  was written as "take the corrected sentence and reinsert `0` occurrences" — but
+  the corrected sentence no longer contains the phrase the guard keys on, so
+  nothing was tested. It now puts the historical sentence back verbatim.
+* **The guard keyed on wording, then split on the wrong character.** An
+  exact-phrase guard sees only the phrasing it was written against; and
+  `[^.]+\.` cuts inside `Option.ini`, leaving "`Option." in one piece and
+  "ini`" in the next — the one straddling case the check would miss. It now splits
+  after a period only when whitespace follows, and matches any of
+  `byte-level occurrences` / `occurrences` / `times` after a `` `0` ``.
+
+Two rounds were lost to a plain tooling trap as well: a shell heredoc halves every
+doubled backslash, so `[^.]+\.` arrived in the file as a literal backslash plus
+"any character", and the sentence splitter never split. The fix avoids the escape entirely (`[.]`, `(?<=[.])\s+`) and asserts
+the split count.
+
+Suite: `102 → 104` cases, all caught, evidence byte-identical. Register `105`,
+tally `103` fixed · `0` open · `1` doubt · `104` cases.
