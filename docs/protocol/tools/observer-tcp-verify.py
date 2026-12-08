@@ -95,6 +95,34 @@ def main():
     chk('0x00B0BE80' in t8, 'Vol 08 documents 0x00B0BE80 (the S2C switch)')
     chk('0x00B0B290' in t8, 'Vol 08 documents the receive loop 0x00B0B290')
 
+
+    # ---- [E] 9009 is conditional, not mandatory (Pass 128, defect 85)
+    print('\n[E] 9009 send is gated, and the volume says so')
+    src = open(os.path.join(REPO, 'FreeStyleU_DEVM.exe.c'),
+               encoding='utf-8', errors='replace').read()
+    def fn(va):
+        i = src.find('//----- (%08X)' % va)
+        if i < 0: return ''
+        j = src.find('//----- (', i + 10)
+        return src[i:j]
+    b9 = fn(0x00B0BE50)
+    chk('if ( *(this + 1) != 0 )' in b9,
+        'sub_B0BE50 sends 9009 only when *(this+1) != 0')
+    chk('sub_C6E8E0(9009, 0, nullptr)' in b9,
+        'sub_B0BE50 is the 9009 sender (0-byte payload)')
+    bc = fn(0x00A0C6D0)
+    chk('sub_B0BE50' in bc, 'the sole caller is sub_A0C6D0')
+    chk('dword_11B687C != 0' in bc, 'call site requires dword_11B687C != 0')
+    chk('6744' in bc, 'call site requires the spectator flag CInfoSys + 6744')
+    # and the volume must state the condition rather than a flat "sends 9009"
+    line = [l for l in t8.splitlines() if 'OBS C2S 9009' in l and 'When the match ends' in l]
+    chk(len(line) == 1, 'exactly one volume sentence describes the 9009 send')
+    if line:
+        L = line[0]
+        chk('only if the stream was actually registered' in L,
+            'that sentence states the condition')
+        chk('*(this + 1)' in L, 'that sentence cites the gate field')
+
     if fails:
         print('\n%d FAILURE(S):' % len(fails))
         for f in fails: print('  -', f)

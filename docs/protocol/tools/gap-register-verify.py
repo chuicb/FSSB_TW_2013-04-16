@@ -31,6 +31,8 @@ def main():
     vols = sorted(glob.glob(os.path.join(REPO, 'docs', 'protocol', '0[3-8]*.md')))
     docs = ''.join(open(f, encoding='utf-8').read() for f in vols)
 
+    vol2 = open(os.path.join(REPO, 'docs', 'protocol',
+                             '02-anticheat-options-and-core-structs.md'), encoding='utf-8').read()
     reg = open(REGISTER, encoding='utf-8').read()
     m3 = re.search(r'^## 3\. Hardcoded constants.*?^Additional hardcoded',
                    reg, re.S | re.M)
@@ -155,6 +157,19 @@ def main():
         '9003 never appears as a send opcode')
     m = re.search(r'//----- \(00B0BE50\)(.*?)\n//----- \(', src, re.S)
     chk(bool(m) and 'this + 1' in m.group(1), 'sub_B0BE50 guards on *(this+1)')
+
+
+    # ---- G. m_hackShield_off polarity (Pass 128, defect 85b)
+    print('\n[G] m_hackShield_off == 0 means ENABLED, and every surface says so')
+    n_opt = src.count('dword_11B69E8')
+    chk(n_opt == 2, 'dword_11B69E8 appears exactly twice in the listing (got %d)' % n_opt)
+    chk('if ( dword_11B69E8 == 0 )' in src and 'sub_5C87D0();' in src,
+        'sub_5C9EF0 calls sub_5C87D0() when the option is 0 (engine ENABLED)')
+    chk('`0` (HackShield ENABLED)' in vol2 and 'HackShield DISABLED' not in vol2,
+        'Volume 02 states the polarity as 0 = ENABLED')
+    row = [l for l in reg.split('\n') if l.startswith('| HackShield engine |')][0]
+    chk('ENABLED' in row and 'inverted in this row' in row,
+        'register HackShield row states the polarity and its own correction')
 
     # ---- H. advertised tally, SPEC and mutation-test case list agree
     print('\n[H] register / SPEC / mutation-test synchronization')

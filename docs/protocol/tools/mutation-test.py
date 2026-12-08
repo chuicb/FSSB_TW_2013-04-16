@@ -141,6 +141,27 @@ def _loop1z(r):   patch(r, 0xA0380B, b'\x00', b'\x0e')
 def _loop2(r):    patch(r, 0xA038DE, b'\x0d', b'\x14')
 def _hdr(r):      patch(r, 0xA012D9, b'\x6a\x02', b'\x6a\x04')
 
+def _hackshield_polarity(r):
+    # Vol 02 documented m_hackShield_off as 0 = ENABLED. Flipping that cell to the
+    # inverted reading must fail gap-register-verify [G]; the register alone said
+    # "skipped" for several passes while Vol 02 said the opposite, and nothing
+    # compared them.
+    p = VOL2
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '**`0` (HackShield ENABLED)**'
+    assert o.count(a) == 1, 'vol02 hackshield polarity cell not unique'
+    edit(r, p, o.replace(a, '**`0` (HackShield DISABLED)**', 1))
+
+def _obs9009_condition(r):
+    # Vol 08 said the broadcaster "sends 9009 when the match ends", flat. The code
+    # gates it on *(this+1) (set by S2C 9001) plus dword_11B687C and CInfoSys+6744.
+    # Removing the condition from the volume must fail observer-tcp-verify [E].
+    p = VOL8
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = ' — **but only if the stream was actually registered**.'
+    assert o.count(a) == 1, 'vol08 9009 condition clause not unique'
+    edit(r, p, o.replace(a, '', 1))
+
 def _pe_arm_set(r):
     # Vol 08 6633 documents arms 2 / 19 B. Deleting the 19 B arm from the volume
     # leaves every remaining number correct, so only an arm-SET check can see it --
@@ -875,6 +896,8 @@ CASES = [
     ('option-table-verify: dead store to slot 158 (dword_11B6A68)', 'option-table-verify.py', _option_slot_mutator),
     ('pe-all-builders: builder 1000 writes 1->4', 'pe-all-builders.py',   _op1000),
     ('pe-all-builders: 6633 loses its 19 B arm in Vol 08', 'pe-all-builders.py', _pe_arm_set),
+    ('observer-tcp-verify: 9009 condition clause removed', 'observer-tcp-verify.py', _obs9009_condition),
+    ('gap-register-verify: HackShield polarity inverted in Vol 02', 'gap-register-verify.py', _hackshield_polarity),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
