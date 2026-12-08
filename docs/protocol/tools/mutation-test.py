@@ -206,6 +206,25 @@ def _vol_census_drop_anchor(r):
     assert o.count(a) == 1, 'vol-census anchor not unique'
     edit(r, VOL7, o.replace(a, '| *note* | *not a sub-handler*', 1))
 
+def _gate_site_census_flip(r):
+    # `cmp dword ptr [0x11b6a68], 0` is `83 3d <imm32> 00 74` at VA 0x009921DC.
+    # Retargeting the imm32 drops the gate2 census by one and must make the
+    # newly-pinned tool refuse.
+    # patch() offsets by VA-0x400000, which is correct only for a mapped image;
+    # this compare lives in the file at VA-0x401000, so it is edited directly.
+    q = os.path.join(r, EXE)
+    bb = bytearray(open(q, 'rb').read())
+    o = 0x9921DC - 0x401000
+    assert bytes(bb[o:o + 2]) == b'\x83\x3d', bb[o:o + 2].hex()
+    bb[o + 2:o + 6] = b'\x6c\x6a\x1b\x01'
+    open(q, 'wb').write(bytes(bb))
+
+def _slot_disp_census(r):
+    # `mov byte ptr [ecx + 0x17c], 0` is `C6 81 <disp32> 00` at VA 0x0044BCD2, so the
+    # displacement sits at 0x0044BCD4; moving it to 0x178 (slot 94) makes the slot-95
+    # census lose an entry the tool has pinned.
+    patch(r, 0x44BCD4, b'\x78\x01', b'\x7c\x01')
+
 def _optkey_pak(r):
     # A byte flip inside the '.rdata' key string 'm_Client_pak_use' — the
     # documented slot-0 clientoption.opt key. Direct file offset (not the
@@ -375,6 +394,16 @@ def _spec_tally(r):
     o = open(os.path.join(REPO, SPEC), encoding='utf-8').read()
     o2 = _re.sub(r'\*\*`\d+` fixed defects\*\*', '**`14` fixed defects**', o, count=1)
     edit(r, SPEC, o2)
+
+def _register_const_count(r):
+    # Register §3 says the telemetry opcode 0x7D76 occurs 968x at 2 B. Editing the
+    # count to 969 must fail: before Pass 125 the gate only asked "appears at all",
+    # so any number >= 1 passed.
+    p = REGISTER
+    o = open(os.path.join(REPO, p), encoding='utf-8').read()
+    a = '| `0x7D76` (`32118`) | `2` B | `sub_C72940` | `968` |'
+    assert o.count(a) == 1, 'register const row not unique'
+    edit(r, p, o.replace(a, a.replace('`968`', '`969`'), 1))
 
 def _register_mutation_count(r):
     # The register is the advertised source of the executable suite's size; the
@@ -871,6 +900,7 @@ CASES = [
     ('opcode-spelling-census: source truncated to a stub', 'opcode-spelling-census.py', _spell),
     ('cited-va-resolve: reintroduce interior address B0C140', 'cited-va-resolve.py', _cited),
     ('cited-addr-classify: bare interior citation, no delta', 'cited-addr-classify.py', _cited_addr),
+    ('gap-register-verify: §3 telemetry count 968 -> 969', 'gap-register-verify.py', _register_const_count),
     ('cited-vtable-verify: ASCII vtable claim', 'cited-vtable-verify.py', _cited_vtable),
     ('cited-launcher-classify: interior cite, no delta', 'cited-launcher-classify.py', _launcher_classify),
     ('cited-launcher-classify: Updator string-site mismatch', 'cited-launcher-classify.py', _updator_string),
@@ -890,6 +920,7 @@ CASES = [
     ('vol07-8002-quote-check: READ quote no longer in function', 'vol07-8002-quote-check.py', _vol07_8002_quote),
     ('vol07-9142-quote-check: READ quote no longer in function', 'vol07-9142-quote-check.py', _vol07_9142_quote),
     ('vol-quote-census: one token of a Vol 05 quote altered', 'vol-quote-census.py', _vol_census_quote),
+    ('slot-disp-scan: slot-95 store displacement moved to slot 94', 'slot-disp-scan.py', _slot_disp_census),
     ('vol-quote-census: a sub-handler anchor removed', 'vol-quote-census.py', _vol_census_drop_anchor),
     ('option-loader-keys: clientoption key byte flipped', 'option-loader-keys.py', _optkey_pak),
     ('singleton-store-scan: loader store redirected off the singleton', 'singleton-store-scan.py', _singleton_loader_redirect),
@@ -899,6 +930,7 @@ CASES = [
     ('adv-convention-check: ABS inline marker flipped to DYN', 'adv-convention-check.py', _adv_marker_flip),
     ('offset-handler-check: listing evidence removed', 'offset-handler-check.py', _offset_handler_stub),
     ('offset-handler-check: Vol 06 READ row offset no longer parses', 'offset-handler-check.py', _offset_handler_vol_pin),
+    ('gate-site-census: gate2 compare displacement redirected', 'gate-site-census.py', _gate_site_census_flip),
 ]
 
 def main():

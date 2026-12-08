@@ -31,6 +31,11 @@ def main():
     vols = sorted(glob.glob(os.path.join(REPO, 'docs', 'protocol', '0[3-8]*.md')))
     docs = ''.join(open(f, encoding='utf-8').read() for f in vols)
 
+    reg = open(REGISTER, encoding='utf-8').read()
+    m3 = re.search(r'^## 3\. Hardcoded constants.*?^Additional hardcoded',
+                   reg, re.S | re.M)
+    reg_tbl = m3.group(0) if m3 else ''
+
     fails = []
     def chk(cond, msg):
         print('  %s %s' % ('OK  ' if cond else 'FAIL', msg))
@@ -62,14 +67,33 @@ def main():
 
     # ---- C. hardcoded constants exist where claimed
     print('\n[C] hardcoded constants present in the image')
-    for name, val, width in [
-        ('skey XOR',  0x453AB2F9, 4),
-        ('ckey XOR',  0x177EEA12, 4),
-        ('grid sentinel', 720895, 4),
-        ('telemetry op', 0x7D76, 2),
+    # Pass 125 (defect 79): presence (n > 0) is not a check — a count edited to any
+    # larger number still "appears". Every row is re-derived at the width the table
+    # states on the register, and must match EXACTLY. Widths are not cosmetic: three
+    # of these rows do not reproduce at 4 B (954 / 57 / 37 instead of 968 / 86 / 423).
+    for name, val, width, want in [
+        ('skey XOR',  0x453AB2F9, 4, 1),
+        ('ckey XOR',  0x177EEA12, 4, 1),
+        ('grid sentinel', 720895, 4, 60),
+        ('telemetry op', 0x7D76, 2, 968),
+        ('lag ceiling', 0x2710, 2, 86),
+        ('float16 magic', 0x3F9, 2, 423),
     ]:
         n = img.count(val.to_bytes(width, 'little'))
-        chk(n > 0, '%s 0x%X appears in image (%d)' % (name, val, n))
+        chk(n == want, '%s 0x%X appears %d x at %d B (got %d)'
+            % (name, val, want, width, n))
+        # ...and the register's own §3 table row must carry that same width+count,
+        # read cell-wise so a bare `60` elsewhere in the file cannot satisfy it.
+        row = None
+        for line in reg_tbl.splitlines():
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            if len(cells) >= 5 and (('0x%X' % val) in cells[1] or str(val) in cells[1]):
+                row = cells
+                break
+        ok = (row is not None and row[2] == '`%d` B' % width
+              and re.match(r'`%d`' % want, row[4]) is not None)
+        chk(ok, '%s §3 row states %d B / %d (got %s)'
+            % (name, width, want, row[2:] if row else 'no row'))
 
     # ---- D. the two never-present values
     print('\n[D] values that are NOT seeds of this client')
@@ -134,7 +158,6 @@ def main():
 
     # ---- H. advertised tally, SPEC and mutation-test case list agree
     print('\n[H] register / SPEC / mutation-test synchronization')
-    reg = open(REGISTER, encoding='utf-8').read()
     spec = open(SPEC, encoding='utf-8').read()
     mut_src = open(MUTATION, encoding='utf-8').read()
     rt = re.search(r'\*\*Tally: `(\d+)` fixed defects · `(\d+)` open defects · `(\d+)` live doubt · `(\d+)` mutation cases, all caught\.\*\*', reg)

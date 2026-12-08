@@ -85,6 +85,8 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 73 | **Vols 01 & 02 stated as established machine-code fact that `dword_11B67F0` (the TW `CClientOption`) is initialised at startup by "the CRT dynamic initializer `sub_105CE60`". The image is VM-packed** (entry `0xFE1556` dispatches through an absolute jump table; `EXCEPTION`/`LOAD_CONFIGURATION` directories absent; `.reloc` absent), so no startup call chain can be traced from x86 disassembly at all — the attribution rests on the `.rdata` static-ctor table evidence and must be labelled as inference. The entry is real and consistent: the VA `0x0105CE60` occurs exactly once in the file, at `.rdata` `0x0106DC00` (file offset `0xC6DC00`), inside a zero-terminated run of aligned `.text` ctors (group `0x0106DBB0`: `0x0105BB40`/`0x0105BB60`/`0x0105BBB0`/`0x0105BC00`/`0x0105BC30` — CLogicBall family; the next dword is `0x0105D370`, `CSecureManager`), and the listing body of `sub_105CE60` is exactly `return sub_AE8E10(&dword_11B67F0);`. Both volumes now state the inference, the evidence, and the packed-image limit explicitly, and `tools/crt-init-table.py` pins every element (new mutation case: the `.rdata` entry dword flipped from `0x0105CE60` to `0x0105CE61` must be refused; suite `61 → 62`, all caught) | **narrative** | fixed |
 | 72 | **The Vols 03–07 `ADV`-notation note's counts did not re-derive from the tables they head.** The note printed `1,078` absolute / `568` stepping / `1,806` rows (and `AUDIT-pass27.md` §12.4 the `1,646`-row rewrite estimate); the five header notes carry no scope, and `Vols 03–04` (C2S) carry `0` `ADV` rows, while `Vols 05–07` carry `4,427` — `4,229` assign the byte cursor with a constant-tail advance, `47` assign it with a runtime-dependent increment (`strlen(...)`, `vNN`, `Size`; no absolute position exists), and `151` assign a second variable (`AUDIT-inventory.md` §7 row `2`, same story). The note in all five volumes now prints exactly these tool-derived numbers and names `tools/adv-convention-check.py`, which pins all five and exits `1` on drift; new mutation case `adv-convention-check: byte-cursor ADV quote flipped to second cursor` (suite `60 → 61`, all caught) | **numeric** | fixed |
 | 77 | **`32` of the `24,066` quoted code rows in Vols `05`-`07` were not verbatim listing text**, found by `tools/vol-quote-census.py` — the first instrument to check *every* quoted row against the cited bodies rather than `2` hand-picked sections (`vol07-8002-quote-check.py`, `vol07-9142-quote-check.py`). Classes: `24` were a different statement than the one cited (`if ( a2[5] == -1 && v7 >= v8 )` in §`5042` is not in any cited body — the listing is `if ( v6 == 1 ) { v5 = a2[5]; v4 = a2[6]; }`, which changes *when* `+0x14`/`+0x18` are read); `5` named a callee the body never calls (§`5205` cited `sub_5BD390(infoSys, *a2)`, the handler calls `sub_5B8D00`; §`6064` cited `sub_5B8380(infoSys, *a2)`, the handler is a `*a2 == 0` layer switch); `2` invented shared locals that do not exist (§`40000`'s `status`/`newValue`; each `case` binds `v100`/`v102`); `1` wrote a range test as code (§`40000`'s `v103 in {1..5, 11} && status_ok`); `1` mis-typed a parameter (§`6030` `const char (*a2)[16]` vs `__int128 *a2`); `1` widened a byte write to an `int32` store (§`8050`'s `*(_DWORD *)(CInfoSys + 4264)` is `*(_BYTE *)(result + 4264)`); and `6` were listing *declarations* pasted into a wire row (`__int16 v4; // ax`, `char NumBorrowedCores; // al`). All `32` rows now quote the listing exactly, and the tool — which derives each section's citation set from the section itself (header block, every `####` heading's VA list, `⇒` leaf rows, and the `**↳** Sub-Handler` anchors that switch context for the rows below) — exits `0` on the corrected tree and `1` on a single altered token. Two mutation cases (suite `73 -> 75`, all caught). No wire offset, length or opcode changes; what changes is that a re-implementation copying a quote now gets a statement the binary actually contains | **narrative** | fixed |
+| 78 | **two of the `43` tools in `tools/` could not refuse anything: `gate-site-census.py` and `slot-disp-scan.py` printed `FAIL`-shaped output and a census table, then always returned `0`** — the same shape as defect `71` (a tool whose report is decorative) and, before Pass 124, deliberately excluded from the mutation suite on that ground, so the exclusion was documented instead of fixed. Every number they print had been re-derived by hand in Passes 111/119 and pinned only in prose (`125` cmp / `0` other / `117` functions for `0x011B6A68`; `13` / `2` / `12` for `0x011B696C`; `58` / `48` / `53` / `32` refs for slots `95` / `96` / `112` / `158`). Both tools now carry their measured constants as `EXPECT` tables, print `OK`/`FAIL` per row, and exit `1` on any drift — the *finding* stays an inspection task (whether a register holds the singleton base is a judgement), the *census* is a number. Two mutation cases prove it (`gate2` `imm32` retargeted, slot-`95` store moved to slot `94`); suite `75` → `77`. A third case would have been needed to prove the `0x011B696C` arm, which no single-byte edit can disturb without an instruction rewrite, so that arm is pinned but **not** mutation-covered — stated in §5AM rather than left implicit | **tool** | fixed |
+| 79 | **the `§3` hardcoded-constant table gave occurrence counts with no stated byte width, and the gate that owns it only asked `n > 0`** — so a count could be wrong by any amount and still pass, and a reader re-deriving the row at the obvious width got a different number. Recomputed: telemetry `0x7D76` is `968` at `2` B but `954` at `4` B; the lag ceiling `0x2710` is `86` at `2` B but `57` at `4` B; the `float16` magic `0x3F9` is `423` at `2` B but `37` at `4` B — three of the six rows do not reproduce at `4` B, and nothing in the tree said which width had been counted. The grid sentinel's `60` was already explained (§3.1, "a uniqueness claim must name what it counted"); the same lesson was never applied to the other five rows. Table now carries a `Width` column and `float16`'s decimal form (`1017`); `tools/gap-register-verify.py` `[C]` re-derives all six counts **exactly**, at the stated width, and additionally requires the register's own §3 row to state that width and count cell-wise. One mutation case (`968` → `969`) proves it — suite `77` → `78` | **numeric / tool** | fixed |
 
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts. Defects 39–47 are the §1 **summary** tables transcribed from an earlier, unmeasured draft and never re-derived — the detail sections they summarize had already been beaten into agreement with the binary in Passes 81–104; only the front table was stale, and it is where a reader skims first. Defect 48 is the same class aimed at this file’s own bookkeeping, one document further out — the ledger row that certifies the tally was itself a stale tally. Defect 49 is the class’s purest specimen: a self-flagged “closed form” whose own justification didn’t add up — the three integers in the parenthetical had never been multiplied.
@@ -114,14 +116,24 @@ three are wrong together and none would notice. Only a real file can rule that o
 
 ## 3. Hardcoded constants — verified in the image
 
-| Constant | Value | Where | Occurrences in image |
-| :--- | :--- | :--- | ---: |
-| `skey` XOR | `0x453AB2F9` | `sub_5C8D60` | `1` |
-| `ckey` XOR | `0x177EEA12` | `sub_5C8D60` | `1` |
-| Observer grid sentinel | `720895` (`0x000AFFFF`) | `sub_B0AEE0` | `60` (see §3.1) |
-| Error telemetry opcode | `0x7D76` (`32118`) | `sub_C72940` | `968` |
-| Lag controller ceiling | `0x2710` (`10000` ms) | `sub_B0B290` | `86` |
-| `float16` magic | `0x3F9` | decoder | `423` |
+| Constant | Value | Width | Where | Occurrences in image |
+| :--- | :--- | :---: | :--- | ---: |
+| `skey` XOR | `0x453AB2F9` | `4` B | `sub_5C8D60` | `1` |
+| `ckey` XOR | `0x177EEA12` | `4` B | `sub_5C8D60` | `1` |
+| Observer grid sentinel | `720895` (`0x000AFFFF`) | `4` B | `sub_B0AEE0` | `60` (see §3.1) |
+| Error telemetry opcode | `0x7D76` (`32118`) | `2` B | `sub_C72940` | `968` |
+| Lag controller ceiling | `0x2710` (`10000` ms) | `2` B | `sub_B0B290` | `86` |
+| `float16` magic | `0x3F9` (`1017`) | `2` B | decoder | `423` |
+
+**The `Width` column is load-bearing, not decoration (Pass 125, defect `79`).** Until
+Pass 125 the table gave a value and a count but no width, and the four gates below only
+asked whether the value appeared *at all* (`n > 0`). Recomputed at `4` B — the natural
+guess for a "constant" — three of the six rows do not reproduce: telemetry is `954`,
+the lag ceiling `57`, the `float16` magic `37`. All six reproduce **exactly** at the
+narrowest width that fits the value, which is what the table now states:
+`tools/gap-register-verify.py` section `[C]` re-derives every row at its stated width
+and requires equality, so a wrong count, a wrong width, or a table edited without
+re-measuring all fail the tool.
 
 Additional hardcoded values recorded in the volumes but *not* located by literal search
 because they are computed rather than stored:
@@ -1136,7 +1148,8 @@ expected failure; none was included unverified. The suite is now
 **`71`, all caught**; the tally line at the end of this file is authoritative.
 
 Two of the six remain informational; the suite stays honest about which tools
-can refuse and which only report.
+can refuse and which only report. *(Pass 124, §5AM: both of those two now refuse
+on a census drift, so this sentence describes the tree only up to Pass 123.)*
 
 ## 5AG. A fourth cell of the `/ASRY` class (Pass 116)
 
@@ -1326,7 +1339,7 @@ verbatim above as the dated record; §5AK supersedes it as a measurement (`1,834
 `10` opcodes with any unlocated non-zero `READ` offset; `293` sections fully located). The `.rep`
 doubt, the `548` branching sub-sections, the `S2C 32118` dead path, and the push-authorization
 boundary are unchanged. The suite is now **`73`, all caught** (`2` new cases; repo files
-byte-identical on the clean re-run).
+byte-identical on the clean re-run). *(Dated: the suite is `77` as of Pass 124, §5AM.)*
 
 
 ## 5AL. Pass 123 — the transcription axis, checked whole instead of by sample (defect `77`)
@@ -1380,12 +1393,112 @@ itself an interpretive act: where a section's anchor is absent, the rows below
 fall back to the outer body, which is why one of the two mutation cases is
 exactly that deletion.
 
+## 5AM. Pass 124 — the two tools that could not refuse (defect `78`)
+
+Pass 115 wrote down, rather than fixed, that two of the `43` tools in `tools/`
+resolve to `return 0` on every path: `gate-site-census.py` and `slot-disp-scan.py`.
+The exclusion was honest, and it was still an exemption — the class of defect this
+register keeps finding (defect `27` "an exemption written instead of a test",
+defect `71` "printed `FAIL:` and always exited `0`").
+
+Both tools already computed numbers that passes `111`/`119` re-derived by hand and
+pinned only in prose. Those numbers are now in the tools:
+
+| tool | pinned census | value |
+| --- | --- | --- |
+| `gate-site-census.py` | `0x011B6A68` cmp/test · non-compare · functions | `125` · `0` · `117` |
+| `gate-site-census.py` | `0x011B696C` cmp/test · non-compare · functions | `13` · `2` · `12` |
+| `slot-disp-scan.py` | refs at `0x17C` · `0x180` · `0x1C0` · `0x278` | `58` · `48` · `53` · `32` |
+
+Each row prints `OK`/`FAIL` and a `FAILURE(S)` block with exit `1`, so a scanner
+that silently stops decoding can no longer pass for a scanner that found everything.
+
+**Mutation coverage, and where it stops.** Two new cases (`suite 75 → 77`):
+`_gate_site_census_flip` retargets the `imm32` of one `cmp dword ptr [0x11b6a68], 0`
+in `sub_992130` → census `125`/`117` → `124`/`116`, tool exits `1`;
+`_slot_disp_census` moves the `disp32` of one `mov byte ptr [ecx+0x17c], 0` in
+`sub_44B7B0` (`+0x522`) to `0x178` → slot-95 census `58` → `57`, tool exits `1`. Both were
+probed on scratch copies (`/tmp/probe_gate2`, `/tmp/probe_slot`) before inclusion.
+
+The `0x011B696C` arm is **pinned but not mutation-covered**. Its `13`/`2`/`12` are
+re-derived on every run, so a decoding regression there still turns the tool red,
+but no single-byte mutation was found that disturbs the gate-1 census without
+rewriting an instruction — and a mutation case that has to synthesise code proves
+nothing about the tool. That is the one place in `tools/` where "pinned" and
+"mutation-tested" are not the same thing, and it is stated here rather than left for
+a reader to infer from the case list.
+
+**A byte offset trap, recorded.** `patch()` in `mutation-test.py` offsets by
+`VA - 0x400000`, which holds for a mapped image; this binary's file offsets for
+`.text` are `VA - 0x401000` (the two coincide only past the first section). The
+gate case therefore edits the file directly and asserts the `83 3d` opcode pair
+before touching it. The first draft of the case silently patched the wrong bytes
+and the tool stayed green — the same "verified against the wrong address" shape as
+defect `22`.
+
+**Caught by the tree's own tools, twice.** The first draft of §5AM wrote the two edited
+addresses as bare hex; `cited-addr-classify.py` rejected one of them — the `cmp` sits at
+`+0xAC` inside `sub_992130`, and a bare citation of a mid-instruction address is exactly
+the defect class of Passes 82–84. Both are now written as named functions with `+0xNN`
+deltas, and the classifier is green again. The same draft's slot case passed `patch()` its
+arguments in the wrong order (`patch(root, va, new, old)`), so the clean run aborted with
+`patch missed 0x44BCD4` — the harness refusing to lie about what it had done.
+
+**What this pass does not claim.** The two tools' *findings* are still inspection
+tasks: whether a register holds the singleton base, or whether a `cmp` chain is one
+logical gate, is a judgement no census can make. What is now machine-enforced is
+that the census those judgements rest on cannot drift unnoticed. The `.rep` doubt
+(§2) is untouched.
+
+## 5AN. Pass 125 — the counts that never said what they counted (defect `79`)
+
+The `§3` table is the register's most-quoted table: six constants, six occurrence
+counts. Pass 125 recomputed all six and only four reproduced.
+
+| constant | at `2` B | at `4` B | register said |
+| --- | ---: | ---: | ---: |
+| telemetry `0x7D76` | `968` | `954` | `968` |
+| lag ceiling `0x2710` | `86` | `57` | `86` |
+| `float16` magic `0x3F9` | `423` | `37` | `423` |
+| grid sentinel `0xAFFFF` | — | `60` | `60` |
+| `skey` / `ckey` XOR | — | `1` / `1` | `1` / `1` |
+
+Every row is right at the **narrowest width that holds the value**, and three of them
+are wrong at `4` B. The table never said which width it had counted, so a reader who
+re-derived it the obvious way concluded the table had three errors — and `§3.1` had
+already written the lesson down for one row ("a uniqueness claim must name what it
+counted") without applying it to the other five.
+
+Two things were wrong at once, and only the second is the defect:
+
+1. the missing width, which is a **presentation** fault and would alone be minor;
+2. `tools/gap-register-verify.py` `[C]` asserted only `n > 0` — so `968` could have
+   been typed as `9,000` and the gate that owns this table would have passed it. That
+   is the same shape as defects `25`, `37`, `48`, `71` and `78`: a check that cannot
+   fail, guarding a number nothing else reads.
+
+Both are fixed. `§3` now carries a `Width` column (and `0x3F9`'s decimal form). `[C]`
+re-derives all six counts **exactly**, at the stated width, and then reads the
+register's own table cell-wise — `Width` cell `2` B, `Occurrences` cell `968` — so a
+number cannot be changed in one place and survive in the other. One mutation case
+(`968` → `969`) holds it; suite `77` → `78`, all caught, evidence byte-identical.
+
+**What this pass does not claim.** The widths are the widths the values are *stored*
+at in the image; whether a `2` B immediate means the same thing at a given site is the
+usual instruction-level question, unchanged here. The `.rep` doubt (§2) is untouched.
+
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`75`, all caught** (re-verified Pass 123), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`78`, all caught** (re-verified Pass 125), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
-cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
+cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested, with one
+bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
+run but has no single-byte mutation that would disturb it).
 
-**Tally: `75` fixed defects · `0` open defects · `1` live doubt · `75` mutation cases, all caught.**
+**Tally: `77` fixed defects · `0` open defects · `1` live doubt · `78` mutation cases, all caught.**
+
+Of the `78` cases, `77` are proven by a mutation that turns its tool red; the `0x011B696C` arm of
+`gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
+"every pass/fail verifier is mutation-tested" sentence in §6 above.
