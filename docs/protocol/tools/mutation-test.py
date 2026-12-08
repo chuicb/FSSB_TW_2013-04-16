@@ -105,6 +105,9 @@ def replica(name, need_source=False):
         shutil.copy2(os.path.join(REPO, LAUNCHER), os.path.join(root, LAUNCHER))
     if os.path.exists(os.path.join(REPO, UPDATOR)):
         shutil.copy2(os.path.join(REPO, UPDATOR), os.path.join(root, UPDATOR))
+    if os.path.exists(os.path.join(REPO, 'Fullfileinfo.patch')):
+        shutil.copy2(os.path.join(REPO, 'Fullfileinfo.patch'),
+                     os.path.join(root, 'Fullfileinfo.patch'))
     return root
 
 def run(root, tool, args=()):
@@ -718,6 +721,18 @@ def _pak_carrier_9185_heading(r):
     assert o.count(old) == 1
     edit(r, p, o.replace(old, "### S2C `9185` (`0x23E1`) — Channel Select — Advisory", 1))
 
+def _patch_manifest_flip(r):
+    # Flip one byte of the stage-2 RC4 ciphertext at ciphertext offset 148
+    # (== XML offset 84) — the first byte of the documented /ActionSlot.pak
+    # crc ('1' of '19FE...'). RC4 is a stream cipher, so the corruption lands
+    # exactly on that byte of the decrypted manifest; the pin must fail.
+    p = os.path.join(r, 'Fullfileinfo.patch')
+    b = bytearray(open(p, 'rb').read())
+    off = 64 + 84
+    assert b[off] == 0x3A, 'expected ciphertext byte at %d' % off
+    b[off] = 0x3B   # '1' -> '0' lands on the decrypted crc's first hex digit
+    open(p, 'wb').write(bytes(b))
+
 def _asry_imm_flip(r):
     # Pass 114: flip the first immediate byte of the /ASRY stack run
     # ('/' -> '0'). asry-check must refuse: imm8 2F no longer spells '/'.
@@ -807,6 +822,7 @@ CASES = [
     ('vol07-9142-quote-check: READ quote no longer in function', 'vol07-9142-quote-check.py', _vol07_9142_quote),
     ('option-loader-keys: clientoption key byte flipped', 'option-loader-keys.py', _optkey_pak),
     ('singleton-store-scan: loader store redirected off the singleton', 'singleton-store-scan.py', _singleton_loader_redirect),
+    ('patch-manifest-verify: stage-2 ciphertext byte 3064 -> 0x01', 'patch-manifest-verify.py', _patch_manifest_flip),
 ]
 
 def main():

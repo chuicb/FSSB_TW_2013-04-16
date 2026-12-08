@@ -1132,7 +1132,7 @@ The `.rdata` flip uses a direct file offset, not the `patch()` `.text`
 `.text`. All four cases were probed against scratch copies
 (`/tmp/poc115*`) before inclusion: each turned the target tool red with the
 expected failure; none was included unverified. The suite is now
-**`67`, all caught**; the tally line at the end of this file is authoritative.
+**`68`, all caught**; the tally line at the end of this file is authoritative.
 
 Two of the six remain informational; the suite stays honest about which tools
 can refuse and which only report.
@@ -1176,12 +1176,32 @@ The front-matter now carries a standing boundary note (Pass 118): `§2`, `§5`,
 `§11`, `§26` are dated to their originating passes and retained as records; the
 standing tallies are `§8`'s and this register's. Nothing else was found stale.
 
+## 5AI. The shipped patch manifest is now transcribed and machine-checked (Pass 120)
+
+`Vol 09` documented the `Fullfileinfo.patch` `RC4`-`MD5` two-stage envelope
+and transcribed five sample `<File>` pins — but nothing decoded it. The
+shipped manifest decodes byte-exactly as documented (`K1 = 92dbde95…`,
+`pw2 = "23514"`, `K2 = 0a743fa0…`) and carries exactly `2,655` unique rooted
+`<File>` entries; the five documented pins match verbatim. No `.rep` entry
+exists anywhere in the `2,655`-file distribution manifest — a confirmed
+boundary, not a closure: replays are created at runtime, so the live doubt
+remains open. `tools/patch-manifest-verify.py` pins all of it and is wired
+into the mutation suite. Honest admissions, in order: (1) the first-draft
+mutation case flipped a mid-manifest ciphertext byte (`offset 3064`) and
+correctly **SURVIVED** (`base=0 mut=0`, caught by the suite itself) — the
+envelope checks don't depend on that byte; (2) the retargeted case flips
+the ciphertext byte at `offset 64+84` (the RC4 stream offset of the
+`/ActionSlot.pak` crc's first hex digit) and IS caught; (3) the suite then
+ran green `68/68` with repo files byte-identical. Suite now `68`, all caught.
+`replica()` now copies `Fullfileinfo.patch` so the tool sees the same
+evidence in the mutated replica.
+
 ## 6. What this register does *not* claim
 
-**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`67`, all caught** (re-verified Pass 115), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
+**Date note on suite sizes.** The `33`-of-`33` (and the earlier `26`-of-`26`) annotations in §5 are dated to the passes that wrote them (Passes 85–95 era); they are not the standing suite size. The suite is now **`68`, all caught** (re-verified Pass 120), and the tally line at the end of this file is authoritative. Rewriting the historical lines would falsify the record; the standing figure is the one in the tally.
 
 It is not a correctness proof. A row absent from §1 does not mean the claim is verified; it
 means no three-way check has yet contradicted it. The `.rep` doubt (§2) is the only item that
 cannot move without new input; every pass/fail verifier in `tools/` is now mutation-tested.
 
-**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `67` mutation cases, all caught.**
+**Tally: `74` fixed defects · `0` open defects · `1` live doubt · `68` mutation cases, all caught.**

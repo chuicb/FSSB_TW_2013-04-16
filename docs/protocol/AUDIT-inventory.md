@@ -60,7 +60,7 @@
 
 The inventory carried this as open long after the document was corrected. `docs/protocol/09` line `745` now states: **`"23514"` — NOT a compiled literal; `0` occurrences in every binary**, and line `736` opens the section by naming all six non-compiled values up front. The `Patch Manifest Master Key` row retains only `"JCEntertainment"` → `MD5 = 92dbde952a9b3a38cd874ed79652c4b6`, which *is* compiled (`.rdata` `0x1004E52C`).
 
-The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37.
+The runtime derivation is documented in the row itself: `P = RC4(MD5("JCEntertainment"), hex[0:64])` over the `64`-hex header of `Fullfileinfo.patch` yields `P[0..4] = "23514"`. Verified independently in Pass 37. Re-verified from the shipped `Fullfileinfo.patch` byte-for-byte in Pass 120 (`tools/patch-manifest-verify.py`: `K1`/`pw2`/`K2`, XML preamble, `2,655` entries, the five documented pins, and no shipped `.rep`); registered in Pass 120 as a new verifier (mutation suite `68/68`).
 
 **No action outstanding.** Struck from the open list.
 

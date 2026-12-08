@@ -213,6 +213,8 @@ Disassembly of `JCPatchLib.dll` (`0x100439F0`, `0x10043C40`, `0x10043E40`, `0x10
 | **3** | `0x10043B37` → `0x10043C40` | Derive per-manifest Stage-2 RC4 key:<br>`K2 = MD5(pw2)` (`16` B). | `K2 = 0a743fa0de869f27f06d695734781401` |
 | **4** | `0x10043B5E` (`0x10043F90`) | Decrypt payload `Fullfileinfo.patch[64:]` (`N - 64` bytes) with fresh RC4 state:<br>`xml_bytes = RC4(K2, data[64:])`. | `263,569`-byte XML manifest containing **`2,655` `<File>` entries** |
 
+> **All four stages re-derived from the shipped manifest in Pass 120 and pinned by `tools/patch-manifest-verify.py`** — `K1`/`pw2`/`K2` byte-exact, XML preamble, `2,655` entries, uppercase-hex CRCs, `urls` unique and rooted, the five documented pins, and the `.rep` boundary (no replay file ships). The manifest itself is the evidence.
+
 ### 3.2 Decrypted `Fullfileinfo.patch` XML Schema (`2,655` Files)
 
 ```xml
