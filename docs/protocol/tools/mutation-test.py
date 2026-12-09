@@ -1328,6 +1328,49 @@ def _rep_header(r):
     o = o.replace(a, '@@A@@', 1).replace(b, a, 1).replace('@@A@@', b, 1)
     edit(r, p, o)
 
+def _hsb_size(r):
+    # §10.1 says `11,368` B. Change the printed size and only a tool that
+    # re-reads the file can notice.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '**`HackShield.hsb` (`11,368` bytes)**'
+    assert o.count(a) == 1, 'the .hsb size sentence is not unique'
+    edit(r, p, o.replace(a, a.replace('11,368', '11,376'), 1))
+
+def _hsb_digest(r):
+    # The 16-B digest at +0x04 is printed byte for byte. Flip one printed byte.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '47 D6 17 BD C9 EA C1 4F A9 FC 6F AA 87 5F E3 94'
+    assert o.count(a) == 1, 'the digest row is not unique'
+    edit(r, p, o.replace(a, '47 D6 17 BD C9 EA C1 4F A9 FC 6F AA 87 5F E3 95', 1))
+
+def _hsb_memcrc(r):
+    # `2,197` words is the closed form ceil(0x008937A5/0x1000)+1. Change the
+    # printed count to a number that still "looks right".
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '**`2,197 × uint32` (`8,788` B)**'
+    assert o.count(a) == 1, 'the MEMCRC word-count sentence is not unique'
+    edit(r, p, o.replace(a, '**`2,196 × uint32` (`8,788` B)**', 1))
+
+def _hsb_filehash(r):
+    # FILEHASH record 1 is id 0x002ED2A8 / 1,008,064 B. Change the id.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`id=0x002ED2A8`, `size=1,008,064` B'
+    assert o.count(a) == 1, 'the FILEHASH record-1 sentence is not unique'
+    edit(r, p, o.replace(a, '`id=0x002ED2A9`, `size=1,008,064` B', 1))
+
+def _hsb_dir(r):
+    # SVRCONF starts at +0x90. Move it to +0x92 — the bytes are still there,
+    # just not at the offset the table prints.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '| **`[1]`** | `"SVRCONF"` | `0x00000090` | `16` B |'
+    assert o.count(a) == 1, 'the SVRCONF directory row is not unique'
+    edit(r, p, o.replace(a, '| **`[1]`** | `"SVRCONF"` | `0x00000092` | `16` B |', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1379,6 +1422,11 @@ CASES = [
     ('rep-premise: spectator gate inverted in the volume', 'rep-writer-premise-verify.py', _rep_gate),
     ('rep-premise: a sample appears in replay/', 'rep-writer-premise-verify.py', _rep_sample),
     ('rep-premise: header writes re-sorted', 'rep-writer-premise-verify.py', _rep_header),
+    ('hsb-container: printed size drifts', 'hsb-container-verify.py', _hsb_size),
+    ('hsb-container: digest byte flipped', 'hsb-container-verify.py', _hsb_digest),
+    ('hsb-container: MEMCRC word count off by one', 'hsb-container-verify.py', _hsb_memcrc),
+    ('hsb-container: FILEHASH record id altered', 'hsb-container-verify.py', _hsb_filehash),
+    ('hsb-container: SVRCONF offset moved', 'hsb-container-verify.py', _hsb_dir),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
