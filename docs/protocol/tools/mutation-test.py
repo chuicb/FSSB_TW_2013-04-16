@@ -1226,6 +1226,74 @@ def _vslot_p2p(r):
     assert o.count(a) == 1, 'the P2P practice slot cite is not unique'
     edit(r, p, o.replace(a, 'vtable `0x010B00D4 + 244`', 1))
 
+def _pair_count(r):
+    # Vol 06's header said `153` for one pass. The count is of distinct opcodes,
+    # not of `###` headings, and the difference only shows up when a section is
+    # duplicated -- which is exactly how `6030` slipped in unnoticed.
+    p = VOL6
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '**Opcodes in this Volume:** `152` wire opcodes.'
+    assert o.count(a) == 1, 'the Vol 06 header count is not unique'
+    edit(r, p, o.replace(a, '**Opcodes in this Volume:** `153` wire opcodes.', 1))
+
+def _pair_title(r):
+    # A volume whose title range stops matching its filename is how a section
+    # ends up in a volume that disowns it. Move Vol 05's upper bound.
+    p = VOL5
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '(`11`–`6299` + Internal Event `5`)'
+    assert o.count(a) == 1, 'the Vol 05 title range is not unique'
+    edit(r, p, o.replace(a, '(`11`–`6300` + Internal Event `5`)', 1))
+
+def _pair_dangling(r):
+    # Retarget `C2S 15001`'s counterpart at an opcode with no section. Nothing
+    # reads this line: it is prose pointing at something that does not exist.
+    p = 'docs/protocol/04-tcp-c2s-opcodes-07100-40002.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '### C2S `15001`'
+    i = o.index(a)
+    j = o.index('**Paired S2C Counterpart:** `S2C 1004`', i)
+    edit(r, p, o[:j] + '**Paired S2C Counterpart:** `S2C 1005`' + o[j + len('**Paired S2C Counterpart:** `S2C 1004`'):])
+
+def _pair_duplicate(r):
+    # The `6030` duplicate is documented and explained. A second, unexplained
+    # one is the accident this check exists to catch: copy Vol 05's `6206`
+    # section into Vol 06, where it is out of range and already documented.
+    p5 = VOL5
+    p6 = VOL6
+    o5 = open(os.path.join(r, p5), encoding='utf-8').read()
+    o6 = open(os.path.join(r, p6), encoding='utf-8').read()
+    start = o5.index('### S2C `6206`')
+    nxt = o5.index('\n### ', start + 1)
+    block = o5[start:nxt + 1]
+    # Vol 05's sections mostly carry a `Paired C2S Counterpart` line; only ~41 of
+    # 139 do not. Pasting one of the 41 shifts the total edge count by one, and
+    # [B]'s `668` gate fires on the count rather than on the duplicate, which is
+    # a weaker signal than what this case is about. Strip the line so the only
+    # thing that moves is [D].
+    block = re.sub(r'\*\*Paired C2S Counterpart:\*\*[^\n]*\n', '', block)
+    anchor = '\n### S2C `6300`'
+    assert o6.count(anchor) == 1, 'the 6300 section anchor is not unique'
+    edit(r, p6, o6.replace(anchor, '\n' + block + '\n### S2C `6300`', 1))
+
+def _pair_note(r):
+    # [C] accepts one out-of-range section BECAUSE the volume explains it. Delete
+    # the explanation and the exception must stop being accepted.
+    p = VOL6
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'Pass 50 added this section; Pass 60 corrected its provenance'
+    assert o.count(a) == 1, 'the 6030 explanation is not unique'
+    edit(r, p, o.replace(a, 'This section duplicates Volume 05', 1))
+
+def _pair_internal(r):
+    # Vol 05 counts `139` wire opcodes and one internal event, separately. Count
+    # the event as wire traffic and the header stops matching the contents.
+    p = VOL5
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`139` wire opcodes + internal local disconnect event `5`'
+    assert o.count(a) == 1, 'the Vol 05 internal-event header is not unique'
+    edit(r, p, o.replace(a, '`140` wire opcodes + internal local disconnect event `5`', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1268,6 +1336,12 @@ CASES = [
     ('vtable-slot: heading names the wrong slot', 'vtable-slot-census.py', _vslot_head),
     ('vtable-slot: Forwards cmdId altered', 'vtable-slot-census.py', _vslot_forwards),
     ('vtable-slot: P2P cite points at the base class', 'vtable-slot-census.py', _vslot_p2p),
+    ('opcode-pairing: header count drift 152 -> 153', 'opcode-pairing-census.py', _pair_count),
+    ('opcode-pairing: title range stops matching contents', 'opcode-pairing-census.py', _pair_title),
+    ('opcode-pairing: counterpart names a missing section', 'opcode-pairing-census.py', _pair_dangling),
+    ('opcode-pairing: a second undocumented duplicate', 'opcode-pairing-census.py', _pair_duplicate),
+    ('opcode-pairing: the 6030 explanation deleted', 'opcode-pairing-census.py', _pair_note),
+    ('opcode-pairing: internal event counted as wire', 'opcode-pairing-census.py', _pair_internal),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),
