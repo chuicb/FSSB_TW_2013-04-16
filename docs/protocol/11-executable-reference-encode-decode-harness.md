@@ -1,7 +1,7 @@
 # Volume 11: Executable Reference Harness — Encode/Decode Every Documented Packet
 
 **Target Binary:** `FreeStyleU_DEVM.exe` (`TW 2013-04-16`)
-**Purpose:** turn the size census of Volumes 3–8 into an *executed* test — build a legal payload for every documented opcode, push it through the real `CTCPPacketCoder`, then through `CPacketComposer`, then (for `S2C`) into a `.rep` frame, and assert the bytes come back unchanged.
+**Purpose:** turn the size census of Volumes 3–8 into an *executed* test — build synthetic payload patterns for a selected size census, push them through the documented Python reference `CTCPPacketCoder`, then through reference `CPacketComposer` functions, then (for `S2C`) into a `.rep` frame, and assert the bytes come back unchanged.
 
 Every number below is program output, not a hand-written expectation: the code in §3 was executed against the coder printed in Vol 1 §2.6 and the composer rules in Vol 1 §3.2 / Vol 9 §12.5.
 
@@ -21,14 +21,14 @@ A server can be individually correct at all three layers and still desynchronise
 
 ## 2. Payload Set (derived, not invented)
 
-Each opcode gets a deterministic `N`-byte pattern where `N` is its documented payload length:
+Each selected opcode gets a deterministic `N`-byte synthetic pattern using the historical documented test width, not necessarily a complete valid payload:
 
-- **`S2C`:** the fixed-length handlers of the Volume 10 §9.2 census (row-derived max `offset + width`) — `296` non-zero plus the `38` header-only, which are run as a **separate pass** so a `len == 0` regression cannot hide inside the non-zero set.
+- **`S2C`:** the historical Volume 10 §9.2 size bucket — `293` plain nonzero sizes and `3` string-tail fixed parts (`6212`, `9157`, `9158`), totalling `296` non-zero plus the `38` header-only, which are run as a **separate pass** so a `len == 0` regression cannot hide inside the non-zero set.
 - **`C2S`:** the `394` handlers whose master-table cell is a plain `` `N` B `` — plus `C2S 9156`, carried in the executed `395` (its cell is `20 + msgLen` B since Pass 105 and now classifies formula/variant, see §3.2).
 
 Two properties make this a real test rather than a tautology:
 
-1. The lengths come from the **decompiled read/write rows**, so a length the client cannot actually read shows up as a mismatch at the next layer.
+1. The widths are derived from the documented tables, but this test does **not** execute client handlers or check string terminators, branches, counts, or payload legality. For three string-tail entries the selected width omits the variable tail; round-trip success is only framing evidence.
 2. The pattern varies with `op`, so a coder that ignores the opcode — or a composer that mis-orders `op`/`len` — fails immediately.
 
 ---

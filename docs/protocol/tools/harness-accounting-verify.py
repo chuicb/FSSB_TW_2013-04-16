@@ -10,8 +10,8 @@ these are documentation-accounting claims — but it is falsifiable end to end.
 
 The authority:
   * Vol 10 §9.2 census table, re-derived from the master tables in Vols 05-07:
-      `296` exact fixed non-zero + `38` header-only = `334` sized bodies
-      fixed non-zero payload bytes sum to `3,950`
+      `296` nonzero sample widths (including three string fixed parts) + `38` header-only = `334` sized bodies
+      nonzero sample widths sum to `3,950`
       `186` prefix+var, `4` length-parameterised, `2` conditional/formula
   * hence `729/729` round-trips (`296` + `38` + `395`), `334` `.rep` records,
     `334 × 15 + 3,950 = 8,960` B synthetic `.rep`
@@ -83,13 +83,13 @@ def main():
              sorted(other_ops), payload_sum))
     chk(len(rows) == 526, 'master-table rows = 526 (got %d)' % len(rows))
     chk(len({op for op, _ in rows}) == 526, 'distinct opcodes = 526')
-    chk(fixed == 296, 'exact fixed non-zero = 296 (got %d)' % fixed)
+    chk(fixed == 296, 'nonzero sample widths = 296 (got %d)' % fixed)
     chk(zero == 38, 'header-only = 38 (got %d)' % zero)
     chk(var == 186, 'prefix + var rows = 186 (got %d)' % var)
     chk(lenparam == 4, 'length-parameterised = 4 (got %d)' % lenparam)
     chk(other == 2 and sorted(other_ops) == [6496, 8713],
         'conditional/formula = 6496 and 8713 (got %s)' % sorted(other_ops))
-    chk(payload_sum == 3950, 'sum of fixed non-zero payloads = 3,950 B (got %d)'
+    chk(payload_sum == 3950, 'sum of nonzero sample widths = 3,950 B (got %d)'
         % payload_sum)
 
     # ---- C. Vol 10 states the census -------------------------------------
@@ -109,8 +109,8 @@ def main():
     if None not in (a, b, c, d, e, f, tot):
         chk(a + b + c + d + e + f == tot == 526,
             'census classes sum to 526 (%d+%d+%d+%d+%d+%d)' % (a, b, c, d, e, f))
-        chk(a + c == 334, 'exact fixed + header-only = 334 sized bodies')
-    chk('`334` in all' in t10, 'Vol 10 states `334` in all')
+        chk(a + c == 334, 'historical nonzero widths + header-only = 334 synthetic bodies')
+    chk('`334` sizes used by the historical framing test' in t10, 'Vol 10 states 334 historical test sizes')
     chk('`3,950` B' in t10, 'Vol 10 states the `3,950` B fixed-payload sum')
 
     # ---- D. Vol 11 reports the census ------------------------------------
@@ -160,7 +160,7 @@ def main():
         'Vol 01 carries no inflated harness frame count')
     chk('`296/296` fixed + `38/38` header-only + `395/395` `C2S`' in t10,
         'Vol 10 confidence table cites the census split')
-    chk('`334` `.rep` records (`8,960` B)' in t10,
+    chk('`334` synthetic `.rep` records (`8,960` B)' in t10,
         'Vol 10 confidence table cites `334` records / `8,960` B')
     chk('`334/334`' not in t10 and '`372`' not in t10.split('Frame-layer harness')[1].split('\n')[0]
         and '`9,530`' not in t10,

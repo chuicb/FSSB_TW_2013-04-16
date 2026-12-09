@@ -1496,6 +1496,54 @@ def _packed_payload(r):
     with open(p, 'wb') as f:
         f.write(data.replace(a, b'T_MSG_VL_OTHERAME_REWORD_06', 1))
 
+def _s2c_false_heading(r):
+    p = 'docs/protocol/06-tcp-s2c-opcodes-06300-07999.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '### S2C `6315` (`0x18AB`) — In-Game Match — Payload-Bearing Signal'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, a.replace('Payload-Bearing', 'Header-Only'), 1))
+
+def _s2c_false_layout(r):
+    p = 'docs/protocol/10-canonical-session-and-match-wire-schemas.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`6314`, `6315` and `6712` read `u8 + char[15] + char[21] + u32`'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, '`6314`, `6315` and `6712` read `u32 + u32 + char[33]`', 1))
+
+def _s2c_harness_claim(r):
+    p = 'docs/protocol/11-executable-reference-encode-decode-harness.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'this test does **not** execute client handlers'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, 'this test executes client handlers', 1))
+
+def _s2c_9157_branch(r):
+    p = 'docs/protocol/07-tcp-s2c-opcodes-08000-40003.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'only when `v26 == 0`: extra `4` B'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, 'always: no extra bytes', 1))
+
+def _s2c_listing_layout(r):
+    p = EXE + '.c'
+    o = open(os.path.join(r, p), encoding='cp936', errors='replace').read()
+    marker = '//----- (005EEA30)'
+    start = o.index(marker)
+    end = o.index('//----- (', start + len(marker))
+    body = o[start:end]
+    a = 'memcpy(Source, (const void *)(a2 + 1), 0xFu);'
+    assert body.count(a) == 1
+    # Preserve original bytes outside the edited ASCII sequence, even if the
+    # cp936 listing contains undecodable bytes.
+    path = os.path.join(r, p)
+    data = open(path, 'rb').read()
+    begin = data.index(marker.encode('ascii'))
+    finish = data.index(b'//----- (', begin + len(marker))
+    segment = data[begin:finish]
+    assert segment.count(a.encode('ascii')) == 1
+    with open(path, 'wb') as f:
+        f.write(data[:begin] + segment.replace(a.encode('ascii'), a.replace('0xFu', '0xEu').encode('ascii'), 1) + data[finish:])
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1573,6 +1621,11 @@ CASES = [
     ('totals-reconcile: audit target 1,074->1,073', 'totals-reconcile.py', _audit_total),
     ('totals-reconcile: §2 S2C cell 526->527', 'totals-reconcile.py', _s2c_cell),
     ('totals-reconcile: §1 Vol 06 cell 152->153', 'totals-reconcile.py', _vol06_cell),
+    ('s2c-payload: nonzero section called header-only', 's2c-payload-census.py', _s2c_false_heading),
+    ('s2c-payload: 41-byte layouts conflated', 's2c-payload-census.py', _s2c_false_layout),
+    ('s2c-payload: reference harness overclaimed', 's2c-payload-census.py', _s2c_harness_claim),
+    ('s2c-payload: 9157 branch omitted', 's2c-payload-census.py', _s2c_9157_branch),
+    ('s2c-payload: listing layout altered', 's2c-payload-census.py', _s2c_listing_layout),
     ('s2c-payload-census: header-only op 1302 -> 4 B', 's2c-payload-census.py', _s2c_zero),
     ('s2c-payload-census: Vol 10 exact-fixed class 296->297', 's2c-payload-census.py', _s2c_v10class),
     ('c2s-payload-census: variant cell op 7900 -> plain 4 B', 'c2s-payload-census.py', _c2s_variant),

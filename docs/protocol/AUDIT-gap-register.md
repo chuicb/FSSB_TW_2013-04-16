@@ -120,6 +120,8 @@ binary/listing, and a tool output — in Pass 81. Nothing here is copied from me
 | 111 | **Vol `09` §2.3 quoted `project.xml` as markup the file does not contain, and the pass that found it nearly broke `Launcher.mst` the same way.** The `440` B `project.xml` was described with two bullets: `` `<Packer><Network port="15555" /><Compress algorithm="1" /></Packer>` `` and `` `<Delta max_file_number="10"><Folder><Delta>Delta</Delta><Backup>Backup</Backup><Client>Client</Client></Folder></Delta>` ``. Neither exists. The file holds one self-closing `<Packer port="15555" algorithm="1"/>` and one self-closing `<Delta max_file_number="10" isDeltaCreateOnlyOpen="1"/>`; there is no `<Network>`, no `<Compress>`, and no `<Folder>`/`<Backup>`/`<Client>` subtree anywhere in it. The port and algorithm values were right — the element structure around them was reconstructed from memory. The same pass then tried to "correct" `Launcher.mst`'s three multi-line strings from `\\n` to `\\\\n`, because the rendered page shows `\n` and the file holds `5C 6E`; the `\\n` was already correct and the change would have introduced the falsehood it claimed to remove. A second wrong statement in the same family: the file does contain `0x0A`/`0x0D`, exactly `3` times, as single-byte `textLen` values — "no raw newline" is true of the strings and false of the file. All of it is now pinned by `tools/launcher-config-verify.py`, which decodes the whole `613` B table (`12` records, `EOF` at `613`, zero residual), compares every printed text cell to the file **escape-aware**, checks the `13` `game.cfg` gates and the `57`-entry key map, decrypts all `18` `HSUpdate.env` records and re-encrypts them to the original `348` B, and parses the quoted `<Packer>`/`<Delta>` elements rather than looking for them. `5` mutations, all caught. The lesson is recorded rather than hidden: a rendered page is not a byte-exact source, and a checker that fails on a mutation must be shown to fail for the right reason — this one caught the tool's own regression before the commit | **numeric / documentation synchronization** | fixed |
 | 112 | **Vol `09`/`10` packed text inventories conflated rows, keys and archive counts and mislabelled encodings.** `T_MSG_VL_MINIGAME_*` matches `63` keys, not `57` (the latter omits `6` `_REWORD_` keys); two manager TSVs decode strictly as `cp932`, not `cp950`; `itemshop.txt` has `6,414` rows but `6,413` distinct `ItemCode` values (`2115051` is duplicated), and `290` is the count of non-empty `PakNum` values, not an independently verified count of archives. The text table has `4,100` rows, `4,099` distinct keys (duplicate `T_EVENT_TYPE_UNION_02`). Vol `09`/`10` corrected; `packed-text-inventory-verify.py` extracts both PGFN payloads, rechecks selected counts, strict encodings and document claims, without inferring runtime duplicate resolution or archive existence. | **numeric / encoding / documentation** | fixed |
 
+| 113 | **The S2C census and framing harness overstated what width counts establish; 25 payload-bearing section titles said header-only.** The `296` test-width bucket contains `293` plain nonzero cells plus three fixed portions of string-tail cells, not `296` complete fixed payloads; `6314`/`6315`/`6712` have `u8 + char[15] + char[21] + u32` rather than `6174`’s `u32 + u32 + char[33]`. Variable-width labels enumerate individual reads, not a universal record or count rule; `487` is a prefix, not a proven body maximum. `9157` reads an extra `4` bytes plus a NUL string only on `v26 == 0`. Vol `05`–`07` headings, Vol `07` `9157`, Vol `10`, Vol `11` and SPEC were corrected. Historical frame test counts stay unchanged and are no proof of valid payloads; `s2c-payload-census.py` now compares headings, precise caveats and listing functions, with five mutations. | **protocol semantics / tooling scope / documentation** | fixed |
+
 **Load-bearing observation:** defects 10, 11 and 12 are *narrative* — plausible prose the code
 does not implement. They survived eight passes because they read correctly. Defects 17, 18 and 19 are *tooling* — found only by mutation testing (Passes 76–81), never by reading code. Defects 20 and 21 are the same class applied to addresses themselves: Pass 82–84 found **seven interior `sub_` names** and then **two dozen bare hex citations** that could not be what they were written as. Defect 22 is the warning shot for the next pass: it was **introduced by the edit that fixed defect 21**, and caught only by the listing re-check that pass had left outstanding — the objdump decode contradicts both addresses the rewrite cited. A rewrite is a change like any other; it gets the same three-way check as the original claim. Defect 23 hid behind the one blanket exemption Pass 84 left open (vol `09` excluded wholesale because it cites two PEs); an exemption is a choice never to look, and the citations it hid were a residue of the very defect Pass 84 was fixing. Defect 24 is the same shape at the next boundary — two launcher-family PEs with the same `ImageBase 0x00400000`: the volume had the Updator beside it and still described the wrong instructions, the wrong comparison order, and the wrong file-swap eligibility. Defect 25 is the synchronization surface itself: the check that claimed to own the tally did not read it, while the SPEC advertised an older pass’s count. Defect 26 is the same failure in the mutation ledger: the inventory called a tool tested that no case exercised, while the gate check had no case at all. Defect 27 is the smaller cousin: an exemption written instead of a test. Defect 28 is the census itself lying about what it had found. Defect 29 is the proof that said it had checked more than it had. Defect 30 is the census being right everywhere it was derived and wrong everywhere it was reported — every one of the four surfaces that quote the Vol 11 totals added the `38` in twice, in three different wrong numbers (`372`, `9,530` B, `767`/`730`). Defect 31 is the same drift one layer down: `82` where the binary was always `83`, and a coverage witness that believed a table cell rather than a documented opcode. Defect 32 is the witness being a list again, one level down — this time the omissions were the very files the volumes hash and cite. Defect 33 is the verifier that could not refuse — its two load-bearing premises (branch-free constructor, mutator set `{96,112}`) both downgraded to printouts. Defects 39–47 are the §1 **summary** tables transcribed from an earlier, unmeasured draft and never re-derived — the detail sections they summarize had already been beaten into agreement with the binary in Passes 81–104; only the front table was stale, and it is where a reader skims first. Defect 48 is the same class aimed at this file’s own bookkeeping, one document further out — the ledger row that certifies the tally was itself a stale tally. Defect 49 is the class’s purest specimen: a self-flagged “closed form” whose own justification didn’t add up — the three integers in the parenthetical had never been multiplied.
 Defects 50–66 are the same failure at the wire-citation layer: every `.pak` catalog and most byte-string rows in the volumes named opcode bands as the carriers of their packed IDs — none of the bands existed. The pak catalogs were written from “which opcodes sound right” instead of from the sender/dispatcher census; the `S2C 9185` advisory retitle (defect 62) is the same class applied to a handler pair this pass had already annotated twice — the `resultCode == 1` branch is in exactly one of the two, and the two had been introduced as “byte-identical copies”.
@@ -1645,9 +1647,9 @@ cannot move without new input; every pass/fail verifier in `tools/` is now mutat
 bounded exception stated in §5AM (the `0x011B696C` arm of `gate-site-census.py` is pinned on every
 run but has no single-byte mutation that would disturb it).
 
-**Tally: `110` fixed defects · `0` open defects · `1` live doubt · `138` mutation cases, all caught.**
+**Tally: `111` fixed defects · `0` open defects · `1` live doubt · `143` mutation cases, all caught.**
 
-Of the `138` cases, `138` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
+Of the `143` cases, `143` are proven, plus the `ECHO_PROVEN` re-derivation inside `pe-all-builders.py` by a mutation that turns its tool red; the `0x011B696C` arm of
 `gate-site-census.py` is pinned but **not** mutation-covered (§5AM) — the one bounded exception in the
 "every pass/fail verifier is mutation-tested" sentence in §6 above.
 
@@ -2625,3 +2627,40 @@ writes a private copy. `gap-register-verify.py` and `audit-doc-sync.py` exit `0`
 `field-writer-census.py` is a parameterized query tool: no arguments prints usage
 and exits `2`, whereas the example query `536` exits `0`; this is not a failed
 baseline check.
+
+
+## §5BJ Pass 140 — a width census is not a packet schema (defect `113`)
+
+The former `296 exact fixed` category is a legacy test-width bucket: `293`
+plain nonzero cells and `3` prefixes (`4`, `20`, `20` B) of NUL-string cells
+`6212`, `9157`, `9158`. Their string data is not included in the test widths.
+The `3,950` B sum and `8,960` B synthetic replay remain correct arithmetic for
+the historical sample but do not establish that its patterns are legal inputs
+to the actual handlers. Vol 11 runs reference functions, not the client.
+
+A `41`-byte length is not a schema: `6174` reads two `u32` then `33` bytes,
+but `6314`, `6315`, `6712` read `1 + 15 + 21 + 4` bytes. The `28` variable
+cells with `41`-byte prefixes are a numeric group only, not proven identical
+layouts. A `memcpy` alone also does not prove whether a field contains a NUL.
+The `var rows` width lists are individual read widths, not proven full rows or
+necessarily count-driven lists. `487` B is a maximum reported prefix, not a
+maximum complete variable payload.
+
+`9157`'s handler `sub_A68BA0` reads a `20` B prefix; for `v26 != 0` it takes
+the error branch without reading the remaining fields, whereas `v26 == 0`
+reads a further `4` bytes and a NUL string starting at `+0x18` (`24 + strlen
++ 1` B). The master row and detailed section now state this branch.
+
+A sweep of the three master tables against their headings also found `25`
+nonzero or variable entries labelled `Header-Only Signal` in detail headings:
+`5205`, `6087`, `6214`, `6315`, `6712`, `6753`, `6757`, `6762`, `6763`,
+`6771`, `6811`, `6894`, `7043`, `7090`, `8050`, `8212`, `8433`, `8497`,
+`8719`, `9101`, `9147`, `9263`, `9273`, `15006`, `15016`. These headings now
+say `Payload-Bearing Signal`; this is a correction to the heading against the
+existing table, not a proof every listed payload schema is complete.
+
+The extended checker verifies the headings, scope cautions, the `9157` branch
+and the listed decompiler function counterexamples; five mutations exercise
+the heading, layout claim, harness scope, conditional and listing evidence.
+Earlier pass narratives are historical: in particular defect 30's phrase
+“exact fixed” should be read as the old test-bucket name, not packet validity.

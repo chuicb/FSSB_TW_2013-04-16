@@ -5,8 +5,7 @@ Why this exists
 ---------------
 Vol 10 §9.2 publishes a closed accounting of every Primary TCP S2C handler:
 `526` distinct handlers in `7` classes, a width-distribution table, a sum of the
-fixed payloads, an explicit list of the `38` header-only opcodes, and exact counts
-for the `char[33]`-prefix family (`4` pure `41` B cells + `28` `41` B + var rows).
+sample widths (including three string fixed parts), an explicit list of the `38` header-only opcodes, and counts of `41` B cells (`4` pure + `28` with var rows). A shared width does not prove a shared layout.
 Nothing in the suite verified ANY of it. A wrong number here is what a server
 author sizes re-assembly buffers against, so it gets a tool.
 
@@ -124,7 +123,7 @@ def main():
     chk(sorted(o for o, _ in string_cells) == [6212, 9157, 9158],
         'string-tail cells = [6212, 9157, 9158] (got %s)' % sorted(o for o, _ in string_cells))
     chk(cls.get('fixed', 0) + len(string_cells) == 296,
-        'fixed non-zero total = 296 (got %s)' % (cls.get('fixed', 0) + len(string_cells)))
+        'historical nonzero test-width bucket = 296 (got %s)' % (cls.get('fixed', 0) + len(string_cells)))
     chk(cls.get('header-only') == 38, 'header-only = 38 (got %s)' % cls.get('header-only'))
     chk(cls.get('var-prefix') == 186, 'fixed prefix + var rows = 186 (got %s)' % cls.get('var-prefix'))
     chk(cls.get('length-param') == 4, 'length-parameterised = 4 (got %s)' % cls.get('length-param'))
@@ -139,7 +138,7 @@ def main():
         chk(dist.get(w) == n, '`%d` B  -> %d opcodes (got %s)' % (w, n, dist.get(w)))
     chk(len(dist) == 44, '44 distinct widths (got %d)' % len(dist))
     chk(len([w for w in dist if w]) == 43, '43 distinct non-zero widths (got %d)' % len([w for w in dist if w]))
-    chk(fixed_sum == 3950, 'sum of fixed non-zero (incl. string fixed parts) = 3,950 B (got %d)' % fixed_sum)
+    chk(fixed_sum == 3950, 'sum of nonzero test widths (incl. string fixed parts) = 3,950 B (got %d)' % fixed_sum)
     chk(pure_fixed_sum == 3906, 'sum of pure `N` B non-zero = 3,906 B (got %d)' % pure_fixed_sum)
 
     print('\n[D] named landmarks')
@@ -170,6 +169,48 @@ def main():
     chk(all(str(z) in v10 for z in want_zero), 'Vol 10 rule 1 names every header-only opcode verbatim')
     m = re.search(r'`3,950` B', v10)
     chk(bool(m), 'Vol 10 still states the 3,950 B fixed-payload sum')
+
+    print('\n[F] scope and semantic counterexamples (Pass 140)')
+    # The header is a claim about the same entry as its master cell.
+    # Do not treat a section with a nonzero or variable cell as header-only.
+    bad = []
+    for v in VOLS:
+        source, rs = master_table(v)
+        for op, _, cell, _ in rs:
+            if cell == '`0` B':
+                continue
+            headings = re.findall(r'^### S2C `%d`[^\n]*' % op, source, re.M)
+            bad += [(op, h) for h in headings if 'Header-Only' in h]
+    chk(not bad, 'no nonzero/variable master cell has a Header-Only heading (got %s)' % bad)
+
+    section = v10.split('### 9.2 ', 1)[1].split('\n### ', 1)[0]
+    for phrase in ('`293` plain nonzero', '`3` string-tail cells',
+                   'not necessarily valid full payloads', 'individual read widths',
+                   '`6314`, `6315` and `6712` read `u8 + char[15] + char[21] + u32`',
+                   'not a maximum body length'):
+        chk(phrase in section, 'Vol 10 states scope: %s' % phrase)
+    spec = open(os.path.join(REPO, 'PROTOCOL_SPECIFICATION.md'), encoding='utf-8').read()
+    t11 = open(os.path.join(REPO, 'docs/protocol/11-executable-reference-encode-decode-harness.md'), encoding='utf-8').read()
+    chk('this test does **not** execute client handlers' in t11, 'Vol 11 states framing test is not handler validation')
+    chk('that bucket is **not** `296` complete exact lengths' in spec, 'SPEC does not equate bucket with exact sizes')
+    # Independent decompiler listing corroborates the counterexamples. Scope
+    # each test to a function, not a substring somewhere in the listing.
+    listing = open(os.path.join(REPO, 'FreeStyleU_DEVM.exe.c'), encoding='cp936', errors='replace').read()
+    for address, fragments in [
+        ('0083B980', ['v20 = *a2;', 'v18 = a2[1];', 'memcpy(Source, a2 + 2, 0x21u);']),
+        ('004597E0', ['v9 = *a2;', 'memcpy(Source, a2 + 1, 0xFu);', 'memcpy(v11, a2 + 16, 0x15u);']),
+        ('005EEA30', ['v8 = *(_BYTE *)a2;', 'memcpy(Source, (const void *)(a2 + 1), 0xFu);', 'memcpy(v10, (const void *)(a2 + 16), 0x15u);']),
+        ('0063CA90', ['v8 = *(_BYTE *)a2;', 'memcpy(Source, (const void *)(a2 + 1), 0xFu);', 'memcpy(v10, (const void *)(a2 + 16), 0x15u);']),
+        ('00A68BA0', ['Src = a2 + 20;', 'if ( v26 != 0 )', 'Src = (char *)Src + 4;', 'strcpy(Destination, (const char *)Src);'])]:
+        match = re.search(r'//----- \(%s\).*?(?=\n//----- \(|\Z)' % address, listing, re.S)
+        chk(bool(match) and all(f in match.group() for f in fragments),
+            'listing function %s retains branch/layout evidence' % address)
+    vol7, r7 = master_table(VOLS[2])
+    row9157 = next(row for op, _, _, row in r7 if op == 9157)
+    chk('only when `v26 == 0`: extra `4` B' in row9157, '9157 master cell states conditional extra width')
+    sec9157 = re.search(r'^### S2C `9157`.*?(?=^### |\Z)', vol7, re.S | re.M)
+    chk(bool(sec9157) and 'at `+0x18` (`24 + strlen + 1` B)' in sec9157.group(),
+        '9157 section documents conditional string offset and length')
 
     if fails:
         print('\n%d FAILURE(S):' % len(fails))
