@@ -1371,6 +1371,51 @@ def _hsb_dir(r):
     assert o.count(a) == 1, 'the SVRCONF directory row is not unique'
     edit(r, p, o.replace(a, '| **`[1]`** | `"SVRCONF"` | `0x00000092` | `16` B |', 1))
 
+def _hs_tree_count(r):
+    # The subtitle the section opens with said "18 PE32 modules" for a tree
+    # that holds 34. Reintroduce the scope slip.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'so the `HackShield/` subtree is **`34` PE32 modules / `4,326,332` B**'
+    assert o.count(a) == 1, 'the subtree-scope sentence is not unique'
+    edit(r, p, o.replace(a, 'so the `HackShield/` subtree is **`18` PE32 modules / '
+                           '`4,326,332` B**', 1))
+
+def _hs_tree_size(r):
+    # One per-file size in the 18-module table. Only a re-read of the disk can
+    # notice, and only if the tool keys on the row rather than the total.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '| `HackShield/AhnUpGS.dll` | `183,648` |'
+    assert o.count(a) == 1, 'the AhnUpGS row is not unique'
+    edit(r, p, o.replace(a, '| `HackShield/AhnUpGS.dll` | `183,684` |', 1))
+
+def _hs_tree_scd(r):
+    # The 6 signature databases were the invisible 2.4 MB. Perturb one MD5.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`asc/0sgame.scd` | `2,080,112` | `5d91c296613c7c2be67948d9878e1e86`'
+    assert o.count(a) == 1, 'the 0sgame.scd row is not unique'
+    edit(r, p, o.replace(a, '`asc/0sgame.scd` | `2,080,112` | '
+                           '`5d91c296613c7c2be67948d9878e1e87`', 1))
+
+def _hs_tree_abi(r):
+    # The "same 14 exports" claim is the only thing that makes the 16 modules
+    # one family. Drop one symbol from the printed ABI.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`MMInitThread`, `MMInitialize`, `MMUpdateModules`'
+    assert o.count(a) == 1, 'the printed ABI list is not unique'
+    edit(r, p, o.replace(a, '`MMInitThread`, `MMUpdateModules`', 1))
+
+def _hs_tree_staging(r):
+    # Re-assert the withdrawn "only one file does not match" sentence.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '**`30` inflate byte-identical'
+    assert o.count(a) == 1, 'the staging breakdown is not unique'
+    edit(r, p, o.replace(a, '**`34` inflate byte-identical', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1422,6 +1467,11 @@ CASES = [
     ('rep-premise: spectator gate inverted in the volume', 'rep-writer-premise-verify.py', _rep_gate),
     ('rep-premise: a sample appears in replay/', 'rep-writer-premise-verify.py', _rep_sample),
     ('rep-premise: header writes re-sorted', 'rep-writer-premise-verify.py', _rep_header),
+    ('hackshield-tree: subtree scope back to 18 modules', 'hackshield-tree-check.py', _hs_tree_count),
+    ('hackshield-tree: one module size drifts', 'hackshield-tree-check.py', _hs_tree_size),
+    ('hackshield-tree: one .scd MD5 byte flipped', 'hackshield-tree-check.py', _hs_tree_scd),
+    ('hackshield-tree: ABI loses a symbol', 'hackshield-tree-check.py', _hs_tree_abi),
+    ('hackshield-tree: staging count rewritten', 'hackshield-tree-check.py', _hs_tree_staging),
     ('hsb-container: printed size drifts', 'hsb-container-verify.py', _hsb_size),
     ('hsb-container: digest byte flipped', 'hsb-container-verify.py', _hsb_digest),
     ('hsb-container: MEMCRC word count off by one', 'hsb-container-verify.py', _hsb_memcrc),

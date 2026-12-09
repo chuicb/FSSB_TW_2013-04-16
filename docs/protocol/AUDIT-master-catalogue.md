@@ -5,9 +5,9 @@
 > 清單：缺陷、疑慮、硬編碼常數、未實作面、結構性缺口，每一項都標明**它憑什麼被相信**。
 >
 > 本文件只做彙整，**不引入任何新主張**。每一個數字都可以單獨重跑：`docs/protocol/tools/` 底下的
-> `62` 支工具全數 exit `0`（`mutation-test.py` 另行計入），`123` 個變異測試案例全部被抓住。
+> `63` 支工具全數 exit `0`（`mutation-test.py` 另行計入），`128` 個變異測試案例全部被抓住。
 >
-> 最後同步：**Pass 136**（commit 見 `git log --oneline -1`）。計數以 `AUDIT-gap-register.md` 的 tally 行為準。
+> 最後同步：**Pass 137**（commit 見 `git log --oneline -1`）。計數以 `AUDIT-gap-register.md` 的 tally 行為準。
 
 ---
 
@@ -15,14 +15,14 @@
 
 | 項目 | 數量 | 狀態 | 誰在守 |
 | :--- | ---: | :--- | :--- |
-| 已修正缺陷 | `107` | 全部關閉 | `gap-register-verify.py` `[H]` 重新推導 |
+| 已修正缺陷 | `108` | 全部關閉 | `gap-register-verify.py` `[H]` 重新推導 |
 | 未修正缺陷 | `0` | — | 同上 |
 | 仍存疑慮 | `1` | 無法關閉（缺樣本） | `rep-writer-premise-verify.py` |
 | 已驗證硬編碼常數 | `6` 列 + `4` 個計算值 | 全部可在影像中重現 | `gap-register-verify.py` `[C]` |
 | 未實作 / 客戶端不執行 | `6` 面 | 全部有書面理由 | `stub-override-census.py` 等 |
 | 結構性缺口 | `7` 類 | 全部已解釋並驗證 | 見 §5 |
-| 檢查工具 | `62` 支 | 全部 exit `0`（另有 `mutation-test.py`） | `mutation-test.py` |
-| 變異測試案例 | `123` | 全部被抓住 | `mutation-test.py` |
+| 檢查工具 | `63` 支 | 全部 exit `0`（另有 `mutation-test.py`） | `mutation-test.py` |
+| 變異測試案例 | `128` | 全部被抓住 | `mutation-test.py` |
 | 規格覆蓋 | `939` 個 wire opcode、`940` 章節 | 每個都引用程式位址 | `opcode-pairing-census.py` |
 
 **一句話結論：** 目前不存在任何「已知且未修正」的規格錯誤。唯一無法關閉的是 `.rep` 檔案格式的實測驗證，
@@ -158,7 +158,7 @@ Vol `08` §2.2.1 說 `0x000AFFFF` 是「`55 MB` 清單中的唯一一次」。**
 | ---: | :--- | :--- | :--- |
 | 1 | `5` 個 P2P opcode 沒有組合器會話 | 不是失敗：`6616` 是零字面值；`6707`／`20006` 由其他送出路徑建構；`1200`／`6706` 是物件／欄位位移 | `p2p-*` 系列 |
 | 2 | `2` 個受閘控 opcode 的 RX 未交叉比對 | `1027`／`1031` 各有兩個不同長度的 TX 建構器，單一 RX 數字無法配對 | `p2p-tx-rx-crosscheck.py` |
-| 3 | 曾落在變異測試之外的工具 | 現已全數納入；`123` 個案例全數被抓住 | `mutation-test.py` |
+| 3 | 曾落在變異測試之外的工具 | 現已全數納入；`128` 個案例全數被抓住 | `mutation-test.py` |
 | 4 | 規格覆蓋 | `939` 個 wire opcode、`940` 章節（`S2C 6030` 記錄兩次），每一個都引用至少一個程式位址 | `opcode-pairing-census.py`、`gap-register-verify.py` `[B]` |
 | 5 | 引用名稱不是函式入口 | Pass 83 起持續檢查；四支檢查器分別管 `sub_` 名稱、裸十六進位、虛擬表資料、函式邊界 | `cited-*` 系列 |
 | 6 | `0x011B696C` 分支 | **已知的唯一有界例外**：每次執行都釘住，但沒有單一位元組變異能擾動它 | `gate-site-census.py` |
@@ -196,7 +196,7 @@ for f in docs/protocol/tools/*.py; do
   python3 "$f" >/dev/null || echo "FAILED: $f"
 done
 
-# 變異測試：123 個案例，應全部 caught 且 evidence byte-identical
+# 變異測試：128 個案例，應全部 caught 且 evidence byte-identical
 python3 docs/protocol/tools/mutation-test.py
 
 # 三個同步計數（登錄表 / SPEC / 案例清單）

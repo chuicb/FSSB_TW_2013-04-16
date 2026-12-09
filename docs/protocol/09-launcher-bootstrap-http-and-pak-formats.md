@@ -725,7 +725,7 @@ The `HM` group is the HackShield manifest `(buildId, version, gameCode, flag)` a
 
 ### 10.3 Complete `HackShield/` Update-Stack Binary Inventory & String Map
 
-The game links the AhnLab update stack in **two generations**: the legacy static one compiled into `FreeStyleU_DEVM.exe` (`[AHNHSUPDA]`/`[AHNHSUPDW]`, region beginning at entry `0x00CCD018`) and the **on-disk `HackShield/` + `HackShield/Update/` tree** actually shipped with `TW 2013-04-16`. The tree is `18` PE32 modules totalling `3,238,152` B:
+The game links the AhnLab update stack in **two generations**: the legacy static one compiled into `FreeStyleU_DEVM.exe` (`[AHNHSUPDA]`/`[AHNHSUPDW]`, region beginning at entry `0x00CCD018`) and the **on-disk `HackShield/` + `HackShield/Update/` tree** actually shipped with `TW 2013-04-16`. The *update stack itself* — `HackShield/*.{dll,exe}` (`14`) plus `HackShield/Update/*.{dll,exe}` (`4`) — is **`18` PE32 modules totalling `3,220,084` B**, which is exactly the sum of the `18` per-file rows below. It is **not** the whole tree: `HackShield/asc/` adds `16` more PE32 modules (`1,106,248` B: the `asc_*`/`fse_*`/`gfs_*` memory-scanner plugins) and `6` `*.scd` signature databases (`2,408,383` B, §10.3.5), so the `HackShield/` subtree is **`34` PE32 modules / `4,326,332` B** and `85` files / `15,288,664` B in total. *(Pass 137: this sentence previously said the tree was `18` modules totalling `3,238,152` B — a number no subset of the tree sums to, `18,068` B above the `18` rows it counted, while the `16` `asc/` modules were never mentioned.)*
 
 | Module | Bytes | MD5 | Role / Distinguishing Strings |
 | :--- | ---: | :--- | :--- |
@@ -755,7 +755,14 @@ The game links the AhnLab update stack in **two generations**: the legacy static
 | `ahnrpt.ini` | `267` | ASCII INI | `[Info]` `SupporterEMail=hs_log@ahnlab.com` (empty `UserName/UserEMail/UserCompany/UserTel/Comment/MailSubject`); `[UserSuspiciousFiles] 00..` empty; `[Attach] 00..` empty; `[Manual]` `SupporterName=HackShield Customer Support`, `SupporterEMail=Customer@ahnlab.com` |
 | `Update/user.dat` | `240` | **Opaque binary** | `7d ca f7 fc 91 87 62 33 …` — `240` high-entropy bytes, **no** ASCII or length framing; a per-install updater state token (regenerated, not protocol-relevant). |
 | `Update/supdate.log` | `613,860` | **Opaque / encrypted log** | `AhnUpGS`'s `supdate.log`; body is a uniform high-entropy stream with a repeating `8`-byte record prefix `_ <Y $ T …` and a constant `15`-byte run visible near `+0x0F`. Written by the encrypted logger, not by `printf` — do **not** expect plaintext `[INFO]` lines. |
-| `Update/patch/`, `Update/win/` | `5,152,838` / `2,180,351` (`9` / `27` files) | **bzip2** staged files | Staging trees for `Fullfileinfo.patch`-style downloads — **not empty** (corrected Pass 128: an earlier revision wrongly described this staging as empty). `patch/39/` holds `9` files, `8` of which are bzip2 streams (`BZh91AY&SY…`) with the last character of the extension replaced by `-`; `win/` holds `27` more. Decompressing proves the staging is **already applied**: `psapi.dl-` → `psapi.dll`, `ahnrpt.ex-` → `ahnrpt.exe`, `hslogmgr.ex-` → `hslogmgr.exe` are each **byte-identical** to the installed copy (MD5 `29d44581…` / `aaee15f5…` / `ceb6c2c0…`). The **only** file that does not match is `ehsvc.dl-`, which inflates to `3,917,520` B of the genuine `EHSvc.dll` while the installed `ehsvc.dll` is `196,608` B — see §10.3.4. `ahn.ui` is the one `patch/39/` member that is not bzip2 (plain `1,131` B). |
+| `Update/patch/`, `Update/win/` | `5,152,838` / `2,180,351` (`9` / `27` files) | **bzip2** staged files | Staging trees for `Fullfileinfo.patch`-style downloads — **not empty** (corrected Pass 128: an earlier revision wrongly described this staging as empty). `patch/39/` holds `9` files, `8` of which are bzip2 streams (`BZh91AY&SY…`) with the last character of the extension replaced by `-`; `win/` holds `27` more. Decompressing **all `35` staged members** (`8` under `patch/39/`, `27` under `win/`) and resolving each against its installed copy is a test `hs-staging-check.py` and `hackshield-tree-check.py` both run on every invocation. **`30` inflate byte-identical, `2` differ only by line endings, and `3` are genuinely different** — *(Pass 137: this paragraph previously said `ehsvc.dl-` was "the **only** file that does not match". It was not: `3n.mh-` and one of the two `v3pro32s.dl-` copies do not match either. The old count also silently treated the `6` `.sc-` signature databases as non-payloads when they are ordinary bzip2 members.)*
+
+* **Byte-identical (`30`)** — `patch/39/`: `ahnrpt.ex-`, `hshield.da-`, `hslogmgr.ex-`, `psapi.dl-`; `win/`: all `16` members of `e/b/b_echo_sl/` (`asc_*`/`fse_*`/`gfs_*`), all `6` of `e/b/b_sign_hs/` (`0asc.sc-` → `0asc.scd`, `0sccure.sc-`, `0sgame.sc-`, `0spe3f.sc-`, `moduler.sc-`, `option.sc-`), `e/b/v3_echo_hs/v3pro32s.dl-`, `e/hs_heuristic/3n.mh-`, and `e/v3/sign_hs/v3warpds.v3-` / `v3warpns.v3-`. So the `win/` tree is where `HackShield/asc/` comes from, and it is uniformly applied.
+* **CRLF-only differences (`2`)** — `patch/39/ahnrpt.in-` (`287` → `267` B) and `patch/39/bldinfo.in-` (`81` → `75` B) inflate to the installed `ahnrpt.ini` / `bldinfo.ini` verbatim **after** `\r\n` → `\n`; the installer re-wrote them with DOS line endings.
+* **Genuinely different (`3`)** — `patch/39/ehsvc.dl-` inflates to `3,917,520` B of the genuine `EHSvc.dll` while the installed `ehsvc.dll` is `196,608` B (§10.3.4); `patch/39/3n.mh-` inflates to `112,828` B against an installed `3n.mhe` of `486,091` B (an older module revision); and `win/e/v3/echo_sl/v3pro32s.dl-` inflates to `131,153` B against the installed `v3pro32s.dll` `88,800` B — the *same* DLL also ships byte-identical under `win/e/b/v3_echo_hs/`, so two revisions are staged and the installed one is the second.
+* **One non-bzip2 member** — `patch/39/ahn.ui` (`1,131` B, `[UPD…` header) is a UI resource, not a module, and has no installed counterpart.
+
+The `patch/39` marker is therefore **not** a uniform "already applied" stamp — it holds the `4`-of-`8` set that matches, the `2` line-ending rewrites and the 3 stragglers including the bypassed `ehsvc` — while `win/` is uniformly applied. `ahn.ui` is the one `patch/39/` member that is not bzip2 (plain `1,131` B). |
 
 #### 10.3.2 `HSUpdate.exe` — Verified Call Graph & GUI Surface
 
@@ -769,6 +776,61 @@ Disassembly of `HSUpdate.exe` (`179,712` B, `ImageBase 0x00400000`, `.text` ≈ 
 | UI strings | `hsupdate`, `hsupdate_class`, `ListBox`, `msctls_progress32`, `Tahoma`, `Error!`, `Failed to create user interface.`, `Exception!`, `An exception occured while trying to update`, `done!` |
 | Version banner | `"Version 2.0 (hs version 5.7.6.502)"` @ `.rdata 0x4D24` |
 | PDB | `C:\Windows.old\Users\kaokao\Desktop\_\HackShield-bypass-master\Release\hsupdate.pdb` |
+
+#### 10.3.5 `HackShield/asc/` — the `30`-file scanner tree the inventory never mentioned (Pass 137)
+
+§10.3 used to end at the `patch/` and `win/` staging rows, so the largest part of the shipped
+`HackShield/` tree had no inventory entry at all. It is `22` files / `3,514,631` B in two halves.
+
+**`16` PE32 modules, `1,106,248` B.** All are `MZ`-leading PE files that export the *same* `14`
+symbols — `GetExPluginSpec`, `GetExportSpec`, `GetImPluginSpec`, `GetImportSpec`, `GetModuleId`,
+`GetModuleVersion`, `MMApplyUpdate`, `MMFinalize`, `MMFiniThread`, `MMGetDate`, `MMGetVersion`,
+`MMInitThread`, `MMInitialize`, `MMUpdateModules` — so they are plug-ins to one memory-module
+manager, not independent services. They import only `KERNEL32.dll` and `MSVCRT.dll` (no WinINet, no
+WinSock, no `AhnUpCtl`), and their PDB roots are the AhnLab build tree
+(`D:\Build\_building\build\Engine\EngineNG\brahma\Trunk\build\msvc6\Release\asc\*.pdb`), i.e. these
+are **AhnLab's own modules**, unlike the bypass `ehsvc.dll` of §10.3.4.
+
+| Module | Bytes | MD5 | Family / role |
+| :--- | ---: | :--- | :--- |
+| `asc/asc_unp.dll` | `367,376` | `4875595fdc1c75f60342bdb85fd1238a` | `asc_` core: unpacker (`unp`) |
+| `asc/asc_mmgr.dll` | `117,528` | `e74c49f0051be6644f1b17c340e9d808` | module manager — the only file naming `modules.scd` / `modulesb.scd` / `modulerb.scd` / `optionx.scd` |
+| `asc/asc_com.dll` | `84,752` | `c420696d15e9c068e4ad360eb5c7eb3c` | common runtime |
+| `asc/asc_dh.dll` | `76,560` | `f1a78c98b27c16d198c1f8a4ee3c9cd5` | `dh` helper |
+| `asc/asc_intg.dll` | `47,896` | `3adec19dfb0a85e77a914a8e27e4627f` | integrity check |
+| `asc/asc_fse.dll` | `31,504` | `be7a8a2fa93e53deba08d89846f690ff` | FreeStyle (`fse`) manifest |
+| `asc/fse_pe.dll` | `60,176` | `f34826161e14b5fd4aa78a8d46037038` | `fse_` PE scanner (the real one) |
+| `asc/fse_base.dll` / `fse_fact.dll` | `35,608` / `31,512` | `aba49c55…` / `a1c7f9e5…` | `fse_` base + factory stubs |
+| `asc/gfs_file.dll` / `gfs_os.dll` | `39,704` / `39,696` | `a4ff65a9…` / `533bd8bd…` | `gfs_` file / OS scanners |
+| `asc/gfs_base.dll`, `gfs_fact.dll`, `gfs_mem.dll`, `gfs_proc.dll`, `gfs_util.dll` | `35,608`, `31,512`, `35,600`, `35,608`, `35,608` | `82152bf5…`, `a078ff8a…`, `6a106947…`, `ac3373a7…`, `57256f0a…` | `gfs_` base, factory, memory, process, util |
+
+`gfs_*` and `fse_*` are two parallel scanner families over the same five surfaces (base, factory,
+file/mem/proc/os), so the `14`-export ABI is the contract, not the file name.
+
+**`6` `*.scd` signature databases, `2,408,383` B — opaque, and stated as such.** Every one begins
+with the literal `AhnLab, Inc.'s Security Core Data\0\0\0` and continues with a high-entropy body;
+`strings` over them yields only short non-ASCII runs, and the last four bytes are a small LE tag
+(`0x0389`, `0x0289`, `0x02bc`). Their container and cipher are **not** derived here: no binary in
+the tree documents a `.scd` layout the way `HSInst.dll` documents `.env`, and guessing a format is
+exactly the failure mode §2 warns about. What is established is only what is measurable — count,
+size, magic, tag — and that `HackShield/Update/win/e/b/b_sign_hs/*.sc-` ships **byte-identical**
+copies of all six, so they are updater-managed data rather than generated at install time.
+
+| Database | Bytes | MD5 | Trailing tag |
+| :--- | ---: | :--- | --- |
+| `asc/0sgame.scd` | `2,080,112` | `5d91c296613c7c2be67948d9878e1e86` | `0x0389` |
+| `asc/0sccure.scd` | `298,520` | `c3b72272424ce9998e5401272e267cba` | `0x0389` |
+| `asc/0asc.scd` | `14,552` | `3417aaca6b08fff2688bab65b5766912` | `0x0389` |
+| `asc/moduler.scd` | `12,936` | `c565002c0663fc6ecd30a7fbd0c20e12` | `0x0389` |
+| `asc/option.scd` | `2,016` | `d85a8e85e77feb592297b949f48da85b` | `0x02bc` |
+| `asc/0spe3f.scd` | `247` | `3e3a5ad058ca35c504d2e3f028f51778` | `0x02bc` |
+
+**Why this matters for an emulator.** None of the `22` files is referenced by name from
+`FreeStyleU_DEVM.exe`, `AntiCpXSvr.dll` or any `*.pak` entry (checked by byte search and by a full
+archive-entry walk), so nothing in the protocol path loads them. They are loaded *by the scanner
+itself*, which means the emulator's obligation is unchanged and total: ship the tree verbatim, or
+accept that `ehsvc.dll`'s interlock answers differently. What changes is the audit's claim: the
+`HackShield/` tree is `34` PE32 modules, not `18`, and `3.3` of its `14.6` MB had no row anywhere.
 
 #### 10.3.4 The installed `ehsvc.dll` is a third-party bypass, not AhnLab's (Pass 128)
 
