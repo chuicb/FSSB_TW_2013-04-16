@@ -143,15 +143,28 @@ Imports of note (exact named set): `KERNEL32.dll!{CloseHandle,GetExitCodeProcess
   | `0` | `00005_0` | `5` / `0` | `Install complete. \nNow Starting FreeStyle !` | Final success splash |
   | `1` | `00006_0` | `6` / `0` | `Install failure.` | Installer error |
   | `2` | `00008_0` | `8` / `0` | `Preparing update list.` | Patch stage `1` |
-  | `3` | `00009_0` | `9` / `0` | `Downloading’` | Patch stage `2` (`’` = `0xA1A6` ellipsis) |
+  | `3` | `00009_0` | `9` / `0` | `Downloading’` | Patch stage `2` (`’` = the two-byte cp950 ellipsis `A1 A6`) |
   | `4` | `00008_1` | `8` / `1` | `There are no files to update.` | Patch stage `1`, empty-manifest branch |
   | `5` | `00010_0` | `10` / `0` | `Extracting compressed File. \nPlease wait’` | Patch stage `3` |
   | `6` | `00011_0` | `11` / `0` | `(%d/%d)` | Per-file counter |
   | `7` | `00011_1` | `11` / `1` | `%d%% (%.2fMB/%.2fMB)` | Byte progress bar |
   | `8` | `00001_0` | `1` / `0` | `Update in progress. \nPlease wait’` | Modal busy text |
-  | `9` | `00001_1` | `1` / `1` | `Launcher Update’` | Window title |
+  | `9` | `00001_1` | `1` / `1` | `Launcher Update’` | Window title (`’` = `A1 A6`) |
   | `10` | `00003_0` | `3` / `0` | `Connection Failure.` | Patch-socket / HTTP failure |
-  | `11` | `00004_0` | `4` / `0` | `Deleting temp files’` | Cleanup stage |
+  | `11` | `00004_0` | `4` / `0` | `Deleting temp files’` | Cleanup stage (`’` = `A1 A6`) |
+
+  Three precautions for anyone re-deriving this table. **(a)** The `text` column is Markdown:
+  a raw `\\n` renders as `\n`, and the file really does hold the two bytes `5C 6E` — a
+  backslash-escaped `n` that the MFC control paints as a line break, not `0x0A`. Reading the
+  *rendered* page and retyping it is how a byte-level claim becomes a text-level one.
+  **(b)** `0x0A` and `0x0D` are not absent from the file: they occur exactly `3` times, all as
+  `textLen` bytes (`13` at `+0x86`, `13` at `+0xE8`, `10` at `+0x17E`), never inside a text
+  field — so "an escaped newline, never a raw one" is true of the strings and false of the
+  file. **(c)** `’` is the two-byte cp950 ellipsis `A1 A6` (`…`), which is why an ASCII-only
+  reading of the same bytes looks like an apostrophe. *(Pass 138: the table itself was right;
+  the mistake this pass made was "fixing" its `\\n` to `\\\\n` after reading the rendered
+  page, and the checker caught the tool before the commit — recorded because it is the same
+  rendering trap as the escape collapse.)*
 
   Reference decoder (byte-exact; `p == 613` at EOF):
 
@@ -172,8 +185,18 @@ Imports of note (exact named set): `KERNEL32.dll!{CloseHandle,GetExitCodeProcess
   assert p == len(d) == 613
   ```
 - **`project.xml` (`440` Bytes):** DeltaFile Patch (`libdfp.dll`) & Packer build configuration XML in the client root:
-  - `<Packer><Network port="15555" /><Compress algorithm="1" /></Packer>`
-  - `<Delta max_file_number="10"><Folder><Delta>Delta</Delta><Backup>Backup</Backup><Client>Client</Client></Folder></Delta>`
+  - `<Packer port="15555" algorithm="1"/>` — one self-closing element; there is no `<Network>`
+    or `<Compress>` element in the file.
+  - `<Delta max_file_number="10" isDeltaCreateOnlyOpen="1"/>` — again self-closing; there is no
+    `<Folder>`/`<Backup>`/`<Client>` subtree.
+  - The real document is a single line: a `<Project name="2012061401(20120503001+20120612_June_Patch_01)"`
+    `path="D:\2012061401(20120503001+20120612_June_Patch_01)">` wrapper around one `<Option>` holding
+    `<Diff algorithm="0" method="4" memory_type="0" memory_usage="40" compare_name="-1"`
+    `compare_date="-1" compare_attribute="-1"/>`, the `<Delta>` above, `<Version`
+    `isCheckFileInheritance="1"/>` and the `<Packer>` above. *(Pass 138: the two bullets
+    previously quoted a `<Packer><Network …/><Compress …/></Packer>` form and a `<Delta><Folder>`
+    tree that occur nowhere in the `440` B file; the port and algorithm values were right, the
+    markup around them was invented.)*
 - **`cwebpage.dll` (`20,480` Bytes, loaded dynamically at `0x0092A1F0`):** Plain C Win32 OLE/ActiveX `IWebBrowser2` wrapper exporting `EmbedBrowserObject`, `UnEmbedBrowserObject`, `DisplayHTMLPage`, and `DisplayHTMLStr`. `sub_92A1F0` registers Win32 window class `"HTMLWnd"` (`WndProc = sub_92A130`) to render `Option.ini` `[LINK]` (`NOTICE`, `BLINGY`) and `[CLUBLINK]` web portals inside in-game UI dialogs.
 - **`minizip.dll` (`118,784` Bytes):** Zlib/MiniZip 1.01 helper DLL exporting C++ function `?Zip@@YAHPBDHPAPBD@Z` (`int __cdecl Zip(const char *zipPath, int fileCount, const char **filePaths)`), used to compress `.dmp` + log bundles prior to `errorreport.dll` upload.
 - **`game.cfg` (`3,462` Bytes):** Local client XML preferences file (`<?xml version="1.0" encoding="GB2312" ?><root>...</root>`). Several flags directly populate `SGameOption` (`CInfoSys + 4728`) and synchronize to the Game Server via Lobby/Option C2S packets:

@@ -1416,6 +1416,48 @@ def _hs_tree_staging(r):
     assert o.count(a) == 1, 'the staging breakdown is not unique'
     edit(r, p, o.replace(a, '**`34` inflate byte-identical', 1))
 
+def _cfg_mst_row(r):
+    # One text cell of the JcMsgList table. Only a re-read of the 613 B file
+    # can notice, and only if the tool compares source to bytes escape-aware.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '| `10` | `00003_0` | `3` / `0` | `Connection Failure.` |'
+    assert o.count(a) == 1, 'the Connection Failure row is not unique'
+    edit(r, p, o.replace(a, '| `10` | `00003_0` | `3` / `0` | `Connection Failed.` |', 1))
+
+def _cfg_mst_count(r):
+    # recordCount is 12 and equals wTableVersion. Change one of them alone.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '| `+0x10` | `uint32` | `recordCount` | `12` (`0C 00 00 00`) |'
+    assert o.count(a) == 1, 'the recordCount row is not unique'
+    edit(r, p, o.replace(a, '| `+0x10` | `uint32` | `recordCount` | `13` (`0D 00 00 00`) |', 1))
+
+def _cfg_xml_markup(r):
+    # Re-introduce the invented markup the pass removed.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '  - `<Packer port="15555" algorithm="1"/>` — one self-closing element'
+    assert o.count(a) == 1, 'the Packer bullet is not unique'
+    edit(r, p, o.replace(a, '  - `<Packer><Network port="15555" />'
+                           '<Compress algorithm="1" /></Packer>` — one parent element', 1))
+
+def _cfg_gamecfg(r):
+    # One of the 13 XML gates, flipped.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '<camerast>6</camerast>'
+    assert o.count(a) == 1, 'the camerast gate is not unique'
+    edit(r, p, o.replace(a, '<camerast>7</camerast>', 1))
+
+def _cfg_env(r):
+    # One plaintext record of the decrypted journal.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`00000000_SERVER      =FS2008_Taiwan`'
+    assert o.count(a) == 1, 'the SERVER record is not unique'
+    edit(r, p, o.replace(a, '`00000000_SERVER      =FS2009_Taiwan`', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1467,6 +1509,11 @@ CASES = [
     ('rep-premise: spectator gate inverted in the volume', 'rep-writer-premise-verify.py', _rep_gate),
     ('rep-premise: a sample appears in replay/', 'rep-writer-premise-verify.py', _rep_sample),
     ('rep-premise: header writes re-sorted', 'rep-writer-premise-verify.py', _rep_header),
+    ('launcher-config: one JcMsgList text cell drifts', 'launcher-config-verify.py', _cfg_mst_row),
+    ('launcher-config: recordCount no longer 12', 'launcher-config-verify.py', _cfg_mst_count),
+    ('launcher-config: project.xml markup re-invented', 'launcher-config-verify.py', _cfg_xml_markup),
+    ('launcher-config: one game.cfg gate flipped', 'launcher-config-verify.py', _cfg_gamecfg),
+    ('launcher-config: one .env record drifts', 'launcher-config-verify.py', _cfg_env),
     ('hackshield-tree: subtree scope back to 18 modules', 'hackshield-tree-check.py', _hs_tree_count),
     ('hackshield-tree: one module size drifts', 'hackshield-tree-check.py', _hs_tree_size),
     ('hackshield-tree: one .scd MD5 byte flipped', 'hackshield-tree-check.py', _hs_tree_scd),
