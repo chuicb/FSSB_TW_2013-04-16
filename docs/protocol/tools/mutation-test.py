@@ -1458,6 +1458,44 @@ def _cfg_env(r):
     assert o.count(a) == 1, 'the SERVER record is not unique'
     edit(r, p, o.replace(a, '`00000000_SERVER      =FS2009_Taiwan`', 1))
 
+def _packed_prefix(r):
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`T_MSG_VL_MINIGAME_*` `63`'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, '`T_MSG_VL_MINIGAME_*` `57`', 1))
+
+def _packed_encoding(r):
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'seven decode strictly as `cp950`'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, 'all decode strictly as `cp950`', 1))
+
+def _packed_item_doc(r):
+    p = 'docs/protocol/10-canonical-session-and-match-wire-schemas.md'
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '`6,413` distinct `ItemCode` values'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, '`6,414` distinct `ItemCode` values', 1))
+
+def _packed_doc_row(r):
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '**`trainingshop.txt`** `96` rows'
+    assert o.count(a) == 1
+    edit(r, p, o.replace(a, '**`trainingshop.txt`** `95` rows', 1))
+
+def _packed_payload(r):
+    # The replica's pak is a symlink: unlink it BEFORE writing the local copy.
+    p = os.path.join(r, 'text_data.pak')
+    data = open(p, 'rb').read()
+    a = b'T_MSG_VL_MINIGAME_REWORD_06'
+    assert data.count(a) == 1
+    os.unlink(p)
+    with open(p, 'wb') as f:
+        f.write(data.replace(a, b'T_MSG_VL_OTHERAME_REWORD_06', 1))
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1509,6 +1547,11 @@ CASES = [
     ('rep-premise: spectator gate inverted in the volume', 'rep-writer-premise-verify.py', _rep_gate),
     ('rep-premise: a sample appears in replay/', 'rep-writer-premise-verify.py', _rep_sample),
     ('rep-premise: header writes re-sorted', 'rep-writer-premise-verify.py', _rep_header),
+    ('packed-text: prefix count excludes REWORD', 'packed-text-inventory-verify.py', _packed_prefix),
+    ('packed-text: misleading encoding claim', 'packed-text-inventory-verify.py', _packed_encoding),
+    ('packed-text: unique items in Vol 10', 'packed-text-inventory-verify.py', _packed_item_doc),
+    ('packed-text: training row count', 'packed-text-inventory-verify.py', _packed_doc_row),
+    ('packed-text: archive key altered', 'packed-text-inventory-verify.py', _packed_payload),
     ('launcher-config: one JcMsgList text cell drifts', 'launcher-config-verify.py', _cfg_mst_row),
     ('launcher-config: recordCount no longer 12', 'launcher-config-verify.py', _cfg_mst_count),
     ('launcher-config: project.xml markup re-invented', 'launcher-config-verify.py', _cfg_xml_markup),

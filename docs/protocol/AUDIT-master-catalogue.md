@@ -5,9 +5,9 @@
 > 清單：缺陷、疑慮、硬編碼常數、未實作面、結構性缺口，每一項都標明**它憑什麼被相信**。
 >
 > 本文件只做彙整，**不引入任何新主張**。每一個數字都可以單獨重跑：`docs/protocol/tools/` 底下的
-> `64` 支工具全數 exit `0`（`mutation-test.py` 另行計入），`133` 個變異測試案例全部被抓住。
+> `65` 支工具（`mutation-test.py` 另計）；其中 `field-writer-census.py` 是需指定查詢參數的互動式工具，無參數會顯示用法並以 `2` 結束，不能說全部無參數執行皆為 `0`。`138` 個變異測試案例全部被抓住。
 >
-> 最後同步：**Pass 138**（commit 見 `git log --oneline -1`）。計數以 `AUDIT-gap-register.md` 的 tally 行為準。
+> 最後同步：**Pass 139**（commit 見 `git log --oneline -1`）。計數以 `AUDIT-gap-register.md` 的 tally 行為準。
 
 ---
 
@@ -15,14 +15,14 @@
 
 | 項目 | 數量 | 狀態 | 誰在守 |
 | :--- | ---: | :--- | :--- |
-| 已修正缺陷 | `109` | 全部關閉 | `gap-register-verify.py` `[H]` 重新推導 |
+| 已修正缺陷 | `110` | 全部關閉 | `gap-register-verify.py` `[H]` 重新推導 |
 | 未修正缺陷 | `0` | — | 同上 |
 | 仍存疑慮 | `1` | 無法關閉（缺樣本） | `rep-writer-premise-verify.py` |
 | 已驗證硬編碼常數 | `6` 列 + `4` 個計算值 | 全部可在影像中重現 | `gap-register-verify.py` `[C]` |
 | 未實作 / 客戶端不執行 | `6` 面 | 全部有書面理由 | `stub-override-census.py` 等 |
 | 結構性缺口 | `7` 類 | 全部已解釋並驗證 | 見 §5 |
-| 檢查工具 | `64` 支 | 全部 exit `0`（另有 `mutation-test.py`） | `mutation-test.py` |
-| 變異測試案例 | `133` | 全部被抓住 | `mutation-test.py` |
+| 檢查工具 | `65` 支 | 其中 `field-writer-census.py` 需查詢參數（另有 `mutation-test.py`） | `mutation-test.py` |
+| 變異測試案例 | `138` | 全部被抓住 | `mutation-test.py` |
 | 規格覆蓋 | `939` 個 wire opcode、`940` 章節 | 每個都引用程式位址 | `opcode-pairing-census.py` |
 
 **一句話結論：** 目前不存在任何「已知且未修正」的規格錯誤。唯一無法關閉的是 `.rep` 檔案格式的實測驗證，
@@ -30,7 +30,7 @@
 
 ---
 
-## 1. 已修正缺陷（`106` 案）
+## 1. 已修正缺陷（`110` 案）
 
 缺陷表本身在 `AUDIT-gap-register.md` §1，逐列記錄「原文怎麼寫、實際是什麼、怎麼發現、怎麼修、用什麼釘住」。
 這裡按**缺陷的成因**分類，因為成因才是讀者真正需要記住的部分。
@@ -57,6 +57,17 @@
 | `106` | 虛擬槽引用（`60` 格矩陣 + `11` 個標題 + 2 個 P2P 引用）從未與 dword 對照；舊檢查只問「是不是程式指標」，差一格也會過 | `vtable-slot-census.py` |
 | `107` | `668` 條配對行、五個卷的宣告計數、卷範圍從無讀者；Vol `06` 在 `6300–7999` 的卷裡記錄了 `6030` | `opcode-pairing-census.py` |
 | `108` | Vol `09` §12.1 說標頭寫入器「正好六次 `vtable+4` 呼叫」——實際是四次直接寫入 + 兩次容器走訪 | `rep-writer-premise-verify.py` |
+| `109`–`111` | HackShield 容器與目錄、啟動器設定的記載已逐一核對並修正 | `hsb-container-verify.py`、`hackshield-tree-check.py`、`launcher-config-verify.py` |
+| `112` | 文字資料表混淆字元編碼、列數與不重複 ID；小遊戲前綴漏算六個鍵 | `packed-text-inventory-verify.py` |
+
+### 1.3 本輪三重核對：封裝文字清單（Pass 139）
+
+- **來源**：直接解析 `text_data.pak`、`item_text.pak` 的 PGFN 索引及 TSV 資料；與 Vol `09` 表格、Vol `10` 摘要交叉比對。
+- **編碼**：九個文字表中七個可嚴格以 CP950 解碼，`managername.txt` 與 `managerscript.txt` 以 CP932 解碼；道具表為 CP950。
+- **文字鍵**：`4,100` 筆資料列、`4,099` 個不同鍵，重複鍵為 `T_EVENT_TYPE_UNION_02`。`T_MSG_VL_MINIGAME_*` 應為 `63`，包含六個 `_REWORD_`，原先的 `57` 只數到編號鍵。
+- **道具 ID**：`6,414` 列、`6,413` 個不同 `ItemCode`；`2115051` 出現兩次，分別對應 `PakNum` `72` 與 `73`，後者名稱與註解空白。`290` 是非空 `PakNum` 值的數量，不是獨立驗證過的封裝檔數；另有四列的 `PakNum` 空白。
+- **界線與待查**：僅憑 TSV 不能判定重複 ID 的執行期取用規則、空白欄位代表什麼，也不能證明全部 `PakNum` 都有對應封裝檔。本輪檢查的是選定統計與文件同步，並非驗證所有語意；`.rep` 樣本疑慮仍未解除。
+- **可重跑**：`python3 docs/protocol/tools/packed-text-inventory-verify.py`；五個新增變異案例檢查數字、編碼和私有副本中的來源資料是否被驗證器攔截。
 
 ---
 
@@ -158,7 +169,7 @@ Vol `08` §2.2.1 說 `0x000AFFFF` 是「`55 MB` 清單中的唯一一次」。**
 | ---: | :--- | :--- | :--- |
 | 1 | `5` 個 P2P opcode 沒有組合器會話 | 不是失敗：`6616` 是零字面值；`6707`／`20006` 由其他送出路徑建構；`1200`／`6706` 是物件／欄位位移 | `p2p-*` 系列 |
 | 2 | `2` 個受閘控 opcode 的 RX 未交叉比對 | `1027`／`1031` 各有兩個不同長度的 TX 建構器，單一 RX 數字無法配對 | `p2p-tx-rx-crosscheck.py` |
-| 3 | 曾落在變異測試之外的工具 | 現已全數納入；`133` 個案例全數被抓住 | `mutation-test.py` |
+| 3 | 曾落在變異測試之外的工具 | 現已全數納入；`138` 個案例全數被抓住 | `mutation-test.py` |
 | 4 | 規格覆蓋 | `939` 個 wire opcode、`940` 章節（`S2C 6030` 記錄兩次），每一個都引用至少一個程式位址 | `opcode-pairing-census.py`、`gap-register-verify.py` `[B]` |
 | 5 | 引用名稱不是函式入口 | Pass 83 起持續檢查；四支檢查器分別管 `sub_` 名稱、裸十六進位、虛擬表資料、函式邊界 | `cited-*` 系列 |
 | 6 | `0x011B696C` 分支 | **已知的唯一有界例外**：每次執行都釘住，但沒有單一位元組變異能擾動它 | `gate-site-census.py` |
@@ -196,7 +207,7 @@ for f in docs/protocol/tools/*.py; do
   python3 "$f" >/dev/null || echo "FAILED: $f"
 done
 
-# 變異測試：133 個案例，應全部 caught 且 evidence byte-identical
+# 變異測試：138 個案例，應全部 caught 且 evidence byte-identical
 python3 docs/protocol/tools/mutation-test.py
 
 # 三個同步計數（登錄表 / SPEC / 案例清單）

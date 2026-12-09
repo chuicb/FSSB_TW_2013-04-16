@@ -320,7 +320,7 @@ A cross-reference so an implementer never has to guess where a given byte of a l
 | `Launcher.mst` | `613/613` B consumed by reference decoder | byte-exact re-serialization |
 | `HSUpdate.env` | `18/18` records **fully decrypted** to INI text; `key32 = v1 ^ ((v1 ^ v2) & 0xFF)` from the `10` B header; `348/348` bytes re-encrypt exactly | `HSInst.dll` `sub_10003FF0` + `sub_10003640` disassembly, plus byte-exact round-trip |
 | `text_data.pak` | `9/9` tables, `4,099` `T_*` keys, `141` skills, `96` trainings, `87` action slots, `90` coach cards, `18` achievements | row counts extracted from `PGFN` payloads |
-| `item_text.pak` | `1/1` table, `6,414` items over `290` `PakNum` archives | same |
+| `item_text.pak` | `1/1` table, `6,414` rows / `6,413` distinct `ItemCode` values and `290` non-empty `PakNum` values (not a verified archive count) | same |
 | P2P host dispatch | `22/22` `switch` targets enumerated (`1000..1026`) | `0x00A4BE60` decompiled prologue |
 | `S2C` payload-length census | `526/526` accounted: `296` exact fixed, `186` fixed-prefix + variable rows, `38` proven header-only, `4` length-parameterised, `2` formula/conditional (see §9.2) | master-table `Payload` column vs. per-section `READ`/`SKIP`/`PAD`/`ADV` rows, `526/526` table rows matched to a section heading |
 | `CTCPPacketCoder` | `50/50` encode→decode round-trips over payload lengths `0..300` B | reference class Vol 1 §2.6 / §2.6.1 |
