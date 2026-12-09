@@ -187,6 +187,12 @@ def portfolio(root):
             os.link(src, dst)
         else:
             shutil.copy2(src, dst)
+    # `replay/` is not tracked-by-extension but IS evidence: it is the directory
+    # whose emptiness is the reason the `.rep` doubt stays open. A replica without
+    # it reports "0 files where FS.txt should be", which reads as a broken check.
+    rp = os.path.join(REPO, 'replay')
+    if os.path.isdir(rp):
+        shutil.copytree(rp, os.path.join(root, 'replay'), dirs_exist_ok=True)
 
 # --------------------------------------------------------------------- cases
 # (label, tool, setup(root) -> None)   each setup must corrupt one piece of evidence
@@ -1294,6 +1300,34 @@ def _pair_internal(r):
     assert o.count(a) == 1, 'the Vol 05 internal-event header is not unique'
     edit(r, p, o.replace(a, '`140` wire opcodes + internal local disconnect event `5`', 1))
 
+def _rep_gate(r):
+    # §12.1's gate table says container A is filled only when the spectator flag
+    # at `+6744` is clear. Drop that test from the recording decision and the
+    # premise fails: the volume would be describing a guard the code does not have.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = '| `*(state + 6744) == 0` (spectator-view flag) |'
+    assert o.count(a) == 1, 'the spectator-flag gate row is not unique'
+    edit(r, p, o.replace(a, '| `*(state + 6744) != 0` (spectator-view flag) |', 1))
+
+def _rep_sample(r):
+    # The doubt is "no sample exists". If the tool stopped noticing a sample, the
+    # doubt would stay open for the wrong reason. Point it at a path with one.
+    p = 'replay/FS.txt'
+    edit(r, p, 'FSB_REPLAY_STUB')       # edit() makes the parent dirs
+
+def _rep_header(r):
+    # §12.1 says the four scalars are written at +0x00/+0x04/+0x20/+0x24. Swap
+    # the first two: the struct offsets are non-monotonic on purpose, so a
+    # re-sorted header is exactly the error the sentence exists to prevent.
+    p = VOL9
+    o = open(os.path.join(r, p), encoding='utf-8').read()
+    a = 'write(a2, this + 0x00, 4);   /* 0  float32 version   */'
+    b = 'write(a2, this + 0x04, 4);   /* 1  uint32  stageId   */'
+    assert o.count(a) == 1 and o.count(b) == 1, 'the first two header writes are not unique'
+    o = o.replace(a, '@@A@@', 1).replace(b, a, 1).replace('@@A@@', b, 1)
+    edit(r, p, o)
+
 CASES = [
     ('pe-rep-containers: B element push 4 -> 2', 'pe-rep-containers.py', _b_push),
     ('pe-rep-containers: header push 4 -> 2',     'pe-rep-containers.py', _hdr),
@@ -1342,6 +1376,9 @@ CASES = [
     ('opcode-pairing: a second undocumented duplicate', 'opcode-pairing-census.py', _pair_duplicate),
     ('opcode-pairing: the 6030 explanation deleted', 'opcode-pairing-census.py', _pair_note),
     ('opcode-pairing: internal event counted as wire', 'opcode-pairing-census.py', _pair_internal),
+    ('rep-premise: spectator gate inverted in the volume', 'rep-writer-premise-verify.py', _rep_gate),
+    ('rep-premise: a sample appears in replay/', 'rep-writer-premise-verify.py', _rep_sample),
+    ('rep-premise: header writes re-sorted', 'rep-writer-premise-verify.py', _rep_header),
     ('hs-staging-check: ehsvc shim relabelled as the service', 'hs-staging-check.py', _hs_ehsvc_shim),
     ('pe-width-tables: writer 0xC6F580 width 2->3', 'pe-width-tables.py',  _width),
     ('totals-reconcile: spec headline 1,074->1,075', 'totals-reconcile.py', _spec_total),

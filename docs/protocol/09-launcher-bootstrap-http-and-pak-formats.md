@@ -870,7 +870,7 @@ All `10` PE32 executables and dynamic-link libraries (`FreeStyleU_DEVM.exe` + `9
 
 ### 12.1 Header (written once, `0x00A012D0`)
 
-`sub_A012D0` (`0x00A012D0`) makes exactly **six** calls through `vtable + 4` on the archive, in this order — the order is the wire order, and the struct offsets are *not* monotonic:
+`sub_A012D0` (`0x00A012D0`) makes exactly **six** calls on the archive, in this order — the first **four** are direct `vtable + 4` writes and the last two are the container walks, which issue their own; `tools/rep-writer-premise-verify.py` section `[F]` counts both kinds separately — the order is the wire order, and the struct offsets are *not* monotonic:
 
 ```c
 write(a2, this + 0x00, 4);   /* 0  float32 version   */
