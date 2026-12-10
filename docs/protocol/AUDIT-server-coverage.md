@@ -1,0 +1,57 @@
+# Server coverage audit — verified against checked-in implementation
+
+Audit date: 2026-12-10. Scope: `server/src/` as it actually exists, cross-checked against `PROTOCOL_SPECIFICATION.md`, Vols 01–11, `AUDIT-gap-register.md`, and `AUDIT-master-catalogue.md`. This document distinguishes implemented behavior from inferred behavior and open evidence gaps; passing local tests is not proof of compatibility with the retail client.
+
+Legend: **Implemented** = code exists and has local executable coverage; **Partial** = path exists but behavior is deliberately incomplete or only a stub; **Unverified** = implementation follows inferred/client-derived rules and needs capture; **Not implemented** = no server feature exists.
+
+## 1. Coverage and open doubts
+
+| Area | Current state | Remaining doubt / evidence required |
+|---|---|---|
+| CTCP handshake 10→11→12 and coded TCP | Implemented in `protocol/coder.ts`, `net/session.ts`, `game/handlers.ts`; synthetic vectors and TCP local handshake smoke tested | No retail-client interoperability capture; real login through coded transport still needs end-to-end capture |
+| Auth C2S 15001 / S2C 1004 | Payload parser/builder in `services/auth.ts`; SQLite account/ticket path | Credentials / publisher SSO / billing behavior is not validated against a live service; code token check is not equivalent to production auth |
+| Zone enter 1002/1003/1023, zone S2C 1004 | Basic handlers in `services/zone.ts`; 20-byte zone reply tested | 1003 variant and ticket interpretation inferred from spec; no live client capture |
+| Integrity gate 3407/3408 | Handler exists; manifest is intentionally empty (`MD5_MANIFEST=[]`) and returns N=0 | This bypasses file integrity checks; should not be represented as HackShield or full MD5 validation |
+| Heartbeats 20000, 6382/6387, 7072 | Basic handlers exist | Client timing and exact ack semantics require capture |
+| Lobby, channel, room, chat | Handlers exist in `services/lobby.ts` | Room creation/join opcode mapping and room payload semantics are inferred; no tested retail flow |
+| NAT / UDP / observer | Relay/probe handlers exist in `services/nat.ts`, `services/udp.ts`; observer TCP now uses plaintext framing and implements 9000 registration, 9002 subscription, 9004 mirroring, and 9009/9008 shutdown in `services/observer.ts` | STUN endpoint is fixed; D1/D2 need packet captures; primary TCP 8061 stream advertisement is not implemented; observer buffering/jitter and 9006/9007 payload behavior require capture; 9003 is absent/reserved |
+| Match results / persistence | Basic 7051 settlement in `services/result.ts` | Real result payload fields, extended rows, ranking/experience formulas not established from live server evidence |
+| SQLite | Schema and runtime open in `db.ts`; account and minimal match persistence | No migration/version strategy or production seed data; no verified full shop/stage/mail/club schema |
+| PGFN | Utility parser in `util/pgfn.ts` | No test against real archives; this is not a game-content serving endpoint |
+| P2P composer and float16 | Implemented and unit tested against pinned vectors/bounds | Remaining opcode payloads/game simulation are not implemented by those codecs |
+| HackShield game-side exchange | Not implemented; only documented 3407/3408 and heartbeat-related handlers exist | Real challenge/response/license path and deployment dependencies remain outside this server |
+| Replay `.rep` | Not implemented; server does not read or write replay files | Writer-derived layout remains unresolved until a real sample is captured |
+| Crash upload, patch manifest/file serving, IGA, club/shop/mail/stage content | Not implemented beyond minimal HTTP `/`, `/status`, `/ping` and generic opcode fallback | Need explicit scope/data and client captures/content sources |
+
+## 2. Hardcodes / fixed policy values in the implementation
+
+| Value / policy | Location | Status and risk |
+|---|---|---|
+| Build token `A187FC0631150D53`, skin `4.12`, patch build `23514`, HackShield gamekey `1017` | `config.ts` (`PROTOCOL`) | Fixed protocol/client constants; patch and gamekey are not currently used to emulate full launcher/HackShield services |
+| SKEY/CKEY XOR masks `0x453AB2F9`, `0x177EEA12`; cipher schedule constants | `protocol/coder.ts` | Protocol constants cross-checked against Vol 01; vector tested |
+| Float16 1-4-11 behavior including exponent spill | `util/float16.ts` | Specimen tested; do not treat as IEEE binary16 |
+| Channel names/IDs/levels/population, server entry weights | `config.ts` | Demo configuration, not recovered live-service values; configurable only by code/environment currently |
+| Empty MD5 manifest | `services/zone.ts` | Intentional development bypass; must be populated before claiming integrity enforcement |
+| STUN host/port `203.73.22.71:3478` | `services/nat.ts` | Fixed deployment endpoint; configurable production deployment is not established |
+| Default results/room behavior and fallback opcode acceptance | `services/result.ts`, `services/lobby.ts`, `game/handlers.ts` | Inferred approximations; potential client-visible incompatibility |
+
+Catalogue-listed values such as grid sentinel `720895`, telemetry `0x7D76`, lag ceiling `0x2710`, and the dead constants are **not claimed to be implemented** unless an actual source reference exists; the present server has no documented use for several of them.
+
+## 3. Known gaps and unimplemented opcode surfaces
+
+- The dispatch table only implements a subset of the catalogued C2S opcodes. Unknown/catalogued-but-unmapped opcodes are accepted and logged once without protocol-specific handling; this is not equivalent to implementing all 413 C2S operations.
+- No full game simulation, match state replication, shop inventory/purchase, mail, clubs, rankings, stage content, patcher download protocol, crash-report upload, or IGA service is present.
+- Observer flows are partial; the existence of an opcode in a list does not establish successful stream registration or full broadcaster/viewer semantics.
+- UDP relay support is partial and does not establish correct NAT traversal for all client network modes. D2 is forwarded verbatim to avoid making an unsupported header-layout assumption.
+- Authentication is local SQLite-based development behavior, not Wasabii/publisher authentication. Passwords are now stored as salted scrypt hashes (legacy plaintext rows migrate on successful login), but auto-registration, lack of rate limiting, and ticket policy still require security review before public deployment.
+- Several payload schemas and numeric defaults are inferred from client decompilation/spec docs rather than observed server captures.
+
+## 4. Verification performed
+
+- `bunx tsc --noEmit`: passed with TypeScript 7.1.1-rc.
+- `bun test`: 15 tests passed / 0 failed (105 assertions): binary primitives, composer bounds/checksum, CTCP handshake vector/cipher schedule and sequence rejection, float16 specimens, zone 1004 layout, password hashing/verification, and channel configuration/state consistency.
+- Local TCP smoke: C2S 10 → verified 24-byte S2C 11 header/body offsets → C2S 12 accepted. Observer smoke: plaintext C2S 9000 → 12-byte S2C 9001 with zero status and assigned stream IDs.
+- Local HTTP smoke: `/status` returned `status: ok`.
+- `git diff --check`: passed.
+
+These checks validate only local implementation invariants and startup. **Completeness and real-client correctness are not established.** The outstanding evidence gaps above cannot honestly be closed without a client/server packet capture, known-good credentials/content, or additional implementation scope.
