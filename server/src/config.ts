@@ -42,15 +42,24 @@ export interface ServerConfig {
   serverEntries: { idx: number; weight: number }[];
 }
 
-const zonePort = Number(process.env.FSSB_ZONE_PORT ?? 10002);
+export function parsePort(name: string, raw: string | undefined, fallback: number): number {
+  if (raw == null || raw.trim() === '') return fallback;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1 || value > 65535) {
+    throw new Error(`${name} must be an integer TCP/UDP port in 1..65535; got ${JSON.stringify(raw)}`);
+  }
+  return value;
+}
+
+const zonePort = parsePort('FSSB_ZONE_PORT', process.env.FSSB_ZONE_PORT, 10002);
 const channelPort = zonePort;
 
 export const CONFIG: ServerConfig = {
-  auth: { host: '0.0.0.0', port: Number(process.env.FSSB_AUTH_PORT ?? 10001) },
+  auth: { host: '0.0.0.0', port: parsePort('FSSB_AUTH_PORT', process.env.FSSB_AUTH_PORT, 10001) },
   zone: { host: '0.0.0.0', port: zonePort },
-  observer: { host: '0.0.0.0', port: Number(process.env.FSSB_OBS_PORT ?? 10003) },
-  p2pUdp: { host: '0.0.0.0', port: Number(process.env.FSSB_P2P_PORT ?? 10004) },
-  http: { host: '0.0.0.0', port: Number(process.env.FSSB_HTTP_PORT ?? 8080) },
+  observer: { host: '0.0.0.0', port: parsePort('FSSB_OBS_PORT', process.env.FSSB_OBS_PORT, 10003) },
+  p2pUdp: { host: '0.0.0.0', port: parsePort('FSSB_P2P_PORT', process.env.FSSB_P2P_PORT, 10004) },
+  http: { host: '0.0.0.0', port: parsePort('FSSB_HTTP_PORT', process.env.FSSB_HTTP_PORT, 8080) },
   dbPath: process.env.FSSB_DB ?? new URL('../data/fssb.db', import.meta.url).pathname,
   channels: [
     { id: 1, name: '新手頻道 1', type: 0, minLv: 1, maxLv: 10, maxUsers: 200, port: channelPort, status: 0, flags: 0 },

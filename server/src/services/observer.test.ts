@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { closeObserverSession, handle9000, handle9002, handle9004, handle9009 } from './observer';
+import { closeObserverSession, handle9000, handle9002, handle9004, handle9009, isAdvertisedStream, registerPrimaryStream } from './observer';
 import { BinReader } from '../util/binary';
 import { compose, decompose } from '../protocol/composer';
 
@@ -19,6 +19,12 @@ describe('plaintext observer stream', () => {
     const ids = new BinReader(registration.payload);
     expect(ids.u32()).toBe(0);
     const idA = ids.u32(); const idB = ids.u32();
+    const primary = { remote: 'primary', account: 42 } as any;
+    const advertisement = new Uint8Array(8);
+    const adView = new DataView(advertisement.buffer); adView.setUint32(0,idA,true); adView.setUint32(4,idB,true);
+    registerPrimaryStream(primary, advertisement);
+    expect(isAdvertisedStream(42,idA,idB)).toBe(true);
+    expect(isAdvertisedStream(43,idA,idB)).toBe(false);
     const request = new Uint8Array(8);
     const dv = new DataView(request.buffer); dv.setUint32(0,idA,true); dv.setUint32(4,idB,true);
     handle9002(viewer.session, request);

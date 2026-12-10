@@ -1,5 +1,5 @@
-// AUTO-GENERATED from docs/protocol master tables (Vols 03-08) — do not edit by hand.
-// Regenerate: tools/gen_opcodes.py (see server/README.md)
+// Generated from docs/protocol master tables (Vols 03-08). Do not edit by hand.
+// No checked-in generator exists yet; regeneration must be reviewed against the documented counts.
 
 export interface OpcodeInfo {
   op: number;

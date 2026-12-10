@@ -10,6 +10,7 @@ export interface ObserverStream {
   idA: number;
   idB: number;
   broadcaster: Session;
+  ownerAccount: number | null;
   viewers: Set<Session>;
   startedAt: number;
 }
@@ -21,12 +22,29 @@ const keyOf = (a: number, b: number) => `${a >>> 0}:${b >>> 0}`;
 export function handle9000(s: Session): void {
   const idA = cryptoRand32();
   const idB = cryptoRand32();
-  const st: ObserverStream = { idA, idB, broadcaster: s, viewers: new Set(), startedAt: Date.now() };
+  const st: ObserverStream = { idA, idB, broadcaster: s, ownerAccount: null, viewers: new Set(), startedAt: Date.now() };
   streams.set(keyOf(idA, idB), st);
   broadcasterStream.set(s, st);
   const w = new BinWriter().u32(0).u32(idA).u32(idB);
   s.send(9001, w.toUint8Array());
   log.info('obs', `${s.remote} registered stream ${idA}:${idB}`);
+}
+
+/** Primary encrypted C2S 8061 advertises the observer-assigned IDs. */
+export function registerPrimaryStream(s: Session, p: Uint8Array): void {
+  if (p.length !== 8 || s.account == null) {
+    log.warn('obs', `${s.remote} invalid 8061 stream registration (${p.length}B, account=${s.account})`);
+    return;
+  }
+  const r = new BinReader(p);
+  const st = streams.get(keyOf(r.u32(), r.u32()));
+  if (!st) { log.warn('obs', `${s.remote} advertised unknown observer stream`); return; }
+  st.ownerAccount = s.account;
+  log.info('obs', `${s.remote} advertised observer stream for account ${s.account}`);
+}
+
+export function isAdvertisedStream(account: number, idA: number, idB: number): boolean {
+  return streams.get(keyOf(idA, idB))?.ownerAccount === account;
 }
 
 /** C2S 9002 [streamIdA, streamIdB] -> initial buffer controls. */

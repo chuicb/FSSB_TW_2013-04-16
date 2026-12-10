@@ -14,8 +14,10 @@
  * Both peers run initKeys(skey, ckey) identically, so no role swap is needed.
  */
 
-const SKEY_MASK = 0x453ab2f9;
-const CKEY_MASK = 0x177eea12;
+import { PROTOCOL } from '../config';
+
+const SKEY_MASK = PROTOCOL.SKEY_MASK;
+const CKEY_MASK = PROTOCOL.CKEY_MASK;
 
 function u32(v: number) { return v >>> 0; }
 

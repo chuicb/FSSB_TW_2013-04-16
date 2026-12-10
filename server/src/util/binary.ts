@@ -1,29 +1,29 @@
 /**
  * Little-endian binary reader/writer for the FSSB wire.
- * Fixed-width `char[N]` fields are NUL-padded cp950 (Big5) — Bun/Node's
- * TextDecoder supports 'big5' via full ICU; we fall back to latin1 if not.
+ * Fixed-width `char[N]` fields use cp950 (Big5), encoded by iconv-lite so
+ * Windows Traditional Chinese characters are encoded symmetrically.
  */
-
-let big5ok = true;
-try {
-  new TextDecoder('big5', { fatal: false });
-} catch {
-  big5ok = false;
-}
-const dec = new TextDecoder(big5ok ? 'big5' : 'latin1');
-const enc = new TextEncoder();
+import iconv from 'iconv-lite';
 
 export function decodeStr(bytes: Uint8Array): string {
   // stop at first NUL
   let end = bytes.indexOf(0);
   if (end < 0) end = bytes.length;
-  return dec.decode(bytes.subarray(0, end));
+  return iconv.decode(Buffer.from(bytes.subarray(0, end)), 'cp950');
 }
 
 export function encodeStr(s: string, width: number): Uint8Array {
-  const raw = enc.encode(s);
+  if (!Number.isInteger(width) || width < 0) throw new RangeError(`invalid fixed string width ${width}`);
   const out = new Uint8Array(width);
-  out.set(raw.subarray(0, Math.min(raw.length, width - 1))); // keep room for NUL when width>0
+  const capacity = width === 0 ? 0 : width - 1; // fixed strings reserve NUL terminator
+  let offset = 0;
+  for (const char of s) {
+    if (offset >= capacity) break;
+    const raw = iconv.encode(char, 'cp950');
+    if (offset + raw.length > capacity) break; // never truncate a two-byte DBCS character
+    out.set(raw, offset);
+    offset += raw.length;
+  }
   return out;
 }
 
@@ -47,7 +47,8 @@ export class BinWriter {
   str(s: string, width: number) { return this.bytes(encodeStr(s, width)); }
   /** uint8 length prefix + bytes (no NUL). */
   lpstr(s: string) {
-    const raw = enc.encode(s);
+    const raw = iconv.encode(s, 'cp950');
+    if (raw.length > 0xff) throw new RangeError(`length-prefixed string too long: ${raw.length}`);
     this.u8(raw.length);
     return this.bytes(raw);
   }

@@ -1,10 +1,10 @@
 /**
- * C2S dispatch table — routes every documented C2S opcode (413 in
- * `protocol/opcodes.ts`) to its handler. Core flows (handshake, auth, zone,
- * MD5 gate, lobby/room, NAT, observer, result, loading, chat) are fully
- * implemented per Vol 10; UI-local opcodes are accepted & logged (no state
- * change), matching the client's own no-op treatment of the 3 truly-empty
- * opcodes (7095/8302/9000) and the 8 overridden stubs.
+ * C2S dispatch table for the currently implemented subset of the 413 catalogued
+ * opcodes. Handshake/auth/zone and basic lobby, NAT, observer, result, loading,
+ * and chat paths are partial implementations; they are not a full game server.
+ * Unmapped catalogued opcodes are accepted/logged for reverse-engineering only.
+ * C2S 9000 is an empty-payload observer registration (not a no-op); only 7095
+ * and 8302 are catalogued as genuinely empty no-op client opcodes.
  *
  * ⚠ U5 (AUDIT-server-coverage.md): payload semantics are client-derived; all
  * routing follows Vol 10 conventions and needs capture to confirm.
@@ -88,6 +88,9 @@ on(32107, (s, p) => nat.handle32107(s, gameState, p));
 on(32109, (s, p) => nat.handle32109(s, gameState, p));
 on(32113, (s, p) => nat.handle32113(s, gameState, p));
 on(32115, (s, p) => nat.handle32115(s, gameState, p));
+
+// Primary TCP observer-directory handoff (Vol 08 §2.1; exact 8B stream IDs).
+on(8061, (s, p) => obs.registerPrimaryStream(s, p));
 
 // ---- observer -------------------------------------------------------------
 on(9000, (s) => obs.handle9000(s));

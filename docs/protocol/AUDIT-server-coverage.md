@@ -14,7 +14,7 @@ Legend: **Implemented** = code exists and has local executable coverage; **Parti
 | Integrity gate 3407/3408 | Handler exists; manifest is intentionally empty (`MD5_MANIFEST=[]`) and returns N=0 | This bypasses file integrity checks; should not be represented as HackShield or full MD5 validation |
 | Heartbeats 20000, 6382/6387, 7072 | Basic handlers exist | Client timing and exact ack semantics require capture |
 | Lobby, channel, room, chat | Handlers exist in `services/lobby.ts` | Room creation/join opcode mapping and room payload semantics are inferred; no tested retail flow |
-| NAT / UDP / observer | Relay/probe handlers exist in `services/nat.ts`, `services/udp.ts`; observer TCP now uses plaintext framing and implements 9000 registration, 9002 subscription, 9004 mirroring, and 9009/9008 shutdown in `services/observer.ts` | STUN endpoint is fixed; D1/D2 need packet captures; primary TCP 8061 stream advertisement is not implemented; observer buffering/jitter and 9006/9007 payload behavior require capture; 9003 is absent/reserved |
+| NAT / UDP / observer | Relay/probe handlers exist in `services/nat.ts`, `services/udp.ts`; observer TCP now uses plaintext framing and implements 9000 registration, 9002 subscription, 9004 mirroring, and 9009/9008 shutdown in `services/observer.ts` | STUN endpoint is fixed; D1/D2 need packet captures; primary TCP C2S 8061 now associates the exact 8-byte stream IDs with the account, but spectator discovery replies (8060/8062/8065 routing) are not implemented; observer buffering/jitter and 9006/9007 payload behavior require capture; 9003 is absent/reserved |
 | Match results / persistence | Basic 7051 settlement in `services/result.ts` | Real result payload fields, extended rows, ranking/experience formulas not established from live server evidence |
 | SQLite | Schema and runtime open in `db.ts`; account and minimal match persistence | No migration/version strategy or production seed data; no verified full shop/stage/mail/club schema |
 | PGFN | Utility parser in `util/pgfn.ts` | No test against real archives; this is not a game-content serving endpoint |
@@ -28,7 +28,7 @@ Legend: **Implemented** = code exists and has local executable coverage; **Parti
 | Value / policy | Location | Status and risk |
 |---|---|---|
 | Build token `A187FC0631150D53`, skin `4.12`, patch build `23514`, HackShield gamekey `1017` | `config.ts` (`PROTOCOL`) | Fixed protocol/client constants; patch and gamekey are not currently used to emulate full launcher/HackShield services |
-| SKEY/CKEY XOR masks `0x453AB2F9`, `0x177EEA12`; cipher schedule constants | `protocol/coder.ts` | Protocol constants cross-checked against Vol 01; vector tested |
+| SKEY/CKEY XOR masks `0x453AB2F9`, `0x177EEA12`; cipher schedule constants | `config.ts` `PROTOCOL`, consumed by `protocol/coder.ts` | Single canonical definition; protocol constants cross-checked against Vol 01; vector tested |
 | Float16 1-4-11 behavior including exponent spill | `util/float16.ts` | Specimen tested; do not treat as IEEE binary16 |
 | Channel names/IDs/levels/population, server entry weights | `config.ts` | Demo configuration, not recovered live-service values; configurable only by code/environment currently |
 | Empty MD5 manifest | `services/zone.ts` | Intentional development bypass; must be populated before claiming integrity enforcement |
@@ -49,7 +49,7 @@ Catalogue-listed values such as grid sentinel `720895`, telemetry `0x7D76`, lag 
 ## 4. Verification performed
 
 - `bunx tsc --noEmit`: passed with TypeScript 7.1.1-rc.
-- `bun test`: 15 tests passed / 0 failed (105 assertions): binary primitives, composer bounds/checksum, CTCP handshake vector/cipher schedule and sequence rejection, float16 specimens, zone 1004 layout, password hashing/verification, and channel configuration/state consistency.
+- `bun test`: 23 tests passed / 0 failed (1,211 assertions): binary primitives including cp950 DBCS boundaries, composer bounds/checksum, CTCP handshake vector/cipher schedule and sequence rejection, float16 specimens, zone 1004 layout, password hashing/verification, channel configuration/state consistency, HTTP status schema, and opcode catalog integrity.
 - Local TCP smoke: C2S 10 → verified 24-byte S2C 11 header/body offsets → C2S 12 accepted. Observer smoke: plaintext C2S 9000 → 12-byte S2C 9001 with zero status and assigned stream IDs.
 - Local HTTP smoke: `/status` returned `status: ok`.
 - `git diff --check`: passed.

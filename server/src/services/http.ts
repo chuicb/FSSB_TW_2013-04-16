@@ -6,13 +6,14 @@
  * unless a patch tree is configured.
  */
 import { log } from '../log';
+import { PROTOCOL } from '../config';
 
 export function handleHttp(req: Request): Response {
   const url = new URL(req.url);
   switch (url.pathname) {
     case '/':
     case '/status':
-      return json({ server: 'fssb-tw', status: 'ok', protocol: '4.12', build: 23514 });
+      return json({ server: 'fssb-tw', status: 'ok', protocol: PROTOCOL.SKIN_VERSION, build: Number(PROTOCOL.PATCH_BUILD) });
     case '/ping':
       return new Response('pong', { status: 200 });
     default:
