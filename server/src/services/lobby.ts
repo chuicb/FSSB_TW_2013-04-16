@@ -1,6 +1,6 @@
 /**
  * Lobby / channel / room handlers (Vol 10 §5, Vol 03/04 opcode contracts):
- *  6006/6007 channel list · 6205/6206 room list · 6046 ready · 6044 quick-join ·
+ *  6006/6007 channel list · 6205 create-popup selector (6206 response incomplete) · 6046 ready · 6044 quick-join ·
  *  6053 password · 6089 player count · 7107 join · 7101 exit · 6014 chat ·
  *  6040 map cycle · 6005/6025 start · 7303/7304 loading.
  *
@@ -12,7 +12,7 @@ import { BinReader, BinWriter } from '../util/binary';
 import { log } from '../log';
 import type { Session } from '../net/session';
 import {
-  type GameState, createRoom, roomListPayload, type RoomState,
+  type GameState, createRoom, type RoomState,
 } from '../game/state';
 import { getDb } from '../db';
 
@@ -69,30 +69,34 @@ export function handleChannelSelect(s: Session, gs: GameState, p: Uint8Array): v
 
 // ---- Rooms ----------------------------------------------------------------
 
-export function handle6205(s: Session, gs: GameState, p: Uint8Array): void {
-  // C2S 6205 (4 B, layer 30 popup) = create room request; 2 B variant opens popup
-  if (p.length === 2) { s.send(6206, roomListPayload(gs, s.channel ?? 1)); return; }
-  const r = new BinReader(p);
-  const kind = p.length >= 4 ? r.i32() : 0;
-  const name = `Room-${gs.nextRoomId}`;
-  const room = createRoom(gs, s.channel ?? 1, name, null, kind, s.account ?? 0, 6);
-  joinRoom(s, gs, room, 0);
-  s.send(6206, roomListPayload(gs, s.channel ?? 1));
-}
-
-export function handleRoomList(s: Session, gs: GameState): void {
-  s.send(6206, roomListPayload(gs, s.channel ?? 1));
+export function handle6205(s: Session, p: Uint8Array): void {
+  // Vol 03 proves 2-byte and 4-byte variants are selection requests for the
+  // Channel -> Create Room popup. This is not a room-create or room-list query;
+  // S2C 6206 needs a 16-byte fixed schema plus branch-dependent rows, so avoid
+  // mutating room state or fabricating an incomplete response until those rows
+  // are implemented.
+  if (p.length !== 2 && p.length !== 4) {
+    log.warn('lobby', `${s.remote} malformed C2S 6205 (${p.length}B)`);
+    return;
+  }
+  const selection = p.length === 2 ? new BinReader(p).i16() : new BinReader(p).i32();
+  log.warn('lobby', `${s.remote} requested create-room popup selection=${selection}; S2C 6206 builder remains unimplemented`);
 }
 
 export function handle7107(s: Session, gs: GameState, p: Uint8Array): void {
-  // C2S 7107 (8 B: roomNumber) = join room (inferred mapping — U6)
-  if (p.length < 8) { log.warn('lobby', `${s.remote} 7107 short ${p.length}`); return; }
+  // Vol 04 specifies exactly two int32 values. The second is retained as an
+  // opaque selector until its role is proven; it is not a password field.
+  if (p.length !== 8) { log.warn('lobby', `${s.remote} malformed 7107 (${p.length}B)`); return; }
   const r = new BinReader(p);
   const roomId = r.i32();
-  const password = p.length >= 12 ? r.str(Math.min(4, p.length - 8)) : '';
+  const selector = r.i32();
   const room = gs.rooms.get(roomId);
   if (!room || room.state === 'closing') return;
-  if (room.password && room.password !== password) return; // wrong password: no reply (client popup)
+  if (room.password) {
+    log.warn('lobby', `${s.remote} attempted protected room ${roomId}; password exchange is not implemented`);
+    return;
+  }
+  log.debug('lobby', `${s.remote} 7107 room=${roomId} selector=${selector}`);
   joinRoom(s, gs, room, 0);
 }
 
