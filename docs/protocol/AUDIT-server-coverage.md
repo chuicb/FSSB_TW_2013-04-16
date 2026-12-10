@@ -15,7 +15,7 @@ Legend: **Implemented** = code exists and has local executable coverage; **Parti
 | Heartbeats 20000, 6382/6387, 7072 | Basic handlers exist | Client timing and exact ack semantics require capture |
 | Lobby, channel, room, chat | Handlers exist in `services/lobby.ts` | Room creation/join opcode mapping and room payload semantics are inferred; no tested retail flow |
 | NAT / UDP / observer | Relay/probe handlers exist in `services/nat.ts`, `services/udp.ts`; observer TCP now uses plaintext framing and implements 9000 registration, 9002 subscription, 9004 mirroring, and 9009/9008 shutdown in `services/observer.ts` | STUN endpoint is fixed; D1/D2 need packet captures; primary TCP C2S 8061 now associates the exact 8-byte stream IDs with the account, but spectator discovery replies (8060/8062/8065 routing) are not implemented; observer buffering/jitter and 9006/9007 payload behavior require capture; 9003 is absent/reserved |
-| Match results / persistence | Basic 7051 settlement in `services/result.ts` | Real result payload fields, extended rows, ranking/experience formulas not established from live server evidence |
+| Match results / persistence | `services/result.ts` transactionally persists match and player rewards | S2C 7052 is deliberately suppressed rather than emitting a malformed guess: full documented 73-byte prefix, variable records/reward sections, real stat inputs, and reward formulas remain unimplemented/unverified |
 | SQLite | Schema and runtime open in `db.ts`; account and minimal match persistence | No migration/version strategy or production seed data; no verified full shop/stage/mail/club schema |
 | PGFN | Utility parser in `util/pgfn.ts` | No test against real archives; this is not a game-content serving endpoint |
 | P2P composer and float16 | Implemented and unit tested against pinned vectors/bounds | Remaining opcode payloads/game simulation are not implemented by those codecs |
@@ -49,7 +49,7 @@ Catalogue-listed values such as grid sentinel `720895`, telemetry `0x7D76`, lag 
 ## 4. Verification performed
 
 - `bunx tsc --noEmit`: passed with TypeScript 7.1.1-rc.
-- `bun test`: 23 tests passed / 0 failed (1,211 assertions): binary primitives including cp950 DBCS boundaries, composer bounds/checksum, CTCP handshake vector/cipher schedule and sequence rejection, float16 specimens, zone 1004 layout, password hashing/verification, channel configuration/state consistency, HTTP status schema, and opcode catalog integrity.
+- `bun test`: 24 tests passed / 0 failed (1,216 assertions): binary primitives including cp950 DBCS boundaries, composer bounds/checksum, CTCP handshake vector/cipher schedule and sequence rejection, float16 specimens, zone 1004 layout, password hashing/login integration, transactional match persistence, channel configuration/state consistency, HTTP status schema, and opcode catalog integrity.
 - Local TCP smoke: C2S 10 → verified 24-byte S2C 11 header/body offsets → C2S 12 accepted. Observer smoke: plaintext C2S 9000 → 12-byte S2C 9001 with zero status and assigned stream IDs.
 - Local HTTP smoke: `/status` returned `status: ok`.
 - `git diff --check`: passed.
