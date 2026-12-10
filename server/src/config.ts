@@ -32,6 +32,8 @@ export interface ServerConfig {
   observer: Endpoint;
   /** P2P UDP: Lurker relay (0xD1/0xD2) + FSGameStartProcessMgr probes (0x30/0x31/0x61/0x35). */
   p2pUdp: Endpoint;
+  /** STUN server advertised to clients; deployment default is only a placeholder. */
+  stun: Endpoint;
   /** Patch/bootstrap HTTP (FSLauncherVck_TWN.vck / Fullfileinfo.patch static). */
   http: Endpoint;
   /** SQLite database path. */
@@ -40,6 +42,14 @@ export interface ServerConfig {
   channels: { id: number; name: string; type: number; minLv: number; maxLv: number; maxUsers: number; port: number; status: number; flags: number }[];
   /** Auth S2C 1004 serverEntryCount rows { serverIdx, populationWeight }. */
   serverEntries: { idx: number; weight: number }[];
+}
+
+export function parseWireHost(name: string, raw: string | undefined, fallback: string, width: number): string {
+  const value = raw?.trim() || fallback;
+  if (value.includes('\\0') || new TextEncoder().encode(value).length >= width) {
+    throw new Error(`${name} must fit in a NUL-terminated ${width}-byte wire field`);
+  }
+  return value;
 }
 
 export function parsePort(name: string, raw: string | undefined, fallback: number): number {
@@ -59,6 +69,8 @@ export const CONFIG: ServerConfig = {
   zone: { host: '0.0.0.0', port: zonePort },
   observer: { host: '0.0.0.0', port: parsePort('FSSB_OBS_PORT', process.env.FSSB_OBS_PORT, 10003) },
   p2pUdp: { host: '0.0.0.0', port: parsePort('FSSB_P2P_PORT', process.env.FSSB_P2P_PORT, 10004) },
+  // Historical TW endpoint from the notes; override for deployment. It is not live-verified.
+  stun: { host: parseWireHost('FSSB_STUN_HOST', process.env.FSSB_STUN_HOST, '203.73.22.71', 16), port: parsePort('FSSB_STUN_PORT', process.env.FSSB_STUN_PORT, 3478) },
   http: { host: '0.0.0.0', port: parsePort('FSSB_HTTP_PORT', process.env.FSSB_HTTP_PORT, 8080) },
   dbPath: process.env.FSSB_DB ?? new URL('../data/fssb.db', import.meta.url).pathname,
   channels: [

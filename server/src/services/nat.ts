@@ -8,6 +8,7 @@ import { log } from '../log';
 import type { Session } from '../net/session';
 import type { GameState, RoomState } from '../game/state';
 import { cryptoRand32 } from '../protocol/coder';
+import { CONFIG } from '../config';
 
 interface NatBinding {
   sessionToken: number;
@@ -48,7 +49,7 @@ export function startNat(s: Session, gs: GameState): void {
 
 export function handle32101(s: Session, gs: GameState, p: Uint8Array): void {
   const b = natBindings.get(s);
-  if (!b || p.length < 12) return;
+  if (!b || p.length !== 12) return;
   const r = new BinReader(p);
   const echoedToken = r.u32();
   if (echoedToken !== b.sessionToken) {
@@ -60,17 +61,21 @@ export function handle32101(s: Session, gs: GameState, p: Uint8Array): void {
   // 32102: [sessionToken, stunIP[16], stunPort] (22 B)
   const w = new BinWriter();
   w.u32(b.sessionToken);
-  w.str('203.73.22.71', 16); // stun host (server-decided; docs give no fixed stun box)
-  w.u16(3478);
+  w.str(CONFIG.stun.host, 16);
+  w.u16(CONFIG.stun.port);
   s.send(32102, w.toUint8Array());
 }
 
 export function handle32103(s: Session, gs: GameState, p: Uint8Array): void {
   // 53 B STUN report: [token, pubIP[16], pubPort u16, locIP[16], locPort u16, rtt, probes]
   const b = natBindings.get(s);
-  if (!b || p.length < 53) return;
+  if (!b || p.length !== 53) return;
   const r = new BinReader(p);
-  r.u32();
+  const echoedToken = r.u32();
+  if (echoedToken !== b.sessionToken) {
+    log.warn('nat', `${s.remote} 32103 invalid session token`);
+    return;
+  }
   b.publicIP = r.str(16);
   b.publicPort = r.u16();
   b.localIP = r.str(16);
