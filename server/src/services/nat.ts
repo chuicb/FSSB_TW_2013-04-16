@@ -66,21 +66,42 @@ export function handle32101(s: Session, gs: GameState, p: Uint8Array): void {
   s.send(32102, w.toUint8Array());
 }
 
+export function parse32103(p: Uint8Array, expectedToken: number): { result: number; publicIP: string; publicPort: number; localIP: string; localPort: number } | null {
+  if (p.length !== 53) return null;
+  const r = new BinReader(p);
+  if (r.u32() !== expectedToken) return null;
+  const result = r.i8();
+  const publicIP = r.str(16);
+  const publicPort = r.u16();
+  const localIP = r.str(16);
+  const localPort = r.u16();
+  r.skip(12); // avg RTT, probe count, error code
+  return { result, publicIP, publicPort, localIP, localPort };
+}
+
 export function handle32103(s: Session, gs: GameState, p: Uint8Array): void {
   // 53 B STUN report: [token, pubIP[16], pubPort u16, locIP[16], locPort u16, rtt, probes]
   const b = natBindings.get(s);
-  if (!b || p.length !== 53) return;
-  const r = new BinReader(p);
-  const echoedToken = r.u32();
-  if (echoedToken !== b.sessionToken) {
-    log.warn('nat', `${s.remote} 32103 invalid session token`);
+  if (!b) return;
+  // Vol 04: normal report is token[4], result[i8], publicIP[16], publicPort[u16],
+  // localIP[16], localPort[u16], avgRTT[i32], probes[i32], error[i32]. A
+  // 5-byte packet is the documented error notification, not a partial report.
+  if (p.length === 5) {
+    const error = new BinReader(p).skip(4).i8();
+    log.warn('nat', `${s.remote} 32103 client reported discovery error ${error}`);
     return;
   }
-  b.publicIP = r.str(16);
-  b.publicPort = r.u16();
-  b.localIP = r.str(16);
-  b.localPort = r.u16();
-  log.info('nat', `${s.remote} public=${b.publicIP}:${b.publicPort}`);
+  const report = parse32103(p, b.sessionToken);
+  if (!report) {
+    log.warn('nat', `${s.remote} malformed 32103 or invalid session token (${p.length}B)`);
+    return;
+  }
+  const { result, publicIP, publicPort, localIP, localPort } = report;
+  b.publicIP = publicIP;
+  b.publicPort = publicPort;
+  b.localIP = localIP;
+  b.localPort = localPort;
+  log.info('nat', `${s.remote} discovery=${result} public=${b.publicIP}:${b.publicPort}`);
   sendPeerExchange(s, gs, b);
 }
 

@@ -14,6 +14,8 @@ import { Session } from './net/session';
 import { heartbeatTick } from './services/zone';
 import { handleUdp } from './services/udp';
 import { closeObserverSession } from './services/observer';
+import { disconnectSession } from './services/lobby';
+import { gameState } from './game/handlers';
 import { handleHttp, logHttp } from './services/http';
 
 getDb(CONFIG.dbPath);
@@ -39,12 +41,23 @@ function serveTcp(name: string, port: number): void {
       close(sock) {
         const s = sessions.get(sock);
         if (s?.observerTransport) closeObserverSession(s);
-        s?.close();
+        if (s) {
+          disconnectSession(s, gameState);
+          s.close();
+          allSessions.delete(s);
+        }
         sessions.delete(sock);
         log.info('net', `${name} closed ${s?.remote ?? '?'}`);
       },
       error(sock, err) {
         log.warn('net', `${name} socket error: ${err}`);
+        const s = sessions.get(sock);
+        if (s?.observerTransport) closeObserverSession(s);
+        if (s) {
+          disconnectSession(s, gameState);
+          s.close();
+          allSessions.delete(s);
+        }
         sessions.delete(sock);
       },
     },

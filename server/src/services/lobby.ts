@@ -4,9 +4,9 @@
  *  6053 password · 6089 player count · 7107 join · 7101 exit · 6014 chat ·
  *  6040 map cycle · 6005/6025 start · 7303/7304 loading.
  *
- * ⚠ U5/U6 (AUDIT-server-coverage.md): opcode semantics are client-derived; the
- * room create (6205) / join (7107) mapping is inferred from sender tracing and
- * flagged for capture confirmation.
+ * ⚠ U5/U6 (AUDIT-server-coverage.md): several lobby opcode semantics and all
+ * client-visible room-state schemas still need capture confirmation. C2S 6205
+ * is only a create-popup selector; this server does not implement that flow.
  */
 import { BinReader, BinWriter } from '../util/binary';
 import { log } from '../log';
@@ -220,7 +220,22 @@ export function handle7303(s: Session, gs: GameState, p: Uint8Array): void {
 export const sessionByAccount = new Map<number, Session>();
 
 export function registerSession(s: Session): void {
-  if (s.account != null) sessionByAccount.set(s.account, s);
+  if (s.account == null) return;
+  const previous = sessionByAccount.get(s.account);
+  if (previous && previous !== s && !previous.closed) previous.close();
+  sessionByAccount.set(s.account, s);
+}
+
+/** Remove transient lobby references when the owning TCP session disappears. */
+export function disconnectSession(s: Session, gs: GameState): void {
+  const ownsAccountSession = s.account != null && sessionByAccount.get(s.account) === s;
+  if (ownsAccountSession) {
+    sessionByAccount.delete(s.account!);
+    for (const channel of gs.channels.values()) channel.users.delete(s.account!);
+  }
+  // Room membership belongs to this Session instance, so stale-session cleanup
+  // can remove it without disturbing a newer account-to-session mapping.
+  leaveRoom(s, gs);
 }
 
 export function joinRoom(s: Session, gs: GameState, room: RoomState, team: number): void {
