@@ -19,15 +19,17 @@ import { CONFIG } from '../config';
 export interface UdpReply {
   payload: Uint8Array | null;
   to?: { address: string; port: number };
+  toMany?: Array<{ address: string; port: number }>;
 }
 
 interface PeerReg { token: number; addr: string; port: number; expiresAt: number; }
-interface RelayReg { partner: string | null; expiresAt: number; }
+interface RelayReg { address: string; port: number; expiresAt: number; }
+interface RelayGroup { expectedPlayers: number; endpoints: Map<string, RelayReg>; }
 
 const MAX_UDP_REGISTRATIONS = 1024;
 const UDP_REGISTRATION_TTL_MS = 60_000;
 const tokenPeers = new Map<number, PeerReg[]>();
-const relayPairs = new Map<string, RelayReg>(); // addr:port → partner addr:port
+const relaySessions = new Map<number, RelayGroup>(); // documented relaySessionID -> bounded endpoint cohort
 
 export function handleUdp(data: Uint8Array, rinfo: { address: string; port: number }): UdpReply {
   if (data.length === 0) return { payload: null };
@@ -54,31 +56,36 @@ export function handleUdp(data: Uint8Array, rinfo: { address: string; port: numb
     return { payload: null };
   }
 
-  // 0x35 relay ticket → [0x35, u16 port]; pair with the waiting registrant
+  // 0x35 ticket begins with documented relaySessionID and playerCount; only
+  // endpoints carrying the same session ID may share relayed D2 traffic.
   if (first === 0x35 && data.length === 45) {
+    const ticket = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    const relaySessionId = ticket.getUint32(1, true);
+    const playerCount = ticket.getUint32(5, true);
+    if (relaySessionId === 0 || playerCount < 1 || playerCount > 10) return { payload: null };
     const now = Date.now();
-    for (const [k, v] of relayPairs) if (v.expiresAt <= now) relayPairs.delete(k);
-    if (!relayPairs.has(key)) {
-      while (relayPairs.size >= MAX_UDP_REGISTRATIONS) {
-        const oldest = relayPairs.keys().next().value;
-        if (oldest === undefined) break;
-        relayPairs.delete(oldest);
-      }
+    for (const [id, group] of relaySessions) {
+      for (const [endpoint, reg] of group.endpoints) if (reg.expiresAt <= now) group.endpoints.delete(endpoint);
+      if (group.endpoints.size === 0) relaySessions.delete(id);
     }
-    const previous = relayPairs.get(key);
-    if (previous?.partner) {
-      const peer = relayPairs.get(previous.partner);
-      if (peer?.partner === key) relayPairs.set(previous.partner, { partner: null, expiresAt: peer.expiresAt });
+    let group = relaySessions.get(relaySessionId);
+    if (group && group.expectedPlayers !== playerCount) return { payload: null };
+    if (!group) {
+      group = { expectedPlayers: playerCount, endpoints: new Map() };
+      relaySessions.set(relaySessionId, group);
     }
-    relayPairs.set(key, { partner: null, expiresAt: now + UDP_REGISTRATION_TTL_MS });
-    for (const [k, v] of relayPairs) {
-      if (k !== key && v.partner === null && v.expiresAt > now) {
-        relayPairs.set(key, { partner: k, expiresAt: now + UDP_REGISTRATION_TTL_MS });
-        relayPairs.set(k, { partner: key, expiresAt: now + UDP_REGISTRATION_TTL_MS });
-        break;
-      }
+    if (!group.endpoints.has(key) && group.endpoints.size >= group.expectedPlayers) return { payload: null };
+    group.endpoints.set(key, { address: rinfo.address, port: rinfo.port, expiresAt: now + UDP_REGISTRATION_TTL_MS });
+    // Bound aggregate endpoints while preserving the current session entry.
+    while ([...relaySessions.values()].reduce((n, cohort) => n + cohort.endpoints.size, 0) > MAX_UDP_REGISTRATIONS) {
+      const [oldestId, oldestGroup] = relaySessions.entries().next().value ?? [];
+      if (!oldestGroup || oldestId === undefined) break;
+      const oldestEndpoint = oldestGroup.endpoints.keys().next().value;
+      if (oldestEndpoint === undefined) { relaySessions.delete(oldestId); continue; }
+      oldestGroup.endpoints.delete(oldestEndpoint);
+      if (oldestGroup.endpoints.size === 0) relaySessions.delete(oldestId);
     }
-    // The ACK advertises this relay listener's port, not the client's ephemeral source port.
+    // ACK advertises this relay listener's port, never the client's ephemeral port.
     return { payload: buildRelayTicketReply(CONFIG.p2pUdp.port) };
   }
 
@@ -93,7 +100,7 @@ export function handleUdp(data: Uint8Array, rinfo: { address: string; port: numb
     return forward(key, data);
   }
 
-  // 0xD2 relay frame: VERBATIM forward to paired partner (U7)
+  // 0xD2 relay frame: route only within the ticket's relaySessionID cohort.
   if (first === 0xd2) return forward(key, data);
 
   log.debug('udp', `ignored ${data.length}B from ${key} first=0x${first.toString(16)}`);
@@ -101,13 +108,18 @@ export function handleUdp(data: Uint8Array, rinfo: { address: string; port: numb
 }
 
 function forward(key: string, data: Uint8Array): UdpReply {
-  const registration = relayPairs.get(key);
-  if (!registration || registration.expiresAt <= Date.now() || !registration.partner) {
-    if (registration?.expiresAt && registration.expiresAt <= Date.now()) relayPairs.delete(key);
-    return { payload: null };
+  const now = Date.now();
+  for (const [sessionId, group] of relaySessions) {
+    if (!group.endpoints.has(key)) continue;
+    const destinations: Array<{ address: string; port: number }> = [];
+    for (const [endpoint, peer] of group.endpoints) {
+      if (peer.expiresAt <= now) { group.endpoints.delete(endpoint); continue; }
+      if (endpoint !== key) destinations.push({ address: peer.address, port: peer.port });
+    }
+    if (group.endpoints.size === 0) relaySessions.delete(sessionId);
+    return destinations.length ? { payload: data, toMany: destinations } : { payload: null };
   }
-  const idx = registration.partner.lastIndexOf(':');
-  return { payload: data, to: { address: registration.partner.slice(0, idx), port: Number(registration.partner.slice(idx + 1)) } };
+  return { payload: null };
 }
 
 export function registerUdpPeer(token: number, addr: string, port: number): void {

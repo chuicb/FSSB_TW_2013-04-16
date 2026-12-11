@@ -24,18 +24,28 @@ describe('UDP probe validation and relay response', () => {
   test('0x35 registrations relay D2 frames only between the two registered endpoints', () => {
     const ticket = new Uint8Array(45);
     ticket[0] = 0x35;
+    new DataView(ticket.buffer).setUint32(1, 70001, true);
+    new DataView(ticket.buffer).setUint32(5, 2, true);
     handleUdp(ticket, { address: '198.51.100.10', port: 51010 });
     const fromUnregistered = handleUdp(Uint8Array.of(0xd2, 1, 2), { address: '198.51.100.12', port: 51012 });
     expect(fromUnregistered.payload).toBeNull();
     handleUdp(ticket, { address: '198.51.100.11', port: 51011 });
     const forwarded = handleUdp(Uint8Array.of(0xd2, 1, 2), { address: '198.51.100.10', port: 51010 });
-    expect(forwarded.to).toEqual({ address: '198.51.100.11', port: 51011 });
+    expect(forwarded.toMany).toEqual([{ address: '198.51.100.11', port: 51011 }]);
     expect(forwarded.payload).toEqual(Uint8Array.of(0xd2, 1, 2));
+    expect(handleUdp(ticket, { address: '198.51.100.14', port: 51014 }).payload).toBeNull();
+
+    const otherTicket = ticket.slice();
+    new DataView(otherTicket.buffer).setUint32(1, 70003, true);
+    handleUdp(otherTicket, { address: '198.51.100.13', port: 51013 });
+    expect(handleUdp(Uint8Array.of(0xd2, 9), { address: '198.51.100.13', port: 51013 }).payload).toBeNull();
   });
 
   test('0x35 acknowledgement returns the configured relay listener port', () => {
     const ticket = new Uint8Array(45);
     ticket[0] = 0x35;
+    new DataView(ticket.buffer).setUint32(1, 70002, true);
+    new DataView(ticket.buffer).setUint32(5, 1, true);
     const reply = handleUdp(ticket, { address: '198.51.100.2', port: 50123 }).payload;
     expect(reply).not.toBeNull();
     expect(reply).toEqual(Uint8Array.of(0x35, CONFIG.p2pUdp.port & 0xff, CONFIG.p2pUdp.port >>> 8));

@@ -79,7 +79,9 @@ void Bun.udpSocket({
       const rinfo = { address, port };
       const reply = handleUdp(data, rinfo);
       if (reply.payload) {
-        if (reply.to) sock.send(reply.payload, reply.to.port, reply.to.address);
+        if (reply.toMany) {
+          for (const destination of reply.toMany) sock.send(reply.payload, destination.port, destination.address);
+        } else if (reply.to) sock.send(reply.payload, reply.to.port, reply.to.address);
         else sock.send(reply.payload, port, address);
       }
     },
