@@ -141,25 +141,34 @@ export function handle32109(_s: Session, _gs: GameState, p: Uint8Array): void {
 }
 
 export function handle32113(s: Session, gs: GameState, p: Uint8Array): void {
-  // C2S 32113 (10 B): direct server binding confirmed → announce host to peers (32114)
+  // C2S 32113: [token i32, status i32 (0=ready, -1=failed), port u16].
+  if (p.length !== 10) { log.warn('nat', `${s.remote} malformed 32113 (${p.length}B)`); return; }
+  const r = new BinReader(p);
+  r.skip(4); // this sender variant writes zero here; association is the Session
+  const status = r.i32();
+  r.u16(); // sender reports 0 in the documented ready variant
   const b = natBindings.get(s);
-  const r = room(s, gs);
-  if (!b || !r) return;
+  const roomState = room(s, gs);
+  if (!b || !roomState) return;
+  if (status !== 0) {
+    log.warn('nat', `${s.remote} 32113 binding status=${status}; host announcement suppressed`);
+    return;
+  }
   b.bound = true;
   if (b.hostAccount === s.account) {
-    const w = new BinWriter();
-    w.u32(b.sessionToken);
-    w.str(b.publicIP || '0.0.0.0', 16);
-    w.u16(b.publicPort || 0);
-    for (const pl of r.players.values()) {
+    for (const pl of roomState.players.values()) {
       if (pl.account === s.account) continue;
-      const peer = [...r.players.values()].find((x) => x.account === pl.account);
-      void peer;
-      // send 32114 to each non-host peer (host endpoint known from binding)
-      const session = sessionFor(pl.account);
-      session?.send(32114, w.toUint8Array());
+      const peerSession = sessionFor(pl.account);
+      const peerBinding = peerSession ? natBindings.get(peerSession) : undefined;
+      if (!peerSession || !peerBinding) continue;
+      // S2C 32114 handler checks the recipient's own 32100 session token.
+      const w = new BinWriter();
+      w.u32(peerBinding.sessionToken);
+      w.str(b.publicIP || '0.0.0.0', 16);
+      w.u16(b.publicPort || 0);
+      peerSession.send(32114, w.toUint8Array());
     }
-    log.info('nat', `room ${r.id} host bound direct ${b.publicIP}:${b.publicPort}`);
+    log.info('nat', `room ${roomState.id} host bound direct ${b.publicIP}:${b.publicPort}`);
   }
 }
 
