@@ -64,7 +64,7 @@ on(6387, (s) => zone.handle6387(s));
 on(7072, (s, p) => zone.handle7072(s, p));
 
 // ---- lobby / channel / room ----------------------------------------------
-on(6006, (s) => lobby.handle6006(s, gameState));
+on(6006, (s, p) => lobby.handle6006(s, gameState, p));
 on(6008, (s, p) => lobby.handleChannelSelect(s, gameState, p));
 on(6205, (s, p) => lobby.handle6205(s, p));
 on(7107, (s, p) => lobby.handle7107(s, gameState, p));

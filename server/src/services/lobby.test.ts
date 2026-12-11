@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createGameState, createRoom } from '../game/state';
 import type { Session } from '../net/session';
-import { disconnectSession, handleChannelSelect, registerSession, sessionByAccount } from './lobby';
+import { disconnectSession, handle6006, handleChannelSelect, registerSession, sessionByAccount } from './lobby';
 
 function fakeSession(account: number, room: number | null = null): Session {
   const s = {
@@ -12,6 +12,20 @@ function fakeSession(account: number, room: number | null = null): Session {
 }
 
 describe('lobby session lifecycle', () => {
+  test('C2S 6006 requires the documented zero int32 before returning 6007', () => {
+    const gs = createGameState();
+    const s = fakeSession(9812299);
+    const sent: Array<{ op: number; payload: Uint8Array }> = [];
+    (s as unknown as { send(op: number, payload: Uint8Array): void }).send = (op, payload) => sent.push({ op, payload });
+    handle6006(s, gs, new Uint8Array(4));
+    expect(sent).toHaveLength(1);
+    expect(sent[0].op).toBe(6007);
+    expect(sent[0].payload.length).toBe(8 + gs.channels.size * 65);
+    sent.length = 0;
+    handle6006(s, gs, Uint8Array.of(1, 0, 0, 0));
+    handle6006(s, gs, new Uint8Array());
+    expect(sent).toHaveLength(0);
+  });
   test('unverified 6008 cannot mutate channel membership or fake a 6007 response', () => {
     const gs = createGameState();
     const s = fakeSession(9812300);

@@ -42,8 +42,12 @@ export function build6007(gs: GameState): Uint8Array {
   return out;
 }
 
-export function handle6006(s: Session, gs: GameState): void {
-  // C2S 6006 = request channel list (or select-all) → S2C 6007
+export function handle6006(s: Session, gs: GameState, p: Uint8Array): void {
+  // Vol 03 specifies exactly one int32 constant zero → S2C 6007 channel list.
+  if (p.length !== 4 || new BinReader(p).i32() !== 0) {
+    log.warn('lobby', `${s.remote} malformed C2S 6006 (${p.length}B)`);
+    return;
+  }
   s.send(6007, build6007(gs));
 }
 
