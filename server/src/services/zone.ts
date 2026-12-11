@@ -101,6 +101,8 @@ export function handle7072(s: Session, p: Uint8Array): void {
 
 /** Server keepalive: S2C 20000 (0 B) every 30 s per session. */
 export function heartbeatTick(s: Session, now: number): void {
+  // Observer sockets use the separate plaintext 9000-series transport, not CTCP.
+  if (s.observerTransport) return;
   const last = hbLast.get(s) ?? 0;
   if (now - last > 30_000) {
     hbLast.set(s, now);
