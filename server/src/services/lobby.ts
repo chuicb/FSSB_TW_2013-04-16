@@ -47,24 +47,16 @@ export function handle6006(s: Session, gs: GameState): void {
   s.send(6007, build6007(gs));
 }
 
-export function handleChannelSelect(s: Session, gs: GameState, p: Uint8Array): void {
-  const id = p.length >= 4 ? new BinReader(p).i32() : 1;
-  const ch = gs.channels.get(id);
-  if (!ch) { s.send(1004, new Uint8Array(16)); return; }
-  if (ch.users.size >= ch.maxUsers) {
-    // channel full → zone 1004 result -4 triggers auto-reconnect (Vol 10 §4.2)
-    const w = new BinWriter();
-    w.i32(-4); w.i32(0); w.i32(0); w.i32(0); w.i32(0);
-    s.send(1004, w.toUint8Array());
+export function handleChannelSelect(s: Session, _gs: GameState, p: Uint8Array): void {
+  // C2S 6008 carries one int32, but its documented response is S2C 6009's
+  // multi-variant join/enter schema. Do not treat it as a channel-list refresh
+  // or mutate membership using a guessed interpretation of that int32.
+  if (p.length !== 4) {
+    log.warn('lobby', `${s.remote} malformed C2S 6008 (${p.length}B)`);
     return;
   }
-  if (s.account != null) {
-    for (const c of gs.channels.values()) c.users.delete(s.account);
-    ch.users.add(s.account);
-  }
-  s.channel = id;
-  s.send(6007, build6007(gs));
-  log.info('lobby', `${s.remote} selected channel ${id}`);
+  const requested = new BinReader(p).i32();
+  log.warn('lobby', `${s.remote} C2S 6008 request=${requested}; S2C 6009 join schema not implemented`);
 }
 
 // ---- Rooms ----------------------------------------------------------------

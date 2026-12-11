@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createGameState, createRoom } from '../game/state';
 import type { Session } from '../net/session';
-import { disconnectSession, registerSession, sessionByAccount } from './lobby';
+import { disconnectSession, handleChannelSelect, registerSession, sessionByAccount } from './lobby';
 
 function fakeSession(account: number, room: number | null = null): Session {
   const s = {
@@ -12,6 +12,20 @@ function fakeSession(account: number, room: number | null = null): Session {
 }
 
 describe('lobby session lifecycle', () => {
+  test('unverified 6008 cannot mutate channel membership or fake a 6007 response', () => {
+    const gs = createGameState();
+    const s = fakeSession(9812300);
+    const sent: number[] = [];
+    (s as unknown as { send(op: number): void }).send = (op) => sent.push(op);
+    gs.channels.get(1)!.users.add(s.account!);
+    const payload = new Uint8Array(4);
+    new DataView(payload.buffer).setInt32(0, 2, true);
+    handleChannelSelect(s, gs, payload);
+    expect(s.channel).toBe(1);
+    expect(gs.channels.get(1)!.users.has(s.account!)).toBe(true);
+    expect(gs.channels.get(2)!.users.has(s.account!)).toBe(false);
+    expect(sent).toEqual([]);
+  });
   test('disconnect releases account, channel and room membership', () => {
     const gs = createGameState();
     const s = fakeSession(9812301);
