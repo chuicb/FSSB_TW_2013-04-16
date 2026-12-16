@@ -135,3 +135,20 @@ TCP 框只有**三欄**（對照 UDP 20 B 八欄）：`Seq/Tag 4B`、`Command 2B
 **CPacketComposer 兩棲。** TCP 系統訊息：`CPacketComposer(0)`（ctor 參數＝Command）→`SetPacketType(PACKET_TYPE_DISCONN)`→`InsertSysBuff`→`Finalize`→`GetPacketBuffer/GetPacketSize`→`CListBuffer` 佇列→`EncodePacket`；UDP 主體：`CUDPClient` 的 `m_PacketComposer`/`m_DPMPacketComposer`。遊戲訊息走 `Send` 直填框、系統訊息走 Composer——兩條路徑同交 `EncodePacket` 上線。
 
 邊界注記：`old_sourcefile` 是**舊版**——其 `CTCPClient::Send` 把框交給 s-shuffle 的 `EncodePacket`，而受審版客戶端走 c-shuffle（`encode_c`）；「互為鏡像」的版本差異就落在此處，不推測舊版伺服端的解法。
+
+## 金鑰生命週期對質（Encryption.h 缺檔值全落定）
+
+`CTCPPacketCoder.h` 的 `GenKey`/`GenClientKey` 公式與受審版 `packet_wire.py` 初始化**同式**，缺檔 `Encryption.h`（VARSET 常數檔）的符號值由二進位 `C73070` 常數區（`packet_wire.py` +152/+164/+176…）逐一落定：
+
+| .h 符號 | 公式 | 落定值 | 備註 |
+|---|---|---|---|
+| `s1` | GenKey 的 `s_key ^ s1` | **1942215** | C73070 +152 |
+| `s3n`/`s4n` | `(key << s3n) \| (key >> s4n)` | **25／7**（25+7=32） | ≡ `ROTR32(x, 7)`——與受審版同值等價 |
+| `c_shift1..5` | `c1..c4` 自 `c_tag`/`c_key` | **5／9／17／11／21** | `c_tag = cs_key ^ 0xAAAAAAAA` |
+| `s_shift1..5` | `s1..s4` 自 `s_tag`/`s_key` | **3／7／2／27／5** | `s_tag = cs_key ^ 0x55555555` |
+| `c1_inc..c4_inc` | `key += inc++` | **5／1／9／1023** | 每包演進、inc 亦自增 |
+| `s1_inc..s4_inc` | 同 | **31／12／3／11** | |
+
+全鏈（.h 語序）：`cs_key = c_key ^ s_key` → 兩 tag 種子（`^0xAAAAAAAA`／`^0x55555555`）→ 依 shifts 取 8 組流鑰 → tag 計數器 `s_tag = cs_key & 0xFFF`、`c_tag = s_tag ^ 0xCCC`（12-bit 起算）→ 每包 `tag = cs_key ^ (++s_tag)`、`CheckTag = (++c_tag == Tag ^ cs_key)`。受審版 `packet_wire.py` 的 `c_init`/`s_init` 與流鑰推導逐項同式——**舊版公式＝受審版實作，常數值由二進位補全**。
+
+**唯一版本差異在種子來源**：舊版 `GenKey`/`GenClientKey` 用 `rand()` 各自生成 `s_key`/`c_key`（交換機制不在此二檔）；受審版握手（`usPacketNum==11`）由 body 攜帶兩把鍵（`skey=body[3..6]^0x453AB2F9`、`ckey=body[7..10]^0x177EEA12`），客戶端回 `12` 後 `m_bEncrypt` 開啟。掩碼常數無舊版對應物，屬受審版專有。

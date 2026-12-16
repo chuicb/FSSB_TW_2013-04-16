@@ -901,3 +901,47 @@ class TcpCrossTest(TestCase):
         self.assertNotIn('PacketComposer', self.coder)  # composer is transport-side
         self.assertIn('m_DPMPacketComposer', self.udp)
         self.assertIn('CPacketComposer & PacketComposer', self.udp)
+
+
+class KeyLifecycleTest(TestCase):
+    """GenKey/GenClientKey formulas vs recovered Encryption.h values — see
+    docs/missing-structures.md「金鑰生命週期對質」."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        old = root / 'old_sourcefile'
+        cls.coder_h = (old / 'CTCPPacketCoder.h').read_text(
+            encoding='utf-8', errors='replace')
+        cls.coder = (old / 'CTCPPacketCoder.cpp').read_text(
+            encoding='utf-8', errors='replace')
+        cls.wire = (Path(__file__).resolve().parent
+                    / 'packet_wire.py').read_text(encoding='utf-8', errors='replace')
+
+    def test_genclientkey_formula_matches(self):
+        for needle in ('cs_key = c_key ^ s_key', 'c_tag = cs_key ^ 0xaaaaaaaa',
+                       's_tag = cs_key ^ 0x55555555', 'c_tag >> c_shift1',
+                       's_tag << s_shift4', 's_key >> s_shift5'):
+            self.assertIn(needle, self.coder_h, needle)
+
+    def test_recovered_shift_values(self):
+        self.assertIn('c1 = (c_tag0 >> 5) & U8', self.wire)
+        self.assertIn('c2 = (c_tag0 >> 9) & U16', self.wire)
+        self.assertIn('c3 = (c_tag0 >> 17) & U8', self.wire)
+        self.assertIn('c_tag0 << 11) | (self.c_key >> 21)', self.wire)
+        self.assertIn('s1 = (s_tag0 >> 3) & U8', self.wire)
+        self.assertIn('s2 = (s_tag0 >> 7) & U16', self.wire)
+        self.assertIn('s3 = (s_tag0 >> 2) & U8', self.wire)
+        self.assertIn('s_tag0 << 27) | (self.s_key >> 5)', self.wire)
+
+    def test_tag_counter_init(self):
+        self.assertIn('s_tag = cs_key & 0xfff;', self.coder_h)
+        self.assertIn('c_tag = s_tag ^ 0xccc;', self.coder_h)
+        self.assertIn('c_init = ((self.cs_key & 0xFFF) ^ 0xCCC)', self.wire)
+        self.assertIn('s_init = self.cs_key & 0xFFF', self.wire)
+
+    def test_incs_evolution(self):
+        self.assertIn('c_inc = [5, 1, 9, 1023]', self.wire)
+        self.assertIn('s_inc = [31, 12, 3, 11]', self.wire)
+        self.assertIn('c1_key = (BYTE) (c1_key + c1_inc++)', self.coder)
+        self.assertIn('s1_key = (BYTE) (s1_key + s1_inc++)', self.coder)
