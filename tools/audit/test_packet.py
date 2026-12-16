@@ -1020,3 +1020,25 @@ class SeriesFlagTest(TestCase):
         self.assertIn('sub_554580(&v50, &v37);', window)
         self.assertIn('sub_554580(&v44, &v38);', window)
         self.assertIn('sub_549350() + 32) = 1;', window)
+
+
+class ScratchClosureTest(TestCase):
+    """R20 closures: sub_5A5F90 entry reset + 8070 widget op — see
+    docs/missing-structures.md「收官：Packet 主攻殘餘缺口盤點」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+
+    def test_entry_reset_matches_parse(self):
+        reset = '\n'.join(self.lines[300619:300640])
+        self.assertIn('memset(this + 1, 0, 0x21u);', reset)   # 33 B field
+        self.assertIn('memset((char *)this + 37, 0, 0x11u);', reset)  # 17 B
+        parse = '\n'.join(self.lines[464867:464885])          # sub_709E00 case 1/2
+        self.assertIn('memcpy(&v109[1], Src, 0x21u);', parse)  # same widths
+        self.assertIn('Src, 0x11u);', parse)
+
+    def test_8070_widget_op(self):
+        window = '\n'.join(self.lines[931290:931306])         # sub_B0DE60
+        self.assertIn('+ 160))(v12, 2, v11, 0);', window)     # widget op mode 2
+        self.assertIn('_BYTE v11[8192]', '\n'.join(self.lines[931252:931268]))

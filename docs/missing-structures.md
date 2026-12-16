@@ -152,3 +152,14 @@ TCP 框只有**三欄**（對照 UDP 20 B 八欄）：`Seq/Tag 4B`、`Command 2B
 全鏈（.h 語序）：`cs_key = c_key ^ s_key` → 兩 tag 種子（`^0xAAAAAAAA`／`^0x55555555`）→ 依 shifts 取 8 組流鑰 → tag 計數器 `s_tag = cs_key & 0xFFF`、`c_tag = s_tag ^ 0xCCC`（12-bit 起算）→ 每包 `tag = cs_key ^ (++s_tag)`、`CheckTag = (++c_tag == Tag ^ cs_key)`。受審版 `packet_wire.py` 的 `c_init`/`s_init` 與流鑰推導逐項同式——**舊版公式＝受審版實作，常數值由二進位補全**。
 
 **唯一版本差異在種子來源**：舊版 `GenKey`/`GenClientKey` 用 `rand()` 各自生成 `s_key`/`c_key`（交換機制不在此二檔）；受審版握手（`usPacketNum==11`）由 body 攜帶兩把鍵（`skey=body[3..6]^0x453AB2F9`、`ckey=body[7..10]^0x177EEA12`），客戶端回 `12` 後 `m_bEncrypt` 開啟。掩碼常數無舊版對應物，屬受審版專有。
+
+## 收官：Packet 主攻殘餘缺口盤點（R1–R20）
+
+**已收官**：TCP/UDP 雙向線編碼（含 8-byte 框鏡像逐位元、20-byte 頭八欄）、握手與金鑰生命週期（Encryption.h 值全落定）、Composer/Decomposer/`_PEER_INFO`/CLurkerTimer 結構、6017（含 case-1 全佈局 15 命名欄）、6030（尾段＋同系列隊旗）、6835（三副本）、6896（性別補償＋type-2 雙寫）、8065/8066（四副本）/8070 機制、觀戰鏈與 session 語境。
+
+**R20 收件**：①`sub_5A5F90`＝**入場結構重置器**（~170B：33B＋17B＋72B 塊清零、dword41=−1 哨兵），與 `sub_709E00` case 1/2 的逐欄 wire 填入（4B+33B+17B+4d…）對號——reset-before-parse 閉環（R8「4010 scratch」標籤有誤，實屬 Lobby 側入場解析）；②`8070` 的 `vtable+160`＝widget 操作（mode=2、8KB workspace、0），scratch 由 widget 消費、handler 之後零觸用。
+
+**殘餘缺口（不可還原，紅線維持）**：
+1. `PACKET_TYPE_*`/`PEERID_*` 值、ID↔結構映射（42 收端缺口 ID 欄位）；`CReliableSender` 行為（重傳/RTO/Ack 格式）、`CReceiver`/`CListBuffer`/`CPeerMap` 內部
+2. 三類副本分歧的「線上真身」均不可判：6017 type-2（35/39B）、6030 尾段（k-list 讀/清）、8066 −20 缺分支（bug 抑或設計）
+3. 小殘件：+4760 相位寫入端（編譯碼外）、CLurkerTimer init/get_ms 零呼叫點（外模組消費）、Command↔`m_usPacketNum` 異名推定、6017 六欄（176/244/173/230/231/248/249）無名
