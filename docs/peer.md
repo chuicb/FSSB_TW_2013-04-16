@@ -229,7 +229,7 @@ R7 的 8066/8072 只解決「連上副線」。比賽怎麼被看見，靠的是
 | 7301 | `S2C_TEAM_INFO_IN_ROOM` | `sub_B0D220` | 107 B：雙 33 B 名＋`d×3`×2＋`b`＋4 d | UI 對戰卡（雙名、雙分數 `sub_6ECE50`）；session+5708≠0 才作用 |
 | 8070 | – | `sub_B0DE60` | 首 dword＋… | ≠0→widget 虛表 +160（8 KB scratch）；=0→四條層命令（Interface 4／Render 1／Logic 1／Interface 1），並置 Lobby 層 +160=1 |
 
-**6017 五型**（`type` dword）：**0**＝全體 `*k=1` 在席標；**1**＝全量房客（15 B 名＋槽＋欄位序列＋變長清單＋17 B＋6 d＋6 d；缺名則建 `DGrpActor` 0x788 B 掛 +720，並寫 `"[ObserverSystem] RoomUser Count"` 日誌路徑）；**2**＝更新（15 B＋7 d＝43 B）；**3**＝移除（15 B 名＋DGrpActor 解構＋出表）；**4**＝清房（迭代全表、解構、逐名出表、`sprintf("[ObserverSystem] RoomUser Count : %d")` 後送出日誌 L930819）。`type==0` 走 else 分支（L930833 全標）。
+**6017 五型**（`type` dword）：**0**＝全體 `*k=1` 在席標；**1**＝全量房客（15 B 名＋槽＋欄位序列＋變長清單＋17 B＋6 d＋6 d；缺名則建 `DGrpActor` 0x788 B 掛 +720，並寫 `"[ObserverSystem] RoomUser Count"` 日誌路徑）；**2**＝更新——**三副本讀法分歧**（見[§9](#9-6017-三副本對照與讀法分歧)）：觀察者形 39 B（15＋4＋5 d），Room/VSLobby 形 35 B（15＋4＋d＋w＋w＋d＋d）；**3**＝移除（15 B 名＋DGrpActor 解構＋出表）；**4**＝清房（迭代全表、解構、逐名出表、`sprintf("[ObserverSystem] RoomUser Count : %d")` 後送出日誌 L930819）。`type==0` 走 else 分支（L930833 全標）。
 
 ### 分流與重複消費層
 
@@ -249,7 +249,7 @@ R7 的 8066 是「組態下發」，但誰先發問？是主線 C2S **8065**。�
 
 ### 8065：觀戰請求（C2S）
 
-body 8 B＝`[4B selector][4B id]`，`id == -1` 不送。兩個送端：`sub_712F50`（selector **0**，L468515）與 `sub_713080`（selector **1**，L468539），送出後即設 session **+6744=1**（L468525/468549）。觸發：`CInterfaceLayer_Lobby::sub_6F1310` 事件 **3107**→selector 0（L453046）、事件 **3108**→selector 1（L453019），另有 UI 動作直呼叫（L463363／L463442，帶 +5708 與 +4256 守衛）。8065 無 `PacketDef` 名。
+body 8 B＝`[4B selector][4B id]`，`id == -1` 不送。三個送端（selector **0/1/2**）：`sub_712F50`（0，L468515）、`sub_713080`（1，L468539）、`sub_8AD9A0`／`sub_8B8090` 層（2，L647756／L652710，帶 +8==3 守衛），送出後即設 session **+6744=1**。觸發：`CInterfaceLayer_Lobby::sub_6F1310` 事件 **3107**→selector 0（L453046）、事件 **3108**→selector 1（L453019）——此二為**介面事件**（6F1310 虛表分派、無直接呼叫點），非主線訊息 ID；另有 UI 動作直呼叫（L463363／L463442，帶 +5708 與 +4256 守衛）。8065 無 `PacketDef` 名。
 
 完整鏈：**UI 事件 3107/3108 → 8065[sel][id] →（伺服器）→ 8066 組態／8072 位址 → 副線 9002[令牌×2]／9000 → 9005 泵 → 虛表 +252 → UI；9001 → 8061 回報**。8066 有四份處理器（同 34 B 佈局）：Lobby `sub_709670`（case 8066）、`sub_8A9510` 層 `sub_8ADB50`（case 0x1F82）、`CInterfaceLayer_TournamentMatchList` `sub_8C0F50`、`CInterfaceLayer_TOTournamentWholeList` `sub_8CFD80`。
 
@@ -283,6 +283,7 @@ body 8 B＝`[4B selector][4B id]`，`id == -1` 不送。兩個送端：`sub_712F
 | +4812 | 8066 L647917+ | – | 開局計數（4／10／+16+5） |
 | +5708 | – | L348375／450775／463360 | 對戰狀態（==1／==2／!=1） |
 | +6744 | 8065／8066 | 6030、6835、6030-case、泵 | 觀戰啟用旗 |
+| +6699 | – | Room/VSLobby case 1/2 | byte；≠0 且 w354==1 → `button_mailbox` |
 | +6745 | 8072 | B0AEE0 閘 L450031 | 副線 B 路徑旗 |
 | +7240 | 4010 L930893 | – | `v16≠0` 且 `%100≠2` |
 | +990 | – | L827772 | 退出檢查 |
@@ -290,3 +291,19 @@ body 8 B＝`[4B selector][4B id]`，`id == -1` 不送。兩個送端：`sub_712F
 ### 旗幟生命週期
 
 置 1：8065（+6744）、8066 狀態 0（+6744）、8072（+6745）。清 0：8066 非 0 狀態、`sub_806050` 場景重置（**雙旗齊清** L573807-08＋`sub_5B8B20(1)/(2)`）、錯誤路徑（L357191／378483／452111／464620）、B0AEE0 連線失敗（L450035 清 +6745）。**旗只是本地路由開關**，不回報伺服器、不持久。
+
+## 9. 6017 三副本對照與讀法分歧
+
+6017 有三份 `Process_RoomUserList` 邏輯：`CObserverSystem`（`sub_B0BE80`，ObserverSystem.cpp）、`CInterfaceLayer_Room`（`sub_813C60`，L579033；分派 `else if (a2 == 6017)` L576717）、`CInterfaceLayer_VSLobby`（`sub_AA1BB0`，L880425；分派 L869232）。Lobby 與兩個 Tournament 層把 6017 路由給觀察者；Room/VSLobby 各自消費。**型別 0/1/3/4 三副本同形**（case 1 欄序 `184d,176d,354w,355w,700b,701b,171d,244d,173d`＋後段；case 3＝15 B 名；case 4＝空＋各自計數日誌）。**型別 2 分歧**：
+
+| 讀序 | Room `sub_813C60`（L579930+）／VSLobby `sub_AA1BB0`（L880965+） | Observer `sub_B0BE80`（L930743+） |
+|---|---|---|
+| 名 | 15 B | 15 B |
+| 首 dword | `iChief`→+736（Room 並記 `"iChief = %d"`） | →+736 |
+| 之後 | `d→+704`、`w→+708`、`w→+710`、`d→+48`、`d→+696`（**35 B**） | `d→+704`、`d→+48`、`d→+696`、`d→+920`、`d→+924`（**39 B**） |
+
+同欄不同位：+48 在 Room 形取 bytes 23–26、觀察者形取 bytes 19–22（恰好跨 Room 的 `w354|w355` 兩格）；觀察者形多讀 4 B。**2:1 多數同形**（Room/VSLobby 帶同一 `button_mailbox` 閘：+6699≠0 且 w354==1），觀察者副本獨走另形——`ObserverSystem.cpp` 是獨立編譯單元（斷言字串自證），版本漂移可解釋。**誰對不可判**（伺服器已不在）；設計不得假設三副本同形，尤其 6017 type-2 在觀察者路徑上有 cursor 失步風險（若真身為 35 B，+924 讀越界）。
+
+Room 副本另有非協定行為：`RoomUserList.log` 日誌（`"--------------Update User--------------"`、`"Exist GameID Info!!!"`、`DeleteUser`）、`%7` 亂數 `EVENT_FACE_1..6/14` 臉圖花樣（L580040+）、`sub_837170` 槽位檢查。VSLobby 同構不同 helper（`sub_5E9630`）。
+
+泵的 fallback 分支（`sub_A28230` L825919–825928）：首路徑無資料且 `+6744≠0` 時送**空 8063**（另一送點 L418169 `sub_69FDA0` 區）——觀戰無新資料時的請求/心跳，與 6895（名冊 ACK）不同 ID 不同用途。

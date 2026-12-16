@@ -586,3 +586,62 @@ class ObserveRequestTest(TestCase):
     def test_8066_four_handler_copies(self):
         for handler in ('sub_709670(', 'sub_8ADB50(', 'sub_8C0F50(', 'sub_8CFD80('):
             self.assertIn(handler, self.blob, handler)
+
+
+class TwinDivergenceTest(TestCase):
+    """6017 Process_RoomUserList three-copy comparison — see docs/peer.md §9
+    「6017 三副本對照與讀法分歧」: type-2 wire layout diverges (35 B vs 39 B)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_case2_room_and_vsl_layout(self):
+        for window in ('\n'.join(self.lines[579930:579965]),   # Room sub_813C60
+                       '\n'.join(self.lines[880955:880995])):  # VSLobby sub_AA1BB0
+            self.assertLess(window.index('+ 176)'), window.index('+ 354)'), '176<354')
+            self.assertLess(window.index('+ 354)'), window.index('+ 355)'), '354<355')
+            self.assertLess(window.index('+ 355)'), window.index('+ 12)'), '355<12')
+            self.assertLess(window.index('+ 12)'), window.index('+ 174)'), '12<174')
+
+    def test_case2_observer_layout(self):
+        window = '\n'.join(self.lines[930743:930766])  # Observer sub_B0BE80
+        self.assertLess(window.index('+ 176)'), window.index('+ 12)'), '176<12')
+        self.assertLess(window.index('+ 12)'), window.index('+ 174)'), '12<174')
+        self.assertLess(window.index('+ 174)'), window.index('+ 230)'), '174<230')
+        self.assertLess(window.index('+ 230)'), window.index('+ 231)'), '230<231')
+
+    def test_case2_layouts_disagree(self):
+        room = '\n'.join(self.lines[579930:579965])
+        observer = '\n'.join(self.lines[930743:930766])
+        self.assertNotIn('+ 230)', room)  # Room stops at 174 (35 B)
+        self.assertNotIn('+ 354)', observer)  # Observer skips the words (39 B)
+
+    def test_case1_shared_field_order(self):
+        for window in ('\n'.join(self.lines[579339:579362]),   # Room
+                       '\n'.join(self.lines[880635:880658]),   # VSLobby
+                       '\n'.join(self.lines[930543:930566])):  # Observer
+            self.assertLess(window.index('+ 184)'), window.index('+ 176)'), '184<176')
+            self.assertLess(window.index('+ 176)'), window.index('+ 354)'), '176<354')
+            self.assertLess(window.index('+ 354)'), window.index('+ 355)'), '354<355')
+
+    def test_mailbox_gate_in_both_ui_copies(self):
+        room = '\n'.join(self.lines[579940:579946])
+        vsl = '\n'.join(self.lines[880970:880978])
+        for window in (room, vsl):
+            self.assertIn('6699', window)
+            self.assertIn('button_mailbox', window)
+
+    def test_pump_fallback_empty_8063(self):
+        window = '\n'.join(self.lines[825919:825930])  # L825919–L825929
+        self.assertIn('6744', window)
+        self.assertIn('sub_C6E600(8063, 0, v9);', window)
+
+    def test_selector2_third_value(self):
+        self.assertIn('v7[0] = 2;', self.lines[647760])
+        self.assertIn('v28[0] = 2;', self.lines[652689])
+
+    def test_room_copy_extras(self):
+        for needle in ('RoomUserList.log', 'EVENT_FACE_14', 'iChief = %d'):
+            self.assertIn(needle, self.blob, needle)
