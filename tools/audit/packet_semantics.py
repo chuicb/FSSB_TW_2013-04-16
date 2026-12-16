@@ -42,6 +42,28 @@ BATCH = {'C2S': 'C→S', 'S2C': 'S→C', 'C2H': 'C→Host', 'H2C': 'Host→C',
          'C2U': 'C→U', 'G2R': 'G→R', 'H2U': 'H→U', 'R2G': 'R→G',
          'S2S': 'S→S', 'U2C': 'U→C', 'U2H': 'U→H'}
 
+# Established family notes: only bands whose behavioural family is already
+# cross-verified in this repo's docs (name evidence or peer.md/flows.md
+# findings). Each note carries its evidence anchor; no invented semantics.
+FAMILY_NOTES = {
+    5000: ('聊天族', '5001=C2S_CHAT／5002=S2C_CHAT 命名'),
+    6100: ('技能頁/道具行為族', '6101=C2S_ENTER_SKILLPAGE_REQ 命名'),
+    6200: ('角色格/道具欄族', '6201=C2S_CHARACTER_SLOT_INFO_REQ 命名'),
+    6300: ('好友/紙條族', '6300=S2C_FRIEND_LIST／6301=S2C_PAPER_LIST 命名'),
+    6400: ('俱樂部族', '6411=C2S_ENTER_CLUB_REQ 命名'),
+    6500: ('Host AI 場上族', '6500=H2C_AI_CHARACTER 命名'),
+    6700: ('場上動作族', '6702=C2H_PG_GOALIN 命名'),
+    6800: ('遊戲內狀態/UI 事件族',
+           '6835 累加包、6895/6896 UserList、6863 BG（peer.md §20、flows.md）'),
+    7000: ('節次流程族', '7001=S2C_QUARTER_START 命名'),
+    8000: ('房間等待/隊伍族', '8001=C2S_WAIT_TEAM_LIST_REQ 命名'),
+    8300: ('商店/帳戶族（收層證據）', '分派層 ItemShop/SkillShop/MyItemShop'),
+    8400: ('商店/帳戶族（收層證據）', '分派層 ItemShop/SkillShop/MyItemShop'),
+    9300: ('93xx 消息族', '9301/9302/9303/7112（peer.md §20）'),
+    32100: ('可靠 UDP 族',
+            '32100=S2C_REQUIRE_UDP_PACKET／32101=C2S_UDP_DATA 命名'),
+}
+
 
 def names() -> dict[int, list[tuple[str, str, int, str]]]:
     out: dict[int, list[tuple[str, str, int, str]]] = defaultdict(list)
@@ -87,12 +109,39 @@ def evidence() -> tuple[dict[int, list[str]], dict[int, list[str]],
     return send, body, recv, text
 
 
+def text_themes(keys: set[str]) -> list[str]:
+    """Collapse T_* asset keys to their top-level theme prefixes."""
+    return sorted({'_'.join(k.split('_')[:2]) for k in keys})
+
+
+def purpose_of(i: int, ns, txt: set[str],
+               band_exemplars: dict[int, list[str]]) -> str:
+    """Evidence tokens describing purpose; no invented semantics."""
+    toks = []
+    if ns:
+        toks.append('名:' + '/'.join(sorted({n for n, _, _, _ in ns})))
+    themes = text_themes(txt)
+    if themes:
+        toks.append('文案:' + '/'.join(themes[:3]))
+    fam = FAMILY_NOTES.get(i // 100 * 100)
+    if fam:
+        toks.append(f'族:{fam[0]}')
+    elif not ns and band_exemplars.get(i // 100 * 100):
+        toks.append('帶例:' + ';'.join(band_exemplars[i // 100 * 100][:2]))
+    return ' · '.join(toks) or '—'
+
+
 def build() -> tuple[str, str]:
     nm = names()
     send, body, recv, text = evidence()
     ids = sorted(set(nm) | set(send) | set(recv))
+    band_exemplars: dict[int, list[str]] = defaultdict(list)
+    for i in sorted(nm):
+        b = i // 100 * 100
+        if len(band_exemplars[b]) < 3:
+            band_exemplars[b].append(f'{i}={min({n for n, _, _, _ in nm[i]})}')
     rows = [('id\tdirection\tnames\tnames_src\theader_fields\tsend_sites\t'
-             'body_kinds\trecv_layers\ttext_keys\tstatus')]
+             'body_kinds\trecv_layers\ttext_keys\tpurpose\tstatus')]
     stats = defaultdict(int)
     for i in ids:
         ns = nm.get(i, [])
@@ -128,10 +177,11 @@ def build() -> tuple[str, str]:
         if len({n for n, _, _, _ in ns}) > 1 and status.startswith('named'):
             status += '+multi-name'
         stats[status] += 1
+        purpose = purpose_of(i, ns, txt, band_exemplars)
         rows.append(f'{i}\t{dirs_s}\t{names_s}\t{src_s}\t{fields}\t'
                     f'{len(snd)}\t{",".join(sorted(set(bod))) or "—"}\t'
                     f'{",".join(sorted(rcv)) or "—"}\t'
-                    f'{",".join(sorted(txt)[:4]) or "—"}\t{status}')
+                    f'{",".join(sorted(txt)[:4]) or "—"}\t{purpose}\t{status}')
 
     tsv = '\n'.join(rows) + '\n'
     named = sum(1 for i in ids if nm.get(i))
@@ -170,6 +220,27 @@ def build() -> tuple[str, str]:
     for k in sorted(stats, key=lambda x: -stats[x]):
         base = k.split('+multi')[0]
         md.append(f'| {k} | {stats[k]} | {desc.get(k, desc.get(base, "—"))} |')
+    md += [
+        '',
+        '## 號碼帶地圖（帶例 × 已證族）',
+        '',
+        ('帶例＝同帶命名首例（證據）；族＝本 repo 已交叉驗證的行為級族註（附錨）。'
+         '用途語意逐 ID 在 TSV 的 purpose 列（名/文案主題/族/帶例證據令牌）。'),
+        '',
+        '| 帶 | 命名 | 未名 | 帶例 | 族註 |',
+        '| --- | --- | --- | --- | --- |',
+    ]
+    band_counts: dict[int, list[int]] = defaultdict(lambda: [0, 0])
+    for i in ids:
+        band_counts[i // 100 * 100][0 if nm.get(i) else 1] += 1
+    for b in sorted(band_counts):
+        named_b, un_b = band_counts[b]
+        if named_b + un_b < 3:
+            continue
+        ex = ';'.join(band_exemplars.get(b, [])[:2]) or '—'
+        fam = FAMILY_NOTES.get(b)
+        fam_s = f'{fam[0]}（{fam[1]}）' if fam else '—'
+        md.append(f'| {b}–{b + 99} | {named_b} | {un_b} | {ex} | {fam_s} |')
     md += [
         '',
         '## 重點對號（認證/心跳/隊伍/初始）',

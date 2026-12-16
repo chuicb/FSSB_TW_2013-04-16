@@ -1712,3 +1712,12 @@ class PacketSemanticsTest(TestCase):
         self.assertEqual(multi, 64)                # alias groups
         fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
         self.assertEqual(fields, 100)              # header field comments
+        purpose = sum(1 for r in rows[1:] if r.split('\t')[9] != '—')
+        self.assertEqual(purpose, 1008)            # purpose-evidence tokens
+
+    def test_family_notes_anchored(self):
+        fam = self.gen.FAMILY_NOTES
+        self.assertIn('聊天族', fam[5000][0])
+        self.assertIn('peer.md', fam[6800][1])
+        self.assertIn('peer.md', fam[9300][1])
+        self.assertIn('32101=C2S_UDP_DATA', fam[32100][1])
