@@ -88,7 +88,12 @@ def fills(data: list[tuple[int, str, int, str, str]]) -> str:
         buf = m.group(3).strip() if m else ''
         bufname = buf.lstrip('&')
         stmts: list[str] = []
-        for j in range(n - 1, max(0, n - 40), -1):
+        lo = max(0, n - 300)
+        for j in range(n - 1, lo, -1):
+            if DEF_RE.match(lines[j - 1]):
+                lo = j
+                break
+        for j in range(n - 1, lo, -1):
             s = lines[j - 1].strip()
             if bufname and re.search(r'\b' + re.escape(bufname) + r'\b', s):
                 if DECL_RE.match(s):

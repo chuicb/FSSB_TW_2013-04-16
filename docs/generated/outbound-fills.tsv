@@ -62,7 +62,7 @@ line	code	buf	fill_shape	fills
 343198	6078	&v4	const-store	v4 = 0;
 343255	1003	v13	multi	*(_DWORD *)&v13[66] = *((_DWORD *)Src + 659); ⏐ memcpy(&v13[70], (const void *)(v10 + 1), 0xFu); ⏐ memcpy(&v13[85], (char *)Src + 41, 0x21u); ⏐ memcpy(&v13[118], (char *)Src + 2197, 0x21u); ⏐ memcpy(&v13[151], (char *)Src + 111, 0x25u); ⏐ memcpy(&v13[188], v11, 0x11u);
 343265	1023	v13	multi	*(_DWORD *)&v13[66] = *((_DWORD *)Src + 659); ⏐ memcpy(&v13[70], (const void *)(v10 + 1), 0xFu); ⏐ memcpy(&v13[85], (char *)Src + 41, 0x21u); ⏐ memcpy(&v13[118], (char *)Src + 2197, 0x21u); ⏐ memcpy(&v13[151], (char *)Src + 111, 0x25u); ⏐ memcpy(&v13[188], v11, 0x11u);
-343705	10021	&v17	const-store	v17 = Src;
+343705	10021	&v17	multi	signed int v17; // [esp+8Ch] [ebp-223Ch] BYREF ⏐ v17 = Src;
 345261	8380	v1	empty	
 346873	1031	v8	multi	*(_DWORD *)((char *)&v8[11] + 1) = v3[611]; ⏐ memcpy((char *)&v8[12] + 1, v3 + 612, 0x15u); ⏐ memcpy((char *)&v8[17] + 2, (const void *)(v4 + 1), 0xFu); ⏐ memcpy((char *)&v8[21] + 1, (char *)v3 + 41, 0x21u); ⏐ memcpy((char *)&v8[29] + 2, (char *)v3 + 111, 0x25u); ⏐ memcpy((char *)&v8[38] + 3, v6, 0x11u);
 346982	9300	v1	field-store	memcpy(v1, Buffer, sizeof(v1));
@@ -180,8 +180,8 @@ line	code	buf	fill_shape	fills
 393664	8036	v9	multi	*(_DWORD *)&v9[6] = a4; ⏐ *(_DWORD *)&v9[8] = a3; ⏐ *(_DWORD *)&v9[10] = a5; ⏐ *(_DWORD *)&v9[12] = a6; ⏐ *(_DWORD *)&v9[14] = a7; ⏐ v9[16] = *(_WORD *)(this + 284);
 393695	8036	v5	multi	v5[0] = Src; ⏐ v5[1] = v10; ⏐ v5[2] = a2; ⏐ v5[3] = a3; ⏐ v5[4] = a4;
 394818	8053	v1	empty	
-394838	8716	&v2	multi	v2 = 0; ⏐ if ( v2 != 0 ) ⏐ return sub_C6E650(32118, 8053, v3, v2); ⏐ __int16 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = Src;
-394859	8051	v3	multi	return sub_C6E650(32118, 8053, v3, v2); ⏐ __int16 v3; // [esp+Eh] [ebp-200Eh] BYREF ⏐ _WORD v3[2]; // [esp+Ch] [ebp-2010h] BYREF ⏐ v3[0] = Src; ⏐ v3[1] = *(this + 256);
+394838	8716	&v2	multi	__int16 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = Src;
+394859	8051	v3	multi	_WORD v3[2]; // [esp+Ch] [ebp-2010h] BYREF ⏐ v3[0] = Src; ⏐ v3[1] = *(this + 256);
 394886	8043	v5	multi	*(_DWORD *)v5 = 0; ⏐ memcpy(&v5[4], a2, 0x17u); ⏐ *(_DWORD *)&v5[27] = *(_DWORD *)(this + 500); ⏐ *(_DWORD *)&v5[31] = v4;
 398988	6201	v14	multi	v14[0] = v17; ⏐ v14[1] = v10[120];
 399671	6201	v68	multi	v68[0] = Src; ⏐ v68[1] = v38[120];
@@ -298,9 +298,9 @@ line	code	buf	fill_shape	fills
 468581	3007	v4	multi	v4[0] = Src; ⏐ v4[1] = 1; ⏐ v4[2] = -1; ⏐ v4[3] = a2; ⏐ v4[4] = a3;
 468597	3007	v9	multi	v9[0] = Src; ⏐ v9[1] = 0; ⏐ v9[2] = a1; ⏐ v9[3] = a2; ⏐ v9[4] = a3;
 468620	6044	v3	multi	v3[0] = Src; ⏐ v3[1] = a2;
-468783	3001	v11	unseen	
-468980	3001	v12	unseen	
-469150	8001	&v13	unseen	
+468783	3001	v11	multi	v11[0] = 1; ⏐ v11[1] = v15;
+468980	3001	v12	multi	v12[0] = Src; ⏐ v12[1] = v16;
+469150	8001	&v13	const-store	v13 = Src;
 469228	8029	v6	multi	v6[0] = Src; ⏐ v6[1] = v9; ⏐ v6[2] = a3; ⏐ v6[2] = v5; ⏐ v6[3] = a4;
 469249	6151	&v1	const-store	v1 = 0;
 469269	6061	&v2	const-store	v2 = Src;
@@ -400,7 +400,7 @@ line	code	buf	fill_shape	fills
 504104	6117	&v3	multi	__int64 v3; // [esp+Ch] [ebp-2010h] BYREF ⏐ v3 = *(_QWORD *)(this + 155 * a2 + 48);
 504135	6119	v8	multi	v8[0] = *(this + 7139); ⏐ v8[1] = 1;
 504146	6119	v2	multi	v2[0] = *(this + 155 * a2 + 3188); ⏐ v2[1] = 0; ⏐ v2[2] = *(this + 155 * a2 + 3189);
-504334	6038	&v7	multi	return sub_5E8550(v7, Str2, Buffer, (char *)&Comp, (int)&loc_FDB8FE + 2, -256, 0); ⏐ __int16 v7; // [esp+14h] [ebp-2020h] BYREF ⏐ v7 = Src;
+504334	6038	&v7	multi	__int16 v7; // [esp+14h] [ebp-2020h] BYREF ⏐ v7 = Src;
 504392	6330	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
 504397	6343	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
 504402	6345	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
@@ -506,7 +506,7 @@ line	code	buf	fill_shape	fills
 567924	5001	&v8	const-store	v8 = Src;
 572813	4001	v2	multi	v2[0] = 0; ⏐ v2[1] = 0;
 572821	8007	v2	multi	v2[0] = 0; ⏐ v2[1] = 0; ⏐ v2[0] = 0;
-574899	7093	&v155	const-store	v155 = 1;
+574899	7093	&v155	multi	__int16 v155; // [esp+3CCh] [ebp-207Ch] BYREF ⏐ v155 = 1;
 578313	6018	&v1	const-store	v1 = 0;
 578333	8013	&v2	const-store	v2 = Src;
 578351	8600	v1	empty	
@@ -530,11 +530,11 @@ line	code	buf	fill_shape	fills
 583459	8027	v189	multi	v189[0] = 0; ⏐ v189[1] = v186;
 584262	8027	v127	multi	v127[0] = 2; ⏐ v127[1] = 0; ⏐ v127[2] = v132;
 586361	8027	&v177	const-store	v177 = 3;
-586384	7093	&v159	const-store	v159 = 1;
-586401	7093	&v165	const-store	v165 = 1;
-586422	7093	&v171	const-store	v171 = 1;
-586441	7093	&v153	const-store	v153 = 0;
-586459	7093	&v147	const-store	v147 = 0;
+586384	7093	&v159	multi	__int16 v159; // [esp+C530h] [ebp-8060h] BYREF ⏐ v159 = 1;
+586401	7093	&v165	multi	__int16 v165; // [esp+E548h] [ebp-6048h] BYREF ⏐ v165 = 1;
+586422	7093	&v171	multi	__int16 v171; // [esp+10560h] [ebp-4030h] BYREF ⏐ v171 = 1;
+586441	7093	&v153	multi	__int16 v153; // [esp+A518h] [ebp-A078h] BYREF ⏐ v153 = 0;
+586459	7093	&v147	multi	__int16 v147; // [esp+8500h] [ebp-C090h] BYREF ⏐ v147 = 0;
 586481	8009	&v142	const-store	v142 = 3;
 586588	8702	v134	empty	v132 = v134;
 586625	8011	&v128	const-store	v128 = 0;
@@ -556,9 +556,9 @@ line	code	buf	fill_shape	fills
 591463	4005	v3	field-store	memcpy(v3, Destination, sizeof(v3));
 591484	7107	v3	multi	v3[0] = Src; ⏐ v3[1] = a2;
 591507	3003	v2	multi	v2[0] = 0; ⏐ v2[1] = a1;
-591582	8003	&v7	unseen	
+591582	8003	&v7	const-store	v7 = Src;
 591599	8074	v1	empty	
-594333	6038	&v7	multi	v7 = 0; ⏐ return sub_C538E0(v11, (char *)v5[0], v5[1], v5[2], v6, v7); ⏐ __int16 v7; // [esp+14h] [ebp-2020h] BYREF ⏐ v7 = Src;
+594333	6038	&v7	multi	__int16 v7; // [esp+14h] [ebp-2020h] BYREF ⏐ v7 = Src;
 594353	6185	v3	multi	_WORD v3[2]; // [esp+Ch] [ebp-2010h] BYREF ⏐ v3[0] = Src; ⏐ v3[1] = a2;
 596024	6330	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
 596029	6343	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
@@ -572,7 +572,7 @@ line	code	buf	fill_shape	fills
 597063	32103	&v15	const-store	v15 = 0;
 597166	32107	&v16	const-store	v16 = 0;
 597254	32109	&v5	const-store	v5 = 0;
-597618	32113	v27	multi	*(_DWORD *)v27 = 0; ⏐ *(_DWORD *)&v27[2] = -1; ⏐ v27[4] = 0;
+597618	32113	v27	multi	_WORD v27[5]; // [esp+7Ch] [ebp-207Ch] BYREF ⏐ *(_DWORD *)v27 = 0; ⏐ *(_DWORD *)&v27[2] = -1; ⏐ v27[4] = 0;
 597686	32115	v15	multi	v15[0] = 0; ⏐ v15[1] = -2;
 598032	7096	v1	empty	
 598066	3460	&v0	const-store	v0 = 2;
@@ -754,7 +754,7 @@ line	code	buf	fill_shape	fills
 827012	7072	v21	field-store	v13 = v21;
 827109	6024	v1	empty	
 827131	32117	v4	multi	v4[0] = Src; ⏐ v4[1] = a2; ⏐ v4[2] = a3;
-827151	7006	&v2	multi	return sub_C6E650(32118, 6024, v3, v2); ⏐ __int64 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = *(this + 114);
+827151	7006	&v2	multi	__int64 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = *(this + 114);
 827169	7008	v1	empty	
 827190	7010	v3	multi	v3[0] = Src; ⏐ v3[1] = a2;
 827210	7012	&v2	const-store	v2 = Src;
@@ -784,7 +784,7 @@ line	code	buf	fill_shape	fills
 839837	7003	v1	empty	
 839865	6028	v6	multi	v6[0] = Src; ⏐ v6[1] = a3; ⏐ v6[2] = a4;
 839886	7012	&v2	const-store	v2 = Src;
-839906	7051	&v2	multi	v2 = Src; ⏐ __int16 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = Src;
+839906	7051	&v2	multi	__int16 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = Src;
 839926	7067	&v2	const-store	v2 = Src;
 839954	4017	v7	field-store	memcpy(v7, Buffer, sizeof(v7));
 840375	4131	v35	empty	v33 = v35;
@@ -818,8 +818,8 @@ line	code	buf	fill_shape	fills
 857889	15011	v5	multi	_WORD v5[5]; // [esp+14h] [ebp-2018h] BYREF ⏐ v5[0] = Src; ⏐ *(_DWORD *)&v5[1] = a3; ⏐ *(_DWORD *)&v5[3] = v8;
 857922	15017	v3	multi	_WORD v3[3]; // [esp+Ch] [ebp-2010h] BYREF ⏐ v3[0] = Src; ⏐ *(_DWORD *)&v3[1] = a2;
 858021	15019	&v24	multi	__int16 v24; // [esp+4064h] [ebp-2030h] BYREF ⏐ v24 = v28;
-858035	15020	v16	multi	*(_DWORD *)v16 = v19; ⏐ v16[2] = v22; ⏐ *(_DWORD *)&v16[3] = v20;
-858057	15018	v5	multi	v5[0] = v14; ⏐ *(_DWORD *)&v5[1] = v10; ⏐ *(_DWORD *)&v5[3] = v12;
+858035	15020	v16	multi	_WORD v16[5]; // [esp+2044h] [ebp-4050h] BYREF ⏐ *(_DWORD *)v16 = v19; ⏐ v16[2] = v22; ⏐ *(_DWORD *)&v16[3] = v20;
+858057	15018	v5	multi	_WORD v5[5]; // [esp+14h] [ebp-6080h] BYREF ⏐ v5[0] = v14; ⏐ *(_DWORD *)&v5[1] = v10; ⏐ *(_DWORD *)&v5[3] = v12;
 858516	9160	&v2	const-store	v2 = Src;
 858854	9100	v5	empty	
 858892	1031	v8	multi	*(_DWORD *)((char *)&v8[11] + 1) = v3[611]; ⏐ memcpy((char *)&v8[12] + 1, v3 + 612, 0x15u); ⏐ memcpy((char *)&v8[17] + 2, (const void *)(v4 + 1), 0xFu); ⏐ memcpy((char *)&v8[21] + 1, (char *)v3 + 41, 0x21u); ⏐ memcpy((char *)&v8[29] + 2, (char *)v3 + 111, 0x25u); ⏐ memcpy((char *)&v8[38] + 3, v6, 0x11u);
@@ -830,7 +830,7 @@ line	code	buf	fill_shape	fills
 859587	1023	v13	multi	*(_DWORD *)&v13[66] = *((_DWORD *)Src + 659); ⏐ memcpy(&v13[70], (const void *)(v10 + 1), 0xFu); ⏐ memcpy(&v13[85], (char *)Src + 41, 0x21u); ⏐ memcpy(&v13[118], (char *)Src + 2197, 0x21u); ⏐ memcpy(&v13[151], (char *)Src + 111, 0x25u); ⏐ memcpy(&v13[188], v11, 0x11u);
 863620	9180	v1	empty	
 865945	7093	&v175	multi	__int16 v175; // [esp+A678h] [ebp-2018h] BYREF ⏐ v175 = 1;
-865958	7093	&v168	const-store	v168 = 0;
+865958	7093	&v168	multi	__int16 v168; // [esp+8660h] [ebp-4030h] BYREF ⏐ v168 = 0;
 865973	8702	v163	empty	v161 = v163;
 865986	8011	&v157	const-store	v157 = 0;
 866045	6141	&v147	const-store	v147 = 0;
@@ -855,7 +855,7 @@ line	code	buf	fill_shape	fills
 876502	6053	v253	field-store	memcpy(v253, v259, sizeof(v253));
 876524	12001	&v221	const-store	v221 = 1;
 876548	12001	&v212	const-store	v212 = 3;
-876829	8001	&v7	const-store	v7 = Src;
+876829	8001	&v7	multi	BOOL v7; // [esp+34h] [ebp-2010h] BYREF ⏐ v7 = Src;
 876936	9198	&v4	field-store	v4 = v9[0];
 877955	8616	v34	empty	v32 = v34;
 877968	8617	v29	empty	v27 = v29;
@@ -865,7 +865,7 @@ line	code	buf	fill_shape	fills
 882239	32103	&v15	const-store	v15 = 0;
 882342	32107	&v16	const-store	v16 = 0;
 882380	32109	&v5	const-store	v5 = 0;
-882585	32113	v25	multi	*(_DWORD *)v25 = 0; ⏐ *(_DWORD *)&v25[2] = -1; ⏐ v25[4] = 0;
+882585	32113	v25	multi	_WORD v25[5]; // [esp+78h] [ebp-207Ch] BYREF ⏐ *(_DWORD *)v25 = 0; ⏐ *(_DWORD *)&v25[2] = -1; ⏐ v25[4] = 0;
 882652	32115	v15	multi	v15[0] = 0; ⏐ v15[1] = -2;
 884076	8027	v127	multi	v127[0] = 2; ⏐ v127[1] = 0; ⏐ v127[2] = v132;
 885278	6143	&v15	const-store	v15 = v10;
@@ -887,7 +887,7 @@ line	code	buf	fill_shape	fills
 885876	8023	&v1	const-store	v1 = 0;
 885896	8007	&v1	const-store	v1 = 0;
 885916	6031	&v2	const-store	v2 = Src;
-885936	8700	&v2	multi	v2 = Src; ⏐ __int16 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = Src;
+885936	8700	&v2	multi	__int16 v2; // [esp+Ch] [ebp-2010h] BYREF ⏐ v2 = Src;
 885957	8600	v3	empty	
 886536	6185	v3	multi	_WORD v3[2]; // [esp+Ch] [ebp-2010h] BYREF ⏐ v3[0] = Src; ⏐ v3[1] = a2;
 886730	6012	&v38	const-store	v38 = 0;
@@ -937,7 +937,7 @@ line	code	buf	fill_shape	fills
 923287	6069	v4	multi	v4[0] = 1; ⏐ v4[1] = v13;
 923299	6069	v9	multi	v9[0] = Src; ⏐ v9[1] = v13;
 923345	6069	v5	multi	v5[0] = Src; ⏐ v5[1] = v4;
-923880	6038	&v5	multi	v5 = (*(int (__thiscall **)(_DWORD))(**(_DWORD **)(this + 144) + 44))(*(_DWORD *)(this + 144)); ⏐ v8 = (_DWORD *)(*(int (__thiscall **)(int, int))(*(_DWORD *)v5 + 36))(v5, 1); ⏐ __int16 v5; // [esp+14h] [ebp-2020h] BYREF ⏐ v5 = Src;
+923880	6038	&v5	multi	__int16 v5; // [esp+14h] [ebp-2020h] BYREF ⏐ v5 = Src;
 923974	6330	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
 923979	6343	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
 923984	6345	&v9	multi	v6 = (bool *)&v9; ⏐ v9 = v12;
