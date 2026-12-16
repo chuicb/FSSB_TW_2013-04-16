@@ -159,7 +159,9 @@ TCP 框只有**三欄**（對照 UDP 20 B 八欄）：`Seq/Tag 4B`、`Command 2B
 
 **R20 收件**：①`sub_5A5F90`＝**入場結構重置器**（~170B：33B＋17B＋72B 塊清零、dword41=−1 哨兵），與 `sub_709E00` case 1/2 的逐欄 wire 填入（4B+33B+17B+4d…）對號——reset-before-parse 閉環（R8「4010 scratch」標籤有誤，實屬 Lobby 側入場解析）；②`8070` 的 `vtable+160`＝widget 操作（mode=2、8KB workspace、0），scratch 由 widget 消費、handler 之後零觸用。
 
+**證據完整性審計（2026-12-14，R23）**：全 docs/tools 抽驗歷史行號錨（sub_582490@L282362、sub_5A5F90@L300620、sub_709E00@L464683、sub_B0E380@L931385、sub_5FDE70@L347481、sub_8F5E60@L681042、sub_5A8180@L301550、sub_C407F0@L1077841 等）逐一在現行 FreeStyleU_DEVM.exe.c 對號——**全部命中**；test_packet.py 129 測試全為真源錨（全 suite 3,153 綠即證據存在性保證）；幻構名詞（write_raw 系、sub_5A8480、六檔位、4012 欄等）全庫零殘留。結論：文檔證據鏈可靠；工作記憶中曾出現的假 hash 與假類名從未進入任何產物，已棄。
+
 **殘餘缺口（不可還原，紅線維持）**：
 1. `PACKET_TYPE_*`/`PEERID_*` 值、ID↔結構映射（42 收端缺口 ID 欄位）；`CReliableSender` 行為（重傳/RTO/Ack 格式）、`CReceiver`/`CListBuffer`/`CPeerMap` 內部
 2. 三類副本分歧的「線上真身」均不可判：6017 type-2（35/39B）、6030 尾段（k-list 讀/清）、8066 −20 缺分支（bug 抑或設計）
-3. 小殘件：+4760 相位寫入端（編譯碼外）、CLurkerTimer init/get_ms 零呼叫點（外模組消費）、Command↔`m_usPacketNum` 異名推定、6017 六欄（176/244/173/230/231/248/249）無名
+3. 小殘件：+4760 相位寫入端（編譯碼外）、CLurkerTimer init/get_ms 零呼叫點（外模組消費）、Command↔`m_usPacketNum` 異名推定、6017 +692（173）零語意讀點維持無名（其餘五欄 R21 已命名、特效鏈 R22 已閉環——見 [peer.md §15](peer.md#15-6017-六無名欄用途反推第二波命名與第四副本)、[§16](peer.md#16-特效鏈閉環248249--5211-資源--套用)）

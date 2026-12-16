@@ -1112,3 +1112,29 @@ class EffectChainTest(TestCase):
         self.assertIn('v137 != 0', window)
         self.assertIn('m + 248', window)
         self.assertIn('m + 249', window)
+
+
+class AnchorAuditTest(TestCase):
+    """Historical line-anchor spot checks (integrity audit 2026-12-14) — every
+    cited function-definition anchor must still land on its line in the
+    decompiled source. Catches source drift and phantom citations alike."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+
+    def _defline(self, lineno, needle):
+        line = self.lines[lineno]  # source() pads index 0 so index == line number
+        self.assertIn(needle, line)
+
+    def test_r18_r20_anchors(self):
+        self._defline(282362, 'sub_582490(int a1)')
+        self._defline(300620, 'sub_5A5F90(_DWORD *this)')
+        self._defline(464683, 'sub_709E00(int this')
+        self._defline(931385, 'sub_B0E380(void *this')
+
+    def test_r21_r22_anchors(self):
+        self._defline(347481, 'sub_5FDE70(')
+        self._defline(681042, 'sub_8F5E60(int a1, int a2)')
+        self._defline(301550, 'sub_5A8180(')
+        self._defline(1077841, 'sub_C407F0(')
