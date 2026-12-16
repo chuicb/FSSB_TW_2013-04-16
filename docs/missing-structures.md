@@ -101,7 +101,7 @@ DPM（可靠層失包追蹤）以 `usLatestDPMPacketID`＋`usaLostDPMPacketID[10
 | 線上欄（+off 寬） | CUDPPacketCoder | CPacketDecomposer | CPacketComposer | 對質 |
 |---|---|---|---|---|
 | +0, 4B | CertCode（^k4） | （`CheckValidPacket` 驗後不留） | （缺檔寫 `PACKET_CERT_CODE`） | 一致 |
-| +4, 2B | Command（^k2） | `m_usPacketNum` | `Initialize(USHORT)` 候選 | **異名推定同欄** |
+| +4, 2B | Command（^k2） | `m_usPacketNum` | `Initialize(USHORT)`＝`sub_C6F480` 真身（+5 word 寫碼、+7 長度 Finalize 回填、+16388 游標=5） | **異名定案同欄**（三源：CTCPClient.cpp L136 `m_TCPReadBuffer[4]` 讀點、FreeStyle.h `m_usPacketNum@+0x400e` 欄名、`ProcessCoderPacket(usPacketNum, …)` 分派實證） |
 | +6, 2B | PacketType（^k2） | `m_usPacketType` | `SetPacketType` | ✓ |
 | +8, 2B | PacketID（^k2） | `m_usPacketID` | `SetPacketID` | ✓ |
 | +10, 4B | SendTime（^k4） | `m_dwSendTime` | `SetSendTime` | ✓ |
@@ -113,7 +113,7 @@ DPM（可靠層失包追蹤）以 `usLatestDPMPacketID`＋`usaLostDPMPacketID[10
 三個要點：
 
 1. **ToPeerID 不上線。** 20-byte 頭只有一個 `PeerID`（＝From，發送者身份）；`CUDPPacketCoder.cpp`/`.h` 全文零處提及 ToPeerID。收端的 `m_usToPeerID` 是語境補值（本機 PeerID），發端的 `SetToPeerID(PEERID_SERVER)` 不進線格式——**可靠層的「只客戶端→Host」在結構層就註定**。
-2. **Command↔`m_usPacketNum` 異名同欄（推定）。** 線上 +4「Command」是 Decomposer 的 `m_usPacketNum`；寫入端在缺檔 Composer 的 `Initialize(USHORT)`（推定），`PACKET_CERT_CODE`/`usCommand` 在 `CUDPPacketCoder.cpp` 僅存於**註解掉的** Initialize 塊。
+2. **Command↔`m_usPacketNum` 異名同欄（定案）。** 線上 +4「Command」是 Decomposer 的 `m_usPacketNum`；寫入端真身＝`CPacketComposer::possible_ctor_or_dtor_0 → sub_C6F480`（`*(WORD*)(this+5) = a2` 寫消息碼、+7 長度 Finalize 回填、+16388 游標=5），呼叫點帶碼實證（6620/6621/6622/6632/6633 系）。`PACKET_CERT_CODE`/`usCommand` 在 `CUDPPacketCoder.cpp` 僅存於**註解掉的** Initialize 塊。
 3. **UDP 置換是死碼。** `EncodePacket` 的 8-byte shuffle（`pBuffer[0]=pBuffer[5]`…）整塊在 `/* */` 內——UDP 線上**無置換**（對照 TCP 8-byte 框兩向置換）；[packet-wire.md](generated/packet-wire.md#udp20-byte-頭固定金鑰)「不亂序」之說有死碼佐證。
 
 金鑰鏈同源復原（`CUDPPacketCoder.h` `GenKey`）：`m_KeySrc0=28109`、`m_KeySrc1=17459` → `m_Tag = (28109^17459) ^ 0xAAAAAAAA` → `m_Key1..4` 由 m_Tag 移位截取——與受審版實測 k1=0x1A、k2=0x5541、k3=0x55、k4=0x541AA000、m_Tag=0xAAAA8354 吻合（`packet_wire.py` round-trip）。
@@ -164,4 +164,4 @@ TCP 框只有**三欄**（對照 UDP 20 B 八欄）：`Seq/Tag 4B`、`Command 2B
 **殘餘缺口（不可還原，紅線維持）**：
 1. `PACKET_TYPE_*`/`PEERID_*` 值、ID↔結構映射（42 收端缺口 ID 欄位）；`CReliableSender` 行為（重傳/RTO/Ack 格式）、`CReceiver`/`CListBuffer`/`CPeerMap` 內部
 2. 三類副本分歧的「線上真身」均不可判：6017 type-2（35/39B）、6030 尾段（k-list 讀/清）、8066 −20 缺分支（bug 抑或設計）
-3. 小殘件：+4760 相位寫入端（編譯碼外）、CLurkerTimer init/get_ms 零呼叫點（外模組消費）、Command↔`m_usPacketNum` 異名推定、6017 +692（173）零語意讀點維持無名（其餘五欄 R21 已命名、特效鏈 R22 已閉環——見 [peer.md §15](peer.md#15-6017-六無名欄用途反推第二波命名與第四副本)、[§16](peer.md#16-特效鏈閉環248249--5211-資源--套用)）
+3. 小殘件：+4760 相位寫入端（編譯碼外；dword/byte/word/hex 四形零寫 2026-12-14 再證，ResidualClaimsTest 常駐）、CLurkerTimer **已收案**（單例 dword_11FAA64 生命週期全鏈在驅動函數族 `sub_C6E9B0` 系 L1105453–1105760：init/dtor/get_ms/accessor 各一點，外模組零直接引用為單例封裝設計、非缺失）、Command↔`m_usPacketNum` **異名定案**（見上表三源）、6017 +692（173）零語意讀點維持無名（其餘五欄 R21 已命名、特效鏈 R22 已閉環——見 [peer.md §15](peer.md#15-6017-六無名欄用途反推第二波命名與第四副本)、[§16](peer.md#16-特效鏈閉環248249--5211-資源--套用)）；空實作/未見取用分類見 [receive-gaps.md](generated/receive-gaps.md)（空實作 2 ID/4 路由、未見取用 30 ID——客戶端既成事實，非工具缺口）

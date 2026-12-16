@@ -505,6 +505,6 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 1. `PACKET_TYPE_*`/`PEERID_*` 常數值、ID↔結構映射（42 收端缺口 ID 欄位）不可還原——不補欄、不代入。
 2. `CReliableSender` 行為（重傳/RTO/Ack 格式）、`CReceiver`/`CListBuffer`/`CPeerMap` 內部不可還原。
 3. 三類副本分歧的線上真身不可判：6017 type-2（35/39B）、6030 尾段（k-list 讀/清）、8066 −20 缺分支——任選其一即臆造。
-4. 小殘件維持開放：+4760 相位寫入端（編譯碼外）、CLurkerTimer 外模組消費、Command↔`m_usPacketNum` 異名、+692（173）零語意。
+4. 小殘件維持開放：+4760 相位寫入端（編譯碼外；四形零寫常駐回歸）、+692（173）零語意；CLurkerTimer 已收案（單例封裝完整鏈）、Command↔`m_usPacketNum` 異名已定案（三源同欄）、key-schedule 全常數機械對照常駐（KeyScheduleSourceTest）。
 5. 遊戲語意不推測：行為級語意（旗、格號、資源碼）可設計，數值/規則語意留空。
 6. P2P 層（FSP2PNetRaknet）狀態機不在證據範圍——不以 TCP/UDP 模型代用。

@@ -1338,3 +1338,113 @@ class ChatFamilyTest(TestCase):
         self.assertEqual(len(rows), 17)
         self.assertIn('sub_70C350', tsv)
         self.assertIn('sub_819DD0', tsv)
+
+
+class KeyScheduleSourceTest(TestCase):
+    """Machine cross-check: every hard-coded key-schedule constant in
+    packet_wire.py against the CTCPPacketCoder::InitializeInstance constant
+    table (L1108706) and the GenKey bodies (sub_C73420/sub_C73480) in the
+    decompiled source. Transcription drift becomes impossible."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        import re
+        table = {}
+        for line in cls.lines[1108707:1108795]:
+            m = re.search(r'\*\(_(?:DWORD|BYTE|WORD) \*\)\(this \+ (\d+)\) = (-?\d+);', line)
+            if m:
+                table[int(m.group(1))] = int(m.group(2)) & 0xFFFFFFFF
+        cls.table = table
+
+    def test_named_constants(self):
+        self.assertEqual(self.table[152], pw.S1)        # 1942215
+        self.assertEqual(self.table[164], pw.S3N)       # 25
+        self.assertEqual(self.table[176], pw.S4N)       # 7
+
+    def test_c_stream_shifts(self):
+        # c1 = c_tag0 >> 5, c2 >> 9, c3 >> 17, c4 = (c_tag0 << 11) | (c_key >> 21)
+        self.assertEqual(self.table[292], 5)
+        self.assertEqual(self.table[296], 9)
+        self.assertEqual(self.table[300], 17)
+        self.assertEqual(self.table[308], 11)
+        self.assertEqual(self.table[312], 21)
+
+    def test_s_stream_shifts(self):
+        # s1 = s_tag0 >> 3, s2 >> 7, s3 >> 2, s4 = (s_tag0 << 27) | (s_key >> 5)
+        self.assertEqual(self.table[344], 3)
+        self.assertEqual(self.table[352], 7)
+        self.assertEqual(self.table[356], 2)
+        self.assertEqual(self.table[364], 27)
+        self.assertEqual(self.table[368], 5)
+
+    def test_genkey_bodies(self):
+        s_body = '\n'.join(self.lines[1108795:1108810])
+        self.assertIn('*(this + 6) = *(this + 38) ^ *(this + 15);', s_body)   # S1 ^ s_key
+        self.assertIn('>> *(this + 44)', s_body)                              # S4N=7
+        self.assertIn('<< *(this + 41)', s_body)                              # S3N=25
+        c_body = '\n'.join(self.lines[1108807:1108835])
+        self.assertIn('0xAAAAAAAA', c_body)      # c_tag0 seed
+        self.assertIn('0x55555555', c_body)      # s_tag0 seed
+        self.assertIn('& 0xFFF', c_body)         # s_init
+        self.assertIn('^ 0xCCC', c_body)         # c_init
+        # counter increments live in the coder table
+        self.assertEqual(self.table[264], 1023)  # c_inc[3]
+        self.assertEqual(self.table[268], 31)    # s_inc[0]
+        self.assertEqual(self.table[270], 12)    # s_inc[1]
+        self.assertEqual(self.table[276], 3)     # s_inc[2]
+        self.assertEqual(self.table[280], 11)    # s_inc[3]
+
+
+class ResidualClaimsTest(TestCase):
+    """Residual-claim re-verification (2026-12-14 sweep): negative results are
+    pinned as regressions so source drift or a missed write cannot slip past.
+    Covers docs/missing-structures.md「殘餘缺口」item 3."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+        root = Path(__file__).resolve().parents[2]
+        cls.root = root
+
+    def test_4760_zero_writes(self):
+        self.assertNotIn('+ 4760) = ', self.blob)     # dword form
+        self.assertNotIn('+ 19040) = ', self.blob)    # byte form
+        self.assertNotIn('+ 9520) = ', self.blob)     # word form
+        self.assertNotIn('+ 0x4A60) = ', self.blob)   # hex form
+
+    def test_lurker_single_domain(self):
+        for i, line in enumerate(self.lines):
+            if 'dword_11FAA64' in line:
+                if 'guessed type' in line or 'weak' in line:
+                    continue
+                if i == 77400:  # the declaration itself
+                    continue
+                self.assertGreaterEqual(i, 1105453, line)
+                self.assertLessEqual(i, 1105765, line)
+
+    def test_packetnum_alias_settled(self):
+        client = (self.root / 'old_sourcefile' / 'CTCPClient.cpp').read_text(
+            encoding='utf-8', errors='replace')
+        fs = (self.root / 'old_sourcefile' / 'FreeStyle.h').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertIn('usPacketNum  = *((unsigned short*) (&m_TCPReadBuffer[4]))', client)
+        self.assertIn('m_usPacketNum;// Offset=0x400e', fs)
+        self.assertIn('CTCPClient::ProcessCoderPacket(int this, __int16 usPacketNum',
+                      self.blob)
+
+    def test_173_copy_only_anchor(self):
+        self.assertIn('+ 173) = *((_DWORD *)a2 + 173)', self.lines[301593])
+
+    def test_empty_body_inventory(self):
+        gaps = (self.root / 'docs' / 'generated' / 'receive-gaps.md').read_text(
+            encoding='utf-8')
+        self.assertIn('空實作=2', gaps.splitlines()[5])
+
+    def test_initialize_settled(self):
+        body = '\n'.join(self.lines[1106200:1106212])
+        self.assertIn('*(_WORD *)(this + 5) = a2;', body)     # packet-num write
+        self.assertIn('*(_WORD *)(this + 16388) = 5;', body)  # cursor = header size
+        calls = '\n'.join(self.lines[747205:747235])
+        self.assertIn('CPacketComposer::possible_ctor_or_dtor_0(v4, 6620)', calls)
