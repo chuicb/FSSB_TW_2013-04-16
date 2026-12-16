@@ -125,8 +125,10 @@ CURSOR_RE = re.compile(r'^(\w+) = \(bool \*\)&(\w+);$')
 ARRAY_RE = re.compile(r'^(\w+)\[(\d+)\] = (.+);$')
 CHAIN_DW_RE = re.compile(r'^\*\(_DWORD \*\)&(\w+)\[(\d+)\] = (.+);$')
 CHAIN_DW0_RE = re.compile(r'^\*\(_DWORD \*\)(\w+) = (.+);$')
+CHAIN_W0_RE = re.compile(r'^\*\(_WORD \*\)(\w+) = (.+);$')
 CHAIN_CP_RE = re.compile(r'^memcpy\(&(\w+)\[(\d+)\], [^,]+, (0x[0-9A-Fa-f]+u?|\d+u?)\);$')
 BYTE_DECL_RE = re.compile(r'\b(?:_BYTE|char|BYTE)\s+(\w+)\s*\[')
+INT_DECL_RE = re.compile(r'\b(?:_DWORD|int|DWORD|__int32)\s+(\w+)\s*\[')
 
 
 def _is_byte_array(lines: list[str], n: int, name: str) -> bool:
@@ -138,6 +140,19 @@ def _is_byte_array(lines: list[str], n: int, name: str) -> bool:
             continue
         if DECL_ANY.search(lines[j - 1]) and re.search(
                 r'\b' + re.escape(name) + r'\s*[;[]', lines[j - 1]):
+            return False
+    return False
+
+
+def _is_int_array(lines: list[str], n: int, name: str) -> bool:
+    for j in range(n - 1, max(0, n - 300), -1):
+        m = INT_DECL_RE.search(lines[j - 1])
+        if m:
+            if m.group(1) == name:
+                return True
+            continue
+        if (BYTE_DECL_RE.search(lines[j - 1]) or DECL_ANY.search(lines[j - 1])) \
+                and re.search(r'\b' + re.escape(name) + r'\s*[;[]', lines[j - 1]):
             return False
     return False
 
@@ -217,32 +232,50 @@ def bodies(fills_text: str) -> str:
                 exprs = ','.join(a.group(3)[:40] for a in arr)
                 out.append(f'{n}\t{code}\t{32 * len(arr)}\tarr[{len(arr)}]: {exprs}')
                 continue
-        # mixed chain: dword stores + literal-size memcpys into a byte array
+        # mixed chain: dword/word stores + literal-size memcpys; offsets
+        # resolved through the buffer's element size (byte array = direct,
+        # int array = 4*idx)
         ops: list[tuple[int, int, str]] = []
         ok = bool(stmts_all)
         base = None
         for s in stmts_all:
-            m = CHAIN_DW_RE.match(s) or CHAIN_DW0_RE.match(s)
+            m = CHAIN_DW_RE.match(s)
             if m:
-                b = m.group(1)
-                off = int(m.group(2)) if m.re is CHAIN_DW_RE else 0
-                ops.append((off, 4, 'dw'))
-                base = base or b
+                ops.append((int(m.group(2)), 4, 'dw'))
+                base = base or m.group(1)
+                continue
+            m = CHAIN_DW0_RE.match(s)
+            if m:
+                ops.append((0, 4, 'dw'))
+                base = base or m.group(1)
+                continue
+            m = CHAIN_W0_RE.match(s)
+            if m:
+                ops.append((0, 2, 'w'))
+                base = base or m.group(1)
                 continue
             m = CHAIN_CP_RE.match(s)
             if m:
-                b = m.group(2) if False else m.group(1)
                 sz = int(m.group(3).rstrip('u'), 0)
                 ops.append((int(m.group(2)), sz, 'cp'))
-                base = base or b
+                base = base or m.group(1)
+                continue
+            m = ARRAY_RE.match(s)
+            if m:
+                ops.append((int(m.group(2)), 4, 'dw'))
+                base = base or m.group(1)
                 continue
             ok = False
             break
-        if ok and base and _is_byte_array(lines, n, base):
-            ops.sort()
-            total = ops[-1][0] + ops[-1][1]
-            desc = '; '.join(f'{k}{sz}@{off}' for off, sz, k in ops)
-            out.append(f'{n}\t{code}\t{total * 8}\tchain: {desc}')
+        if ok and base:
+            elem = 1 if _is_byte_array(lines, n, base) else (
+                4 if _is_int_array(lines, n, base) else 0)
+            if elem:
+                resolved = [(off * elem, sz, k) for off, sz, k in ops]
+                resolved.sort()
+                total = resolved[-1][0] + resolved[-1][1]
+                desc = '; '.join(f'{k}{sz}@{off}' for off, sz, k in resolved)
+                out.append(f'{n}\t{code}\t{total * 8}\tchain: {desc}')
     return '\n'.join(out) + '\n'
 
 

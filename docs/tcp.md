@@ -90,7 +90,7 @@
 
 **填裝形狀表（R35–R40）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化、掃描窗＝函起點上限 300 行）。形狀分佈：**multi 371**（多句複合體）、**const-store 301**、empty 196、**field-store 78**；unseen **歸零**（原 4 延後站——3001×2/8001/8003——經函起點窗捕獲頭儲存；別名隙存檔：3001 實為 3 槽（第三槽 v12 分支值），規格記捕獲到的 2 槽）。R40 修 DECL_RE 宣告形缺口（`__int16`/`_WORD`/`short`/`BYTE` 系漏判致 37 站誤類 multi——實為單儲形，已重分類）。
 
-**Body 定案表（R36–R41）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——機械規格（尺寸源自 deref 型別、`sizeof` 塊宣告、陣列槽序、游標別名、混合鏈位移序）：**586 規格行**（const 254／陣列序列 190／游標單值 54／**混合鏈 44**／memcpy 塊 40／欄位 4）。按碼聚合：**195 碼全定案**（伺服器收方解析器可直接實作）、31 碼部分定案、184 碼待深挖。混合鏈例（1003 認證體八站同鏈）：`dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188`——205B 與 `_BYTE v13[205]` 宣告精確吻合，與 [flows.md](flows.md) 1003/1023 共用前段對號。
+**Body 定案表（R36–R42）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——機械規格（尺寸源自 deref 型別、`sizeof` 塊宣告、陣列槽序、游標別名、混合鏈位移序）：**602 規格行**（const 254／陣列序列 190／**混合鏈 60**／游標單值 54／memcpy 塊 40／欄位 4）。按碼聚合：**200 碼全定案**（伺服器收方解析器可直接實作）、30 碼部分定案、180 碼待深挖（長尾複合體）。混合鏈例（1003 認證體八站同鏈）：`dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188`——205B 與 `_BYTE v13[205]` 宣告精確吻合，與 [flows.md](flows.md) 1003/1023 共用前段對號。R42 鏈規則廣義化（word@0／int 陣列位移×4／STORE+CP 混合鏈一體）。
 
 ## 3. 主線 S→C：分派入口、轉交與讀取
 
