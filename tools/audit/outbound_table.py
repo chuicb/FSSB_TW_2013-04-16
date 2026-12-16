@@ -182,7 +182,7 @@ def bodies(fills_text: str) -> str:
         stmts_all = stmts.split(' ⏐ ')
         m = CURSOR_RE.match(stmts_all[0]) if stmts_all else None
         if m and len(stmts_all) == 2:
-            alias, base = m.groups()
+            _alias, base = m.groups()
             m2 = re.match(re.escape(base) + r' = (.+);$', stmts_all[1])
             if m2:
                 out.append(f'{n}\t{code}\t32\tvalue {m2.group(1)}')
