@@ -732,3 +732,50 @@ class TailDivergenceTest(TestCase):
         window = '\n'.join(self.lines[138373:138430])  # sub_447BA0 camera selector
         self.assertIn('v4 == 1', window)
         self.assertIn('v4 == 2', window)
+
+
+class FourCopyTest(TestCase):
+    """8066 four-copy comparison (missing branch) — see docs/peer.md
+    §12「8066 四副本對照（缺分支第三例）」."""
+
+    WINDOWS = (  # (name, first, last) 1-indexed body ranges
+        ('lobby', 464483, 464640),        # sub_709670  CInterfaceLayer_Lobby
+        ('tournament', 647775, 647990),   # sub_8ADB50  CInterfaceLayer_Tournament
+        ('matchlist', 657024, 657210),    # sub_8C0F50  CInterfaceLayer_TournamentMatchList
+        ('wholelist', 664205, 664400),    # sub_8CFD80  CInterfaceLayer_TOTournamentWholeList
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.views = {name: '\n'.join(cls.lines[a - 1:b])
+                     for name, a, b in cls.WINDOWS}
+
+    def test_wire_parse_identical(self):
+        for name, window in self.views.items():
+            offsets = ('a2 + 4)', 'a2 + 8)', 'a2 + 12)', 'a2 + 28)', 'a2 + 30)')
+            positions = [window.index(off) for off in offsets]
+            self.assertEqual(positions, sorted(positions), name)
+
+    def test_case_set_divergence(self):
+        for name, window in self.views.items():
+            if name == 'matchlist':
+                self.assertNotIn('T_MSG_TOURNAMENT_014', window, name)
+                self.assertNotIn('case -20:', window, name)
+            else:
+                self.assertIn('T_MSG_TOURNAMENT_014', window, name)
+                self.assertIn('case -20:', window, name)
+
+    def test_status_mapping_uniform(self):
+        for name, window in self.views.items():
+            for msg in ('T_MSG_MATCH_072', 'T_MSG_OBSERVE_001', 'T_MSG_OBSERVE_002',
+                        'T_MSG_OBSERVE_003'):
+                self.assertIn(msg, window, f'{name}:{msg}')
+
+    def test_4812_only_tournament(self):
+        for name, window in self.views.items():
+            if name == 'tournament':
+                self.assertIn('+ 4812) = 4;', window, name)
+                self.assertIn('+ 4812) = 10;', window, name)
+            else:
+                self.assertNotIn('4812', window, name)
