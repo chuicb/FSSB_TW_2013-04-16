@@ -450,3 +450,39 @@ type-2 分歧的讀法因命名而深化：Room/VSLobby 形＝更新 `{iChief, 1
 | 其他 | 0 |
 
 （12/13＝1/2 的同圖摺疊；5211 011X–021X 空段；18+ → 0。）
+
+## 17. 主線消息分派全表（收發分派收官）
+
+每個 UI/邏輯層以 `__int16 a2`（消息碼）分派器接收 wire 訊息，簽名族
+`(..., (unsigned )?__int16 a2, int *<buf>, (unsigned )?__int16 a4)`（buffer 參數名
+`a3`/`Src` 等變體）。自動發現 **30 個分派器定義**；`dispatch_table.py` 逐體抽取
+頂層分支（`a2 == N` 比較樹＋`switch (a2)` 表，嵌套 switch 去雜），共
+**1,113 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)。
+每列記錄分支首個含 buffer 引數之呼叫（無者取末呼）為主要餵入/處理函數。
+
+**核心泵**（列數／定義行）：SpecialTeamList 174（`sub_867CB0`@L615971）、
+Room 107（`sub_80D250`@L576310）、Lobby 96（`sub_6F4690`@L454251）、
+ClubManage 92、VSLobby 88（`sub_A879E0`@L868888）、共享核 80
+（`sub_5EB290`/`sub_5ECE70` 系——Mission `sub_ADC410` 等純轉發體）、
+ClubLobby 58、MyItemShop 47、TournamentMatchList 26（`sub_8B7850`@L652311）。
+GamePlayGround `sub_982800`@L747685 非消息碼分派：`switch (v26)` 子碼 1/2/3
+（全量拷貝／iChief 15B+4B／15B 移除→`sub_981FE0`）。
+
+**已析家族的跨層路由**（共享＝B0 族餵入器；各層消費＝twin）：
+
+| 消息 | Lobby | Room | VSLobby | TournamentMatchList |
+|---|---|---|---|---|
+| 4010 | `sub_B0CDE0` | `sub_812930` | `sub_AAA230` | `sub_B0CDE0` |
+| 6017 | `sub_B0BE80` | `sub_813C60` | `sub_AA1BB0` | `sub_B0BE80` |
+| 6030 | `sub_B0D6D0` | `sub_816B00` | `sub_A8BEE0` | `sub_B0D6D0` |
+| 6835 | `sub_B0D500` | `sub_8168C0` | – | `sub_B0D500` |
+| 6896 | `sub_B0E380` | `sub_843240` | – | – |
+| 7301 | `sub_B0D220` | `sub_835420` | – | `sub_B0D220` |
+| 8070 | `sub_B0DE60` | `sub_818590` | – | `sub_B0DE60` |
+| 8066 | `sub_709670` | – | – | `sub_8C0F50` |
+| 8072 | – | `sub_83CFA0` | – | – |
+
+Lobby/Tournament 共用 B0 族（觀察者系）；Room/VSLobby 各自 twin 消費——
+與 §9/§10 三副本結論同構。VSLobby 6017→`sub_AA1BB0`@L869232 與
+§9「三份 Process_RoomUserList」原記錄精確對號。產生器 `dispatch_table.py
+--check` 入 gate 鏈。

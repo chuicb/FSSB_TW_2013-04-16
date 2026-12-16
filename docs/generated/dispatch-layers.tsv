@@ -1,0 +1,1114 @@
+layer	function	line	code	handler
+CInterfaceLayer_RandomCardShop	sub_452800	142622	6813	sub_45C080
+CInterfaceLayer_RandomCardShop	sub_452800	142626	7112	sub_779C80
+CInterfaceLayer_RandomCardShop	sub_452800	142639	6767	sub_45BF50
+CInterfaceLayer_RandomCardShop	sub_452800	142642	6360	sub_453190
+CInterfaceLayer_RandomCardShop	sub_452800	142645	6362	sub_453320
+CInterfaceLayer_RandomCardShop	sub_452800	142648	6412	sub_4589A0
+CInterfaceLayer_RandomCardShop	sub_452800	142660	6102	sub_458780
+CInterfaceLayer_RandomCardShop	sub_452800	142663	6152	sub_458B20
+CInterfaceLayer_RandomCardShop	sub_452800	142666	6172	sub_458CA0
+CInterfaceLayer_RandomCardShop	sub_452800	142669	6220	sub_4590A0
+CInterfaceLayer_RandomCardShop	sub_452800	142672	6306	sub_459720
+CInterfaceLayer_RandomCardShop	sub_452800	142675	6308	sub_459A20
+CInterfaceLayer_RandomCardShop	sub_452800	142678	6311	sub_459780
+CInterfaceLayer_RandomCardShop	sub_452800	142681	6314	sub_4597E0
+CInterfaceLayer_RandomCardShop	sub_452800	142684	6317	sub_459A80
+CInterfaceLayer_RandomCardShop	sub_452800	142687	6331	sub_459EA0
+CInterfaceLayer_RandomCardShop	sub_452800	142690	6340	sub_45A030
+CInterfaceLayer_RandomCardShop	sub_452800	142693	6341	sub_45A500
+CInterfaceLayer_RandomCardShop	sub_452800	142696	6354	sub_452CE0
+CInterfaceLayer_RandomCardShop	sub_452800	142699	6358	sub_453810
+CInterfaceLayer_RandomCardShop	sub_452800	142707	6077	sub_458FF0
+CInterfaceLayer_RandomCardShop	sub_452800	142713	6062	sub_458200
+CInterfaceLayer_RandomCardShop	sub_452800	142720	6039	sub_459560
+CInterfaceLayer_RandomCardShop	sub_452800	142723	5002	sub_459AE0
+CInterfaceLayer_RandomCardShop	sub_452800	142726	6011	sub_454110
+free_fn	sub_5EB290	338303	40003	
+free_fn	sub_5EB290	338310	10022	
+free_fn	sub_5EB290	338312	9181	sub_5FC330
+free_fn	sub_5EB290	338315	9185	sub_5FBF60
+free_fn	sub_5EB290	338327	8281	
+free_fn	sub_5EB290	338330	8362	
+free_fn	sub_5EB290	338331	8363	
+free_fn	sub_5EB290	338332	8365	
+free_fn	sub_5EB290	338333	8367	
+free_fn	sub_5EB290	338334	8370	
+free_fn	sub_5EB290	338335	8372	
+free_fn	sub_5EB290	338336	8375	
+free_fn	sub_5EB290	338337	8385	
+free_fn	sub_5EB290	338338	8388	
+free_fn	sub_5EB290	338339	8390	
+free_fn	sub_5EB290	338340	8392	
+free_fn	sub_5EB290	338341	8394	
+free_fn	sub_5EB290	338342	8395	
+free_fn	sub_5EB290	338343	8397	
+free_fn	sub_5EB290	338344	8398	
+free_fn	sub_5EB290	338345	8399	
+free_fn	sub_5EB290	338346	8400	
+free_fn	sub_5EB290	338347	8401	
+free_fn	sub_5EB290	338348	8407	
+free_fn	sub_5EB290	338349	8410	
+free_fn	sub_5EB290	338350	8414	
+free_fn	sub_5EB290	338351	8416	
+free_fn	sub_5EB290	338352	8417	
+free_fn	sub_5EB290	338353	8418	
+free_fn	sub_5EB290	338354	8421	
+free_fn	sub_5EB290	338355	8422	
+free_fn	sub_5EB290	338356	8424	
+free_fn	sub_5EB290	338357	8426	
+free_fn	sub_5EB290	338359	8373	sub_5EC1C0
+free_fn	sub_5EB290	338362	8377	sub_5EBF80
+free_fn	sub_5EB290	338365	8378	sub_5EBB50
+free_fn	sub_5EB290	338368	8381	sub_5FA120
+free_fn	sub_5EB290	338371	8387	sub_5EBD10
+free_fn	sub_5EB290	338374	8403	sub_5F9920
+free_fn	sub_5EB290	338377	8404	sub_5F9BC0
+free_fn	sub_5EB290	338380	8413	sub_5EBAF0
+free_fn	sub_5EB290	338383	8419	sub_601EC0
+free_fn	sub_5EB290	338386	8430	sub_601230
+free_fn	sub_5EB290	338389	8431	sub_601100
+free_fn	sub_5EB290	338392	8432	
+free_fn	sub_5EB290	338395	8450	
+free_fn	sub_5EB290	338398	8760	sub_5EC920
+free_fn	sub_5EB290	338408	8214	sub_5ECAA0
+free_fn	sub_5EB290	338421	6828	sub_600670
+free_fn	sub_5EB290	338424	6894	sub_602D60
+free_fn	sub_5EB290	338427	8066	
+free_fn	sub_5EB290	338437	6827	sub_600860
+free_fn	sub_5EB290	338440	6421	
+free_fn	sub_5EB290	338443	6422	
+free_fn	sub_5EB290	338446	6423	
+free_fn	sub_5EB290	338458	6194	sub_5F3450
+free_fn	sub_5EB290	338462	6195	sub_5F3A20
+free_fn	sub_5EB290	338466	6196	sub_5F3F10
+free_fn	sub_5EB290	338470	6220	sub_5ECC80
+free_fn	sub_5EB290	338473	6222	sub_5FBBC0
+free_fn	sub_5EB290	338476	6420	
+free_fn	sub_5EB290	338486	6171	
+free_fn	sub_5EB290	338497	1024	sub_5F2F70
+free_fn	sub_5EB290	338501	1032	sub_5FC3C0
+free_fn	sub_5EB290	338505	1501	sub_602840
+free_fn	sub_5EB290	338519	5504	sub_5F5F60
+free_fn	sub_5EB290	338522	6057	sub_5EC5E0
+free_fn	sub_5EB290	338525	6082	sub_5FC230
+free_fn	sub_5EB9C0	338557	8370	sub_8A9360
+CInterfaceLayer_ClubList	sub_635580	373098	7422	sub_63D9F0
+CInterfaceLayer_ClubList	sub_635580	373101	9301	sub_5FCCF0
+CInterfaceLayer_ClubList	sub_635580	373104	9303	sub_5FD2F0
+CInterfaceLayer_ClubList	sub_635580	373115	7420	sub_63D930
+CInterfaceLayer_ClubList	sub_635580	373118	6728	sub_6392F0
+CInterfaceLayer_ClubList	sub_635580	373121	6730	sub_639350
+CInterfaceLayer_ClubList	sub_635580	373124	7112	sub_779C80
+CInterfaceLayer_ClubList	sub_635580	373140	6341	sub_63D780
+CInterfaceLayer_ClubList	sub_635580	373143	6414	sub_638E70
+CInterfaceLayer_ClubList	sub_635580	373146	6441	sub_637510
+CInterfaceLayer_ClubList	sub_635580	373149	6443	sub_6377A0
+CInterfaceLayer_ClubList	sub_635580	373152	6446	sub_637AC0
+CInterfaceLayer_ClubList	sub_635580	373155	6451	sub_635C10
+CInterfaceLayer_ClubList	sub_635580	373158	6453	sub_638D30
+CInterfaceLayer_ClubList	sub_635580	373161	6457	sub_6386E0
+CInterfaceLayer_ClubList	sub_635580	373164	6488	sub_6383C0
+CInterfaceLayer_ClubList	sub_635580	373167	6508	sub_63DBE0
+CInterfaceLayer_ClubList	sub_635580	373170	6511	sub_6361B0
+CInterfaceLayer_ClubList	sub_635580	373173	6513	sub_635F70
+CInterfaceLayer_ClubList	sub_635580	373176	6712	sub_63CA90
+CInterfaceLayer_ClubList	sub_635580	373184	6340	sub_63D2C0
+CInterfaceLayer_ClubList	sub_635580	373192	6152	sub_63D7E0
+CInterfaceLayer_ClubList	sub_635580	373195	6168	sub_636270
+CInterfaceLayer_ClubList	sub_635580	373198	6172	sub_63DAB0
+CInterfaceLayer_ClubList	sub_635580	373201	6306	sub_639290
+CInterfaceLayer_ClubList	sub_635580	373204	6308	sub_63CCB0
+CInterfaceLayer_ClubList	sub_635580	373207	6311	sub_63C7F0
+CInterfaceLayer_ClubList	sub_635580	373210	6314	sub_63C850
+CInterfaceLayer_ClubList	sub_635580	373213	6317	sub_63CD10
+CInterfaceLayer_ClubList	sub_635580	373216	6331	sub_63D120
+CInterfaceLayer_ClubList	sub_635580	373223	6077	sub_639750
+CInterfaceLayer_ClubList	sub_635580	373229	6039	sub_6390D0
+CInterfaceLayer_ClubList	sub_635580	373236	5002	sub_63CD70
+CInterfaceLayer_ClubList	sub_635580	373239	1004	sub_636A60
+CInterfaceLayer_ClubList	sub_635580	373242	1501	sub_63F180
+CInterfaceLayer_ClubLobby	sub_642EC0	378993	9301	sub_5FCCF0
+CInterfaceLayer_ClubLobby	sub_642EC0	378996	9303	sub_5FD2F0
+CInterfaceLayer_ClubLobby	sub_642EC0	378999	10022	sub_6578E0
+CInterfaceLayer_ClubLobby	sub_642EC0	379006	8281	
+CInterfaceLayer_ClubLobby	sub_642EC0	379012	8280	sub_6439D0
+CInterfaceLayer_ClubLobby	sub_642EC0	379019	8020	sub_649C20
+CInterfaceLayer_ClubLobby	sub_642EC0	379022	8002	sub_649F70
+CInterfaceLayer_ClubLobby	sub_642EC0	379025	8006	sub_64A7E0
+CInterfaceLayer_ClubLobby	sub_642EC0	379033	7422	sub_656780
+CInterfaceLayer_ClubLobby	sub_642EC0	379041	7420	sub_6566C0
+CInterfaceLayer_ClubLobby	sub_642EC0	379048	7201	sub_64E200
+CInterfaceLayer_ClubLobby	sub_642EC0	379051	7108	sub_64E770
+CInterfaceLayer_ClubLobby	sub_642EC0	379054	7112	sub_779C80
+CInterfaceLayer_ClubLobby	sub_642EC0	379070	6726	sub_64FFB0
+CInterfaceLayer_ClubLobby	sub_642EC0	379073	6728	sub_6503C0
+CInterfaceLayer_ClubLobby	sub_642EC0	379076	6730	sub_650420
+CInterfaceLayer_ClubLobby	sub_642EC0	379079	6740	sub_644390
+CInterfaceLayer_ClubLobby	sub_642EC0	379082	6813	sub_6438C0
+CInterfaceLayer_ClubLobby	sub_642EC0	379094	6302	sub_650170
+CInterfaceLayer_ClubLobby	sub_642EC0	379097	6306	sub_650360
+CInterfaceLayer_ClubLobby	sub_642EC0	379100	6308	sub_650D20
+CInterfaceLayer_ClubLobby	sub_642EC0	379103	6311	sub_650820
+CInterfaceLayer_ClubLobby	sub_642EC0	379106	6314	sub_650880
+CInterfaceLayer_ClubLobby	sub_642EC0	379109	6317	sub_650D80
+CInterfaceLayer_ClubLobby	sub_642EC0	379112	6331	sub_64EDE0
+CInterfaceLayer_ClubLobby	sub_642EC0	379115	6336	sub_64FB80
+CInterfaceLayer_ClubLobby	sub_642EC0	379118	6340	sub_64F6C0
+CInterfaceLayer_ClubLobby	sub_642EC0	379121	6341	sub_650DE0
+CInterfaceLayer_ClubLobby	sub_642EC0	379124	6344	sub_6559C0
+CInterfaceLayer_ClubLobby	sub_642EC0	379127	6346	sub_656190
+CInterfaceLayer_ClubLobby	sub_642EC0	379130	6348	sub_655790
+CInterfaceLayer_ClubLobby	sub_642EC0	379133	6350	sub_655F60
+CInterfaceLayer_ClubLobby	sub_642EC0	379136	6412	sub_64B710
+CInterfaceLayer_ClubLobby	sub_642EC0	379139	6420	
+CInterfaceLayer_ClubLobby	sub_642EC0	379142	6421	
+CInterfaceLayer_ClubLobby	sub_642EC0	379145	6496	sub_6445B0
+CInterfaceLayer_ClubLobby	sub_642EC0	379148	6712	sub_650B00
+CInterfaceLayer_ClubLobby	sub_642EC0	379156	6301	sub_64FDB0
+CInterfaceLayer_ClubLobby	sub_642EC0	379164	6030	sub_64CA30
+CInterfaceLayer_ClubLobby	sub_642EC0	379167	6039	sub_64C520
+CInterfaceLayer_ClubLobby	sub_642EC0	379170	6045	sub_64ACF0
+CInterfaceLayer_ClubLobby	sub_642EC0	379173	6062	sub_64AF20
+CInterfaceLayer_ClubLobby	sub_642EC0	379176	6068	sub_643D60
+CInterfaceLayer_ClubLobby	sub_642EC0	379179	6077	sub_64E670
+CInterfaceLayer_ClubLobby	sub_642EC0	379182	6102	sub_64B440
+CInterfaceLayer_ClubLobby	sub_642EC0	379185	6152	sub_64ADC0
+CInterfaceLayer_ClubLobby	sub_642EC0	379188	6168	sub_650E40
+CInterfaceLayer_ClubLobby	sub_642EC0	379191	6172	sub_64F520
+CInterfaceLayer_ClubLobby	sub_642EC0	379194	6220	sub_64E710
+CInterfaceLayer_ClubLobby	sub_642EC0	379201	6011	sub_64C070
+CInterfaceLayer_ClubLobby	sub_642EC0	379209	3461	sub_6481D0
+CInterfaceLayer_ClubLobby	sub_642EC0	379212	5002	sub_64B890
+CInterfaceLayer_ClubLobby	sub_642EC0	379215	5202	
+CInterfaceLayer_ClubLobby	sub_642EC0	379222	3012	sub_64C6E0
+CInterfaceLayer_ClubLobby	sub_642EC0	379228	3004	sub_644670
+CInterfaceLayer_ClubLobby	sub_642EC0	379235	3002	
+CInterfaceLayer_ClubLobby	sub_642EC0	379238	1004	sub_649250
+CInterfaceLayer_ClubLobby	sub_642EC0	379241	1501	sub_657BC0
+CInterfaceLayer_ClubManage	sub_65AD90	389423	6429	sub_65C2F0
+CInterfaceLayer_ClubManage	sub_65AD90	389426	6430	
+CInterfaceLayer_ClubManage	sub_65AD90	389427	6431	
+CInterfaceLayer_ClubManage	sub_65AD90	389428	6432	
+CInterfaceLayer_ClubManage	sub_65AD90	389429	6433	
+CInterfaceLayer_ClubManage	sub_65AD90	389430	6434	
+CInterfaceLayer_ClubManage	sub_65AD90	389431	6435	
+CInterfaceLayer_ClubManage	sub_65AD90	389432	6436	
+CInterfaceLayer_ClubManage	sub_65AD90	389433	6437	
+CInterfaceLayer_ClubManage	sub_65AD90	389434	6438	
+CInterfaceLayer_ClubManage	sub_65AD90	389435	6439	
+CInterfaceLayer_ClubManage	sub_65AD90	389436	6440	
+CInterfaceLayer_ClubManage	sub_65AD90	389437	6441	
+CInterfaceLayer_ClubManage	sub_65AD90	389438	6442	
+CInterfaceLayer_ClubManage	sub_65AD90	389439	6443	
+CInterfaceLayer_ClubManage	sub_65AD90	389440	6444	
+CInterfaceLayer_ClubManage	sub_65AD90	389441	6445	
+CInterfaceLayer_ClubManage	sub_65AD90	389442	6447	
+CInterfaceLayer_ClubManage	sub_65AD90	389443	6448	
+CInterfaceLayer_ClubManage	sub_65AD90	389444	6449	
+CInterfaceLayer_ClubManage	sub_65AD90	389445	6450	
+CInterfaceLayer_ClubManage	sub_65AD90	389446	6451	
+CInterfaceLayer_ClubManage	sub_65AD90	389447	6452	
+CInterfaceLayer_ClubManage	sub_65AD90	389448	6453	
+CInterfaceLayer_ClubManage	sub_65AD90	389449	6454	
+CInterfaceLayer_ClubManage	sub_65AD90	389450	6455	
+CInterfaceLayer_ClubManage	sub_65AD90	389451	6456	
+CInterfaceLayer_ClubManage	sub_65AD90	389452	6457	
+CInterfaceLayer_ClubManage	sub_65AD90	389453	6458	
+CInterfaceLayer_ClubManage	sub_65AD90	389454	6459	
+CInterfaceLayer_ClubManage	sub_65AD90	389455	6460	
+CInterfaceLayer_ClubManage	sub_65AD90	389456	6461	
+CInterfaceLayer_ClubManage	sub_65AD90	389457	6462	
+CInterfaceLayer_ClubManage	sub_65AD90	389458	6463	
+CInterfaceLayer_ClubManage	sub_65AD90	389459	6464	
+CInterfaceLayer_ClubManage	sub_65AD90	389460	6465	
+CInterfaceLayer_ClubManage	sub_65AD90	389461	6466	
+CInterfaceLayer_ClubManage	sub_65AD90	389462	6467	
+CInterfaceLayer_ClubManage	sub_65AD90	389463	6468	
+CInterfaceLayer_ClubManage	sub_65AD90	389464	6469	
+CInterfaceLayer_ClubManage	sub_65AD90	389465	6470	
+CInterfaceLayer_ClubManage	sub_65AD90	389466	6471	
+CInterfaceLayer_ClubManage	sub_65AD90	389467	6472	
+CInterfaceLayer_ClubManage	sub_65AD90	389468	6473	
+CInterfaceLayer_ClubManage	sub_65AD90	389469	6474	
+CInterfaceLayer_ClubManage	sub_65AD90	389470	6475	
+CInterfaceLayer_ClubManage	sub_65AD90	389471	6476	
+CInterfaceLayer_ClubManage	sub_65AD90	389472	6477	
+CInterfaceLayer_ClubManage	sub_65AD90	389473	6478	
+CInterfaceLayer_ClubManage	sub_65AD90	389474	6479	
+CInterfaceLayer_ClubManage	sub_65AD90	389475	6480	
+CInterfaceLayer_ClubManage	sub_65AD90	389476	6481	
+CInterfaceLayer_ClubManage	sub_65AD90	389477	6482	
+CInterfaceLayer_ClubManage	sub_65AD90	389478	6483	
+CInterfaceLayer_ClubManage	sub_65AD90	389479	6484	
+CInterfaceLayer_ClubManage	sub_65AD90	389480	6485	
+CInterfaceLayer_ClubManage	sub_65AD90	389481	6486	
+CInterfaceLayer_ClubManage	sub_65AD90	389482	6487	
+CInterfaceLayer_ClubManage	sub_65AD90	389483	6488	
+CInterfaceLayer_ClubManage	sub_65AD90	389484	6489	
+CInterfaceLayer_ClubManage	sub_65AD90	389485	6490	
+CInterfaceLayer_ClubManage	sub_65AD90	389486	6491	
+CInterfaceLayer_ClubManage	sub_65AD90	389487	6492	
+CInterfaceLayer_ClubManage	sub_65AD90	389488	6493	
+CInterfaceLayer_ClubManage	sub_65AD90	389489	6494	
+CInterfaceLayer_ClubManage	sub_65AD90	389490	6495	
+CInterfaceLayer_ClubManage	sub_65AD90	389491	6496	
+CInterfaceLayer_ClubManage	sub_65AD90	389492	6497	
+CInterfaceLayer_ClubManage	sub_65AD90	389493	6498	
+CInterfaceLayer_ClubManage	sub_65AD90	389494	6499	
+CInterfaceLayer_ClubManage	sub_65AD90	389495	6500	
+CInterfaceLayer_ClubManage	sub_65AD90	389496	6501	
+CInterfaceLayer_ClubManage	sub_65AD90	389497	6503	
+CInterfaceLayer_ClubManage	sub_65AD90	389498	6504	
+CInterfaceLayer_ClubManage	sub_65AD90	389499	6505	
+CInterfaceLayer_ClubManage	sub_65AD90	389500	6506	
+CInterfaceLayer_ClubManage	sub_65AD90	389501	6507	
+CInterfaceLayer_ClubManage	sub_65AD90	389502	6508	
+CInterfaceLayer_ClubManage	sub_65AD90	389503	6509	
+CInterfaceLayer_ClubManage	sub_65AD90	389504	6510	
+CInterfaceLayer_ClubManage	sub_65AD90	389505	6511	
+CInterfaceLayer_ClubManage	sub_65AD90	389506	6512	
+CInterfaceLayer_ClubManage	sub_65AD90	389507	6513	
+CInterfaceLayer_ClubManage	sub_65AD90	389508	6514	
+CInterfaceLayer_ClubManage	sub_65AD90	389510	6446	sub_65B650
+CInterfaceLayer_ClubManage	sub_65AD90	389513	6502	sub_65B5B0
+CInterfaceLayer_ClubManage	sub_65AD90	389516	6515	sub_65AF50
+CInterfaceLayer_ClubManage	sub_65AD90	389524	6427	sub_65C090
+CInterfaceLayer_ClubManage	sub_65AD90	389530	6414	sub_65B330
+CInterfaceLayer_ClubManage	sub_65AD90	389537	6311	sub_65C900
+CInterfaceLayer_ClubManage	sub_65AD90	389539	6039	sub_65B050
+CInterfaceLayer_ClubManage	sub_65AD90	389541	6152	sub_65B460
+CInterfaceLayer_IDCheck	sub_6AD9F0	424715	10013	sub_6AF810
+CInterfaceLayer_IDCheck	sub_6AD9F0	424719	10015	sub_6AFBF0
+CInterfaceLayer_IDCheck	sub_6AD9F0	424742	8101	sub_6AE790
+CInterfaceLayer_IDCheck	sub_6AD9F0	424748	6386	
+CInterfaceLayer_IDCheck	sub_6AD9F0	424752	6414	sub_6ADD10
+CInterfaceLayer_ItemShop	sub_6CD310	437444	9303	sub_5FD2F0
+CInterfaceLayer_ItemShop	sub_6CD310	437451	9301	sub_5FCCF0
+CInterfaceLayer_ItemShop	sub_6CD310	437454	7420	sub_6D4000
+CInterfaceLayer_ItemShop	sub_6CD310	437457	7422	sub_6D40C0
+CInterfaceLayer_ItemShop	sub_6CD310	437469	6736	sub_6D3D00
+CInterfaceLayer_ItemShop	sub_6CD310	437472	6765	sub_6E1540
+CInterfaceLayer_ItemShop	sub_6CD310	437475	6767	sub_6E20B0
+CInterfaceLayer_ItemShop	sub_6CD310	437478	6813	sub_6CDA20
+CInterfaceLayer_ItemShop	sub_6CD310	437481	7112	sub_779C80
+CInterfaceLayer_ItemShop	sub_6CD310	437493	6730	sub_6DC0E0
+CInterfaceLayer_ItemShop	sub_6CD310	437501	6728	sub_6DC080
+CInterfaceLayer_ItemShop	sub_6CD310	437508	6712	sub_6DC780
+CInterfaceLayer_ItemShop	sub_6CD310	437511	6341	sub_6DDD40
+CInterfaceLayer_ItemShop	sub_6CD310	437514	6412	sub_6D3B80
+CInterfaceLayer_ItemShop	sub_6CD310	437526	6308	sub_6DC9A0
+CInterfaceLayer_ItemShop	sub_6CD310	437529	6311	sub_6DC4E0
+CInterfaceLayer_ItemShop	sub_6CD310	437532	6314	sub_6DC540
+CInterfaceLayer_ItemShop	sub_6CD310	437535	6317	sub_6DD2C0
+CInterfaceLayer_ItemShop	sub_6CD310	437538	6331	sub_6DD6E0
+CInterfaceLayer_ItemShop	sub_6CD310	437541	6340	sub_6DD880
+CInterfaceLayer_ItemShop	sub_6CD310	437549	6306	sub_6DC020
+CInterfaceLayer_ItemShop	sub_6CD310	437557	6039	sub_6DBE60
+CInterfaceLayer_ItemShop	sub_6CD310	437560	6062	sub_6D3520
+CInterfaceLayer_ItemShop	sub_6CD310	437563	6064	sub_6DB4E0
+CInterfaceLayer_ItemShop	sub_6CD310	437566	6068	sub_6D49D0
+CInterfaceLayer_ItemShop	sub_6CD310	437569	6070	sub_6D7CB0
+CInterfaceLayer_ItemShop	sub_6CD310	437572	6077	sub_6D5450
+CInterfaceLayer_ItemShop	sub_6CD310	437575	6080	sub_6D5020
+CInterfaceLayer_ItemShop	sub_6CD310	437578	6094	sub_6DCC60
+CInterfaceLayer_ItemShop	sub_6CD310	437581	6096	sub_6DCA00
+CInterfaceLayer_ItemShop	sub_6CD310	437584	6102	sub_6D3960
+CInterfaceLayer_ItemShop	sub_6CD310	437587	6110	sub_6DE9C0
+CInterfaceLayer_ItemShop	sub_6CD310	437590	6152	sub_6D3E80
+CInterfaceLayer_ItemShop	sub_6CD310	437593	6172	sub_6D4180
+CInterfaceLayer_ItemShop	sub_6CD310	437596	6190	sub_6DDDA0
+CInterfaceLayer_ItemShop	sub_6CD310	437599	6192	sub_6DE530
+CInterfaceLayer_ItemShop	sub_6CD310	437602	6220	sub_6D5760
+CInterfaceLayer_ItemShop	sub_6CD310	437613	6011	sub_6D57C0
+CInterfaceLayer_ItemShop	sub_6CD310	437616	1501	sub_6E1DB0
+CInterfaceLayer_ItemShop	sub_6CD310	437619	5002	sub_6DD320
+CInterfaceLayer_Lobby	sub_6F4690	454274	6301	sub_71D350
+CInterfaceLayer_Lobby	sub_6F4690	454281	5504	sub_5F5F60
+CInterfaceLayer_Lobby	sub_6F4690	454291	5202	
+CInterfaceLayer_Lobby	sub_6F4690	454294	5317	sub_70D1A0
+CInterfaceLayer_Lobby	sub_6F4690	454297	5319	sub_723040
+CInterfaceLayer_Lobby	sub_6F4690	454304	5042	sub_6F75C0
+CInterfaceLayer_Lobby	sub_6F4690	454310	5002	sub_70C350
+CInterfaceLayer_Lobby	sub_6F4690	454317	4010	sub_B0CDE0
+CInterfaceLayer_Lobby	sub_6F4690	454322	3506	sub_722EF0
+CInterfaceLayer_Lobby	sub_6F4690	454325	3514	sub_70D480
+CInterfaceLayer_Lobby	sub_6F4690	454333	3502	sub_722FD0
+CInterfaceLayer_Lobby	sub_6F4690	454341	3451	sub_709B10
+CInterfaceLayer_Lobby	sub_6F4690	454345	3461	sub_709C90
+CInterfaceLayer_Lobby	sub_6F4690	454354	3012	sub_70CD10
+CInterfaceLayer_Lobby	sub_6F4690	454357	3004	sub_5FFB60
+CInterfaceLayer_Lobby	sub_6F4690	454360	3006	sub_707E00
+CInterfaceLayer_Lobby	sub_6F4690	454363	3008	sub_7083E0
+CInterfaceLayer_Lobby	sub_6F4690	454375	3002	sub_709E00
+CInterfaceLayer_Lobby	sub_6F4690	454378	1004	sub_707910
+CInterfaceLayer_Lobby	sub_6F4690	454381	1501	sub_723EA0
+CInterfaceLayer_Lobby	sub_6F4690	454394	6017	sub_B0BE80
+CInterfaceLayer_Lobby	sub_6F4690	454399	6030	sub_B0D6D0
+CInterfaceLayer_Lobby	sub_6F4690	454412	6039	sub_7188B0
+CInterfaceLayer_Lobby	sub_6F4690	454415	6041	sub_6F74F0
+CInterfaceLayer_Lobby	sub_6F4690	454418	6045	sub_70B630
+CInterfaceLayer_Lobby	sub_6F4690	454421	6062	sub_70B860
+CInterfaceLayer_Lobby	sub_6F4690	454424	6068	sub_718D10
+CInterfaceLayer_Lobby	sub_6F4690	454427	6077	sub_71A0B0
+CInterfaceLayer_Lobby	sub_6F4690	454430	6084	
+CInterfaceLayer_Lobby	sub_6F4690	454433	6102	sub_70BE00
+CInterfaceLayer_Lobby	sub_6F4690	454436	6152	sub_70B6E0
+CInterfaceLayer_Lobby	sub_6F4690	454439	6168	sub_7209B0
+CInterfaceLayer_Lobby	sub_6F4690	454442	6172	sub_71B940
+CInterfaceLayer_Lobby	sub_6F4690	454445	6220	sub_6F7560
+CInterfaceLayer_Lobby	sub_6F4690	454455	5506	sub_722670
+CInterfaceLayer_Lobby	sub_6F4690	454458	5508	sub_722530
+CInterfaceLayer_Lobby	sub_6F4690	454461	5510	sub_7223F0
+CInterfaceLayer_Lobby	sub_6F4690	454465	6011	sub_70D5E0
+CInterfaceLayer_Lobby	sub_6F4690	454476	6302	sub_71E030
+CInterfaceLayer_Lobby	sub_6F4690	454479	6306	sub_71D6D0
+CInterfaceLayer_Lobby	sub_6F4690	454482	6308	sub_71E220
+CInterfaceLayer_Lobby	sub_6F4690	454485	6311	sub_71DB70
+CInterfaceLayer_Lobby	sub_6F4690	454488	6314	sub_71DBD0
+CInterfaceLayer_Lobby	sub_6F4690	454491	6317	sub_71E280
+CInterfaceLayer_Lobby	sub_6F4690	454494	6331	sub_71B070
+CInterfaceLayer_Lobby	sub_6F4690	454497	6336	sub_71C020
+CInterfaceLayer_Lobby	sub_6F4690	454500	6340	sub_71BAF0
+CInterfaceLayer_Lobby	sub_6F4690	454503	6341	sub_71BFC0
+CInterfaceLayer_Lobby	sub_6F4690	454506	6344	sub_71C480
+CInterfaceLayer_Lobby	sub_6F4690	454509	6346	sub_71CDC0
+CInterfaceLayer_Lobby	sub_6F4690	454512	6348	sub_71C250
+CInterfaceLayer_Lobby	sub_6F4690	454515	6350	sub_71CB90
+CInterfaceLayer_Lobby	sub_6F4690	454518	6354	sub_6F5F90
+CInterfaceLayer_Lobby	sub_6F4690	454521	6412	sub_70C050
+CInterfaceLayer_Lobby	sub_6F4690	454524	6420	
+CInterfaceLayer_Lobby	sub_6F4690	454527	6421	
+CInterfaceLayer_Lobby	sub_6F4690	454530	6712	sub_71DE10
+CInterfaceLayer_Lobby	sub_6F4690	454542	6726	sub_71D510
+CInterfaceLayer_Lobby	sub_6F4690	454545	6728	sub_71D730
+CInterfaceLayer_Lobby	sub_6F4690	454548	6730	sub_71D790
+CInterfaceLayer_Lobby	sub_6F4690	454551	6736	sub_70C1D0
+CInterfaceLayer_Lobby	sub_6F4690	454554	6740	sub_720C40
+CInterfaceLayer_Lobby	sub_6F4690	454557	6767	sub_725010
+CInterfaceLayer_Lobby	sub_6F4690	454560	6773	sub_725140
+CInterfaceLayer_Lobby	sub_6F4690	454563	6813	sub_6F5E40
+CInterfaceLayer_Lobby	sub_6F4690	454566	6835	sub_B0D500
+CInterfaceLayer_Lobby	sub_6F4690	454578	6896	sub_B0E380
+CInterfaceLayer_Lobby	sub_6F4690	454583	7077	sub_6F7270
+CInterfaceLayer_Lobby	sub_6F4690	454593	8083	sub_707630
+CInterfaceLayer_Lobby	sub_6F4690	454601	8002	sub_719430
+CInterfaceLayer_Lobby	sub_6F4690	454604	8006	sub_708AE0
+CInterfaceLayer_Lobby	sub_6F4690	454607	8020	sub_708170
+CInterfaceLayer_Lobby	sub_6F4690	454610	8066	sub_709670
+CInterfaceLayer_Lobby	sub_6F4690	454613	8070	sub_B0DE60
+CInterfaceLayer_Lobby	sub_6F4690	454619	8081	sub_7075E0
+CInterfaceLayer_Lobby	sub_6F4690	454626	7422	sub_70CC50
+CInterfaceLayer_Lobby	sub_6F4690	454634	7201	sub_7112E0
+CInterfaceLayer_Lobby	sub_6F4690	454637	7301	sub_B0D220
+CInterfaceLayer_Lobby	sub_6F4690	454642	7420	sub_70CB90
+CInterfaceLayer_Lobby	sub_6F4690	454653	7112	sub_779C80
+CInterfaceLayer_Lobby	sub_6F4690	454660	7100	sub_725AF0
+CInterfaceLayer_Lobby	sub_6F4690	454663	7101	sub_725D10
+CInterfaceLayer_Lobby	sub_6F4690	454666	7108	sub_71A320
+CInterfaceLayer_Lobby	sub_6F4690	454677	8619	sub_721470
+CInterfaceLayer_Lobby	sub_6F4690	454683	8437	sub_7230B0
+CInterfaceLayer_Lobby	sub_6F4690	454687	8613	sub_721D10
+CInterfaceLayer_Lobby	sub_6F4690	454696	8281	
+CInterfaceLayer_Lobby	sub_6F4690	454699	8212	sub_6F6790
+CInterfaceLayer_Lobby	sub_6F4690	454702	8262	sub_6F6660
+CInterfaceLayer_Lobby	sub_6F4690	454705	8280	sub_6F67F0
+CInterfaceLayer_Lobby	sub_6F4690	454718	10022	sub_721150
+CInterfaceLayer_Lobby	sub_6F4690	454721	8801	sub_6F6450
+CInterfaceLayer_Lobby	sub_6F4690	454724	9301	sub_5FCCF0
+CInterfaceLayer_Lobby	sub_6F4690	454727	9303	sub_5FD2F0
+CInterfaceLayer_Lobby	sub_6F4690	454735	32100	sub_722AF0
+CInterfaceLayer_Lobby	sub_6F4690	454740	40000	sub_AE81E0
+CInterfaceLayer_MyClub	sub_72F360	480378	9301	sub_5FCCF0
+CInterfaceLayer_MyClub	sub_72F360	480381	9303	sub_5FD2F0
+CInterfaceLayer_MyClub	sub_72F360	480384	10022	sub_73BFE0
+CInterfaceLayer_MyClub	sub_72F360	480391	7422	sub_730A00
+CInterfaceLayer_MyClub	sub_72F360	480397	7420	sub_730940
+CInterfaceLayer_MyClub	sub_72F360	480404	7112	sub_779C80
+CInterfaceLayer_MyClub	sub_72F360	480411	6728	sub_7319A0
+CInterfaceLayer_MyClub	sub_72F360	480414	6730	sub_731A00
+CInterfaceLayer_MyClub	sub_72F360	480426	6340	sub_73B670
+CInterfaceLayer_MyClub	sub_72F360	480429	6341	sub_73BB50
+CInterfaceLayer_MyClub	sub_72F360	480432	6414	sub_731620
+CInterfaceLayer_MyClub	sub_72F360	480435	6420	
+CInterfaceLayer_MyClub	sub_72F360	480438	6427	sub_732D60
+CInterfaceLayer_MyClub	sub_72F360	480441	6429	sub_732EC0
+CInterfaceLayer_MyClub	sub_72F360	480444	6446	sub_730C00
+CInterfaceLayer_MyClub	sub_72F360	480447	6448	sub_732BC0
+CInterfaceLayer_MyClub	sub_72F360	480450	6453	sub_732440
+CInterfaceLayer_MyClub	sub_72F360	480453	6457	sub_731EA0
+CInterfaceLayer_MyClub	sub_72F360	480456	6461	sub_7312C0
+CInterfaceLayer_MyClub	sub_72F360	480459	6471	sub_7313F0
+CInterfaceLayer_MyClub	sub_72F360	480462	6491	sub_732570
+CInterfaceLayer_MyClub	sub_72F360	480465	6493	sub_7329C0
+CInterfaceLayer_MyClub	sub_72F360	480468	6496	sub_730AC0
+CInterfaceLayer_MyClub	sub_72F360	480471	6504	sub_72FB50
+CInterfaceLayer_MyClub	sub_72F360	480474	6506	sub_72FA70
+CInterfaceLayer_MyClub	sub_72F360	480477	6712	sub_73A210
+CInterfaceLayer_MyClub	sub_72F360	480485	6336	sub_73B2B0
+CInterfaceLayer_MyClub	sub_72F360	480493	6152	sub_73BBB0
+CInterfaceLayer_MyClub	sub_72F360	480496	6166	sub_730B80
+CInterfaceLayer_MyClub	sub_72F360	480499	6172	sub_73B4E0
+CInterfaceLayer_MyClub	sub_72F360	480502	6306	sub_731940
+CInterfaceLayer_MyClub	sub_72F360	480505	6308	sub_73A430
+CInterfaceLayer_MyClub	sub_72F360	480508	6311	sub_739F50
+CInterfaceLayer_MyClub	sub_72F360	480511	6314	sub_739FD0
+CInterfaceLayer_MyClub	sub_72F360	480514	6317	sub_73A490
+CInterfaceLayer_MyClub	sub_72F360	480517	6331	sub_73AA50
+CInterfaceLayer_MyClub	sub_72F360	480528	6077	sub_731E00
+CInterfaceLayer_MyClub	sub_72F360	480531	1004	sub_72FE90
+CInterfaceLayer_MyClub	sub_72F360	480534	5002	sub_73A4F0
+CInterfaceLayer_MyClub	sub_72F360	480537	6039	sub_731780
+CInterfaceLayer_MyItemShop	sub_740BF0	487822	7422	sub_751360
+CInterfaceLayer_MyItemShop	sub_740BF0	487825	9301	sub_5FCCF0
+CInterfaceLayer_MyItemShop	sub_740BF0	487828	9303	sub_5FD2F0
+CInterfaceLayer_MyItemShop	sub_740BF0	487839	7086	sub_749150
+CInterfaceLayer_MyItemShop	sub_740BF0	487842	7088	sub_748FB0
+CInterfaceLayer_MyItemShop	sub_740BF0	487845	7090	sub_749130
+CInterfaceLayer_MyItemShop	sub_740BF0	487848	7112	sub_741CD0
+CInterfaceLayer_MyItemShop	sub_740BF0	487851	7420	sub_7512A0
+CInterfaceLayer_MyItemShop	sub_740BF0	487863	7084	sub_753A90
+CInterfaceLayer_MyItemShop	sub_740BF0	487866	6767	sub_754950
+CInterfaceLayer_MyItemShop	sub_740BF0	487869	6813	sub_741360
+CInterfaceLayer_MyItemShop	sub_740BF0	487877	6736	sub_751600
+CInterfaceLayer_MyItemShop	sub_740BF0	487885	6728	sub_74F7E0
+CInterfaceLayer_MyItemShop	sub_740BF0	487889	6730	sub_74F840
+CInterfaceLayer_MyItemShop	sub_740BF0	487898	6712	sub_74FEE0
+CInterfaceLayer_MyItemShop	sub_740BF0	487901	6341	sub_751420
+CInterfaceLayer_MyItemShop	sub_740BF0	487904	6412	sub_751480
+CInterfaceLayer_MyItemShop	sub_740BF0	487916	6308	sub_750100
+CInterfaceLayer_MyItemShop	sub_740BF0	487919	6311	sub_74FC40
+CInterfaceLayer_MyItemShop	sub_740BF0	487922	6314	sub_74FCA0
+CInterfaceLayer_MyItemShop	sub_740BF0	487925	6317	sub_750160
+CInterfaceLayer_MyItemShop	sub_740BF0	487928	6331	sub_750580
+CInterfaceLayer_MyItemShop	sub_740BF0	487931	6340	sub_750720
+CInterfaceLayer_MyItemShop	sub_740BF0	487939	6306	sub_74F780
+CInterfaceLayer_MyItemShop	sub_740BF0	487947	6039	sub_74F5C0
+CInterfaceLayer_MyItemShop	sub_740BF0	487950	6062	sub_750C40
+CInterfaceLayer_MyItemShop	sub_740BF0	487953	6064	sub_74BE20
+CInterfaceLayer_MyItemShop	sub_740BF0	487956	6066	sub_749330
+CInterfaceLayer_MyItemShop	sub_740BF0	487959	6070	sub_74B5C0
+CInterfaceLayer_MyItemShop	sub_740BF0	487962	6077	sub_749A70
+CInterfaceLayer_MyItemShop	sub_740BF0	487965	6102	sub_751080
+CInterfaceLayer_MyItemShop	sub_740BF0	487968	6110	sub_750BE0
+CInterfaceLayer_MyItemShop	sub_740BF0	487971	6124	sub_7523F0
+CInterfaceLayer_MyItemShop	sub_740BF0	487974	6126	sub_752D30
+CInterfaceLayer_MyItemShop	sub_740BF0	487977	6128	sub_752B90
+CInterfaceLayer_MyItemShop	sub_740BF0	487980	6130	sub_7527D0
+CInterfaceLayer_MyItemShop	sub_740BF0	487983	6144	sub_752D90
+CInterfaceLayer_MyItemShop	sub_740BF0	487986	6150	sub_7414B0
+CInterfaceLayer_MyItemShop	sub_740BF0	487989	6152	sub_7518B0
+CInterfaceLayer_MyItemShop	sub_740BF0	487992	6172	sub_751780
+CInterfaceLayer_MyItemShop	sub_740BF0	487995	6214	sub_741F50
+CInterfaceLayer_MyItemShop	sub_740BF0	487998	6220	sub_749CC0
+CInterfaceLayer_MyItemShop	sub_740BF0	488005	6011	sub_749D20
+CInterfaceLayer_MyItemShop	sub_740BF0	488011	5061	sub_741C20
+CInterfaceLayer_MyItemShop	sub_740BF0	488018	5044	sub_741D50
+CInterfaceLayer_MyItemShop	sub_740BF0	488021	1501	sub_7546E0
+CInterfaceLayer_MyItemShop	sub_740BF0	488024	5002	sub_7501C0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500057	9303	sub_5FD2F0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500064	9301	sub_5FCCF0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500067	7420	sub_766EB0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500070	7422	sub_766F70
+CInterfaceLayer_MySkillShop	sub_75C0F0	500082	6728	sub_75DC60
+CInterfaceLayer_MySkillShop	sub_75C0F0	500085	6730	sub_75DCC0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500088	6736	sub_75FD60
+CInterfaceLayer_MySkillShop	sub_75C0F0	500091	6767	sub_767730
+CInterfaceLayer_MySkillShop	sub_75C0F0	500094	6813	sub_75D300
+CInterfaceLayer_MySkillShop	sub_75C0F0	500097	6887	sub_767910
+CInterfaceLayer_MySkillShop	sub_75C0F0	500100	6889	sub_767B50
+CInterfaceLayer_MySkillShop	sub_75C0F0	500103	6891	sub_767E10
+CInterfaceLayer_MySkillShop	sub_75C0F0	500106	6893	sub_769E20
+CInterfaceLayer_MySkillShop	sub_75C0F0	500109	6898	sub_76A350
+CInterfaceLayer_MySkillShop	sub_75C0F0	500112	7112	sub_779C80
+CInterfaceLayer_MySkillShop	sub_75C0F0	500128	6712	sub_75E360
+CInterfaceLayer_MySkillShop	sub_75C0F0	500131	6340	sub_75EBB0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500134	6341	sub_75F070
+CInterfaceLayer_MySkillShop	sub_75C0F0	500137	6412	sub_75FBE0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500145	6331	sub_75EA00
+CInterfaceLayer_MySkillShop	sub_75C0F0	500155	6308	sub_75E580
+CInterfaceLayer_MySkillShop	sub_75C0F0	500158	6311	sub_75E0C0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500161	6314	sub_75E120
+CInterfaceLayer_MySkillShop	sub_75C0F0	500164	6317	sub_75E5E0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500175	6039	sub_766CF0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500178	6062	sub_75F0D0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500181	6077	sub_75D540
+CInterfaceLayer_MySkillShop	sub_75C0F0	500184	6084	
+CInterfaceLayer_MySkillShop	sub_75C0F0	500187	6102	sub_75F650
+CInterfaceLayer_MySkillShop	sub_75C0F0	500190	6104	sub_75D410
+CInterfaceLayer_MySkillShop	sub_75C0F0	500193	6114	sub_75F860
+CInterfaceLayer_MySkillShop	sub_75C0F0	500196	6116	sub_762260
+CInterfaceLayer_MySkillShop	sub_75C0F0	500199	6118	sub_763580
+CInterfaceLayer_MySkillShop	sub_75C0F0	500202	6152	sub_75FEE0
+CInterfaceLayer_MySkillShop	sub_75C0F0	500205	6172	sub_767030
+CInterfaceLayer_MySkillShop	sub_75C0F0	500208	6306	sub_75DC00
+CInterfaceLayer_MySkillShop	sub_75C0F0	500220	6011	sub_75D610
+CInterfaceLayer_MySkillShop	sub_75C0F0	500223	1501	sub_767620
+CInterfaceLayer_MySkillShop	sub_75C0F0	500226	5002	sub_75E640
+CInterfaceLayer_Rank	sub_7D2BF0	550485	9301	sub_5FCCF0
+CInterfaceLayer_Rank	sub_7D2BF0	550489	9303	sub_5FD2F0
+CInterfaceLayer_Rank	sub_7D2BF0	550498	8439	sub_7DC3A0
+CInterfaceLayer_Rank	sub_7D2BF0	550501	7420	sub_7D32A0
+CInterfaceLayer_Rank	sub_7D2BF0	550504	7422	sub_7D3360
+CInterfaceLayer_Rank	sub_7D2BF0	550516	6728	sub_7D8250
+CInterfaceLayer_Rank	sub_7D2BF0	550519	6730	sub_7D82B0
+CInterfaceLayer_Rank	sub_7D2BF0	550522	6732	sub_7D9C00
+CInterfaceLayer_Rank	sub_7D2BF0	550525	6734	sub_7DA260
+CInterfaceLayer_Rank	sub_7D2BF0	550528	7112	sub_779C80
+CInterfaceLayer_Rank	sub_7D2BF0	550544	6158	sub_7D4820
+CInterfaceLayer_Rank	sub_7D2BF0	550547	6160	sub_7D46F0
+CInterfaceLayer_Rank	sub_7D2BF0	550550	6162	sub_7DA800
+CInterfaceLayer_Rank	sub_7D2BF0	550553	6164	sub_7DB450
+CInterfaceLayer_Rank	sub_7D2BF0	550556	6172	sub_7D3420
+CInterfaceLayer_Rank	sub_7D2BF0	550559	6306	sub_7D81F0
+CInterfaceLayer_Rank	sub_7D2BF0	550562	6308	sub_7D8B70
+CInterfaceLayer_Rank	sub_7D2BF0	550565	6311	sub_7D86B0
+CInterfaceLayer_Rank	sub_7D2BF0	550568	6314	sub_7D8710
+CInterfaceLayer_Rank	sub_7D2BF0	550571	6317	sub_7D8BD0
+CInterfaceLayer_Rank	sub_7D2BF0	550574	6331	sub_7D8FF0
+CInterfaceLayer_Rank	sub_7D2BF0	550577	6340	sub_7D9190
+CInterfaceLayer_Rank	sub_7D2BF0	550580	6341	sub_7D9650
+CInterfaceLayer_Rank	sub_7D2BF0	550583	6412	sub_7D3150
+CInterfaceLayer_Rank	sub_7D2BF0	550586	6712	sub_7D8950
+CInterfaceLayer_Rank	sub_7D2BF0	550598	6154	sub_7D3550
+CInterfaceLayer_Rank	sub_7D2BF0	550601	1501	sub_7DC200
+CInterfaceLayer_Rank	sub_7D2BF0	550604	5002	sub_7D8C30
+CInterfaceLayer_Rank	sub_7D2BF0	550607	6039	sub_7D8030
+CInterfaceLayer_ReplayRoom	sub_7EC0B0	562694	7112	sub_779C80
+CInterfaceLayer_Room	sub_80D250	576329	32108	sub_83DB10
+CInterfaceLayer_Room	sub_80D250	576332	32110	sub_83DC70
+CInterfaceLayer_Room	sub_80D250	576335	32112	sub_83E120
+CInterfaceLayer_Room	sub_80D250	576338	32114	sub_83E6C0
+CInterfaceLayer_Room	sub_80D250	576345	32106	sub_83D520
+CInterfaceLayer_Room	sub_80D250	576351	32102	sub_83D320
+CInterfaceLayer_Room	sub_80D250	576358	32100	sub_83D060
+CInterfaceLayer_Room	sub_80D250	576361	9303	sub_5FD2F0
+CInterfaceLayer_Room	sub_80D250	576364	10022	sub_83BEF0
+CInterfaceLayer_Room	sub_80D250	576372	9301	sub_5FCCF0
+CInterfaceLayer_Room	sub_80D250	576380	8701	sub_80F340
+CInterfaceLayer_Room	sub_80D250	576383	8703	sub_80F370
+CInterfaceLayer_Room	sub_80D250	576386	8711	sub_80F040
+CInterfaceLayer_Room	sub_80D250	576389	8751	sub_811D00
+CInterfaceLayer_Room	sub_80D250	576396	8610	sub_834F10
+CInterfaceLayer_Room	sub_80D250	576402	8601	sub_834B00
+CInterfaceLayer_Room	sub_80D250	576409	8496	sub_80F5C0
+CInterfaceLayer_Room	sub_80D250	576412	8316	sub_80EA90
+CInterfaceLayer_Room	sub_80D250	576415	8408	sub_834E10
+CInterfaceLayer_Room	sub_80D250	576427	8008	
+CInterfaceLayer_Room	sub_80D250	576429	8010	sub_8350E0
+CInterfaceLayer_Room	sub_80D250	576432	8012	sub_836890
+CInterfaceLayer_Room	sub_80D250	576435	8014	sub_834A90
+CInterfaceLayer_Room	sub_80D250	576438	8017	sub_835400
+CInterfaceLayer_Room	sub_80D250	576441	8024	sub_8132F0
+CInterfaceLayer_Room	sub_80D250	576444	8028	sub_81ECC0
+CInterfaceLayer_Room	sub_80D250	576447	8050	sub_83CF10
+CInterfaceLayer_Room	sub_80D250	576450	8056	sub_80F530
+CInterfaceLayer_Room	sub_80D250	576453	8060	sub_80F490
+CInterfaceLayer_Room	sub_80D250	576456	8070	sub_818590
+CInterfaceLayer_Room	sub_80D250	576460	8072	sub_83CFA0
+CInterfaceLayer_Room	sub_80D250	576463	8073	sub_83E8D0
+CInterfaceLayer_Room	sub_80D250	576466	8075	sub_83E990
+CInterfaceLayer_Room	sub_80D250	576469	8077	sub_83EDE0
+CInterfaceLayer_Room	sub_80D250	576472	8079	sub_83F090
+CInterfaceLayer_Room	sub_80D250	576475	8280	sub_80EC60
+CInterfaceLayer_Room	sub_80D250	576483	8004	sub_834150
+CInterfaceLayer_Room	sub_80D250	576493	7301	sub_835420
+CInterfaceLayer_Room	sub_80D250	576496	7304	sub_835F40
+CInterfaceLayer_Room	sub_80D250	576499	7420	sub_81AC50
+CInterfaceLayer_Room	sub_80D250	576502	7422	sub_81AD10
+CInterfaceLayer_Room	sub_80D250	576513	7094	sub_81E9D0
+CInterfaceLayer_Room	sub_80D250	576516	7097	sub_83F3A0
+CInterfaceLayer_Room	sub_80D250	576519	7100	sub_843AA0
+CInterfaceLayer_Room	sub_80D250	576522	7101	sub_843900
+CInterfaceLayer_Room	sub_80D250	576525	7112	sub_779C80
+CInterfaceLayer_Room	sub_80D250	576541	6803	sub_840E80
+CInterfaceLayer_Room	sub_80D250	576544	6807	sub_840EF0
+CInterfaceLayer_Room	sub_80D250	576547	6835	sub_8168C0
+CInterfaceLayer_Room	sub_80D250	576550	6896	sub_843240
+CInterfaceLayer_Room	sub_80D250	576553	7018	sub_817470
+CInterfaceLayer_Room	sub_80D250	576556	7025	sub_817990
+CInterfaceLayer_Room	sub_80D250	576559	7092	sub_81EAC0
+CInterfaceLayer_Room	sub_80D250	576567	6763	sub_80E780
+CInterfaceLayer_Room	sub_80D250	576577	6728	sub_823010
+CInterfaceLayer_Room	sub_80D250	576581	6730	sub_823070
+CInterfaceLayer_Room	sub_80D250	576590	6308	sub_823930
+CInterfaceLayer_Room	sub_80D250	576593	6311	sub_823470
+CInterfaceLayer_Room	sub_80D250	576596	6314	sub_8234D0
+CInterfaceLayer_Room	sub_80D250	576599	6317	sub_823990
+CInterfaceLayer_Room	sub_80D250	576602	6331	sub_822640
+CInterfaceLayer_Room	sub_80D250	576605	6336	sub_822D80
+CInterfaceLayer_Room	sub_80D250	576608	6340	sub_822160
+CInterfaceLayer_Room	sub_80D250	576611	6341	sub_823B40
+CInterfaceLayer_Room	sub_80D250	576614	6344	sub_839F30
+CInterfaceLayer_Room	sub_80D250	576617	6346	sub_83A6A0
+CInterfaceLayer_Room	sub_80D250	576620	6348	sub_839D00
+CInterfaceLayer_Room	sub_80D250	576623	6350	sub_83A470
+CInterfaceLayer_Room	sub_80D250	576626	6712	sub_823710
+CInterfaceLayer_Room	sub_80D250	576638	6021	sub_80E3B0
+CInterfaceLayer_Room	sub_80D250	576641	6025	
+CInterfaceLayer_Room	sub_80D250	576643	6026	sub_80EEF0
+CInterfaceLayer_Room	sub_80D250	576646	6030	sub_816B00
+CInterfaceLayer_Room	sub_80D250	576649	6033	sub_819BF0
+CInterfaceLayer_Room	sub_80D250	576652	6039	sub_81B900
+CInterfaceLayer_Room	sub_80D250	576655	6041	sub_81BAC0
+CInterfaceLayer_Room	sub_80D250	576658	6047	sub_819600
+CInterfaceLayer_Room	sub_80D250	576661	6054	sub_836CC0
+CInterfaceLayer_Room	sub_80D250	576664	6055	sub_80EB90
+CInterfaceLayer_Room	sub_80D250	576667	6076	sub_817690
+CInterfaceLayer_Room	sub_80D250	576670	6084	
+CInterfaceLayer_Room	sub_80D250	576673	6087	sub_823BA0
+CInterfaceLayer_Room	sub_80D250	576676	6090	sub_823C00
+CInterfaceLayer_Room	sub_80D250	576679	6122	sub_80EF80
+CInterfaceLayer_Room	sub_80D250	576682	6132	sub_83BDF0
+CInterfaceLayer_Room	sub_80D250	576685	6142	sub_81ADD0
+CInterfaceLayer_Room	sub_80D250	576688	6144	sub_83C210
+CInterfaceLayer_Room	sub_80D250	576691	6146	sub_83BC90
+CInterfaceLayer_Room	sub_80D250	576694	6172	sub_821FC0
+CInterfaceLayer_Room	sub_80D250	576697	6174	sub_83B980
+CInterfaceLayer_Room	sub_80D250	576700	6176	sub_83BB30
+CInterfaceLayer_Room	sub_80D250	576703	6186	sub_81AA60
+CInterfaceLayer_Room	sub_80D250	576706	6199	sub_842490
+CInterfaceLayer_Room	sub_80D250	576709	6306	sub_822FB0
+CInterfaceLayer_Room	sub_80D250	576717	6017	sub_813C60
+CInterfaceLayer_Room	sub_80D250	576725	5061	sub_80F3E0
+CInterfaceLayer_Room	sub_80D250	576729	5202	
+CInterfaceLayer_Room	sub_80D250	576738	5002	sub_819DD0
+CInterfaceLayer_Room	sub_80D250	576741	4010	sub_812930
+CInterfaceLayer_Room	sub_80D250	576744	4014	sub_8239F0
+CInterfaceLayer_Room	sub_80D250	576752	4006	sub_8306A0
+CInterfaceLayer_Room	sub_80D250	576758	3514	sub_840F60
+CInterfaceLayer_Room	sub_80D250	576762	4002	sub_81AE40
+CInterfaceLayer_Room	sub_80D250	576772	3461	sub_83F3E0
+CInterfaceLayer_Room	sub_80D250	576775	1501	sub_841350
+CInterfaceLayer_Room	sub_80D250	576778	3004	sub_5FFB60
+CInterfaceLayer_Room	sub_80D250	576781	3052	sub_80F640
+CInterfaceLayer_SkillShop	sub_856660	608461	9303	sub_5FD2F0
+CInterfaceLayer_SkillShop	sub_856660	608468	9301	sub_5FCCF0
+CInterfaceLayer_SkillShop	sub_856660	608471	7420	sub_85A200
+CInterfaceLayer_SkillShop	sub_856660	608474	7422	sub_85A2C0
+CInterfaceLayer_SkillShop	sub_856660	608486	6767	sub_861010
+CInterfaceLayer_SkillShop	sub_856660	608489	6813	sub_857470
+CInterfaceLayer_SkillShop	sub_856660	608492	6881	sub_8611F0
+CInterfaceLayer_SkillShop	sub_856660	608495	6883	sub_862A00
+CInterfaceLayer_SkillShop	sub_856660	608498	6885	sub_8630B0
+CInterfaceLayer_SkillShop	sub_856660	608501	7112	sub_779C80
+CInterfaceLayer_SkillShop	sub_856660	608513	6736	sub_859F00
+CInterfaceLayer_SkillShop	sub_856660	608521	6728	sub_85F540
+CInterfaceLayer_SkillShop	sub_856660	608525	6730	sub_85F5A0
+CInterfaceLayer_SkillShop	sub_856660	608534	6712	sub_85FC40
+CInterfaceLayer_SkillShop	sub_856660	608537	6341	sub_860930
+CInterfaceLayer_SkillShop	sub_856660	608540	6412	sub_859D80
+CInterfaceLayer_SkillShop	sub_856660	608552	6308	sub_85FE60
+CInterfaceLayer_SkillShop	sub_856660	608555	6311	sub_85F9A0
+CInterfaceLayer_SkillShop	sub_856660	608558	6314	sub_85FA00
+CInterfaceLayer_SkillShop	sub_856660	608561	6317	sub_85FEC0
+CInterfaceLayer_SkillShop	sub_856660	608564	6331	sub_8602D0
+CInterfaceLayer_SkillShop	sub_856660	608567	6340	sub_860470
+CInterfaceLayer_SkillShop	sub_856660	608575	6306	sub_85F4E0
+CInterfaceLayer_SkillShop	sub_856660	608583	6039	sub_85F320
+CInterfaceLayer_SkillShop	sub_856660	608586	6062	sub_8595E0
+CInterfaceLayer_SkillShop	sub_856660	608589	6077	sub_858CE0
+CInterfaceLayer_SkillShop	sub_856660	608592	6084	
+CInterfaceLayer_SkillShop	sub_856660	608595	6102	sub_859B60
+CInterfaceLayer_SkillShop	sub_856660	608598	6104	sub_857580
+CInterfaceLayer_SkillShop	sub_856660	608601	6106	sub_8576F0
+CInterfaceLayer_SkillShop	sub_856660	608604	6108	sub_858540
+CInterfaceLayer_SkillShop	sub_856660	608607	6110	sub_859050
+CInterfaceLayer_SkillShop	sub_856660	608610	6152	sub_85A080
+CInterfaceLayer_SkillShop	sub_856660	608613	6172	sub_85A380
+CInterfaceLayer_SkillShop	sub_856660	608616	6220	sub_858FF0
+CInterfaceLayer_SkillShop	sub_856660	608627	6011	sub_859070
+CInterfaceLayer_SkillShop	sub_856660	608630	1501	sub_860F00
+CInterfaceLayer_SkillShop	sub_856660	608633	5002	sub_85FF20
+CInterfaceLayer_SpecialTeamList	sub_867CB0	615990	7112	sub_779C80
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616003	6742	sub_868600
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616005	6728	sub_868790
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616007	6730	sub_8687F0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616014	6712	sub_869A00
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616020	6706	sub_8681A0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616027	6704	sub_865BA0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616029	6341	sub_86A6B0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616031	6702	sub_866370
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616038	6340	sub_86A240
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616047	6172	sub_86A860
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616050	6173	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616051	6174	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616052	6175	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616053	6176	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616054	6177	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616055	6178	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616056	6179	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616057	6180	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616058	6181	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616059	6182	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616060	6183	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616061	6184	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616062	6185	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616063	6186	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616064	6187	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616065	6188	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616066	6189	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616067	6190	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616068	6191	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616069	6192	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616070	6193	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616071	6194	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616072	6195	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616073	6196	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616074	6197	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616075	6198	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616076	6199	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616077	6200	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616078	6201	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616079	6202	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616080	6203	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616081	6204	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616082	6205	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616083	6206	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616084	6207	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616085	6208	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616086	6209	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616087	6210	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616088	6211	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616089	6212	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616090	6213	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616091	6214	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616092	6215	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616093	6216	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616094	6217	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616095	6218	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616096	6219	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616097	6220	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616098	6221	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616099	6222	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616100	6223	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616101	6224	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616102	6225	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616103	6226	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616104	6227	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616105	6228	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616106	6229	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616107	6230	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616108	6231	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616109	6232	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616110	6233	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616111	6234	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616112	6235	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616113	6236	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616114	6237	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616115	6238	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616116	6239	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616117	6240	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616118	6241	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616119	6242	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616120	6243	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616121	6244	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616122	6245	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616123	6246	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616124	6247	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616125	6248	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616126	6249	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616127	6250	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616128	6251	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616129	6252	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616130	6253	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616131	6254	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616132	6255	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616133	6256	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616134	6257	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616135	6258	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616136	6259	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616137	6260	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616138	6261	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616139	6262	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616140	6263	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616141	6264	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616142	6265	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616143	6266	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616144	6267	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616145	6268	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616146	6269	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616147	6270	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616148	6271	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616149	6272	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616150	6273	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616151	6274	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616152	6275	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616153	6276	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616154	6277	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616155	6278	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616156	6279	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616157	6280	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616158	6281	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616159	6282	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616160	6283	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616161	6284	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616162	6285	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616163	6286	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616164	6287	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616165	6288	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616166	6289	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616167	6290	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616168	6291	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616169	6292	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616170	6293	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616171	6294	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616172	6295	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616173	6296	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616174	6297	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616175	6298	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616176	6299	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616177	6300	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616178	6301	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616179	6302	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616180	6303	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616181	6304	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616182	6305	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616183	6307	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616184	6309	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616185	6310	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616186	6312	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616187	6313	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616188	6315	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616189	6316	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616190	6318	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616191	6319	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616192	6320	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616193	6321	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616194	6322	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616195	6323	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616196	6324	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616197	6325	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616198	6326	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616199	6327	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616200	6328	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616201	6329	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616202	6330	
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616204	6306	sub_868730
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616207	6308	sub_869C20
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616210	6311	sub_869760
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616213	6314	sub_8697C0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616216	6317	sub_869C80
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616219	6331	sub_86A0A0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616228	6152	sub_86A710
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616232	6080	sub_8680E0
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616237	6077	sub_5F5110
+CInterfaceLayer_SpecialTeamList	sub_867CB0	616241	5002	sub_869CE0
+free_fn	sub_8A9360	645752	8367	sub_8AB4C0
+free_fn	sub_8A9360	645755	8372	
+free_fn	sub_8A9360	645758	8388	sub_8AAB50
+free_fn	sub_8A9360	645761	8390	sub_8ABE40
+free_fn	sub_8A9360	645764	8392	sub_8AC0C0
+free_fn	sub_8A9360	645767	8394	sub_8AC5F0
+free_fn	sub_8A9360	645770	8398	sub_8AD2A0
+free_fn	sub_8A9360	645773	8399	sub_8AD490
+free_fn	sub_8A9360	645776	8400	sub_8AC830
+free_fn	sub_8A9360	645779	8401	sub_8ACDF0
+free_fn	sub_8A9360	645782	8421	sub_8B3380
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652338	8372	sub_8BD330
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652341	8401	sub_8BD640
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652344	8404	sub_8BF960
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652347	8602	sub_8C2090
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652352	8603	sub_8C2230
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652357	8604	sub_8C2410
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652362	8605	sub_8C1F90
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652367	8606	sub_8BFD70
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652370	8613	sub_8C1370
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652373	8614	sub_8C04C0
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652376	8615	sub_8C24B0
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652381	10022	sub_8BE470
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652389	8280	sub_8B7E60
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652397	8066	sub_8C0F50
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652401	8070	sub_B0DE60
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652413	7301	sub_B0D220
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652418	6146	sub_8BD570
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652421	6835	sub_B0D500
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652430	7112	sub_779C80
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652442	6144	sub_8BC580
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652448	6030	sub_B0D6D0
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652457	6142	sub_8BD5D0
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652466	6017	sub_B0BE80
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652471	4010	sub_B0CDE0
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652476	5002	sub_8BD8C0
+CInterfaceLayer_TournamentMatchList	sub_8B7850	652479	5061	sub_8BD280
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660302	8603	sub_8C2230
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660307	8604	sub_8C2410
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660311	8605	sub_8C1F90
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660316	8606	sub_8CF350
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660319	8614	sub_8CF820
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660322	8615	sub_8C24B0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660327	10022	sub_8CE1C0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660339	8602	sub_8C2090
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660343	8401	sub_8CD750
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660346	8404	sub_8CEE80
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660354	8372	sub_8CD470
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660358	8280	sub_8C8A80
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660363	8070	sub_B0DE60
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660374	7301	sub_B0D220
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660380	8066	sub_8CFD80
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660385	7112	sub_779C80
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660393	6146	sub_8CD680
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660397	6835	sub_B0D500
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660405	6144	sub_8CC6C0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660411	6030	sub_B0D6D0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660420	6142	sub_8CD6E0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660429	6017	sub_B0BE80
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660434	4010	sub_B0CDE0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660439	5002	sub_8CD9D0
+CInterfaceLayer_TOTournamentWholeList	sub_8C8540	660442	5061	sub_8CD3C0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668375	7112	sub_779C80
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668382	9301	sub_5FCCF0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668385	9303	sub_5FD2F0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668396	6767	sub_8DFB60
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668399	6801	sub_8D8B90
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668402	6805	sub_8D8FA0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668405	6807	sub_8D9320
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668408	6831	sub_8DD800
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668420	6102	sub_8DCF00
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668423	6152	sub_8DD2A0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668426	6172	sub_8DD420
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668429	6220	sub_8DD7A0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668432	6306	sub_8DDDA0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668435	6308	sub_8DE0A0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668438	6311	sub_8DDE00
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668441	6314	sub_8DDE60
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668444	6317	sub_8DE100
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668447	6331	sub_8DE160
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668450	6340	sub_8DE300
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668453	6341	sub_8DE7C0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668456	6412	sub_8DD120
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668464	6077	sub_8DD700
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668470	6062	sub_8DC980
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668477	6039	sub_8DDBE0
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668480	1501	sub_8DFA50
+CInterfaceLayer_CoachCardShop	sub_8D82B0	668483	5002	sub_8D87D0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675149	9301	sub_5FCCF0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675153	9303	sub_5FD2F0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675162	6767	sub_8EF620
+CInterfaceLayer_MyCoachCard	sub_8E8590	675165	6803	sub_8E9410
+CInterfaceLayer_MyCoachCard	sub_8E8590	675168	6807	sub_8E9B80
+CInterfaceLayer_MyCoachCard	sub_8E8590	675171	6809	sub_8EADE0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675174	6811	sub_8E9E90
+CInterfaceLayer_MyCoachCard	sub_8E8590	675177	6815	sub_8E9F00
+CInterfaceLayer_MyCoachCard	sub_8E8590	675180	6817	sub_8EAB80
+CInterfaceLayer_MyCoachCard	sub_8E8590	675183	6819	sub_8EA390
+CInterfaceLayer_MyCoachCard	sub_8E8590	675186	6821	sub_8E9100
+CInterfaceLayer_MyCoachCard	sub_8E8590	675189	6823	sub_8EA770
+CInterfaceLayer_MyCoachCard	sub_8E8590	675192	6825	sub_8EA9A0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675195	6827	sub_8E8F60
+CInterfaceLayer_MyCoachCard	sub_8E8590	675198	6831	sub_8EB180
+CInterfaceLayer_MyCoachCard	sub_8E8590	675201	7112	sub_8E8EE0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675209	6412	sub_8EEB70
+CInterfaceLayer_MyCoachCard	sub_8E8590	675217	6102	sub_8EE8F0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675220	6152	sub_8EEE20
+CInterfaceLayer_MyCoachCard	sub_8E8590	675223	6172	sub_8EECF0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675226	6306	sub_8ED8F0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675229	6308	sub_8EDC50
+CInterfaceLayer_MyCoachCard	sub_8E8590	675232	6311	sub_8ED9B0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675235	6314	sub_8EDA10
+CInterfaceLayer_MyCoachCard	sub_8E8590	675238	6317	sub_8EDCB0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675241	6331	sub_8EDD10
+CInterfaceLayer_MyCoachCard	sub_8E8590	675244	6340	sub_8EDEB0
+CInterfaceLayer_MyCoachCard	sub_8E8590	675247	6341	sub_8EEB10
+CInterfaceLayer_MyCoachCard	sub_8E8590	675254	6077	sub_5F5110
+CInterfaceLayer_MyCoachCard	sub_8E8590	675260	6062	sub_8EE370
+CInterfaceLayer_MyCoachCard	sub_8E8590	675267	6039	sub_8ED730
+CInterfaceLayer_MyCoachCard	sub_8E8590	675270	1501	sub_8EF510
+CInterfaceLayer_MyCoachCard	sub_8E8590	675273	5002	sub_8E8B20
+CInterfaceLayer_Room_AI	sub_951980	725740	8803	sub_951220
+CInterfaceLayer_Room_AI	sub_951980	725744	9303	sub_5FD2F0
+CInterfaceLayer_Room_AI	sub_951980	725753	8252	sub_951350
+CInterfaceLayer_Room_AI	sub_951980	725755	7112	sub_779C80
+CInterfaceLayer_Room_AI	sub_951980	725761	8202	sub_951530
+CInterfaceLayer_Room_AI	sub_951980	725763	8222	sub_9515D0
+CLogicLayer_GamePlayGround	sub_982800	747723	1	sub_5C4780
+CLogicLayer_GamePlayGround	sub_982800	747837	2	sub_5A8980
+CLogicLayer_GamePlayGround	sub_982800	747851	3	sub_981FE0
+CInterfaceLayer_VSLobby	sub_A879E0	868910	32108	sub_AA5F20
+CInterfaceLayer_VSLobby	sub_A879E0	868913	32110	sub_AA6080
+CInterfaceLayer_VSLobby	sub_A879E0	868916	32112	sub_AA61B0
+CInterfaceLayer_VSLobby	sub_A879E0	868919	32114	sub_AA6690
+CInterfaceLayer_VSLobby	sub_A879E0	868930	32106	sub_AA5B70
+CInterfaceLayer_VSLobby	sub_A879E0	868933	12002	sub_5E9920
+CInterfaceLayer_VSLobby	sub_A879E0	868936	32100	sub_AA5670
+CInterfaceLayer_VSLobby	sub_A879E0	868939	32102	sub_AA5970
+CInterfaceLayer_VSLobby	sub_A879E0	868951	9195	sub_A996D0
+CInterfaceLayer_VSLobby	sub_A879E0	868954	9199	sub_A8ADF0
+CInterfaceLayer_VSLobby	sub_A879E0	868957	9201	sub_AAD550
+CInterfaceLayer_VSLobby	sub_A879E0	868960	9211	sub_A8A1C0
+CInterfaceLayer_VSLobby	sub_A879E0	868963	9301	sub_5FCCF0
+CInterfaceLayer_VSLobby	sub_A879E0	868966	9303	sub_5FD2F0
+CInterfaceLayer_VSLobby	sub_A879E0	868969	9363	sub_AB22B0
+CInterfaceLayer_VSLobby	sub_A879E0	868972	9365	sub_AB23E0
+CInterfaceLayer_VSLobby	sub_A879E0	868975	10022	sub_A88A00
+CInterfaceLayer_VSLobby	sub_A879E0	868983	8711	sub_AAD360
+CInterfaceLayer_VSLobby	sub_A879E0	868991	8496	sub_A86780
+CInterfaceLayer_VSLobby	sub_A879E0	868994	8601	sub_AAF050
+CInterfaceLayer_VSLobby	sub_A879E0	868997	8602	sub_8C2090
+CInterfaceLayer_VSLobby	sub_A879E0	869002	8603	sub_8C2230
+CInterfaceLayer_VSLobby	sub_A879E0	869007	8604	sub_8C2410
+CInterfaceLayer_VSLobby	sub_A879E0	869012	8605	sub_8C1F90
+CInterfaceLayer_VSLobby	sub_A879E0	869017	8606	sub_AAEB60
+CInterfaceLayer_VSLobby	sub_A879E0	869020	8610	sub_AAF4D0
+CInterfaceLayer_VSLobby	sub_A879E0	869023	8613	sub_A99B50
+CInterfaceLayer_VSLobby	sub_A879E0	869026	8614	sub_AAF5D0
+CInterfaceLayer_VSLobby	sub_A879E0	869029	8615	sub_8C24B0
+CInterfaceLayer_VSLobby	sub_A879E0	869034	8701	sub_A8A5C0
+CInterfaceLayer_VSLobby	sub_A879E0	869037	8703	sub_A8A5F0
+CInterfaceLayer_VSLobby	sub_A879E0	869048	8372	
+CInterfaceLayer_VSLobby	sub_A879E0	869051	8028	sub_AA8A60
+CInterfaceLayer_VSLobby	sub_A879E0	869054	8280	sub_A8A680
+CInterfaceLayer_VSLobby	sub_A879E0	869057	8281	
+CInterfaceLayer_VSLobby	sub_A879E0	869069	8006	sub_A9A390
+CInterfaceLayer_VSLobby	sub_A879E0	869072	8008	sub_AA87D0
+CInterfaceLayer_VSLobby	sub_A879E0	869075	8010	sub_AA9B10
+CInterfaceLayer_VSLobby	sub_A879E0	869078	8012	sub_AA9C30
+CInterfaceLayer_VSLobby	sub_A879E0	869081	8014	sub_A8A130
+CInterfaceLayer_VSLobby	sub_A879E0	869084	8017	sub_A8A110
+CInterfaceLayer_VSLobby	sub_A879E0	869087	8020	sub_AA7EF0
+CInterfaceLayer_VSLobby	sub_A879E0	869090	8024	sub_AA8140
+CInterfaceLayer_VSLobby	sub_A879E0	869098	8002	sub_A8B1B0
+CInterfaceLayer_VSLobby	sub_A879E0	869110	7094	sub_A8AB90
+CInterfaceLayer_VSLobby	sub_A879E0	869113	7097	sub_A8AB50
+CInterfaceLayer_VSLobby	sub_A879E0	869116	7100	sub_AB4D50
+CInterfaceLayer_VSLobby	sub_A879E0	869120	7108	sub_AA7860
+CInterfaceLayer_VSLobby	sub_A879E0	869123	7112	sub_A8E2C0
+CInterfaceLayer_VSLobby	sub_A879E0	869126	7201	sub_AAFA00
+CInterfaceLayer_VSLobby	sub_A879E0	869129	7301	sub_AA9DD0
+CInterfaceLayer_VSLobby	sub_A879E0	869132	7304	sub_AAB1D0
+CInterfaceLayer_VSLobby	sub_A879E0	869143	6803	sub_AB33B0
+CInterfaceLayer_VSLobby	sub_A879E0	869146	6807	sub_AB3420
+CInterfaceLayer_VSLobby	sub_A879E0	869149	6835	sub_A8BD00
+CInterfaceLayer_VSLobby	sub_A879E0	869152	6896	sub_AB45E0
+CInterfaceLayer_VSLobby	sub_A879E0	869155	7018	sub_AB2AC0
+CInterfaceLayer_VSLobby	sub_A879E0	869158	7025	sub_AA7260
+CInterfaceLayer_VSLobby	sub_A879E0	869161	7092	sub_A8ACE0
+CInterfaceLayer_VSLobby	sub_A879E0	869173	6025	sub_AAB840
+CInterfaceLayer_VSLobby	sub_A879E0	869176	6026	sub_A88DA0
+CInterfaceLayer_VSLobby	sub_A879E0	869179	6030	sub_A8BEE0
+CInterfaceLayer_VSLobby	sub_A879E0	869182	6033	sub_AAC620
+CInterfaceLayer_VSLobby	sub_A879E0	869185	6041	sub_AA9D70
+CInterfaceLayer_VSLobby	sub_A879E0	869188	6047	sub_AA68A0
+CInterfaceLayer_VSLobby	sub_A879E0	869191	6054	sub_AAD110
+CInterfaceLayer_VSLobby	sub_A879E0	869194	6055	sub_A88E30
+CInterfaceLayer_VSLobby	sub_A879E0	869197	6076	sub_AAAEA0
+CInterfaceLayer_VSLobby	sub_A879E0	869200	6122	sub_A9B8A0
+CInterfaceLayer_VSLobby	sub_A879E0	869206	6132	sub_A8A010
+CInterfaceLayer_VSLobby	sub_A879E0	869209	6142	sub_A8E250
+CInterfaceLayer_VSLobby	sub_A879E0	869212	6144	sub_A92AC0
+CInterfaceLayer_VSLobby	sub_A879E0	869215	6146	sub_AA7200
+CInterfaceLayer_VSLobby	sub_A879E0	869218	6174	sub_A89E90
+CInterfaceLayer_VSLobby	sub_A879E0	869221	6186	sub_AAF810
+CInterfaceLayer_VSLobby	sub_A879E0	869224	6763	sub_A88C70
+CInterfaceLayer_VSLobby	sub_A879E0	869232	6017	sub_AA1BB0
+CInterfaceLayer_VSLobby	sub_A879E0	869240	5061	sub_A89DE0
+CInterfaceLayer_VSLobby	sub_A879E0	869244	5317	sub_AB3AC0
+CInterfaceLayer_VSLobby	sub_A879E0	869253	5002	sub_A8E340
+CInterfaceLayer_VSLobby	sub_A879E0	869256	4010	sub_AAA230
+CInterfaceLayer_VSLobby	sub_A879E0	869259	4014	sub_A8D340
+CInterfaceLayer_VSLobby	sub_A879E0	869267	4006	sub_A865F0
+CInterfaceLayer_VSLobby	sub_A879E0	869273	3506	sub_AB3850
+CInterfaceLayer_VSLobby	sub_A879E0	869277	3514	sub_AB3C70
+CInterfaceLayer_VSLobby	sub_A879E0	869286	3012	sub_A8CEE0
+CInterfaceLayer_VSLobby	sub_A879E0	869289	1004	sub_AA1550
+CInterfaceLayer_VSLobby	sub_A879E0	869292	1501	sub_AB3FB0

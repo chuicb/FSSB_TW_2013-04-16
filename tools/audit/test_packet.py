@@ -1138,3 +1138,53 @@ class AnchorAuditTest(TestCase):
         self._defline(681042, 'sub_8F5E60(int a1, int a2)')
         self._defline(301550, 'sub_5A8180(')
         self._defline(1077841, 'sub_C407F0(')
+
+
+class DispatchTableTest(TestCase):
+    """Main-line message-dispatch layer tables — see
+    docs/peer.md §17「主線消息分派全表」and docs/generated/dispatch-layers.tsv."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        root = Path(__file__).resolve().parents[2]
+        cls.tsv = (root / 'docs' / 'generated' / 'dispatch-layers.tsv').read_text(
+            encoding='utf-8').splitlines()
+        import dispatch_table
+        cls.gen = dispatch_table
+
+    def test_generator_up_to_date(self):
+        self.assertEqual(self.gen.build(), '\n'.join(self.tsv) + '\n')
+
+    def test_core_routes(self):
+        want = [
+            ('CInterfaceLayer_Lobby', '4010', 'sub_B0CDE0'),
+            ('CInterfaceLayer_Lobby', '6017', 'sub_B0BE80'),
+            ('CInterfaceLayer_Lobby', '6030', 'sub_B0D6D0'),
+            ('CInterfaceLayer_Lobby', '6835', 'sub_B0D500'),
+            ('CInterfaceLayer_Lobby', '6896', 'sub_B0E380'),
+            ('CInterfaceLayer_Lobby', '7301', 'sub_B0D220'),
+            ('CInterfaceLayer_Lobby', '8070', 'sub_B0DE60'),
+            ('CInterfaceLayer_Room', '6017', 'sub_813C60'),
+            ('CInterfaceLayer_Room', '6030', 'sub_816B00'),
+            ('CInterfaceLayer_VSLobby', '6017', 'sub_AA1BB0'),
+            ('CInterfaceLayer_TournamentMatchList', '6017', 'sub_B0BE80'),
+        ]
+        for layer, code, handler in want:
+            rows = [r for r in self.tsv[1:]
+                    if r.split('\t')[:1] == [layer] and r.split('\t')[3] == code]
+            self.assertTrue(rows, f'{layer}/{code} missing')
+            self.assertIn(handler, rows[0])
+
+    def test_line_anchors(self):
+        rows = {r.split('\t')[3]: r.split('\t')[2] for r in self.tsv[1:]
+                if r.startswith('CInterfaceLayer_Room\t')}
+        self.assertEqual(rows['6017'], '576717')
+        self.assertIn('else if ( a2 == 6017 )', self.lines[576717])
+        self.assertIn('case 4010:', self.lines[454317])
+
+    def test_gameplay_subcode(self):
+        rows = [r for r in self.tsv[1:] if r.startswith('CLogicLayer_GamePlayGround')]
+        codes = [r.split('\t')[3] for r in rows]
+        self.assertEqual(codes, ['1', '2', '3'])
+        self.assertIn('switch ( v26 )', '\n'.join(self.lines[747718:747724]))
