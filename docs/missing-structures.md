@@ -117,3 +117,21 @@ DPM（可靠層失包追蹤）以 `usLatestDPMPacketID`＋`usaLostDPMPacketID[10
 3. **UDP 置換是死碼。** `EncodePacket` 的 8-byte shuffle（`pBuffer[0]=pBuffer[5]`…）整塊在 `/* */` 內——UDP 線上**無置換**（對照 TCP 8-byte 框兩向置換）；[packet-wire.md](generated/packet-wire.md#udp20-byte-頭固定金鑰)「不亂序」之說有死碼佐證。
 
 金鑰鏈同源復原（`CUDPPacketCoder.h` `GenKey`）：`m_KeySrc0=28109`、`m_KeySrc1=17459` → `m_Tag = (28109^17459) ^ 0xAAAAAAAA` → `m_Key1..4` 由 m_Tag 移位截取——與受審版實測 k1=0x1A、k2=0x5541、k3=0x55、k4=0x541AA000、m_Tag=0xAAAA8354 吻合（`packet_wire.py` round-trip）。
+
+## 與 TCP 8-byte 框對質（雙向鏡像逐位元閉環）
+
+TCP 框只有**三欄**（對照 UDP 20 B 八欄）：`Seq/Tag 4B`、`Command 2B`、`Length 2B`。`CTCPPacketCoder.cpp` 與受審版 `packet_wire.py` 的鏡像可落到**逐位元**：
+
+| 對照 | 結果 |
+|---|---|
+| `.cpp DecodePacket` ↔ `encode_c`（c-stream） | **互為反函數**：tag→wire[0,3,2,5]、cmd→[1,6]、len→[7,4] |
+| `.cpp EncodePacket` ↔ `encode_s`（s-stream） | **逐位元一致**：wire＝`[cmd1, tag2, len0, tag0, len1, tag3, cmd0, tag1]` |
+| `.h GenTag/CheckTag` ↔ R4 實測 | `tag = cs_key ^ (++s_tag)`、`CheckTag = (++c_tag == Tag ^ cs_key)`——同源 |
+
+即 `CTCPPacketCoder.cpp` 是**伺服器側 coder**（解 c 編 s）；兩向各有自己的 8-byte 亂序（c: tag 位 0,2,3,5；s: tag 位 1,3,5,7）。
+
+**Command＝遊戲 opcode。** `CTCPClient::Send(usPacketNum, sBufLen, pBuffer)` 直填框：`+0..3` 恆 0（s-shuffle 下被棄、由 GenTag 的 tag 位元取代）、`+4..5 = usPacketNum`（＝1003 等 opcode）、`+6..7 = sBufLen`、`+8.. = body`，然後 `m_PacketCoder.EncodePacket`。對照 UDP：opcode **不在頭**（頭 +4「Command」是收端 `m_usPacketNum` 的序號欄）。
+
+**CPacketComposer 兩棲。** TCP 系統訊息：`CPacketComposer(0)`（ctor 參數＝Command）→`SetPacketType(PACKET_TYPE_DISCONN)`→`InsertSysBuff`→`Finalize`→`GetPacketBuffer/GetPacketSize`→`CListBuffer` 佇列→`EncodePacket`；UDP 主體：`CUDPClient` 的 `m_PacketComposer`/`m_DPMPacketComposer`。遊戲訊息走 `Send` 直填框、系統訊息走 Composer——兩條路徑同交 `EncodePacket` 上線。
+
+邊界注記：`old_sourcefile` 是**舊版**——其 `CTCPClient::Send` 把框交給 s-shuffle 的 `EncodePacket`，而受審版客戶端走 c-shuffle（`encode_c`）；「互為鏡像」的版本差異就落在此處，不推測舊版伺服端的解法。

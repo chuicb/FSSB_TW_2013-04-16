@@ -859,3 +859,45 @@ class CrossValidationTest(TestCase):
         for needle in ('m_KeySrc0 = 28109', 'm_KeySrc1 = 17459',
                        '0xaaaaaaaa', 'm_KeySrc0 ^ m_KeySrc1'):
             self.assertIn(needle, self.coder_h, needle)
+
+
+class TcpCrossTest(TestCase):
+    """Recovered Composer vs the live TCP 8-byte frame (mirror round-trip) —
+    see docs/missing-structures.md「與 TCP 8-byte 框對質」."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        old = root / 'old_sourcefile'
+        cls.coder = (old / 'CTCPPacketCoder.cpp').read_text(
+            encoding='utf-8', errors='replace')
+        cls.coder_h = (old / 'CTCPPacketCoder.h').read_text(
+            encoding='utf-8', errors='replace')
+        cls.tcp = (old / 'CTCPClient.cpp').read_text(
+            encoding='utf-8', errors='replace')
+        cls.udp = (old / 'CUDPClient.cpp').read_text(
+            encoding='utf-8', errors='replace')
+
+    def test_tcp_frame_three_fields(self):
+        for needle in ('pBuffer[7]', 'pBuffer[4]', 'pBuffer[3]', 'pBuffer[2]',
+                       'pBuffer[5]', 'pBuffer[6]', 'usPacketLength', 'usCommand',
+                       'ulSequenceNumber'):
+            self.assertIn(needle, self.coder, needle)
+
+    def test_gentag_matches_model(self):
+        self.assertIn('tag = cs_key ^ (++s_tag)', self.coder_h)
+        self.assertIn('++c_tag == (Tag ^ cs_key)', self.coder_h)
+
+    def test_tcp_send_frame_layout(self):
+        self.assertIn('sizeof(UINT)+sizeof(short)*2+sBufLen', self.tcp)
+        self.assertIn('memcpy(pSndBuf+sizeof(UINT), &usPacketNum, sizeof(short))',
+                      self.tcp)
+        self.assertIn('m_PacketCoder.EncodePacket(pSndBuf, sLength)', self.tcp)
+
+    def test_composer_two_paths(self):
+        self.assertIn('CPacketComposer PacketComposer(0);', self.tcp)
+        self.assertIn('PacketComposer.Finalize();', self.tcp)
+        self.assertIn('GetPacketBuffer()', self.tcp)
+        self.assertNotIn('PacketComposer', self.coder)  # composer is transport-side
+        self.assertIn('m_DPMPacketComposer', self.udp)
+        self.assertIn('CPacketComposer & PacketComposer', self.udp)
