@@ -1,0 +1,6 @@
+# Local audit output, not game files
+/.cache/
+/.venv/
+__pycache__/
+/server/node_modules/
+/server/*.sqlite*
