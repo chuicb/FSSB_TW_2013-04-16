@@ -36,9 +36,12 @@ line	code	size	spec
 339826	8726	8	const Src
 343015	15015	32	const Src
 343198	6078	32	const 0
+343255	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+343265	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 346982	9300	8	block Buffer
 347369	6752	8	block Src
 347406	6756	32	const Src
+348577	8379	184	chain: dw4@0; dw4@4; cp15@8
 348946	9184	64	arr[2]: Src,a3
 349951	8804	64	arr[2]: Src,a2
 350228	9444	32	const 52
@@ -51,13 +54,21 @@ line	code	size	spec
 362101	6099	32	const Src
 363867	8307	32	const 120
 364245	6008	32	const Src
+364302	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+364312	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+364335	6010	168	chain: dw4@0; cp17@4
+364356	6010	168	chain: dw4@0; cp17@4
 364376	8038	8	block Src
 364442	6205	16	const Src
 365024	3503	32	const Src
 365044	3505	32	const Src
 371323	6008	32	const Src
+371590	6010	168	chain: dw4@0; cp17@4
+371639	6010	168	chain: dw4@0; cp17@4
 372947	6444	8	const v36
 373566	6487	32	const Src
+373866	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+373878	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 374974	6440	32	const Src
 375071	6038	16	const Src
 375537	6151	32	const 0
@@ -73,9 +84,12 @@ line	code	size	spec
 380313	6044	64	arr[2]: Src,v7[2]
 380970	7107	64	arr[2]: Src,a2
 381060	3460	8	const 1
+381121	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+381133	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 381167	3007	160	arr[5]: Src,1,-1,a3,a4
 381183	3007	160	arr[5]: Src,0,a1,a3,a4
 386724	7107	64	arr[2]: Src,a2
+386911	3005	592	chain: cp33@8; cp17@41; dw4@58; dw4@62; dw4@66; dw4@70
 387579	7103	64	arr[2]: 0,v25
 387591	7103	64	arr[2]: Src,v25
 387606	7103	64	arr[2]: Src,v25
@@ -96,15 +110,23 @@ line	code	size	spec
 393695	8036	160	arr[5]: Src,v10,a2,a3,a4
 394838	8716	16	const Src
 394859	8051	64	arr[2]: Src,*(this + 256)
+394886	8043	280	chain: dw4@0; cp23@4; dw4@27; dw4@31
 398988	6201	64	arr[2]: v17,v10[120]
 399671	6201	64	arr[2]: Src,v38[120]
+399914	8043	280	chain: dw4@0; cp23@4; dw4@27; dw4@31
+399940	8043	376	chain: cp23@4; dw4@27; dw4@31; dw4@35; dw4@39; dw4@43
+400016	8043	656	chain: dw4@62; dw4@66; dw4@70; dw4@70; dw4@74; dw4@78
+400072	8043	408	chain: dw4@31; dw4@35; dw4@39; dw4@39; dw4@43; dw4@47
 400102	8043	32	const Src
+400680	8043	408	chain: dw4@27; dw4@31; dw4@35; dw4@39; dw4@43; dw4@47
 416443	5001	64	arr[2]: v5,v12
 417926	8005	64	arr[2]: 0,v17
 417944	3007	96	arr[3]: 0,0,v17
 419440	5001	32	const Src
 419482	5001	32	const Src
 422369	8500	32	const Src
+424918	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+424930	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 426346	3003	64	arr[2]: Src,v20
 426683	4003	8	block this+3
 427379	3003	64	arr[2]: Src,a2
@@ -140,11 +162,15 @@ line	code	size	spec
 453741	6347	8	block this+628
 453746	6349	8	block this+628
 464675	3460	8	const 1
+468111	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+468121	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 468143	6067	96	arr[3]: Src,a2,a3
 468163	6016	32	const 0
 468201	6038	16	const Src
 468222	7076	8	block Destination
 468242	6006	32	const 0
+468283	3005	528	chain: dw4@0; dw4@4; cp33@8; cp17@41; dw4@58; dw4@62
+468342	3005	592	chain: cp33@8; cp17@41; dw4@58; dw4@62; dw4@66; dw4@70
 468382	3007	160	arr[5]: Src,v15,a2,v14,v13
 468399	3007	160	arr[5]: Src,0,a2,v14,v13
 468451	8005	32	const 1
@@ -177,6 +203,8 @@ line	code	size	spec
 476005	7099	16	const a2
 476194	9444	32	const 52
 478962	20002	8	block Destination
+480944	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+480956	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 481944	6503	8	const Src
 482235	6460	8	const a1
 482291	6038	16	const Src
@@ -210,6 +238,7 @@ line	code	size	spec
 495628	6345	32	value v12
 495689	6127	64	arr[2]: *(_DWORD *)(this + 252),v27
 495700	6125	32	const v27
+495722	6129	152	chain: dw4@0; cp15@4
 495741	6123	8	block Source
 496653	7083	128	arr[4]: Src,a2,*a3,a3[1]
 502874	6103	32	const 0
@@ -261,9 +290,13 @@ line	code	size	spec
 535806	6307	8	const Src
 542048	6093	8	block Destination
 543269	5001	32	const Src
+543683	8102	152	chain: dw4@0; cp15@4
 543734	10012	8	block this+221
+544469	8104	152	chain: dw4@0; cp15@4
+548964	6715	184	chain: dw4@0; cp15@4; dw4@19
 549644	7202	32	const Src
 551591	6159	32	const 0
+551612	6157	152	chain: dw4@0; cp15@4
 552355	6411	32	const 0
 554142	6038	16	const Src
 554162	6161	64	arr[2]: Src,a3
@@ -274,9 +307,13 @@ line	code	size	spec
 554958	6343	32	value v12
 554963	6345	32	value v12
 556409	6153	128	arr[4]: *(this + 14),*(this + 10),Src,*(this + 13)
+556431	6157	152	chain: dw4@0; cp15@4
 557198	6153	128	arr[4]: *(this + 14),*(this + 10),Src,*(this + 13)
+557220	6157	152	chain: dw4@0; cp15@4
 558030	6153	128	arr[4]: *(this + 14),*(this + 10),Src,*(this + 13)
+558052	6157	152	chain: dw4@0; cp15@4
 559123	6153	128	arr[4]: *(this + 14),*(this + 10),Src,*(this + 13)
+559145	6157	152	chain: dw4@0; cp15@4
 567924	5001	32	const Src
 572813	4001	64	arr[2]: 0,0
 574899	7093	16	const 1
@@ -304,6 +341,7 @@ line	code	size	spec
 586441	7093	16	const 0
 590405	8710	8	const Src
 590544	6040	32	const Src
+590808	4003	152	chain: dw4@0; cp15@4
 591161	5060	64	arr[2]: 0,v51
 591463	4005	8	block Destination
 591484	7107	64	arr[2]: Src,a2
@@ -352,10 +390,13 @@ line	code	size	spec
 638329	8508	8	block Destination
 638348	8506	32	const Src
 640795	3015	64	arr[2]: Src,v6
+641942	8376	152	chain: dw4@0; cp15@4
 642318	8402	8	block Destination
+643785	8368	464	chain: dw4@0; dw4@4; cp33@8; cp17@41
 645633	5001	64	arr[2]: Src,Size
 646150	8360	96	arr[3]: Src,DefaultDestination,a2
 646299	8361	128	arr[4]: Src,DefaultDestination,v5,a3
+646577	8369	232	chain: dw4@0; dw4@4; dw4@8; cp17@12
 646639	8366	64	arr[2]: *(_DWORD *)(this + 428),Src
 646794	8384	32	const Src
 646859	8389	8	block Destination
@@ -464,11 +505,14 @@ line	code	size	spec
 858021	15019	16	const v28
 858516	9160	32	const Src
 858929	9190	32	const Src
+859577	1003	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
+859587	1023	1640	chain: dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188
 865945	7093	16	const 1
 865958	7093	16	const 0
 865986	8011	32	const 0
 866045	6141	32	const 0
 868349	4005	8	block Destination
+868413	4003	152	chain: dw4@0; cp15@4
 873721	5060	64	arr[2]: 0,v41
 874607	6335	8	block this+732
 874612	6347	8	block this+732
