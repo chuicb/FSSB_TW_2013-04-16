@@ -1733,3 +1733,36 @@ class PacketSemanticsTest(TestCase):
         self.assertIn('peer.md', fam[9300][1])
         self.assertIn('32101=C2S_UDP_DATA', fam[32100][1])
         self.assertIn('TOTournamentWholeList', fam[8600][1])
+
+
+class PacketAssetTest(TestCase):
+    """Packet x asset-catalog cross reference."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.md = (root / 'docs' / 'generated' / 'packet-asset.md').read_text(
+            encoding='utf-8')
+        import packet_asset
+        cls.gen = packet_asset
+
+    def test_generator_up_to_date(self):
+        self.assertEqual(self.gen.build(), self.md)
+
+    def test_strong_bindings_anchored(self):
+        # double-confirmed: domain word also in the legacy name
+        self.assertIn('6069', self.md)
+        self.assertIn('C2S_ITEM_SELECT_REQ', self.md)
+        self.assertIn('S2C_ITEM_SELECT_RES', self.md)
+        self.assertIn('6450', self.md)
+        self.assertIn('C2S_CLUB_CREATE_REQ', self.md)
+
+    def test_asset_tokens_in_semantics(self):
+        root = Path(__file__).resolve().parents[2]
+        tsv = (root / 'docs' / 'generated'
+               / 'packet-semantics.tsv').read_text(encoding='utf-8')
+        rows = {r.split('\t')[0]: r.split('\t')[9]
+                for r in tsv.splitlines()[1:]}
+        self.assertIn('資產:ITEM', rows['6069'])
+        asset = sum(1 for v in rows.values() if '資產:' in v)
+        self.assertEqual(asset, 130)

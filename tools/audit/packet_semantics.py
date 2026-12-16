@@ -213,6 +213,11 @@ def purpose_of(i: int, ns, txt: set[str], send_fns: list[str],
     themes = text_themes(txt)
     if themes:
         toks.append('文案:' + '/'.join(themes[:3]))
+    doms = sorted({w for w in ('ITEM', 'SKILL', 'SHOP', 'CARD', 'COSTUME',
+                              'CLUB', 'TOUR')
+                   if any(w in k for k in txt)})
+    if doms:
+        toks.append('資產:' + '/'.join(doms))
     classes: set[str] = set()
     call_cls: set[str] = set()
     for fn in send_fns:
