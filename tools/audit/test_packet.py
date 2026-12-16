@@ -2,6 +2,7 @@
 
 import struct
 from collections import defaultdict
+from typing import ClassVar
 from unittest import TestCase
 
 import packet_wire as pw
@@ -321,3 +322,47 @@ class FSCommonTest(TestCase):
     def test_gap_ids_match_published_table(self):
         self.assertEqual(len(self.fc.GAPS), 42)
         self.assertEqual(len(set(self.fc.GAPS)), 42)
+
+
+class SecondaryObserverTest(TestCase):
+    """CObserverSystem sub-line dispatch and 9005 lag threshold — see packets.secondary
+    and docs/generated/secondary.md."""
+
+    LINES: ClassVar[dict[int, str]] = {
+        930177: 'case 0x232Du',
+        930249: 'case 0x232Eu',
+        930252: 'case 0x232Fu',
+        930255: 'case 0x2329u',
+        930004: 'v5 = 144;',
+        930009: '= 10;',
+        930089: '*(this + 21) = 10;',
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+
+    def test_dispatch_cases_pinned(self):
+        for lineno, needle in self.LINES.items():
+            self.assertIn(needle, self.lines[lineno], f'L{lineno}')  # source() is 1-indexed
+
+    def test_lag_threshold_adaptive(self):
+        block = '\n'.join(self.lines[930177:930248])
+        self.assertIn('*(_DWORD *)(this + 84) = 10;', block)  # threshold starts at 10 ms
+        self.assertIn('if ( v16 > 0x64 )', block)  # only >100 ms lateness is sampled
+        self.assertIn('*(_DWORD *)(this + 92) > 0x14u', block)  # needs >20 samples
+        self.assertIn('0x5DC', block)  # re-evaluate every 1500 ms
+        self.assertIn('200 * v12 / 0x64u', block)  # threshold ← 200% of average lateness
+        self.assertIn('90 * *(_DWORD *)(this + 84) / 0x64u', block)  # 90% floor
+        self.assertIn('= 2000;', block)  # cap 2000 ms
+        self.assertIn('*(_DWORD *)(this + 76) = GetTickCount() - v18;', block)  # resync
+
+    def test_open_fourway_absent_from_binary(self):
+        blob = '\n'.join(self.lines)
+        for token in ('0x2332', '0x2333', '0x2334', '0x2335', 'CLIENT_OPEN', 'HOST_OPEN'):
+            self.assertNotIn(token, blob, token)
+
+    def test_observer_system_identity(self):
+        blob = '\n'.join(self.lines)
+        self.assertIn('CObserverSystem::`vftable\'', blob)
+        self.assertIn('unk_11B14B8', blob)
