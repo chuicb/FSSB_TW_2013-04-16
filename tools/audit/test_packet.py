@@ -981,3 +981,42 @@ class Mechanism6896Test(TestCase):
         window = self.mech
         self.assertIn('v18 = *((size_t **)v14 + 169);', window)
         self.assertIn('sub_726170((void ***)v14 + 169);', window)
+
+
+class SeriesFlagTest(TestCase):
+    """6030 same-series team flag (+32/+36) — see docs/peer.md
+    §14「6030 同系列隊旗機制」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+
+    def test_face_series_table(self):
+        window = '\n'.join(self.lines[282362:282445])  # sub_582490
+        self.assertIn('case 24:', window)          # face 24-26 -> series 5
+        self.assertIn('case 86:', window)          # face 86-90 -> series 2
+        self.assertIn('case 91:', window)          # face 91-95 -> series 1
+        self.assertIn('case 131:', window)         # face 131-139 -> series 8
+        self.assertIn('default:', window)          # unknown -> 0
+
+    def test_two_group_collection(self):
+        window = '\n'.join(self.lines[467404:467425])  # sub_70FC30 item loop
+        self.assertIn('sub_582490(*((_DWORD *)v43 + 7))', window)  # iFace
+        self.assertIn('sub_554580(&v54, &v41);', window)  # slot-1 group
+        self.assertIn('sub_554580(&v48, &v42);', window)  # slot-0 group
+        self.assertIn('*((_DWORD *)v43 + 4) == 1', window)  # slot filter
+        self.assertIn('355) < 1', window)                  # w710 filter
+
+    def test_flag_semantics(self):
+        window = '\n'.join(self.lines[467515:467556])  # sub_70FC30 tail
+        self.assertIn('sub_549350() + 40) = v52;', window)
+        self.assertIn('sub_549350() + 44) = v62;', window)
+        self.assertIn('sub_549350() + 32) = 1;', window)
+        self.assertIn('sub_549350() + 36) = 1;', window)
+
+    def test_second_implementation(self):
+        window = '\n'.join(self.lines[580460:580612])  # sub_816B00 (Room layer)
+        self.assertIn('sub_582490(*((_DWORD *)v39 + 7))', window)
+        self.assertIn('sub_554580(&v50, &v37);', window)
+        self.assertIn('sub_554580(&v44, &v38);', window)
+        self.assertIn('sub_549350() + 32) = 1;', window)
