@@ -265,6 +265,7 @@ line	function	code	length_expr	kind
 377154	sub_63EEA0	6343	(reliable)	reliable
 377157	sub_63EEA0	6345	v7 - (bool *)&v9	compose
 377159	sub_63EEA0	6345	(reliable)	reliable
+378646	sub_641790	6012	(forward)	forward
 378652	sub_641790	6167	0	compose
 378654	sub_641790	6167	(reliable)	reliable
 379347	sub_643C50	6067	(char *)&v5 - (char *)v4	compose
@@ -285,8 +286,13 @@ line	function	code	length_expr	kind
 380289	sub_6461D0	6739	(reliable)	reliable
 380313	sub_646280	6044	(char *)&v4 - (char *)v3	compose
 380315	sub_646280	6044	(reliable)	reliable
+380817	sub_647650	6061	(forward)	forward
+380821	sub_647650	6151	(forward)	forward
+380825	sub_647650	6101	(forward)	forward
+380851	sub_647650	6411	(forward)	forward
 380914	sub_647650	6812	0	compose
 380916	sub_647650	6812	(reliable)	reliable
+380949	sub_647D60	-1	(dynamic:a1)	dynamic
 380970	sub_647E30	7107	(char *)&v5 - (char *)v4	compose
 380973	sub_647E30	7107	(reliable)	reliable
 381031	sub_647F20	8029	(char *)&v6 - (char *)v5	compose
@@ -301,6 +307,8 @@ line	function	code	length_expr	kind
 381170	sub_648920	3007	(reliable)	reliable
 381183	sub_648920	3007	(char *)&v11 - (char *)v10	compose
 381186	sub_648920	3007	(reliable)	reliable
+381412	sub_649250	6016	(forward)	forward
+381413	sub_649250	6006	(forward)	forward
 386448	sub_652190	6038	v318 - v317	compose
 386450	sub_652190	6038	(reliable)	reliable
 386724	sub_654B60	7107	(char *)&v4 - (char *)v3	compose
@@ -1078,6 +1086,7 @@ line	function	code	length_expr	kind
 586627	sub_823C60	8011	(reliable)	reliable
 586788	sub_823C60	6141	(char *)&v113 - (char *)&v112	compose
 586790	sub_823C60	6141	(reliable)	reliable
+586801	sub_823C60	6145	(forward)	forward
 588298	sub_825E40	6038	v419 - v418	compose
 588300	sub_825E40	6038	(reliable)	reliable
 588381	sub_825E40	4003	v407 - v406	compose
@@ -1092,8 +1101,12 @@ line	function	code	length_expr	kind
 590547	sub_82DAF0	6040	(reliable)	reliable
 590808	sub_82DBC0	4003	&v127 - v126	compose
 590810	sub_82DBC0	4003	(reliable)	reliable
+591000	sub_82DBC0	8011	(forward)	forward
+591003	sub_82DBC0	6121	(forward)	forward
 591013	sub_82DBC0	8011	(char *)&v99 - (char *)&v98	compose
 591015	sub_82DBC0	8011	(reliable)	reliable
+591019	sub_82DBC0	8007	(forward)	forward
+591021	sub_82DBC0	4001	(forward)	forward
 591072	sub_82DBC0	6143	(_BYTE *)v77 - &v83	compose
 591074	sub_82DBC0	6143	(reliable)	reliable
 591118	sub_82DBC0	6147	(_BYTE *)v62 - v69	compose
@@ -1116,6 +1129,7 @@ line	function	code	length_expr	kind
 591585	sub_830360	8003	(reliable)	reliable
 591599	sub_8305F0	8074	0	compose
 591602	sub_8305F0	8074	(reliable)	reliable
+594216	sub_836BF0	-1	(dynamic:a1)	dynamic
 594333	sub_836ED0	6038	v6 - (char *)&v7	compose
 594336	sub_836ED0	6038	(reliable)	reliable
 594353	sub_837080	6185	(char *)&v4 - (char *)v3	compose
@@ -1474,6 +1488,7 @@ line	function	code	length_expr	kind
 744343	sub_979240	6197	(reliable)	reliable
 749819	sub_986C80	6197	v21 - (_BYTE *)&v20	compose
 749821	sub_986C80	6197	(reliable)	reliable
+750729	sub_9898B0	-1	(dynamic:v8)	dynamic
 756121	sub_994950	8802	0	compose
 756123	sub_994950	8802	(reliable)	reliable
 757405	sub_998DE0	8213	0	compose
@@ -1498,6 +1513,7 @@ line	function	code	length_expr	kind
 761647	sub_9A7C40	7032	(reliable)	reliable
 818586	sub_A15760	6197	v35 - (_BYTE *)&v34	compose
 818588	sub_A15760	6197	(reliable)	reliable
+825877	sub_A28000	-1	(dynamic:v8)	dynamic
 825928	sub_A28230	8063	0	compose
 825930	sub_A28230	8063	(reliable)	reliable
 826608	sub_A29BD0	32101	(char *)&v5 - (char *)v4	compose

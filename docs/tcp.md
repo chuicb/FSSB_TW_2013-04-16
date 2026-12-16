@@ -84,9 +84,11 @@
 - **6750**（R31 新證）：獨立函式 `sub_5FD4F0`（005FD4F0，L347330）`sub_C6E600(6750, 0, v1)` **空殼**組裝（len 0）＋`sub_C6E650(32118, 6750, …)` 送達。
 - **6752**（R31 新證）：`sub_5FD8A0`（005FD8A0，L347394 起）`memcpy(v2, Src, 15)` 15 B 名＋`sub_C6E600(6752, &v3 - v2, v2)` 送達。同簇 `sub_5FD5A0`（L347355）另把 v15 筆×5 DWORD 陣列經內部訊 **10002** 交 UI（非線碼）。
 
-**出站普查（R33，`outbound_table.py`）**：全部 `sub_C6E600(code, len, buf)` 組裝點＋`sub_C6E650(seq, code, …)` 可靠佇列點機械提取——**946 組裝點、410 唯一碼、含可靠佇列共 1,890 點**，全表 [generated/outbound-lanes.tsv](generated/outbound-lanes.tsv)（`--check` 入 gate）。分佈：1000–9999 主域 379 碼、15xxx 形表 19、32xxx 傳輸 7、20000/20002、40001/40002、控制碼 2。**6020/7302＝純出站碼**（客戶端發出、無入站分派——伺服器收方須識）；7200/8071 全域不存在（幻構收案）。`32118`＝`sub_C6E650` 可靠序參非消息碼。
+**出站普查（R33＋R37 修全，`outbound_table.py`）**：全部 `sub_C6E600(code, len, buf)` 組裝點＋`sub_C6E650(seq, code, …)` 可靠佇列點機械提取——**946 組裝點、410 唯一碼、含可靠佇列/轉發/動態徑共 1,906 點**，全表 [generated/outbound-lanes.tsv](generated/outbound-lanes.tsv)（`--check` 入 gate）。分佈：1000–9999 主域 379 碼、15xxx 形表 19、32xxx 傳輸 7、20000/20002、40001/40002、控制碼 2。**6020/7302＝純出站碼**（客戶端發出、無入站分派——伺服器收方須識）；7200/8071 全域不存在（幻構收案）。`32118`＝`sub_C6E650` 可靠序參非消息碼。
 
-**填裝形狀表（R35）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化）。形狀分佈：**multi 397**（多句複合體）、**const-store 273**（單常數——trivial 體如 `v=2`）、empty 196、**field-store 76**（單欄位讀如 `v7=*(this+192)`）、unseen 4（40 行窗內無填裝——巢狀/延後填裝）。const-store＋field-store 共 349 點可直接定案 body。
+**轉發/動態徑（R37 補全）**：12 轉發點（`sub_647D60` 7＋`sub_836BF0` 5——字面碼轉發器，所載 12 碼各另有直送點，零漏碼）＋4 動態徑（`sub_647D60`/`sub_836BF0` 通用尾、`sub_9898B0` GamePractice/`sub_A28000` Game 的**事件序列化驅動送徑**——碼取自緩衝頭 `v8=v13`，非字面）。第五非標準 `sub_C6E650(32118, v144, …)`（L412374，sub_693B40）＝控制碼 2 傳送徑（v144=2 本地載碼），已在普查內。
+
+**填裝形狀表（R35）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化）。形狀分佈：**multi 397**（多句複合體）、**const-store 273**（單常數——trivial 體如 `v=2`）、empty 196、**field-store 76**（單欄位讀如 `v7=*(this+192)`）、unseen 4（40 行窗內無填裝——巢狀/延後填裝：**3001×2（L468783/L468980）、8001（L469150）、8003（L591582）**）。const-store＋field-store 共 349 點可直接定案 body。
 
 **Body 定案表（R36）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——simple 站的機械規格（尺寸源自 deref 型別或 `sizeof` 塊宣告）：**269 規格行**（const 225／memcpy 塊 40／欄位 4）。按碼聚合：**106 碼全定案**（全部組裝站皆有規格——伺服器收方解析器可直接實作）、32 碼部分定案、272 碼待 multi 分析。
 

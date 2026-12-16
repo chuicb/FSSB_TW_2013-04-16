@@ -1651,7 +1651,9 @@ class OutboundTableTest(TestCase):
         data = self.gen.rows()
         compose = [r for r in data if r[4] == 'compose']
         self.assertEqual(len(compose), 946)          # compose sites
-        self.assertEqual(len(data), 1890)            # + reliable pairs
+        self.assertEqual(len(data), 1906)            # + reliable/forward/dynamic
+        self.assertEqual(len([r for r in data if r[4] == 'forward']), 12)
+        self.assertEqual(len([r for r in data if r[4] == 'dynamic']), 4)
         codes = {r[2] for r in compose}
         self.assertEqual(len(codes), 410)            # unique outbound codes
         for code in (2, 1003, 1023, 9302, 6750, 6752, 6020, 7302, 6895,

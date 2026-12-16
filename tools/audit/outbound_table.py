@@ -27,10 +27,14 @@ FILLS = ROOT / 'docs' / 'generated' / 'outbound-fills.tsv'
 BODIES = ROOT / 'docs' / 'generated' / 'outbound-bodies.tsv'
 
 DEF_RE = re.compile(r'^//----- \(00([0-9A-Fa-f]+)\)')
-# sub_C6E600(<code>, <len>, <buf>) — code is always a literal at the call sites
+# sub_C6E600(<code>, <len>, <buf>) — code is a literal at ordinary call sites
 COMPOSE_RE = re.compile(r'sub_C6E600\((\d+), ([^,]+), ([^)]+)\)')
+# sub_C6E600(<var>, …) — dynamic send path (code carried in the buffer head)
+DYNAMIC_RE = re.compile(r'sub_C6E600\((\w+), ')
 # sub_C6E650(<seq>, <code>, ...) — code is the second literal argument
 RELIABLE_RE = re.compile(r'sub_C6E650\((\d+), (\d+),')
+# forwarder helpers: sub_647D60/sub_836BF0(<literal code>, <buf>) wrap C6E600
+FORWARD_RE = re.compile(r'sub_(?:647D60|836BF0)\((\d+),')
 
 
 def rows() -> list[tuple[int, str, int, str, str]]:
@@ -42,15 +46,23 @@ def rows() -> list[tuple[int, str, int, str, str]]:
         if m:
             fn = 'sub_' + m.group(1).upper()
             continue
-        for kind, rx in (('compose', COMPOSE_RE), ('reliable', RELIABLE_RE)):
+        for kind, rx in (('compose', COMPOSE_RE), ('reliable', RELIABLE_RE),
+                         ('forward', FORWARD_RE)):
             m = rx.search(text)
             if m:
                 if kind == 'compose':
                     code, length = int(m.group(1)), m.group(2).strip()
-                else:
+                elif kind == 'reliable':
                     code, length = int(m.group(2)), '(reliable)'
+                else:
+                    code, length = int(m.group(1)), '(forward)'
                 out.append((i, fn, code, length, kind))
                 break
+        else:
+            m = DYNAMIC_RE.search(text)
+            if m and 'sub_C6E600(' in text:
+                out.append((i, fn, -1, '(dynamic:' + m.group(1) + ')',
+                            'dynamic'))
     return out
 
 
@@ -171,7 +183,7 @@ def main() -> int:
     text = render(data)
     fill_text = fills(data)
     body_text = bodies(fill_text)
-    codes = sorted({c for _, _, c, _, _ in data})
+    codes = sorted({c for _, _, c, _, _ in data if c > 0})
     if '--check' in sys.argv:
         for path, want in ((OUTPUT, text), (FILLS, fill_text),
                            (BODIES, body_text)):
