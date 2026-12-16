@@ -1600,3 +1600,24 @@ class ClubFamilyTest(TestCase):
         self.assertIn('v18 == 0', win)
         self.assertIn('31 * i + 2512', win)                        # 4x31B name slots
         self.assertIn('v15, 998,', win)                            # internal message
+
+    def test_6752_6750_trigger_chain(self):
+        head = '\n'.join(self.src[618820:618975])
+        self.assertIn('case 6u:', head)                          # UI event dispatch
+        send = '\n'.join(self.src[625310:625335])
+        self.assertIn('sub_87BED0(this)', send)                  # this+270 branch
+        self.assertIn('sub_5FD4F0();', send)                     # empty path
+        b4b0 = '\n'.join(self.src[627209:627235])
+        self.assertIn('sub_5FD8A0(this + 49);', b4b0)            # 15B name at +49
+        self.assertIn('*(this + 48) == 7', b4b0)                 # mode tail
+        self.assertIn('*(this + 48) == 8', b4b0)
+
+    def test_6835_batch_delta_wire(self):
+        win = '\n'.join(self.src[930999:931075])
+        self.assertIn('v14 = *(_DWORD *)a1;', win)                # N count
+        self.assertIn('for ( i = 0; i < v14; ++i )', win)
+        self.assertIn('memcpy(Str2, Src, 0xFu);', win)            # 15B name
+        self.assertIn('sub_5A8980(v4, Str2)', win)                # name lookup
+        self.assertIn('if ( (int)j >= SLODWORD(v7) )', win)       # outer count
+        self.assertIn('k < SLODWORD(v8)', win)                    # inner count
+        self.assertIn('+ v11;', win)                              # accumulate delta

@@ -550,4 +550,22 @@ wire 佈局唯一、消費語意按層；不得以單層讀取量代他層（[pa
 
 **9301（sub_5FCCF0，L347007，13 層共用）**：首 dword 子型 v29（L347038）；非零進 switch（1/2/4/5＝UI 提示文案如 `T_MSG_SWEARREPORT_03`）；**子型 0**＝本地組裝路徑（sprintf 名＋`sub_AD46C0` 解析正文），組裝 15B 名＋4B 長度＋變長正文後**回送 9302**（見 [tcp.md](tcp.md) 出站節）。**9303（sub_5FD2F0，L347190，14 層共用）**：twin 結構，子型 v27＝**0/1/4/6/7** 全為檢舉結果提示（`T_MSG_SWEARREPORT_02/03/05/13/14`、default→`_04`）。**6750 空殼送達**由獨立函式 `sub_5FD4F0`（L347330）發出（`sub_C6E600(6750, 0, v1)`＋`sub_C6E650(32118, …)`）；同簇 **6752**（15B 名）由 `sub_5FD8A0` 發出、`sub_5FD5A0` 把 v15 筆×5 DWORD 陣列經內部訊 10002 交 UI（見 [tcp.md](tcp.md) 出站節）。
 
+**觸發鏈（R32）**：UI 事件 5/6 → `sub_86DF90`（0086DF90，L618820 事件 switch）→ `sub_87BEA0`（0087BEA0，L625310）按 **this+270** 分支：非零→`sub_8804B0`（L627209：this+279==0 時 `sub_5FD8A0(this+49)` 送 6752——15B 名在 **this+49**（dword 單位），再按 this+48==7/8 走模式尾段）；零→`sub_5FD4F0()` 送 6750 空殼。
+
+### 6835 全解（R32，B0 族半深件收案）
+
+`sub_B0D500`（00B0D500，L930999）＝**批量數值累加包**：
+
+```
+dword N                                 # 名單筆數（*a1）
+N × (15B name                           # sub_5A8980 名查人（v12=player）
+     dword outer                        # 外計數（j 迴圈）
+     outer × (dword inner               # 內計數（k 迴圈）
+              inner × (dword slot       # 28*slot 定 stat 區
+                       dword sub        # 4*sub 定欄位
+                       float delta)))   # player[108+28*slot+4*sub] += delta
+```
+
+計數以 dword 位型進 float 型局部（`SLODWORD` 取位型——反編譯型別假象，線上即 4B 整數）；`delta` 為真 float **累加**進玩家 stat 塊（`result+108`、0x230 區）。R24「sub_5A8980=GamePlayGround 子分派」標籤在本用法為**名查人助手**——用途依呼叫點，勿單標。
+
 主線出站實證（含 R31 的 9302/6750）統一收錄於 [tcp.md](tcp.md) 出站節；副線出站見 [secondary.md](generated/secondary.md)。
