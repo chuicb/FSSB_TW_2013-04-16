@@ -90,7 +90,7 @@
 
 **填裝形狀表（R35）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化）。形狀分佈：**multi 397**（多句複合體）、**const-store 273**（單常數——trivial 體如 `v=2`）、empty 196、**field-store 76**（單欄位讀如 `v7=*(this+192)`）、unseen 4（40 行窗內無填裝——巢狀/延後填裝：**3001×2（L468783/L468980）、8001（L469150）、8003（L591582）**）。const-store＋field-store 共 349 點可直接定案 body。
 
-**Body 定案表（R36）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——simple 站的機械規格（尺寸源自 deref 型別或 `sizeof` 塊宣告）：**269 規格行**（const 225／memcpy 塊 40／欄位 4）。按碼聚合：**106 碼全定案**（全部組裝站皆有規格——伺服器收方解析器可直接實作）、32 碼部分定案、272 碼待 multi 分析。
+**Body 定案表（R36＋R38 擴）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——機械規格（尺寸源自 deref 型別、`sizeof` 塊宣告、陣列槽序、游標別名）：**508 規格行**（const 225／陣列序列 185／游標單值 54／memcpy 塊 40／欄位 4）。按碼聚合：**174 碼全定案**（全部組裝站皆有規格——伺服器收方解析器可直接實作）、29 碼部分定案、207 碼待深挖（複合填裝/巢狀延後）。
 
 ## 3. 主線 S→C：分派入口、轉交與讀取
 

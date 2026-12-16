@@ -1646,6 +1646,7 @@ class OutboundTableTest(TestCase):
         self.assertEqual(self.gen.bodies(fills), bodies)
         specd = {r.split('\t')[1] for r in bodies.splitlines()[1:]}
         self.assertGreaterEqual(len(specd), 130)   # codes with >=1 spec site
+        self.assertGreaterEqual(len(bodies.splitlines()) - 1, 500)  # spec rows
 
     def test_census_shape(self):
         data = self.gen.rows()

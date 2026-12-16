@@ -115,6 +115,8 @@ DECL_ANY = re.compile(r'\b(?:int|char|_BYTE|_DWORD|void|size_t|unsigned|float|'
                       r'bool|__int16|_WORD|short|BYTE)\s+\*?(\w+)\s*[;[]')
 MEMCPY_RE = re.compile(r'^memcpy\((\w+), (\w+) \+ (\d+), sizeof\(\1\)\);$')
 MEMCPY_SRC_RE = re.compile(r'^memcpy\((\w+), (\w+), sizeof\(\1\)\);$')
+CURSOR_RE = re.compile(r'^(\w+) = \(bool \*\)&(\w+);$')
+ARRAY_RE = re.compile(r'^(\w+)\[(\d+)\] = (.+);$')
 
 
 def _decl_size(lines: list[str], n: int, name: str) -> int | None:
@@ -140,11 +142,11 @@ def bodies(fills_text: str) -> str:
     out = ['line\tcode\tsize\tspec']
     for row in fills_text.splitlines()[1:]:
         line_s, code, _buf, shape, stmts = row.split('\t', 4)
-        if shape not in ('const-store', 'field-store'):
+        if shape not in ('const-store', 'field-store', 'multi'):
             continue
         n = int(line_s)
         stmt = stmts.split(' ⏐ ')[0]
-        m = CONST_RE.match(stmt)
+        m = CONST_RE.match(stmt) if shape == 'const-store' else None
         if m:
             name, value = m.groups()
             size = None
@@ -159,14 +161,15 @@ def bodies(fills_text: str) -> str:
             if size:
                 out.append(f'{n}\t{code}\t{size * 8}\tconst {value}')
             continue
-        m = FIELD_RE.match(stmt)
+        m = FIELD_RE.match(stmt) if shape != 'multi' else None
         if m:
             name, typ, off = m.groups()
             size = TYPE_SIZE.get(typ)
             if size:
                 out.append(f'{n}\t{code}\t{size * 8}\tthis+{off}')
                 continue
-        m = MEMCPY_RE.match(stmt) or MEMCPY_SRC_RE.match(stmt)
+        m = (MEMCPY_RE.match(stmt) or MEMCPY_SRC_RE.match(stmt)
+             ) if shape != 'multi' else None
         if m:
             name = m.group(1)
             size = _decl_size(lines, n, name)
@@ -175,6 +178,21 @@ def bodies(fills_text: str) -> str:
                     out.append(f'{n}\t{code}\t{size * 8}\tblock this+{m.group(3)}')
                 else:
                     out.append(f'{n}\t{code}\t{size * 8}\tblock {m.group(2)}')
+                continue
+        stmts_all = stmts.split(' ⏐ ')
+        m = CURSOR_RE.match(stmts_all[0]) if stmts_all else None
+        if m and len(stmts_all) == 2:
+            alias, base = m.groups()
+            m2 = re.match(re.escape(base) + r' = (.+);$', stmts_all[1])
+            if m2:
+                out.append(f'{n}\t{code}\t32\tvalue {m2.group(1)}')
+                continue
+        arr = [ARRAY_RE.match(s) for s in stmts_all]
+        if arr and all(arr) and len({a.group(1) for a in arr}) == 1:
+            idxs = [int(a.group(2)) for a in arr]
+            if idxs == list(range(len(idxs))):
+                exprs = ','.join(a.group(3)[:40] for a in arr)
+                out.append(f'{n}\t{code}\t{32 * len(arr)}\tarr[{len(arr)}]: {exprs}')
     return '\n'.join(out) + '\n'
 
 
