@@ -692,3 +692,43 @@ class Case1LayoutTest(TestCase):
         window = '\n'.join(self.lines[930573:930591])  # Observer item loop
         self.assertIn('v50 = *(_DWORD *)Src;', window)
         self.assertIn('sub_45D420(', window)  # list insert after the single read
+
+
+class TailDivergenceTest(TestCase):
+    """6030 tail divergence + 6835 agreement + read-only phase +4760 — see
+    docs/peer.md §11「6030/6835 副本對照與 +4760 相位」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_6030_tail_klist_general_only(self):
+        general = '\n'.join(self.lines[467487:467503])   # sub_70FC30
+        observer = '\n'.join(self.lines[931188:931197])  # sub_B0D6D0
+        self.assertIn('Str1[k + 4] = *(_DWORD *)Src;', general)
+        self.assertIn('v23[1732] = v22;', general)
+        self.assertIn('sub_B0DE10(v28);', observer)
+        self.assertNotIn('Str1[k + 4]', observer)
+
+    def test_6030_per_item_agreement(self):
+        for window in ('\n'.join(self.lines[467401:467445]),   # sub_70FC30
+                       '\n'.join(self.lines[931123:931165])):  # sub_B0D6D0
+            self.assertIn('0xFu);', window)          # 15 B name
+            self.assertIn('j < 14', window)          # 14 d array
+            self.assertEqual(window.count('Src = (char *)Src + 1;'), 2)
+
+    def test_6835_three_copies_agree(self):
+        for window in ('\n'.join(self.lines[467288:467312]),   # sub_70FA50
+                       '\n'.join(self.lines[870917:870941]),   # sub_A8BD00
+                       '\n'.join(self.lines[931025:931052])):  # sub_B0D500
+            self.assertIn('0, 0x230u);', window)          # memset 20x7
+            self.assertIn('28 * LODWORD(', window)        # sparse triplet write
+
+    def test_phase_4760_is_read_only(self):
+        self.assertNotIn('4760) = ', self.blob)  # zero direct writes
+        self.assertIn('4760) == 1', self.blob)   # phase gates are reads
+        self.assertIn('4760) == 2', self.blob)
+        window = '\n'.join(self.lines[138373:138430])  # sub_447BA0 camera selector
+        self.assertIn('v4 == 1', window)
+        self.assertIn('v4 == 2', window)
