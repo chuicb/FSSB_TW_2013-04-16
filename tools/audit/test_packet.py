@@ -1,0 +1,156 @@
+"""Packet wire codec tests: byte maps, key schedule, tag counters, and round-trips."""
+
+from unittest import TestCase
+
+import packet_wire as pw
+from client import source
+
+
+def wire(skey=0x12345678, ckey=0x9ABCDEF0):
+    return pw.TCPWire(skey, ckey)
+
+
+class KeySchedule(TestCase):
+    def test_cs_key_and_counters(self):
+        w = wire()
+        self.assertEqual(w.cs_key, 0x88888888)
+        self.assertEqual(w.c_init, 0x444)
+        self.assertEqual(w.s_init, 0x888)
+
+    def test_stream_keys(self):
+        w = wire()
+        self.assertEqual((w.c1, w.c2, w.c3, w.c4), (0x11, 0x1111, 0x11, 0x111114D5))
+        self.assertEqual((w.s1, w.s2, w.s3, w.s4), (0xBB, 0xBBBB, 0x77, 0xE891A2B3))
+
+    def test_genkey_rotation(self):
+        w = wire(0x12345678, 0)
+        mixed = (0x1DA2C7 ^ 0x12345678) & 0xFFFFFFFF
+        self.assertEqual(w.key, ((mixed >> 7) | (mixed << 25)) & 0xFFFFFFFF)
+
+    def test_first_tags(self):
+        w = wire()
+        self.assertEqual((w.c_init + 1) ^ w.cs_key, 0x88888CCD)
+        self.assertEqual((w.s_init + 1) ^ w.cs_key, 0x88888001)
+
+    def test_udp_keys_are_fixed(self):
+        self.assertEqual(pw.udp_keys(), (0x1A, 0x5541, 0x55, 0x541AA000))
+
+
+class WireMaps(TestCase):
+    def test_c_stream_header_bytes(self):
+        pkt = wire().encode_c(1003, b'\x01\x02\x03')
+        self.assertEqual(pkt.hex(), 'cdfa888c11881212101312')
+        self.assertEqual(pkt[0], 0xCD)          # tag[0]
+        self.assertEqual(pkt[3], 0x8C)          # tag[1]
+        self.assertEqual(pkt[2], 0x88)          # tag[2]
+        self.assertEqual(pkt[5], 0x88)          # tag[3]
+
+    def test_s_stream_header_bytes(self):
+        pkt = wire().encode_s(2001, b'\x01\x02\x03')
+        self.assertEqual(pkt.hex(), 'bc88b801bb886a80bab974')
+
+    def test_both_streams_place_tag3_at_wire5(self):
+        c = wire().encode_c(1, b'')
+        s = wire().encode_s(1, b'')
+        self.assertEqual(c[5], ((0x445 ^ 0x88888888) >> 24) & 0xFF)  # c 流首 tag
+        self.assertEqual(s[5], ((0x889 ^ 0x88888888) >> 24) & 0xFF)  # s 流首 tag
+
+    def test_wire_maps_match_documented_tables(self):
+        self.assertEqual(pw.WIRE_C[1], ('cmd.lo ^ c2_key', '編碼前框 [4]'))
+        self.assertEqual(pw.WIRE_C[7], ('len.lo ^ c2_key', '編碼前框 [6]'))
+        self.assertEqual(pw.WIRE_S[2], ('len.lo ^ s2_key', '編碼前框 [6]'))
+        self.assertEqual(pw.WIRE_S[0], ('cmd.hi ^ s2_key', '編碼前框 [5]'))
+
+
+class RoundTrip(TestCase):
+    def test_c_and_s_all_body_lengths(self):
+        for skey, ckey in ((0x12345678, 0x9ABCDEF0), (1, 2), (0, 0), (0xFFFFFFFF, 0xFFFFFFFF)):
+            client, server = wire(skey, ckey), wire(skey, ckey)
+            for n in range(25):
+                body = bytes((i * 7 + 3) & 0xFF for i in range(n))
+                self.assertEqual(server.decode_c(client.encode_c(1003, body)), ('ok', 1003, body))
+                self.assertEqual(client.decode_s(server.encode_s(2001, body)), ('ok', 2001, body))
+
+    def test_streams_interleave_independently(self):
+        client, server = wire(), wire()
+        for i in range(5):
+            self.assertEqual(server.decode_c(client.encode_c(i, b'x' * i))[0], 'ok')
+            self.assertEqual(client.decode_s(server.encode_s(100 + i, b'y' * i))[0], 'ok')
+
+    def test_tail_xor_uses_stacked_keys(self):
+        # body 3 B: first 2 bytes with c2, third with c3 — both XORs must land.
+        w = wire()
+        body = b'\xff\xff\xff'
+        pkt = w.encode_c(1, body)
+        k2, k3 = 0x1111, 0x11  # c2/c3 初值；k4 不影響 3-byte 尾
+        self.assertEqual(pkt[8] ^ (k2 & 0xFF), 0xFF)
+        self.assertEqual(pkt[9] ^ (k2 >> 8), 0xFF)
+        self.assertEqual(pkt[10] ^ k3, 0xFF)
+
+    def test_evolution_after_two_packets(self):
+        w = wire()
+        w.encode_c(0, b'')
+        w.encode_c(0, b'')
+        self.assertEqual((w.c1, w.c2, w.c3, w.c4), (0x1C, 0x1114, 0x24, 0x11111CD4))
+        self.assertEqual(w.c_inc, [7, 3, 0xB, 0x401])
+        self.assertEqual(w.s1, 0xBB)  # s 流未動
+
+    def test_bad_tag_rejected_and_counter_moves(self):
+        client, server = wire(7, 9), wire(7, 9)
+        bad = bytearray(client.encode_c(5, b'ab'))
+        bad[3] ^= 1
+        self.assertEqual(server.decode_c(bytes(bad))[0], 'badtag')
+        self.assertEqual(server.c_recv, client.c_send)
+        self.assertEqual(server.c_recv, client.c_init + 1)
+
+    def test_short_frames(self):
+        client, server = wire(7, 9), wire(7, 9)
+        pkt = client.encode_c(5, b'abcd')
+        self.assertEqual(server.decode_c(pkt[:7])[0], 'short')
+        self.assertEqual(server.decode_c(pkt[:10])[0], 'short')
+
+    def test_plain_mode_frame_keeps_id_at_four(self):
+        # m_bDecrypt=0 時 DecodePacket 直接讀 [4..5]；編碼前框的形狀。
+        frame = bytes(4) + (1003).to_bytes(2, 'little') + (3).to_bytes(2, 'little') + b'abc'
+        self.assertEqual(int.from_bytes(frame[4:6], 'little'), 1003)
+        self.assertEqual(int.from_bytes(frame[6:8], 'little'), 3)
+
+
+class Evidence(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = '\n'.join(source())
+
+    def test_initialize_instance_signature(self):
+        self.assertIn('CTCPPacketCoder::InitializeInstance(int this, int skey, int ckey)', self.text)
+
+    def test_recovered_constants_present(self):
+        for needle in (
+            '*(_DWORD *)(this + 152) = 1942215;',
+            '*(_DWORD *)(this + 164) = 25;',
+            '*(_DWORD *)(this + 176) = 7;',
+            '*(_BYTE *)(this + 248) = 5;',
+            '*(_WORD *)(this + 250) = 1;',
+            '*(_BYTE *)(this + 252) = 9;',
+            '*(_DWORD *)(this + 264) = 1023;',
+            '*(_BYTE *)(this + 268) = 31;',
+            '*(_WORD *)(this + 270) = 12;',
+            '*(_BYTE *)(this + 276) = 3;',
+            '*(_DWORD *)(this + 280) = 11;',
+            '*(_DWORD *)(this + 292) = 5;',
+            '*(_DWORD *)(this + 312) = 21;',
+            '*(_DWORD *)(this + 364) = 27;',
+            '*(_DWORD *)(this + 368) = 5;',
+        ):
+            self.assertIn(needle, self.text)
+
+    def test_tag_counter_inits(self):
+        self.assertIn('*(_DWORD *)(this + 144) = *(_DWORD *)(this + 84) & 0xFFF;', self.text)
+        self.assertIn('result = *(_DWORD *)(this + 144) ^ 0xCCC;', self.text)
+
+    def test_evolution_in_both_functions(self):
+        self.assertIn('*(_DWORD *)(this + 104) += (*(_DWORD *)(this + 264))++', self.text)
+        self.assertIn('*(_DWORD *)(this + 132) += (*(_DWORD *)(this + 280))++', self.text)
+
+    def test_checktag_failure_log(self):
+        self.assertIn('LogOut_CheckTag_Failed', self.text)
