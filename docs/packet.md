@@ -11,7 +11,7 @@
 | 欄位/組裝 | `B_BUF_*`、`B_P2P_*` 逐欄 memcpy | 畫面與場上邏輯 | `old_sourcefile/PacketDef.h` |
 | 編碼前的框 | 8-byte：`[0..3]` 零、`[4..5]` ID、`[6..7]` body 長、`[8..]` body | `C72AF0`/`C72330` 與 coder 之間 | [tcp.md §1](tcp.md#8-bytes-是編碼前的封裝不保證是線上明文) |
 | TCP 線上 | 8-byte 亂序標頭（4 個 tag 位元組）＋逐塊 XOR body | socket 對端 | [packet-wire.md](generated/packet-wire.md) |
-| UDP 線上 | 20-byte 固定欄位逐欄 XOR＋同規則 body | P2P socket 對端 | [packet-wire.md](generated/packet-wire.md) |
+| UDP 線上 | 20-byte 固定欄位逐欄 XOR＋同規則 body | P2P socket 對端 | [packet-wire.md](generated/packet-wire.md) · [udp-client.md](generated/udp-client.md) |
 
 一次 `recv` 不是一個應用訊息：接收端先在 0x8000 環狀緩衝掃框長（`C78660`），跨尾端複製後才交給上層。編碼前的框是**記憶體形狀**，不是線上明文——線上是 coder 的輸出。
 
@@ -27,7 +27,7 @@
 
 ## 3. UDP 與場上
 
-`CUDPPacketCoder` **不亂序**：20-byte 頭固定欄位（CertCode、Command、PacketType、PacketID、SendTime、PeerID、DelaySimulateTime、DataLength）逐欄 XOR，body 規則同 TCP 但用 m_Key1..4 且**不演化**。金鑰寫死：`m_KeySrc0 = 28109`、`m_KeySrc1 = 17459`，shifts 與 c 流相同——原始碼裡那句韓文「之後再改 key」的 TODO 從未執行。[場上訊息](peer.md)的 C2H/H2C 編號（`PacketDef.h` 的 1000–1060、1200–1201、2001）走這條；Reliable/Ack 的重送策略未審。
+`CUDPPacketCoder` **不亂序**：20-byte 頭固定欄位（CertCode、Command、PacketType、PacketID、SendTime、PeerID、DelaySimulateTime、DataLength）逐欄 XOR，body 規則同 TCP 但用 m_Key1..4 且**不演化**。金鑰寫死：`m_KeySrc0 = 28109`、`m_KeySrc1 = 17459`，shifts 與 c 流相同——原始碼裡那句韓文「之後再改 key」的 TODO 從未執行。[場上訊息](peer.md)的 C2H/H2C 編號（`PacketDef.h` 的 1000–1060、1200–1201、2001）走這條；[CUDPClient 的可靠層](generated/udp-client.md)另審：`Send_DPM` 雙包法（前包隨本包同批再送、PacketID 1..65534 去重、0 號不處理、只客戶端→Host）＋可靠/不可靠兩條送徑（`InSendQueue` 排隊重傳 vs 直送）；重傳計時與 Ack 格式在佚失的 `CReliableSender`，**不可還原**。
 
 ## 4. PacketDef.h 對讀
 
@@ -41,4 +41,4 @@
 ## 5. 對讀與限制
 
 * `old_sourcefile/CTCPPacketCoder.cpp` 與受審版互為**鏡像**：它是連線另一端的實作，`EncodePacket` 的亂序恰好是受審版 `DecodePacket` 的反函數。欄位命名對調（那邊的 `s_tag`＝這邊的送出計數），不能照名字對號入座。
-* 全部為靜態證據：沒有實機封包樣本，不證明伺服器版本、計數在重連後的續用、UDP Reliable/Ack 行為或 `Encryption.h` 其餘常數的用途。本文檔**不是連線器**，也不提供繞過認證的方法。
+* 全部為靜態證據：沒有實機封包樣本，不證明伺服器版本、計數在重連後的續用、UDP 重傳計時/Ack 格式（`CReliableSender` 等依賴檔佚失）或 `Encryption.h` 其餘常數的用途。本文檔**不是連線器**，也不提供繞過認證的方法。

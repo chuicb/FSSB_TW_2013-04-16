@@ -226,3 +226,54 @@ class HandshakeKeyTest(TestCase):
         src = '\n'.join(source())
         self.assertIn('*a1 = 1161474809;', src)
         self.assertIn('*a2 = 394193426;', src)
+
+
+class DPMModelTest(TestCase):
+    """CUDPClient::Send_DPM double-send arithmetic — see tools/audit/udp_client.py."""
+
+    @classmethod
+    def setUpClass(cls):
+        import udp_client
+        cls.uc = udp_client
+
+    def _run(self, n, losses=()):
+        tx = self.uc.DPMSender()
+        rx = self.uc.DPMReceiver()
+        calls = [tx.send(bytes([i])) for i in range(1, n + 1)]
+        for i, call in enumerate(calls):
+            if i not in losses:
+                rx.accept(call)
+        return rx.delivered
+
+    def test_ids_wrap_and_skip_zero(self):
+        tx = self.uc.DPMSender()
+        self.assertEqual(tx.gen(), 1)
+        tx.pid = 65534
+        self.assertEqual(tx.gen(), 1)  # >65534 → 1, never 0
+        self.assertNotEqual(tx.gen(), 0)
+
+    def test_no_loss_delivers_each_id_once(self):
+        delivered = self._run(5)
+        self.assertEqual([pid for pid, _ in delivered], [1, 2, 3, 4, 5])
+
+    def test_single_call_loss_recovers_all(self):
+        for lost in range(1, 5):
+            delivered = self._run(6, losses={lost})
+            self.assertEqual([pid for pid, _ in delivered], [1, 2, 3, 4, 5, 6], f'lost call {lost}')
+
+    def test_two_consecutive_losses_drop_middle_only(self):
+        delivered = self._run(6, losses={2, 3})
+        self.assertEqual([pid for pid, _ in delivered], [1, 2, 4, 5, 6])
+
+    def test_duplicate_first_copy_wins(self):
+        tx = self.uc.DPMSender()
+        rx = self.uc.DPMReceiver()
+        call = tx.send(b'first')
+        rx.accept(call)
+        rx.accept(call)  # redelivery of the same call
+        self.assertEqual(rx.delivered, [(1, b'first')])
+
+    def test_facts_pinned_to_surviving_files(self):
+        texts = {name: self.uc.artifact(name) for name in self.uc.DIGESTS}
+        for area, claim, needle, src in self.uc.FACTS:
+            self.assertIn(needle, texts[src], f'{area}: {claim}')
