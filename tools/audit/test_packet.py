@@ -477,3 +477,64 @@ class ObserverConfigTest(TestCase):
         self.assertIn('(*this + 252)', pump)
         teardown = '\n'.join(self.lines[827773:827776])  # L827773–L827775
         self.assertIn('sub_B0B210(v4);', teardown)
+
+
+class ObserverFeedersTest(TestCase):
+    """Main-line feeder messages into CObserverSystem — see docs/peer.md §7
+    「主線餵入器：觀戰視角的房間與名冊」: 4010/6017/6030/6835/6896/7301/8070."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_lobby_dispatch_feeder_cases(self):
+        window = '\n'.join(self.lines[454310:454645])
+        for label in ('case 4010:', 'case 6017:', 'case 6835:', 'case 6896:',
+                      'case 8070:', 'case 7301:'):
+            self.assertIn(label, window, label)
+
+    def test_process_roomuserlist_identity(self):
+        self.assertIn('"ObserverSystem.cpp", "CObserverSystem::Process_RoomUserList"',
+                      self.lines[930524])
+        self.assertIn('[ObserverSystem] RoomUser Count : %d', self.lines[930819])
+
+    def test_roomuserlist_type_order(self):
+        window = '\n'.join(self.lines[930743:930834])  # L930743–L930833
+        self.assertLess(window.index('case 2:'), window.index('case 3:'))
+        self.assertLess(window.index('case 3:'), window.index('case 4:'))
+        self.assertIn('*k = 1;', window)  # type 0 marks every user present
+
+    def test_initialgame_per_user_fields(self):
+        window = '\n'.join(self.lines[931146:931166])  # L931146–L931165
+        self.assertLess(window.index('((_BYTE *)v25 + 712)'), window.index('((_BYTE *)v25 + 713)'))
+        self.assertLess(window.index('((_BYTE *)v25 + 713)'), window.index('+ 179)'))
+        self.assertIn('v25[4 * j + 52] = *(_DWORD *)Src', window)  # 14-dword mirror
+        self.assertIn('v36 + 4 * j + 40', window)  # local-player copy at session+4056
+
+    def test_matrix_clear_then_accumulate(self):
+        self.assertIn('memset((void *)(result + 108), 0, 0x230u)', self.lines[931030])
+        self.assertIn('v12[28 * LODWORD(v9) + 108 + 4 * LODWORD(v10)]', self.lines[931048])
+
+    def test_ack_6895_from_observer(self):
+        self.assertIn('result = sub_C6E600(6895, 0, v1);', self.lines[931376])
+
+    def test_6744_gated_pairs(self):
+        split6030 = '\n'.join(self.lines[454399:454410])
+        self.assertIn('sub_B0D6D0(', split6030)
+        self.assertIn('sub_70FC30(', split6030)
+        split6835 = '\n'.join(self.lines[454570:454578])
+        self.assertIn('sub_B0D500(', split6835)
+        self.assertIn('sub_70FA50(', split6835)
+
+    def test_change_matrix_gate(self):
+        window = '\n'.join(self.lines[931340:931356])  # L931340–L931355
+        self.assertLess(window.index('++*((_WORD *)v4 + 1);'), window.index('*v4 = v12;'))
+
+    def test_packetdef_names_for_feeders(self):
+        defs = (Path(__file__).resolve().parents[2] / 'old_sourcefile/PacketDef.h'
+                ).read_text(encoding='latin-1')
+        for name, value in (('S2C_ROOM_INFO_IN_ROOM', '4010'), ('S2C_TEAM_MEMBER_RES', '6017'),
+                            ('S2C_INITIALGAME_REQ', '6030'), ('S2C_TEAM_INFO_IN_ROOM', '7301')):
+            line = next(ln for ln in defs.splitlines() if name in ln)
+            self.assertTrue(line.rstrip().endswith(value), line)

@@ -214,3 +214,31 @@ ENet 另有自己的命令處理，L1110481、1111598、1111610 起見低位索�
 ### 67xx 送端的觸發點
 
 `CInterfaceLayer_MySpecialTeam::sub_7728C0`（007728C0，L509982）是 UI 事件分派器（`a2`＝事件號）：事件 **1** payload byte≠0 → `sub_76D770(1)` 送 `6717(1)`；事件 **3** payload dword≠0 → `sub_76D6C0()` 送空 `6707`（L510006–510019）。初始化 burst（`6737→6721→6723`）見上節；`6709`／`6719`／`6486` 仍是單點包裝，無進一步事件源。**67xx 全族沒有收端**，語意只到「UI 事件非零才送」為止，不推內容含義。
+
+## 7. 主線餵入器：觀戰視角的房間與名冊
+
+R7 的 8066/8072 只解決「連上副線」。比賽怎麼被看見，靠的是主線另外**七支餵入器**——一般訊息在三個 UI 層各有副本，觀戰時改走 `CObserverSystem` 單例。命名依 `PacketDef.h`；6835/6895/6896/8070 無定義名。
+
+| 訊息 | PacketDef 名 | 觀戰處理器 | body | 動作 |
+|---|---|---|---|---|
+| 4010 | `S2C_ROOM_INFO_IN_ROOM` | `sub_B0CDE0` | 91 B 頭（33 B＋17 B 雙名）＋12 B×n 記錄＋8 B＋3 d〔+4 條件〕 | session+7240 旗（`+3888 % 100 ≠ 2` 且尾 dword≠0）、+4752/+4768；第 7 段 dword==1→UI 命令 2 |
+| 6017 | `S2C_TEAM_MEMBER_RES` | `CObserverSystem::Process_RoomUserList`（L930524） | `[4B 型][4B 槽]`＋型別 payload | 見下表 |
+| 6030 | `S2C_INITIALGAME_REQ` | `sub_B0D6D0` | `[4B n]`＋n×113 B＋4 B | 每客欄位＋14 d 屬性鏡像（同名→session+4056 起複寫）、+108 起 20×7 矩陣換值、雙桶同隊旗（sub_549350 +32/+36）、收尾送空 **6895** |
+| 6835 | – | `sub_B0D500` | `[4B n]`＋n×(15 B 名＋嵌套三元組) | 該客 +108 起 20×7 浮點矩陣**先清後累加**（列 28 B、欄 4 B） |
+| 6896 | – | `sub_B0E380` | 循 +169 名單逐客：3×3 d＋`w`＋k×(`b`＋3 d) | 名單由 6030 附著（`sub_59A800`），6896 只按**清單序**更新 |
+| 7301 | `S2C_TEAM_INFO_IN_ROOM` | `sub_B0D220` | 107 B：雙 33 B 名＋`d×3`×2＋`b`＋4 d | UI 對戰卡（雙名、雙分數 `sub_6ECE50`）；session+5708≠0 才作用 |
+| 8070 | – | `sub_B0DE60` | 首 dword＋… | ≠0→widget 虛表 +160（8 KB scratch）；=0→四條層命令（Interface 4／Render 1／Logic 1／Interface 1），並置 Lobby 層 +160=1 |
+
+**6017 五型**（`type` dword）：**0**＝全體 `*k=1` 在席標；**1**＝全量房客（15 B 名＋槽＋欄位序列＋變長清單＋17 B＋6 d＋6 d；缺名則建 `DGrpActor` 0x788 B 掛 +720，並寫 `"[ObserverSystem] RoomUser Count"` 日誌路徑）；**2**＝更新（15 B＋7 d＝43 B）；**3**＝移除（15 B 名＋DGrpActor 解構＋出表）；**4**＝清房（迭代全表、解構、逐名出表、`sprintf("[ObserverSystem] RoomUser Count : %d")` 後送出日誌 L930819）。`type==0` 走 else 分支（L930833 全標）。
+
+### 分流與重複消費層
+
+6030／6835 按 session **+6744** 分流：0→`sub_70FC30`／`sub_70FA50` 一般 UI 路徑，≠0→觀戰處理器（L454399–454408、L454570–454577）。4010/6017/6896/7301/8070 **不設閘**直入觀戰系統——未觀戰時它們同樣寫 session 欄位。同一訊息的多層副本：6017 另有 `CInterfaceLayer_Room::Process_RoomUserList`（L579312）與 `CInterfaceLayer_VSLobby::Process_RoomUserList`（L880605）；**6895 空 ACK 各層各送**（L475752／L599882／L888957／觀戰 `sub_B0E2D0` L931376）。三層分派器＝`CInterfaceLayer_Lobby::sub_6F4690`、`CInterfaceLayer_TournamentMatchList::sub_8B7850`、`CInterfaceLayer_TOTournamentWholeList::sub_8C8540`。
+
+### 12×12 變化偵測矩陣：9009 的閘
+
+`sub_B0AEE0` 連線後把 +100 起 144 格（48 B 列、4 B 欄）重填 `720895`＝`0x000B00FF`（值對 (0xFF,0x00)、計數 11）。`sub_B0E060`（L931345–931354）讀 4 `w`＋5 `d`，以 `v8,v5 < 12` 定格 `this+48*v8+4*v5+100`：兩 byte 同值且計數<6→計數++、回 0（抑制）；異值→計數<6 折半否則清 0、換值、回 1（送出）。`sub_B0BD80`（9009 送端）先過這道閘，**有變化才送**。
+
+### 6895：名冊套用後的空 ACK
+
+`sub_C6E600(6895, 0, buf)`＝鎖 `C6ED30`＋`sub_C72AF0` **即送**＋解鎖。各單送包裝的 `C6E650(32118, id, …)` 尾綴守衛變數恆 0（IDA「conditional optimized away」逐支註記），**只有 C72AF0 路徑會發出**。67xx 族與 6895 同型。
