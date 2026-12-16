@@ -488,7 +488,7 @@
 | 收發分派全表 | [dispatch-layers.tsv](generated/dispatch-layers.tsv)、[peer.md §17](peer.md#17-主線消息分派全表收發分派收官)、`DispatchTableTest` |
 | 主線送出/接收/缺口 | [primary-send](generated/primary-send.md)/[primary-receive](generated/primary-receive.md)/[receive-gaps](generated/receive-gaps.md)/[opcodes](generated/opcodes.md)/[secondary](generated/secondary.md) |
 | 消息家族機制 | [peer.md §7–§16](peer.md)（餵入器、副本對照、逐客塊、隊旗、命名、特效鏈） |
-| 流程實例 | [flows.md](flows.md)、[packet.md](packet.md)（按層分辨） |
+| 流程實例 | [flows.md](flows.md)（含[連線握手與房客名冊跨層全鏈](flows.md#7-端到端實例連線握手與房客名冊跨層全鏈)）、[packet.md](packet.md)（按層分辨） |
 | 結構復原等級 | [missing-structures.md](missing-structures.md) 四級復原＋收官盤點 |
 | 完整性保證 | `test_packet.py`（真源錨全測）＋`AnchorAuditTest`（歷史行號錨常駐）＋`dispatch_table.py --check` |
 

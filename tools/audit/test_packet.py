@@ -1273,3 +1273,28 @@ class DesignPackTest(TestCase):
         self.assertIn('### 8.1 實作順序', section)
         self.assertIn('sub_C72710', section)  # end-to-end flow anchors
         self.assertIn('dispatch-layers.tsv', section)
+
+
+class FlowInstanceTest(TestCase):
+    """End-to-end flow instances — see docs/flows.md §7「連線握手與房客名冊」."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.doc = (root / 'docs' / 'flows.md').read_text(encoding='utf-8')
+
+    def test_chain_narrative(self):
+        section = self.doc.split('## 7. 端到端實例', 1)[1]
+        for needle in (
+            'sub_C72710', 'ProcessCoderPacket', 'sub_C728F0',
+            'sub_B0BE80', 'sub_813C60', 'sub_AA1BB0',
+            '146+4n', 'sub_8F5E60', '5211xxxx',
+            '五層各自成立',
+        ):
+            self.assertIn(needle, section)
+
+    def test_section6_gate_preserved(self):
+        head = self.doc.split('## 7. 端到端實例', 1)[0]
+        self.assertIn('靜態證據進展（Packet 主攻後）', head)
+        self.assertIn('時序、剩餘長度與實際順序仍待樣本', head)
+        self.assertIn('不依相鄰 ID 配對、不補預設回應', head)
