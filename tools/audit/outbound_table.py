@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'FreeStyleU_DEVM.exe.c'
 OUTPUT = ROOT / 'docs' / 'generated' / 'outbound-lanes.tsv'
 FILLS = ROOT / 'docs' / 'generated' / 'outbound-fills.tsv'
+BODIES = ROOT / 'docs' / 'generated' / 'outbound-bodies.tsv'
 
 DEF_RE = re.compile(r'^//----- \(00([0-9A-Fa-f]+)\)')
 # sub_C6E600(<code>, <len>, <buf>) — code is always a literal at the call sites
@@ -93,13 +94,87 @@ def fills(data: list[tuple[int, str, int, str, str]]) -> str:
     return '\n'.join(out) + '\n'
 
 
+TYPE_SIZE = {'int': 4, '_DWORD': 4, 'float': 4, '__int16': 2, '_WORD': 2,
+             'short': 2, 'char': 1, '_BYTE': 1, 'bool': 1, 'BYTE': 1}
+CONST_RE = re.compile(r'^(\w+) = (-?\w+);$')
+FIELD_RE = re.compile(
+    r'^(\w+) = \*\((?:unsigned )?(\w+) \*\)\((?:this|\w+) \+ (\d+)\)')
+DECL_ANY = re.compile(r'\b(?:int|char|_BYTE|_DWORD|void|size_t|unsigned|float|'
+                      r'bool|__int16|_WORD|short|BYTE)\s+\*?(\w+)\s*[;[]')
+MEMCPY_RE = re.compile(r'^memcpy\((\w+), (\w+) \+ (\d+), sizeof\(\1\)\);$')
+MEMCPY_SRC_RE = re.compile(r'^memcpy\((\w+), (\w+), sizeof\(\1\)\);$')
+
+
+def _decl_size(lines: list[str], n: int, name: str) -> int | None:
+    for j in range(n - 1, max(0, n - 200), -1):
+        d = DECL_ANY.search(lines[j - 1])
+        if d and d.group(1) == name:
+            m = re.search(r'(\w+)\s+' + re.escape(name) + r'\s*[;[]', lines[j - 1])
+            if m:
+                typ = m.group(1)
+                if typ in TYPE_SIZE:
+                    return TYPE_SIZE[typ]
+                m2 = re.search(re.escape(name) + r'\s*\[(\d+)\]', lines[j - 1])
+                if m2 and typ in TYPE_SIZE:
+                    return TYPE_SIZE[typ] * int(m2.group(1))
+            return None
+    return None
+
+
+def bodies(fills_text: str) -> str:
+    """Definitive body specs for simple compose sites (single-statement fills).
+    Sizes come from the deref type (field-store) or the local declaration."""
+    lines = SOURCE.read_text(encoding='utf-8', errors='replace').splitlines()
+    out = ['line\tcode\tsize\tspec']
+    for row in fills_text.splitlines()[1:]:
+        line_s, code, buf, shape, stmts = row.split('\t', 4)
+        if shape not in ('const-store', 'field-store'):
+            continue
+        n = int(line_s)
+        stmt = stmts.split(' ⏐ ')[0]
+        m = CONST_RE.match(stmt)
+        if m:
+            name, value = m.groups()
+            size = None
+            for j in range(n - 1, max(0, n - 200), -1):
+                d = DECL_ANY.search(lines[j - 1])
+                if d and d.group(1) == name:
+                    for kw, sz in TYPE_SIZE.items():
+                        if re.search(r'\b' + kw + r'\b', lines[j - 1]):
+                            size = sz
+                            break
+                    break
+            if size:
+                out.append(f'{n}\t{code}\t{size * 8}\tconst {value}')
+            continue
+        m = FIELD_RE.match(stmt)
+        if m:
+            name, typ, off = m.groups()
+            size = TYPE_SIZE.get(typ)
+            if size:
+                out.append(f'{n}\t{code}\t{size * 8}\tthis+{off}')
+                continue
+        m = MEMCPY_RE.match(stmt) or MEMCPY_SRC_RE.match(stmt)
+        if m:
+            name = m.group(1)
+            size = _decl_size(lines, n, name)
+            if size:
+                if MEMCPY_RE.match(stmt):
+                    out.append(f'{n}\t{code}\t{size * 8}\tblock this+{m.group(3)}')
+                else:
+                    out.append(f'{n}\t{code}\t{size * 8}\tblock {m.group(2)}')
+    return '\n'.join(out) + '\n'
+
+
 def main() -> int:
     data = rows()
     text = render(data)
     fill_text = fills(data)
+    body_text = bodies(fill_text)
     codes = sorted({c for _, _, c, _, _ in data})
     if '--check' in sys.argv:
-        for path, want in ((OUTPUT, text), (FILLS, fill_text)):
+        for path, want in ((OUTPUT, text), (FILLS, fill_text),
+                           (BODIES, body_text)):
             if not path.exists():
                 print(f'outbound_table: {path} missing', file=sys.stderr)
                 return 1
@@ -112,8 +187,9 @@ def main() -> int:
         return 0
     OUTPUT.write_text(text, encoding='utf-8')
     FILLS.write_text(fill_text, encoding='utf-8')
+    BODIES.write_text(body_text, encoding='utf-8')
     print(f'outbound_table: wrote {len(data)} sites, {len(codes)} codes '
-          f'-> {OUTPUT.relative_to(ROOT)} + {FILLS.name}')
+          f'-> {OUTPUT.relative_to(ROOT)} + {FILLS.name} + {BODIES.name}')
     return 0
 
 

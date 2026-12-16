@@ -88,6 +88,8 @@
 
 **填裝形狀表（R35）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化）。形狀分佈：**multi 397**（多句複合體）、**const-store 273**（單常數——trivial 體如 `v=2`）、empty 196、**field-store 76**（單欄位讀如 `v7=*(this+192)`）、unseen 4（40 行窗內無填裝——巢狀/延後填裝）。const-store＋field-store 共 349 點可直接定案 body。
 
+**Body 定案表（R36）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——simple 站的機械規格（尺寸源自 deref 型別或 `sizeof` 塊宣告）：**269 規格行**（const 225／memcpy 塊 40／欄位 4）。按碼聚合：**106 碼全定案**（全部組裝站皆有規格——伺服器收方解析器可直接實作）、32 碼部分定案、272 碼待 multi 分析。
+
 ## 3. 主線 S→C：分派入口、轉交與讀取
 
 **四處取主線。** `C6E6A0` 的直接呼叫是 UI 基底 `5E77E0` L336243、`GameLogic` 的 `A28430` L825980、`VSLogic` 的 `A60CD0` L850057、`A4BD30` L841062。最後一處在條件成立時反覆取出，未看到按 ID 處理。不要把四處當成同時必經的流水線。

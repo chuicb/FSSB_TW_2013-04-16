@@ -1641,6 +1641,11 @@ class OutboundTableTest(TestCase):
         fills = (root / 'docs' / 'generated' / 'outbound-fills.tsv').read_text(
             encoding='utf-8')
         self.assertEqual(self.gen.fills(self.gen.rows()), fills)
+        bodies = (root / 'docs' / 'generated' / 'outbound-bodies.tsv').read_text(
+            encoding='utf-8')
+        self.assertEqual(self.gen.bodies(fills), bodies)
+        specd = {r.split('\t')[1] for r in bodies.splitlines()[1:]}
+        self.assertGreaterEqual(len(specd), 130)   # codes with >=1 spec site
 
     def test_census_shape(self):
         data = self.gen.rows()
