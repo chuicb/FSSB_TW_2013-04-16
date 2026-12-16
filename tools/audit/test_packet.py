@@ -1448,3 +1448,114 @@ class ResidualClaimsTest(TestCase):
         self.assertIn('*(_WORD *)(this + 16388) = 5;', body)  # cursor = header size
         calls = '\n'.join(self.lines[747205:747235])
         self.assertIn('CPacketComposer::possible_ctor_or_dtor_0(v4, 6620)', calls)
+
+
+class EncodeSourceTest(TestCase):
+    """Encode/decode operation sequence machine cross-check against the
+    authoritative sources: old_sourcefile/CTCPPacketCoder.h (GenClientKey/
+    GenTag inlines) and CTCPPacketCoder.cpp (EncodePacket/DecodePacket).
+    Includes an independent execution of the source-parsed shuffle against
+    packet_wire.encode_s output."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.h = (root / 'old_sourcefile' / 'CTCPPacketCoder.h').read_text(
+            encoding='utf-8', errors='replace')
+        cls.cpp = (root / 'old_sourcefile' / 'CTCPPacketCoder.cpp').read_text(
+            encoding='utf-8', errors='replace')
+
+    def test_genclientkey_lines(self):
+        for needle in (
+            'cs_key = c_key ^ s_key;',
+            'c_tag = cs_key ^ 0xaaaaaaaa;',
+            's_tag = cs_key ^ 0x55555555;',
+            'c4_key = (unsigned long) (c_tag << c_shift4) | (c_key >> c_shift5);',
+            's4_key = (unsigned long) (s_tag << s_shift4) | (s_key >> s_shift5);',
+            's_tag = cs_key & 0xfff;',
+            'c_tag = s_tag ^ 0xccc;',
+        ):
+            self.assertIn(needle, self.h)
+
+    def test_gentag_line(self):
+        self.assertIn('tag = cs_key ^ (++s_tag);', self.h)
+
+    def test_encodepacket_ops(self):
+        for needle in (
+            '*((unsigned short*) (pBuffer + 4)) ^= s2_key;',
+            '*((unsigned short*) (pBuffer + 6)) ^= s2_key;',
+            'pBuffer[0] = pBuffer[5];',
+            'pBuffer[2] = pBuffer[6];',
+            'pBuffer[6] = pBuffer[4];',
+            'pBuffer[4] = pBuffer[7];',
+            'pBuffer[1] = ((unsigned char *) &tag)[2];',
+            'pBuffer[3] = ((unsigned char *) &tag)[0];',
+            'pBuffer[5] = ((unsigned char *) &tag)[3];',
+            'pBuffer[7] = ((unsigned char *) &tag)[1];',
+            's1_key = (BYTE) (s1_key + s1_inc++);',
+            's4_key += s4_inc++;',
+        ):
+            self.assertIn(needle, self.cpp)
+
+    def test_decodepacket_reads(self):
+        for needle in (
+            '((unsigned char *) (&usPacketLength))[0] = pBuffer[7];',
+            '((unsigned char *) (&usPacketLength))[1] = pBuffer[4];',
+            'usPacketLength ^= c2_key;',
+            '((unsigned char *) &ulSequenceNumber)[0] = pBuffer[0];',
+            '((unsigned char *) &ulSequenceNumber)[3] = pBuffer[5];',
+            '((unsigned char *) &usCommand)[0] = pBuffer[1];',
+            '((unsigned char *) &usCommand)[1] = pBuffer[6];',
+            'c4_key += c4_inc++;',
+        ):
+            self.assertIn(needle, self.cpp)
+
+    def test_source_derived_execution(self):
+        """Parse EncodePacket's shuffle lines and execute them independently;
+        the result must equal packet_wire.encode_s output byte-for-byte."""
+        import re
+        body_src = self.cpp.split('void CTCPPacketCoder::EncodePacket', 1)[1]
+        ops = []
+        for m in re.finditer(r'pBuffer\[(\d)\] = pBuffer\[(\d)\];', body_src):
+            ops.append(('copy', int(m.group(1)), int(m.group(2))))
+        for m in re.finditer(
+                r'pBuffer\[(\d)\] = \(\(unsigned char \*\) &tag\)\[(\d)\];', body_src):
+            ops.append(('tag', int(m.group(1)), int(m.group(2))))
+        self.assertEqual(ops, [
+            ('copy', 0, 5), ('copy', 2, 6), ('copy', 6, 4), ('copy', 4, 7),
+            ('tag', 1, 2), ('tag', 3, 0), ('tag', 5, 3), ('tag', 7, 1),
+        ])
+
+        w = wire()          # fresh codec; first encode_s is deterministic
+        s2 = w.s2
+        tag = ((w.s_init + 1) ^ w.cs_key) & 0xFFFFFFFF
+        t = struct.pack('<I', tag)
+        cmd, body = 2001, b'\x01\x02\x03'
+        frame = bytearray(8 + len(body))
+        struct.pack_into('<HH', frame, 4, cmd ^ s2, len(body) ^ s2)
+        frame[8:] = body
+        ref = bytearray(8 + len(body))
+        for kind, dst, srcp in ops:
+            ref[dst] = frame[srcp] if kind == 'copy' else t[srcp]
+        # body XOR per EncodePacket tail rules (s1..s4 = pre-evolution keys)
+        buf = bytearray(body)
+        k1, k2, k3, k4 = w.s1, w.s2, w.s3, w.s4
+        i, n = 0, len(buf)
+        while n - i >= 8:
+            struct.pack_into('<II', buf, i,
+                             struct.unpack_from('<I', buf, i)[0] ^ k4,
+                             struct.unpack_from('<I', buf, i + 4)[0] ^ k4)
+            i += 8
+        if n - i >= 4:
+            struct.pack_into('<I', buf, i, struct.unpack_from('<I', buf, i)[0] ^ k4)
+            i += 4
+        rem = n - i
+        if rem == 3:
+            struct.pack_into('<H', buf, i, struct.unpack_from('<H', buf, i)[0] ^ k2)
+            buf[i + 2] ^= k3
+        elif rem == 2:
+            struct.pack_into('<H', buf, i, struct.unpack_from('<H', buf, i)[0] ^ k2)
+        elif rem == 1:
+            buf[i] ^= k1
+        ref[8:] = buf
+        self.assertEqual(bytes(ref), w.encode_s(cmd, body))

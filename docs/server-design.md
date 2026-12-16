@@ -481,7 +481,7 @@
 
 | 主題 | 證據位置 |
 |---|---|
-| wire 編碼（TCP/UDP 雙向） | `tools/audit/packet_wire.py`、[tcp.md](tcp.md)、[missing-structures.md](missing-structures.md) 對質節 |
+| wire 編碼（TCP/UDP 雙向） | `tools/audit/packet_wire.py`（操作序與 GenClientKey/GenTag/EncodePacket/DecodePacket 逐行源對照＋獨立執行測）、[tcp.md](tcp.md)、[missing-structures.md](missing-structures.md) 對質節 |
 | PacketDef.h 結構寬度 | `tools/audit/packet_def.py`、missing-structures.md 結構殘跡節 |
 | 金鑰生命週期 | missing-structures.md 金鑰節、`KeyLifecycleTest` |
 | Client 狀態機 | [peer.md §18](peer.md#18-tcpudp-client-狀態機連線生命週期)、[tcp.md §1](tcp.md#1-連線與控制流程)、`TcpClientStateTest` |
