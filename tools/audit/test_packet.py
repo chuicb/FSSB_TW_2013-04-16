@@ -1649,3 +1649,8 @@ class OutboundTableTest(TestCase):
                      32117):
             self.assertIn(code, codes)
         self.assertNotIn(32118, codes)   # reliability seq arg, not a code
+        zero = {r[2] for r in compose if r[3] == '0'}
+        self.assertEqual(len(zero), 123)             # codes with empty sends
+        pure = {c for c in codes
+                if {r[3] for r in compose if r[2] == c} == {'0'}}
+        self.assertEqual(len(pure), 116)             # empty-only codes

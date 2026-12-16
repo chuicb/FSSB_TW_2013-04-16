@@ -508,3 +508,14 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 4. 小殘件維持開放：+4760 相位寫入端（編譯碼外；四形零寫常駐回歸）、+692（173）零語意；CLurkerTimer 已收案（單例封裝完整鏈）、Command↔`m_usPacketNum` 異名已定案（三源同欄）、key-schedule 全常數機械對照常駐（KeyScheduleSourceTest）。
 5. 遊戲語意不推測：行為級語意（旗、格號、資源碼）可設計，數值/規則語意留空。
 6. P2P 層（FSP2PNetRaknet）狀態機不在證據範圍——不以 TCP/UDP 模型代用。
+
+### 8.5 雙向協議面總圖（R34）
+
+| 面 | 規模 | 伺服器角色 | 權威表 |
+|---|---|---|---|
+| **S→C 發方表面**（伺服器須發、客戶端收） | 850 見消費＋42 缺複製＋30 未見取用＋60 專用（共 ~982 ID） | 發送器實作面 | [missing-structures.md](missing-structures.md) 四級表、legacy_ids 1,289 |
+| **C→S 收方表面**（伺服器須收、客戶端發） | **410 碼/946 組裝點**（主線 sub_C6E600）；副線 9000 族另計（sub_C6E8E0，[secondary.md](generated/secondary.md)） | 接收解析實作面 | [generated/outbound-lanes.tsv](generated/outbound-lanes.tsv) |
+| 空殼子集 | **116 碼純零長**（ack/ping 型——server 收端免解析） | 語意級確認即可 | outbound-lanes.tsv（length=0） |
+| 傳輸控制 | 控制碼 2＋32xxx 傳輸族（32101–32117） | 可靠層內部（紅線 2） | – |
+
+出站長度式語言：116 碼常數 0、其餘 294 碼為指標差（`(char*)&vN - (char*)vM` 緩衝填裝型）或倍數式——**無非零常數長**，body 形狀須逐函看填裝碼（領域工具如 `creation_forms.py`/`board_return.py` 已持各域 site→內容錨）。
