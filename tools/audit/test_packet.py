@@ -1804,3 +1804,14 @@ class PacketLayoutAuditTest(TestCase):
         self.assertIn('MAX_LOGINID_LENGTH', amb)
         self.assertEqual(amb['MAX_LOGINID_LENGTH'], {14, 128})
         self.assertEqual(consts['MAX_UKEY_LENGTH'], 36)
+
+    def test_decode_side_reads(self):
+        self.assertIn('解碼側讀序（收方對質）', self.md)
+        self.assertIn('尺素全對', self.md)
+        self.assertIn('NUL 約定', self.md)
+        dec = self.gen.handler_reads()
+        self.assertGreaterEqual(len(dec), 110)
+        from collections import Counter
+        sizes = Counter(dec[3012]['sub_70CD10'])
+        self.assertEqual(sizes[15], 1)             # szUserID[15] read
+        self.assertEqual(sizes[33], 2)             # szUKey[33] reads

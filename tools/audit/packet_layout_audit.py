@@ -144,6 +144,61 @@ def site_writes() -> dict[int, list[tuple[int, set[tuple[int, int]], int]]]:
     return out
 
 
+TOP_DEF_RE = re.compile(r'^[_a-zA-Z].*\(')
+READ_MEMCPY_RE = re.compile(
+    r'memcpy\([^,]+,\s*[^,]+,\s*(0x[0-9A-Fa-f]+|\d+)u?\)')
+READ_DW_RE = re.compile(r'\*\(_DWORD \*\)')
+READ_W_RE = re.compile(r'\*\(_WORD \*\)')
+
+
+def handler_reads() -> dict[int, dict[str, list[int]]]:
+    """code -> {handler_fn: [read sizes]} — decode-side read events
+    (memcpy literal sizes, _DWORD/_WORD register reads) inside each
+    dispatch handler's body. Branch-dependent; helper-mediated reads are
+    invisible — the extraction is partial by construction."""
+    handlers: dict[int, set[str]] = defaultdict(set)
+    for row in (GEN / 'dispatch-layers.tsv').read_text(
+            encoding='utf-8').splitlines()[1:]:
+        _layer, _fn, _line, code, handler = row.split('\t')
+        if code != '-1' and handler:
+            handlers[int(code)].add(handler)
+    want = {h for hs in handlers.values() for h in hs}
+    src = (ROOT / 'FreeStyleU_DEVM.exe.c').read_text(
+        encoding='utf-8', errors='replace')
+    lines = src.splitlines()
+    bodies: dict[str, tuple[int, int]] = {}
+    for i, line in enumerate(lines):
+        if line[:1].isalpha() and not line.rstrip().endswith(';') \
+                and '(' in line and not line.startswith(' '):
+            for h in want:
+                if h + '(' in line and h not in bodies:
+                    end = i + 1
+                    while end < len(lines) and not (
+                            TOP_DEF_RE.match(lines[end])
+                            and not lines[end].startswith(' ')):
+                        end += 1
+                    bodies[h] = (i, end)
+    out: dict[int, dict[str, list[int]]] = defaultdict(dict)
+    for code, hs in handlers.items():
+        for h in hs:
+            if h not in bodies:
+                continue
+            s, e = bodies[h]
+            sizes: list[int] = []
+            for j in range(s, e):
+                t = lines[j]
+                m = READ_MEMCPY_RE.search(t)
+                if m:
+                    sizes.append(int(m.group(1), 0))
+                elif READ_DW_RE.search(t) and ('Src' in t or 'a2' in t):
+                    sizes.append(4)
+                elif READ_W_RE.search(t) and ('Src' in t or 'a2' in t):
+                    sizes.append(2)
+            if sizes:
+                out[code][h] = sizes
+    return out
+
+
 def expected_fields(fields: list[tuple[str, int | None]]
                     ) -> list[tuple[str, int, int]]:
     """Cumulative offsets; skip fields after an unresolved one."""
@@ -301,7 +356,53 @@ def build() -> str:
         '| --- | --- | --- | --- | --- | --- | --- |',
     ]
     md += rows_md
+    from collections import Counter as _Counter
+    dec = handler_reads()
+    dec_rows = []
+    dec_stats: dict[str, int] = defaultdict(int)
+    for code in sorted(lays):
+        if code not in dec:
+            continue
+        sizes_doc = [sz for _, fl in lays[code] for _, sz in fl
+                     if sz is not None]
+        if not sizes_doc:
+            continue
+        all_reads: _Counter = _Counter()
+        for szs in dec[code].values():
+            all_reads.update(szs)
+        hit = sum(1 for s in set(sizes_doc)
+                  if all_reads.get(s) or all_reads.get(s + 1))
+        total = len(set(sizes_doc))
+        if hit == total:
+            verdict = '尺素全對'
+        elif hit > 0:
+            verdict = '尺素部分'
+        else:
+            verdict = '尺素未對'
+        dec_stats[verdict] += 1
+        doc_s = ','.join(map(str, sorted(set(sizes_doc))))
+        read_s = ','.join(f'{k}×{v}' for k, v in sorted(all_reads.items()))
+        dec_rows.append(f'| {code} | {doc_s} | {read_s} | {verdict} |')
     md += [
+        '',
+        '## 解碼側讀序（收方對質）',
+        '',
+        ('組裝 fill 對質對出站碼；收方碼以**分派 handler 的讀取事件**對質'
+         '（memcpy 字面尺寸、_DWORD/_WORD 暫存器讀）。抽取**部分性**與生俱來'
+         '（分支相依、輔助函中介讀不可見）——「尺素部分」非否證。'
+         '尺素對位＝註解欄位尺寸是否見於讀取多重集；**NUL 約定**：字符欄'
+         '註解尺多不含尾 NUL、線讀含 +1（如註解 32↔線 33），+1 視為對位。'),
+        '',
+        '| ID | 註解欄位尺寸 | handler 讀取尺素集 | 尺素對位 |',
+        '| --- | --- | --- | --- |',
+    ]
+    md += dec_rows
+    md += [
+        '',
+        (f'解碼側抽取覆蓋：{len(dec)} 碼（全分派表）；其中註解可對 '
+         f'{sum(dec_stats.values())} 碼——'
+         + '、'.join(f'{k} {v}' for k, v in sorted(dec_stats.items()))
+         + '。'),
         '',
         ('* 對位＝（欄位累進偏移, 尺寸）恰有同 (offset,size) 寫事件；'
          '異位＝同偏移有寫但尺寸不同（分歧旗）。寫事件為機械可解析形'
