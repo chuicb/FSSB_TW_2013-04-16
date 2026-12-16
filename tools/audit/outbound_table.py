@@ -123,6 +123,7 @@ MEMCPY_RE = re.compile(r'^memcpy\((\w+), (\w+) \+ (\d+), sizeof\(\1\)\);$')
 MEMCPY_SRC_RE = re.compile(r'^memcpy\((\w+), (\w+), sizeof\(\1\)\);$')
 CURSOR_RE = re.compile(r'^(\w+) = \(bool \*\)&(\w+);$')
 ARRAY_RE = re.compile(r'^(\w+)\[(\d+)\] = (.+);$')
+VARCOPY_RE = re.compile(r'^(\w+) = (\w+);$')
 CHAIN_DW_RE = re.compile(r'^\*\(_DWORD \*\)&(\w+)\[(\d+)\] = (.+);$')
 CHAIN_DW0_RE = re.compile(r'^\*\(_DWORD \*\)(\w+) = (.+);$')
 CHAIN_W0_RE = re.compile(r'^\*\(_WORD \*\)(\w+) = (.+);$')
@@ -158,7 +159,12 @@ def _is_int_array(lines: list[str], n: int, name: str) -> bool:
 
 
 def _decl_size(lines: list[str], n: int, name: str) -> int | None:
-    for j in range(n - 1, max(0, n - 200), -1):
+    lo = max(0, n - 400)
+    for j in range(n - 1, lo, -1):
+        if DEF_RE.match(lines[j - 1]):
+            lo = j
+            break
+    for j in range(n - 1, lo, -1):
         d = DECL_ANY.search(lines[j - 1])
         if d and d.group(1) == name:
             m = re.search(r'(\w+)\s+' + re.escape(name) + r'\s*[;[]', lines[j - 1])
@@ -187,17 +193,11 @@ def bodies(fills_text: str) -> str:
         m = CONST_RE.match(stmt) if shape == 'const-store' else None
         if m:
             name, value = m.groups()
-            size = None
-            for j in range(n - 1, max(0, n - 200), -1):
-                d = DECL_ANY.search(lines[j - 1])
-                if d and d.group(1) == name:
-                    for kw, sz in TYPE_SIZE.items():
-                        if re.search(r'\b' + kw + r'\b', lines[j - 1]):
-                            size = sz
-                            break
-                    break
+            size = _decl_size(lines, n, name)
             if size:
-                out.append(f'{n}\t{code}\t{size * 8}\tconst {value}')
+                kind = 'const' if re.match(r'-?\w+$', value) and value.lstrip(
+                    '-').isdigit() else 'value'
+                out.append(f'{n}\t{code}\t{size * 8}\t{kind} {value}')
             continue
         m = FIELD_RE.match(stmt) if shape != 'multi' else None
         if m:
