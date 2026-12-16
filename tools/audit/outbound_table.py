@@ -73,7 +73,8 @@ def render(data: list[tuple[int, str, int, str, str]]) -> str:
     return '\n'.join(out) + '\n'
 
 
-DECL_RE = re.compile(r'^(?:int|char|_BYTE|_DWORD|void|size_t|unsigned|float|bool)\b')
+DECL_RE = re.compile(r'^(?:int|char|_BYTE|_DWORD|void|size_t|unsigned|float|'
+                     r'bool|__int16|_WORD|short|BYTE|__int64|_QWORD)\b')
 
 
 def fills(data: list[tuple[int, str, int, str, str]]) -> str:

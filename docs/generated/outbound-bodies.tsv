@@ -6,6 +6,7 @@ line	code	size	spec
 144811	6061	32	const 1
 144825	6101	32	const 0
 145606	6353	8	const Src
+146147	6038	16	const Src
 146380	6069	160	arr[5]: 0,1,a1,-1,-1
 146461	6330	32	value v12
 146466	6343	32	value v12
@@ -20,6 +21,7 @@ line	code	size	spec
 151062	6774	128	arr[4]: v14,v13,v6,v5
 151139	6069	64	arr[2]: v18,v19
 152794	6778	96	arr[3]: Src,a2,1
+152832	6038	16	const Src
 153334	6780	32	const 1
 160664	6069	64	arr[2]: 7,1
 292990	15003	32	const 0
@@ -50,12 +52,14 @@ line	code	size	spec
 363867	8307	32	const 120
 364245	6008	32	const Src
 364376	8038	8	block Src
+364442	6205	16	const Src
 365024	3503	32	const Src
 365044	3505	32	const Src
 371323	6008	32	const Src
 372947	6444	8	const v36
 373566	6487	32	const Src
 374974	6440	32	const Src
+375071	6038	16	const Src
 375537	6151	32	const 0
 377147	6330	32	value v12
 377152	6343	32	value v12
@@ -63,6 +67,7 @@ line	code	size	spec
 379347	6067	96	arr[3]: Src,a2,a3
 380174	8005	64	arr[2]: 1,a2
 380189	8005	96	arr[3]: 0,a1,v13
+380229	6038	16	const Src
 380248	6061	32	const Src
 380268	6101	32	const 0
 380313	6044	64	arr[2]: Src,v7[2]
@@ -83,11 +88,14 @@ line	code	size	spec
 387795	6349	8	block this+640
 390168	6503	8	const Src
 390888	6151	32	const 0
+391006	6038	16	const Src
 391071	6426	8	const Src
 393379	6201	64	arr[2]: Src,*((_DWORD *)v33 + 113)
 393523	8036	192	arr[6]: 0,v6,a2,a3,a4,a5
 393635	8036	32	const Src
 393695	8036	160	arr[5]: Src,v10,a2,a3,a4
+394838	8716	16	const Src
+394859	8051	64	arr[2]: Src,*(this + 256)
 398988	6201	64	arr[2]: v17,v10[120]
 399671	6201	64	arr[2]: Src,v38[120]
 400102	8043	32	const Src
@@ -119,6 +127,7 @@ line	code	size	spec
 443919	6069	128	arr[4]: Src,v13,v16,v15
 443965	6069	64	arr[2]: Src,v4
 444517	6079	96	arr[3]: 3,v30[1279],v30[1291]
+445271	6038	16	const Src
 446042	6330	32	value v12
 446047	6343	32	value v12
 446052	6345	32	value v12
@@ -133,6 +142,7 @@ line	code	size	spec
 464675	3460	8	const 1
 468143	6067	96	arr[3]: Src,a2,a3
 468163	6016	32	const 0
+468201	6038	16	const Src
 468222	7076	8	block Destination
 468242	6006	32	const 0
 468382	3007	160	arr[5]: Src,v15,a2,v14,v13
@@ -164,10 +174,12 @@ line	code	size	spec
 474689	32101	96	arr[3]: v3,-1,0
 474770	3505	32	const -1
 475672	6766	32	const 0
+476005	7099	16	const a2
 476194	9444	32	const 52
 478962	20002	8	block Destination
 481944	6503	8	const Src
 482235	6460	8	const a1
+482291	6038	16	const Src
 482364	6151	32	const 0
 483555	6462	8	const 2
 484498	6462	64	arr[2]: v69,v70
@@ -192,6 +204,7 @@ line	code	size	spec
 494417	5060	64	arr[2]: Src,v44
 494433	6069	128	arr[4]: v50,v43,v48,v46
 494497	6069	64	arr[2]: Src,v4
+495559	6038	16	const Src
 495618	6330	32	value v12
 495623	6343	32	value v12
 495628	6345	32	value v12
@@ -209,6 +222,7 @@ line	code	size	spec
 503188	6411	32	const 0
 504135	6119	64	arr[2]: *(this + 7139),1
 504146	6119	96	arr[3]: *(this + 155 * a2 + 3188),0,*(this + 155 * a2 + 3189)
+504334	6038	16	const Src
 504392	6330	32	value v12
 504397	6343	32	value v12
 504402	6345	32	value v12
@@ -251,6 +265,7 @@ line	code	size	spec
 549644	7202	32	const Src
 551591	6159	32	const 0
 552355	6411	32	const 0
+554142	6038	16	const Src
 554162	6161	64	arr[2]: Src,a3
 554182	6163	8	block Src
 554204	6731	96	arr[3]: Src,a2,a3
@@ -264,9 +279,11 @@ line	code	size	spec
 559123	6153	128	arr[4]: *(this + 14),*(this + 10),Src,*(this + 13)
 567924	5001	32	const Src
 572813	4001	64	arr[2]: 0,0
+574899	7093	16	const 1
 578313	6018	32	const 0
 578333	8013	32	const Src
 578410	8750	8	const Src
+578438	8700	16	const Src
 578458	6034	32	const 0
 578478	8023	32	const 0
 578498	7302	32	const 0
@@ -281,6 +298,10 @@ line	code	size	spec
 583459	8027	64	arr[2]: 0,v186
 584262	8027	96	arr[3]: 2,0,v132
 586361	8027	32	const 3
+586384	7093	16	const 1
+586401	7093	16	const 1
+586422	7093	16	const 1
+586441	7093	16	const 0
 590405	8710	8	const Src
 590544	6040	32	const Src
 591161	5060	64	arr[2]: 0,v51
@@ -288,6 +309,8 @@ line	code	size	spec
 591484	7107	64	arr[2]: Src,a2
 591507	3003	64	arr[2]: 0,a1
 591582	8003	32	const Src
+594333	6038	16	const Src
+594353	6185	64	arr[2]: Src,a2
 596024	6330	32	value v12
 596029	6343	32	value v12
 596034	6345	32	value v12
@@ -302,6 +325,7 @@ line	code	size	spec
 597254	32109	32	const 0
 597686	32115	64	arr[2]: 0,-2
 598066	3460	8	const 2
+600110	7099	16	const Src
 610071	6103	32	const 0
 610092	6105	64	arr[2]: Src,a2
 610114	6107	96	arr[3]: Src,a2,a3
@@ -310,6 +334,7 @@ line	code	size	spec
 610718	6101	32	const 0
 610742	6151	32	const 0
 610754	6411	32	const 0
+612707	6038	16	const Src
 612756	6330	32	value v12
 612761	6343	32	value v12
 612766	6345	32	value v12
@@ -358,6 +383,7 @@ line	code	size	spec
 669679	6101	32	const 0
 669704	6061	32	const 1
 669721	6101	32	const 0
+670906	6038	16	const Src
 671231	6330	32	value v12
 671236	6343	32	value v12
 671241	6345	32	value v12
@@ -374,6 +400,7 @@ line	code	size	spec
 677217	6818	64	arr[2]: Src,a2
 677238	6822	64	arr[2]: Src,a2
 677259	6824	64	arr[2]: Src,a2
+678012	6038	16	const Src
 678071	6330	32	value v12
 678076	6343	32	value v12
 678081	6345	32	value v12
@@ -405,6 +432,7 @@ line	code	size	spec
 827479	7014	32	const Src
 827511	7070	96	arr[3]: Src,a3,v7
 827592	7030	32	const a2
+827622	7034	16	const Src
 828876	6384	64	arr[2]: **a1,(*a1)[3]
 829751	7064	32	const 0
 829781	7065	64	arr[2]: Src,v6
@@ -412,6 +440,7 @@ line	code	size	spec
 839818	6085	32	const Src
 839865	6028	96	arr[3]: Src,a3,a4
 839886	7012	32	const Src
+839906	7051	16	const Src
 839926	7067	32	const Src
 839954	4017	8	block Buffer
 845572	8255	96	arr[3]: Src,a2,a3
@@ -432,8 +461,11 @@ line	code	size	spec
 857159	9146	32	const Src
 857329	15015	32	const Src
 857520	15013	32	const Src
+858021	15019	16	const v28
 858516	9160	32	const Src
 858929	9190	32	const Src
+865945	7093	16	const 1
+865958	7093	16	const 0
 865986	8011	32	const 0
 866045	6141	32	const 0
 868349	4005	8	block Destination
@@ -444,6 +476,7 @@ line	code	size	spec
 874673	6330	32	value v12
 874678	6343	32	value v12
 874683	6345	32	value v12
+874896	6038	16	const Src
 875061	6032	128	arr[4]: 1,v7,a2,a3
 875115	8710	8	const Src
 876430	7107	64	arr[2]: 1,v269
@@ -465,9 +498,12 @@ line	code	size	spec
 885876	8023	32	const 0
 885896	8007	32	const 0
 885916	6031	32	const Src
+885936	8700	16	const Src
+886536	6185	64	arr[2]: Src,a2
 886730	6012	32	const 0
 888598	3505	32	const -1
 888662	5315	32	const Src
+889210	7099	16	const a2
 911130	9319	64	arr[2]: Src,v6
 914659	9234	32	const Src
 915609	40001	96	arr[3]: 1,a1,-1
@@ -500,6 +536,7 @@ line	code	size	spec
 923287	6069	64	arr[2]: 1,v13
 923299	6069	64	arr[2]: Src,v13
 923345	6069	64	arr[2]: Src,v4
+923880	6038	16	const Src
 923974	6330	32	value v12
 923979	6343	32	value v12
 923984	6345	32	value v12
