@@ -515,3 +515,31 @@ Lobby/Tournament 共用 B0 族（觀察者系）；Room/VSLobby 各自 twin 消�
 (missing-structures.md#與-udp-20-byte-頭對質結構線格式閉環)）、CUDPClient 可靠層
 DPM 雙包法與送徑/Peer 模型（§2–§3）——狀態欄位不在本機器（P2P 層
 FSP2PNetRaknet 自管），此處不越紅線推測。
+
+## 19. 5002 聊天訊息族（17 層 twin 與 wire 佈局）
+
+**5002＝聊天/訊息通知**：17 個 UI 層各有 twin 消費器（Lobby 參考實作
+`sub_70C350`@L465653、Room `sub_819DD0`@L581631 等——全表
+[dispatch-layers.tsv](generated/dispatch-layers.tsv)），解析形**跨層一致**。
+
+**wire 佈局**（body bytes，Src 走序；Lobby L465732–465745 與 Room twin
+L581747–581760 互證）：
+
+| 偏移 | 寬 | 欄 | 說明 |
+|---|---|---|---|
+| +0 | 4 | v60 | 子型；**==5 時多帶一 dword** |
+| +4 | 1 | v68 | 旗 byte；全域 `dword_11B6ADC==0` 時強制歸 0 |
+| +5 | 4 | v66 | **僅 v60==5**：條件 dword |
+| 15B | 15 | Source | 發言者名（memcpy 定寬） |
+| 4B | 4 | v62 | 字串關聯值（過濾後改存長度） |
+| 變長 | NUL | Destination | 訊息文字（strcpy+strlen 走序） |
+
+**後處理**：全域 `dword_11B6A80 != 0` 時 `sub_585E40(Destination, v62)` 變換
+文字並回填長度（filter/轉換器）——兩全域旗為行為開關，值不推測。
+
+**UI 套用**（Lobby 參考）：`button_chat_tab_lobby`（聊天頁籤）＋
+`sprite_message_alarm_lobby`/`sprite_message_alarm_club`/
+`sprite_message_alarm_groupbattle`（三頻道訊息鬧鈴）——按層取 widget 顯示。
+
+**twin 模式**：與 6017 的 Room/VSLobby 雙消費同構，擴為 17 層全 twin——
+wire 佈局唯一、消費語意按層；不得以單層讀取量代他層（[packet.md](packet.md)）。

@@ -1298,3 +1298,43 @@ class FlowInstanceTest(TestCase):
         self.assertIn('靜態證據進展（Packet 主攻後）', head)
         self.assertIn('時序、剩餘長度與實際順序仍待樣本', head)
         self.assertIn('不依相鄰 ID 配對、不補預設回應', head)
+
+
+class ChatFamilyTest(TestCase):
+    """5002 chat-message family (17-layer twins) — see
+    docs/peer.md §19「5002 聊天訊息族」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_parse_block(self):
+        window = '\n'.join(self.lines[465732:465748])
+        self.assertIn('v60 = *a2;', window)
+        self.assertIn('if ( v60 == 5 )', window)
+        self.assertIn('memcpy(Source, Src, 0xFu);', window)
+        self.assertIn('strcpy(Destination, (const char *)Src);', window)
+        self.assertIn('strlen(Destination) + 1', window)
+
+    def test_twin_crosscheck(self):
+        window = '\n'.join(self.lines[581745:581762])
+        self.assertIn('v105 = *((_BYTE *)a2 + 4);', window)
+        self.assertIn('if ( v91 == 5 )', window)
+        self.assertIn('memcpy(Str2, Src, 0xFu);', window)
+        self.assertIn('strlen(Destination) + 1', window)
+
+    def test_ui_targets(self):
+        for name in ('button_chat_tab_lobby', 'sprite_message_alarm_lobby',
+                     'sprite_message_alarm_club',
+                     'sprite_message_alarm_groupbattle'):
+            self.assertIn(name, self.blob)
+
+    def test_twin_count(self):
+        root = Path(__file__).resolve().parents[2]
+        tsv = (root / 'docs' / 'generated' / 'dispatch-layers.tsv').read_text(
+            encoding='utf-8')
+        rows = [r for r in tsv.splitlines()[1:] if r.split('\t')[3] == '5002']
+        self.assertEqual(len(rows), 17)
+        self.assertIn('sub_70C350', tsv)
+        self.assertIn('sub_819DD0', tsv)
