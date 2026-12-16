@@ -645,3 +645,50 @@ class TwinDivergenceTest(TestCase):
     def test_room_copy_extras(self):
         for needle in ('RoomUserList.log', 'EVENT_FACE_14', 'iChief = %d'):
             self.assertIn(needle, self.blob, needle)
+
+
+class Case1LayoutTest(TestCase):
+    """6017 case-1 full layout with field names from RoomUserList.log — see
+    docs/peer.md §10「6017 case-1 全佈局與欄位命名」."""
+
+    NAMED = ('GameID', 'iChief', 'btUserSex', 'btInPCRoom', 'iLevel', 'iPosition',
+             'iCharacterType', 'iFace', 'iHeight', 'iClubNum', 'iEmblemNum',
+             'iClubGrade', 'iUniformNum', 'iClubLogo', 'iSlotNum')
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_field_names_from_log(self):
+        for name in self.NAMED:
+            self.assertIn(f'{name} : %', self.blob, name)
+
+    def test_log_order_matches_read_order(self):
+        window = '\n'.join(self.lines[579424:579512])  # Room log block
+        order = ('iChief', 'btUserSex', 'btInPCRoom', 'iLevel', 'iPosition',
+                 'iCharacterType', 'iFace', 'iHeight', 'iClubNum', 'iEmblemNum',
+                 'iClubGrade', 'iUniformNum', 'iClubLogo', 'iSlotNum')
+        positions = [window.index(f'{name} : %') for name in order]
+        self.assertEqual(positions, sorted(positions), order)
+
+    def test_case1_header_field_order(self):
+        window = '\n'.join(self.lines[930543:930573])  # Observer header
+        keys = ('+ 184)', '+ 176)', '+ 354)', '+ 355)', '+ 171)', '+ 244)',
+                '+ 173)', '+ 172)', '+ 6)', '+ 7)', '+ 8)')
+        positions = [window.index(key) for key in keys]
+        self.assertEqual(positions, sorted(positions), keys)
+
+    def test_case1_tail_agreement(self):
+        for window in ('\n'.join(self.lines[579392:579418]),   # Room
+                       '\n'.join(self.lines[880691:880717]),   # VSLobby
+                       '\n'.join(self.lines[930591:930617])):  # Observer
+            tail = ('+ 226)', '+ 227)', '+ 228)', '+ 229)',
+                    '+ 12)', '+ 174)', '+ 230)', '+ 231)', '+ 248)', '+ 249)')
+            positions = [window.index(key) for key in tail]
+            self.assertEqual(positions, sorted(positions), tail)
+
+    def test_item_wire_is_single_dword(self):
+        window = '\n'.join(self.lines[930573:930591])  # Observer item loop
+        self.assertIn('v50 = *(_DWORD *)Src;', window)
+        self.assertIn('sub_45D420(', window)  # list insert after the single read
