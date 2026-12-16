@@ -538,3 +538,51 @@ class ObserverFeedersTest(TestCase):
                             ('S2C_INITIALGAME_REQ', '6030'), ('S2C_TEAM_INFO_IN_ROOM', '7301')):
             line = next(ln for ln in defs.splitlines() if name in ln)
             self.assertTrue(line.rstrip().endswith(value), line)
+
+
+class ObserveRequestTest(TestCase):
+    """8065 observe request, 6896 full layout and the session context map — see
+    docs/peer.md §8「觀戰請求與 session 語境」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_8065_two_selectors(self):
+        sel0 = '\n'.join(self.lines[468515:468531])  # sub_712F50: L468515–L468530
+        sel1 = '\n'.join(self.lines[468539:468555])  # sub_713080: L468539–L468554
+        self.assertIn('Src = 0;', sel0)
+        self.assertIn('Src = 1;', sel1)
+        for window in (sel0, sel1):
+            self.assertIn('sub_C6E600(8065,', window)
+            self.assertIn('+ 6744) = 1;', window)
+
+    def test_event_3107_3108_triggers(self):
+        self.assertIn('case 3107:', self.lines[453046])
+        self.assertIn('sub_712F50(', self.lines[453050])
+        self.assertIn('case 3108:', self.lines[453019])
+        self.assertIn('sub_713080(', self.lines[453023])
+
+    def test_6896_slot_remap_rules(self):
+        window = '\n'.join(self.lines[931473:931526])  # L931473–L931525
+        self.assertLess(window.index('v35 == 1 && v29 == -1'),
+                        window.index('v36 == 1 && v41 == -1'))
+        self.assertLess(window.index('v36 == 1 && v41 == -1'),
+                        window.index('v36 == 2 && v38 =='))
+        self.assertIn('v39 += 3;', window)
+
+    def test_6896_consumes_and_clears_list(self):
+        self.assertIn('sub_726170((void ***)v14 + 169);', self.lines[931580])
+
+    def test_session_context_samples(self):
+        self.assertIn('% 100 != 2 && v16 != 0', self.lines[930893])  # +3888 mode check
+        self.assertIn('(_DWORD *)(v9 + 4740) & 0x10', self.lines[828373])  # flag bit
+
+    def test_flag_pair_reset_on_scene_exit(self):
+        window = '\n'.join(self.lines[573807:573810])  # L573807–L573809
+        self.assertLess(window.index('+ 6744) = 0;'), window.index('+ 6745) = 0;'))
+
+    def test_8066_four_handler_copies(self):
+        for handler in ('sub_709670(', 'sub_8ADB50(', 'sub_8C0F50(', 'sub_8CFD80('):
+            self.assertIn(handler, self.blob, handler)
