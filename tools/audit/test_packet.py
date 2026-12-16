@@ -1713,7 +1713,15 @@ class PacketSemanticsTest(TestCase):
         fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
         self.assertEqual(fields, 100)              # header field comments
         purpose = sum(1 for r in rows[1:] if r.split('\t')[9] != '—')
-        self.assertEqual(purpose, 1028)            # purpose-evidence tokens
+        self.assertEqual(purpose, 1098)            # purpose-evidence tokens
+
+    def test_composing_class_tokens(self):
+        rows = self.tsv.splitlines()
+        by_id = {r.split('\t')[0]: r.split('\t')[9] for r in rows[1:]}
+        self.assertIn('CLogicLayer_Host', by_id['4131'])
+        self.assertIn('CInterfaceLayer_GroupBattleResult', by_id['5318'])
+        self.assertIn('送層', by_id['6357'])
+        self.assertEqual(by_id['3451'], '—')       # honest blank
 
     def test_family_notes_anchored(self):
         fam = self.gen.FAMILY_NOTES

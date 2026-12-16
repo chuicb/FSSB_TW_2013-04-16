@@ -118,12 +118,65 @@ def evidence() -> tuple[dict[int, list[str]], dict[int, list[str]],
     return send, body, recv, text
 
 
+CLS_DEF_RE = re.compile(
+    r'^[A-Za-z_][\w \*]*?(?:__\w+call\s+)?(C[A-Za-z0-9_]+)::(sub_[0-9A-Fa-f]+)\(')
+
+
+def fn_classes() -> dict[str, set[str]]:
+    """Class-attributed function definitions in the decompiled source."""
+    out: dict[str, set[str]] = defaultdict(set)
+    src = (ROOT / 'FreeStyleU_DEVM.exe.c').read_text(
+        encoding='utf-8', errors='replace')
+    for line in src.splitlines():
+        if line[:1].isalpha():
+            m = CLS_DEF_RE.match(line)
+            if m:
+                out[m.group(2)].add(m.group(1))
+    return out
+
+
+CALL_RE = re.compile(r'\b(sub_[0-9A-Fa-f]{5,8})\(')
+
+
+def caller_classes() -> dict[str, set[str]]:
+    """One-level caller attribution: fn -> enclosing classes of its call
+    sites (only class-method bodies; same body boundary rule as
+    dispatch_table.body_range)."""
+    src = (ROOT / 'FreeStyleU_DEVM.exe.c').read_text(
+        encoding='utf-8', errors='replace')
+    lines = src.splitlines()
+    fn_starts: list[tuple[int, str, str]] = []
+    for i, line in enumerate(lines):
+        if line[:1].isalpha():
+            m = CLS_DEF_RE.match(line)
+            if m:
+                fn_starts.append((i, m.group(2), m.group(1)))
+    bounds = [s[0] for s in fn_starts]
+    out: dict[str, set[str]] = defaultdict(set)
+    import bisect
+    for i, line in enumerate(lines):
+        if 'sub_' not in line:
+            continue
+        j = bisect.bisect_right(bounds, i) - 1
+        if j < 0:
+            continue
+        start = bounds[j]
+        k = bisect.bisect_right(bounds, start)
+        end = bounds[k] if k < len(bounds) else len(lines)
+        if i < end:
+            cls = fn_starts[j][2]
+            for c in CALL_RE.findall(line):
+                out[c].add(cls)
+    return out
+
+
 def text_themes(keys: set[str]) -> list[str]:
     """Collapse T_* asset keys to their top-level theme prefixes."""
     return sorted({'_'.join(k.split('_')[:2]) for k in keys})
 
 
-def purpose_of(i: int, ns, txt: set[str],
+def purpose_of(i: int, ns, txt: set[str], send_fns: list[str],
+               fcls: dict[str, set[str]], callers: dict[str, set[str]],
                band_exemplars: dict[int, list[str]]) -> str:
     """Evidence tokens describing purpose; no invented semantics."""
     toks = []
@@ -132,10 +185,23 @@ def purpose_of(i: int, ns, txt: set[str],
     themes = text_themes(txt)
     if themes:
         toks.append('文案:' + '/'.join(themes[:3]))
+    classes: set[str] = set()
+    call_cls: set[str] = set()
+    for fn in send_fns:
+        name = fn.split('@')[0]
+        if fcls.get(name):
+            classes |= fcls[name]
+        elif 0 < len(callers.get(name, ())) <= 3:
+            call_cls |= callers[name]
+    if classes:
+        toks.append('送層:' + '/'.join(sorted(classes)[:3]))
+    if call_cls:
+        toks.append('呼層:' + '/'.join(sorted(call_cls)[:3]))
     fam = FAMILY_NOTES.get(i // 100 * 100)
-    if fam:
+    if fam and not (ns or classes or call_cls):
         toks.append(f'族:{fam[0]}')
-    elif not ns and band_exemplars.get(i // 100 * 100):
+    elif not ns and not (classes or call_cls) and not themes \
+            and band_exemplars.get(i // 100 * 100):
         toks.append('帶例:' + ';'.join(band_exemplars[i // 100 * 100][:2]))
     return ' · '.join(toks) or '—'
 
@@ -143,6 +209,8 @@ def purpose_of(i: int, ns, txt: set[str],
 def build() -> tuple[str, str]:
     nm = names()
     send, body, recv, text = evidence()
+    fcls = fn_classes()
+    callers = caller_classes()
     ids = sorted(set(nm) | set(send) | set(recv))
     band_exemplars: dict[int, list[str]] = defaultdict(list)
     for i in sorted(nm):
@@ -186,7 +254,7 @@ def build() -> tuple[str, str]:
         if len({n for n, _, _, _ in ns}) > 1 and status.startswith('named'):
             status += '+multi-name'
         stats[status] += 1
-        purpose = purpose_of(i, ns, txt, band_exemplars)
+        purpose = purpose_of(i, ns, txt, snd, fcls, callers, band_exemplars)
         rows.append(f'{i}\t{dirs_s}\t{names_s}\t{src_s}\t{fields}\t'
                     f'{len(snd)}\t{",".join(sorted(set(bod))) or "—"}\t'
                     f'{",".join(sorted(rcv)) or "—"}\t'
@@ -234,7 +302,8 @@ def build() -> tuple[str, str]:
         '## 號碼帶地圖（帶例 × 已證族）',
         '',
         ('帶例＝同帶命名首例（證據）；族＝本 repo 已交叉驗證的行為級族註（附錨）。'
-         '用途語意逐 ID 在 TSV 的 purpose 列（名/文案主題/族/帶例證據令牌）。'),
+         '用途語意逐 ID 在 TSV 的 purpose 列（名/文案主題/送層=組裝函所屬類/'
+         '呼層=組裝函呼叫者類/族/帶例 證據令牌；類證優於族註防帶註誤導）。'),
         '',
         '| 帶 | 命名 | 未名 | 帶例 | 族註 |',
         '| --- | --- | --- | --- | --- |',
