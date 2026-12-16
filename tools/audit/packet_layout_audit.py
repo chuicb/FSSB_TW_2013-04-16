@@ -182,14 +182,41 @@ def build() -> str:
     ]
     # findings: variant contradictions + ambiguous constants
     findings = []
+    arbitration = [
+        ('1003', '真反序',
+         ('NexusCommon.h:134=strUserID→strUkey；'
+          'PacketDef.h:172=strUkey→strUserID'),
+         ('線體仲裁：出站 fills 1640 站 cp15@70＋cp33@85＝szUserID[15]→'
+          'szUKey[33] 連續（SUserIDInfo 序，FreeStyle.h:54903）——'
+          '**NexusCommon 序勝、PacketDef 反序否證**；另註解引 '
+          'MAX_UKEY_LENGTH=36 與線體 33B（MAX_USERKEY_LENGTH+1）不符。')),
+        ('5001', '完整度分歧',
+         ('NexusCommon.h:212=strlen→strChat；'
+          'PacketDef.h:188=strChat'),
+         ('線體仲裁：sub_5E8D70 實碼＝[選配塊]→strlen(size_t)→strChat(v7+1)'
+          '——**NexusCommon 全序勝、PacketDef 漏 strlen**（sub_69C790 站為'
+          '2B 變體形）。')),
+        ('5002', '完整度分歧',
+         ('NexusCommon.h:213=strSenderID→strlen→strChat；'
+          'PacketDef.h:361=strSenderID→strChat'),
+         ('twin 仲裁（R28 sub_70C350↔sub_819DD0）＝15B 名→dword 長→變長文本'
+          '——**NexusCommon 全序勝、PacketDef 漏 strlen**。')),
+        ('3008', '完整度分歧',
+         ('NexusCommon.h:170=ErrorCode；'
+          'PacketDef.h:352=ErrorCode→RoomInfo(char[sizeof(RoomInfo)])'
+          '-에러가 있을땐 생략（有錯時省略）'),
+         ('收方仲裁：sub_7083E0 讀 a2[0..3] 四 dword 且分支於 v48（＝ErrorCode'
+          '形 0/1 分支）——ErrorCode 首欄兩說一致；後續 ≥3 dword 在線，'
+          'PacketDef 條件式 RoomInfo 語義（錯時省略）與之相容、NexusCommon'
+          '單欄為部分註；RoomInfo 全段有無屬錄包紅線不定論。')),
+    ]
     for code in sorted(lays):
         variants = lays[code]
         orders = {tuple(n for n, _ in fields) for _, fields in variants}
         if len(orders) > 1:
             srcs = '; '.join(f'{src}={"→".join(n for n, _ in fl)}'
                              for src, fl in variants)
-            findings.append(f'* **{code} 同碼異欄序**：{srcs}（兩標頭文件'
-                            '相反序；台版線體為仲裁，兩說並存不代全）。')
+            findings.append(f'* **{code} 同碼異欄組**：{srcs}。')
     for name in sorted(amb):
         findings.append(f'* **常數 {name} 雙定義**：{"／".join(map(str, sorted(amb[name])))}'
                         '（條件編譯如 _ID128；本表取大值計算，小值變體下未對位'
@@ -198,6 +225,15 @@ def build() -> str:
         '## 對質發現',
         '',
         *findings,
+        '',
+        '## 線體仲裁（R54 定案）',
+        '',
+        '| 碼 | 性質 | 兩標頭 | 仲裁 |',
+        '| --- | --- | --- | --- |',
+    ]
+    for code, kind, claims, verdict in arbitration:
+        md.append(f'| {code} | {kind} | {claims} | {verdict} |')
+    md += [
         '',
         '## 分佈（按碼×形狀）',
         '',

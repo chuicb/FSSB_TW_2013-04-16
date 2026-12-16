@@ -1784,12 +1784,20 @@ class PacketLayoutAuditTest(TestCase):
 
     def test_findings_anchored(self):
         # the 1003 field-order contradiction between two headers
-        self.assertIn('1003 同碼異欄序', self.md)
+        self.assertIn('1003 同碼異欄組', self.md)
         self.assertIn('NexusCommon.h:134=strUserID→strUkey', self.md)
         self.assertIn('PacketDef.h:172=strUkey→strUserID', self.md)
         # the _ID128 dual constants
         self.assertIn('MAX_LOGINID_LENGTH 雙定義', self.md)
         self.assertIn('14／128', self.md)
+
+    def test_arbitration_anchored(self):
+        self.assertIn('線體仲裁（R54 定案）', self.md)
+        self.assertIn('NexusCommon 序勝、PacketDef 反序否證', self.md)
+        self.assertIn('szUserID[15]→szUKey[33]', self.md)
+        self.assertIn('5001 | 完整度分歧', self.md)
+        self.assertIn('에러가 있을땐 생략', self.md)
+        self.assertIn('RoomInfo 全段有無屬錄包紅線不定論', self.md)
 
     def test_constants_ambiguity(self):
         consts, amb = self.gen.constants()
