@@ -20,7 +20,7 @@
 完整置換表、金鑰公式與每包演化見 [packet-wire.md](generated/packet-wire.md)。要點：
 
 * **兩個置換。** 送出（client→server）與接收（server→client）的 8-byte 亂序**不同**；兩流都把 `len.hi` 放 wire[4]、`tag[3]` 放 wire[5]，其餘各走各位。`cmd`、`len` 先與本流 2-byte 鑰 XOR。
-* **金鑰一對。** 握手 `11` 的 body `+3`、`+7` 兩段 4 bytes 就是 `skey`、`ckey`，`cs_key = c_key ^ s_key`；c 流四鑰出自 `cs_key ^ 0xAAAAAAAA`、s 流出自 `cs_key ^ 0x55555555`，shifts 由 `C73070` 的常數存入還原（`Encryption.h` 已佚失）。
+* **金鑰一對。** 握手 `11` 的 body `+3`、`+7` 兩段 4 bytes（little-endian DWORD）各 XOR 寫死掩碼 `0x453AB2F9`/`0x177EEA12`（`sub_5C8D60` 兩常數）後才是 `skey`、`ckey`，`cs_key = c_key ^ s_key`；c 流四鑰出自 `cs_key ^ 0xAAAAAAAA`、s 流出自 `cs_key ^ 0x55555555`，shifts 由 `C73070` 的常數存入還原（`Encryption.h` 已佚失）。
 * **計數與 tag。** 每包先加一再 `tag = 計數 ^ cs_key`；c 流計數起點 `(cs_key & 0xfff) ^ 0xccc`，s 流 `cs_key & 0xfff`。驗不過即斷線並寫 `LogOut_CheckTag_Failed.log`。
 * **每包演化。** 四把流鑰 `+= inc++`（c 流 inc 初值 5/1/9/1023，s 流 31/12/3/11），收發同步；**漏收一包即永久失步**。沒有實機樣本可驗重連行為。
 * **握手在明碼。** `10`（空）、`11`（≥16 B 鑰料）、`12`（空）三包走未啟用的 coder：收端收到 `11` 後才 `SetDecrypt`，送 `12` 後才 `SetEncrypt`。見 [tcp.md §1 狀態順序](tcp.md#8-bytes-是編碼前的封裝不保證是線上明文)。

@@ -1,5 +1,7 @@
 """Packet wire codec tests: byte maps, key schedule, tag counters, and round-trips."""
 
+import struct
+from collections import defaultdict
 from unittest import TestCase
 
 import packet_wire as pw
@@ -154,3 +156,73 @@ class Evidence(TestCase):
 
     def test_checktag_failure_log(self):
         self.assertIn('LogOut_CheckTag_Failed', self.text)
+
+
+class PacketDefTest(TestCase):
+    """old_sourcefile/PacketDef.h structural audit — see tools/audit/packet_def.py."""
+
+    @classmethod
+    def setUpClass(cls):
+        import packet_def as pd
+        from legacy import artifact
+        cls.pd = pd
+        cls.parsed = pd.parse(artifact('PacketDef.h'))
+
+    def test_inventory(self):
+        active, empty, expr, commented, macros = self.parsed
+        self.assertEqual(len(active), 438)
+        self.assertEqual(len(macros), 43)  # B_BUF_*/B_PACKET_*/B_COM_*/B_P2P_*
+        self.assertEqual(len(expr), 5)  # ERROR_ANTICPSVR_* two-op expressions
+        self.assertEqual({name for _, name, _, _ in empty}, {'_PACKETDEF_H__', 'HOST_PROGRESS_GAME'})
+        self.assertEqual(len(commented), 7)
+
+    def test_duplicate_names_are_same_value(self):
+        active = self.parsed[0]
+        by_name = defaultdict(list)
+        for rec in active:
+            by_name[rec[1]].append(rec)
+        dupes = {n for n, rs in by_name.items() if len(rs) > 1}
+        self.assertEqual(dupes, {
+            'C2S_REQ_L_USERLIST', 'C2S_FS_AVATAR_SELECT_REQ', 'C2S_GAME_START_HALFTIME_REQ',
+            'C2S_EXIT_ITEMPAGE_REQ', 'S2C_EXIT_ITEMPAGE_RES', 'S2C_MONEY_CHANGE_RES',
+        })
+        for name in dupes:
+            self.assertEqual(len({r[2] for r in by_name[name]}), 1, name)
+
+    def test_collisions(self):
+        active = self.parsed[0]
+        by_value = defaultdict(set)
+        for _, name, value, _, _ in active:
+            by_value[value].add(name)
+        collisions = {v for v, names in by_value.items() if len(names) > 1}
+        self.assertEqual(collisions, {
+            20, 32, 40,  # MAX_* length constants sharing values
+            1003, 1004, 1013, 1014, 1023, 1024,  # field vs lobby cross-family
+            6059, 6071, 6083,  # lobby naming slips
+            6611,  # C2H_PG_BACKCOURTVIOLATION vs H2C_PG_NEXTQUARTERREADY
+            9001, 9002,  # hole punching, same message both ways
+        })
+
+
+class HandshakeKeyTest(TestCase):
+    """The 11 body's +3/+7 dwords are masked with sub_5C8D60's two constants
+    (IDA L319603) before InitializeInstance — see packet-wire.md."""
+
+    MASK_SKEY = 0x453AB2F9  # 1161474809
+    MASK_CKEY = 0x177EEA12  # 394193426
+
+    def test_unmask_roundtrip(self):
+        skey, ckey = 0x12345678, 0x9ABCDEF0
+        body = bytes(3) + struct.pack('<II', skey ^ self.MASK_SKEY, ckey ^ self.MASK_CKEY) + bytes(8)
+        self.assertGreaterEqual(len(body), 16)  # ProcessCoderPacket requires usPacketLen >= 16
+        got_s = struct.unpack('<I', body[3:7])[0] ^ self.MASK_SKEY
+        got_c = struct.unpack('<I', body[7:11])[0] ^ self.MASK_CKEY
+        self.assertEqual((got_s, got_c), (skey, ckey))
+        wire = pw.TCPWire(got_s, got_c)
+        self.assertEqual(wire.encode_c(1003, b'\x01\x02\x03').hex(), 'cdfa888c11881212101312')
+
+    def test_masks_pinned_in_binary(self):
+        from client import source
+        src = '\n'.join(source())
+        self.assertIn('*a1 = 1161474809;', src)
+        self.assertIn('*a2 = 394193426;', src)

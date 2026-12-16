@@ -36,7 +36,11 @@ body 從 wire[8] 起：每 8 bytes 兩個 32-bit XOR（4-byte 鑰），滿 4 byt
 
 ## 金鑰：InitializeInstance 兩參數
 
-握手 `11` 的 body `+3`、`+7` 兩段 4 bytes 就是 `skey`、`ckey`，交給 `CTCPPacketCoder::InitializeInstance`（`C73070`）。
+握手 `11` 的 body `+3`、`+7` 兩段 4 bytes（little-endian DWORD）各 XOR 一個**寫死掩碼**後，才是 `skey`、`ckey`，
+交給 `CTCPPacketCoder::InitializeInstance`（`C73070`）；掩碼來自 `sub_5C8D60`（`.c` L319603，兩個常數，與時間/亂數無關）：
+`skey = body[3..6] ^ 0x453AB2F9`、`ckey = body[7..10] ^ 0x177EEA12`（證據：`ProcessCoderPacket` `.c` L1108666–1108686，
+並由 `packet_wire.check()` 斷言 `.c` 含 `*a1 = 1161474809;`/`*a2 = 394193426;`）。握手 10/11/12 走明碼通道；
+11 的 body 其餘欄位客戶端不讀。
 下表示例取 skey=`0x12345678`、ckey=`0x9abcdef0`；`cs_key = c_key ^ s_key` 是 tag 與計數初值的根。
 
 | 名稱 | 公式 | 示例值 |
