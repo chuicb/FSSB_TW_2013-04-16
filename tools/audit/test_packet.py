@@ -1559,3 +1559,44 @@ class EncodeSourceTest(TestCase):
             buf[i] ^= k1
         ref[8:] = buf
         self.assertEqual(bytes(ref), w.encode_s(cmd, body))
+
+
+class ClubFamilyTest(TestCase):
+    """9301/9303/7112 Club-report families and the 5FDxxx send cluster (R31)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.src = source()
+
+    def test_9301_sub_dispatch_and_9302_reply(self):
+        win = '\n'.join(self.src[347007:347190])
+        self.assertIn('v29 = *a2;', win)
+        self.assertIn('switch ( v29 )', win)
+        self.assertIn('"T_MSG_SWEARREPORT_03"', win)
+        self.assertIn('memcpy(v22, Buffer, 0xFu);', win)          # 15B name
+        self.assertIn('*(_DWORD *)&v22[15] = Src;', win)          # 4B length
+        self.assertIn('memcpy(v23, v21, Src + 1);', win)          # variable body
+        self.assertIn('sub_C6E600(9302, (_BYTE *)v16 - v22, v22);', win)
+
+    def test_9303_prompts_and_6750_sender(self):
+        win = '\n'.join(self.src[347190:347330])
+        self.assertIn('switch ( v27 )', win)
+        for tag in ('"T_MSG_SWEARREPORT_02"', '"T_MSG_SWEARREPORT_03"',
+                    '"T_MSG_SWEARREPORT_05"', '"T_MSG_SWEARREPORT_13"',
+                    '"T_MSG_SWEARREPORT_14"', '"T_MSG_SWEARREPORT_04"'):
+            self.assertIn(tag, win)
+        self.assertIn('sub_C6E600(6750, 0, v1);', win)            # sub_5FD4F0
+        self.assertIn('sub_C6E650(32118, 6750, v3, v2);', win)
+
+    def test_10002_array_loop_and_6752_send(self):
+        win = '\n'.join(self.src[347330:347480])
+        self.assertIn('for ( i = 0; i < v15; ++i )', win)         # v15 entries
+        self.assertIn('*v14++ = v8;', win)                        # 5 dwords/entry
+        self.assertIn('v16,\n           10002,', win)           # UI dispatch
+        self.assertIn('sub_C6E600(6752, &v3 - v2, v2);', win)     # sub_5FD8A0
+
+    def test_7112_unified_entry(self):
+        win = '\n'.join(self.src[513081:513135])
+        self.assertIn('v18 == 0', win)
+        self.assertIn('31 * i + 2512', win)                        # 4x31B name slots
+        self.assertIn('v15, 998,', win)                            # internal message

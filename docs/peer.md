@@ -543,3 +543,11 @@ L581747–581760 互證）：
 
 **twin 模式**：與 6017 的 Room/VSLobby 雙消費同構，擴為 17 層全 twin——
 wire 佈局唯一、消費語意按層；不得以單層讀取量代他層（[packet.md](packet.md)）。
+
+## 20. 93xx 檢舉/Club 通知族與 7112 統一入口（R31）
+
+**sub_779C80（00779C80，L513081）＝7112 統一入口**（dispatch-layers.tsv 16 層共用葉排行第一）：線格式＝**4B dword v18**；`==0` 路徑（L513109–513130）把本機 4×31B 名槽（this+912+31i）複到 UI（v17+2512+31i），按 this+1296∈{1,2} 發內部訊 998 至 UI 層 5 或 62；非零早退（此端未見取用）。16 層＝ClubList/ClubLobby/CoachCardShop/ItemShop/Lobby/MyClub/MySkillShop/RandomCardShop 等全 UI 族。
+
+**9301（sub_5FCCF0，L347007，13 層共用）**：首 dword 子型 v29（L347038）；非零進 switch（1/2/4/5＝UI 提示文案如 `T_MSG_SWEARREPORT_03`）；**子型 0**＝本地組裝路徑（sprintf 名＋`sub_AD46C0` 解析正文），組裝 15B 名＋4B 長度＋變長正文後**回送 9302**（見 [tcp.md](tcp.md) 出站節）。**9303（sub_5FD2F0，L347190，14 層共用）**：twin 結構，子型 v27＝**0/1/4/6/7** 全為檢舉結果提示（`T_MSG_SWEARREPORT_02/03/05/13/14`、default→`_04`）。**6750 空殼送達**由獨立函式 `sub_5FD4F0`（L347330）發出（`sub_C6E600(6750, 0, v1)`＋`sub_C6E650(32118, …)`）；同簇 **6752**（15B 名）由 `sub_5FD8A0` 發出、`sub_5FD5A0` 把 v15 筆×5 DWORD 陣列經內部訊 10002 交 UI（見 [tcp.md](tcp.md) 出站節）。
+
+主線出站實證（含 R31 的 9302/6750）統一收錄於 [tcp.md](tcp.md) 出站節；副線出站見 [secondary.md](generated/secondary.md)。
