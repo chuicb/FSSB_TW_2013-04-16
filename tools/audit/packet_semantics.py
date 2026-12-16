@@ -1,0 +1,223 @@
+"""Packet semantics compilation: join legacy message names (the five old
+headers' directional defines) with wire evidence (outbound composer census,
+dispatch routes, body specs) and asset text correlations (packet-text.md).
+
+Every semantic claim is a join of verifiable sources:
+* names     - ``#define <DIR>_<NAME> <id>`` in old_sourcefile/*.h (file:line)
+* send      - outbound-lanes.tsv compose sites (per code, with lengths)
+* body      - outbound-bodies.tsv mechanical specs (per site)
+* recv      - dispatch-layers.tsv handler routes (per code)
+* text      - packet-text.md T_* asset-key correlations (per id)
+
+Output: docs/generated/packet-semantics.tsv and docs/generated/packet-semantics.md
+
+Usage: python3 packet_semantics.py [--check]
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OLD = ROOT / 'old_sourcefile'
+GEN = ROOT / 'docs' / 'generated'
+OUT_TSV = GEN / 'packet-semantics.tsv'
+OUT_MD = GEN / 'packet-semantics.md'
+
+HEADERS = ['FSCommon.h', 'FSGameCommon.h', 'FSLoginCommon.h', 'NexusCommon.h',
+           'PacketDef.h']
+NAME_RE = re.compile(
+    r'^#define\s+((?:C2S|S2C|C2H|H2C|C2U|G2R|H2U|R2G|S2S|U2C|U2H)_'
+    r'[A-Za-z0-9_]+)\s+(\d+)\s*(?://\s*(.*))?$')
+CONST_RE = re.compile(
+    r'^const int\s+((?:C2S|S2C|C2H|H2C|C2U|G2R|H2U|R2G|S2S|U2C|U2H)_'
+    r'[A-Za-z0-9_]+)\s*=\s*(\d+)\s*;?\s*(?://\s*(.*))?$')
+FIELD_HINT = re.compile(r'\w+\s*\(.*\)|char\[|BYTE\b|int\b|\d+\s*B')
+DIR_OF = re.compile(r'^(C2S|S2C|C2H|H2C|C2U|G2R|H2U|R2G|S2S|U2C|U2H)_')
+
+BATCH = {'C2S': 'C→S', 'S2C': 'S→C', 'C2H': 'C→Host', 'H2C': 'Host→C',
+         'C2U': 'C→U', 'G2R': 'G→R', 'H2U': 'H→U', 'R2G': 'R→G',
+         'S2S': 'S→S', 'U2C': 'U→C', 'U2H': 'U→H'}
+
+
+def names() -> dict[int, list[tuple[str, str, int, str]]]:
+    out: dict[int, list[tuple[str, str, int, str]]] = defaultdict(list)
+    for f in HEADERS:
+        text = (OLD / f).read_text(encoding='utf-8', errors='replace')
+        for i, line in enumerate(text.splitlines(), 1):
+            s = line.strip()
+            m = NAME_RE.match(s) or CONST_RE.match(s)
+            if m:
+                comment = (m.group(3) or '').strip()
+                out[int(m.group(2))].append((m.group(1), f, i, comment))
+    return out
+
+
+def evidence() -> tuple[dict[int, list[str]], dict[int, list[str]],
+                        dict[int, set[str]], dict[int, set[str]]]:
+    send: dict[int, list[str]] = defaultdict(list)
+    body: dict[int, list[str]] = defaultdict(list)
+    recv: dict[int, set[str]] = defaultdict(set)
+    text: dict[int, set[str]] = defaultdict(set)
+    for row in (GEN / 'outbound-lanes.tsv').read_text(
+            encoding='utf-8').splitlines()[1:]:
+        n, fn, code, length, kind = row.split('\t')
+        if kind == 'compose' and code != '-1':
+            send[int(code)].append(f'{fn}@L{n}({length})')
+    for row in (GEN / 'outbound-bodies.tsv').read_text(
+            encoding='utf-8').splitlines()[1:]:
+        n, code, _size, spec = row.split('\t', 3)
+        if code != '-1':
+            body[int(code)].append(spec.split(':')[0].split(' ')[0]
+                                   if spec != 'empty' else 'empty')
+    for row in (GEN / 'dispatch-layers.tsv').read_text(
+            encoding='utf-8').splitlines()[1:]:
+        layer, _fn, _line, code, _handler = row.split('\t')
+        recv[int(code)].add(layer.replace('CInterfaceLayer_', '')
+                            .replace('CLogicLayer_', ''))
+    for line in (GEN / 'packet-text.md').read_text(
+            encoding='utf-8').splitlines():
+        m = re.match(r'\| (\d+) \| (送|收) \| [^|]+\| [^|]+\| (T_[A-Z0-9_]+) \|',
+                     line)
+        if m:
+            text[int(m.group(1))].add(m.group(3))
+    return send, body, recv, text
+
+
+def build() -> tuple[str, str]:
+    nm = names()
+    send, body, recv, text = evidence()
+    ids = sorted(set(nm) | set(send) | set(recv))
+    rows = [('id\tdirection\tnames\tnames_src\theader_fields\tsend_sites\t'
+             'body_kinds\trecv_layers\ttext_keys\tstatus')]
+    stats = defaultdict(int)
+    for i in ids:
+        ns = nm.get(i, [])
+        dirs = {DIR_OF.match(n).group(1) for n, _, _, _ in ns}
+        dirs_s = '/'.join(sorted(BATCH[d] for d in dirs)) if dirs else '—'
+        names_s = ','.join(sorted({n for n, _, _, _ in ns})) or '—'
+        src_s = ';'.join(sorted({f'{f}:{ln}' for _, f, ln, _ in ns})) or '—'
+        fields = ';'.join(sorted({c for _, _, _, c in ns if c})) or '—'
+        snd = send.get(i, [])
+        bod = body.get(i, [])
+        rcv = recv.get(i, set())
+        txt = text.get(i, set())
+        # status: direction vs evidence cross-check
+        has_c2s = 'C2S' in dirs or 'C2H' in dirs
+        has_s2c = 'S2C' in dirs or 'H2C' in dirs
+        ev_send, ev_recv = bool(snd), bool(rcv)
+        if ns and (has_c2s or has_s2c):
+            if (has_c2s and ev_send and not ev_recv) or \
+               (has_s2c and ev_recv and not ev_send):
+                status = 'named+evidence'
+            elif has_c2s and has_s2c:
+                status = 'named+alias'
+            elif ev_send and ev_recv:
+                status = 'named+bidir-evidence'
+            elif ev_send or ev_recv:
+                status = 'named+one-side'
+            else:
+                status = 'named-only'
+        elif ns:
+            status = 'named+other-dir'
+        else:
+            status = 'evidence-only'
+        if len({n for n, _, _, _ in ns}) > 1 and status.startswith('named'):
+            status += '+multi-name'
+        stats[status] += 1
+        rows.append(f'{i}\t{dirs_s}\t{names_s}\t{src_s}\t{fields}\t'
+                    f'{len(snd)}\t{",".join(sorted(set(bod))) or "—"}\t'
+                    f'{",".join(sorted(rcv)) or "—"}\t'
+                    f'{",".join(sorted(txt)[:4]) or "—"}\t{status}')
+
+    tsv = '\n'.join(rows) + '\n'
+    named = sum(1 for i in ids if nm.get(i))
+    with_fields = sum(1 for i in ids
+                      if any(c for _, _, _, c in nm.get(i, [])))
+    with_text = sum(1 for i in ids if text.get(i))
+    md = [
+        '# Packet 語意統合表：舊名 × 線上證據 × Asset 文案',
+        '',
+        ('[主線索引](opcodes.md) · [舊名聯查](legacy-ids.md) · '
+         '[文案交集](packet-text.md) · [出站 body](outbound-bodies.tsv via '
+         '../tcp.md) · [總樞紐](../packet.md)'),
+        '',
+        (f'聯合 {len(ids)} 個 ID：舊標頭命名 **{named}**（五標頭 '
+         f'{sum(len(v) for v in nm.values())} 行定義，其中 **{with_fields}** '
+         f'帶欄位/沿革註解）、出站組裝 '
+         f'{len(send)}、入站分派 {len(recv)}、Asset 文案相關 {with_text}。'
+         '每一 ID 的名稱來源（檔:行）、標頭欄位註解、組裝站、body 形、收方層、'
+         '文案鍵、交叉狀態皆在 [packet-semantics.tsv](packet-semantics.tsv)。'),
+        '',
+        '## 交叉狀態分佈',
+        '',
+        '| 狀態 | 數 | 義 |',
+        '| --- | --- | --- |',
+    ]
+    desc = {
+        'named+evidence': '舊名方向與線上證據吻合（名實對號）',
+        'named+alias': '同 ID 多名（跨標頭別名組）',
+        'named+bidir-evidence': '命名＋收送雙向證據',
+        'named+one-side': '命名＋單向證據（另一向未見）',
+        'named-only': '僅見舊名（台版無收送證據）',
+        'named+other-dir': '非 C2S/S2C 方向命名（場上/中繼）',
+        'named+multi-name': '（後綴）同 ID 異名 ≥2',
+        'evidence-only': '僅線上證據（台版新碼或舊名缺列）',
+    }
+    for k in sorted(stats, key=lambda x: -stats[x]):
+        base = k.split('+multi')[0]
+        md.append(f'| {k} | {stats[k]} | {desc.get(k, desc.get(base, "—"))} |')
+    md += [
+        '',
+        '## 重點對號（認證/心跳/隊伍/初始）',
+        '',
+        '| ID | 舊名 | 線上證據 | 狀態 |',
+        '| --- | --- | --- | --- |',
+    ]
+    for i in (1003, 1004, 1023, 1024, 1031, 20000, 6017, 6020, 6024, 6025,
+              6030, 6083, 6084, 6895):
+        ns = nm.get(i, [])
+        names_s = ','.join(sorted({n for n, _, _, _ in ns})) or '—'
+        snd = send.get(i, [])
+        rcv = recv.get(i, set())
+        ev = f'{len(snd)} 送點' if snd else ''
+        ev += f'／{len(rcv)} 收層' if rcv else ''
+        rows_i = [r for r in rows[1:] if r.startswith(f'{i}\t')]
+        st = rows_i[0].split('\t')[-1] if rows_i else '—'
+        md.append(f'| {i} | {names_s} | {ev or "—"} | {st} |')
+    md += [
+        '',
+        '## 使用與紅線',
+        '',
+        ('* 名稱為**舊標頭行為級語意**（請求/回應/事件名），可作伺服器 API 命名；'
+         '數值/規則語意不推測（紅線：遊戲語意不猜）。'),
+        ('* 同 ID 多名（別名組）表示舊標頭跨用途複用——台版用途須以線上證據為準，'
+         '不以單名代全。'),
+        ('* 「僅線上證據」＝台版新碼或舊名缺列（legacy-ids.md「台表未列」不證實'
+         '不存在）；「僅見舊名」＝此端無收送證據。'),
+        '* 文案鍵為**同函式共現**線索（packet-text.md 方法論），非執行路徑證明。',
+    ]
+    return tsv, '\n'.join(md) + '\n'
+
+
+def main() -> int:
+    tsv, md = build()
+    if '--check' in sys.argv:
+        for path, want in ((OUT_TSV, tsv), (OUT_MD, md)):
+            if not path.exists() or path.read_text(encoding='utf-8') != want:
+                print(f'packet_semantics: {path} drift; rerun', file=sys.stderr)
+                return 1
+        print('packet_semantics: up to date')
+        return 0
+    OUT_TSV.write_text(tsv, encoding='utf-8')
+    OUT_MD.write_text(md, encoding='utf-8')
+    print(f'packet_semantics: wrote {OUT_TSV.name} + {OUT_MD.name} '
+          f'({len(tsv.splitlines()) - 1} IDs)')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

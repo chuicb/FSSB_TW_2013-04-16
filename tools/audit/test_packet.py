@@ -1667,3 +1667,48 @@ class OutboundTableTest(TestCase):
         pure = {c for c in codes
                 if {r[3] for r in compose if r[2] == c} == {'0'}}
         self.assertEqual(len(pure), 116)             # empty-only codes
+
+
+class PacketSemanticsTest(TestCase):
+    """Packet semantics compilation: legacy names x wire evidence x text."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.gen_dir = root / 'docs' / 'generated'
+        cls.tsv = (cls.gen_dir / 'packet-semantics.tsv').read_text(
+            encoding='utf-8')
+        cls.md = (cls.gen_dir / 'packet-semantics.md').read_text(
+            encoding='utf-8')
+        import packet_semantics
+        cls.gen = packet_semantics
+
+    def test_generator_up_to_date(self):
+        tsv, md = self.gen.build()
+        self.assertEqual(tsv, self.tsv)
+        self.assertEqual(md, self.md)
+
+    def test_header_names_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        nexus = (root / 'old_sourcefile' / 'NexusCommon.h').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertIn('C2S_REQ_USERCERT', nexus)
+        self.assertIn('S2C_USERCERT_RESULT', nexus)
+        self.assertIn('S2C_P2P_All_READY', nexus)
+        game = (root / 'old_sourcefile' / 'FSGameCommon.h').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertIn('S2C_TEAM_MEMBER_RES', game)
+        self.assertIn('S2C_INITIALGAME_REQ', game)
+        login = (root / 'old_sourcefile' / 'FSLoginCommon.h').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertIn('C2S_FS_AVATAR_CREATE_REQ', login)
+
+    def test_coverage_shape(self):
+        rows = self.tsv.splitlines()
+        self.assertEqual(len(rows) - 1, 1118)      # union IDs
+        named = sum(1 for r in rows[1:] if r.split('\t')[2] != '—')
+        self.assertEqual(named, 489)               # legacy-named IDs
+        multi = sum(1 for r in rows[1:] if ',' in r.split('\t')[2])
+        self.assertEqual(multi, 64)                # alias groups
+        fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
+        self.assertEqual(fields, 100)              # header field comments
