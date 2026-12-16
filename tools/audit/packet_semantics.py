@@ -88,34 +88,62 @@ def names() -> dict[int, list[tuple[str, str, int, str]]]:
 
 
 def evidence() -> tuple[dict[int, list[str]], dict[int, list[str]],
-                        dict[int, set[str]], dict[int, set[str]]]:
+                        dict[int, set[str]], dict[int, set[str]],
+                        dict[int, list[str]], dict[int, set[str]]]:
     send: dict[int, list[str]] = defaultdict(list)
     body: dict[int, list[str]] = defaultdict(list)
     recv: dict[int, set[str]] = defaultdict(set)
     text: dict[int, set[str]] = defaultdict(set)
+    op_send: dict[int, list[str]] = defaultdict(list)
+    sources: dict[int, set[str]] = defaultdict(set)
     for row in (GEN / 'outbound-lanes.tsv').read_text(
             encoding='utf-8').splitlines()[1:]:
         n, fn, code, length, kind = row.split('\t')
         if kind == 'compose' and code != '-1':
             send[int(code)].append(f'{fn}@L{n}({length})')
+            sources[int(code)].add('lanes')
     for row in (GEN / 'outbound-bodies.tsv').read_text(
             encoding='utf-8').splitlines()[1:]:
         n, code, _size, spec = row.split('\t', 3)
         if code != '-1':
             body[int(code)].append(spec.split(':')[0].split(' ')[0]
                                    if spec != 'empty' else 'empty')
+            sources[int(code)].add('bodies')
     for row in (GEN / 'dispatch-layers.tsv').read_text(
             encoding='utf-8').splitlines()[1:]:
         layer, _fn, _line, code, _handler = row.split('\t')
         recv[int(code)].add(layer.replace('CInterfaceLayer_', '')
                             .replace('CLogicLayer_', ''))
+        sources[int(code)].add('dispatch')
+    # opcodes.md: | ID | Hex | 直送點數 | 直送 body B | 經 wrapper | 收軌跡 |
+    #             收 scope |
+    for line in (GEN / 'opcodes.md').read_text(
+            encoding='utf-8').splitlines():
+        m = re.match(r'\| (\d+) \| [0-9A-F]{4} \| ([^|]+)\| ([^|]+)\|'
+                     r' ([^|]+)\| ([^|]+)\| ([^|]+)\|', line)
+        if m:
+            i = int(m.group(1))
+            direct = m.group(2).strip()
+            sizes = m.group(3).strip()
+            trace = m.group(5).strip()
+            scope = m.group(6).strip()
+            if direct != '–':
+                op_send[i].append(f'op:{direct}點({sizes})')
+                sources[i].add('opcodes')
+            if trace != '–':
+                for layer in scope.split(','):
+                    layer = layer.strip()
+                    if layer:
+                        recv[i].add(layer)
+                sources[i].add('opcodes')
     for line in (GEN / 'packet-text.md').read_text(
             encoding='utf-8').splitlines():
         m = re.match(r'\| (\d+) \| (送|收) \| [^|]+\| [^|]+\| (T_[A-Z0-9_]+) \|',
                      line)
         if m:
             text[int(m.group(1))].add(m.group(3))
-    return send, body, recv, text
+            sources[int(m.group(1))].add('text')
+    return send, body, recv, text, op_send, sources
 
 
 CLS_DEF_RE = re.compile(
@@ -177,7 +205,7 @@ def text_themes(keys: set[str]) -> list[str]:
 
 def purpose_of(i: int, ns, txt: set[str], send_fns: list[str],
                fcls: dict[str, set[str]], callers: dict[str, set[str]],
-               band_exemplars: dict[int, list[str]]) -> str:
+               rcv: set[str], band_exemplars: dict[int, list[str]]) -> str:
     """Evidence tokens describing purpose; no invented semantics."""
     toks = []
     if ns:
@@ -203,31 +231,35 @@ def purpose_of(i: int, ns, txt: set[str], send_fns: list[str],
     elif not ns and not (classes or call_cls) and not themes \
             and band_exemplars.get(i // 100 * 100):
         toks.append('帶例:' + ';'.join(band_exemplars[i // 100 * 100][:2]))
+    if not toks and rcv:
+        toks.append('收域:' + '/'.join(sorted(rcv)[:3]))
     return ' · '.join(toks) or '—'
 
 
 def build() -> tuple[str, str]:
     nm = names()
-    send, body, recv, text = evidence()
+    send, body, recv, text, op_send, sources = evidence()
     fcls = fn_classes()
     callers = caller_classes()
-    ids = sorted(set(nm) | set(send) | set(recv))
+    ids = sorted(set(nm) | set(send) | set(recv) | set(op_send) | set(text))
     band_exemplars: dict[int, list[str]] = defaultdict(list)
     for i in sorted(nm):
         b = i // 100 * 100
         if len(band_exemplars[b]) < 3:
             band_exemplars[b].append(f'{i}={min({n for n, _, _, _ in nm[i]})}')
     rows = [('id\tdirection\tnames\tnames_src\theader_fields\tsend_sites\t'
-             'body_kinds\trecv_layers\ttext_keys\tpurpose\tstatus')]
+             'body_kinds\trecv_layers\ttext_keys\tpurpose\tstatus\tsources')]
     stats = defaultdict(int)
     for i in ids:
         ns = nm.get(i, [])
+        if ns:
+            sources[i].add('headers')
         dirs = {DIR_OF.match(n).group(1) for n, _, _, _ in ns}
         dirs_s = '/'.join(sorted(BATCH[d] for d in dirs)) if dirs else '—'
         names_s = ','.join(sorted({n for n, _, _, _ in ns})) or '—'
         src_s = ';'.join(sorted({f'{f}:{ln}' for _, f, ln, _ in ns})) or '—'
         fields = ';'.join(sorted({c for _, _, _, c in ns if c})) or '—'
-        snd = send.get(i, [])
+        snd = send.get(i, []) or op_send.get(i, [])
         bod = body.get(i, [])
         rcv = recv.get(i, set())
         txt = text.get(i, set())
@@ -254,11 +286,13 @@ def build() -> tuple[str, str]:
         if len({n for n, _, _, _ in ns}) > 1 and status.startswith('named'):
             status += '+multi-name'
         stats[status] += 1
-        purpose = purpose_of(i, ns, txt, snd, fcls, callers, band_exemplars)
+        purpose = purpose_of(i, ns, txt, snd, fcls, callers, rcv,
+                             band_exemplars)
         rows.append(f'{i}\t{dirs_s}\t{names_s}\t{src_s}\t{fields}\t'
                     f'{len(snd)}\t{",".join(sorted(set(bod))) or "—"}\t'
                     f'{",".join(sorted(rcv)) or "—"}\t'
-                    f'{",".join(sorted(txt)[:4]) or "—"}\t{purpose}\t{status}')
+                    f'{",".join(sorted(txt)[:4]) or "—"}\t{purpose}\t'
+                    f'{status}\t{",".join(sorted(sources.get(i, ()))) or "—"}')
 
     tsv = '\n'.join(rows) + '\n'
     named = sum(1 for i in ids if nm.get(i))

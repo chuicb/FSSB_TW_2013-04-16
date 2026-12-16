@@ -1705,7 +1705,7 @@ class PacketSemanticsTest(TestCase):
 
     def test_coverage_shape(self):
         rows = self.tsv.splitlines()
-        self.assertEqual(len(rows) - 1, 1118)      # union IDs
+        self.assertEqual(len(rows) - 1, 1280)      # union IDs (5 sources)
         named = sum(1 for r in rows[1:] if r.split('\t')[2] != '—')
         self.assertEqual(named, 489)               # legacy-named IDs
         multi = sum(1 for r in rows[1:] if ',' in r.split('\t')[2])
@@ -1713,7 +1713,9 @@ class PacketSemanticsTest(TestCase):
         fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
         self.assertEqual(fields, 100)              # header field comments
         purpose = sum(1 for r in rows[1:] if r.split('\t')[9] != '—')
-        self.assertEqual(purpose, 1098)            # purpose-evidence tokens
+        self.assertEqual(purpose, 1280)            # full purpose coverage
+        blank = sum(1 for r in rows[1:] if r.split('\t')[11] == '—')
+        self.assertEqual(blank, 0)                 # every ID has >=1 source
 
     def test_composing_class_tokens(self):
         rows = self.tsv.splitlines()
@@ -1721,7 +1723,7 @@ class PacketSemanticsTest(TestCase):
         self.assertIn('CLogicLayer_Host', by_id['4131'])
         self.assertIn('CInterfaceLayer_GroupBattleResult', by_id['5318'])
         self.assertIn('送層', by_id['6357'])
-        self.assertEqual(by_id['3451'], '—')       # honest blank
+        self.assertIn('收域', by_id['3451'])        # opcodes scope fallback
 
     def test_family_notes_anchored(self):
         fam = self.gen.FAMILY_NOTES
