@@ -93,3 +93,27 @@ DPM（可靠層失包追蹤）以 `usLatestDPMPacketID`＋`usaLostDPMPacketID[10
 - 線格式層（Composer/Decomposer/`_PEER_INFO`）已可支撐伺服器側 UDP 實作的結構設計
 - 可靠層四類（CListBuffer/CReliableSender/CPeerMap/CReceiver）只有介面輪廓；行為（重排序、重傳、RTO 計算）不可從現存材料還原
 - opcode↔常數名映射仍然缺失（PACKET_TYPE_*/PEERID_* 值不可還原）——維持「不臆造」紅線
+
+## 與 UDP 20-byte 頭對質（結構↔線格式閉環）
+
+把復原的 Composer/Decomposer 欄位與 `CUDPPacketCoder.cpp` 的實測 20-byte 頭（見[packet-wire.md](generated/packet-wire.md#udp20-byte-頭固定金鑰)）逐欄對照：
+
+| 線上欄（+off 寬） | CUDPPacketCoder | CPacketDecomposer | CPacketComposer | 對質 |
+|---|---|---|---|---|
+| +0, 4B | CertCode（^k4） | （`CheckValidPacket` 驗後不留） | （缺檔寫 `PACKET_CERT_CODE`） | 一致 |
+| +4, 2B | Command（^k2） | `m_usPacketNum` | `Initialize(USHORT)` 候選 | **異名推定同欄** |
+| +6, 2B | PacketType（^k2） | `m_usPacketType` | `SetPacketType` | ✓ |
+| +8, 2B | PacketID（^k2） | `m_usPacketID` | `SetPacketID` | ✓ |
+| +10, 4B | SendTime（^k4） | `m_dwSendTime` | `SetSendTime` | ✓ |
+| +14, 2B | PeerID（^k2） | `m_usFromPeerID` | `SetFromPeerID` | ✓ |
+| （無） | – | `m_usToPeerID` | `SetToPeerID` | **不上線** |
+| +16, 2B | DelaySimulateTime（^k2） | `m_usDelaySimulateTime` | `SetDelaySimulateTime` | ✓ |
+| +18, 2B | DataLength（^k2） | `m_usContentSize`/`m_dwPacketSize` | `DataAdded`/`GetPacketSize` | ✓ |
+
+三個要點：
+
+1. **ToPeerID 不上線。** 20-byte 頭只有一個 `PeerID`（＝From，發送者身份）；`CUDPPacketCoder.cpp`/`.h` 全文零處提及 ToPeerID。收端的 `m_usToPeerID` 是語境補值（本機 PeerID），發端的 `SetToPeerID(PEERID_SERVER)` 不進線格式——**可靠層的「只客戶端→Host」在結構層就註定**。
+2. **Command↔`m_usPacketNum` 異名同欄（推定）。** 線上 +4「Command」是 Decomposer 的 `m_usPacketNum`；寫入端在缺檔 Composer 的 `Initialize(USHORT)`（推定），`PACKET_CERT_CODE`/`usCommand` 在 `CUDPPacketCoder.cpp` 僅存於**註解掉的** Initialize 塊。
+3. **UDP 置換是死碼。** `EncodePacket` 的 8-byte shuffle（`pBuffer[0]=pBuffer[5]`…）整塊在 `/* */` 內——UDP 線上**無置換**（對照 TCP 8-byte 框兩向置換）；[packet-wire.md](generated/packet-wire.md#udp20-byte-頭固定金鑰)「不亂序」之說有死碼佐證。
+
+金鑰鏈同源復原（`CUDPPacketCoder.h` `GenKey`）：`m_KeySrc0=28109`、`m_KeySrc1=17459` → `m_Tag = (28109^17459) ^ 0xAAAAAAAA` → `m_Key1..4` 由 m_Tag 移位截取——與受審版實測 k1=0x1A、k2=0x5541、k3=0x55、k4=0x541AA000、m_Tag=0xAAAA8354 吻合（`packet_wire.py` round-trip）。

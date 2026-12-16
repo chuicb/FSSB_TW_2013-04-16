@@ -820,3 +820,42 @@ class RemnantScanTest(TestCase):
                        'usaLostDPMPacketID[10]', 'bIsRetransmited',
                        'dwCurRTT', 'm_PacketBuffer[16384]'):
             self.assertIn(needle, self.freestyle, needle)
+
+
+class CrossValidationTest(TestCase):
+    """Recovered Composer/Decomposer fields vs the live UDP 20-byte header —
+    see docs/missing-structures.md「與 UDP 20-byte 頭對質」."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        old = root / 'old_sourcefile'
+        cls.coder = (old / 'CUDPPacketCoder.cpp').read_text(
+            encoding='utf-8', errors='replace')
+        cls.coder_h = (old / 'CUDPPacketCoder.h').read_text(
+            encoding='utf-8', errors='replace')
+        cls.freestyle = (old / 'FreeStyle.h').read_text(
+            encoding='utf-8', errors='replace')
+
+    def test_udp_header_eight_fields(self):
+        for needle in ('pBuffer))\t\t^= m_Key4', 'pBuffer + 4', 'pBuffer + 6',
+                       'pBuffer + 8', 'pBuffer + 10', 'pBuffer + 14',
+                       'pBuffer + 16', 'pBuffer + 18'):
+            self.assertIn(needle, self.coder, needle)
+        self.assertIn('CertCode', self.coder)
+        self.assertIn('DataLength', self.coder)
+
+    def test_to_peerid_not_on_wire(self):
+        self.assertNotIn('ToPeerID', self.coder)
+        self.assertNotIn('ToPeerID', self.coder_h)
+        self.assertIn('m_usToPeerID', self.freestyle)  # receive-side value exists
+
+    def test_udp_shuffle_disabled(self):
+        idx = self.coder.index('pBuffer[0] = pBuffer[5];')
+        self.assertGreater(self.coder.rfind('/*', 0, idx),
+                           self.coder.rfind('*/', 0, idx), 'shuffle in comment')
+
+    def test_key_derivation_chain(self):
+        for needle in ('m_KeySrc0 = 28109', 'm_KeySrc1 = 17459',
+                       '0xaaaaaaaa', 'm_KeySrc0 ^ m_KeySrc1'):
+            self.assertIn(needle, self.coder_h, needle)
