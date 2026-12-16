@@ -203,13 +203,22 @@ def _decl_size(lines: list[str], n: int, name: str) -> int | None:
     return None
 
 
-def bodies(fills_text: str) -> str:
-    """Definitive body specs for simple compose sites (single-statement fills).
-    Sizes come from the deref type (field-store) or the local declaration."""
+def bodies(fills_text: str, lengths: dict[int, str] | None = None) -> str:
+    """Definitive body specs for compose sites.  Sizes come from the deref
+    type (field-store), the local declaration, array slot order, cursor
+    aliases, or mixed-chain offsets.  Sites no rule covers fall back to a
+    len-formula spec (the composer's length expression is the exact size
+    semantics)."""
+    if lengths is None:
+        lengths = {n: length for n, _fn, _c, length, kind in rows()
+                   if kind == 'compose'}
     lines = SOURCE.read_text(encoding='utf-8', errors='replace').splitlines()
     out = ['line\tcode\tsize\tspec']
     for row in fills_text.splitlines()[1:]:
         line_s, code, _buf, shape, stmts = row.split('\t', 4)
+        if shape == 'empty':
+            out.append(f'{line_s}\t{code}\t0\tempty')
+            continue
         if shape not in ('const-store', 'field-store', 'multi'):
             continue
         n = int(line_s)
@@ -222,7 +231,7 @@ def bodies(fills_text: str) -> str:
                 kind = 'const' if re.match(r'-?\w+$', value) and value.lstrip(
                     '-').isdigit() else 'value'
                 out.append(f'{n}\t{code}\t{size * 8}\t{kind} {value}')
-            continue
+                continue
         m = FIELD_RE.match(stmt) if shape != 'multi' else None
         if m:
             name, typ, off = m.groups()
@@ -316,6 +325,8 @@ def bodies(fills_text: str) -> str:
                 total = resolved[-1][0] + resolved[-1][1]
                 desc = '; '.join(f'{k}{sz}@{off}' for off, sz, k in resolved)
                 out.append(f'{n}\t{code}\t{total * 8}\tchain: {desc}')
+                continue
+        out.append(f'{n}\t{code}\t0\tlen-formula: {lengths.get(n, "?")}')
     return '\n'.join(out) + '\n'
 
 

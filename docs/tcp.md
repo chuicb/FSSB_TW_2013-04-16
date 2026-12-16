@@ -90,7 +90,12 @@
 
 **填裝形狀表（R35–R40）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化、掃描窗＝函起點上限 300 行）。形狀分佈：**multi 371**（多句複合體）、**const-store 301**、empty 196、**field-store 78**；unseen **歸零**（原 4 延後站——3001×2/8001/8003——經函起點窗捕獲頭儲存；別名隙存檔：3001 實為 3 槽（第三槽 v12 分支值），規格記捕獲到的 2 槽）。R40 修 DECL_RE 宣告形缺口（`__int16`/`_WORD`/`short`/`BYTE` 系漏判致 37 站誤類 multi——實為單儲形，已重分類）。
 
-**Body 定案表（R36–R45）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——機械規格（尺寸源自 deref 型別、`sizeof` 塊宣告、陣列槽序、游標別名、混合鏈位移序）：**666 規格行**（變數值 191／陣列序列 190／真常數 147／**混合鏈 92**／memcpy 塊 42／欄位 4；const=數字常數、value=變數/欄位值）。按碼聚合：**232 碼全定案**（伺服器收方解析器可直接實作）、21 碼部分定案、157 碼待深挖（長尾複合體）。混合鏈例（1003 認證體八站同鏈）：`dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188`——205B 與 `_BYTE v13[205]` 宣告精確吻合，與 [flows.md](flows.md) 1003/1023 共用前段對號。R42 鏈廣義化（word@0／int 陣列位移×4／STORE+CP 一體）；R43 宣告查找窗擴；R44 鏈補基址 memcpy 形＋位移 word 形；R45 陣列尺素型別表全化（`__int16`/`_WORD`/`short`/`WORD` 系）＋VARCOPY 形。
+**Body 定案表（R36–R46，全量收官）**：[generated/outbound-bodies.tsv](generated/outbound-bodies.tsv)——**946 組裝站全規格行（410/410 碼全定案，零缺）**，雙層：
+
+- **機械層 232 碼**（全站機械規格）：變數值 191／陣列序列 190／真常數 147／混合鏈 92／memcpy 塊 42／欄位 4
+- **補完層**：空殼 196 站（`empty`）＋**長度式 84 站**（`len-formula`——機械不可達的複合/參數源體，組裝長度式即尺寸語意）
+
+混合鏈例（1003 認證體八站同鏈）：`dw4@66; cp15@70; cp33@85; cp33@118; cp37@151; cp17@188`——205B 與 `_BYTE v13[205]` 宣告精確吻合，與 [flows.md](flows.md) 1003/1023 共用前段對號。規則演進：R42 鏈廣義化→R43 宣告查找窗擴→R44 基址 memcpy＋位移 word→R45 尺素型別表全化＋VARCOPY→R46 len-formula 回退（修 const 分支 continue 錯位 bug＋空殼行自洽）。
 
 ## 3. 主線 S→C：分派入口、轉交與讀取
 
