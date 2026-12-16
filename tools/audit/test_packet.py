@@ -1621,3 +1621,31 @@ class ClubFamilyTest(TestCase):
         self.assertIn('if ( (int)j >= SLODWORD(v7) )', win)       # outer count
         self.assertIn('k < SLODWORD(v8)', win)                    # inner count
         self.assertIn('+ v11;', win)                              # accumulate delta
+
+
+class OutboundTableTest(TestCase):
+    """Outbound composer census generator consistency (R33)."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.tsv = (root / 'docs' / 'generated' / 'outbound-lanes.tsv').read_text(
+            encoding='utf-8').splitlines()
+        import outbound_table
+        cls.gen = outbound_table
+
+    def test_generator_up_to_date(self):
+        self.assertEqual(self.gen.render(self.gen.rows()),
+                         '\n'.join(self.tsv) + '\n')
+
+    def test_census_shape(self):
+        data = self.gen.rows()
+        compose = [r for r in data if r[4] == 'compose']
+        self.assertEqual(len(compose), 946)          # compose sites
+        self.assertEqual(len(data), 1890)            # + reliable pairs
+        codes = {r[2] for r in compose}
+        self.assertEqual(len(codes), 410)            # unique outbound codes
+        for code in (2, 1003, 1023, 9302, 6750, 6752, 6020, 7302, 6895,
+                     32117):
+            self.assertIn(code, codes)
+        self.assertNotIn(32118, codes)   # reliability seq arg, not a code
