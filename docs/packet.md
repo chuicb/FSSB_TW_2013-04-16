@@ -1,6 +1,6 @@
 # Packet：從 8-byte 框到線上位元組
 
-[總覽](README.md) · [TCP 讀法](tcp.md) · [線上格式與金鑰](generated/packet-wire.md) · [主線按 ID 查](generated/opcodes.md) · [場上訊息](peer.md) · [流程實例](flows.md)
+[總覽](../README.md) · [TCP 讀法](tcp.md) · [線上格式與金鑰](generated/packet-wire.md) · [主線按 ID 查](generated/opcodes.md) · [場上訊息](peer.md) · [流程實例](flows.md)
 
 **查詢先選層：編碼前的框、TCP 線上位元組、UDP 線上位元組。** 同一個 ID 在三層長得完全不同；「封包」一詞在本 repo 依上下文分別指 `PacketDef.h` 的欄位定義、`C72AF0` 的 8-byte 框、或 coder 輸出的線上位元組。本文把三層接起來；逐 ID 的收發證據在 [opcodes.md](generated/opcodes.md)，欄位定義對讀在 [PacketDef.h 對讀](#4-packetdefh-對讀)。
 

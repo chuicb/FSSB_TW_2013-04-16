@@ -2,6 +2,7 @@
 
 import struct
 from collections import defaultdict
+from pathlib import Path
 from typing import ClassVar
 from unittest import TestCase
 
@@ -366,3 +367,50 @@ class SecondaryObserverTest(TestCase):
         blob = '\n'.join(self.lines)
         self.assertIn('CObserverSystem::`vftable\'', blob)
         self.assertIn('unk_11B14B8', blob)
+
+
+class OneSidedIdsTest(TestCase):
+    """Second sweep over peer.md's 7 one-sided inner IDs — see docs/peer.md
+    「單邊 ID 的第二次掃描」: the 67xx main-line send family, the 6707 cross-space
+    duality, and the UI fourth consumer layer."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_mainline_67xx_send_family(self):
+        for needle in (
+            'sub_C6E600(6707, 0, v1)', 'sub_C6E600(6721, 0, v1)', 'sub_C6E600(6737, 0, v1)',
+            'sub_C6E600(6709,', 'sub_C6E600(6717,', 'sub_C6E600(6719,', 'sub_C6E600(6723,',
+        ):
+            self.assertIn(needle, self.blob, needle)
+
+    def test_init_burst_order(self):
+        window = '\n'.join(self.lines[507007:507010])  # 1-indexed source(): L507007–L507009
+        self.assertLess(window.index('sub_76D250();'), window.index('sub_76D1A0();'))
+        self.assertLess(window.index('sub_76D1A0();'), window.index('sub_76D410((int)v5[114]);'))
+
+    def test_event_driven_empty_6707(self):
+        self.assertIn('return sub_76D6C0();', self.blob)  # case 3, dword nonzero
+        self.assertIn('return sub_76D770(1);', self.blob)  # case 1, byte nonzero
+
+    def test_6707_cross_space_duality(self):
+        self.assertIn('sub_C6E600(6707, 0, v1)', self.blob)  # main-line: empty
+        peer = (Path(__file__).resolve().parents[2] / 'docs/generated/peer.md').read_text(encoding='utf-8')
+        self.assertIn('i,d,i,f×24', peer)  # inner: 108 B
+
+    def test_ui_fourth_layer_dispatch(self):
+        for needle in ('case 6742:', 'case 6728:', 'case 6730:', 'if ( a2 == 6706 )'):
+            self.assertIn(needle, self.blob, needle)
+        self.assertIn('CInterfaceLayer_SpecialTeamList', self.blob)
+
+    def test_6616_reader_virtual_only(self):
+        self.assertEqual(self.blob.count('sub_A36680('), 2)  # declaration + definition, no direct caller
+
+    def test_negative_sweep(self):
+        for value in (1036, 1037, 6623, 6662, 6616):
+            hexed = f'0x{value:X}'
+            self.assertNotRegex(self.blob, rf'case {value}\b', f'{value} case')
+            self.assertNotRegex(self.blob, rf'== {value}\b', f'{value} ==')
+            self.assertNotRegex(self.blob, rf'case {hexed}[uU]?\b', f'{hexed} case')
