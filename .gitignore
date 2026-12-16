@@ -4,3 +4,4 @@
 __pycache__/
 /server/node_modules/
 /server/*.sqlite*
+/.coding-latest.patch

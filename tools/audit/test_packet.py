@@ -414,3 +414,66 @@ class OneSidedIdsTest(TestCase):
             self.assertNotRegex(self.blob, rf'case {value}\b', f'{value} case')
             self.assertNotRegex(self.blob, rf'== {value}\b', f'{value} ==')
             self.assertNotRegex(self.blob, rf'case {hexed}[uU]?\b', f'{hexed} case')
+
+
+class ObserverConfigTest(TestCase):
+    """8066/8072 observer config and the 9002 two-DWORD payload source — see
+    docs/peer.md §6「9002 載荷的來源：主線 8066/8072 與觸發點」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_8066_body_parse_offsets(self):
+        window = '\n'.join(self.lines[647838:647849])  # 1-indexed source(): L647838–L647848
+        self.assertLess(window.index('v54 = *(_DWORD *)a2;'),
+                        window.index('v51 = *(_DWORD *)(a2 + 4);'))
+        self.assertLess(window.index('v51 = *(_DWORD *)(a2 + 4);'),
+                        window.index('v55 = *(_DWORD *)(a2 + 8);'))
+        self.assertLess(window.index('v55 = *(_DWORD *)(a2 + 8);'),
+                        window.index('v56 = *(_WORD *)(a2 + 28);'))
+        self.assertLess(window.index('v56 = *(_WORD *)(a2 + 28);'),
+                        window.index('v53 = *(_DWORD *)(a2 + 30);'))
+
+    def test_8066_status_code_table(self):
+        window = '\n'.join(self.lines[647855:647897])  # L647855–L647896
+        for case, key in (
+            ('case -21:', 'T_MSG_MATCH_072'),
+            ('case -20:', 'T_MSG_TOURNAMENT_014'),
+            ('case -3:', 'T_MSG_OBSERVE_003'),
+            ('case -2:', 'T_MSG_OBSERVE_002'),
+            ('case -1:', 'T_MSG_OBSERVE_001'),
+        ):
+            self.assertLess(window.index(case), window.index(key), case)
+
+    def test_obs_dword_pair_written(self):
+        window = '\n'.join(self.lines[647955:647957])  # L647955–L647956
+        self.assertLess(window.index('v28[5] = v51;'), window.index('v28[6] = v26;'))
+
+    def test_9002_body_is_the_two_dwords(self):
+        self.assertIn('sub_C6E8E0(9002, (char *)v8 - (char *)v7, v7);', self.blob)
+        self.assertIn(
+            'sub_B0B0A0(v36, (char *)v36 + 32, *((_WORD *)v36 + 24), v36[5], v36[6]);',
+            self.blob)
+
+    def test_dispatch_1f82_and_8072(self):
+        self.assertIn('case 0x1F82u:\n      sub_8ADB50(this, (int)a3, a4);', self.blob)
+        self.assertIn('case 8072:\n            sub_83CFA0((_DWORD **)this, (__int128 *)a3, a4);',
+                      self.blob)
+
+    def test_specialteam_event_triggers(self):
+        window = '\n'.join(self.lines[510006:510020])  # L510006–L510019
+        self.assertLess(window.index('return sub_76D770(1);'),
+                        window.index('return sub_76D6C0();'))
+
+    def test_b0aee0_empty_9000_and_refill(self):
+        self.assertIn('sub_C6E8E0(9000, 0, v8);', self.blob)
+        self.assertIn('*(this + 12 * i + j + 25) = 720895;', self.blob)
+
+    def test_pump_and_teardown(self):
+        pump = '\n'.join(self.lines[825902:825918])  # L825902–L825917
+        self.assertLess(pump.index('sub_B0B290((int)v2);'), pump.index('sub_B0B960(v4, v8, v13)'))
+        self.assertIn('(*this + 252)', pump)
+        teardown = '\n'.join(self.lines[827773:827776])  # L827773–L827775
+        self.assertIn('sub_B0B210(v4);', teardown)
