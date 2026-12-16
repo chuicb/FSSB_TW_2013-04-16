@@ -1637,6 +1637,10 @@ class OutboundTableTest(TestCase):
     def test_generator_up_to_date(self):
         self.assertEqual(self.gen.render(self.gen.rows()),
                          '\n'.join(self.tsv) + '\n')
+        root = Path(__file__).resolve().parents[2]
+        fills = (root / 'docs' / 'generated' / 'outbound-fills.tsv').read_text(
+            encoding='utf-8')
+        self.assertEqual(self.gen.fills(self.gen.rows()), fills)
 
     def test_census_shape(self):
         data = self.gen.rows()

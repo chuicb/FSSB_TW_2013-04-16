@@ -86,6 +86,8 @@
 
 **出站普查（R33，`outbound_table.py`）**：全部 `sub_C6E600(code, len, buf)` 組裝點＋`sub_C6E650(seq, code, …)` 可靠佇列點機械提取——**946 組裝點、410 唯一碼、含可靠佇列共 1,890 點**，全表 [generated/outbound-lanes.tsv](generated/outbound-lanes.tsv)（`--check` 入 gate）。分佈：1000–9999 主域 379 碼、15xxx 形表 19、32xxx 傳輸 7、20000/20002、40001/40002、控制碼 2。**6020/7302＝純出站碼**（客戶端發出、無入站分派——伺服器收方須識）；7200/8071 全域不存在（幻構收案）。`32118`＝`sub_C6E650` 可靠序參非消息碼。
 
+**填裝形狀表（R35）**：[generated/outbound-fills.tsv](generated/outbound-fills.tsv) 逐站記錄組裝緩衝填裝語句（最多 6 句、正規化）。形狀分佈：**multi 397**（多句複合體）、**const-store 273**（單常數——trivial 體如 `v=2`）、empty 196、**field-store 76**（單欄位讀如 `v7=*(this+192)`）、unseen 4（40 行窗內無填裝——巢狀/延後填裝）。const-store＋field-store 共 349 點可直接定案 body。
+
 ## 3. 主線 S→C：分派入口、轉交與讀取
 
 **四處取主線。** `C6E6A0` 的直接呼叫是 UI 基底 `5E77E0` L336243、`GameLogic` 的 `A28430` L825980、`VSLogic` 的 `A60CD0` L850057、`A4BD30` L841062。最後一處在條件成立時反覆取出，未看到按 ID 處理。不要把四處當成同時必經的流水線。

@@ -7,7 +7,9 @@ optionally queued with reliability through ``sub_C6E650(seq, code, handle)``
 records its enclosing function definition and the length expression, and
 produces the complete outbound inventory.
 
-Output: docs/generated/outbound-lanes.tsv
+Output: docs/generated/outbound-lanes.tsv (site census) and
+docs/generated/outbound-fills.tsv (per-site buffer-fill shape hints: the
+statements that fill the compose buffer before each send, normalised).
 
 Usage: python3 outbound_table.py [--check]
 """
@@ -21,10 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'FreeStyleU_DEVM.exe.c'
 OUTPUT = ROOT / 'docs' / 'generated' / 'outbound-lanes.tsv'
+FILLS = ROOT / 'docs' / 'generated' / 'outbound-fills.tsv'
 
 DEF_RE = re.compile(r'^//----- \(00([0-9A-Fa-f]+)\)')
 # sub_C6E600(<code>, <len>, <buf>) — code is always a literal at the call sites
-COMPOSE_RE = re.compile(r'sub_C6E600\((\d+), ([^,]+),')
+COMPOSE_RE = re.compile(r'sub_C6E600\((\d+), ([^,]+), ([^)]+)\)')
 # sub_C6E650(<seq>, <code>, ...) — code is the second literal argument
 RELIABLE_RE = re.compile(r'sub_C6E650\((\d+), (\d+),')
 
@@ -57,24 +60,60 @@ def render(data: list[tuple[int, str, int, str, str]]) -> str:
     return '\n'.join(out) + '\n'
 
 
+DECL_RE = re.compile(r'^(?:int|char|_BYTE|_DWORD|void|size_t|unsigned|float|bool)\b')
+
+
+def fills(data: list[tuple[int, str, int, str, str]]) -> str:
+    """Per-site buffer-fill shape hints (statements mentioning the compose
+    buffer above each send, most-recent first, truncated)."""
+    lines = SOURCE.read_text(encoding='utf-8', errors='replace').splitlines()
+    out = ['line\tcode\tbuf\tfill_shape\tfills']
+    for n, _fn, code, length, kind in data:
+        if kind != 'compose':
+            continue
+        m = COMPOSE_RE.search(lines[n - 1])
+        buf = m.group(3).strip() if m else ''
+        bufname = buf.lstrip('&')
+        stmts: list[str] = []
+        for j in range(n - 1, max(0, n - 40), -1):
+            s = lines[j - 1].strip()
+            if bufname and re.search(r'\b' + re.escape(bufname) + r'\b', s):
+                if DECL_RE.match(s):
+                    break
+                if 'sub_C6E600(' not in s:
+                    stmts.append(re.sub(r'\s+', ' ', s)[:140])
+            if len(stmts) >= 6:
+                break
+        shape = 'empty' if length == '0' else (
+            'const-store' if len(stmts) == 1 and re.match(
+                re.escape(bufname) + r' = -?\w+;$', stmts[0]) else
+            'field-store' if len(stmts) == 1 else
+            'multi' if stmts else 'unseen')
+        out.append(f'{n}\t{code}\t{buf}\t{shape}\t{" ⏐ ".join(reversed(stmts))}')
+    return '\n'.join(out) + '\n'
+
+
 def main() -> int:
     data = rows()
     text = render(data)
+    fill_text = fills(data)
     codes = sorted({c for _, _, c, _, _ in data})
     if '--check' in sys.argv:
-        if not OUTPUT.exists():
-            print(f'outbound_table: {OUTPUT} missing', file=sys.stderr)
-            return 1
-        if OUTPUT.read_text(encoding='utf-8') != text:
-            print('outbound_table: drift between FreeStyleU_DEVM.exe.c '
-                  f'and {OUTPUT}; rerun without --check', file=sys.stderr)
-            return 1
+        for path, want in ((OUTPUT, text), (FILLS, fill_text)):
+            if not path.exists():
+                print(f'outbound_table: {path} missing', file=sys.stderr)
+                return 1
+            if path.read_text(encoding='utf-8') != want:
+                print('outbound_table: drift between FreeStyleU_DEVM.exe.c '
+                      f'and {path}; rerun without --check', file=sys.stderr)
+                return 1
         print(f'outbound_table: {len(data)} sites, {len(codes)} codes -- '
               'up to date')
         return 0
     OUTPUT.write_text(text, encoding='utf-8')
+    FILLS.write_text(fill_text, encoding='utf-8')
     print(f'outbound_table: wrote {len(data)} sites, {len(codes)} codes '
-          f'-> {OUTPUT.relative_to(ROOT)}')
+          f'-> {OUTPUT.relative_to(ROOT)} + {FILLS.name}')
     return 0
 
 
