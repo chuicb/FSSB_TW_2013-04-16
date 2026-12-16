@@ -1042,3 +1042,43 @@ class ScratchClosureTest(TestCase):
         window = '\n'.join(self.lines[931290:931306])         # sub_B0DE60
         self.assertIn('+ 160))(v12, 2, v11, 0);', window)     # widget op mode 2
         self.assertIn('_BYTE v11[8192]', '\n'.join(self.lines[931252:931268]))
+
+
+class FieldNamingTest(TestCase):
+    """Usage-based naming of the six unnamed 6017 fields + fourth copy — see
+    docs/peer.md §15「6017 六無名欄用途反推」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_title_icon_number(self):
+        window = '\n'.join(self.lines[566045:566055])
+        self.assertIn('sprite_title_icon', window)
+        self.assertIn('*((_DWORD *)v174 + 231))', window)
+        self.assertIn('"s1%d.png"', self.blob)   # sub_5FDE70 sprite family
+
+    def test_pose_frames(self):
+        self.assertIn('sub_C407F0(v176, *((_DWORD *)v174 + 230))',
+                      '\n'.join(self.lines[566020:566030]))
+        self.assertIn('sub_C407F0(v46[77], *((_DWORD *)j + 244))',
+                      '\n'.join(self.lines[511460:511468]))
+
+    def test_ui_flag_176(self):
+        self.assertIn('*((_DWORD *)m + 176) == 1', '\n'.join(self.lines[579910:579914]))
+        window = '\n'.join(self.lines[582848:582865])
+        self.assertIn('+ 1852) == 0', window)
+        self.assertIn('button_icon_gomain', window)
+
+    def test_effect_code_pair(self):
+        self.assertIn('sub_8F5E60((int)v26, (int)v27)',
+                      '\n'.join(self.lines[579500:579508]))
+        self.assertIn('v3 = 52110002;', self.blob)  # resource family
+
+    def test_fourth_copy(self):
+        window = '\n'.join(self.lines[747837:747855])
+        self.assertIn('*((_DWORD *)v23 + 184) = v27;', window)  # case 2 chief
+        copy = '\n'.join(self.lines[301619:301633])
+        self.assertIn('+ 230) = *((_DWORD *)a2 + 230)', copy)
+        self.assertIn('+ 244) = *((_DWORD *)a2 + 244)', copy)
