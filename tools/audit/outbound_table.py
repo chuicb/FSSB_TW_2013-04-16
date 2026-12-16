@@ -132,6 +132,28 @@ CHAIN_CP_RE = re.compile(r'^memcpy\(&(\w+)\[(\d+)\], [^,]+, (0x[0-9A-Fa-f]+u?|\d
 CHAIN_CP0_RE = re.compile(r'^memcpy\((\w+), [^,]+, (0x[0-9A-Fa-f]+u?|\d+u?)\);$')
 BYTE_DECL_RE = re.compile(r'\b(?:_BYTE|char|BYTE)\s+(\w+)\s*\[')
 INT_DECL_RE = re.compile(r'\b(?:_DWORD|int|DWORD|__int32)\s+(\w+)\s*\[')
+ANY_ARR_RE = re.compile(
+    r'\b(\w+)\s+(\w+)\s*\[\s*(\d+)\s*\]')
+ARR_TYPE_SIZE = {'_BYTE': 1, 'char': 1, 'BYTE': 1,
+                 '__int16': 2, '_WORD': 2, 'short': 2, 'WORD': 2,
+                 '_DWORD': 4, 'int': 4, 'DWORD': 4, '__int32': 4, 'float': 4}
+
+
+def _elem_size(lines: list[str], n: int, name: str) -> int:
+    """Element size of an array buffer (1/2/4), 0 if unknown."""
+    lo = max(0, n - 400)
+    for j in range(n - 1, lo, -1):
+        if DEF_RE.match(lines[j - 1]):
+            lo = j
+            break
+    for j in range(n - 1, lo, -1):
+        m = ANY_ARR_RE.search(lines[j - 1])
+        if m and m.group(2) == name:
+            return ARR_TYPE_SIZE.get(m.group(1), 0)
+        if DECL_ANY.search(lines[j - 1]) and re.search(
+                r'\b' + re.escape(name) + r'\s*;', lines[j - 1]):
+            return 0
+    return 0
 
 
 def _is_byte_array(lines: list[str], n: int, name: str) -> bool:
@@ -208,6 +230,12 @@ def bodies(fills_text: str) -> str:
             if size:
                 out.append(f'{n}\t{code}\t{size * 8}\tthis+{off}')
                 continue
+        m = VARCOPY_RE.match(stmt) if shape != 'multi' else None
+        if m and m.group(1) != m.group(2):
+            size = _decl_size(lines, n, m.group(1))
+            if size:
+                out.append(f'{n}\t{code}\t{size * 8}\tvalue {m.group(2)}')
+                continue
         m = (MEMCPY_RE.match(stmt) or MEMCPY_SRC_RE.match(stmt)
              ) if shape != 'multi' else None
         if m:
@@ -281,8 +309,7 @@ def bodies(fills_text: str) -> str:
             ok = False
             break
         if ok and base:
-            elem = 1 if _is_byte_array(lines, n, base) else (
-                4 if _is_int_array(lines, n, base) else 0)
+            elem = _elem_size(lines, n, base)
             if elem:
                 resolved = [(off * elem, sz, k) for off, sz, k in ops]
                 resolved.sort()
