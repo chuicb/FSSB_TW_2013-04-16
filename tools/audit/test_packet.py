@@ -779,3 +779,44 @@ class FourCopyTest(TestCase):
                 self.assertIn('+ 4812) = 10;', window, name)
             else:
                 self.assertNotIn('4812', window, name)
+
+
+class RemnantScanTest(TestCase):
+    """Missing-header remnant scan — see docs/missing-structures.md
+    「缺檔結構殘跡掃描：復原等級全表」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+        root = Path(__file__).resolve().parents[2]
+        cls.freestyle = (root / 'old_sourcefile' / 'FreeStyle.h').read_text(
+            encoding='utf-8', errors='replace')
+        usage = [(root / 'old_sourcefile' / name).read_text(
+            encoding='utf-8', errors='replace')
+            for name in ('CTCPClient.cpp', 'CUDPClient.cpp')]
+        cls.usage = '\n'.join(usage)
+
+    def test_lurker_timer_binary_recovery(self):
+        for needle in ('CLurkerTimer::`vftable\'', 'sub_C74440',
+                       'QueryPerformanceFrequency', 'GetTickCount()',
+                       'dword_11FAA64'):
+            self.assertIn(needle, self.blob, needle)
+
+    def test_interface_fragments_from_usage(self):
+        for needle in ('GetAndRmoveListHead', 'PushList', 'InSendQueue',
+                       'SendDPMTo', 'GetBaseRTO', 'FindObj', 'AddObj',
+                       'RemoveObj', 'SetPeerID'):
+            self.assertIn(needle, self.usage, needle)
+
+    def test_packet_constant_names(self):
+        for needle in ('PACKET_TYPE_CONN', 'PACKET_TYPE_DISCONN',
+                       'PACKET_TYPE_SYSTEM', 'PACKET_TYPE_DPM',
+                       'PEERID_INVALID', 'PEERID_SERVER', 'PEERID_CLIENT'):
+            self.assertIn(needle, self.usage, needle)
+
+    def test_freestyle_h_struct_fields(self):
+        for needle in ('m_usPacketType', 'm_usFromPeerID', 'm_usToPeerID',
+                       'usaLostDPMPacketID[10]', 'bIsRetransmited',
+                       'dwCurRTT', 'm_PacketBuffer[16384]'):
+            self.assertIn(needle, self.freestyle, needle)
