@@ -38,6 +38,8 @@
 
 同一數字在兩套定義都出現時（如 1003 既是場上 PASSOUT 又是大廳 USERCERT），**按連線與方向分辨**，不按數字——這是 [tcp.md 開頭](tcp.md)的第一條讀法。
 
+body 的**型別層**在 [FS*Common 結構與常數](generated/fs-common.md)（`fs_common.py`）：42 個結構（packed 寬度逐一可算）、認證長度常數、位置/模式代碼，以及寫死的 `GAMEKEY "A187FC0631150D53"`——受審版有 13 處同一字面值的 `strcpy`，兩版常數逐字相同。[42 個無複製軌跡的收端 ID](generated/receive-gaps.md)對讀後 8 個有 PacketDef 名、34 個無名；**ID↔結構的對應在佚失的組包 .cpp，不可還原**。
+
 ## 5. 對讀與限制
 
 * `old_sourcefile/CTCPPacketCoder.cpp` 與受審版互為**鏡像**：它是連線另一端的實作，`EncodePacket` 的亂序恰好是受審版 `DecodePacket` 的反函數。欄位命名對調（那邊的 `s_tag`＝這邊的送出計數），不能照名字對號入座。

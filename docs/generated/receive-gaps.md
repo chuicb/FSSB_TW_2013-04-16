@@ -1,6 +1,6 @@
 # 主 TCP · 沒有複製軌跡的接收 ID
 
-[判讀方法與例外](../tcp.md) · [完整路由](primary-receive.md) · [可能回送](edges.md) · [文案共現](packet-text.md)
+[判讀方法與例外](../tcp.md) · [完整路由](primary-receive.md) · [可能回送](edges.md) · [文案共現](packet-text.md) · [body 詞彙](fs-common.md)
 
 集合為接收 selector 減去任一路由已有直接或轉交複製者。共 42 個 ID、110 條路由。**不推定 body 長度**。
 按 ID：未見取用=30、內聯=4、只見轉派=2、回傳指標=2、空實作=2、再傳兩槽=1、只測非零=1。按路由：未見取用=62、轉 UI62=20、轉 Common=9、轉 UI76 / TournamentAlt=5、內聯=4、空實作=4、只測非零=2、回傳指標=2、再傳兩槽=1、轉 UI24=1。

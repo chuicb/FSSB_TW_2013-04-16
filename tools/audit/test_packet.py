@@ -277,3 +277,47 @@ class DPMModelTest(TestCase):
         texts = {name: self.uc.artifact(name) for name in self.uc.DIGESTS}
         for area, claim, needle, src in self.uc.FACTS:
             self.assertIn(needle, texts[src], f'{area}: {claim}')
+
+
+class FSCommonTest(TestCase):
+    """FS*Common body vocabulary — see tools/audit/fs_common.py and fs-common.md."""
+
+    @classmethod
+    def setUpClass(cls):
+        import fs_common
+        from legacy import artifact
+        cls.fc = fs_common
+        cls.consts = {}
+        cls.structs = []
+        for name in fs_common.HEADERS:
+            text = artifact(name)
+            cls.consts.update(fs_common.constants(text))
+            cls.structs += fs_common.structs(name, text, cls.consts)
+
+    def test_gamekey_constant_and_binary_sites(self):
+        self.assertEqual(self.consts.get('GAMEKEY'), '"A187FC0631150D53"')
+        self.assertEqual(self.fc.GAMEKEY, 'A187FC0631150D53')
+        self.assertGreaterEqual('\n'.join(source()).count('A187FC0631150D53'), 13)
+
+    def test_auth_length_constants(self):
+        self.assertEqual(self.consts['MAX_USERID_LENGTH'], '14')
+        self.assertEqual(self.consts['MAX_PASSWORD_LENGTH'], '8')
+        self.assertEqual(self.consts['MAX_USERKEY_LENGTH'], '32')
+        self.assertEqual(self.consts['MAX_LOGINKEY_LENGTH'], '36')
+        self.assertEqual(self.consts['MAX_GAMEKEY_LENGTH'], '16')
+
+    def test_struct_widths(self):
+        packed = {s['tag']: s['packed'] for s in self.structs}
+        self.assertEqual(packed['_SFSGameIDInfo'], 27)  # BYTE+int+char[14]+int+int
+        self.assertEqual(packed['SFSUDPCheckInfo'], 31)  # char[15]+4*int
+        self.assertEqual(packed['SCharacterSlotInfo'], 28)  # 7 ints
+        self.assertEqual(packed['SRankInfo'], 27)  # 2*int+char[15]+int
+
+    def test_structs_unique_and_complete(self):
+        tags = [s['tag'] for s in self.structs]
+        self.assertEqual(len(tags), 42)
+        self.assertEqual(len(set(tags)), 42)
+
+    def test_gap_ids_match_published_table(self):
+        self.assertEqual(len(self.fc.GAPS), 42)
+        self.assertEqual(len(set(self.fc.GAPS)), 42)

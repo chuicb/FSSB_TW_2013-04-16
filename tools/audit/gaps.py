@@ -282,7 +282,7 @@ def report(c, rx, observed, check, export):
         [
             '# 主 TCP · 沒有複製軌跡的接收 ID',
             '',
-            '[判讀方法與例外](../tcp.md) · [完整路由](primary-receive.md) · [可能回送](edges.md) · [文案共現](packet-text.md)',
+            '[判讀方法與例外](../tcp.md) · [完整路由](primary-receive.md) · [可能回送](edges.md) · [文案共現](packet-text.md) · [body 詞彙](fs-common.md)',
             '',
             f'集合為接收 selector 減去任一路由已有直接或轉交複製者。共 {len(by_id)} 個 ID、{sum(routes.values())} 條路由。**不推定 body 長度**。',
             f'按 ID：{counts(summary)}。按路由：{counts(routes)}。',
