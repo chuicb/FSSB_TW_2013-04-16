@@ -2,7 +2,7 @@
 
 [總覽](../README.md) · [TCP 讀法](tcp.md) · [線上格式與金鑰](generated/packet-wire.md) · [主線按 ID 查](generated/opcodes.md) · [語意統合表](generated/packet-semantics.md) · [場上訊息](peer.md) · [流程實例](flows.md)
 
-**查詢先選層：編碼前的框、TCP 線上位元組、UDP 線上位元組。** 同一個 ID 在三層長得完全不同；「封包」一詞在本 repo 依上下文分別指 `PacketDef.h` 的欄位定義、`C72AF0` 的 8-byte 框、或 coder 輸出的線上位元組。本文把三層接起來；逐 ID 的收發證據在 [opcodes.md](generated/opcodes.md)，欄位定義對讀在 [PacketDef.h 對讀](#4-packetdefh-對讀)；**舊名 × 線上證據 × Asset 文案的語意統合**（489 命名、100 欄位註解、交叉狀態）在 [packet-semantics.md](generated/packet-semantics.md)；**消息 × Asset 目錄交叉**（資產域鍵×碼、雙源強綁、資產型欄位）在 [packet-asset.md](generated/packet-asset.md)。
+**查詢先選層：編碼前的框、TCP 線上位元組、UDP 線上位元組。** 同一個 ID 在三層長得完全不同；「封包」一詞在本 repo 依上下文分別指 `PacketDef.h` 的欄位定義、`C72AF0` 的 8-byte 框、或 coder 輸出的線上位元組。本文把三層接起來；逐 ID 的收發證據在 [opcodes.md](generated/opcodes.md)，欄位定義對讀在 [PacketDef.h 對讀](#4-packetdefh-對讀)；**舊名 × 線上證據 × Asset 文案的語意統合**（489 命名、100 欄位註解、交叉狀態）在 [packet-semantics.md](generated/packet-semantics.md)；**消息 × Asset 目錄交叉**（資產域鍵×碼、雙源強綁、資產型欄位）在 [packet-asset.md](generated/packet-asset.md)；**欄位佈局 × 機械規格對質**（異欄序/雙值常數發現）在 [packet-layout-audit.md](generated/packet-layout-audit.md)。
 
 ## 1. 三層模型
 

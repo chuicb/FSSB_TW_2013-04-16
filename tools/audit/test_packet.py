@@ -1766,3 +1766,33 @@ class PacketAssetTest(TestCase):
         self.assertIn('資產:ITEM', rows['6069'])
         asset = sum(1 for v in rows.values() if '資產:' in v)
         self.assertEqual(asset, 130)
+
+
+class PacketLayoutAuditTest(TestCase):
+    """Header field-layout x mechanical fill-spec cross audit."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.md = (root / 'docs' / 'generated'
+                  / 'packet-layout-audit.md').read_text(encoding='utf-8')
+        import packet_layout_audit
+        cls.gen = packet_layout_audit
+
+    def test_generator_up_to_date(self):
+        self.assertEqual(self.gen.build(), self.md)
+
+    def test_findings_anchored(self):
+        # the 1003 field-order contradiction between two headers
+        self.assertIn('1003 同碼異欄序', self.md)
+        self.assertIn('NexusCommon.h:134=strUserID→strUkey', self.md)
+        self.assertIn('PacketDef.h:172=strUkey→strUserID', self.md)
+        # the _ID128 dual constants
+        self.assertIn('MAX_LOGINID_LENGTH 雙定義', self.md)
+        self.assertIn('14／128', self.md)
+
+    def test_constants_ambiguity(self):
+        consts, amb = self.gen.constants()
+        self.assertIn('MAX_LOGINID_LENGTH', amb)
+        self.assertEqual(amb['MAX_LOGINID_LENGTH'], {14, 128})
+        self.assertEqual(consts['MAX_UKEY_LENGTH'], 36)

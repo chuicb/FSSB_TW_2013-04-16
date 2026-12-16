@@ -1,0 +1,296 @@
+"""Header field-layout x mechanical fill-spec cross audit.
+
+The five old headers' directional defines carry inline field-layout
+comments (e.g. 1003 C2S_REQ_USERCERT: strUserID(char[MAX_LOGINID_LENGTH]),
+strUkey(char[MAX_UKEY_LENGTH])). outbound-fills.tsv carries the raw
+per-site buffer fill statements parsed from the decompiled composer.
+This generator reconstructs each documented layout variant (resolving
+MAX_* constants, recording redefinition ambiguities) and each site's
+write events (offset, size), then scores per-field alignment per site
+shape.
+
+Verdicts per (code, shape):
+* 全對位   - every resolvable documented field has an exact (offset,size)
+             write event
+* 部分對位 - some fields aligned
+* 異位     - a documented offset is written with a different size
+  (divergence flag: comment and wire disagree)
+* 未對位   - no field aligned
+* 不可驗   - no resolvable fields or no fill events
+
+Findings surfaced by construction:
+* variant contradictions (two headers documenting different field orders
+  for the same code — the wire is the arbiter, both are recorded)
+* ambiguous constants (e.g. MAX_LOGINID_LENGTH = 14 or 128 under _ID128)
+* receive-side codes have no compose fills (decode-side analysis is a
+  separate layer; not a failure of this audit)
+
+Output: docs/generated/packet-layout-audit.md
+
+Usage: python3 packet_layout_audit.py [--check]
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OLD = ROOT / 'old_sourcefile'
+GEN = ROOT / 'docs' / 'generated'
+OUT = GEN / 'packet-layout-audit.md'
+
+HEADERS = ['FSCommon.h', 'FSGameCommon.h', 'FSLoginCommon.h', 'NexusCommon.h',
+           'PacketDef.h']
+NAME_RE = re.compile(
+    r'^#define\s+((?:C2S|S2C|C2H|H2C)_[A-Za-z0-9_]+)\s+(\d+)\s*(?://\s*(.*))?$')
+PAIR_RE = re.compile(r'([A-Za-z_]\w*)\s*\(\s*([^)]+?)\s*\)')
+CONST_RE = re.compile(r'#define\s+(MAX_[A-Z0-9_]+)\s+(\d+)')
+SIMPLE = ((r'^(BYTE|char|bool|UINT8)$', 1),
+          (r'^(WORD|short|__int16|unsigned __int16|UINT16)$', 2),
+          (r'^(int|DWORD|float|__int32|unsigned int|long|UINT)$', 4),
+          (r'^(__int64|double|LONGLONG)$', 8))
+WRITE_RES = (
+    re.compile(r'memcpy\(&?\w+(?:\[(\d+)\])?,[^,]+,\s*(0x[0-9A-Fa-f]+|\d+)u?\)'),
+    re.compile(r'\*\(_DWORD \*\)&?\w+\[(\d+)\]'),
+    re.compile(r'\*\(_WORD \*\)&?\w+\[(\d+)\]'),
+)
+
+
+def constants() -> tuple[dict[str, int], dict[str, set[int]]]:
+    """(chosen map, ambiguity map) — headers may redefine a constant
+    (e.g. MAX_LOGINID_LENGTH is 128 under _ID128 else 14)."""
+    vals: dict[str, set[int]] = defaultdict(set)
+    for f in HEADERS:
+        for line in (OLD / f).read_text(
+                encoding='utf-8', errors='replace').splitlines():
+            m = CONST_RE.match(line.strip())
+            if m:
+                vals[m.group(1)].add(int(m.group(2)))
+    chosen = {k: max(v) for k, v in vals.items()}
+    amb = {k: v for k, v in vals.items() if len(v) > 1}
+    return chosen, amb
+
+
+def type_size(t: str, consts: dict[str, int]) -> int | None:
+    t = t.strip()
+    m = re.match(r'char\[(\w+)\]', t)
+    if m:
+        v = m.group(1)
+        if v.isdecimal():
+            return int(v)
+        return consts.get(v)
+    for pat, sz in SIMPLE:
+        if re.match(pat, t):
+            return sz
+    return None
+
+
+def layouts(consts: dict[str, int]) -> dict[int, list[
+        tuple[str, list[tuple[str, int | None]]]]]:
+    """code -> [(source, [(field, size|None)])] — every commented variant."""
+    out: dict[int, list[tuple[str, list[tuple[str, int | None]]]]] = (
+        defaultdict(list))
+    for f in HEADERS:
+        for i, line in enumerate((OLD / f).read_text(
+                encoding='utf-8', errors='replace').splitlines(), 1):
+            m = NAME_RE.match(line.strip())
+            if not (m and m.group(3)):
+                continue
+            fields = PAIR_RE.findall(m.group(3))
+            if fields:
+                out[int(m.group(2))].append(
+                    (f'{f}:{i}',
+                     [(n, type_size(t, consts)) for n, t in fields]))
+    return out
+
+
+def site_writes() -> dict[int, list[tuple[int, set[tuple[int, int]], int]]]:
+    """code -> [(site_line, {(offset, size)}, n_events)] from fills."""
+    out: dict[int, list[tuple[int, set[tuple[int, int]], int]]] = defaultdict(
+        list)
+    rows = (GEN / 'outbound-fills.tsv').read_text(
+        encoding='utf-8').splitlines()[1:]
+    for row in rows:
+        line, code, _buf, _shape, fills = row.split('\t', 4)
+        if code == '-1':
+            continue
+        events: set[tuple[int, int]] = set()
+        n_ev = 0
+        for stmt in fills.split('⏐'):
+            stmt = stmt.strip()
+            hit = False
+            m = WRITE_RES[0].search(stmt)
+            if m:
+                off = int(m.group(1) or 0)
+                size = int(m.group(2), 0)
+                events.add((off, size))
+                hit = True
+            else:
+                m2 = WRITE_RES[1].search(stmt)
+                m3 = WRITE_RES[2].search(stmt)
+                if m2:
+                    events.add((int(m2.group(1)), 4))
+                    hit = True
+                elif m3:
+                    events.add((int(m3.group(1)), 2))
+                    hit = True
+            if hit:
+                n_ev += 1
+        if events:
+            out[int(code)].append((int(line), events, n_ev))
+    return out
+
+
+def expected_fields(fields: list[tuple[str, int | None]]
+                    ) -> list[tuple[str, int, int]]:
+    """Cumulative offsets; skip fields after an unresolved one."""
+    exp: list[tuple[str, int, int]] = []
+    off = 0
+    ok = True
+    for n, sz in fields:
+        if sz is None:
+            ok = False
+            continue
+        if ok:
+            exp.append((n, off, sz))
+        off += sz
+    return exp
+
+
+def build() -> str:
+    consts, amb = constants()
+    lays = layouts(consts)
+    writes = site_writes()
+    md = [
+        '# 標頭欄位佈局 × 機械填寫規格 對質',
+        '',
+        ('[語意統合](packet-semantics.md) · [出站 body](outbound-bodies.tsv) · '
+         '[出站 fills](outbound-fills.tsv) · [Asset 交叉](packet-asset.md) · '
+         '[總樞紐](../packet.md)'),
+        '',
+        ('五標頭定義行內的欄位註解（name(type) 形）＝**文件側佈局**；'
+         'outbound-fills.tsv 的逐站填寫陳述（memcpy/暫存器寫）＝**機械側規格**。'
+         '本表逐欄對位：欄位累進偏移 vs 寫事件 (offset,size)。'
+         '註解多為**部分佈局**（早期輪已實證 1003 線體 205B 鏈含註解未載欄）'
+         '且屬**舊版佈局**（legacy.md 跨版判讀：台版線體已演進）——'
+         '「部分對位」非錯，是文件覆蓋度實情；「異位」（同偏移不同尺寸）才是'
+         '真分歧旗。'),
+        '',
+    ]
+    # findings: variant contradictions + ambiguous constants
+    findings = []
+    for code in sorted(lays):
+        variants = lays[code]
+        orders = {tuple(n for n, _ in fields) for _, fields in variants}
+        if len(orders) > 1:
+            srcs = '; '.join(f'{src}={"→".join(n for n, _ in fl)}'
+                             for src, fl in variants)
+            findings.append(f'* **{code} 同碼異欄序**：{srcs}（兩標頭文件'
+                            '相反序；台版線體為仲裁，兩說並存不代全）。')
+    for name in sorted(amb):
+        findings.append(f'* **常數 {name} 雙定義**：{"／".join(map(str, sorted(amb[name])))}'
+                        '（條件編譯如 _ID128；本表取大值計算，小值變體下未對位'
+                        '不作否證）。')
+    md += [
+        '## 對質發現',
+        '',
+        *findings,
+        '',
+        '## 分佈（按碼×形狀）',
+        '',
+        '| 判 | 數 |',
+        '| --- | --- |',
+    ]
+    stats = defaultdict(int)
+    rows_md = []
+    for code in sorted(lays):
+        variants = lays[code]
+        sites = writes.get(code, [])
+        # group sites by event-set shape
+        shapes: dict[frozenset, list[tuple[int, int]]] = defaultdict(list)
+        for line, events, n_ev in sites:
+            shapes[frozenset(events)].append((line, n_ev))
+        if not any(sz is not None for _, fl in variants
+                   for _, sz in fl):
+            stats['不可驗-無解析欄'] += 1
+            continue
+        if not shapes:
+            stats['不可驗-無寫事件'] += 1
+            continue
+        best = None
+        for _src, fields in variants:
+            exp = expected_fields(fields)
+            if not exp:
+                continue
+            for sig, members in shapes.items():
+                events = set(sig)
+                aligned = sum(1 for _, o, s in exp if (o, s) in events)
+                diverge = sum(1 for _, o, s in exp
+                              if (o, s) not in events
+                              and any(oe == o for oe, _ in events))
+                score = (aligned, -diverge, len(events))
+                if best is None or score > best[0]:
+                    best = (score, exp, aligned, diverge,
+                            len(events), members[0][0], len(members))
+        if best is None:
+            stats['不可驗-無解析欄'] += 1
+            continue
+        _score, exp, aligned, diverge, n_events, line, n_sites = best
+        total = len(exp)
+        if aligned == total:
+            verdict = '全對位'
+        elif aligned > 0 and diverge == 0:
+            verdict = '部分對位'
+        elif aligned > 0 and diverge > 0:
+            verdict = '部分對位+異位'
+        elif diverge > 0:
+            verdict = '異位'
+        else:
+            verdict = '未對位'
+        stats[verdict] += 1
+        rows_md.append(
+            f'| {code} | {",".join(n for n, _, _ in exp)} | '
+            f'{aligned}/{total} | {diverge} | {n_events} | '
+            f'{line}×{n_sites} | {verdict} |')
+    for k in sorted(stats, key=lambda x: -stats[x]):
+        md.append(f'| {k} | {stats[k]} |')
+    md += [
+        '',
+        '## 逐碼對位（有寫事件的可解析欄組）',
+        '',
+        '| ID | 註解欄（可解析序） | 對位 | 異位 | 寫事件 | 最佳站×同形數 | 判 |',
+        '| --- | --- | --- | --- | --- | --- | --- |',
+    ]
+    md += rows_md
+    md += [
+        '',
+        ('* 對位＝（欄位累進偏移, 尺寸）恰有同 (offset,size) 寫事件；'
+         '異位＝同偏移有寫但尺寸不同（分歧旗）。寫事件為機械可解析形'
+         '（memcpy 字面偏移/尺寸、_DWORD/_WORD 暫存器寫）；'
+         '變量偏移寫不計。同碼多形狀＝消息變體（如 1003 的 1080/1640 兩型）。'),
+        ('* 「不可驗-無寫事件」多為 S2C 收方碼——收方佈局屬解碼側分析'
+         '（分派器讀序），與本表的組裝填寫側不同層；不作否證。'),
+        ('* 不可解析欄組（strChat、sizeof(RoomInfo)、UINT 系已解析）留白'
+         '——紅線：不臆造。'),
+    ]
+    return '\n'.join(md) + '\n'
+
+
+def main() -> int:
+    want = build()
+    if '--check' in sys.argv:
+        if not OUT.exists() or OUT.read_text(encoding='utf-8') != want:
+            print('packet_layout_audit: drift; rerun', file=sys.stderr)
+            return 1
+        print('packet_layout_audit: up to date')
+        return 0
+    OUT.write_text(want, encoding='utf-8')
+    print(f'packet_layout_audit: wrote {OUT.name}')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
