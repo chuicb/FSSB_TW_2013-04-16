@@ -1082,3 +1082,33 @@ class FieldNamingTest(TestCase):
         copy = '\n'.join(self.lines[301619:301633])
         self.assertIn('+ 230) = *((_DWORD *)a2 + 230)', copy)
         self.assertIn('+ 244) = *((_DWORD *)a2 + 244)', copy)
+
+
+class EffectChainTest(TestCase):
+    """248/249 → sub_8F5E60 → 5211 resource → dedup/load/push — see
+    docs/peer.md §16「特效鏈閉環」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.blob = '\n'.join(cls.lines)
+
+    def test_mapping_table(self):
+        body = '\n'.join(self.lines[681042:681150])
+        self.assertIn('v3 = 52110002;', body)      # code 1/12, type==1
+        self.assertIn('v3 = 52110252;', body)      # code 17
+        self.assertIn('v3 = 52110001;', body)      # type!=1 twin
+        self.assertIn('return v3;', body)          # default → 0
+
+    def test_chain_end(self):
+        window = '\n'.join(self.lines[579505:579545])
+        self.assertIn('sub_8F5E60((int)v26, (int)v27)', window)
+        self.assertIn('v231[2] == v229', window)   # dedup on node[2]
+        self.assertIn('sub_557630(v131, v227, v226)', window)  # load
+        self.assertIn('sub_45C800(v128, v130[0], &v227)', window)  # push
+
+    def test_gate_and_args(self):
+        window = '\n'.join(self.lines[579495:579507])
+        self.assertIn('v137 != 0', window)
+        self.assertIn('m + 248', window)
+        self.assertIn('m + 249', window)
