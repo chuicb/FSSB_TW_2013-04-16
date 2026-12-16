@@ -127,7 +127,7 @@ def bodies(fills_text: str) -> str:
     lines = SOURCE.read_text(encoding='utf-8', errors='replace').splitlines()
     out = ['line\tcode\tsize\tspec']
     for row in fills_text.splitlines()[1:]:
-        line_s, code, buf, shape, stmts = row.split('\t', 4)
+        line_s, code, _buf, shape, stmts = row.split('\t', 4)
         if shape not in ('const-store', 'field-store'):
             continue
         n = int(line_s)
