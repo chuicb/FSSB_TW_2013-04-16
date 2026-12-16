@@ -28,10 +28,10 @@
 | 帶 | 命名 | 未名 | 帶例 | 族註 |
 | --- | --- | --- | --- | --- |
 | 0–99 | 1 | 3 | 0=H2C_HOST_CONNECT | — |
-| 1000–1099 | 38 | 0 | 1000=C2H_CHARACTER_INFO;1001=C2H_CHARACTER_MOVE | — |
-| 1100–1199 | 7 | 0 | 1100=C2S_REQ_SERVER_IPPORT;1101=C2H_USER_LOGIN | — |
-| 2000–2099 | 4 | 0 | 2001=C2S_REQ_CHOOSE_CHANNEL;2002=S2C_CHOOSE_CHANNEL_RESULT | — |
-| 3000–3099 | 13 | 2 | 3001=C2S_REQ_ROOMLIST;3002=S2C_ROOM_INFO | — |
+| 1000–1099 | 38 | 0 | 1000=C2H_CHARACTER_INFO;1001=C2H_CHARACTER_MOVE | 場上角色動作族（1000=C2H_CHARACTER_INFO／1001=C2H_CHARACTER_MOVE 命名） |
+| 1100–1199 | 7 | 0 | 1100=C2S_REQ_SERVER_IPPORT;1101=C2H_USER_LOGIN | 登入/伺服器定位族（1100=C2S_REQ_SERVER_IPPORT 命名） |
+| 2000–2099 | 4 | 0 | 2001=C2S_REQ_CHOOSE_CHANNEL;2002=S2C_CHOOSE_CHANNEL_RESULT | 頻道選擇族（2001=C2S_REQ_CHOOSE_CHANNEL 命名） |
+| 3000–3099 | 13 | 2 | 3001=C2S_REQ_ROOMLIST;3002=S2C_ROOM_INFO | 房間列表/建房族（3001=C2S_REQ_ROOMLIST／3002=S2C_ROOM_INFO 命名） |
 | 3400–3499 | 0 | 5 | — | — |
 | 3500–3599 | 0 | 9 | — | — |
 | 4000–4099 | 14 | 2 | 4001=C2S_REQ_EXIT_ROOM;4002=S2C_EXIT_ROOM_RESULT | — |
@@ -39,7 +39,7 @@
 | 5100–5199 | 3 | 0 | 5101=C2S_REQ_USER_DETAIL;5102=S2C_USER_DETAIL_RESULT | — |
 | 5300–5399 | 0 | 5 | — | — |
 | 5500–5599 | 0 | 8 | — | — |
-| 6000–6099 | 84 | 4 | 6003=S2C_CHANGE_LOBBY_RES;6004=C2S_CHANGE_LOBBY_REQ | — |
+| 6000–6099 | 84 | 4 | 6003=S2C_CHANGE_LOBBY_RES;6004=C2S_CHANGE_LOBBY_REQ | 遊戲房/隊伍族（6017=S2C_TEAM_MEMBER_RES／6030=S2C_INITIALGAME_REQ 命名） |
 | 6100–6199 | 36 | 52 | 6101=C2S_ENTER_SKILLPAGE_REQ;6102=S2C_ENTER_SKILLPAGE_RES | 技能頁/道具行為族（6101=C2S_ENTER_SKILLPAGE_REQ 命名） |
 | 6200–6299 | 8 | 92 | 6201=C2S_CHARACTER_SLOT_INFO_REQ;6202=S2C_CHARACTER_SLOT_INFO_RES | 角色格/道具欄族（6201=C2S_CHARACTER_SLOT_INFO_REQ 命名） |
 | 6300–6399 | 29 | 34 | 6300=S2C_FRIEND_LIST;6301=S2C_PAPER_LIST | 好友/紙條族（6300=S2C_FRIEND_LIST／6301=S2C_PAPER_LIST 命名） |
@@ -55,11 +55,11 @@
 | 7400–7499 | 0 | 3 | — | — |
 | 8000–8099 | 34 | 24 | 8001=C2S_WAIT_TEAM_LIST_REQ;8002=S2C_WAIT_TEAM_LIST_RES | 房間等待/隊伍族（8001=C2S_WAIT_TEAM_LIST_REQ 命名） |
 | 8100–8199 | 6 | 0 | 8100=C2S_GET_DUPLICATION_GAMEID_REQ;8101=S2C_GET_DUPLICATION_GAMEID_RES | — |
-| 8200–8299 | 0 | 16 | — | — |
+| 8200–8299 | 0 | 16 | — | Room AI 族（收層證據）（分派層 Room_AI） |
 | 8300–8399 | 0 | 44 | — | 商店/帳戶族（收層證據）（分派層 ItemShop/SkillShop/MyItemShop） |
 | 8400–8499 | 0 | 35 | — | 商店/帳戶族（收層證據）（分派層 ItemShop/SkillShop/MyItemShop） |
 | 8500–8599 | 0 | 5 | — | — |
-| 8600–8699 | 0 | 15 | — | — |
+| 8600–8699 | 0 | 15 | — | 賽事錦標族（收層證據）（分派層 TOTournamentWholeList／TournamentMatchList） |
 | 8700–8799 | 0 | 13 | — | — |
 | 8800–8899 | 0 | 5 | — | — |
 | 9000–9099 | 6 | 0 | 9001=C2U_PUB_ADDR_REQ;9002=U2C_PUB_ADDR_RES | — |
@@ -96,4 +96,5 @@
 * 名稱為**舊標頭行為級語意**（請求/回應/事件名），可作伺服器 API 命名；數值/規則語意不推測（紅線：遊戲語意不猜）。
 * 同 ID 多名（別名組）表示舊標頭跨用途複用——台版用途須以線上證據為準，不以單名代全。
 * 「僅線上證據」＝台版新碼或舊名缺列（legacy-ids.md「台表未列」不證實不存在）；「僅見舊名」＝此端無收送證據。
+* 語意覆蓋：**1028/1118**（含至少一項證據令牌）；餘 90 碼無名/文案/族/帶例資證，依紅線**留白**（不臆造用途）。
 * 文案鍵為**同函式共現**線索（packet-text.md 方法論），非執行路徑證明。

@@ -3,75 +3,75 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 1	—	—	—	—	0	—	GamePlayGround	—	帶例:0=H2C_HOST_CONNECT	evidence-only
 2	—	—	—	—	1	empty	GamePlayGround	T_INFO_CAMERA_001,T_INFO_CAMERA_002,T_INFO_CAMERA_003,T_INFO_CAMERA_004	文案:T_INFO · 帶例:0=H2C_HOST_CONNECT	evidence-only
 3	—	—	—	—	0	—	GamePlayGround	—	帶例:0=H2C_HOST_CONNECT	evidence-only
-1000	C→Host	C2H_CHARACTER_INFO	PacketDef.h:22	—	0	—	—	—	名:C2H_CHARACTER_INFO	named-only
-1001	C→Host/C→S	C2H_CHARACTER_MOVE,C2S_REQ_CHECK_VERSION	NexusCommon.h:131;PacketDef.h:24	iGameType(int),strVersion(char[MAX_VERSION_LENGTH])	0	—	—	—	名:C2H_CHARACTER_MOVE/C2S_REQ_CHECK_VERSION	named-only+multi-name
-1002	C→Host/S→C	C2H_CHARACTER_STOP,S2C_CHECK_VERSION_RESULT	NexusCommon.h:132;PacketDef.h:27	ErrorCode(int)	0	—	—	—	名:C2H_CHARACTER_STOP/S2C_CHECK_VERSION_RESULT	named+alias+multi-name
-1003	C→Host/C→S	C2H_CHARACTER_PASSOUT,C2S_REQ_USERCERT	NexusCommon.h:134;PacketDef.h:172;PacketDef.h:28	strUkey(char[MAX_UKEY_LENGTH]), strUserID(char[MAX_LOGINID_LENGTH]);strUserID(char[MAX_LOGINID_LENGTH]), strUkey(char[MAX_UKEY_LENGTH])	9	chain	—	—	名:C2H_CHARACTER_PASSOUT/C2S_REQ_USERCERT	named+evidence+multi-name
-1004	C→Host/S→C	C2H_CHARACTER_PASSIN,S2C_USERCERT_RESULT	NexusCommon.h:135;PacketDef.h:29;PacketDef.h:340	ErrorCode(int), strUkey(char[MAX_UKEY_LENGTH])	0	—	ClubList,ClubLobby,Lobby,MyClub,VSLobby	T_MSG_ENTH_001,T_MSG_ENTH_002,T_MSG_LEAGUE_001,T_MSG_LEAGUE_005	名:C2H_CHARACTER_PASSIN/S2C_USERCERT_RESULT · 文案:T_MSG	named+evidence+multi-name
-1005	C→Host/C→S	C2H_CHARACTER_PUTBALL,C2S_REQ_LOGIN	NexusCommon.h:140;PacketDef.h:30	not use;strUserID(char[MAX_LOGINID_LENGTH]), strPassword(char[MAX_PASSWORD_LENGTH])	0	—	—	—	名:C2H_CHARACTER_PUTBALL/C2S_REQ_LOGIN	named-only+multi-name
-1006	C→Host/S→C	C2H_CHARACTER_GETBALL,S2C_LOGIN_RESULT	NexusCommon.h:141;PacketDef.h:31	ErrorCode(int), strUkey(char[MAX_UKEY_LENGTH])-에러가 있을땐 생략;not use	0	—	—	—	名:C2H_CHARACTER_GETBALL/S2C_LOGIN_RESULT	named+alias+multi-name
-1007	C→Host	C2H_CHARACTER_SHOOT	PacketDef.h:32	—	0	—	—	—	名:C2H_CHARACTER_SHOOT	named-only
-1008	C→Host	C2H_CHARACTER_BLOCK	PacketDef.h:33	—	0	—	—	—	名:C2H_CHARACTER_BLOCK	named-only
-1009	C→Host	C2H_CHARACTER_STEALIN	PacketDef.h:34	—	0	—	—	—	名:C2H_CHARACTER_STEALIN	named-only
-1010	C→Host	C2H_CHARACTER_STEALOUT	PacketDef.h:35	—	0	—	—	—	名:C2H_CHARACTER_STEALOUT	named-only
-1011	C→Host	C2H_CHARACTER_REBOUND	PacketDef.h:36	—	0	—	—	—	名:C2H_CHARACTER_REBOUND	named-only
-1012	C→Host	C2H_CHARACTER_DRIVEIN	PacketDef.h:37	—	0	—	—	—	名:C2H_CHARACTER_DRIVEIN	named-only
-1013	C→Host/C→S	C2H_CHARACTER_CATCH,C2S_REQ_USERLOGIN	PacketDef.h:342;PacketDef.h:38	—	0	—	—	—	名:C2H_CHARACTER_CATCH/C2S_REQ_USERLOGIN	named-only+multi-name
-1014	C→Host/S→C	C2H_CHARACTER_SHOOTOUT,S2C_USERLOGIN_RESULT	PacketDef.h:343;PacketDef.h:39	[REFACTORYING]	0	—	—	—	名:C2H_CHARACTER_SHOOTOUT/S2C_USERLOGIN_RESULT	named+alias+multi-name
-1015	C→Host	C2H_CHARACTER_HANDCHANGE	PacketDef.h:40	—	0	—	—	—	名:C2H_CHARACTER_HANDCHANGE	named-only
-1016	C→Host	C2H_CHARACTER_TIPIN	PacketDef.h:41	—	0	—	—	—	名:C2H_CHARACTER_TIPIN	named-only
-1017	C→Host	C2H_CHARACTER_TIPOUT	PacketDef.h:42	—	0	—	—	—	名:C2H_CHARACTER_TIPOUT	named-only
-1018	C→Host	C2H_CHARACTER_ALLYOOP	PacketDef.h:43	—	0	—	—	—	名:C2H_CHARACTER_ALLYOOP	named-only
-1019	C→Host	C2H_CHARACTER_CROSSOVER	PacketDef.h:44	—	0	—	—	—	名:C2H_CHARACTER_CROSSOVER	named-only
-1020	C→Host	C2H_CHARACTER_CHECK	PacketDef.h:45	—	0	—	—	—	名:C2H_CHARACTER_CHECK	named-only
-1021	C→Host	C2H_CHARACTER_COLLISION	PacketDef.h:46	—	0	—	—	—	名:C2H_CHARACTER_COLLISION	named-only
-1022	C→Host	C2H_CHARACTER_SCREEN	PacketDef.h:47	—	0	—	—	—	名:C2H_CHARACTER_SCREEN	named-only
-1023	C→Host/C→S	C2H_CHARACTER_FACEUP,C2S_REQ_USERCERT2	NexusCommon.h:137;PacketDef.h:200;PacketDef.h:48	strUserID1(char[MAX_LOGINID_LENGTH]), strUkey1(char[MAX_UKEY_LENGTH]), strUserID2(char[MAX_LOGINID_LENGTH]), strUkey2(char[MAX_UKEY_LENGTH])	9	chain	—	—	名:C2H_CHARACTER_FACEUP/C2S_REQ_USERCERT2	named+evidence+multi-name
-1024	C→Host/S→C	C2H_CHARACTER_BOXOUT,S2C_USERCERT2_RESULT,S2C_USERCERT_RESULT2	NexusCommon.h:138;PacketDef.h:345;PacketDef.h:49	ErrorCode(int), strUkey1(char[MAX_UKEY_LENGTH]), strUkey2(char[MAX_UKEY_LENGTH])-에러가 있을땐 ErrorCode만..	0	—	free_fn	T_MSG_NET_003	名:C2H_CHARACTER_BOXOUT/S2C_USERCERT2_RESULT/S2C_USERCERT_RESULT2 · 文案:T_MSG	named+evidence+multi-name
-1025	C→Host	C2H_CHARACTER_BACKDOWN	PacketDef.h:50	—	0	—	—	—	名:C2H_CHARACTER_BACKDOWN	named-only
-1026	C→Host	C2H_CHARACTER_PASSREQ	PacketDef.h:51	—	0	—	—	—	名:C2H_CHARACTER_PASSREQ	named-only
-1027	C→Host	C2H_CHARACTER_PIVOT	PacketDef.h:52	—	0	—	—	—	名:C2H_CHARACTER_PIVOT	named-only
-1028	C→Host	C2H_CHARACTER_DOWN	PacketDef.h:53	—	0	—	—	—	名:C2H_CHARACTER_DOWN	named-only
-1029	C→Host	C2H_CHARACTER_BLOCK2	PacketDef.h:54	—	0	—	—	—	名:C2H_CHARACTER_BLOCK2	named-only
-1030	C→Host	C2H_CHARACTER_BLOCKRESULT	PacketDef.h:55	—	0	—	—	—	名:C2H_CHARACTER_BLOCKRESULT	named-only
-1031	C→Host	C2H_CHARACTER_GOALINAFTER	PacketDef.h:56	—	3	len-formula	—	—	名:C2H_CHARACTER_GOALINAFTER	named+evidence
-1032	C→Host	C2H_CHARACTER_BALLCLEAR	PacketDef.h:57	—	0	—	free_fn	—	名:C2H_CHARACTER_BALLCLEAR	named+one-side
-1033	C→Host	C2H_CHARACTER_POSINFO	PacketDef.h:58	—	0	—	—	—	名:C2H_CHARACTER_POSINFO	named-only
-1034	C→Host	C2H_CHARACTER_SETSTATE	PacketDef.h:59	—	0	—	—	—	名:C2H_CHARACTER_SETSTATE	named-only
-1035	C→Host	C2H_BROADCAST_SOUND	PacketDef.h:60	—	0	—	—	—	名:C2H_BROADCAST_SOUND	named-only
-1050	C→Host	C2H_INPUT_SIGNAL	PacketDef.h:63	—	0	—	—	—	名:C2H_INPUT_SIGNAL	named-only
-1060	C→Host	C2H_DASHDRIBBLE_INFO	PacketDef.h:64	added by findfun. [Full]	0	—	—	—	名:C2H_DASHDRIBBLE_INFO	named-only
-1100	C→S	C2S_REQ_SERVER_IPPORT	NexusCommon.h:143	ServerIdx	0	—	—	—	名:C2S_REQ_SERVER_IPPORT	named-only
-1101	C→Host/S→C	C2H_USER_LOGIN,S2C_GAMESERVER_IPPORT	NexusCommon.h:144;PacketDef.h:13	send client to host server.	0	—	—	—	名:C2H_USER_LOGIN/S2C_GAMESERVER_IPPORT	named+alias+multi-name
-1102	C→Host	C2H_USER_LOGOUT	PacketDef.h:14	send client to host server.	0	—	—	—	名:C2H_USER_LOGOUT	named-only
-1103	C→Host	C2H_USER_REQUEST	PacketDef.h:15	—	0	—	—	—	名:C2H_USER_REQUEST	named-only
-1104	C→Host	C2H_WITHBALL_REQUEST	PacketDef.h:16	—	0	—	—	—	名:C2H_WITHBALL_REQUEST	named-only
-1105	C→Host	C2H_NETWORK_CHECK	PacketDef.h:76	—	0	—	—	—	名:C2H_NETWORK_CHECK	named-only
-1106	Host→C	H2C_NETWORK_CHECK_RES	PacketDef.h:77	—	0	—	—	—	名:H2C_NETWORK_CHECK_RES	named-only
+1000	C→Host	C2H_CHARACTER_INFO	PacketDef.h:22	—	0	—	—	—	名:C2H_CHARACTER_INFO · 族:場上角色動作族	named-only
+1001	C→Host/C→S	C2H_CHARACTER_MOVE,C2S_REQ_CHECK_VERSION	NexusCommon.h:131;PacketDef.h:24	iGameType(int),strVersion(char[MAX_VERSION_LENGTH])	0	—	—	—	名:C2H_CHARACTER_MOVE/C2S_REQ_CHECK_VERSION · 族:場上角色動作族	named-only+multi-name
+1002	C→Host/S→C	C2H_CHARACTER_STOP,S2C_CHECK_VERSION_RESULT	NexusCommon.h:132;PacketDef.h:27	ErrorCode(int)	0	—	—	—	名:C2H_CHARACTER_STOP/S2C_CHECK_VERSION_RESULT · 族:場上角色動作族	named+alias+multi-name
+1003	C→Host/C→S	C2H_CHARACTER_PASSOUT,C2S_REQ_USERCERT	NexusCommon.h:134;PacketDef.h:172;PacketDef.h:28	strUkey(char[MAX_UKEY_LENGTH]), strUserID(char[MAX_LOGINID_LENGTH]);strUserID(char[MAX_LOGINID_LENGTH]), strUkey(char[MAX_UKEY_LENGTH])	9	chain	—	—	名:C2H_CHARACTER_PASSOUT/C2S_REQ_USERCERT · 族:場上角色動作族	named+evidence+multi-name
+1004	C→Host/S→C	C2H_CHARACTER_PASSIN,S2C_USERCERT_RESULT	NexusCommon.h:135;PacketDef.h:29;PacketDef.h:340	ErrorCode(int), strUkey(char[MAX_UKEY_LENGTH])	0	—	ClubList,ClubLobby,Lobby,MyClub,VSLobby	T_MSG_ENTH_001,T_MSG_ENTH_002,T_MSG_LEAGUE_001,T_MSG_LEAGUE_005	名:C2H_CHARACTER_PASSIN/S2C_USERCERT_RESULT · 文案:T_MSG · 族:場上角色動作族	named+evidence+multi-name
+1005	C→Host/C→S	C2H_CHARACTER_PUTBALL,C2S_REQ_LOGIN	NexusCommon.h:140;PacketDef.h:30	not use;strUserID(char[MAX_LOGINID_LENGTH]), strPassword(char[MAX_PASSWORD_LENGTH])	0	—	—	—	名:C2H_CHARACTER_PUTBALL/C2S_REQ_LOGIN · 族:場上角色動作族	named-only+multi-name
+1006	C→Host/S→C	C2H_CHARACTER_GETBALL,S2C_LOGIN_RESULT	NexusCommon.h:141;PacketDef.h:31	ErrorCode(int), strUkey(char[MAX_UKEY_LENGTH])-에러가 있을땐 생략;not use	0	—	—	—	名:C2H_CHARACTER_GETBALL/S2C_LOGIN_RESULT · 族:場上角色動作族	named+alias+multi-name
+1007	C→Host	C2H_CHARACTER_SHOOT	PacketDef.h:32	—	0	—	—	—	名:C2H_CHARACTER_SHOOT · 族:場上角色動作族	named-only
+1008	C→Host	C2H_CHARACTER_BLOCK	PacketDef.h:33	—	0	—	—	—	名:C2H_CHARACTER_BLOCK · 族:場上角色動作族	named-only
+1009	C→Host	C2H_CHARACTER_STEALIN	PacketDef.h:34	—	0	—	—	—	名:C2H_CHARACTER_STEALIN · 族:場上角色動作族	named-only
+1010	C→Host	C2H_CHARACTER_STEALOUT	PacketDef.h:35	—	0	—	—	—	名:C2H_CHARACTER_STEALOUT · 族:場上角色動作族	named-only
+1011	C→Host	C2H_CHARACTER_REBOUND	PacketDef.h:36	—	0	—	—	—	名:C2H_CHARACTER_REBOUND · 族:場上角色動作族	named-only
+1012	C→Host	C2H_CHARACTER_DRIVEIN	PacketDef.h:37	—	0	—	—	—	名:C2H_CHARACTER_DRIVEIN · 族:場上角色動作族	named-only
+1013	C→Host/C→S	C2H_CHARACTER_CATCH,C2S_REQ_USERLOGIN	PacketDef.h:342;PacketDef.h:38	—	0	—	—	—	名:C2H_CHARACTER_CATCH/C2S_REQ_USERLOGIN · 族:場上角色動作族	named-only+multi-name
+1014	C→Host/S→C	C2H_CHARACTER_SHOOTOUT,S2C_USERLOGIN_RESULT	PacketDef.h:343;PacketDef.h:39	[REFACTORYING]	0	—	—	—	名:C2H_CHARACTER_SHOOTOUT/S2C_USERLOGIN_RESULT · 族:場上角色動作族	named+alias+multi-name
+1015	C→Host	C2H_CHARACTER_HANDCHANGE	PacketDef.h:40	—	0	—	—	—	名:C2H_CHARACTER_HANDCHANGE · 族:場上角色動作族	named-only
+1016	C→Host	C2H_CHARACTER_TIPIN	PacketDef.h:41	—	0	—	—	—	名:C2H_CHARACTER_TIPIN · 族:場上角色動作族	named-only
+1017	C→Host	C2H_CHARACTER_TIPOUT	PacketDef.h:42	—	0	—	—	—	名:C2H_CHARACTER_TIPOUT · 族:場上角色動作族	named-only
+1018	C→Host	C2H_CHARACTER_ALLYOOP	PacketDef.h:43	—	0	—	—	—	名:C2H_CHARACTER_ALLYOOP · 族:場上角色動作族	named-only
+1019	C→Host	C2H_CHARACTER_CROSSOVER	PacketDef.h:44	—	0	—	—	—	名:C2H_CHARACTER_CROSSOVER · 族:場上角色動作族	named-only
+1020	C→Host	C2H_CHARACTER_CHECK	PacketDef.h:45	—	0	—	—	—	名:C2H_CHARACTER_CHECK · 族:場上角色動作族	named-only
+1021	C→Host	C2H_CHARACTER_COLLISION	PacketDef.h:46	—	0	—	—	—	名:C2H_CHARACTER_COLLISION · 族:場上角色動作族	named-only
+1022	C→Host	C2H_CHARACTER_SCREEN	PacketDef.h:47	—	0	—	—	—	名:C2H_CHARACTER_SCREEN · 族:場上角色動作族	named-only
+1023	C→Host/C→S	C2H_CHARACTER_FACEUP,C2S_REQ_USERCERT2	NexusCommon.h:137;PacketDef.h:200;PacketDef.h:48	strUserID1(char[MAX_LOGINID_LENGTH]), strUkey1(char[MAX_UKEY_LENGTH]), strUserID2(char[MAX_LOGINID_LENGTH]), strUkey2(char[MAX_UKEY_LENGTH])	9	chain	—	—	名:C2H_CHARACTER_FACEUP/C2S_REQ_USERCERT2 · 族:場上角色動作族	named+evidence+multi-name
+1024	C→Host/S→C	C2H_CHARACTER_BOXOUT,S2C_USERCERT2_RESULT,S2C_USERCERT_RESULT2	NexusCommon.h:138;PacketDef.h:345;PacketDef.h:49	ErrorCode(int), strUkey1(char[MAX_UKEY_LENGTH]), strUkey2(char[MAX_UKEY_LENGTH])-에러가 있을땐 ErrorCode만..	0	—	free_fn	T_MSG_NET_003	名:C2H_CHARACTER_BOXOUT/S2C_USERCERT2_RESULT/S2C_USERCERT_RESULT2 · 文案:T_MSG · 族:場上角色動作族	named+evidence+multi-name
+1025	C→Host	C2H_CHARACTER_BACKDOWN	PacketDef.h:50	—	0	—	—	—	名:C2H_CHARACTER_BACKDOWN · 族:場上角色動作族	named-only
+1026	C→Host	C2H_CHARACTER_PASSREQ	PacketDef.h:51	—	0	—	—	—	名:C2H_CHARACTER_PASSREQ · 族:場上角色動作族	named-only
+1027	C→Host	C2H_CHARACTER_PIVOT	PacketDef.h:52	—	0	—	—	—	名:C2H_CHARACTER_PIVOT · 族:場上角色動作族	named-only
+1028	C→Host	C2H_CHARACTER_DOWN	PacketDef.h:53	—	0	—	—	—	名:C2H_CHARACTER_DOWN · 族:場上角色動作族	named-only
+1029	C→Host	C2H_CHARACTER_BLOCK2	PacketDef.h:54	—	0	—	—	—	名:C2H_CHARACTER_BLOCK2 · 族:場上角色動作族	named-only
+1030	C→Host	C2H_CHARACTER_BLOCKRESULT	PacketDef.h:55	—	0	—	—	—	名:C2H_CHARACTER_BLOCKRESULT · 族:場上角色動作族	named-only
+1031	C→Host	C2H_CHARACTER_GOALINAFTER	PacketDef.h:56	—	3	len-formula	—	—	名:C2H_CHARACTER_GOALINAFTER · 族:場上角色動作族	named+evidence
+1032	C→Host	C2H_CHARACTER_BALLCLEAR	PacketDef.h:57	—	0	—	free_fn	—	名:C2H_CHARACTER_BALLCLEAR · 族:場上角色動作族	named+one-side
+1033	C→Host	C2H_CHARACTER_POSINFO	PacketDef.h:58	—	0	—	—	—	名:C2H_CHARACTER_POSINFO · 族:場上角色動作族	named-only
+1034	C→Host	C2H_CHARACTER_SETSTATE	PacketDef.h:59	—	0	—	—	—	名:C2H_CHARACTER_SETSTATE · 族:場上角色動作族	named-only
+1035	C→Host	C2H_BROADCAST_SOUND	PacketDef.h:60	—	0	—	—	—	名:C2H_BROADCAST_SOUND · 族:場上角色動作族	named-only
+1050	C→Host	C2H_INPUT_SIGNAL	PacketDef.h:63	—	0	—	—	—	名:C2H_INPUT_SIGNAL · 族:場上角色動作族	named-only
+1060	C→Host	C2H_DASHDRIBBLE_INFO	PacketDef.h:64	added by findfun. [Full]	0	—	—	—	名:C2H_DASHDRIBBLE_INFO · 族:場上角色動作族	named-only
+1100	C→S	C2S_REQ_SERVER_IPPORT	NexusCommon.h:143	ServerIdx	0	—	—	—	名:C2S_REQ_SERVER_IPPORT · 族:登入/伺服器定位族	named-only
+1101	C→Host/S→C	C2H_USER_LOGIN,S2C_GAMESERVER_IPPORT	NexusCommon.h:144;PacketDef.h:13	send client to host server.	0	—	—	—	名:C2H_USER_LOGIN/S2C_GAMESERVER_IPPORT · 族:登入/伺服器定位族	named+alias+multi-name
+1102	C→Host	C2H_USER_LOGOUT	PacketDef.h:14	send client to host server.	0	—	—	—	名:C2H_USER_LOGOUT · 族:登入/伺服器定位族	named-only
+1103	C→Host	C2H_USER_REQUEST	PacketDef.h:15	—	0	—	—	—	名:C2H_USER_REQUEST · 族:登入/伺服器定位族	named-only
+1104	C→Host	C2H_WITHBALL_REQUEST	PacketDef.h:16	—	0	—	—	—	名:C2H_WITHBALL_REQUEST · 族:登入/伺服器定位族	named-only
+1105	C→Host	C2H_NETWORK_CHECK	PacketDef.h:76	—	0	—	—	—	名:C2H_NETWORK_CHECK · 族:登入/伺服器定位族	named-only
+1106	Host→C	H2C_NETWORK_CHECK_RES	PacketDef.h:77	—	0	—	—	—	名:H2C_NETWORK_CHECK_RES · 族:登入/伺服器定位族	named-only
 1200	C→Host/C→S	C2H_BALL_BLOCK,C2S_REQ_POWERUSER	NexusCommon.h:146;PacketDef.h:74	PowerUser ID[14] / Option / Para	0	—	—	—	名:C2H_BALL_BLOCK/C2S_REQ_POWERUSER	named-only+multi-name
 1201	C→Host/S→C	C2H_BALL_STEAL,S2C_POWERUSER_RESULT	NexusCommon.h:147;PacketDef.h:75	—	0	—	—	—	名:C2H_BALL_STEAL/S2C_POWERUSER_RESULT	named+alias+multi-name
 1301	S→C	S2C_NOTIFY_MESSAGE	NexusCommon.h:149	—	0	—	—	—	名:S2C_NOTIFY_MESSAGE	named-only
 1501	—	—	—	—	0	—	ClubList,ClubLobby,CoachCardShop,ItemShop,Lobby,MyCoachCard,MyItemShop,MySkillShop,Rank,Room,SkillShop,VSLobby,free_fn	T_MSG_NET_048	文案:T_MSG	evidence-only
 1504	—	—	—	—	1	empty	—	—	—	evidence-only
-2001	C→S/Host→C	C2S_REQ_CHOOSE_CHANNEL,H2C_CHARACTER_MOVE	NexusCommon.h:152;PacketDef.h:25	uChannelID(int)	0	—	—	—	名:C2S_REQ_CHOOSE_CHANNEL/H2C_CHARACTER_MOVE	named+alias+multi-name
-2002	S→C	S2C_CHOOSE_CHANNEL_RESULT	NexusCommon.h:153	ErrorCode(int)	0	—	—	—	名:S2C_CHOOSE_CHANNEL_RESULT	named-only
-2003	C→S	C2S_REQ_CHANNEL_LIST	NexusCommon.h:155	nothing	0	—	—	—	名:C2S_REQ_CHANNEL_LIST	named-only
-2004	S→C	S2C_CHANNEL_INFO	NexusCommon.h:156	OPCode(int), uChannelID(UINT), uUserCount(UINT), uMaxUserNum(UINT), iUpperCondition(int), iLowerCondition(int), strChannelName[MAX_CHANNEL_NAME_LENGTH]	0	—	—	—	名:S2C_CHANNEL_INFO	named-only
-3001	C→S	C2S_REQ_ROOMLIST	NexusCommon.h:160;PacketDef.h:181	nothing	2	arr[2]	—	—	名:C2S_REQ_ROOMLIST	named+evidence
-3002	S→C	S2C_ROOM_INFO	NexusCommon.h:161;PacketDef.h:353	OPCode(int), RoomInfo(char[sizeof(RoomInfo)])	0	—	ClubLobby,Lobby	—	名:S2C_ROOM_INFO	named+evidence
-3003	C→S	C2S_REQ_L_USERLIST	NexusCommon.h:163;PacketDef.h:173;PacketDef.h:441	nothing	6	arr[2],const,empty,value	—	—	名:C2S_REQ_L_USERLIST	named+evidence
-3004	S→C	S2C_L_USER_INFO	NexusCommon.h:164;PacketDef.h:379	OPCode(int), UserInfo(char[sizeof(UserInfo)])	0	—	ClubLobby,Lobby,Room	—	名:S2C_L_USER_INFO	named+evidence
-3005	C→S	C2S_REQ_CREATE_ROOM	NexusCommon.h:166;PacketDef.h:179	RoomInfo(_ROOM_INFO)	3	chain	—	—	名:C2S_REQ_CREATE_ROOM	named+evidence
-3006	S→C	S2C_CREATE_ROOM_RESULT	NexusCommon.h:167;PacketDef.h:351	ErrorCode(int);ErrorCode(int), RoomInfo(char[sizeof(RoomInfo)])-에러가 있을땐 생략	0	—	Lobby	T_MSG_MATCH_072,T_MSG_TOURNAMENT_014	名:S2C_CREATE_ROOM_RESULT · 文案:T_MSG	named+evidence
-3007	C→S	C2S_REQ_JOIN_ROOM	NexusCommon.h:169;PacketDef.h:180	uRoomID(UINT)	7	arr[3],arr[5]	—	—	名:C2S_REQ_JOIN_ROOM	named+evidence
-3008	S→C	S2C_JOIN_ROOM_RESULT	NexusCommon.h:170;PacketDef.h:352	ErrorCode(int);ErrorCode(int), RoomInfo(char[sizeof(RoomInfo)])-에러가 있을땐 생략	0	—	Lobby	T_MSG_MATCH_027,T_MSG_MATCH_037,T_MSG_MATCH_038,T_MSG_MATCH_053	名:S2C_JOIN_ROOM_RESULT · 文案:T_MSG	named+evidence
-3009	C→S	C2S_REQ_QUICK_JOIN	NexusCommon.h:172	nothing	0	—	—	—	名:C2S_REQ_QUICK_JOIN	named-only
-3011	C→S	C2S_REJECT_INVITE	NexusCommon.h:174	strUserID(char[MAX_LOGINID_LENGTH]), strChat(char[MAX_CHAT_LENGTH])	0	—	—	—	名:C2S_REJECT_INVITE	named-only
-3012	S→C	S2C_INVITE_USER	NexusCommon.h:175;PacketDef.h:406	strSenderID(char[MAX_LOGINID_LENGTH]), uRoomID(UINT), strRoomName(char[MAX_ROOM_NAME_LENGTH]),strChat(char[MAX_CHAT_LENGTH])	0	—	ClubLobby,Lobby,VSLobby	T_MSG_MATCH_003	名:S2C_INVITE_USER · 文案:T_MSG	named+evidence
-3013	C→S	C2S_REQ_EXIT_CHANNEL	NexusCommon.h:177	nothing	0	—	—	—	名:C2S_REQ_EXIT_CHANNEL	named-only
-3014	S→C	S2C_EXIT_CHANNEL_RESULT	NexusCommon.h:178	ErrorCode(int)	0	—	—	—	名:S2C_EXIT_CHANNEL_RESULT	named-only
-3015	—	—	—	—	1	arr[2]	—	—	帶例:3001=C2S_REQ_ROOMLIST;3002=S2C_ROOM_INFO	evidence-only
-3052	—	—	—	—	0	—	Room	T_MSG_MATCH_018	文案:T_MSG · 帶例:3001=C2S_REQ_ROOMLIST;3002=S2C_ROOM_INFO	evidence-only
+2001	C→S/Host→C	C2S_REQ_CHOOSE_CHANNEL,H2C_CHARACTER_MOVE	NexusCommon.h:152;PacketDef.h:25	uChannelID(int)	0	—	—	—	名:C2S_REQ_CHOOSE_CHANNEL/H2C_CHARACTER_MOVE · 族:頻道選擇族	named+alias+multi-name
+2002	S→C	S2C_CHOOSE_CHANNEL_RESULT	NexusCommon.h:153	ErrorCode(int)	0	—	—	—	名:S2C_CHOOSE_CHANNEL_RESULT · 族:頻道選擇族	named-only
+2003	C→S	C2S_REQ_CHANNEL_LIST	NexusCommon.h:155	nothing	0	—	—	—	名:C2S_REQ_CHANNEL_LIST · 族:頻道選擇族	named-only
+2004	S→C	S2C_CHANNEL_INFO	NexusCommon.h:156	OPCode(int), uChannelID(UINT), uUserCount(UINT), uMaxUserNum(UINT), iUpperCondition(int), iLowerCondition(int), strChannelName[MAX_CHANNEL_NAME_LENGTH]	0	—	—	—	名:S2C_CHANNEL_INFO · 族:頻道選擇族	named-only
+3001	C→S	C2S_REQ_ROOMLIST	NexusCommon.h:160;PacketDef.h:181	nothing	2	arr[2]	—	—	名:C2S_REQ_ROOMLIST · 族:房間列表/建房族	named+evidence
+3002	S→C	S2C_ROOM_INFO	NexusCommon.h:161;PacketDef.h:353	OPCode(int), RoomInfo(char[sizeof(RoomInfo)])	0	—	ClubLobby,Lobby	—	名:S2C_ROOM_INFO · 族:房間列表/建房族	named+evidence
+3003	C→S	C2S_REQ_L_USERLIST	NexusCommon.h:163;PacketDef.h:173;PacketDef.h:441	nothing	6	arr[2],const,empty,value	—	—	名:C2S_REQ_L_USERLIST · 族:房間列表/建房族	named+evidence
+3004	S→C	S2C_L_USER_INFO	NexusCommon.h:164;PacketDef.h:379	OPCode(int), UserInfo(char[sizeof(UserInfo)])	0	—	ClubLobby,Lobby,Room	—	名:S2C_L_USER_INFO · 族:房間列表/建房族	named+evidence
+3005	C→S	C2S_REQ_CREATE_ROOM	NexusCommon.h:166;PacketDef.h:179	RoomInfo(_ROOM_INFO)	3	chain	—	—	名:C2S_REQ_CREATE_ROOM · 族:房間列表/建房族	named+evidence
+3006	S→C	S2C_CREATE_ROOM_RESULT	NexusCommon.h:167;PacketDef.h:351	ErrorCode(int);ErrorCode(int), RoomInfo(char[sizeof(RoomInfo)])-에러가 있을땐 생략	0	—	Lobby	T_MSG_MATCH_072,T_MSG_TOURNAMENT_014	名:S2C_CREATE_ROOM_RESULT · 文案:T_MSG · 族:房間列表/建房族	named+evidence
+3007	C→S	C2S_REQ_JOIN_ROOM	NexusCommon.h:169;PacketDef.h:180	uRoomID(UINT)	7	arr[3],arr[5]	—	—	名:C2S_REQ_JOIN_ROOM · 族:房間列表/建房族	named+evidence
+3008	S→C	S2C_JOIN_ROOM_RESULT	NexusCommon.h:170;PacketDef.h:352	ErrorCode(int);ErrorCode(int), RoomInfo(char[sizeof(RoomInfo)])-에러가 있을땐 생략	0	—	Lobby	T_MSG_MATCH_027,T_MSG_MATCH_037,T_MSG_MATCH_038,T_MSG_MATCH_053	名:S2C_JOIN_ROOM_RESULT · 文案:T_MSG · 族:房間列表/建房族	named+evidence
+3009	C→S	C2S_REQ_QUICK_JOIN	NexusCommon.h:172	nothing	0	—	—	—	名:C2S_REQ_QUICK_JOIN · 族:房間列表/建房族	named-only
+3011	C→S	C2S_REJECT_INVITE	NexusCommon.h:174	strUserID(char[MAX_LOGINID_LENGTH]), strChat(char[MAX_CHAT_LENGTH])	0	—	—	—	名:C2S_REJECT_INVITE · 族:房間列表/建房族	named-only
+3012	S→C	S2C_INVITE_USER	NexusCommon.h:175;PacketDef.h:406	strSenderID(char[MAX_LOGINID_LENGTH]), uRoomID(UINT), strRoomName(char[MAX_ROOM_NAME_LENGTH]),strChat(char[MAX_CHAT_LENGTH])	0	—	ClubLobby,Lobby,VSLobby	T_MSG_MATCH_003	名:S2C_INVITE_USER · 文案:T_MSG · 族:房間列表/建房族	named+evidence
+3013	C→S	C2S_REQ_EXIT_CHANNEL	NexusCommon.h:177	nothing	0	—	—	—	名:C2S_REQ_EXIT_CHANNEL · 族:房間列表/建房族	named-only
+3014	S→C	S2C_EXIT_CHANNEL_RESULT	NexusCommon.h:178	ErrorCode(int)	0	—	—	—	名:S2C_EXIT_CHANNEL_RESULT · 族:房間列表/建房族	named-only
+3015	—	—	—	—	1	arr[2]	—	—	族:房間列表/建房族	evidence-only
+3052	—	—	—	—	0	—	Room	T_MSG_MATCH_018	文案:T_MSG · 族:房間列表/建房族	evidence-only
 3407	—	—	—	—	2	len-formula	—	T_MSG_HS_011,T_MSG_NET_005,T_MSG_NET_030,T_MSG_NET_031	文案:T_MSG	evidence-only
 3450	—	—	—	—	1	len-formula	—	—	—	evidence-only
 3451	—	—	—	—	0	—	Lobby	—	—	evidence-only
@@ -143,94 +143,94 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 5508	—	—	—	—	0	—	Lobby	T_MSG_KICKALL,T_MSG_KICKALL_ERROR	文案:T_MSG	evidence-only
 5509	—	—	—	—	1	chain	—	T_MSG_FRIEND_014,T_MSG_FRIEND_015	文案:T_MSG	evidence-only
 5510	—	—	—	—	0	—	Lobby	T_MSG_SENDPAPERALL,T_MSG_SENDPAPERALL_ERROR	文案:T_MSG	evidence-only
-6003	S→C	S2C_CHANGE_LOBBY_RES	FSGameCommon.h:59;FSLoginCommon.h:18	—	0	—	—	—	名:S2C_CHANGE_LOBBY_RES	named-only
-6004	C→S	C2S_CHANGE_LOBBY_REQ	FSGameCommon.h:60;FSLoginCommon.h:19	—	0	—	—	—	名:C2S_CHANGE_LOBBY_REQ	named-only
-6005	S→C	S2C_FS_USERRECORD_LIST	FSGameCommon.h:62;PacketDef.h:350	—	0	—	—	—	名:S2C_FS_USERRECORD_LIST	named-only
-6006	C→S	C2S_FS_USERRECORD_LIST_REQ	FSGameCommon.h:63;PacketDef.h:178	—	1	const	—	—	名:C2S_FS_USERRECORD_LIST_REQ	named+evidence
-6007	S→C	S2C_FS_GAMESVR_LIST_RES	FSCommon.h:1489;PacketDef.h:347	—	0	—	—	—	名:S2C_FS_GAMESVR_LIST_RES	named-only
-6008	C→S	C2S_FS_GAMESVR_LIST_REQ	FSCommon.h:1490;PacketDef.h:174	—	2	value	—	—	名:C2S_FS_GAMESVR_LIST_REQ	named+evidence
-6009	S→C	S2C_FS_GAMESVR_SELECT_RES	FSCommon.h:1492;PacketDef.h:348	—	0	—	—	T_MSG_CHAR_010,T_MSG_CLUB_022,T_MSG_CLUB_041,T_MSG_LEAGUE_001	名:S2C_FS_GAMESVR_SELECT_RES · 文案:T_MSG/T_TOUR	named-only
-6010	C→S	C2S_FS_GAMESVR_SELECT_REQ	FSCommon.h:1493;PacketDef.h:175	—	4	chain	—	—	名:C2S_FS_GAMESVR_SELECT_REQ	named+evidence
-6011	S→C	S2C_FS_AVATAR_SELECT_RES	FSGameCommon.h:65;FSLoginCommon.h:25;PacketDef.h:388	—	0	—	ClubLobby,ItemShop,Lobby,MyItemShop,MySkillShop,RandomCardShop,SkillShop	T_INFO_DATA_022,T_INFO_DATA_072,T_INFO_DATA_079,T_INFO_DATA_143	名:S2C_FS_AVATAR_SELECT_RES · 文案:T_INFO/T_TOUR	named+evidence
-6012	C→S	C2S_FS_AVATAR_SELECT_REQ	FSGameCommon.h:66;FSLoginCommon.h:26;PacketDef.h:176;PacketDef.h:214	—	5	const,value	—	T_MSG_MATCH_007	名:C2S_FS_AVATAR_SELECT_REQ · 文案:T_MSG	named+evidence
-6013	S→C	S2C_FS_LOGINSVR_ERROR	FSLoginCommon.h:33;PacketDef.h:346	—	0	—	—	T_MSG_CHAR_002	名:S2C_FS_LOGINSVR_ERROR · 文案:T_MSG	named-only
-6015	S→C	S2C_FS_AVATAR_INFO_RES	FSGameCommon.h:68;PacketDef.h:349	—	0	—	—	—	名:S2C_FS_AVATAR_INFO_RES	named-only
-6016	C→S	C2S_FS_AVATAR_INFO_REQ	FSGameCommon.h:69;PacketDef.h:177	—	1	const	—	—	名:C2S_FS_AVATAR_INFO_REQ	named+evidence
-6017	S→C	S2C_TEAM_MEMBER_RES	FSGameCommon.h:71;PacketDef.h:355	—	0	—	Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_MATCH_005,T_MSG_MATCH_062	名:S2C_TEAM_MEMBER_RES · 文案:T_MSG	named+evidence
-6018	C→S	C2S_TEAM_MEMBER_REQ	FSGameCommon.h:72;PacketDef.h:183	—	2	const	—	—	名:C2S_TEAM_MEMBER_REQ	named+evidence
-6020	C→S	C2S_FS_CLUBMEMBER_CNT,C2S_TEAM_CHANGE_REQ	FSGameCommon.h:74;FSLoginCommon.h:37;PacketDef.h:184	—	1	value	—	—	名:C2S_FS_CLUBMEMBER_CNT/C2S_TEAM_CHANGE_REQ	named+evidence+multi-name
-6021	S→C	S2C_FS_CLUBMEMBER_CNT	FSLoginCommon.h:38	—	0	—	Room	T_MSG_PRACTICEROOM_ERR_02,T_MSG_PRACTICEROOM_ERR_03,T_MSG_PRACTICEROOM_ERR_04	名:S2C_FS_CLUBMEMBER_CNT · 文案:T_MSG	named+evidence
-6022	C→S	C2S_READY_REQ	FSGameCommon.h:76;PacketDef.h:182	—	4	value	—	—	名:C2S_READY_REQ	named+evidence
-6023	S→C	S2C_READY_RES	FSGameCommon.h:77;PacketDef.h:354	—	0	—	—	—	名:S2C_READY_RES	named-only
-6024	C→S	C2S_GAME_READY_OK_REQ,C2S_PLAY_READY_OK_REQ	FSGameCommon.h:79;PacketDef.h:208	—	1	empty	—	—	名:C2S_GAME_READY_OK_REQ/C2S_PLAY_READY_OK_REQ	named+evidence+multi-name
-6025	S→C	S2C_GAMESTART_RES,S2C_STARTGAME_REQ	FSGameCommon.h:80;PacketDef.h:357	<-- C2S_INITIALGAME_RES	0	—	Room,VSLobby	T_MSG_LEAGUE_008,T_MSG_LEAGUE_009,T_MSG_LEAGUE_010,T_MSG_MATCH_077	名:S2C_GAMESTART_RES/S2C_STARTGAME_REQ · 文案:T_MSG	named+evidence+multi-name
-6026	C→S	C2S_READYHOST_RES,C2S_READY_HOST_RES	FSGameCommon.h:82;PacketDef.h:185	—	0	—	Room,VSLobby	—	名:C2S_READYHOST_RES/C2S_READY_HOST_RES	named+one-side+multi-name
-6027	S→C	S2C_READYHOST_REQ,S2C_READY_HOST_REQ	FSGameCommon.h:83;PacketDef.h:356	—	0	—	—	—	名:S2C_READYHOST_REQ/S2C_READY_HOST_REQ	named-only+multi-name
-6028	C→S	C2S_SCORE_ADD_REQ	FSGameCommon.h:85;PacketDef.h:186	—	1	arr[3]	—	—	名:C2S_SCORE_ADD_REQ	named+evidence
-6029	S→C	S2C_SCORE_ADD_RES	FSGameCommon.h:86;PacketDef.h:359	—	1	value	—	—	名:S2C_SCORE_ADD_RES	named+one-side
-6030	S→C	S2C_INITIALGAME_REQ	FSGameCommon.h:88;PacketDef.h:360	—	0	—	ClubLobby,Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	—	名:S2C_INITIALGAME_REQ	named+evidence
-6031	C→S	C2S_INITIALGAME_RES	FSGameCommon.h:89;PacketDef.h:187	—	3	const,value	—	T_MSG_LOAD_001,T_MSG_MATCH_015	名:C2S_INITIALGAME_RES · 文案:T_MSG	named+evidence
-6032	C→S	C2S_CHANGE_GAME_MODE_REQ	FSGameCommon.h:91;PacketDef.h:191	—	3	arr[2],arr[4]	—	—	名:C2S_CHANGE_GAME_MODE_REQ	named+evidence
-6033	S→C	S2C_CHANGE_GAME_MODE_RES	FSGameCommon.h:92;PacketDef.h:363	—	0	—	Room,VSLobby	—	名:S2C_CHANGE_GAME_MODE_RES	named+evidence
-6034	C→S	C2S_ROOM_INFO_IN_ROOM_REQ	FSGameCommon.h:94;PacketDef.h:192	—	2	const	—	—	名:C2S_ROOM_INFO_IN_ROOM_REQ	named+evidence
-6035	—	—	—	—	1	value	—	—	帶例:6003=S2C_CHANGE_LOBBY_RES;6004=C2S_CHANGE_LOBBY_REQ	evidence-only
-6036	S→C	S2C_ATTENTION_PLAYER	FSGameCommon.h:96;PacketDef.h:380	—	0	—	—	T_MSG_PRACTICEROOM_ERR_02,T_MSG_PRACTICEROOM_ERR_03,T_MSG_PRACTICEROOM_ERR_04	名:S2C_ATTENTION_PLAYER · 文案:T_MSG	named-only
-6037	S→C	S2C_CONNECT_HOST_REQ	FSGameCommon.h:99;PacketDef.h:358	// ȣ��Ʈ�� �����϶�� ��Ŷ �߰� 2006 4 21 sclee	0	—	—	—	名:S2C_CONNECT_HOST_REQ	named-only
-6038	C→S	C2S_USER_INFO_REQ	FSGameCommon.h:106;PacketDef.h:219	—	27	chain,len-formula,value	—	T_DESC_CMD_001,T_DESC_CMD_002,T_DESC_CMD_003,T_DESC_CMD_004	名:C2S_USER_INFO_REQ · 文案:T_DESC/T_INFO/T_MSG	named+evidence
-6039	S→C	S2C_USER_INFO_RES	FSGameCommon.h:107;PacketDef.h:401	—	0	—	ClubList,ClubLobby,ClubManage,CoachCardShop,ItemShop,Lobby,MyClub,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,Rank,Room,SkillShop	T_MSG_FRIEND_007	名:S2C_USER_INFO_RES · 文案:T_MSG	named+evidence
-6040	C→S	C2S_CHANGE_COURT_REQ	FSGameCommon.h:110;PacketDef.h:215	—	1	value	—	—	名:C2S_CHANGE_COURT_REQ	named+evidence
-6041	S→C	S2C_CHANGE_COURT_RES	FSGameCommon.h:111;PacketDef.h:390	—	0	—	Lobby,Room,VSLobby	—	名:S2C_CHANGE_COURT_RES	named+evidence
-6042	C→S	C2S_UDP_RESPONSE_RES	FSGameCommon.h:113;PacketDef.h:220	—	0	—	—	—	名:C2S_UDP_RESPONSE_RES	named-only
-6043	S→C	S2C_UDP_RESPONSE_REQ	FSGameCommon.h:114;PacketDef.h:402	—	0	—	—	—	名:S2C_UDP_RESPONSE_REQ	named-only
-6044	C→S	C2S_ROOM_MEMBER_REQ	FSGameCommon.h:116;PacketDef.h:221	—	2	arr[2]	—	—	名:C2S_ROOM_MEMBER_REQ	named+evidence
-6045	S→C	S2C_ROOM_MEMBER_RES	FSGameCommon.h:117;PacketDef.h:403	—	0	—	ClubLobby,Lobby	—	名:S2C_ROOM_MEMBER_RES	named+evidence
-6046	C→S	C2S_GAMESTART_PAUSE_REQ	FSGameCommon.h:119;PacketDef.h:222	—	2	value	—	—	名:C2S_GAMESTART_PAUSE_REQ	named+evidence
-6047	S→C	S2C_GAMESTART_PAUSE_REQ,S2C_GAMESTART_PAUSE_RES	FSGameCommon.h:120;PacketDef.h:405	—	0	—	Room,VSLobby	T_MSG_MATCH_012,T_MSG_MATCH_024,T_MSG_MATCH_029,T_MSG_MATCH_055	名:S2C_GAMESTART_PAUSE_REQ/S2C_GAMESTART_PAUSE_RES · 文案:T_MSG	named+evidence+multi-name
-6048	C→S	C2S_USER_IPADDRESS_RES	FSGameCommon.h:122;PacketDef.h:419	—	0	—	—	—	名:C2S_USER_IPADDRESS_RES	named-only
-6049	S→C	S2C_USER_IPADDRESS_REQ	FSGameCommon.h:123;PacketDef.h:418	—	0	—	—	—	名:S2C_USER_IPADDRESS_REQ	named-only
-6050	C→S/S→C	C2S_ROOM_IPADDRESS_RES,S2C_ROOM_IPADDRESS_RES	FSGameCommon.h:125;PacketDef.h:420	—	0	—	—	—	名:C2S_ROOM_IPADDRESS_RES/S2C_ROOM_IPADDRESS_RES	named+alias+multi-name
-6052	C→S	C2S_GAMESTART_FAIL,C2S_GAME_START_FAIL_REQ	FSGameCommon.h:127;PacketDef.h:228	—	0	—	—	—	名:C2S_GAMESTART_FAIL/C2S_GAME_START_FAIL_REQ	named-only+multi-name
-6053	C→S	C2S_CHANGE_ROOM_PASS_REQ	FSGameCommon.h:130;PacketDef.h:443	—	2	block,len-formula	—	T_MSG_CLUB_040,T_MSG_CURSE_002,T_MSG_MATCH_039,T_MSG_MATCH_061	名:C2S_CHANGE_ROOM_PASS_REQ · 文案:T_MSG	named+evidence
-6054	S→C	S2C_CHANGE_ROOM_PASS_RES	FSGameCommon.h:131;PacketDef.h:450	—	0	—	Room,VSLobby	T_MSG_CHAR_005,T_MSG_MATCH_020	名:S2C_CHANGE_ROOM_PASS_RES · 文案:T_MSG	named+evidence
-6055	C→S	C2S_CHANGE_POSITION_REQ	FSGameCommon.h:133;PacketDef.h:234	—	0	—	Room,VSLobby	T_MSG_MATCH_067	名:C2S_CHANGE_POSITION_REQ · 文案:T_MSG	named+one-side
-6056	S→C	S2C_CHANGE_POSITION_RES	FSGameCommon.h:134;PacketDef.h:233	—	0	—	—	T_MSG_LEVELUP_BONUS	名:S2C_CHANGE_POSITION_RES · 文案:T_MSG	named-only
-6057	S→C	S2C_CHANGE_POSITION_SLOTNUM_REQ	FSGameCommon.h:136;PacketDef.h:240	—	0	—	free_fn	—	名:S2C_CHANGE_POSITION_SLOTNUM_REQ	named+evidence
-6058	C→S	C2S_GAME_START_HALFTIME_REQ	FSGameCommon.h:138;PacketDef.h:189;PacketDef.h:612	2006.5.3. 창식 [full];added by findfun.  [Full]	1	empty	—	—	名:C2S_GAME_START_HALFTIME_REQ	named+evidence
-6059	S→C	S2C_GAME_START_HALFTIME_REQ,S2C_GAME_START_HALFTIME_RES	FSGameCommon.h:139;PacketDef.h:190;PacketDef.h:611	2006.5.3. 창식 [full];added by findfun. [Full]	0	—	—	—	名:S2C_GAME_START_HALFTIME_REQ/S2C_GAME_START_HALFTIME_RES	named-only+multi-name
-6060	S→C	S2C_GAME_START_HALFTIME_NOW_REQ,S2C_GAME_START_HALFTIME_NOW_RES	FSGameCommon.h:140;PacketDef.h:613	added by findfun. [Full]	0	—	—	—	名:S2C_GAME_START_HALFTIME_NOW_REQ/S2C_GAME_START_HALFTIME_NOW_RES	named-only+multi-name
-6061	C→S	C2S_ENTER_ITEMPAGE_REQ	FSGameCommon.h:143;PacketDef.h:201	—	16	const,value	—	T_MSG_CHAR_038,T_MSG_MENTOR_001,T_URL_GACHA_001,T_URL_PAY_JCG	名:C2S_ENTER_ITEMPAGE_REQ · 文案:T_MSG/T_URL	named+evidence
-6062	S→C	S2C_ENTER_ITEMPAGE_RES	FSGameCommon.h:144;PacketDef.h:370	—	0	—	ClubLobby,CoachCardShop,ItemShop,Lobby,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,SkillShop	T_MSG_NET_029,T_MSG_NET_033	名:S2C_ENTER_ITEMPAGE_RES · 文案:T_MSG	named+evidence
-6063	C→S	C2S_EXIT_ITEMPAGE_REQ	FSGameCommon.h:147;PacketDef.h:202;PacketDef.h:207	—	3	const	—	—	名:C2S_EXIT_ITEMPAGE_REQ	named+evidence
-6064	S→C	S2C_EXIT_ITEMPAGE_RES	FSGameCommon.h:148;PacketDef.h:371;PacketDef.h:378	—	0	—	ItemShop,MyItemShop	—	名:S2C_EXIT_ITEMPAGE_RES	named+evidence
-6065	C→S	C2S_USERITEM_LIST_REQ	FSGameCommon.h:151;PacketDef.h:203	—	5	arr[2],arr[3],len-formula	—	T_MSG_CHAR_038,T_MSG_ITEM_040,T_URL_PAY_JCG,T_URL_PAY_NHN	名:C2S_USERITEM_LIST_REQ · 文案:T_MSG/T_URL	named+evidence
-6066	S→C	S2C_USERITEM_LIST_RES	FSGameCommon.h:152;PacketDef.h:372	—	0	—	MyItemShop	—	名:S2C_USERITEM_LIST_RES	named+evidence
-6067	C→S	C2S_SHOPITEM_LIST_REQ	FSGameCommon.h:154;PacketDef.h:204	—	4	arr[3]	—	—	名:C2S_SHOPITEM_LIST_REQ	named+evidence
-6068	S→C	S2C_SHOPITEM_LIST_RES	FSGameCommon.h:155;PacketDef.h:374	—	0	—	ClubLobby,ItemShop,Lobby	—	名:S2C_SHOPITEM_LIST_RES	named+evidence
-6069	C→S	C2S_ITEM_SELECT_REQ	FSGameCommon.h:158;FSLoginCommon.h:69;PacketDef.h:206	GameCommon俊档 乐澜	30	arr[2],arr[3],arr[4],arr[5],arr[6],len-formula	—	T_INFO_CHANGE_CHARACTER_06,T_MSG_CHAR_011,T_MSG_CHAR_031,T_MSG_CHAR_037	名:C2S_ITEM_SELECT_REQ · 文案:T_INFO/T_MSG	named+evidence
-6070	S→C	S2C_ITEM_SELECT_RES	FSGameCommon.h:169;FSLoginCommon.h:71;PacketDef.h:376	GameCommon俊档 乐澜	0	—	ItemShop,MyItemShop	T_EVENT_DUMNDUM_001,T_EVENT_DUMNDUM_002,T_MSG_CHAR_031,T_MSG_CHAR_033	名:S2C_ITEM_SELECT_RES · 文案:T_EVENT/T_MSG	named+evidence
-6071	C→S/S→C	C2S_AVATAR_SELECT_INITEM_REQ,S2C_AVATAR_FEATURE_RES	FSGameCommon.h:171;PacketDef.h:205;PacketDef.h:375	—	0	—	—	—	名:C2S_AVATAR_SELECT_INITEM_REQ/S2C_AVATAR_FEATURE_RES	named+alias+multi-name
-6073	C→S	C2S_RESET_FEATURE_REQ	FSGameCommon.h:173;PacketDef.h:223	—	7	const	—	T_EVENT_PRESENT_02,T_MSG_CHAR_037,T_MSG_ITEM_016,T_MSG_ITEM_094	名:C2S_RESET_FEATURE_REQ · 文案:T_EVENT/T_MSG	named+evidence
-6075	C→S	C2S_AVATAR_SELECT_INITEM_REQ	FSGameCommon.h:175	—	0	—	—	—	名:C2S_AVATAR_SELECT_INITEM_REQ	named-only
-6076	—	—	—	—	0	—	Room,VSLobby	—	帶例:6003=S2C_CHANGE_LOBBY_RES;6004=C2S_CHANGE_LOBBY_REQ	evidence-only
-6077	S→C	S2C_MONEY_CHANGE_RES	FSGameCommon.h:177;FSLoginCommon.h:70;PacketDef.h:373;PacketDef.h:386	GameCommon俊档 乐澜	0	—	ClubList,ClubLobby,CoachCardShop,ItemShop,Lobby,MyClub,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,SkillShop,SpecialTeamList	T_TOUR_CHAMPION_COUNT	名:S2C_MONEY_CHANGE_RES · 文案:T_TOUR	named+evidence
-6078	C→S	C2S_CASH_INFO_REQ	FSGameCommon.h:178;FSLoginCommon.h:44;PacketDef.h:454	—	1	const	—	—	名:C2S_CASH_INFO_REQ	named+evidence
-6079	C→S	C2S_SHOPITEM_SELECT_REQ	FSGameCommon.h:180;PacketDef.h:209	—	3	arr[2],arr[3]	—	T_MSG_CHAR_037,T_MSG_HEIGHT_001,T_MSG_ITEM_002,T_MSG_ITEM_006	名:C2S_SHOPITEM_SELECT_REQ · 文案:T_MSG	named+evidence
-6080	S→C	S2C_SHOPITEM_SELECT_RES	FSGameCommon.h:181;FSLoginCommon.h:68;PacketDef.h:381	GameCommon俊档 乐澜	0	—	ItemShop,SpecialTeamList	T_MSG_ITEM_020,T_MSG_ITEM_073	名:S2C_SHOPITEM_SELECT_RES · 文案:T_MSG	named+evidence
-6081	C→S	C2S_GOBACK_CHANNEL_PAGE_REQ,C2S_LOGOUT_REQ	FSGameCommon.h:183;FSLoginCommon.h:46;PacketDef.h:218	—	1	const	—	T_MSG_ERROR_001	名:C2S_GOBACK_CHANNEL_PAGE_REQ/C2S_LOGOUT_REQ · 文案:T_MSG	named+evidence+multi-name
-6082	S→C	S2C_GOBACK_CHANNEL_PAGE_RES,S2C_LOGOUT_RES	FSGameCommon.h:184;FSLoginCommon.h:47;PacketDef.h:392	—	0	—	free_fn	T_MSG_NET_009	名:S2C_GOBACK_CHANNEL_PAGE_RES/S2C_LOGOUT_RES · 文案:T_MSG	named+evidence+multi-name
-6083	C→S/S→C	C2S_CHECK_ALIVE_REQ,S2C_TCP_CONNECT_READY_REQ	FSCommon.h:1496;FSGameCommon.h:187;PacketDef.h:229;PacketDef.h:324	—	0	—	—	—	名:C2S_CHECK_ALIVE_REQ/S2C_TCP_CONNECT_READY_REQ	named+alias+multi-name
-6084	C→S/S→C	C2S_TCP_CONNECT_READY_RES,S2C_CHECK_ALIVE_RES	FSCommon.h:1497;FSGameCommon.h:188;PacketDef.h:230	—	0	—	Lobby,MySkillShop,Room,SkillShop	—	名:C2S_TCP_CONNECT_READY_RES/S2C_CHECK_ALIVE_RES	named+evidence+multi-name
-6085	C→S	C2S_GAME_START_OK_REQ	FSGameCommon.h:190;PacketDef.h:292	—	1	value	—	—	名:C2S_GAME_START_OK_REQ	named+evidence
-6086	S→C	S2C_GAME_BONUS_NOTICE_REQ	FSGameCommon.h:192;PacketDef.h:496	���� ���� �� ���� ����� ǥ��	0	—	—	—	名:S2C_GAME_BONUS_NOTICE_REQ	named-only
-6087	S→C	S2C_UNIFORM_ENABLE	FSGameCommon.h:194;PacketDef.h:394	—	0	—	Room	—	名:S2C_UNIFORM_ENABLE	named+evidence
-6089	C→S	C2S_SELECT_UNIFORM_REQ	FSGameCommon.h:195;PacketDef.h:395	—	1	value	—	—	名:C2S_SELECT_UNIFORM_REQ	named+evidence
-6090	S→C/S→S	S2C_SELECT_UNIFORM_RES,S2S_SELECT_UNIFORM_RES	FSGameCommon.h:196;PacketDef.h:396	—	0	—	Room	—	名:S2C_SELECT_UNIFORM_RES/S2S_SELECT_UNIFORM_RES	named+evidence+multi-name
-6091	C→S	C2S_SELECT_CHAT_TAB_REQ	FSGameCommon.h:199;PacketDef.h:399	—	0	—	—	—	名:C2S_SELECT_CHAT_TAB_REQ	named-only
-6093	S→C	S2C_LOADGAME_REQ	FSGameCommon.h:201;PacketDef.h:377	6087	1	block	—	—	名:S2C_LOADGAME_REQ	named+one-side
-6094	C→S	C2S_SEND_CHARACTER_CHECK_REQ	FSGameCommon.h:204	// 2006 08 29 �߰��� sclee  ������ ���̵� ���� �����ֱ�	0	—	ItemShop	T_MSG_CHAR_037,T_MSG_HEIGHT_001,T_MSG_ITEM_026,T_MSG_ITEM_029	名:C2S_SEND_CHARACTER_CHECK_REQ · 文案:T_MSG	named+one-side
-6095	S→C	S2C_SEND_CHARACTER_CHECK_RES	FSGameCommon.h:205	// 2006 08 29 �߰��� sclee	2	empty	—	T_TOUR_CHAMPION_COUNT	名:S2C_SEND_CHARACTER_CHECK_RES · 文案:T_TOUR	named+one-side
-6096	—	—	—	—	0	—	ItemShop	—	帶例:6003=S2C_CHANGE_LOBBY_RES;6004=C2S_CHANGE_LOBBY_REQ	evidence-only
-6099	—	—	—	—	1	value	—	—	帶例:6003=S2C_CHANGE_LOBBY_RES;6004=C2S_CHANGE_LOBBY_REQ	evidence-only
+6003	S→C	S2C_CHANGE_LOBBY_RES	FSGameCommon.h:59;FSLoginCommon.h:18	—	0	—	—	—	名:S2C_CHANGE_LOBBY_RES · 族:遊戲房/隊伍族	named-only
+6004	C→S	C2S_CHANGE_LOBBY_REQ	FSGameCommon.h:60;FSLoginCommon.h:19	—	0	—	—	—	名:C2S_CHANGE_LOBBY_REQ · 族:遊戲房/隊伍族	named-only
+6005	S→C	S2C_FS_USERRECORD_LIST	FSGameCommon.h:62;PacketDef.h:350	—	0	—	—	—	名:S2C_FS_USERRECORD_LIST · 族:遊戲房/隊伍族	named-only
+6006	C→S	C2S_FS_USERRECORD_LIST_REQ	FSGameCommon.h:63;PacketDef.h:178	—	1	const	—	—	名:C2S_FS_USERRECORD_LIST_REQ · 族:遊戲房/隊伍族	named+evidence
+6007	S→C	S2C_FS_GAMESVR_LIST_RES	FSCommon.h:1489;PacketDef.h:347	—	0	—	—	—	名:S2C_FS_GAMESVR_LIST_RES · 族:遊戲房/隊伍族	named-only
+6008	C→S	C2S_FS_GAMESVR_LIST_REQ	FSCommon.h:1490;PacketDef.h:174	—	2	value	—	—	名:C2S_FS_GAMESVR_LIST_REQ · 族:遊戲房/隊伍族	named+evidence
+6009	S→C	S2C_FS_GAMESVR_SELECT_RES	FSCommon.h:1492;PacketDef.h:348	—	0	—	—	T_MSG_CHAR_010,T_MSG_CLUB_022,T_MSG_CLUB_041,T_MSG_LEAGUE_001	名:S2C_FS_GAMESVR_SELECT_RES · 文案:T_MSG/T_TOUR · 族:遊戲房/隊伍族	named-only
+6010	C→S	C2S_FS_GAMESVR_SELECT_REQ	FSCommon.h:1493;PacketDef.h:175	—	4	chain	—	—	名:C2S_FS_GAMESVR_SELECT_REQ · 族:遊戲房/隊伍族	named+evidence
+6011	S→C	S2C_FS_AVATAR_SELECT_RES	FSGameCommon.h:65;FSLoginCommon.h:25;PacketDef.h:388	—	0	—	ClubLobby,ItemShop,Lobby,MyItemShop,MySkillShop,RandomCardShop,SkillShop	T_INFO_DATA_022,T_INFO_DATA_072,T_INFO_DATA_079,T_INFO_DATA_143	名:S2C_FS_AVATAR_SELECT_RES · 文案:T_INFO/T_TOUR · 族:遊戲房/隊伍族	named+evidence
+6012	C→S	C2S_FS_AVATAR_SELECT_REQ	FSGameCommon.h:66;FSLoginCommon.h:26;PacketDef.h:176;PacketDef.h:214	—	5	const,value	—	T_MSG_MATCH_007	名:C2S_FS_AVATAR_SELECT_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6013	S→C	S2C_FS_LOGINSVR_ERROR	FSLoginCommon.h:33;PacketDef.h:346	—	0	—	—	T_MSG_CHAR_002	名:S2C_FS_LOGINSVR_ERROR · 文案:T_MSG · 族:遊戲房/隊伍族	named-only
+6015	S→C	S2C_FS_AVATAR_INFO_RES	FSGameCommon.h:68;PacketDef.h:349	—	0	—	—	—	名:S2C_FS_AVATAR_INFO_RES · 族:遊戲房/隊伍族	named-only
+6016	C→S	C2S_FS_AVATAR_INFO_REQ	FSGameCommon.h:69;PacketDef.h:177	—	1	const	—	—	名:C2S_FS_AVATAR_INFO_REQ · 族:遊戲房/隊伍族	named+evidence
+6017	S→C	S2C_TEAM_MEMBER_RES	FSGameCommon.h:71;PacketDef.h:355	—	0	—	Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_MATCH_005,T_MSG_MATCH_062	名:S2C_TEAM_MEMBER_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6018	C→S	C2S_TEAM_MEMBER_REQ	FSGameCommon.h:72;PacketDef.h:183	—	2	const	—	—	名:C2S_TEAM_MEMBER_REQ · 族:遊戲房/隊伍族	named+evidence
+6020	C→S	C2S_FS_CLUBMEMBER_CNT,C2S_TEAM_CHANGE_REQ	FSGameCommon.h:74;FSLoginCommon.h:37;PacketDef.h:184	—	1	value	—	—	名:C2S_FS_CLUBMEMBER_CNT/C2S_TEAM_CHANGE_REQ · 族:遊戲房/隊伍族	named+evidence+multi-name
+6021	S→C	S2C_FS_CLUBMEMBER_CNT	FSLoginCommon.h:38	—	0	—	Room	T_MSG_PRACTICEROOM_ERR_02,T_MSG_PRACTICEROOM_ERR_03,T_MSG_PRACTICEROOM_ERR_04	名:S2C_FS_CLUBMEMBER_CNT · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6022	C→S	C2S_READY_REQ	FSGameCommon.h:76;PacketDef.h:182	—	4	value	—	—	名:C2S_READY_REQ · 族:遊戲房/隊伍族	named+evidence
+6023	S→C	S2C_READY_RES	FSGameCommon.h:77;PacketDef.h:354	—	0	—	—	—	名:S2C_READY_RES · 族:遊戲房/隊伍族	named-only
+6024	C→S	C2S_GAME_READY_OK_REQ,C2S_PLAY_READY_OK_REQ	FSGameCommon.h:79;PacketDef.h:208	—	1	empty	—	—	名:C2S_GAME_READY_OK_REQ/C2S_PLAY_READY_OK_REQ · 族:遊戲房/隊伍族	named+evidence+multi-name
+6025	S→C	S2C_GAMESTART_RES,S2C_STARTGAME_REQ	FSGameCommon.h:80;PacketDef.h:357	<-- C2S_INITIALGAME_RES	0	—	Room,VSLobby	T_MSG_LEAGUE_008,T_MSG_LEAGUE_009,T_MSG_LEAGUE_010,T_MSG_MATCH_077	名:S2C_GAMESTART_RES/S2C_STARTGAME_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence+multi-name
+6026	C→S	C2S_READYHOST_RES,C2S_READY_HOST_RES	FSGameCommon.h:82;PacketDef.h:185	—	0	—	Room,VSLobby	—	名:C2S_READYHOST_RES/C2S_READY_HOST_RES · 族:遊戲房/隊伍族	named+one-side+multi-name
+6027	S→C	S2C_READYHOST_REQ,S2C_READY_HOST_REQ	FSGameCommon.h:83;PacketDef.h:356	—	0	—	—	—	名:S2C_READYHOST_REQ/S2C_READY_HOST_REQ · 族:遊戲房/隊伍族	named-only+multi-name
+6028	C→S	C2S_SCORE_ADD_REQ	FSGameCommon.h:85;PacketDef.h:186	—	1	arr[3]	—	—	名:C2S_SCORE_ADD_REQ · 族:遊戲房/隊伍族	named+evidence
+6029	S→C	S2C_SCORE_ADD_RES	FSGameCommon.h:86;PacketDef.h:359	—	1	value	—	—	名:S2C_SCORE_ADD_RES · 族:遊戲房/隊伍族	named+one-side
+6030	S→C	S2C_INITIALGAME_REQ	FSGameCommon.h:88;PacketDef.h:360	—	0	—	ClubLobby,Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	—	名:S2C_INITIALGAME_REQ · 族:遊戲房/隊伍族	named+evidence
+6031	C→S	C2S_INITIALGAME_RES	FSGameCommon.h:89;PacketDef.h:187	—	3	const,value	—	T_MSG_LOAD_001,T_MSG_MATCH_015	名:C2S_INITIALGAME_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6032	C→S	C2S_CHANGE_GAME_MODE_REQ	FSGameCommon.h:91;PacketDef.h:191	—	3	arr[2],arr[4]	—	—	名:C2S_CHANGE_GAME_MODE_REQ · 族:遊戲房/隊伍族	named+evidence
+6033	S→C	S2C_CHANGE_GAME_MODE_RES	FSGameCommon.h:92;PacketDef.h:363	—	0	—	Room,VSLobby	—	名:S2C_CHANGE_GAME_MODE_RES · 族:遊戲房/隊伍族	named+evidence
+6034	C→S	C2S_ROOM_INFO_IN_ROOM_REQ	FSGameCommon.h:94;PacketDef.h:192	—	2	const	—	—	名:C2S_ROOM_INFO_IN_ROOM_REQ · 族:遊戲房/隊伍族	named+evidence
+6035	—	—	—	—	1	value	—	—	族:遊戲房/隊伍族	evidence-only
+6036	S→C	S2C_ATTENTION_PLAYER	FSGameCommon.h:96;PacketDef.h:380	—	0	—	—	T_MSG_PRACTICEROOM_ERR_02,T_MSG_PRACTICEROOM_ERR_03,T_MSG_PRACTICEROOM_ERR_04	名:S2C_ATTENTION_PLAYER · 文案:T_MSG · 族:遊戲房/隊伍族	named-only
+6037	S→C	S2C_CONNECT_HOST_REQ	FSGameCommon.h:99;PacketDef.h:358	// ȣ��Ʈ�� �����϶�� ��Ŷ �߰� 2006 4 21 sclee	0	—	—	—	名:S2C_CONNECT_HOST_REQ · 族:遊戲房/隊伍族	named-only
+6038	C→S	C2S_USER_INFO_REQ	FSGameCommon.h:106;PacketDef.h:219	—	27	chain,len-formula,value	—	T_DESC_CMD_001,T_DESC_CMD_002,T_DESC_CMD_003,T_DESC_CMD_004	名:C2S_USER_INFO_REQ · 文案:T_DESC/T_INFO/T_MSG · 族:遊戲房/隊伍族	named+evidence
+6039	S→C	S2C_USER_INFO_RES	FSGameCommon.h:107;PacketDef.h:401	—	0	—	ClubList,ClubLobby,ClubManage,CoachCardShop,ItemShop,Lobby,MyClub,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,Rank,Room,SkillShop	T_MSG_FRIEND_007	名:S2C_USER_INFO_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6040	C→S	C2S_CHANGE_COURT_REQ	FSGameCommon.h:110;PacketDef.h:215	—	1	value	—	—	名:C2S_CHANGE_COURT_REQ · 族:遊戲房/隊伍族	named+evidence
+6041	S→C	S2C_CHANGE_COURT_RES	FSGameCommon.h:111;PacketDef.h:390	—	0	—	Lobby,Room,VSLobby	—	名:S2C_CHANGE_COURT_RES · 族:遊戲房/隊伍族	named+evidence
+6042	C→S	C2S_UDP_RESPONSE_RES	FSGameCommon.h:113;PacketDef.h:220	—	0	—	—	—	名:C2S_UDP_RESPONSE_RES · 族:遊戲房/隊伍族	named-only
+6043	S→C	S2C_UDP_RESPONSE_REQ	FSGameCommon.h:114;PacketDef.h:402	—	0	—	—	—	名:S2C_UDP_RESPONSE_REQ · 族:遊戲房/隊伍族	named-only
+6044	C→S	C2S_ROOM_MEMBER_REQ	FSGameCommon.h:116;PacketDef.h:221	—	2	arr[2]	—	—	名:C2S_ROOM_MEMBER_REQ · 族:遊戲房/隊伍族	named+evidence
+6045	S→C	S2C_ROOM_MEMBER_RES	FSGameCommon.h:117;PacketDef.h:403	—	0	—	ClubLobby,Lobby	—	名:S2C_ROOM_MEMBER_RES · 族:遊戲房/隊伍族	named+evidence
+6046	C→S	C2S_GAMESTART_PAUSE_REQ	FSGameCommon.h:119;PacketDef.h:222	—	2	value	—	—	名:C2S_GAMESTART_PAUSE_REQ · 族:遊戲房/隊伍族	named+evidence
+6047	S→C	S2C_GAMESTART_PAUSE_REQ,S2C_GAMESTART_PAUSE_RES	FSGameCommon.h:120;PacketDef.h:405	—	0	—	Room,VSLobby	T_MSG_MATCH_012,T_MSG_MATCH_024,T_MSG_MATCH_029,T_MSG_MATCH_055	名:S2C_GAMESTART_PAUSE_REQ/S2C_GAMESTART_PAUSE_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence+multi-name
+6048	C→S	C2S_USER_IPADDRESS_RES	FSGameCommon.h:122;PacketDef.h:419	—	0	—	—	—	名:C2S_USER_IPADDRESS_RES · 族:遊戲房/隊伍族	named-only
+6049	S→C	S2C_USER_IPADDRESS_REQ	FSGameCommon.h:123;PacketDef.h:418	—	0	—	—	—	名:S2C_USER_IPADDRESS_REQ · 族:遊戲房/隊伍族	named-only
+6050	C→S/S→C	C2S_ROOM_IPADDRESS_RES,S2C_ROOM_IPADDRESS_RES	FSGameCommon.h:125;PacketDef.h:420	—	0	—	—	—	名:C2S_ROOM_IPADDRESS_RES/S2C_ROOM_IPADDRESS_RES · 族:遊戲房/隊伍族	named+alias+multi-name
+6052	C→S	C2S_GAMESTART_FAIL,C2S_GAME_START_FAIL_REQ	FSGameCommon.h:127;PacketDef.h:228	—	0	—	—	—	名:C2S_GAMESTART_FAIL/C2S_GAME_START_FAIL_REQ · 族:遊戲房/隊伍族	named-only+multi-name
+6053	C→S	C2S_CHANGE_ROOM_PASS_REQ	FSGameCommon.h:130;PacketDef.h:443	—	2	block,len-formula	—	T_MSG_CLUB_040,T_MSG_CURSE_002,T_MSG_MATCH_039,T_MSG_MATCH_061	名:C2S_CHANGE_ROOM_PASS_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6054	S→C	S2C_CHANGE_ROOM_PASS_RES	FSGameCommon.h:131;PacketDef.h:450	—	0	—	Room,VSLobby	T_MSG_CHAR_005,T_MSG_MATCH_020	名:S2C_CHANGE_ROOM_PASS_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6055	C→S	C2S_CHANGE_POSITION_REQ	FSGameCommon.h:133;PacketDef.h:234	—	0	—	Room,VSLobby	T_MSG_MATCH_067	名:C2S_CHANGE_POSITION_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+one-side
+6056	S→C	S2C_CHANGE_POSITION_RES	FSGameCommon.h:134;PacketDef.h:233	—	0	—	—	T_MSG_LEVELUP_BONUS	名:S2C_CHANGE_POSITION_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named-only
+6057	S→C	S2C_CHANGE_POSITION_SLOTNUM_REQ	FSGameCommon.h:136;PacketDef.h:240	—	0	—	free_fn	—	名:S2C_CHANGE_POSITION_SLOTNUM_REQ · 族:遊戲房/隊伍族	named+evidence
+6058	C→S	C2S_GAME_START_HALFTIME_REQ	FSGameCommon.h:138;PacketDef.h:189;PacketDef.h:612	2006.5.3. 창식 [full];added by findfun.  [Full]	1	empty	—	—	名:C2S_GAME_START_HALFTIME_REQ · 族:遊戲房/隊伍族	named+evidence
+6059	S→C	S2C_GAME_START_HALFTIME_REQ,S2C_GAME_START_HALFTIME_RES	FSGameCommon.h:139;PacketDef.h:190;PacketDef.h:611	2006.5.3. 창식 [full];added by findfun. [Full]	0	—	—	—	名:S2C_GAME_START_HALFTIME_REQ/S2C_GAME_START_HALFTIME_RES · 族:遊戲房/隊伍族	named-only+multi-name
+6060	S→C	S2C_GAME_START_HALFTIME_NOW_REQ,S2C_GAME_START_HALFTIME_NOW_RES	FSGameCommon.h:140;PacketDef.h:613	added by findfun. [Full]	0	—	—	—	名:S2C_GAME_START_HALFTIME_NOW_REQ/S2C_GAME_START_HALFTIME_NOW_RES · 族:遊戲房/隊伍族	named-only+multi-name
+6061	C→S	C2S_ENTER_ITEMPAGE_REQ	FSGameCommon.h:143;PacketDef.h:201	—	16	const,value	—	T_MSG_CHAR_038,T_MSG_MENTOR_001,T_URL_GACHA_001,T_URL_PAY_JCG	名:C2S_ENTER_ITEMPAGE_REQ · 文案:T_MSG/T_URL · 族:遊戲房/隊伍族	named+evidence
+6062	S→C	S2C_ENTER_ITEMPAGE_RES	FSGameCommon.h:144;PacketDef.h:370	—	0	—	ClubLobby,CoachCardShop,ItemShop,Lobby,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,SkillShop	T_MSG_NET_029,T_MSG_NET_033	名:S2C_ENTER_ITEMPAGE_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6063	C→S	C2S_EXIT_ITEMPAGE_REQ	FSGameCommon.h:147;PacketDef.h:202;PacketDef.h:207	—	3	const	—	—	名:C2S_EXIT_ITEMPAGE_REQ · 族:遊戲房/隊伍族	named+evidence
+6064	S→C	S2C_EXIT_ITEMPAGE_RES	FSGameCommon.h:148;PacketDef.h:371;PacketDef.h:378	—	0	—	ItemShop,MyItemShop	—	名:S2C_EXIT_ITEMPAGE_RES · 族:遊戲房/隊伍族	named+evidence
+6065	C→S	C2S_USERITEM_LIST_REQ	FSGameCommon.h:151;PacketDef.h:203	—	5	arr[2],arr[3],len-formula	—	T_MSG_CHAR_038,T_MSG_ITEM_040,T_URL_PAY_JCG,T_URL_PAY_NHN	名:C2S_USERITEM_LIST_REQ · 文案:T_MSG/T_URL · 族:遊戲房/隊伍族	named+evidence
+6066	S→C	S2C_USERITEM_LIST_RES	FSGameCommon.h:152;PacketDef.h:372	—	0	—	MyItemShop	—	名:S2C_USERITEM_LIST_RES · 族:遊戲房/隊伍族	named+evidence
+6067	C→S	C2S_SHOPITEM_LIST_REQ	FSGameCommon.h:154;PacketDef.h:204	—	4	arr[3]	—	—	名:C2S_SHOPITEM_LIST_REQ · 族:遊戲房/隊伍族	named+evidence
+6068	S→C	S2C_SHOPITEM_LIST_RES	FSGameCommon.h:155;PacketDef.h:374	—	0	—	ClubLobby,ItemShop,Lobby	—	名:S2C_SHOPITEM_LIST_RES · 族:遊戲房/隊伍族	named+evidence
+6069	C→S	C2S_ITEM_SELECT_REQ	FSGameCommon.h:158;FSLoginCommon.h:69;PacketDef.h:206	GameCommon俊档 乐澜	30	arr[2],arr[3],arr[4],arr[5],arr[6],len-formula	—	T_INFO_CHANGE_CHARACTER_06,T_MSG_CHAR_011,T_MSG_CHAR_031,T_MSG_CHAR_037	名:C2S_ITEM_SELECT_REQ · 文案:T_INFO/T_MSG · 族:遊戲房/隊伍族	named+evidence
+6070	S→C	S2C_ITEM_SELECT_RES	FSGameCommon.h:169;FSLoginCommon.h:71;PacketDef.h:376	GameCommon俊档 乐澜	0	—	ItemShop,MyItemShop	T_EVENT_DUMNDUM_001,T_EVENT_DUMNDUM_002,T_MSG_CHAR_031,T_MSG_CHAR_033	名:S2C_ITEM_SELECT_RES · 文案:T_EVENT/T_MSG · 族:遊戲房/隊伍族	named+evidence
+6071	C→S/S→C	C2S_AVATAR_SELECT_INITEM_REQ,S2C_AVATAR_FEATURE_RES	FSGameCommon.h:171;PacketDef.h:205;PacketDef.h:375	—	0	—	—	—	名:C2S_AVATAR_SELECT_INITEM_REQ/S2C_AVATAR_FEATURE_RES · 族:遊戲房/隊伍族	named+alias+multi-name
+6073	C→S	C2S_RESET_FEATURE_REQ	FSGameCommon.h:173;PacketDef.h:223	—	7	const	—	T_EVENT_PRESENT_02,T_MSG_CHAR_037,T_MSG_ITEM_016,T_MSG_ITEM_094	名:C2S_RESET_FEATURE_REQ · 文案:T_EVENT/T_MSG · 族:遊戲房/隊伍族	named+evidence
+6075	C→S	C2S_AVATAR_SELECT_INITEM_REQ	FSGameCommon.h:175	—	0	—	—	—	名:C2S_AVATAR_SELECT_INITEM_REQ · 族:遊戲房/隊伍族	named-only
+6076	—	—	—	—	0	—	Room,VSLobby	—	族:遊戲房/隊伍族	evidence-only
+6077	S→C	S2C_MONEY_CHANGE_RES	FSGameCommon.h:177;FSLoginCommon.h:70;PacketDef.h:373;PacketDef.h:386	GameCommon俊档 乐澜	0	—	ClubList,ClubLobby,CoachCardShop,ItemShop,Lobby,MyClub,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,SkillShop,SpecialTeamList	T_TOUR_CHAMPION_COUNT	名:S2C_MONEY_CHANGE_RES · 文案:T_TOUR · 族:遊戲房/隊伍族	named+evidence
+6078	C→S	C2S_CASH_INFO_REQ	FSGameCommon.h:178;FSLoginCommon.h:44;PacketDef.h:454	—	1	const	—	—	名:C2S_CASH_INFO_REQ · 族:遊戲房/隊伍族	named+evidence
+6079	C→S	C2S_SHOPITEM_SELECT_REQ	FSGameCommon.h:180;PacketDef.h:209	—	3	arr[2],arr[3]	—	T_MSG_CHAR_037,T_MSG_HEIGHT_001,T_MSG_ITEM_002,T_MSG_ITEM_006	名:C2S_SHOPITEM_SELECT_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6080	S→C	S2C_SHOPITEM_SELECT_RES	FSGameCommon.h:181;FSLoginCommon.h:68;PacketDef.h:381	GameCommon俊档 乐澜	0	—	ItemShop,SpecialTeamList	T_MSG_ITEM_020,T_MSG_ITEM_073	名:S2C_SHOPITEM_SELECT_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence
+6081	C→S	C2S_GOBACK_CHANNEL_PAGE_REQ,C2S_LOGOUT_REQ	FSGameCommon.h:183;FSLoginCommon.h:46;PacketDef.h:218	—	1	const	—	T_MSG_ERROR_001	名:C2S_GOBACK_CHANNEL_PAGE_REQ/C2S_LOGOUT_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence+multi-name
+6082	S→C	S2C_GOBACK_CHANNEL_PAGE_RES,S2C_LOGOUT_RES	FSGameCommon.h:184;FSLoginCommon.h:47;PacketDef.h:392	—	0	—	free_fn	T_MSG_NET_009	名:S2C_GOBACK_CHANNEL_PAGE_RES/S2C_LOGOUT_RES · 文案:T_MSG · 族:遊戲房/隊伍族	named+evidence+multi-name
+6083	C→S/S→C	C2S_CHECK_ALIVE_REQ,S2C_TCP_CONNECT_READY_REQ	FSCommon.h:1496;FSGameCommon.h:187;PacketDef.h:229;PacketDef.h:324	—	0	—	—	—	名:C2S_CHECK_ALIVE_REQ/S2C_TCP_CONNECT_READY_REQ · 族:遊戲房/隊伍族	named+alias+multi-name
+6084	C→S/S→C	C2S_TCP_CONNECT_READY_RES,S2C_CHECK_ALIVE_RES	FSCommon.h:1497;FSGameCommon.h:188;PacketDef.h:230	—	0	—	Lobby,MySkillShop,Room,SkillShop	—	名:C2S_TCP_CONNECT_READY_RES/S2C_CHECK_ALIVE_RES · 族:遊戲房/隊伍族	named+evidence+multi-name
+6085	C→S	C2S_GAME_START_OK_REQ	FSGameCommon.h:190;PacketDef.h:292	—	1	value	—	—	名:C2S_GAME_START_OK_REQ · 族:遊戲房/隊伍族	named+evidence
+6086	S→C	S2C_GAME_BONUS_NOTICE_REQ	FSGameCommon.h:192;PacketDef.h:496	���� ���� �� ���� ����� ǥ��	0	—	—	—	名:S2C_GAME_BONUS_NOTICE_REQ · 族:遊戲房/隊伍族	named-only
+6087	S→C	S2C_UNIFORM_ENABLE	FSGameCommon.h:194;PacketDef.h:394	—	0	—	Room	—	名:S2C_UNIFORM_ENABLE · 族:遊戲房/隊伍族	named+evidence
+6089	C→S	C2S_SELECT_UNIFORM_REQ	FSGameCommon.h:195;PacketDef.h:395	—	1	value	—	—	名:C2S_SELECT_UNIFORM_REQ · 族:遊戲房/隊伍族	named+evidence
+6090	S→C/S→S	S2C_SELECT_UNIFORM_RES,S2S_SELECT_UNIFORM_RES	FSGameCommon.h:196;PacketDef.h:396	—	0	—	Room	—	名:S2C_SELECT_UNIFORM_RES/S2S_SELECT_UNIFORM_RES · 族:遊戲房/隊伍族	named+evidence+multi-name
+6091	C→S	C2S_SELECT_CHAT_TAB_REQ	FSGameCommon.h:199;PacketDef.h:399	—	0	—	—	—	名:C2S_SELECT_CHAT_TAB_REQ · 族:遊戲房/隊伍族	named-only
+6093	S→C	S2C_LOADGAME_REQ	FSGameCommon.h:201;PacketDef.h:377	6087	1	block	—	—	名:S2C_LOADGAME_REQ · 族:遊戲房/隊伍族	named+one-side
+6094	C→S	C2S_SEND_CHARACTER_CHECK_REQ	FSGameCommon.h:204	// 2006 08 29 �߰��� sclee  ������ ���̵� ���� �����ֱ�	0	—	ItemShop	T_MSG_CHAR_037,T_MSG_HEIGHT_001,T_MSG_ITEM_026,T_MSG_ITEM_029	名:C2S_SEND_CHARACTER_CHECK_REQ · 文案:T_MSG · 族:遊戲房/隊伍族	named+one-side
+6095	S→C	S2C_SEND_CHARACTER_CHECK_RES	FSGameCommon.h:205	// 2006 08 29 �߰��� sclee	2	empty	—	T_TOUR_CHAMPION_COUNT	名:S2C_SEND_CHARACTER_CHECK_RES · 文案:T_TOUR · 族:遊戲房/隊伍族	named+one-side
+6096	—	—	—	—	0	—	ItemShop	—	族:遊戲房/隊伍族	evidence-only
+6099	—	—	—	—	1	value	—	—	族:遊戲房/隊伍族	evidence-only
 6101	C→S	C2S_ENTER_SKILLPAGE_REQ	FSGameCommon.h:208;PacketDef.h:210	—	16	const	—	T_MSG_CHAR_038,T_MSG_MENTOR_001,T_URL_GACHA_001,T_URL_PAY_JCG	名:C2S_ENTER_SKILLPAGE_REQ · 文案:T_MSG/T_URL · 族:技能頁/道具行為族	named+evidence
 6102	S→C	S2C_ENTER_SKILLPAGE_RES	FSGameCommon.h:209;PacketDef.h:382	—	0	—	ClubLobby,CoachCardShop,ItemShop,Lobby,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,SkillShop	—	名:S2C_ENTER_SKILLPAGE_RES · 族:技能頁/道具行為族	named+evidence
 6103	C→S	C2S_EXIT_SKILLPAGE_REQ	FSGameCommon.h:211;PacketDef.h:211	—	2	const	—	—	名:C2S_EXIT_SKILLPAGE_REQ · 族:技能頁/道具行為族	named+evidence
@@ -853,22 +853,22 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8103	S→C	S2C_CHECK_DUPLICATION_GAMEID_RES	FSLoginCommon.h:83	—	0	—	—	T_MSG_CHAR_012,T_MSG_CHAR_013	名:S2C_CHECK_DUPLICATION_GAMEID_RES · 文案:T_MSG	named-only
 8104	C→S	C2S_SET_DUPLICATION_GAMEID_REQ	FSLoginCommon.h:85	—	1	chain	—	—	名:C2S_SET_DUPLICATION_GAMEID_REQ	named+evidence
 8105	S→C	S2C_SET_DUPLICATION_GAMEID_RES	FSLoginCommon.h:86	—	0	—	—	T_MSG_CHAR_020	名:S2C_SET_DUPLICATION_GAMEID_RES · 文案:T_MSG	named-only
-8201	—	—	—	—	2	arr[2],chain	—	—	—	evidence-only
-8202	—	—	—	—	0	—	Room_AI	—	—	evidence-only
-8203	—	—	—	—	1	chain	—	—	—	evidence-only
-8212	—	—	—	—	0	—	Lobby	—	—	evidence-only
-8213	—	—	—	—	1	empty	—	—	—	evidence-only
-8214	—	—	—	—	0	—	free_fn	T_MSG_TUTORIAL_REWARD	文案:T_MSG	evidence-only
-8221	—	—	—	—	1	empty	—	T_MSG_GUIDE_01,T_MSG_GUIDE_02,T_MSG_GUIDE_03,T_MSG_TRAINING_001	文案:T_MSG	evidence-only
-8222	—	—	—	—	0	—	Room_AI	—	—	evidence-only
-8251	—	—	—	—	2	empty	—	T_MSG_GUIDE_01,T_MSG_GUIDE_02,T_MSG_GUIDE_03,T_MSG_TRAINING_001	文案:T_MSG	evidence-only
-8252	—	—	—	—	0	—	Room_AI	—	—	evidence-only
-8255	—	—	—	—	1	arr[3]	—	—	—	evidence-only
-8261	—	—	—	—	1	value	—	—	—	evidence-only
-8262	—	—	—	—	0	—	Lobby	—	—	evidence-only
-8263	—	—	—	—	1	arr[3]	—	—	—	evidence-only
-8280	—	—	—	—	0	—	ClubLobby,Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_NET_045	文案:T_MSG	evidence-only
-8281	—	—	—	—	0	—	ClubLobby,Lobby,VSLobby,free_fn	—	—	evidence-only
+8201	—	—	—	—	2	arr[2],chain	—	—	族:Room AI 族（收層證據）	evidence-only
+8202	—	—	—	—	0	—	Room_AI	—	族:Room AI 族（收層證據）	evidence-only
+8203	—	—	—	—	1	chain	—	—	族:Room AI 族（收層證據）	evidence-only
+8212	—	—	—	—	0	—	Lobby	—	族:Room AI 族（收層證據）	evidence-only
+8213	—	—	—	—	1	empty	—	—	族:Room AI 族（收層證據）	evidence-only
+8214	—	—	—	—	0	—	free_fn	T_MSG_TUTORIAL_REWARD	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only
+8221	—	—	—	—	1	empty	—	T_MSG_GUIDE_01,T_MSG_GUIDE_02,T_MSG_GUIDE_03,T_MSG_TRAINING_001	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only
+8222	—	—	—	—	0	—	Room_AI	—	族:Room AI 族（收層證據）	evidence-only
+8251	—	—	—	—	2	empty	—	T_MSG_GUIDE_01,T_MSG_GUIDE_02,T_MSG_GUIDE_03,T_MSG_TRAINING_001	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only
+8252	—	—	—	—	0	—	Room_AI	—	族:Room AI 族（收層證據）	evidence-only
+8255	—	—	—	—	1	arr[3]	—	—	族:Room AI 族（收層證據）	evidence-only
+8261	—	—	—	—	1	value	—	—	族:Room AI 族（收層證據）	evidence-only
+8262	—	—	—	—	0	—	Lobby	—	族:Room AI 族（收層證據）	evidence-only
+8263	—	—	—	—	1	arr[3]	—	—	族:Room AI 族（收層證據）	evidence-only
+8280	—	—	—	—	0	—	ClubLobby,Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_NET_045	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only
+8281	—	—	—	—	0	—	ClubLobby,Lobby,VSLobby,free_fn	—	族:Room AI 族（收層證據）	evidence-only
 8305	—	—	—	—	1	value	—	—	族:商店/帳戶族（收層證據）	evidence-only
 8307	—	—	—	—	2	const	—	T_MSG_CHAR_015,T_MSG_CHAR_016,T_MSG_CHAR_019,T_MSG_CHAR_033	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only
 8310	—	—	—	—	1	empty	—	—	族:商店/帳戶族（收層證據）	evidence-only
@@ -953,21 +953,21 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8504	—	—	—	—	1	empty	—	—	—	evidence-only
 8506	—	—	—	—	1	value	—	—	—	evidence-only
 8508	—	—	—	—	1	block	—	—	—	evidence-only
-8600	—	—	—	—	2	empty	—	—	—	evidence-only
-8601	—	—	—	—	0	—	Room,VSLobby	T_TOUR_ERROR_01,T_TOUR_ERROR_02,T_TOUR_ERROR_04,T_TOUR_ERROR_05	文案:T_TOUR	evidence-only
-8602	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	—	evidence-only
-8603	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	—	evidence-only
-8604	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	—	evidence-only
-8605	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	—	evidence-only
-8606	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_MATCH_001,T_TOUR_DISCOUNT_01,T_TOUR_DISCOUNT_02	文案:T_MSG/T_TOUR	evidence-only
-8610	—	—	—	—	0	—	Room,VSLobby	—	—	evidence-only
-8613	—	—	—	—	0	—	Lobby,TournamentMatchList,VSLobby	T_TOUR_NOTICE_01,T_TOUR_NOTICE_02	文案:T_TOUR	evidence-only
-8614	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	T_TOUR_JOIN_06	文案:T_TOUR	evidence-only
-8615	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	—	evidence-only
-8616	—	—	—	—	3	empty	—	T_INFO_DATA_523,T_MSG_MATCH_063,T_MSG_MATCH_064,T_MSG_MATCH_065	文案:T_INFO/T_MSG	evidence-only
-8617	—	—	—	—	3	empty	—	T_INFO_DATA_523,T_MSG_MATCH_063,T_MSG_MATCH_064,T_MSG_MATCH_065	文案:T_INFO/T_MSG	evidence-only
-8618	—	—	—	—	1	empty	—	—	—	evidence-only
-8619	—	—	—	—	0	—	Lobby	T_TOUR_ERROR_01,T_TOUR_ERROR_02,T_TOUR_ERROR_04,T_TOUR_ERROR_05	文案:T_TOUR	evidence-only
+8600	—	—	—	—	2	empty	—	—	族:賽事錦標族（收層證據）	evidence-only
+8601	—	—	—	—	0	—	Room,VSLobby	T_TOUR_ERROR_01,T_TOUR_ERROR_02,T_TOUR_ERROR_04,T_TOUR_ERROR_05	文案:T_TOUR · 族:賽事錦標族（收層證據）	evidence-only
+8602	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	族:賽事錦標族（收層證據）	evidence-only
+8603	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	族:賽事錦標族（收層證據）	evidence-only
+8604	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	族:賽事錦標族（收層證據）	evidence-only
+8605	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	族:賽事錦標族（收層證據）	evidence-only
+8606	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_MATCH_001,T_TOUR_DISCOUNT_01,T_TOUR_DISCOUNT_02	文案:T_MSG/T_TOUR · 族:賽事錦標族（收層證據）	evidence-only
+8610	—	—	—	—	0	—	Room,VSLobby	—	族:賽事錦標族（收層證據）	evidence-only
+8613	—	—	—	—	0	—	Lobby,TournamentMatchList,VSLobby	T_TOUR_NOTICE_01,T_TOUR_NOTICE_02	文案:T_TOUR · 族:賽事錦標族（收層證據）	evidence-only
+8614	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	T_TOUR_JOIN_06	文案:T_TOUR · 族:賽事錦標族（收層證據）	evidence-only
+8615	—	—	—	—	0	—	TOTournamentWholeList,TournamentMatchList,VSLobby	—	族:賽事錦標族（收層證據）	evidence-only
+8616	—	—	—	—	3	empty	—	T_INFO_DATA_523,T_MSG_MATCH_063,T_MSG_MATCH_064,T_MSG_MATCH_065	文案:T_INFO/T_MSG · 族:賽事錦標族（收層證據）	evidence-only
+8617	—	—	—	—	3	empty	—	T_INFO_DATA_523,T_MSG_MATCH_063,T_MSG_MATCH_064,T_MSG_MATCH_065	文案:T_INFO/T_MSG · 族:賽事錦標族（收層證據）	evidence-only
+8618	—	—	—	—	1	empty	—	—	族:賽事錦標族（收層證據）	evidence-only
+8619	—	—	—	—	0	—	Lobby	T_TOUR_ERROR_01,T_TOUR_ERROR_02,T_TOUR_ERROR_04,T_TOUR_ERROR_05	文案:T_TOUR · 族:賽事錦標族（收層證據）	evidence-only
 8700	—	—	—	—	2	value	—	—	—	evidence-only
 8701	—	—	—	—	0	—	Room,VSLobby	—	—	evidence-only
 8702	—	—	—	—	2	empty	—	T_MSG_CLUB_040,T_MSG_MATCH_076,T_MSG_MENTOR_001,T_MSG_VL_MINIGAME_016	文案:T_MSG	evidence-only

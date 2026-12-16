@@ -46,7 +46,13 @@ BATCH = {'C2S': 'C→S', 'S2C': 'S→C', 'C2H': 'C→Host', 'H2C': 'Host→C',
 # cross-verified in this repo's docs (name evidence or peer.md/flows.md
 # findings). Each note carries its evidence anchor; no invented semantics.
 FAMILY_NOTES = {
+    1000: ('場上角色動作族', '1000=C2H_CHARACTER_INFO／1001=C2H_CHARACTER_MOVE 命名'),
+    1100: ('登入/伺服器定位族', '1100=C2S_REQ_SERVER_IPPORT 命名'),
+    2000: ('頻道選擇族', '2001=C2S_REQ_CHOOSE_CHANNEL 命名'),
+    3000: ('房間列表/建房族', '3001=C2S_REQ_ROOMLIST／3002=S2C_ROOM_INFO 命名'),
     5000: ('聊天族', '5001=C2S_CHAT／5002=S2C_CHAT 命名'),
+    6000: ('遊戲房/隊伍族',
+           '6017=S2C_TEAM_MEMBER_RES／6030=S2C_INITIALGAME_REQ 命名'),
     6100: ('技能頁/道具行為族', '6101=C2S_ENTER_SKILLPAGE_REQ 命名'),
     6200: ('角色格/道具欄族', '6201=C2S_CHARACTER_SLOT_INFO_REQ 命名'),
     6300: ('好友/紙條族', '6300=S2C_FRIEND_LIST／6301=S2C_PAPER_LIST 命名'),
@@ -57,8 +63,11 @@ FAMILY_NOTES = {
            '6835 累加包、6895/6896 UserList、6863 BG（peer.md §20、flows.md）'),
     7000: ('節次流程族', '7001=S2C_QUARTER_START 命名'),
     8000: ('房間等待/隊伍族', '8001=C2S_WAIT_TEAM_LIST_REQ 命名'),
+    8200: ('Room AI 族（收層證據）', '分派層 Room_AI'),
     8300: ('商店/帳戶族（收層證據）', '分派層 ItemShop/SkillShop/MyItemShop'),
     8400: ('商店/帳戶族（收層證據）', '分派層 ItemShop/SkillShop/MyItemShop'),
+    8600: ('賽事錦標族（收層證據）',
+           '分派層 TOTournamentWholeList／TournamentMatchList'),
     9300: ('93xx 消息族', '9301/9302/9303/7112（peer.md §20）'),
     32100: ('可靠 UDP 族',
             '32100=S2C_REQUIRE_UDP_PACKET／32101=C2S_UDP_DATA 命名'),
@@ -269,6 +278,10 @@ def build() -> tuple[str, str]:
          '不以單名代全。'),
         ('* 「僅線上證據」＝台版新碼或舊名缺列（legacy-ids.md「台表未列」不證實'
          '不存在）；「僅見舊名」＝此端無收送證據。'),
+        (f'* 語意覆蓋：**{sum(1 for r in rows[1:] if r.split(chr(9))[9] != "—")}'
+         f'/{len(ids)}**（含至少一項證據令牌）；餘 '
+         f'{sum(1 for r in rows[1:] if r.split(chr(9))[9] == "—")} 碼無名/文案/'
+         '族/帶例資證，依紅線**留白**（不臆造用途）。'),
         '* 文案鍵為**同函式共現**線索（packet-text.md 方法論），非執行路徑證明。',
     ]
     return tsv, '\n'.join(md) + '\n'
