@@ -486,3 +486,32 @@ Lobby/Tournament 共用 B0 族（觀察者系）；Room/VSLobby 各自 twin 消�
 與 §9/§10 三副本結論同構。VSLobby 6017→`sub_AA1BB0`@L869232 與
 §9「三份 Process_RoomUserList」原記錄精確對號。產生器 `dispatch_table.py
 --check` 入 gate 鏈。
+
+## 18. TCP/UDP Client 狀態機（連線生命週期）
+
+**CTCPClient 狀態欄**：`this+4`＝連線狀態（0=斷/初始、1=已連，L1108442 置 1）、
+`this+8`＝`CWSASocket`、`this+30`＝32 KB 收環（head/tail@32798/32800）、
+`this+32832/32860`＝送環、`this+8208/8312`＝事件鎖＋事件佇列（`sub_C72E70`
+經 `sub_C737F0` 入隊）。
+
+**生命週期**（主/副線雙全局對稱：**dword_11FAA60**（主）＋**dword_11FAA68**（副））：
+
+1. **啟動** `sub_C6E450()`／副線 twin（L1105619）：new CTCPClient → `sub_C71E90`
+   socket-init（`CWSASocket`→this+8、送環 32832/32860 初始化、`memset(this+30,
+   0, 0x8000)` 清收環、`sub_C72D20` 主機名解析）；失敗即時釋放回 -3。
+2. **連線＋泵** `sub_C6E590(host, port)`／twin → `sub_C72710`：socket 檢查/補建 →
+   `sub_C79200`（**WSAConnect** 包裝）→ 狀態置 1 → 送控制碼 **10**（hello）→
+   迴圈：`sub_C71FA0` 抽框、`sub_C72330` 解 8B 框頭（cmd/len/payload）、
+   `CTCPClient::ProcessCoderPacket`（**usPacketNum==11 且 len≥16** → GAMEKEY
+   握手 → 回控制碼 **12**）；失敗→LogOut 日誌＋`sub_C728F0`。
+3. **送徑**：`sub_C72940` 組 18B 內控框
+   `0000|cmd(2)|10(2)|len(2)|a4(4)|a5(4)` → `sub_C78BA0` 送環 →
+   `sub_C79280`（**WSASend** 包裝）循環補送至全量；`sub_C72AF0`＝可變控制框
+   （Src/len/buf）。
+4. **斷線** `sub_C728F0`：`sub_C79040(socket, 2)`（shutdown SD_BOTH）＋
+   `sub_C79070`（closesocket）→ 狀態歸 0 → 事件 **5** 入隊。
+
+**UDP 側**：CUDPPacketCoder 20B 八欄框與 GenKey（[missing-structures.md 對質節]
+(missing-structures.md#與-udp-20-byte-頭對質結構線格式閉環)）、CUDPClient 可靠層
+DPM 雙包法與送徑/Peer 模型（§2–§3）——狀態欄位不在本機器（P2P 層
+FSP2PNetRaknet 自管），此處不越紅線推測。

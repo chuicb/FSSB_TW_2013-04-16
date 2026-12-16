@@ -1188,3 +1188,46 @@ class DispatchTableTest(TestCase):
         codes = [r.split('\t')[3] for r in rows]
         self.assertEqual(codes, ['1', '2', '3'])
         self.assertIn('switch ( v26 )', '\n'.join(self.lines[747718:747724]))
+
+
+class TcpClientStateTest(TestCase):
+    """CTCPClient connection state machine — see
+    docs/peer.md §18「TCP/UDP Client 狀態機」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+
+    def test_state_lifecycle(self):
+        window = '\n'.join(self.lines[1108470:1108489])
+        self.assertIn('*(_DWORD *)(this + 4) = 0;', window)   # state → 0
+        self.assertIn('sub_C79040(*(SOCKET **)(this + 8), 2);', window)  # shutdown
+        self.assertIn('sub_C79070(*(SOCKET **)(this + 8));', window)     # closesocket
+        self.assertIn('sub_C72E70((_DWORD *)this, 5);', window)          # event 5
+        self.assertIn('*(_DWORD *)(this + 4) = 1;', self.lines[1108442])  # state → 1
+
+    def test_connect_pump(self):
+        window = '\n'.join(self.lines[1108421:1108469])
+        self.assertIn('sub_C79200(*(SOCKET **)(this + 8), cp, a3)', window)  # WSAConnect
+        self.assertIn('sub_C72AF0(this, 10, 0, nullptr, nullptr)', window)   # hello
+        self.assertIn('CTCPClient::ProcessCoderPacket(this, v10, v8, (int)v9)',
+                      window)
+
+    def test_control_frame_18b(self):
+        window = '\n'.join(self.lines[1108489:1108532])
+        self.assertIn('v8 = (char *)operator new[](0x12u);', window)
+        self.assertIn('*((_WORD *)v8 + 3) = 10;', window)
+        self.assertIn('sub_C78BA0(this + 32860, v8, v12);', window)
+
+    def test_dual_client(self):
+        window = '\n'.join(self.lines[1105474:1105511])
+        self.assertIn('dword_11FAA60 = (int)v1;', window)
+        self.assertIn('sub_C71E90(dword_11FAA60)', window)
+        self.assertIn('dword_11FAA60 != 0', '\n'.join(self.lines[1105511:1105520]))
+        self.assertIn('dword_11FAA68', '\n'.join(self.lines[1105610:1105625]))
+
+    def test_socket_init(self):
+        window = '\n'.join(self.lines[1108182:1108207])
+        self.assertIn('CWSASocket::possible_ctor_or_dtor(v4)', window)
+        self.assertIn('memset((void *)(this + 30), 0, 0x8000u);', window)
+        self.assertIn('*(_WORD *)(this + 32800) = 0;', window)
