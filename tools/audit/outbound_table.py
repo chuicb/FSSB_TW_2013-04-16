@@ -127,7 +127,9 @@ VARCOPY_RE = re.compile(r'^(\w+) = (\w+);$')
 CHAIN_DW_RE = re.compile(r'^\*\(_DWORD \*\)&(\w+)\[(\d+)\] = (.+);$')
 CHAIN_DW0_RE = re.compile(r'^\*\(_DWORD \*\)(\w+) = (.+);$')
 CHAIN_W0_RE = re.compile(r'^\*\(_WORD \*\)(\w+) = (.+);$')
+CHAIN_W_RE = re.compile(r'^\*\(_WORD \*\)&(\w+)\[(\d+)\] = (.+);$')
 CHAIN_CP_RE = re.compile(r'^memcpy\(&(\w+)\[(\d+)\], [^,]+, (0x[0-9A-Fa-f]+u?|\d+u?)\);$')
+CHAIN_CP0_RE = re.compile(r'^memcpy\((\w+), [^,]+, (0x[0-9A-Fa-f]+u?|\d+u?)\);$')
 BYTE_DECL_RE = re.compile(r'\b(?:_BYTE|char|BYTE)\s+(\w+)\s*\[')
 INT_DECL_RE = re.compile(r'\b(?:_DWORD|int|DWORD|__int32)\s+(\w+)\s*\[')
 
@@ -252,6 +254,17 @@ def bodies(fills_text: str) -> str:
             m = CHAIN_W0_RE.match(s)
             if m:
                 ops.append((0, 2, 'w'))
+                base = base or m.group(1)
+                continue
+            m = CHAIN_W_RE.match(s)
+            if m:
+                ops.append((int(m.group(2)), 2, 'w'))
+                base = base or m.group(1)
+                continue
+            m = CHAIN_CP0_RE.match(s)
+            if m:
+                sz = int(m.group(2).rstrip('u'), 0)
+                ops.append((0, sz, 'cp'))
                 base = base or m.group(1)
                 continue
             m = CHAIN_CP_RE.match(s)
