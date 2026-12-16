@@ -7,7 +7,15 @@ from typing import ClassVar
 from unittest import TestCase
 
 import packet_wire as pw
-from client import source
+from client import source as _source_read
+
+
+def source() -> list[str]:
+    # shared cache: the decompiled source is ~100 MB and every test class used
+    # to hold its own copy — process-wide OOM. Load once.
+    if not hasattr(source, '_cache'):
+        source._cache = _source_read()
+    return source._cache
 
 
 def wire(skey=0x12345678, ckey=0x9ABCDEF0):
@@ -1231,3 +1239,37 @@ class TcpClientStateTest(TestCase):
         self.assertIn('CWSASocket::possible_ctor_or_dtor(v4)', window)
         self.assertIn('memset((void *)(this + 30), 0, 0x8000u);', window)
         self.assertIn('*(_WORD *)(this + 32800) = 0;', window)
+
+
+class DesignPackTest(TestCase):
+    """Design-pack overview integrity — see
+    docs/server-design.md §8「設計包總覽」."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2]
+        cls.doc = (root / 'docs' / 'server-design.md').read_text(encoding='utf-8')
+        cls.root = root
+
+    def test_index_files_exist(self):
+        for rel in (
+            'docs/generated/dispatch-layers.tsv',
+            'docs/generated/primary-send.md',
+            'docs/generated/primary-receive.md',
+            'docs/generated/receive-gaps.md',
+            'docs/generated/opcodes.md',
+            'docs/generated/secondary.md',
+            'tools/audit/packet_wire.py',
+            'tools/audit/packet_def.py',
+            'docs/tcp.md', 'docs/flows.md', 'docs/packet.md',
+            'docs/missing-structures.md', 'docs/peer.md',
+        ):
+            self.assertTrue((self.root / rel).exists(), rel)
+
+    def test_red_lines_and_order(self):
+        section = self.doc.split('## 8. 設計包總覽', 1)[1]
+        self.assertEqual(section.count('1. `PACKET_TYPE_*`'), 1)
+        self.assertIn('6. P2P 層（FSP2PNetRaknet）', section)
+        self.assertIn('### 8.1 實作順序', section)
+        self.assertIn('sub_C72710', section)  # end-to-end flow anchors
+        self.assertIn('dispatch-layers.tsv', section)

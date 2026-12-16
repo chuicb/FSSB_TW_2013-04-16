@@ -452,3 +452,59 @@
 | 5．獨立擴充 | 觀戰快照與回壓、交易與獎勵、其他畫面分批處理，各自有開關 | 各功能通過自己的負例及冪等驗收；不以能進大廳替代觀戰、結算或商店相容性 |
 
 **最先需要補的證據**是同版本、去識別且可合法使用的離線樣本：連線與畫面階段、方向、模式、相對時間、可重現輸入與結果。若只能取得應用層內容，最多驗到該層，不將它外推為線上編碼、外層遊戲傳輸或生產環境可用性。
+
+## 8. 設計包總覽：Packet 主攻交叉索引（R1–R25）
+
+本節是實作者的單一入口：證據在哪、先做什麼、什麼不能做。所有行號以現行
+`FreeStyleU_DEVM.exe.c`（SHA-256 `ee63f1f6…9f1e`）為準，由常駐回歸測保證不漂。
+
+### 8.1 實作順序（依證據依賴）
+
+1. **線編碼**：TCP 8-byte 框（Seq/Tag+Command+Length，[tcp.md §1](tcp.md)）＋
+   UDP 20-byte 八欄框（[missing-structures.md 對質節](missing-structures.md#與-udp-20-byte-頭對質結構線格式閉環)）——
+   Python 參考實作 `tools/audit/packet_wire.py`（encode/decode 雙向＋鍵初始化），
+   合成測試含已知向量。
+2. **金鑰與握手**：Encryption.h 值全表、cs_key=c_key^s_key→雙 tag 種子→8 流鑰→計數器
+   （[missing-structures.md 金鑰生命週期節](missing-structures.md#金鑰生命週期對質encryptionh-缺檔值全落定)）；
+   握手＝usPacketNum==11 且 len≥16 → GAMEKEY → 回控制碼 12（[peer.md §18](peer.md#18-tcpudp-client-狀態機連線生命週期)）。
+3. **Client 狀態機**：雙全局主/副線（11FAA60/11FAA68）四段生命週期
+   （[peer.md §18](peer.md#18-tcpudp-client-狀態機連線生命週期)＋[tcp.md §1](tcp.md#1-連線與控制流程)）。
+4. **收發分派**：30 分派器/1,113 列全表
+   （[dispatch-layers.tsv](generated/dispatch-layers.tsv)＋`dispatch_table.py --check`），
+   分派語法與讀取量按畫面分層（[tcp.md §3](tcp.md#3-主線-sc分派入口轉交與讀取)＋[packet.md](packet.md)）。
+5. **消息家族餵入**：4010/6017/6030/6835/6896/7301/8065–8072 逐家族
+   （[peer.md §7–§16](peer.md)），餵入器與副本對照齊備。
+6. **UI/邏輯套用**：特效鏈（§16）、稱號/動作格（§15）、隊旗（§14）等消費端行為
+   ——行為級語意可設計，遊戲語意不推測。
+
+### 8.2 材料索引
+
+| 主題 | 證據位置 |
+|---|---|
+| wire 編碼（TCP/UDP 雙向） | `tools/audit/packet_wire.py`、[tcp.md](tcp.md)、[missing-structures.md](missing-structures.md) 對質節 |
+| PacketDef.h 結構寬度 | `tools/audit/packet_def.py`、missing-structures.md 結構殘跡節 |
+| 金鑰生命週期 | missing-structures.md 金鑰節、`KeyLifecycleTest` |
+| Client 狀態機 | [peer.md §18](peer.md#18-tcpudp-client-狀態機連線生命週期)、[tcp.md §1](tcp.md#1-連線與控制流程)、`TcpClientStateTest` |
+| 收發分派全表 | [dispatch-layers.tsv](generated/dispatch-layers.tsv)、[peer.md §17](peer.md#17-主線消息分派全表收發分派收官)、`DispatchTableTest` |
+| 主線送出/接收/缺口 | [primary-send](generated/primary-send.md)/[primary-receive](generated/primary-receive.md)/[receive-gaps](generated/receive-gaps.md)/[opcodes](generated/opcodes.md)/[secondary](generated/secondary.md) |
+| 消息家族機制 | [peer.md §7–§16](peer.md)（餵入器、副本對照、逐客塊、隊旗、命名、特效鏈） |
+| 流程實例 | [flows.md](flows.md)、[packet.md](packet.md)（按層分辨） |
+| 結構復原等級 | [missing-structures.md](missing-structures.md) 四級復原＋收官盤點 |
+| 完整性保證 | `test_packet.py`（真源錨全測）＋`AnchorAuditTest`（歷史行號錨常駐）＋`dispatch_table.py --check` |
+
+### 8.3 端到端流程（連線視角）
+
+`sub_C6E450`（主）/twin（副）啟動 → `sub_C71E90` socket-init →
+`sub_C6E590(host, port)` → `sub_C72710`：WSAConnect → state=1 → 控制碼 10 →
+收框 → `sub_C72330` 解 8-byte 框頭 → `ProcessCoderPacket`（握手 11→12）→
+（app 層）登錄後消息流：框頭 cmd → 層分派器（§17 表）→ 家族餵入器（§7–§16）→
+UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）。
+
+### 8.4 硬約束紅線（設計不得越線）
+
+1. `PACKET_TYPE_*`/`PEERID_*` 常數值、ID↔結構映射（42 收端缺口 ID 欄位）不可還原——不補欄、不代入。
+2. `CReliableSender` 行為（重傳/RTO/Ack 格式）、`CReceiver`/`CListBuffer`/`CPeerMap` 內部不可還原。
+3. 三類副本分歧的線上真身不可判：6017 type-2（35/39B）、6030 尾段（k-list 讀/清）、8066 −20 缺分支——任選其一即臆造。
+4. 小殘件維持開放：+4760 相位寫入端（編譯碼外）、CLurkerTimer 外模組消費、Command↔`m_usPacketNum` 異名、+692（173）零語意。
+5. 遊戲語意不推測：行為級語意（旗、格號、資源碼）可設計，數值/規則語意留空。
+6. P2P 層（FSP2PNetRaknet）狀態機不在證據範圍——不以 TCP/UDP 模型代用。
