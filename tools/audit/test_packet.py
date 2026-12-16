@@ -945,3 +945,39 @@ class KeyLifecycleTest(TestCase):
         self.assertIn('s_inc = [31, 12, 3, 11]', self.wire)
         self.assertIn('c1_key = (BYTE) (c1_key + c1_inc++)', self.coder)
         self.assertIn('s1_key = (BYTE) (s1_key + s1_inc++)', self.coder)
+
+
+class Mechanism6896Test(TestCase):
+    """6896 per-guest block mechanics (gender fallback + type-2 double write) —
+    see docs/peer.md §13「6896 逐客塊機制」."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = source()
+        cls.mech = '\n'.join(cls.lines[931438:931582])   # sub_B0E380 core
+
+    def test_guest_block_wire_widths(self):
+        window = self.mech
+        self.assertIn('v40 = *(_WORD *)Src;', window)     # 2 B count
+        self.assertIn('v36 = *(_BYTE *)Src;', window)     # 1 B type
+        self.assertIn('Src = (char *)Src + 2;', window)
+        self.assertIn('Src = (char *)Src + 1;', window)
+
+    def test_gender_fallback_corrections(self):
+        window = self.mech
+        self.assertIn('if ( v35 == 1 && v29 == -1 )', window)
+        self.assertIn('++v28;', window)
+        self.assertIn('v36 == 1 && v41 == -1', window)
+        self.assertIn('v36 == 2 && v38 == (void *)-1', window)
+        self.assertIn('v39 += 3;', window)
+
+    def test_type2_double_write(self):
+        window = '\n'.join(self.lines[931546:931580])
+        self.assertIn('if ( v36 == 2 )', window)
+        self.assertIn('sub_549350()', window)
+        self.assertIn('sub_436AD0(', window)
+
+    def test_name_list_order_and_consume(self):
+        window = self.mech
+        self.assertIn('v18 = *((size_t **)v14 + 169);', window)
+        self.assertIn('sub_726170((void ***)v14 + 169);', window)
