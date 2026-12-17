@@ -2133,3 +2133,28 @@ class AvatarFlowTest(TestCase):
         self.assertIn('button_character_top_create', '\n'.join(
             lines[393930:393945]))                        # success UI anchor
         self.assertIn('for ( i = 0; i < (int)v118; ++i )', item)
+
+
+class ReliableEndpointTest(TestCase):
+    """32118 report body 2,4,4 (tcp.md L44) — reliable.ts tracks."""
+
+    def test_report_body_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        tcp = (root / 'docs' / 'tcp.md').read_text(encoding='utf-8')
+        self.assertIn('18-byte 框，body `2,4,4`', tcp)
+        self.assertIn('不能當成回覆 ACK', tcp)   # endpoint caveat
+
+    def test_reliable_ts_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'reliable.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('getUint16(0, true)', src)   # 2B reported ID
+        self.assertIn('getUint32(2, true)', src)   # 4B arg1
+        self.assertIn('getUint32(6, true)', src)   # 4B arg2
+
+    def test_section_814_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.14 32118 可靠送達回報端點', md)
+        self.assertIn('2,4,4', md)

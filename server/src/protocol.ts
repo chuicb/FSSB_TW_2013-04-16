@@ -64,6 +64,7 @@ export const MSG = {
   S2C_CREATE_AVATAR_RES: 8037, // dw ErrorCode@0 first (1004-style)
   C2S_FS_AVATAR_DELETE_REQ: 8038, // 15B send
   S2C_FS_AVATAR_DELETE_RES: 8039, // 3×dw (4×3 trace)
+  RELIABLE_REPORT: 32118, // 18B frame, body 2,4,4 (tcp.md L44) — endpoint only
 
   // --- room / game state ---
   S2C_TEAM_MEMBER_RES: 6017, // RoomUserList (case-1: 15 named fields)

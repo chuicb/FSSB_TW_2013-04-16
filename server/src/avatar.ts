@@ -42,6 +42,26 @@ export function encodeAvatarDelRes8039(errorCode: number): Uint8Array {
   return body;
 }
 
+/** 8037 case-1 item-list form: [dw×4][dw count][count × dw item-ID]
+ * — the receiver loop (L393857) feeds customize\item\i%4d.xml lookups.
+ * Leading dws are behavior-level slots (semantics open). */
+export function encodeAvatarItemList8037Case1(
+  slots: [number, number, number, number],
+  itemIds: number[],
+): Uint8Array {
+  const body = new Uint8Array(5 * 4 + itemIds.length * 4);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, slots[0] >>> 0, true);
+  view.setUint32(4, slots[1] >>> 0, true);
+  view.setUint32(8, slots[2] >>> 0, true);
+  view.setUint32(12, slots[3] >>> 0, true);
+  view.setUint32(16, itemIds.length, true);
+  for (let i = 0; i < itemIds.length; i++) {
+    view.setUint32(20 + i * 4, itemIds[i]! >>> 0, true);
+  }
+  return body;
+}
+
 /** Per-user opaque avatar store (creation data kept verbatim). */
 export class AvatarStore {
   private store = new Map<string, Uint8Array>();

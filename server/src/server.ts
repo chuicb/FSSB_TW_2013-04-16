@@ -22,6 +22,7 @@ import {
   encodeAvatarRes8037,
   parseAvatarReq8036,
 } from './avatar';
+import { ReportCounter, parseReport32118 } from './reliable';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -38,6 +39,7 @@ const handlers = new Map<number, Handler>();
 const sessions = new Map<number, Session>();
 const rooms = new RoomState();
 const avatars = new AvatarStore();
+const reports = new ReportCounter();
 let nextSessionId = 1;
 
 // --- plain-frame helpers (pre-codec stage) ---------------------------
@@ -161,6 +163,16 @@ handlers.set(MSG.C2S_REQ_EXIT_ROOM, (s, body) => {
   if (s.userId != null) rooms.leaveAll(s.userId);
   s.sendMsg(MSG.S2C_EXIT_ROOM_RESULT, new Uint8Array(0));
   void body;
+});
+
+// --- Reliable endpoint: 32118 delivery reports (§8.14) ---------------
+
+handlers.set(MSG.RELIABLE_REPORT, (s, body) => {
+  // 18B frame body `2,4,4` — count only; layer internals stay red-line
+  // (reports are conditional, not per-send ACKs).
+  const rep = parseReport32118(body);
+  if (rep) reports.add(rep);
+  void s;
 });
 
 // --- Avatar: 8036/8038 create/delete (§8.12) --------------------------
