@@ -11,6 +11,7 @@ import type { Socket } from 'bun';
 import { CTRL, FRAME_HEADER, MSG } from './protocol';
 import { MASK_CKEY, MASK_SKEY } from './wire';
 import { Session, type Handler } from './session';
+import { parseAuthBody } from './auth';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -65,22 +66,23 @@ handlers.set(MSG.C2S_REQ_CHECK_VERSION, (s, body) => {
 });
 
 handlers.set(MSG.C2S_REQ_USERCERT, (s, body) => {
-  // Wire order (R54 arbitration): strUserID(szUserID[15]) → strUkey(szUKey[33])
-  if (body.length < 15 + 33) {
+  // Dual-shape body (outbound-fills census): 205B (UserID@70/UKey@85,
+  // R54 order) or 135B (GAMEKEY@0, UserID@66/UKey37@81). See auth.ts.
+  const auth = parseAuthBody(body);
+  if (!auth) {
     const reply = new Uint8Array(4);
     new DataView(reply.buffer).setUint32(0, 1, true); // ErrorCode=1 (bad)
     s.sendMsg(MSG.S2C_USERCERT_RESULT, reply);
     return;
   }
-  const loginId = new TextDecoder().decode(body.subarray(0, 15)).replace(/\0.*$/, '');
-  const ukey = body.subarray(15, 48);
-  // Account upsert (skeleton: ukey stored hashed-by-length for now).
+  // Account upsert (ukey kept as a length-tagged digest stub — the
+  // server-side key schedule is red-line interior; store presence only).
   db.query(
     'INSERT INTO accounts (login_id, ukey_hash) VALUES (?1, ?2) ON CONFLICT(login_id) DO NOTHING',
-  ).run(loginId, `ukey:${ukey.length}`);
+  ).run(auth.userId, `ukey:${auth.uKey.length}`);
   const acct = db
     .query('SELECT id FROM accounts WHERE login_id = ?1')
-    .get(loginId) as { id: number };
+    .get(auth.userId) as { id: number };
   s.userId = acct.id;
   s.state = 'authed';
   // S2C_USERCERT_RESULT: ErrorCode(int)=0 + trailing data per PacketDef variant.

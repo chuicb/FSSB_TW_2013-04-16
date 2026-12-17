@@ -1835,3 +1835,27 @@ class GenParsersTest(TestCase):
         self.assertIn("  1003: [", ts)
         self.assertIn("off: 70, len: 15", ts)            # szUserID[15]
         self.assertIn("off: 85, len: 33", ts)            # szUKey[33]
+
+
+class AuthShapesTest(TestCase):
+    """1003 auth-body assembly shapes (server/src/auth.ts must track)."""
+
+    def test_dual_shapes_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        rows = {r.split('\t')[0]: r for r in (root / 'docs' / 'generated'
+                / 'outbound-fills.tsv').read_text(
+            encoding='utf-8').splitlines()[1:]}
+        full = rows['407616'].split('\t', 4)[4]   # 135B assembly shape
+        self.assertIn('memcpy(v13, Src, 0x29u)', full)          # GAMEKEY 41B
+        self.assertIn('memcpy(&v13[66], (const void *)(v10 + 1), 0xFu)', full)
+        self.assertIn('memcpy(&v13[81], (char *)Src + 111, 0x25u)', full)
+        tail = rows['343255'].split('\t', 4)[4]   # 205B tail shape
+        self.assertIn('*(_DWORD *)&v13[66] = *((_DWORD *)Src + 659)', tail)
+        self.assertIn('memcpy(&v13[70], (const void *)(v10 + 1), 0xFu)', tail)
+        self.assertIn('memcpy(&v13[85], (char *)Src + 41, 0x21u)', tail)
+
+    def test_server_auth_ts_tracks_offsets(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'auth.ts').read_text(encoding='utf-8')
+        for anchor in ('70, 15', '85, 33', '66, 15', '81, 37', '0, 41'):
+            self.assertIn(anchor, src)

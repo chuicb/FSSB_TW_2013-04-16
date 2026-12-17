@@ -114,10 +114,11 @@ describe('server e2e', () => {
     }
     expect(hbCmd).toBe(MSG.HEARTBEAT_REPLY);
 
-    // 4. auth 1003 (wire order per R54: szUserID[15] → szUKey[33])
-    const body = new Uint8Array(15 + 33);
-    new TextEncoder().encodeInto('tester', body);
-    body[15] = 0x41;
+    // 4. auth 1003 — real 205B shape (outbound-fills census:
+    //    dw4@66; szUserID[15]@70; szUKey[33]@85 → R54 wire order)
+    const body = new Uint8Array(205);
+    new TextEncoder().encodeInto('tester', body.subarray(70, 85));
+    body[85] = 0x41;
     socket.write(wire.encodeC(MSG.C2S_REQ_USERCERT, body));
     const d3 = Date.now() + 5000;
     let authCmd = -1;
