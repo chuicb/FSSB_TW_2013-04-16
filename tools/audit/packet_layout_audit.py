@@ -628,6 +628,14 @@ def build() -> str:
          'v7=v3+4728、v7+12≡v3+4740 同槽雙讀）；推斷回 **6030**'
          '（room-user-state §8.18）。**server 已實裝 6029→6030**'
          '（findUserRoom+encode6030）；6016→6017 待回形字段映射。'),
+        ('- **【R100 房控請求族】**（room.md 準備、開始與取消節＋送點 verbatim）：'
+         '**15301**（sub_812190@L578536）＝**準備切換**，空本文——Ready/'
+         'ReadyCancel 同送此碼（線上看不出按哪個→server 採**切換**語意）；'
+         'R+704=status/準備槽（room_members.py）→6017 op-1 readyFlag '
+         '**真值追蹤**。**6022**（sub_812240(1)，[dw 0]）＝遊戲開始請求、'
+         '**6046**（sub_812240(0)，[dw 0]）＝暫停（同函 a1 分流 @L578544-'
+         '578580）——比賽流紅線：計數不造假回覆。**R+710=wait 短鍵**'
+         '（room_chief.py）、R+708 未解短鍵。'),
         ('- **【R96 6017 op 形全圖】**（docs/generated/room-roster.md 38 複製點'
          '＝權威；§8.18 A+B+C 為 R75 粗圖）：6017=[dw 操作@0][dw iTeamID@4]＋'
          '操作臂。**op 1**（成員記錄，150+4n）：[15B GameID@8][dw iChief@23]'

@@ -46,6 +46,9 @@ export interface Room {
   /** Per-member team slot (6020 change -> 6017 op-2, room-roster.md
    * iTeamID -> R+16). Default 0 until a change request arrives. */
   teams: Map<number, number>;
+  /** Per-member ready flag (15301 toggle -> 6017 R+704 status slot,
+   * room-ready.md 準備判斷). Default false. */
+  ready: Map<number, boolean>;
 }
 
 export class RoomState {
@@ -60,6 +63,7 @@ export class RoomState {
       members: [hostUserId],
       password,
       teams: new Map(),
+      ready: new Map(),
     };
     this.rooms.set(room.id, room);
     return room;
@@ -110,5 +114,13 @@ export class RoomState {
 
   teamOf(room: Room, userId: number): number {
     return room.teams.get(userId) ?? 0;
+  }
+
+  /** 15301 ready toggle (empty body — the wire cannot distinguish
+   * ready vs cancel, so the server toggles, room.md 準備、開始與取消). */
+  toggleReady(room: Room, userId: number): boolean {
+    const next = !(room.ready.get(userId) ?? false);
+    room.ready.set(userId, next);
+    return next;
   }
 }

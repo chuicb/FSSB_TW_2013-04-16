@@ -191,50 +191,87 @@ handlers.set(MSG.C2S_REQ_CHANGE_TEAM, (s, body) => {
   }
 });
 
+/** 6017 op-1 member record for uid — real values where sourced. */
+function memberRecord(uid: number): Uint8Array {
+  const user = db
+    .query('SELECT game_id, gender, level, club_num FROM users WHERE account_id = ?1')
+    .get(uid) as { game_id: string; gender: number; level: number; club_num: number } | null;
+  const room = rooms.findUserRoom(uid);
+  return encode6017Op1({
+    teamId: room ? rooms.teamOf(room, uid) : 0, // real team slot (6020)
+    gameId: user?.game_id ?? accountName(uid),
+    chief: room && room.hostUserId === uid ? 1 : 0,
+    // R+704 status slot = ready flag (room-ready.md) — real toggle state
+    readyFlag: room?.ready.get(uid) ? 1 : 0,
+    slot708: 0, // R+708 undecoded short (honest 0)
+    slot710: 0, // R+710 wait flag short (room_chief) — no wait tracked
+    sex: user?.gender ?? 0,
+    inPcRoom: 0, // no PC-room concept server-side (truthful)
+    level: user?.level ?? 1,
+    slot976: 0,
+    slot692: 0,
+    position: avatarForms.get(uid)?.position ?? 0, // +208 real (0/1/2)
+    characterType: avatarForms.get(uid)?.charactertype ?? 0, // +212 real (1-5)
+    face: 0, // iFace source slot not pinned yet (honest 0)
+    height: avatarForms.get(uid)?.height ?? 0, // +220 身高 real
+    catalog: [], // inventory list red-line (§8.5) — empty truthful
+    clubNum: user?.club_num ?? 0,
+    emblemNum: 0,
+    clubGrade: 0,
+    uniformNum: 0,
+    clubName: '', // no club name source (honest empty)
+    mission: [0, 0, 0, 0, 0, 0], // mission slots red-line (R+928+4j)
+    clubLogo: 0,
+    slotNum: room ? room.members.indexOf(uid) : 0,
+    slot920: 0,
+    slot924: 0,
+    slot992: 0,
+    slot996: 0,
+  });
+}
+
 handlers.set(MSG.C2S_REQ_USER_RECORD, (s, body) => {
   // R95/R96: 6016 request (sub_711D60, body [dw 0]) -> reply 6017 op-1
   // member record of the requesting user. Reply scope (self record vs
   // full roster sync) is behavior-level; "self record" is the documented
   // choice (§8.18 R95 note). Field map = room-roster.md 38-point table.
   void body;
+  s.sendMsg(MSG.S2C_TEAM_MEMBER_RES, memberRecord(s.userId ?? 0));
+});
+
+handlers.set(MSG.C2S_READY_TOGGLE, (s, body) => {
+  // R100: 15301 (sub_812190, empty body) — ready and ready-cancel send
+  // the SAME empty frame (room.md), so the server toggles the R+704
+  // ready slot and broadcasts the refreshed member record.
+  void body;
   const uid = s.userId ?? 0;
-  const user = db
-    .query('SELECT game_id, gender, level, club_num FROM users WHERE account_id = ?1')
-    .get(uid) as { game_id: string; gender: number; level: number; club_num: number } | null;
   const room = rooms.findUserRoom(uid);
-  s.sendMsg(
-    MSG.S2C_TEAM_MEMBER_RES,
-    encode6017Op1({
-      teamId: room ? rooms.teamOf(room, uid) : 0, // real team slot (6020)
-      gameId: user?.game_id ?? accountName(uid),
-      chief: room && room.hostUserId === uid ? 1 : 0,
-      readyFlag: 0, // ready slot R+704 — no ready state tracked (honest 0)
-      slot708: 0,
-      slot710: 0,
-      sex: user?.gender ?? 0,
-      inPcRoom: 0, // no PC-room concept server-side (truthful)
-      level: user?.level ?? 1,
-      slot976: 0,
-      slot692: 0,
-      position: avatarForms.get(uid)?.position ?? 0, // +208 real (0/1/2)
-      characterType: avatarForms.get(uid)?.charactertype ?? 0, // +212 real (1-5)
-      face: 0, // iFace source slot not pinned yet (honest 0)
-      height: avatarForms.get(uid)?.height ?? 0, // +220 身高 real
-      catalog: [], // inventory list red-line (§8.5) — empty truthful
-      clubNum: user?.club_num ?? 0,
-      emblemNum: 0,
-      clubGrade: 0,
-      uniformNum: 0,
-      clubName: '', // no club name source (honest empty)
-      mission: [0, 0, 0, 0, 0, 0], // mission slots red-line (R+928+4j)
-      clubLogo: 0,
-      slotNum: room ? room.members.indexOf(uid) : 0,
-      slot920: 0,
-      slot924: 0,
-      slot992: 0,
-      slot996: 0,
-    }),
-  );
+  if (!room) return;
+  rooms.toggleReady(room, uid);
+  const frame = memberRecord(uid);
+  for (const other of sessions.values()) {
+    if (other.state === 'authed' && room.members.includes(other.userId ?? -1)) {
+      other.sendMsg(MSG.S2C_TEAM_MEMBER_RES, frame);
+    }
+  }
+});
+
+const startSignals = new Map<string, number>();
+
+handlers.set(MSG.C2S_REQ_GAME_START, (s, body) => {
+  // R100: 6022 (sub_812240(1), body [dw 0]) — game-start request.
+  // Match flow is game-semantics red-line: count only, no fabricated
+  // reply (6025 reply form/trigger not evidenced yet).
+  void body;
+  void s;
+  startSignals.set('6022', (startSignals.get('6022') ?? 0) + 1);
+});
+
+handlers.set(MSG.C2S_REQ_PAUSE, (s, body) => {
+  // R100: 6046 (sub_812240(0), body [dw 0]) — pause request (red-line).
+  void body;
+  void s;
+  startSignals.set('6046', (startSignals.get('6046') ?? 0) + 1);
 });
 
 handlers.set(MSG.C2S_REQ_CREATE_ROOM, (s, body) => {

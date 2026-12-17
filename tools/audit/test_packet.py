@@ -2677,3 +2677,23 @@ class AvatarForm8036Test(TestCase):
         audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
             encoding='utf-8')
         self.assertIn('8036 五形表', audit)
+
+
+class RoomControlTest(TestCase):
+    """R100: 15301 ready toggle + 6022/6046 start/pause senders."""
+
+    def test_room_controls_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        # 15301 empty-body ready toggle
+        self.assertIn('sub_C6E600(15301, 0, v1)', src)
+        # 6022/6046 in one dispatcher sub_812240 (a1 != 0 branch)
+        i = src.index('sub_C6E600(6022,')
+        body = src[i - 400:i + 700]
+        self.assertIn('if ( a1 != 0 )', body)
+        self.assertIn('sub_C6E600(6046,', body)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('R100 房控請求族', audit)
+        self.assertIn('R+704=status/準備槽', audit)

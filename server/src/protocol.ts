@@ -50,6 +50,9 @@ export const MSG = {
   C2S_REQ_ROOM_USER_STATE: 6029, // sub_A2BCC0: body [dw Src], guard state{0,16} -> reply 6030
   C2S_REQ_CHANGE_TEAM: 6020, // sub_8120C0: body [dw newTeam] (1-current) -> 6017 op-2
   C2S_FLOW_SIGNAL_3003: 3003, // six-form control family (§8.21.2), C→S only
+  C2S_READY_TOGGLE: 15301, // sub_812190: empty body -> R+704 toggle
+  C2S_REQ_GAME_START: 6022, // sub_812240(1): [dw 0] (game flow red-line)
+  C2S_REQ_PAUSE: 6046, // sub_812240(0): [dw 0] (game flow red-line)
   S2C_ROOM_INFO: 3002,
   S2C_ROOM_USER_STATE: 6030, // room-user-state entries (§8.18)
   S2C_ROOM_FLAG_6087: 6087, // [dw bool@0] 4B (§8.20, this+1640 flag)

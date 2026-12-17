@@ -418,6 +418,32 @@ describe('server e2e', () => {
     }
     expect(lvCmd).toBe(MSG.S2C_ROOM_USER_STATE);
 
+    // 8f. 15301 ready toggle -> 6017 op-1 with R+704 real (R100)
+    socket.write(wire.encodeC(MSG.C2S_READY_TOGGLE, new Uint8Array(0)));
+    const d7f = Date.now() + 5000;
+    let rdCmd = -1;
+    let rdBody: Uint8Array | null = null;
+    while (Date.now() < d7f && rdCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_TEAM_MEMBER_RES) {
+            rdCmd = got.cmd;
+            rdBody = got.body;
+          }
+        }
+      }
+    }
+    expect(rdCmd).toBe(MSG.S2C_TEAM_MEMBER_RES);
+    {
+      // op-1 record with readyFlag (R+704) = 1 after the toggle
+      const v = new DataView(rdBody!.buffer, rdBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(1); // op
+      expect(v.getUint32(27, true)).toBe(1); // R+704 ready toggled on
+    }
+
     // 9. exit room 4001 → 4002 empty body (§8.10: layout red-lined)
     socket.write(wire.encodeC(MSG.C2S_REQ_EXIT_ROOM, new Uint8Array(0)));
     const d8 = Date.now() + 5000;
