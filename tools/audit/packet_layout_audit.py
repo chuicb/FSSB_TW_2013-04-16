@@ -146,9 +146,11 @@ def site_writes() -> dict[int, list[tuple[int, set[tuple[int, int]], int]]]:
 
 TOP_DEF_RE = re.compile(r'^[_a-zA-Z].*\(')
 READ_MEMCPY_RE = re.compile(
-    r'memcpy\([^,]+,\s*[^,]+,\s*(0x[0-9A-Fa-f]+|\d+)u?\)')
-READ_DW_RE = re.compile(r'\*\(_DWORD \*\)')
-READ_W_RE = re.compile(r'\*\(_WORD \*\)')
+    r'(?<!q)memcpy\([^,]+,\s*[^,]*?\b(Src|a2)\b[^,]*,\s*(0x[0-9A-Fa-f]+|\d+)u?\)')
+READ_DW_RE = re.compile(
+    r'\*\(_DWORD \*\)\s*(?:\([^)]*\)\s*)?(Src|a2)\b')
+READ_W_RE = re.compile(
+    r'\*\(_WORD \*\)\s*(?:\([^)]*\)\s*)?(Src|a2)\b')
 
 
 def handler_reads() -> dict[int, dict[str, list[int]]]:
@@ -187,12 +189,16 @@ def handler_reads() -> dict[int, dict[str, list[int]]]:
             sizes: list[int] = []
             for j in range(s, e):
                 t = lines[j]
+                # deref operand must be the wire pointer (Src/a2) on the
+                # assignment RHS — excludes L348574-style writes and
+                # L348361-style vtable-call cast matches (R62).
+                rhs = t.partition('=')[2] if '=' in t else ''
                 m = READ_MEMCPY_RE.search(t)
                 if m:
-                    sizes.append(int(m.group(1), 0))
-                elif READ_DW_RE.search(t) and ('Src' in t or 'a2' in t):
+                    sizes.append(int(m.group(2), 0))
+                elif READ_DW_RE.search(rhs):
                     sizes.append(4)
-                elif READ_W_RE.search(t) and ('Src' in t or 'a2' in t):
+                elif READ_W_RE.search(rhs):
                     sizes.append(2)
             if sizes:
                 out[code][h] = sizes
@@ -425,11 +431,14 @@ def build() -> str:
          'dw4@70、**byte1(v109[39]LO)@74**、dw4@78、dw4@82、dw4@86、'
          'w2@90、w2@92＝**對象鏈 91B**（byte 欄為 READ_* regex 舊漏'
          '——無 byte 讀規則）；'),
-        ('- **項內鏈**（L464903–465268，`for (i < v109[15])`）：dw4、w2、'
-         'dw4、cp172×4、dw4、cp172×2＝**每項 1,046B**。'),
+        ('- **項內鏈**（L464901 for 迴圈內，逐讀實證）：dw4→v109[3i+20]、'
+         'w2→v109[3i+21]、dw4→v109[3i+22]＝**每項線讀恰 10B**。'
+         '172B「讀」係 **qmemcpy UI 內部轉移**（v109→v108 widget，'
+         '`qmemcpy` 的 `memcpy(` 子串被舊 regex 誤中）——**非線讀**；'
+         '172B 塊內容為 helper 介讀（紅線）。舊「每項 1,046B」說作廢。'),
         '',
         ('計數欄＝L464881 實證（`v109[15] = *(_DWORD *)Src` 進 for 條件）——'
-         '伺服器組包 [前導][表頭含計數][N×1,046B 項] 依此'
+         '伺服器組包 [前導][表頭含計數][N×10B 項] 依此'
          '（server/src/roomlist.ts）。'),
         '',
         '### 8.7 3006/3008 房流結果體逐讀 map（R61）',
@@ -448,6 +457,22 @@ def build() -> str:
         '',
         ('兩碼皆**無通用前導**（1004 反證：sub_707910 的 v26=*a2 即'
          ' ErrorCode 首 dword）——各族體形逐碼獨立實證，不作跨碼推定。'),
+        '',
+        '### 8.8 20xx 頻道族零消費＋3004 用戶列實態（R62）',
+        '',
+        ('- **20xx 頻道族（2002/2004 等）在本 binary 分派全表零列**'
+         '（dispatch-layers 1,113 列無 20xx 碼）——文件側（五標頭）存、'
+         '機械側不消費：**此客戶端不收頻道路由**，伺服器不發'
+         '（doc-only＝舊版/伺服器內部族，非疑慮）；'),
+        ('- **3004 S2C_L_USER_INFO**：sub_5FFB60 可見讀＝[dw 狀態碼]（switch '
+         '0–14 多模）＋1 dw；**UserInfo 段 helper 介讀**（sub_644670 的 '
+         'a3 指標上可見 33B+17B 名段形＝cp33@0,cp17@33）。全段佈局＝紅線。'),
+        ('- **提取器三重嚴謹化上線**（R62）：①賦值方向檢（L348574 型 '
+         '`*(_DWORD *)v = Src` 寫不再計讀）②運算元錨定（L348361 型 '
+         'vtable 型轉 `(*(_DWORD *)v11 + N)` 不中）③`qmemcpy` 負後顧'
+         '（UI 內部轉移不計）。讀序碼 110→83→**73** 嚴謹真子集；'
+         '3004 [4,4,4]→None（其「讀」全為假陽性＋sizeof 非字面）、'
+         '3002 26→20 事件（172B 六讀係 qmemcpy 誤歸——項實 10B）。'),
     ]
     return '\n'.join(md) + '\n'
 

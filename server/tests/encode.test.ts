@@ -6,8 +6,8 @@ import { encodeBody, layoutInfo } from '../src/encode';
 import { S2C_LAYOUTS } from '../src/generated/encoders';
 
 describe('encodeBody', () => {
-  test('generated table covers 110 read-sequence codes', () => {
-    expect(Object.keys(S2C_LAYOUTS).length).toBe(110);
+  test('generated table covers 83 read-sequence codes (direction-checked)', () => {
+    expect(Object.keys(S2C_LAYOUTS).length).toBe(83);
   });
 
   test('3002 room-list layout packs in wire order', () => {

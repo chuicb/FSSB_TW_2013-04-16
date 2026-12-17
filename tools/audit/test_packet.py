@@ -1810,11 +1810,13 @@ class PacketLayoutAuditTest(TestCase):
         self.assertIn('尺素全對', self.md)
         self.assertIn('NUL 約定', self.md)
         dec = self.gen.handler_reads()
-        self.assertGreaterEqual(len(dec), 110)
+        # 73 codes after the R62 strict extraction (direction + operand
+        # anchoring + qmemcpy exclusion — false positives eliminated)
+        self.assertGreaterEqual(len(dec), 73)
         from collections import Counter
         sizes = Counter(dec[3012]['sub_70CD10'])
         self.assertEqual(sizes[15], 1)             # szUserID[15] read
-        self.assertEqual(sizes[33], 2)             # szUKey[33] reads
+        self.assertEqual(sizes[33], 1)             # szUKey[33] read (strict)
 
 
 class GenParsersTest(TestCase):
@@ -1889,14 +1891,14 @@ class RoomListFramingTest(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.6 3002 列表框架全解', md)
         self.assertIn('L464881', md)               # count read
-        self.assertIn('每項 1,046B', md)           # entry size
+        self.assertIn('每項線讀恰 10B', md)         # entry size (R62 fix)
 
     def test_roomlist_ts_tracks_constants(self):
         root = Path(__file__).resolve().parents[2]
         src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
             encoding='utf-8')
         self.assertIn('COUNT_OFFSET = 58', src)
-        self.assertIn('ENTRY_LEN = 1046', src)
+        self.assertIn('ENTRY_LEN = 10', src)
         self.assertIn('HEADER_CHAIN_LEN = 91', src)
         self.assertIn('PREAMBLE_DWORDS = 4', src)
 
@@ -1935,3 +1937,34 @@ class RoomFlowFramingTest(TestCase):
         for code in ('case -2:', 'case -5:', 'case -6:',
                      'case -20:', 'case -21:', 'case -31:'):
             self.assertIn(code, body)
+
+
+class ReadExtractStrictTest(TestCase):
+    """R62 direction/operand-anchored read extraction (qmemcpy + vtable
+    false positives eliminated)."""
+
+    def test_qmemcpy_not_a_wire_read(self):
+        from packet_layout_audit import READ_MEMCPY_RE
+        self.assertIsNone(READ_MEMCPY_RE.search('qmemcpy(v108 + 2, v109, 172);'))
+        self.assertIsNone(READ_MEMCPY_RE.search('qmemcpy(v108 + 2, Src, 172);'))
+        m = READ_MEMCPY_RE.search('memcpy(&v109[1], Src, 0x21u);')
+        self.assertIsNotNone(m)
+        self.assertEqual(int(m.group(2), 0), 0x21)
+
+    def test_vtable_cast_not_a_read(self):
+        from packet_layout_audit import READ_DW_RE
+        rhs = ('(*(int (__thiscall **)(unsigned __int8 *, int, int, _DWORD))'
+               '(*(_DWORD *)v11 + 160))(v11, a2, 0, 0)')
+        self.assertIsNone(READ_DW_RE.search(rhs))
+        self.assertIsNotNone(READ_DW_RE.search('*(_DWORD *)Src'))
+        self.assertIsNotNone(READ_DW_RE.search('*(_DWORD *)((char *)Src + 4)'))
+
+    def test_3002_entry_is_ten_bytes(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        loop = '\n'.join(lines[464901:464910])   # L464902–464910
+        self.assertIn('v109[3 * i + 20] = *(_DWORD *)Src', loop)
+        self.assertIn('LOWORD(v109[3 * i + 21]) = *(_WORD *)Src', loop)
+        self.assertIn('v109[3 * i + 22] = *(_DWORD *)Src', loop)
+        self.assertNotIn('qmemcpy', loop)        # UI transfer, not wire

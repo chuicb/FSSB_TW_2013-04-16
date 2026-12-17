@@ -97,14 +97,12 @@ handlers.set(MSG.C2S_REQ_USERCERT, (s, body) => {
 // --- Lobby flow: room list / create / join (§8.6–§8.7 framing) --------
 
 function roomEntry(room: { id: number; name: string; members: number[] }): RoomEntry {
-  // 6 × 172B blocks are game-semantic red-line slots — zeroed; the dw/w
-  // slots carry id/member-count as behavior-level placeholders.
+  // 10B entry (§8.6 corrected): dw4/w2/dw4 — id/member-count as
+  // behavior-level placeholders; semantics stay open.
   return {
     a: room.id,
     b: room.members.length,
     c: 0,
-    d: 0,
-    blocks: Array.from({ length: 6 }, () => new Uint8Array(172)),
   };
 }
 
