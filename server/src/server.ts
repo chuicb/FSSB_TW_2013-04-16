@@ -12,7 +12,7 @@ import { CTRL, FRAME_HEADER, MSG } from './protocol';
 import { MASK_CKEY, MASK_SKEY } from './wire';
 import { Session, type Handler } from './session';
 import { parseAuthBody } from './auth';
-import { encodeRoomList, type RoomEntry } from './roomlist';
+import { type Entry6030, encode6030, encodeRoomList, type RoomEntry } from './roomlist';
 import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
 import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
@@ -148,6 +148,7 @@ handlers.set(MSG.C2S_REQ_JOIN_ROOM, (s, body) => {
       ? encodeJoinRoomResult(1, room.members.length - 1, 0, 0)
       : encodeJoinRoomResult(0, -1, 0, -20),
   );
+  if (room) broadcastRoomUserState(room); // 6030 room-user-state (§8.18)
 });
 
 // --- Exit flows: 3013 channel / 4001 room (§8.10) ---------------------
@@ -212,6 +213,39 @@ handlers.set(MSG.C2S_INVITE_USER, (s, body) => {
     }
   }
 });
+
+// --- 6030 room-user-state broadcast (§8.18) ---------------------------
+
+function accountName(userId: number): string {
+  const row = db
+    .query('SELECT login_id FROM accounts WHERE id = ?1')
+    .get(userId) as { login_id: string } | null;
+  return row?.login_id ?? `u${userId}`;
+}
+
+function roomUserEntries(room: { members: number[] }): Entry6030[] {
+  return room.members.map((uid) => ({
+    name: accountName(uid), // real account name (no zero-fill)
+    flags: [1, 2] as [number, number], // behavior-level documented proxy
+    head4: [1, 0, 0, 0], // behavior-level slots (documented proxies)
+    mid1: 0,
+    // Equipment/item semantics are red-lined (§8.5) — zeros here mean
+    // "no decoded values", which is the truthful state.
+    equip14: new Array(14).fill(0),
+    tail5: [0, 0, 0, 0, 0],
+    items: [],
+    final: 0,
+  }));
+}
+
+function broadcastRoomUserState(room: { id: number; members: number[] }): void {
+  const frame = encode6030(roomUserEntries(room));
+  for (const other of sessions.values()) {
+    if (other.state === 'authed' && room.members.includes(other.userId ?? -1)) {
+      other.sendMsg(MSG.S2C_ROOM_USER_STATE, frame);
+    }
+  }
+}
 
 // --- Chat: 5001 parse → 5002 broadcast (§8.9 twin wire) ---------------
 

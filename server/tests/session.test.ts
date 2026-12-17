@@ -233,8 +233,11 @@ describe('server e2e', () => {
         const got = wire.decodeS(buf);
         if (got.status === 'ok') {
           buf = buf.subarray(8 + got.body.length);
-          chCmd = got.cmd;
-          chBody = got.body;
+          if (got.cmd === MSG.S2C_CHAT) {
+            chCmd = got.cmd;
+            chBody = got.body;
+          }
+          // other frames (e.g. 6030 room-user-state) are skipped
         }
       }
     }
