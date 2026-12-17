@@ -17,6 +17,15 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
     [4, 33, 17, 4, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4],
     [4, 33, 17, 4, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4, 4],
   ],
+  5032: [
+    [4, 15, 101],
+  ],
+  5046: [
+    [4],
+  ],
+  5314: [
+    [33, 15, 15, 15],
+  ],
   6009: [
     [15, 201],
   ],
@@ -53,6 +62,10 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   6106: [
     [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
   ],
+  6110: [
+    [4, 4, 2],
+    [15, 4, 4, 4, 2],
+  ],
   6114: [
     [4, 4, 4, 4, 4, 4],
   ],
@@ -83,13 +96,22 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   6176: [
     [33],
   ],
+  6199: [
+    [15],
+  ],
   6222: [
     [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+  ],
+  6300: [
+    [4, 4],
   ],
   6301: [
     [15, 21, 4],
   ],
   6314: [
+    [15, 21],
+  ],
+  6315: [
     [15, 21],
   ],
   6331: [
@@ -137,6 +159,15 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   ],
   6734: [
     [4, 15, 4, 4, 4, 4, 4, 4],
+  ],
+  6751: [
+    [4, 4, 4, 4, 4],
+  ],
+  6758: [
+    [4, 4, 2, 2, 2, 2, 2],
+  ],
+  6760: [
+    [15, 4],
   ],
   6763: [
     [15],
@@ -224,8 +255,14 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   8430: [
     [4, 15, 4, 4, 4],
   ],
+  8498: [
+    [4],
+  ],
   8605: [
     [33, 2],
+  ],
+  8719: [
+    [4],
   ],
   9132: [
     [4, 4, 4, 4, 4, 4, 4, 4, 4],
@@ -247,6 +284,21 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   ],
   9261: [
     [4, 4, 15],
+  ],
+  9500: [
+    [15, 4],
+  ],
+  10023: [
+    [15, 4],
+  ],
+  10024: [
+    [15, 15, 15, 4],
+  ],
+  15005: [
+    [2, 4, 2, 2, 2, 4, 4, 4, 2, 2, 4, 4, 4],
+  ],
+  15006: [
+    [2],
   ],
   15008: [
     [2, 2, 2, 2, 4, 2, 2, 4, 4, 4],
@@ -279,14 +331,17 @@ export const S2C_NAMES: Record<number, string> = {
   6077: 'S2C_MONEY_CHANGE_RES',
   6094: 'C2S_SEND_CHARACTER_CHECK_REQ',
   6106: 'S2C_SKILL_LIST_RES',
+  6110: 'S2C_STAT_CHANGE_REQ',
   6114: 'S2C_USER_SKILL_INVENTORY_RES',
   6116: 'S2C_USER_SKILL_SLOT_RES',
   6154: 'S2C_TOTAL_RANKING_RES',
   6158: 'S2C_USER_RANKING_RES',
   6162: 'S2C_CLUB_RANK_LIST_RES',
   6164: 'S2C_CLUB_RANK_RES',
+  6300: 'S2C_FRIEND_LIST',
   6301: 'S2C_PAPER_LIST',
   6314: 'S2C_RECV_PAPER',
+  6315: 'S2C_RECV_PRESENT',
   6331: 'S2C_ADD_FRIEND_RES',
   6336: 'S2C_DEL_FRIEND_RES',
   6340: 'S2C_USER_STATUS_UPDATE',

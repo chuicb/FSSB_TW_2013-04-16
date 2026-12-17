@@ -6,8 +6,10 @@ import { encodeBody, layoutInfo } from '../src/encode';
 import { S2C_LAYOUTS } from '../src/generated/encoders';
 
 describe('encodeBody', () => {
-  test('generated table covers 73 read-sequence codes (strict extraction)', () => {
-    expect(Object.keys(S2C_LAYOUTS).length).toBe(73);
+  test('generated table covers 99 read-sequence codes (strict extraction)', () => {
+    // R62 strict extraction = 73; dispatch-table expansions grew the set
+    // (R102 +9, R103 GameLogic/Common +17) — regen with tools/audit/gen_s2c.py.
+    expect(Object.keys(S2C_LAYOUTS).length).toBe(99);
   });
 
   test('3002 room-list layout packs in wire order', () => {

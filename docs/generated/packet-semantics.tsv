@@ -51,9 +51,10 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 1200	C→Host/C→S	C2H_BALL_BLOCK,C2S_REQ_POWERUSER	NexusCommon.h:146;PacketDef.h:74	PowerUser ID[14] / Option / Para	0	—	—	—	名:C2H_BALL_BLOCK/C2S_REQ_POWERUSER	named-only+multi-name	headers
 1201	C→Host/S→C	C2H_BALL_STEAL,S2C_POWERUSER_RESULT	NexusCommon.h:147;PacketDef.h:75	—	0	—	—	—	名:C2H_BALL_STEAL/S2C_POWERUSER_RESULT	named+alias+multi-name	headers
 1301	S→C	S2C_NOTIFY_MESSAGE	NexusCommon.h:149	—	0	—	—	—	名:S2C_NOTIFY_MESSAGE	named-only	headers
+1302	—	—	—	—	0	—	Common	—	帶例:1301=S2C_NOTIFY_MESSAGE	evidence-only	dispatch
 1501	—	—	—	—	0	—	Channel,ClubList,ClubLobby,CoachCardShop,Common,GameLogic,ItemShop,Lobby,Login,MyCoachCard,MyItemShop,MySkillShop,Rank,Room,Shared,SkillShop,VSLobby,VSLogic,free_fn	T_MSG_NET_048	文案:T_MSG	evidence-only	dispatch,opcodes,text
-1502	—	—	—	—	0	—	Channel,Common,GameLogic,VSLogic	T_MSG_ENTH_012	文案:T_MSG	evidence-only	opcodes,text
-1503	—	—	—	—	0	—	—	T_MSG_ENTH_013	文案:T_MSG	evidence-only	text
+1502	—	—	—	—	0	—	Channel,Common,GameLogic,VSLogic	T_MSG_ENTH_012	文案:T_MSG	evidence-only	dispatch,opcodes,text
+1503	—	—	—	—	0	—	Common	T_MSG_ENTH_013	文案:T_MSG	evidence-only	dispatch,text
 1504	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer	evidence-only	bodies,lanes,opcodes
 2001	C→S/Host→C	C2S_REQ_CHOOSE_CHANNEL,H2C_CHARACTER_MOVE	NexusCommon.h:152;PacketDef.h:25	uChannelID(int)	0	—	—	—	名:C2S_REQ_CHOOSE_CHANNEL/H2C_CHARACTER_MOVE	named+alias+multi-name	headers
 2002	S→C	S2C_CHOOSE_CHANNEL_RESULT	NexusCommon.h:153	ErrorCode(int)	0	—	—	—	名:S2C_CHOOSE_CHANNEL_RESULT	named-only	headers
@@ -94,8 +95,8 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 3510	—	—	—	—	0	—	Channel	—	收域:Channel	evidence-only	opcodes
 3511	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_GroupBattle	evidence-only	bodies,lanes,opcodes
 3512	—	—	—	—	0	—	Channel	—	收域:Channel	evidence-only	opcodes
-3514	—	—	—	—	0	—	Lobby,Room,VSLobby	—	收域:Lobby/Room/VSLobby	evidence-only	dispatch
-3515	—	—	—	—	0	—	Common,GameLogic,VSLogic	—	收域:Common/GameLogic/VSLogic	evidence-only	opcodes
+3514	—	—	—	—	0	—	Common,GameLogic,Lobby,Room,VSLobby	—	收域:Common/GameLogic/Lobby	evidence-only	dispatch
+3515	—	—	—	—	0	—	Common,GameLogic,VSLogic	—	收域:Common/GameLogic/VSLogic	evidence-only	dispatch,opcodes
 4001	C→S	C2S_REQ_EXIT_ROOM	NexusCommon.h:182;PacketDef.h:199	nothing	4	arr[2]	—	—	名:C2S_REQ_EXIT_ROOM · 呼層:CInterfaceLayer_GamePlayGround/CInterfaceLayer_Result/CInterfaceLayer_Room	named+evidence	bodies,headers,lanes,opcodes
 4002	S→C	S2C_EXIT_ROOM_RESULT	NexusCommon.h:183;PacketDef.h:369	ErrorCode(int)	0	—	GameLogic,Room	T_MSG_MATCH_019,T_MSG_MATCH_060,T_MSG_MENTOR_006,T_MSG_SLEEP_USER	名:S2C_EXIT_ROOM_RESULT · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
 4003	C→S	C2S_INVITE_USER	NexusCommon.h:185;PacketDef.h:225	strUserID(char[MAX_LOGINID_LENGTH]), strChat(char[MAX_CHAT_LENGTH])	4	block,chain,len-formula	—	T_DESC_CMD_001,T_DESC_CMD_002,T_DESC_CMD_003,T_DESC_CMD_004	名:C2S_INVITE_USER · 文案:T_DESC/T_INFO/T_MSG · 資產:CLUB · 送層:CInterfaceLayer_Room · 呼層:CInterfaceLayer_Invite/CInterfaceLayer_VSLobby/CLogicLayer_VSLobby	named+evidence	bodies,headers,lanes,opcodes,text
@@ -110,14 +111,14 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 4012	S→C	S2C_INVITE_USER_INFO	NexusCommon.h:205	OPCode(int), UserInfo(char[sizeof(UserInfo)])	0	—	—	—	名:S2C_INVITE_USER_INFO	named-only	headers
 4014	S→C	S2C_INVITE_RESULT	NexusCommon.h:188;PacketDef.h:489	iResult(int), strUserID(char[MAX_LOGINID_LENGTH])	0	—	Room,VSLobby,VSLogic	T_MSG_MATCH_040	名:S2C_INVITE_RESULT · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
 4015	—	—	—	—	1	empty	—	—	呼層:CLogicCharacter/CLogicLayer_Game	evidence-only	bodies,lanes,opcodes
-4016	—	—	—	—	0	—	GameLogic	—	帶例:4001=C2S_REQ_EXIT_ROOM;4002=S2C_EXIT_ROOM_RESULT	evidence-only	opcodes
+4016	—	—	—	—	0	—	GameLogic	—	帶例:4001=C2S_REQ_EXIT_ROOM;4002=S2C_EXIT_ROOM_RESULT	evidence-only	dispatch,opcodes
 4017	—	—	—	—	1	block	—	—	呼層:CLogicLayer_Host	evidence-only	bodies,lanes,opcodes
-4018	—	—	—	—	0	—	GameLogic	—	帶例:4001=C2S_REQ_EXIT_ROOM;4002=S2C_EXIT_ROOM_RESULT	evidence-only	opcodes
+4018	—	—	—	—	0	—	GameLogic	—	帶例:4001=C2S_REQ_EXIT_ROOM;4002=S2C_EXIT_ROOM_RESULT	evidence-only	dispatch,opcodes
 4026	S→C	S2C_MAKE_USER_EXIT2	NexusCommon.h:194	strUserID1(char[MAX_LOGINID_LENGTH]), strUserID2(char[MAX_LOGINID_LENGTH])	0	—	—	—	名:S2C_MAKE_USER_EXIT2	named-only	headers
 4129	—	—	—	—	1	empty	—	T_INFO_CAMERA_001,T_INFO_CAMERA_002,T_INFO_CAMERA_003,T_INFO_CAMERA_004	文案:T_INFO · 送層:CInterfaceLayer_Game	evidence-only	bodies,lanes,opcodes,text
-4130	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	opcodes
+4130	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	dispatch,opcodes
 4131	—	—	—	—	1	empty	—	—	送層:CLogicLayer_Host	evidence-only	bodies,lanes,opcodes
-4132	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	opcodes
+4132	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	dispatch,opcodes
 5001	C→S	C2S_CHAT	NexusCommon.h:212;PacketDef.h:188	strChat(char[MAX_CHAT_LENGTH]);strlen(strChat), strChat(char[MAX_CHAT_LENGTH])	8	arr[2],value	—	—	名:C2S_CHAT · 送層:CInterfaceLayer_Game · 呼層:CInterfaceLayer_Game/CInterfaceLayer_GamePractice/CInterfaceLayer_PopupRelax	named+evidence	bodies,headers,lanes,opcodes
 5002	S→C	S2C_CHAT	NexusCommon.h:213;PacketDef.h:361	strSenderID(char[MAX_LOGINID_LENGTH]), strChat(char[MAX_CHAT_LENGTH]);strSenderID(char[MAX_LOGINID_LENGTH]), strlen(strChat), strChat(char[MAX_CHAT_LENGTH])	0	—	ClubList,ClubLobby,CoachCardShop,GameLogic,Item,ItemShop,Lobby,MyClub,MyCoachCard,MyItemShop,MySkillShop,MySpecialTeam,RandomCardShop,Rank,Room,Shared,SkillShop,SpecialClothesShop,SpecialTeamList,TOTournamentWholeList,Tournament,TournamentMatchList,VSLobby,VSLogic	T_INFO_DATA_023,T_INFO_DATA_025,T_MSG_CHAT_001,T_MSG_MATCH_036	名:S2C_CHAT · 文案:T_INFO/T_MSG/T_TOUR · 資產:TOUR	named+evidence	dispatch,headers,opcodes,text
 5003	C→S	C2S_WHISPER	NexusCommon.h:218	strUserID(char[MAX_LOGINID_LENGTH]), strChat(char[MAX_CHAT_LENGTH])	0	—	—	—	名:C2S_WHISPER	named-only	headers
@@ -149,8 +150,8 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 5106	S→C	S2C_MY_DETAIL_INFO	NexusCommon.h:235	SUserInfo	0	—	—	—	名:S2C_MY_DETAIL_INFO	named-only	headers
 5201	C→S	C2S_NOTICE_REQ	FSLoginCommon.h:88	—	1	empty	—	—	名:C2S_NOTICE_REQ · 呼層:CInterfaceLayer_Channel	named+evidence	bodies,headers,lanes,opcodes
 5202	S→C	S2C_NOTICE	NexusCommon.h:237;PacketDef.h:407	iNoticeTime(int), strNoticeTitle(char[MAX_NOTICE_TITLE_LENGTH]) , strNoticeContent(char[MAX_NOTICE_CONTENT_LENGTH])	0	—	Channel,ClubLobby,Common,GameLogic,IDCheck,Lobby,Login,Room	T_DESC_CMD_005,T_EVENT_777_01,T_EVENT_777_02,T_EVENT_777_03	名:S2C_NOTICE · 文案:T_DESC/T_EVENT/T_INFO · 資產:CLUB/ITEM	named+evidence	dispatch,headers,opcodes,text
-5203	—	—	—	—	0	—	Common	T_MSG_NOTICE_008	文案:T_MSG	evidence-only	opcodes,text
-5205	—	—	—	—	0	—	Channel,Common	—	帶例:5201=C2S_NOTICE_REQ;5202=S2C_NOTICE	evidence-only	opcodes
+5203	—	—	—	—	0	—	Common	T_MSG_NOTICE_008	文案:T_MSG	evidence-only	dispatch,opcodes,text
+5205	—	—	—	—	0	—	Channel,Common	—	帶例:5201=C2S_NOTICE_REQ;5202=S2C_NOTICE	evidence-only	dispatch,opcodes
 5314	—	—	—	—	0	—	Common,VSLogic	T_MSG_GROUPBATTLE_010,T_MSG_GROUPBATTLE_011,T_MSG_GROUPBATTLE_012,T_MSG_GROUPBATTLE_013	文案:T_MSG	evidence-only	dispatch,opcodes,text
 5315	—	—	—	—	2	value	—	—	呼層:CInterfaceLayer_Lobby/CInterfaceLayer_VSLobby	evidence-only	bodies,lanes,opcodes
 5316	—	—	—	—	2	empty	—	—	呼層:CInterfaceLayer_Lobby/CInterfaceLayer_VSLobby	evidence-only	bodies,lanes,opcodes
@@ -199,7 +200,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6033	S→C	S2C_CHANGE_GAME_MODE_RES	FSGameCommon.h:92;PacketDef.h:363	—	0	—	Room,VSLobby,VSLogic	—	名:S2C_CHANGE_GAME_MODE_RES	named+evidence	dispatch,headers,opcodes
 6034	C→S	C2S_ROOM_INFO_IN_ROOM_REQ	FSGameCommon.h:94;PacketDef.h:192	—	2	const	—	—	名:C2S_ROOM_INFO_IN_ROOM_REQ · 呼層:CInterfaceLayer_Room/CInterfaceLayer_VSLobby	named+evidence	bodies,headers,lanes,opcodes
 6035	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer_GamePlayGround	evidence-only	bodies,lanes,opcodes
-6036	S→C	S2C_ATTENTION_PLAYER	FSGameCommon.h:96;PacketDef.h:380	—	0	—	GameLogic	T_MSG_PRACTICEROOM_ERR_02,T_MSG_PRACTICEROOM_ERR_03,T_MSG_PRACTICEROOM_ERR_04	名:S2C_ATTENTION_PLAYER · 文案:T_MSG	named+evidence	headers,opcodes,text
+6036	S→C	S2C_ATTENTION_PLAYER	FSGameCommon.h:96;PacketDef.h:380	—	0	—	GameLogic	T_MSG_PRACTICEROOM_ERR_02,T_MSG_PRACTICEROOM_ERR_03,T_MSG_PRACTICEROOM_ERR_04	名:S2C_ATTENTION_PLAYER · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
 6037	S→C	S2C_CONNECT_HOST_REQ	FSGameCommon.h:99;PacketDef.h:358	// ȣ��Ʈ�� �����϶�� ��Ŷ �߰� 2006 4 21 sclee	0	—	—	—	名:S2C_CONNECT_HOST_REQ	named-only	headers
 6038	C→S	C2S_USER_INFO_REQ	FSGameCommon.h:106;PacketDef.h:219	—	27	chain,len-formula,value	—	T_DESC_CMD_001,T_DESC_CMD_002,T_DESC_CMD_003,T_DESC_CMD_004	名:C2S_USER_INFO_REQ · 文案:T_DESC/T_INFO/T_MSG · 資產:CLUB · 送層:CInterfaceLayer_ClubLobby/CInterfaceLayer_Lobby/CInterfaceLayer_PopupFriend · 呼層:CInterfaceLayer_ClubList/CInterfaceLayer_ClubLobby/CInterfaceLayer_ClubManage	named+evidence	bodies,headers,lanes,opcodes,text
 6039	S→C	S2C_USER_INFO_RES	FSGameCommon.h:107;PacketDef.h:401	—	0	—	ClubList,ClubLobby,ClubManage,CoachCardShop,Item,ItemShop,Lobby,MyClub,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,Rank,Room,SkillShop,SpecialClothesShop,VSLogic	T_MSG_FRIEND_007	名:S2C_USER_INFO_RES · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
@@ -221,8 +222,8 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6056	S→C	S2C_CHANGE_POSITION_RES	FSGameCommon.h:134;PacketDef.h:233	—	0	—	Common,VSLogic	T_MSG_LEVELUP_BONUS	名:S2C_CHANGE_POSITION_RES · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
 6057	S→C	S2C_CHANGE_POSITION_SLOTNUM_REQ	FSGameCommon.h:136;PacketDef.h:240	—	0	—	Shared,VSLogic,free_fn	—	名:S2C_CHANGE_POSITION_SLOTNUM_REQ	named+evidence	dispatch,headers,opcodes
 6058	C→S	C2S_GAME_START_HALFTIME_REQ	FSGameCommon.h:138;PacketDef.h:189;PacketDef.h:612	2006.5.3. 창식 [full];added by findfun.  [Full]	1	empty	—	—	名:C2S_GAME_START_HALFTIME_REQ · 送層:CInterfaceLayer_Result	named+evidence	bodies,headers,lanes,opcodes
-6059	S→C	S2C_GAME_START_HALFTIME_REQ,S2C_GAME_START_HALFTIME_RES	FSGameCommon.h:139;PacketDef.h:190;PacketDef.h:611	2006.5.3. 창식 [full];added by findfun. [Full]	0	—	GameLogic	—	名:S2C_GAME_START_HALFTIME_REQ/S2C_GAME_START_HALFTIME_RES	named+evidence+multi-name	headers,opcodes
-6060	S→C	S2C_GAME_START_HALFTIME_NOW_REQ,S2C_GAME_START_HALFTIME_NOW_RES	FSGameCommon.h:140;PacketDef.h:613	added by findfun. [Full]	0	—	—	—	名:S2C_GAME_START_HALFTIME_NOW_REQ/S2C_GAME_START_HALFTIME_NOW_RES	named-only+multi-name	headers
+6059	S→C	S2C_GAME_START_HALFTIME_REQ,S2C_GAME_START_HALFTIME_RES	FSGameCommon.h:139;PacketDef.h:190;PacketDef.h:611	2006.5.3. 창식 [full];added by findfun. [Full]	0	—	GameLogic	—	名:S2C_GAME_START_HALFTIME_REQ/S2C_GAME_START_HALFTIME_RES	named+evidence+multi-name	dispatch,headers,opcodes
+6060	S→C	S2C_GAME_START_HALFTIME_NOW_REQ,S2C_GAME_START_HALFTIME_NOW_RES	FSGameCommon.h:140;PacketDef.h:613	added by findfun. [Full]	0	—	GameLogic	—	名:S2C_GAME_START_HALFTIME_NOW_REQ/S2C_GAME_START_HALFTIME_NOW_RES	named+evidence+multi-name	dispatch,headers
 6061	C→S	C2S_ENTER_ITEMPAGE_REQ	FSGameCommon.h:143;PacketDef.h:201	—	16	const,value	—	T_MSG_CHAR_038,T_MSG_MENTOR_001,T_URL_GACHA_001,T_URL_PAY_JCG	名:C2S_ENTER_ITEMPAGE_REQ · 文案:T_MSG/T_URL · 送層:CInterfaceLayer_MySkillShop · 呼層:CInterfaceLayer_ClubLobby/CInterfaceLayer_CoachCardShop/CInterfaceLayer_ItemShop	named+evidence	bodies,headers,lanes,opcodes,text
 6062	S→C	S2C_ENTER_ITEMPAGE_RES	FSGameCommon.h:144;PacketDef.h:370	—	0	—	ClubLobby,CoachCardShop,ItemShop,Lobby,MyCoachCard,MyItemShop,MySkillShop,RandomCardShop,SkillShop,SpecialClothesShop	T_MSG_NET_029,T_MSG_NET_033	名:S2C_ENTER_ITEMPAGE_RES · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
 6063	C→S	C2S_EXIT_ITEMPAGE_REQ	FSGameCommon.h:147;PacketDef.h:202;PacketDef.h:207	—	3	const	—	—	名:C2S_EXIT_ITEMPAGE_REQ · 呼層:CInterfaceLayer_Item/CInterfaceLayer_ItemShop/CInterfaceLayer_MyItemShop	named+evidence	bodies,headers,lanes,opcodes
@@ -246,7 +247,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6083	C→S/S→C	C2S_CHECK_ALIVE_REQ,S2C_TCP_CONNECT_READY_REQ	FSCommon.h:1496;FSGameCommon.h:187;PacketDef.h:229;PacketDef.h:324	—	0	—	—	—	名:C2S_CHECK_ALIVE_REQ/S2C_TCP_CONNECT_READY_REQ	named+alias+multi-name	headers
 6084	C→S/S→C	C2S_TCP_CONNECT_READY_RES,S2C_CHECK_ALIVE_RES	FSCommon.h:1497;FSGameCommon.h:188;PacketDef.h:230	—	0	—	Common,GameLogic,Lobby,MySkillShop,Room,SkillShop,VSLogic	—	名:C2S_TCP_CONNECT_READY_RES/S2C_CHECK_ALIVE_RES	named+evidence+multi-name	dispatch,headers,opcodes
 6085	C→S	C2S_GAME_START_OK_REQ	FSGameCommon.h:190;PacketDef.h:292	—	1	value	—	—	名:C2S_GAME_START_OK_REQ · 呼層:CLogicLayer_Host	named+evidence	bodies,headers,lanes,opcodes
-6086	S→C	S2C_GAME_BONUS_NOTICE_REQ	FSGameCommon.h:192;PacketDef.h:496	���� ���� �� ���� ����� ǥ��	0	—	—	—	名:S2C_GAME_BONUS_NOTICE_REQ	named-only	headers
+6086	S→C	S2C_GAME_BONUS_NOTICE_REQ	FSGameCommon.h:192;PacketDef.h:496	���� ���� �� ���� ����� ǥ��	0	—	GameLogic	—	名:S2C_GAME_BONUS_NOTICE_REQ	named+evidence	dispatch,headers
 6087	S→C	S2C_UNIFORM_ENABLE	FSGameCommon.h:194;PacketDef.h:394	—	0	—	Room	—	名:S2C_UNIFORM_ENABLE	named+evidence	dispatch,headers,opcodes
 6089	C→S	C2S_SELECT_UNIFORM_REQ	FSGameCommon.h:195;PacketDef.h:395	—	1	value	—	—	名:C2S_SELECT_UNIFORM_REQ · 呼層:CInterfaceLayer_Room	named+evidence	bodies,headers,lanes,opcodes
 6090	S→C/S→S	S2C_SELECT_UNIFORM_RES,S2S_SELECT_UNIFORM_RES	FSGameCommon.h:196;PacketDef.h:396	—	0	—	Room	—	名:S2C_SELECT_UNIFORM_RES/S2S_SELECT_UNIFORM_RES	named+evidence+multi-name	dispatch,headers,opcodes
@@ -493,7 +494,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6349	—	—	—	—	6	block	—	—	呼層:CInterfaceLayer_ClubLobby/CInterfaceLayer_Lobby/CInterfaceLayer_MyClub	evidence-only	bodies,lanes,opcodes
 6350	—	—	—	—	0	—	ClubLobby,Lobby,Room,VSLogic	T_MSG_FRIEND_034	文案:T_MSG · 族:好友/紙條族	evidence-only	dispatch,opcodes,text
 6351	—	—	—	—	1	len-formula	—	T_MSG_CHAR_038,T_URL_PAY_JCG,T_URL_PAY_NHN	文案:T_MSG/T_URL · 送層:CInterfaceLayer_ItemPopup	evidence-only	bodies,lanes,opcodes,text
-6352	—	—	—	—	0	—	Common	—	族:好友/紙條族	evidence-only	opcodes
+6352	—	—	—	—	0	—	Common	—	族:好友/紙條族	evidence-only	dispatch,opcodes
 6353	—	—	—	—	2	value	—	—	呼層:CInterfaceLayer_Lobby/CInterfaceLayer_RandomCardShop	evidence-only	bodies,lanes,opcodes
 6354	—	—	—	—	0	—	Lobby,RandomCardShop	—	族:好友/紙條族	evidence-only	dispatch,opcodes
 6355	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_RandomCardShop	evidence-only	bodies,lanes,opcodes
@@ -674,7 +675,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6741	—	—	—	—	5	empty	—	T_MSG_SPECIALTEAM_001,T_MSG_SPECIALTEAM_018,T_MSG_SPECIALTEAM_019,T_MSG_SPECIALTEAM_021	文案:T_MSG · 送層:CInterfaceLayer_MySpecialTeam/CInterfaceLayer_SpecialTeamList · 呼層:CInterfaceLayer_MySpecialTeam/CInterfaceLayer_SpecialTeamList	evidence-only	bodies,lanes,opcodes,text
 6742	—	—	—	—	0	—	MySpecialTeam,SpecialTeamList	T_MSG_SPECIALTEAM_020	文案:T_MSG · 族:場上動作族	evidence-only	dispatch,opcodes,text
 6750	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer/CInterfaceLayer_UserInfo	evidence-only	bodies,lanes,opcodes
-6751	—	—	—	—	0	—	Common,VSLogic	—	族:場上動作族	evidence-only	opcodes
+6751	—	—	—	—	0	—	Common,VSLogic	—	族:場上動作族	evidence-only	dispatch,opcodes
 6752	—	—	—	—	1	block	—	—	呼層:CInterfaceLayer/CInterfaceLayer_UserInfo	evidence-only	bodies,lanes,opcodes
 6753	—	—	—	—	0	—	Common,VSLogic	—	族:場上動作族	evidence-only	dispatch,opcodes
 6756	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer/CInterfaceLayer_UserInfo	evidence-only	bodies,lanes,opcodes
@@ -732,6 +733,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6831	—	—	—	—	0	—	CoachCardShop,MyCoachCard	T_MSG_CHAR_031	文案:T_MSG · 族:遊戲內狀態/UI 事件族	evidence-only	dispatch,opcodes,text
 6835	—	—	—	—	0	—	Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	—	族:遊戲內狀態/UI 事件族	evidence-only	dispatch,opcodes
 6876	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer/CInterfaceLayer_MyItemShop/CInterfaceLayer_PopupMailBox	evidence-only	bodies,lanes,opcodes
+6877	—	—	—	—	0	—	Common	—	族:遊戲內狀態/UI 事件族	evidence-only	dispatch
 6880	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_SkillShop	evidence-only	bodies,lanes,opcodes
 6881	—	—	—	—	0	—	SkillShop	—	族:遊戲內狀態/UI 事件族	evidence-only	dispatch,opcodes
 6882	—	—	—	—	1	len-formula	—	—	呼層:CInterfaceLayer_SkillShop	evidence-only	bodies,lanes,opcodes
@@ -751,7 +753,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 6896	—	—	—	—	0	—	Lobby,Room,VSLobby	T_MSG_MATCH_073,T_MSG_MATCH_074,T_MSG_MATCH_075	文案:T_MSG · 族:遊戲內狀態/UI 事件族	evidence-only	dispatch,opcodes,text
 6897	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_MySkillShop	evidence-only	bodies,lanes,opcodes
 6898	—	—	—	—	0	—	MySkillShop	—	族:遊戲內狀態/UI 事件族	evidence-only	dispatch,opcodes
-6901	—	—	—	—	0	—	Common,VSLogic	T_EVENT_COMEBACKUSER_POPUP,T_EVENT_LOGIN_POPUP,T_EVENT_LVUP_POPUP,T_EVENT_NEWUSER_POPUP	文案:T_EVENT/T_INFO	evidence-only	opcodes,text
+6901	—	—	—	—	0	—	Common,VSLogic	T_EVENT_COMEBACKUSER_POPUP,T_EVENT_LOGIN_POPUP,T_EVENT_LVUP_POPUP,T_EVENT_NEWUSER_POPUP	文案:T_EVENT/T_INFO	evidence-only	dispatch,opcodes,text
 7001	S→C	S2C_QUARTER_START	FSGameCommon.h:422;PacketDef.h:306	—	0	—	—	—	名:S2C_QUARTER_START	named-only	headers
 7003	C→S	C2S_EXTRA_QUARTER_START,C2S_START_GAMEDARW	FSGameCommon.h:424;PacketDef.h:285	—	1	empty	—	—	名:C2S_EXTRA_QUARTER_START/C2S_START_GAMEDARW · 呼層:CLogicLayer_Host	named+evidence+multi-name	bodies,headers,lanes,opcodes
 7004	C→S	C2S_PLAY_SCENE_REQ	FSGameCommon.h:426;PacketDef.h:286	—	1	arr[2]	—	—	名:C2S_PLAY_SCENE_REQ · 呼層:CLogicLayer_Game	named+evidence	bodies,headers,lanes,opcodes
@@ -763,12 +765,12 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 7010	C→S	C2S_TURN_END_EVENT	FSGameCommon.h:435;PacketDef.h:289	—	1	arr[2]	—	—	名:C2S_TURN_END_EVENT · 呼層:CLogicLayer_Game	named+evidence	bodies,headers,lanes,opcodes
 7011	S→C	S2C_QUARTER_END	FSGameCommon.h:437;PacketDef.h:318	—	0	—	—	—	名:S2C_QUARTER_END	named-only	headers
 7012	C→S	C2S_QUARTER_END_ACK	FSGameCommon.h:438;PacketDef.h:305	—	3	const,value	—	—	名:C2S_QUARTER_END_ACK · 呼層:CInterfaceLayer/CInterfaceLayer_Result/CLogicCharacter	named+evidence	bodies,headers,lanes,opcodes
-7013	S→C	S2C_END_GAME,S2C_GAME_END	FSGameCommon.h:440;PacketDef.h:319	—	0	—	—	T_MSG_NET_045	名:S2C_END_GAME/S2C_GAME_END · 文案:T_MSG	named-only+multi-name	headers,text
+7013	S→C	S2C_END_GAME,S2C_GAME_END	FSGameCommon.h:440;PacketDef.h:319	—	0	—	GameLogic	T_MSG_NET_045	名:S2C_END_GAME/S2C_GAME_END · 文案:T_MSG	named+evidence+multi-name	dispatch,headers,text
 7014	C→S	C2S_SHOOT	FSGameCommon.h:444;PacketDef.h:294	—	2	value	—	—	名:C2S_SHOOT · 送層:CLogicLayer_Game/CLogicLayer_GamePractice	named+evidence	bodies,headers,lanes,opcodes
 7016	C→S	C2S_COUNTER_START	FSGameCommon.h:445;PacketDef.h:304	—	0	—	—	—	名:C2S_COUNTER_START	named-only	headers
 7017	S→C	S2C_TURN_START	FSGameCommon.h:442;PacketDef.h:310	—	0	—	—	—	名:S2C_TURN_START	named-only	headers
 7018	—	—	—	—	0	—	Room,VSLobby,VSLogic	—	族:節次流程族	evidence-only	dispatch,opcodes
-7019	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	opcodes
+7019	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	dispatch,opcodes
 7020	C→S	C2S_TIME_REQ	FSGameCommon.h:447	—	0	—	—	—	名:C2S_TIME_REQ	named-only	headers
 7021	S→C	S2C_TIME_START	FSGameCommon.h:448	—	0	—	—	—	名:S2C_TIME_START	named-only	headers
 7023	S→C	S2C_TIME_END	FSGameCommon.h:449	—	0	—	—	—	名:S2C_TIME_END	named-only	headers
@@ -782,24 +784,25 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 7037	S→C	S2C_PLAY_READY_REQ,S2C_SET_PLAY_READY	FSGameCommon.h:458;PacketDef.h:323	—	0	—	—	—	名:S2C_PLAY_READY_REQ/S2C_SET_PLAY_READY	named-only+multi-name	headers
 7039	S→C	S2C_TURN_END	FSGameCommon.h:460;PacketDef.h:311	—	0	—	—	—	名:S2C_TURN_END	named-only	headers
 7041	S→C	S2C_QUARTER_END_EVENT_REQ	FSGameCommon.h:462;PacketDef.h:315	—	0	—	—	—	名:S2C_QUARTER_END_EVENT_REQ	named-only	headers
-7043	S→C	S2C_THUMBNAIL_RECORD	FSGameCommon.h:464;PacketDef.h:313	—	0	—	GameLogic	—	名:S2C_THUMBNAIL_RECORD	named+evidence	headers,opcodes
+7043	S→C	S2C_THUMBNAIL_RECORD	FSGameCommon.h:464;PacketDef.h:313	—	0	—	GameLogic	—	名:S2C_THUMBNAIL_RECORD	named+evidence	dispatch,headers,opcodes
 7045	S→C	S2C_DRAW_GAME	FSGameCommon.h:466;PacketDef.h:314	—	0	—	—	—	名:S2C_DRAW_GAME	named-only	headers
 7051	C→S	C2S_GAME_RESULT_REQ	FSGameCommon.h:469;PacketDef.h:290	—	2	const,value	—	—	名:C2S_GAME_RESULT_REQ · 呼層:CLogicLayer_Game/CLogicLayer_Host	named+evidence	bodies,headers,lanes,opcodes
-7052	S→C	S2C_GAME_RESULT_RES	FSGameCommon.h:470;PacketDef.h:312	—	0	—	GameLogic	—	名:S2C_GAME_RESULT_RES	named+evidence	headers,opcodes
+7052	S→C	S2C_GAME_RESULT_RES	FSGameCommon.h:470;PacketDef.h:312	—	0	—	GameLogic	—	名:S2C_GAME_RESULT_RES	named+evidence	dispatch,headers,opcodes
 7053	C→S	C2S_GAME_POG_REQ	FSGameCommon.h:471	—	0	—	—	—	名:C2S_GAME_POG_REQ	named-only	headers
 7054	S→C	S2C_GAME_POG_RES	FSGameCommon.h:472	—	0	—	—	—	名:S2C_GAME_POG_RES	named-only	headers
 7061	C→S	C2S_GAMEEXIT_REQ	FSGameCommon.h:474	—	0	—	—	—	名:C2S_GAMEEXIT_REQ	named-only	headers
-7063	S→C	S2C_GAME_TERMINATED_REQ	FSGameCommon.h:477;PacketDef.h:391	—	0	—	GameLogic	T_MSG_HACK_001,T_MSG_MATCH_002	名:S2C_GAME_TERMINATED_REQ · 文案:T_MSG	named+evidence	headers,opcodes,text
+7063	S→C	S2C_GAME_TERMINATED_REQ	FSGameCommon.h:477;PacketDef.h:391	—	0	—	GameLogic	T_MSG_HACK_001,T_MSG_MATCH_002	名:S2C_GAME_TERMINATED_REQ · 文案:T_MSG	named+evidence	dispatch,headers,opcodes,text
 7064	C→S	C2S_GAME_TERMINATED_RES	FSGameCommon.h:478;PacketDef.h:216	—	1	const	—	—	名:C2S_GAME_TERMINATED_RES · 呼層:CLogicLayer_Game/CLogicLayer_GamePlayGround/CLogicLayer_GamePractice	named+evidence	bodies,headers,lanes,opcodes
 7065	C→S	C2S_DISCONNECTED_REQ,C2S_PEER_DISCONNECTED_REQ	FSGameCommon.h:481;PacketDef.h:291	—	1	arr[2]	—	—	名:C2S_DISCONNECTED_REQ/C2S_PEER_DISCONNECTED_REQ · 呼層:CLogicLayer_Game/CLogicLayer_GamePlayGround/CLogicLayer_GamePractice	named+evidence+multi-name	bodies,headers,lanes,opcodes
 7066	S→C	S2C_PEER_DISCONNECTED_RES	FSGameCommon.h:482	—	0	—	—	—	名:S2C_PEER_DISCONNECTED_RES	named-only	headers
 7067	C→S	C2S_GAME_TIME_RES	FSGameCommon.h:484;PacketDef.h:217	—	1	value	—	—	名:C2S_GAME_TIME_RES · 呼層:CLogicLayer_Host	named+evidence	bodies,headers,lanes,opcodes
 7069	C→S	C2S_CHECK_GAME_PLAY_REQ	FSGameCommon.h:488;PacketDef.h:171	—	2	empty	—	—	名:C2S_CHECK_GAME_PLAY_REQ · 呼層:CLogicLayer_Game/CLogicLayer_VSLobby	named+evidence	bodies,headers,lanes,opcodes
 7070	S→C	S2C_OBSERVER_LOG_RES	FSGameCommon.h:491;PacketDef.h:498	—	1	arr[3]	—	—	名:S2C_OBSERVER_LOG_RES · 送層:CLogicLayer_Game	named+one-side	bodies,headers,lanes,opcodes
+7071	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	dispatch
 7072	—	—	—	—	1	len-formula	—	—	呼層:CLogicLayer_Game	evidence-only	bodies,lanes,opcodes
-7073	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	opcodes
+7073	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	dispatch,opcodes
 7074	—	—	—	—	1	empty	—	—	送層:CInterfaceLayer_Game	evidence-only	bodies,lanes,opcodes
-7075	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	opcodes
+7075	—	—	—	—	0	—	GameLogic	—	族:節次流程族	evidence-only	dispatch,opcodes
 7076	—	—	—	—	1	block	—	—	呼層:CInterfaceLayer_Lobby	evidence-only	bodies,lanes,opcodes
 7077	—	—	—	—	0	—	Lobby	T_MSG_FRIENDUP_01,T_MSG_FRIENDUP_02,T_MSG_FRIENDUP_04	文案:T_MSG · 族:節次流程族	evidence-only	dispatch,opcodes,text
 7083	—	—	—	—	1	arr[4]	—	—	呼層:CInterfaceLayer_MyItemShop	evidence-only	bodies,lanes,opcodes
@@ -820,7 +823,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 7099	—	—	—	—	3	value	—	—	呼層:CInterfaceLayer_Lobby/CInterfaceLayer_Room/CInterfaceLayer_VSLobby	evidence-only	bodies,lanes,opcodes
 7100	—	—	—	—	0	—	Lobby,Room,VSLobby	T_MSG_MATCH_073,T_MSG_MATCH_074,T_MSG_MATCH_075	文案:T_MSG	evidence-only	dispatch,opcodes,text
 7101	C→S	C2S_EXIT_TRAINING_REQ	FSGameCommon.h:494;PacketDef.h:226	—	3	empty	Lobby,Room	T_MSG_MATCH_080	名:C2S_EXIT_TRAINING_REQ · 文案:T_MSG · 送層:CInterfaceLayer_Game/CInterfaceLayer_GamePractice · 呼層:CLogicLayer_Game	named+bidir-evidence	bodies,dispatch,headers,lanes,opcodes,text
-7102	S→C	S2C_EXIT_TRAINING_RES	FSGameCommon.h:495;PacketDef.h:316	—	0	—	GameLogic	—	名:S2C_EXIT_TRAINING_RES	named+evidence	headers,opcodes
+7102	S→C	S2C_EXIT_TRAINING_RES	FSGameCommon.h:495;PacketDef.h:316	—	0	—	GameLogic	—	名:S2C_EXIT_TRAINING_RES	named+evidence	dispatch,headers,opcodes
 7103	C→S	C2S_SET_OPTION_REQ	FSGameCommon.h:497;PacketDef.h:227	—	17	arr[2]	—	—	名:C2S_SET_OPTION_REQ · 呼層:CInterfaceLayer_ClubLobby/CInterfaceLayer_Lobby/CInterfaceLayer_Option	named+evidence	bodies,headers,lanes,opcodes
 7104	S→C	S2C_SET_OPTION_RES	FSGameCommon.h:498	—	0	—	—	—	名:S2C_SET_OPTION_RES	named-only	headers
 7105	C→S	C2S_EXIT_USERLIST	FSGameCommon.h:504;PacketDef.h:442	—	3	const	—	—	名:C2S_EXIT_USERLIST · 呼層:CInterfaceLayer_GroupBattleList/CInterfaceLayer_UserList/CInterfaceLayer_UserListClub	named+evidence	bodies,headers,lanes,opcodes
@@ -863,7 +866,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8014	S→C	S2C_REG_TEAM_RES	FSGameCommon.h:566;PacketDef.h:436	—	0	—	GameLogic,Room,VSLobby,VSLogic	—	名:S2C_REG_TEAM_RES	named+evidence	dispatch,headers,opcodes
 8015	C→S	C2S_CANCEL_REG_TEAM_REQ	FSGameCommon.h:568	—	0	—	—	—	名:C2S_CANCEL_REG_TEAM_REQ	named-only	headers
 8016	S→C	S2C_CANCEL_REG_TEAM_RES	FSGameCommon.h:569	—	0	—	—	—	名:S2C_CANCEL_REG_TEAM_RES	named-only	headers
-8017	S→C	S2C_GOTO_TEAM_MODE_REQ	FSGameCommon.h:572;PacketDef.h:437	—	0	—	Room,VSLobby,VSLogic	—	名:S2C_GOTO_TEAM_MODE_REQ	named+evidence	dispatch,headers
+8017	S→C	S2C_GOTO_TEAM_MODE_REQ	FSGameCommon.h:572;PacketDef.h:437	—	0	—	GameLogic,Room,VSLobby,VSLogic	—	名:S2C_GOTO_TEAM_MODE_REQ	named+evidence	dispatch,headers
 8018	C→S	C2S_GOTO_TEAM_MODE_RES	FSGameCommon.h:573	—	0	—	—	—	名:C2S_GOTO_TEAM_MODE_RES	named-only	headers
 8019	C→S	C2S_CREATE_TEAM_REQ	FSGameCommon.h:576;PacketDef.h:425	—	3	chain	—	—	名:C2S_CREATE_TEAM_REQ · 呼層:CInterfaceLayer_ClubLobby/CInterfaceLayer_Lobby/CInterfaceLayer_VSLobby	named+evidence	bodies,headers,lanes,opcodes
 8020	S→C	S2C_CREATE_TEAM_RES	FSGameCommon.h:577;PacketDef.h:426	—	0	—	ClubLobby,Lobby,VSLobby,VSLogic	T_MSG_CLUB_046,T_MSG_LEAGUE_010,T_MSG_MATCH_072,T_MSG_TOURNAMENT_014	名:S2C_CREATE_TEAM_RES · 文案:T_MSG · 資產:CLUB/TOUR	named+evidence	dispatch,headers,opcodes,text
@@ -890,11 +893,11 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8054	—	—	—	—	0	—	CreateChar_Special1	—	族:房間等待/隊伍族	evidence-only	opcodes
 8056	—	—	—	—	0	—	Room	—	族:房間等待/隊伍族	evidence-only	dispatch,opcodes
 8057	—	—	—	—	2	empty	—	—	送層:CInterfaceLayer_Game · 呼層:CInterfaceLayer_GamePlayGround	evidence-only	bodies,lanes,opcodes
-8058	—	—	—	—	0	—	GameLogic	—	族:房間等待/隊伍族	evidence-only	opcodes
+8058	—	—	—	—	0	—	GameLogic	—	族:房間等待/隊伍族	evidence-only	dispatch,opcodes
 8060	—	—	—	—	0	—	Room	—	族:房間等待/隊伍族	evidence-only	dispatch,opcodes
 8061	—	—	—	—	1	len-formula	—	—	呼層:CInterfaceLayer_Loading/CLogicLayer_Game/CObserverSystem	evidence-only	bodies,lanes,opcodes
 8063	—	—	—	—	2	empty	—	—	送層:CInterfaceLayer_Game · 呼層:CLogicLayer_Game	evidence-only	bodies,lanes,opcodes
-8064	—	—	—	—	0	—	—	T_MSG_NET_045	文案:T_MSG · 族:房間等待/隊伍族	evidence-only	text
+8064	—	—	—	—	0	—	GameLogic	T_MSG_NET_045	文案:T_MSG · 族:房間等待/隊伍族	evidence-only	dispatch,text
 8065	—	—	—	—	4	arr[2]	—	T_MSG_OBSERVE_003	文案:T_MSG · 送層:CInterfaceLayer_TournamentMatchList · 呼層:CInterfaceLayer_Lobby/CInterfaceLayer_Tournament	evidence-only	bodies,lanes,opcodes,text
 8066	—	—	—	—	0	—	Lobby,Shared,TOTournamentWholeList,Tournament,TournamentMatchList,VSLogic,free_fn	T_MSG_MATCH_072,T_MSG_OBSERVE_001,T_MSG_OBSERVE_002,T_MSG_OBSERVE_003	文案:T_MSG · 資產:TOUR · 族:房間等待/隊伍族	evidence-only	dispatch,opcodes,text
 8070	—	—	—	—	0	—	Lobby,Room,TOTournamentWholeList,TournamentMatchList	T_MSG_LEAGUE_008,T_MSG_LEAGUE_009,T_MSG_LEAGUE_010,T_MSG_MATCH_077	文案:T_MSG · 族:房間等待/隊伍族	evidence-only	dispatch,opcodes,text
@@ -916,12 +919,12 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8103	S→C	S2C_CHECK_DUPLICATION_GAMEID_RES	FSLoginCommon.h:83	—	0	—	IDCheck	T_MSG_CHAR_012,T_MSG_CHAR_013	名:S2C_CHECK_DUPLICATION_GAMEID_RES · 文案:T_MSG	named+evidence	headers,opcodes,text
 8104	C→S	C2S_SET_DUPLICATION_GAMEID_REQ	FSLoginCommon.h:85	—	1	chain	—	—	名:C2S_SET_DUPLICATION_GAMEID_REQ · 呼層:CInterfaceLayer_PopupRenameConfirm	named+evidence	bodies,headers,lanes,opcodes
 8105	S→C	S2C_SET_DUPLICATION_GAMEID_RES	FSLoginCommon.h:86	—	0	—	IDCheck	T_MSG_CHAR_020	名:S2C_SET_DUPLICATION_GAMEID_RES · 文案:T_MSG	named+evidence	headers,opcodes,text
-8107	—	—	—	—	0	—	—	T_MSG_NET_045	文案:T_MSG	evidence-only	text
+8107	—	—	—	—	0	—	GameLogic	T_MSG_NET_045	文案:T_MSG	evidence-only	dispatch,text
 8201	—	—	—	—	2	arr[2],chain	—	—	送層:CLogicLayer_GamePractice · 呼層:CInterfaceLayer_Room_AI	evidence-only	bodies,lanes,opcodes
 8202	—	—	—	—	0	—	GameLogic,Room_AI	—	族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes
 8203	—	—	—	—	1	chain	—	—	呼層:CInterfaceLayer_GamePractice	evidence-only	bodies,lanes,opcodes
-8204	—	—	—	—	0	—	GameLogic	—	族:Room AI 族（收層證據）	evidence-only	opcodes
-8206	—	—	—	—	0	—	GameLogic	—	族:Room AI 族（收層證據）	evidence-only	opcodes
+8204	—	—	—	—	0	—	GameLogic	—	族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes
+8206	—	—	—	—	0	—	GameLogic	—	族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes
 8212	—	—	—	—	0	—	Lobby	—	族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes
 8213	—	—	—	—	1	empty	—	—	呼層:CLogicCharacter/CLogicLayer_GamePractice	evidence-only	bodies,lanes,opcodes
 8214	—	—	—	—	0	—	Shared,free_fn	T_MSG_TUTORIAL_REWARD	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes,text
@@ -933,9 +936,10 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8261	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer_Episode	evidence-only	bodies,lanes,opcodes
 8262	—	—	—	—	0	—	Lobby	—	族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes
 8263	—	—	—	—	1	arr[3]	—	—	呼層:CLogicLayer_GamePractice	evidence-only	bodies,lanes,opcodes
-8264	—	—	—	—	0	—	GameLogic	—	族:Room AI 族（收層證據）	evidence-only	opcodes
-8280	—	—	—	—	0	—	ClubLobby,Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_NET_045	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only	dispatch,text
+8264	—	—	—	—	0	—	GameLogic	—	族:Room AI 族（收層證據）	evidence-only	dispatch,opcodes
+8280	—	—	—	—	0	—	ClubLobby,Common,GameLogic,Lobby,Room,TOTournamentWholeList,TournamentMatchList,VSLobby	T_MSG_NET_045	文案:T_MSG · 族:Room AI 族（收層證據）	evidence-only	dispatch,text
 8281	—	—	—	—	0	—	ClubLobby,Lobby,VSLobby,free_fn	—	族:Room AI 族（收層證據）	evidence-only	dispatch
+8302	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch
 8304	—	—	—	—	0	—	Common,VSLogic	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8305	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer_Channel	evidence-only	bodies,lanes,opcodes
 8306	—	—	—	—	0	—	Common,GameLogic,VSLogic	T_EVENT_KOR_FIRE_01,T_EVENT_KOR_FIRE_02,T_EVENT_KOR_FIRE_03,T_EVENT_KOR_FIRE_NOTICE	文案:T_EVENT · 資產:ITEM · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
@@ -944,14 +948,14 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8309	—	—	—	—	0	—	Common,VSLogic	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8310	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_Channel	evidence-only	bodies,lanes,opcodes
 8311	—	—	—	—	0	—	Channel	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
-8313	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
+8313	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8314	—	—	—	—	1	len-formula	—	T_MSG_CHAR_011,T_MSG_CHAR_031,T_MSG_DEL_CONFIRM_01	文案:T_MSG · 送層:CInterfaceLayer_Channel	evidence-only	bodies,lanes,opcodes,text
 8316	—	—	—	—	0	—	Room	T_EVENT_TESTSVR_POINT	文案:T_EVENT · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
 8317	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_Channel	evidence-only	bodies,lanes,opcodes
 8318	—	—	—	—	0	—	Channel	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
 8319	—	—	—	—	1	—	—	T_INFO_DATA_062,T_INFO_DATA_063,T_INFO_DATA_064,T_INFO_DATA_106	文案:T_INFO · 族:商店/帳戶族（收層證據）	evidence-only	opcodes,text
-8322	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
-8352	—	—	—	—	0	—	—	T_MSG_HS_029	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	text
+8322	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
+8352	—	—	—	—	0	—	Common	T_MSG_HS_029	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,text
 8353	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_Channel	evidence-only	bodies,lanes,opcodes
 8354	—	—	—	—	0	—	Channel	T_EVENT_POPUP_COMP_027,T_EVENT_POPUP_COMP_032	文案:T_EVENT · 族:商店/帳戶族（收層證據）	evidence-only	opcodes,text
 8360	—	—	—	—	1	arr[3]	—	—	呼層:CInterfaceLayer_Tournament	evidence-only	bodies,lanes,opcodes
@@ -996,7 +1000,7 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8402	—	—	—	—	1	block	—	—	呼層:CInterfaceLayer_PopupJoinTournament	evidence-only	bodies,lanes,opcodes
 8403	—	—	—	—	0	—	Shared,VSLogic,free_fn	T_MSG_MATCH_019	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
 8404	—	—	—	—	0	—	Shared,TOTournamentWholeList,TournamentMatchList,VSLogic,free_fn	T_MSG_COMPENSATION,T_TOUR_LOSE_01,T_TOUR_LOSE_02,T_TOUR_LOSE_03	文案:T_MSG/T_TOUR · 資產:TOUR · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
-8405	—	—	—	—	0	—	—	T_MSG_NET_045	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	text
+8405	—	—	—	—	0	—	GameLogic	T_MSG_NET_045	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,text
 8406	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_Tournament	evidence-only	bodies,lanes,opcodes
 8407	—	—	—	—	0	—	Shared,Tournament,VSLogic,free_fn	T_MSG_TOURNAMENT_007	文案:T_MSG · 資產:TOUR · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
 8408	—	—	—	—	0	—	Room	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch
@@ -1018,20 +1022,20 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8425	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_Tournament	evidence-only	bodies,lanes,opcodes
 8426	—	—	—	—	0	—	Shared,Tournament,VSLogic,free_fn	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8430	—	—	—	—	0	—	Shared,VSLogic,free_fn	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
-8431	—	—	—	—	0	—	VSLogic,free_fn	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch
+8431	—	—	—	—	0	—	GameLogic,VSLogic,free_fn	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch
 8432	—	—	—	—	0	—	GameLogic,Shared,VSLogic,free_fn	T_MSG_GROUPBATTLE_029	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
-8433	—	—	—	—	0	—	GameLogic	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
+8433	—	—	—	—	0	—	GameLogic	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8436	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer_GroupBattleList	evidence-only	bodies,lanes,opcodes
 8437	—	—	—	—	0	—	Lobby	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8438	—	—	—	—	4	chain	—	—	送層:CFullCourt/CHalfCourt/CShowTime	evidence-only	bodies,lanes,opcodes
 8439	—	—	—	—	0	—	Rank	T_MSG_TOURNAMENT_041	文案:T_MSG · 資產:TOUR · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
 8450	—	—	—	—	0	—	GameLogic,Shared,VSLogic,free_fn	T_MSG_GROUPBATTLE_005	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
 8496	—	—	—	—	0	—	Room,VSLobby,VSLogic	T_MSG_MATCH_058	文案:T_MSG · 族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes,text
-8497	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
-8498	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	opcodes
+8497	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
+8498	—	—	—	—	0	—	Common	—	族:商店/帳戶族（收層證據）	evidence-only	dispatch,opcodes
 8499	—	—	—	—	1	len-formula	—	—	呼層:CLogicLayer_Game	evidence-only	bodies,lanes,opcodes
-8500	—	—	—	—	1	value	Common	—	呼層:CInterfaceLayer_Game	evidence-only	bodies,lanes,opcodes
-8501	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	opcodes
+8500	—	—	—	—	1	value	Common	—	呼層:CInterfaceLayer_Game	evidence-only	bodies,dispatch,lanes,opcodes
+8501	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	dispatch,opcodes
 8502	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_CreateChar_PCBang	evidence-only	bodies,lanes,opcodes
 8503	—	—	—	—	0	—	CreateChar_PCBang	—	收域:CreateChar_PCBang	evidence-only	opcodes
 8504	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer_Channel	evidence-only	bodies,lanes,opcodes
@@ -1063,10 +1067,10 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8710	—	—	—	—	2	value	—	—	呼層:CInterfaceLayer_Room/CInterfaceLayer_VSLobby	evidence-only	bodies,lanes,opcodes
 8711	—	—	—	—	0	—	Room,VSLobby,VSLogic	T_INFO_DATA_049,T_INFO_DATA_496,T_INFO_DATA_497,T_INFO_DATA_645	文案:T_INFO	evidence-only	dispatch,opcodes,text
 8713	—	—	—	—	0	—	Common,VSLogic	—	收域:Common/VSLogic	evidence-only	dispatch,opcodes
-8715	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	opcodes
+8715	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	dispatch,opcodes
 8716	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer_CreateChar_Special1	evidence-only	bodies,lanes,opcodes
 8717	—	—	—	—	0	—	CreateChar_Special1	—	收域:CreateChar_Special1	evidence-only	opcodes
-8719	—	—	—	—	0	—	Common	—	收域:Common	evidence-only	opcodes
+8719	—	—	—	—	0	—	Common	—	收域:Common	evidence-only	dispatch,opcodes
 8724	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer	evidence-only	bodies,lanes,opcodes
 8725	—	—	—	—	0	—	Common,VSLogic	—	收域:Common/VSLogic	evidence-only	dispatch,opcodes
 8726	—	—	—	—	1	value	—	—	呼層:CInterfaceLayer	evidence-only	bodies,lanes,opcodes
@@ -1079,9 +1083,9 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 8800	—	—	—	—	2	const,value	—	—	送層:CInterfaceLayer_Episode · 呼層:CInterfaceLayer_Lobby	evidence-only	bodies,lanes,opcodes
 8801	—	—	—	—	0	—	Lobby	—	收域:Lobby	evidence-only	dispatch,opcodes
 8802	—	—	—	—	6	empty	—	—	送層:CInterfaceLayer_GamePractice · 呼層:CInterfaceLayer_Room_AI/CLogicLayer_GamePractice	evidence-only	bodies,lanes,opcodes
-8803	—	—	—	—	0	—	Room_AI	—	收域:Room_AI	evidence-only	dispatch
+8803	—	—	—	—	0	—	GameLogic,Room_AI	—	收域:GameLogic/Room_AI	evidence-only	dispatch
 8804	—	—	—	—	1	arr[2]	—	—	送層:CInterfaceLayer	evidence-only	bodies,lanes,opcodes
-8805	—	—	—	—	0	—	Common,GameLogic	T_MSG_PRACTICEROOM_ERR_01	文案:T_MSG	evidence-only	opcodes,text
+8805	—	—	—	—	0	—	Common,GameLogic	T_MSG_PRACTICEROOM_ERR_01	文案:T_MSG	evidence-only	dispatch,opcodes,text
 9001	C→U/H→U	C2U_PUB_ADDR_REQ,H2U_PUB_ADDR_REQ	PacketDef.h:328;PacketDef.h:329	—	0	—	—	—	名:C2U_PUB_ADDR_REQ/H2U_PUB_ADDR_REQ	named+other-dir+multi-name	headers
 9002	U→C/U→H	U2C_PUB_ADDR_RES,U2H_PUB_ADDR_RES	PacketDef.h:330;PacketDef.h:331	—	0	—	—	—	名:U2C_PUB_ADDR_RES/U2H_PUB_ADDR_RES	named+other-dir+multi-name	headers
 9010	Host→C	H2C_CLIENT_OPEN_REQ	PacketDef.h:333	—	0	—	—	—	名:H2C_CLIENT_OPEN_REQ	named-only	headers
@@ -1188,10 +1192,10 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 9365	—	—	—	—	0	—	VSLobby,VSLogic	T_EVENT_VS_ATTENDANCE_03,T_MSG_ITEM_039	文案:T_EVENT/T_MSG · 資產:ITEM · 族:93xx 消息族	evidence-only	dispatch,opcodes,text
 9366	—	—	—	—	0	—	Common,VSLogic	—	族:93xx 消息族	evidence-only	dispatch,opcodes
 9444	—	—	—	—	4	const,empty,len-formula	—	T_URL_VACCINE_DOWN	文案:T_URL · 送層:CInterfaceLayer/CInterfaceLayer_Lobby · 呼層:CInterfaceLayer_Popup/CInterfaceLayer_VSLobby	evidence-only	bodies,lanes,opcodes,text
-9445	—	—	—	—	0	—	Common,VSLogic	—	收域:Common/VSLogic	evidence-only	opcodes
-9450	—	—	—	—	0	—	—	T_MSG_NOTICE_014	文案:T_MSG	evidence-only	text
-9500	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	opcodes
-9502	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	opcodes
+9445	—	—	—	—	0	—	Common,VSLogic	—	收域:Common/VSLogic	evidence-only	dispatch,opcodes
+9450	—	—	—	—	0	—	Common	T_MSG_NOTICE_014	文案:T_MSG	evidence-only	dispatch,text
+9500	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	dispatch,opcodes
+9502	—	—	—	—	0	—	GameLogic	—	收域:GameLogic	evidence-only	dispatch,opcodes
 10001	G→R	G2R_USER_SEASONRANK_REQ	FSGameCommon.h:595	—	0	—	—	—	名:G2R_USER_SEASONRANK_REQ	named+other-dir	headers
 10002	R→G	R2G_USER_SEASONRANK_RES	FSGameCommon.h:596	—	0	—	—	—	名:R2G_USER_SEASONRANK_RES	named+other-dir	headers
 10003	G→R	G2R_USER_TOTALRANK_REQ	FSGameCommon.h:599	—	0	—	—	—	名:G2R_USER_TOTALRANK_REQ	named+other-dir	headers
@@ -1206,8 +1210,8 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 10015	S→C	S2C_SET_DUPLICATION_CLUBNAME_RES	FSGameCommon.h:614	—	0	—	IDCheck	T_MSG_CLUB_058	名:S2C_SET_DUPLICATION_CLUBNAME_RES · 文案:T_MSG · 資產:CLUB	named+evidence	dispatch,headers,opcodes,text
 10021	—	—	—	—	1	len-formula	—	T_MSG_SHOUT_003,T_MSG_SHOUT_005,T_MSG_SHOUT_006	文案:T_MSG	evidence-only	bodies,lanes,opcodes,text
 10022	—	—	—	—	0	—	ClubLobby,GameLogic,Lobby,MyClub,Room,Shared,TOTournamentWholeList,Tournament,TournamentMatchList,VSLobby,VSLogic,free_fn	T_MSG_SHOUT_001,T_MSG_SHOUT_002,T_MSG_SHOUT_004,T_MSG_SHOUT_006	文案:T_MSG	evidence-only	dispatch,opcodes,text
-10023	—	—	—	—	0	—	Common,GameLogic,VSLogic	T_MSG_SHOUT_007	文案:T_MSG	evidence-only	opcodes,text
-10024	—	—	—	—	0	—	Common	T_MSG_TOURNAMENT_045,T_TOUR_JOIN_01	文案:T_MSG/T_TOUR · 資產:TOUR	evidence-only	opcodes,text
+10023	—	—	—	—	0	—	Common,GameLogic,VSLogic	T_MSG_SHOUT_007	文案:T_MSG	evidence-only	dispatch,opcodes,text
+10024	—	—	—	—	0	—	Common	T_MSG_TOURNAMENT_045,T_TOUR_JOIN_01	文案:T_MSG/T_TOUR · 資產:TOUR	evidence-only	dispatch,opcodes,text
 11000	C→S	C2S_NEXT_TM_ROUND_INFO_REQ	PacketDef.h:579	—	0	—	—	—	名:C2S_NEXT_TM_ROUND_INFO_REQ	named-only	headers
 11001	S→C	S2C_NEXT_TM_ROUND_INFO_RES	PacketDef.h:580	—	0	—	—	—	名:S2C_NEXT_TM_ROUND_INFO_RES	named-only	headers
 11002	C→S	C2S_CREATE_TM_TEAM_REQ	PacketDef.h:581	—	0	—	—	—	名:C2S_CREATE_TM_TEAM_REQ	named-only	headers
@@ -1241,8 +1245,8 @@ id	direction	names	names_src	header_fields	send_sites	body_kinds	recv_layers	tex
 15001	—	—	—	—	1	len-formula	—	—	呼層:CInterfaceLayer_Login	evidence-only	bodies,lanes,opcodes
 15003	—	—	—	—	5	arr[1],const,len-formula,this+872	—	T_URL_VACCINE_DOWN	文案:T_URL · 送層:CFrameTask/CInterfaceLayer_Popup · 呼層:CIMEWnd/CInterfaceLayer_Popup	evidence-only	bodies,lanes,opcodes,text
 15004	—	—	—	—	1	empty	—	—	呼層:CInterfaceLayer/CInterfaceLayer_Room	evidence-only	bodies,lanes,opcodes
-15005	—	—	—	—	0	—	Common,GameLogic,VSLogic	—	收域:Common/GameLogic/VSLogic	evidence-only	opcodes
-15006	—	—	—	—	0	—	Common,GameLogic,VSLogic	—	收域:Common/GameLogic/VSLogic	evidence-only	opcodes
+15005	—	—	—	—	0	—	Common,GameLogic,VSLogic	—	收域:Common/GameLogic/VSLogic	evidence-only	dispatch,opcodes
+15006	—	—	—	—	0	—	Common,GameLogic,VSLogic	—	收域:Common/GameLogic/VSLogic	evidence-only	dispatch,opcodes
 15007	—	—	—	—	1	chain	—	—	呼層:CInterfaceLayer_Mission/CLogicLayer_VSLobby	evidence-only	bodies,lanes,opcodes
 15008	—	—	—	—	0	—	VSLogic	—	收域:VSLogic	evidence-only	dispatch,opcodes
 15009	—	—	—	—	1	chain	—	—	呼層:CInterfaceLayer/CInterfaceLayer_Mission	evidence-only	bodies,lanes,opcodes

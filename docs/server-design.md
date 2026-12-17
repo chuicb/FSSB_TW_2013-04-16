@@ -122,7 +122,7 @@
 
 - 房間 `Open → Preparing → Locked → InMatch → Resetting → Open / Closed`。單一房間有一條命令佇列與遞增 `revision`。每個命令核對角色、房間、席位及預期版本。人員、隊伍、場地或規則變更重置相關 ready；鎖房後禁止加入、換隊與裝備變更。空房關閉。房主離開是移交或解散的明確事件，不能默認房主等於場上 Host。
 - `Locked` 時固定參賽者、隊伍、席位、規則版本、角色配置和場地映射，建立唯一 `matchId`。若有人離開、載入超時、傳輸模式不可用或準備失效，在開賽前取消這次嘗試，回 `Preparing`，不產生勝負。
-- 比賽 `Created → Starting → Running → PendingResult → Settled`。開始、結束和結算皆需一致的參賽快照與版本。`Aborted` 是不發獎的終態；互相矛盾、來源未驗證或缺證據的結果進 `Disputed`，不得自動落成勝負。只有經審核的決策可從 `Disputed` 回 `PendingResult` 或轉 `Aborted`。**主線 `6025` 表示有開局處理；`7052` 只證明結果顯示路徑，不構成權威計分證明。** 遊戲層 S→C 路由圖（R102，[peer.md §17](peer.md)）：VSLogic 泵 221 碼中房間族 21 碼（6017/6025/6026/6030/6033/6041/6047/6054-6057/6076/6084/6110/6132/6142/6144/6146/6171/6186/6222）全 delegate 內嵌房間子層，比賽流另有專屬臂 6039/6077/6082/6122/6140——服務端比賽狀態機的訊號面以此表為準。
+- 比賽 `Created → Starting → Running → PendingResult → Settled`。開始、結束和結算皆需一致的參賽快照與版本。`Aborted` 是不發獎的終態；互相矛盾、來源未驗證或缺證據的結果進 `Disputed`，不得自動落成勝負。只有經審核的決策可從 `Disputed` 回 `PendingResult` 或轉 `Aborted`。**主線 `6025` 表示有開局處理；`7052` 只證明結果顯示路徑，不構成權威計分證明。** 遊戲層 S→C 路由圖（R102–R103，[peer.md §17](peer.md)）：VSLogic 泵 221 碼中房間族 21 碼（6017/6025/6026/6030/6033/6041/6047/6054-6057/6076/6084/6110/6132/6142/6144/6146/6171/6186/6222）全 delegate 內嵌房間子層，比賽流另有專屬臂 6039/6077/6082/6122/6140；GameLogic 泵 sub_A28430 雙樹 79 碼（v20/v13 rebase switch 表，臂內參數自證絕對碼；15010/8805/3514 經 LABEL_53 轉發 Common sub_5ECE70 61 碼共享核）——服務端比賽狀態機的訊號面以此表為準。
 - `HostAdapter` 只交換已驗證的領域事件。先以測試用事件模型驗證序列及取消，不預設客戶端 Host 可受信、不預設自建伺服器負責模擬物理。時序、主機遷移、同步精度及故障判定是進入真實整合前的獨立研究項目。
 - 觀戰 `Detached → WaitingSnapshot → Following → Detached`，獨立副線，限定觀看者和對局。快照有 `matchId`、版本和序列；未取得基底前不套用增量，過期或換場需重新取得。副線關閉不觸發比賽結算。這些是內部欄位，不假設 `9005` 已帶齊。
 
@@ -531,7 +531,7 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 | `src/wire.ts` | TCPWire 逐位元移植（encode_c/s＋decode_c/s＋body XOR 尾 8/4/3/2/1＋雙流 tag 計數＋key 演化） | 主向量 `encodeC(1003,010203)=cdfa888c11881212101312`；7 測 |
 | `src/protocol.ts` | 控制碼 10/11/12（flows.md §7.1）、GAMEKEY、消息 ID 全流（認證/房/聊/邀/離）、_ID128 雙值註記 | 五標頭＋仲裁表 |
 | `src/generated/parsers.ts` | **C→S 解碼描述**（gen_parsers.py：outbound-fills 機械普查→46 碼/145 欄/形狀變體） | 產生器測鎖＋bun 5 測 |
-| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**73 碼嚴謹子集**——R62 三重嚴謹化後） | 產生器測鎖＋bun 5 測 |
+| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**99 碼**佈局序列——R62 三重嚴謹化後覆蓋隨分派全表擴充） | 產生器測鎖＋bun 5 測 |
 | `src/decode.ts` | C→S 執行期解碼（變體雙權評分：欄合身數＋extent） | 1003 雙形實測 |
 | `src/encode.ts` | S→C 編碼（wire 序填裝、計數/尺寸拒收） | 3002 讀序實測 |
 | `src/auth.ts` | 1003 雙形解析（205B 形 UserID@70/UKey@85、135B 形 GAMEKEY@0+UserID@66） | R54 仲裁序＋4 測 |

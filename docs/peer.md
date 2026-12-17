@@ -457,19 +457,20 @@ type-2 分歧的讀法因命名而深化：Room/VSLobby 形＝更新 `{iChief, 1
 `(..., (unsigned )?__int16 a2, int *<buf>, (unsigned )?__int16 a4)`（buffer 參數名
 `a3`/`Src` 等變體）。自動發現 **30 個分派器定義**；`dispatch_table.py` 逐體抽取
 頂層分支（`a2 == N` 比較樹＋`switch (a2)` 表，嵌套 switch 去雜），共
-**1,334 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)
-（推式 1,113＋拉式泵 VSLogic 221）。
+**1,474 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)
+（推式 1,174＝舊推式 1,113＋Common 61；拉式泵 300＝VSLogic 221＋GameLogic 79）。
 每列記錄分支首個含 buffer 引數之呼叫（無者取末呼）為主要餵入/處理函數。
 
 **核心泵**（列數／定義行）：SpecialTeamList 174（`sub_867CB0`@L615971）、
-Room 107（`sub_80D250`@L576310）、Lobby 96（`sub_6F4690`@L454251）、
-ClubManage 92、VSLobby 88（`sub_A879E0`@L868888）、共享核 80
+GameLogic 79（`sub_A28430`@L825938）、Room 107（`sub_80D250`@L576310）、
+Lobby 96（`sub_6F4690`@L454251）、ClubManage 92、VSLobby 88（`sub_A879E0`@L868888）、
+共享核 80、Common 61（`sub_5ECE70`@L339144）
 （`sub_5EB290`/`sub_5ECE70` 系——Mission `sub_ADC410` 等純轉發體）、
 ClubLobby 58、MyItemShop 47、TournamentMatchList 26（`sub_8B7850`@L652311）。
 GamePlayGround `sub_982800`@L747685 非消息碼分派：`switch (v26)` 子碼 1/2/3
 （全量拷貝／iChief 15B+4B／15B 移除→`sub_981FE0`）。
 
-**拉式泵（queue-pull，R102 補全）**——第二種泵架構：簽名 `(..., int a2)`、
+**拉式泵（queue-pull，R102–R103 補全）**——第二種泵架構：簽名 `(..., int a2)`、
 自 `sub_C6E6A0(&v8, &v5, (char *)Src)` 離隊（w16 碼→v8、長→v5、8KB body→Src）
 後路由。**VSLogic `sub_A60CD0`**@L850040（遊戲層主泵）：214 個 switch case
 ＋7 個即動 `==` 單立臂＝**221 列**，三路由——**131 碼→`delegate#62.vf172`**
@@ -480,8 +481,21 @@ GamePlayGround `sub_982800`@L747685 非消息碼分派：`switch (v26)` 子碼 1
 比賽流專屬臂：6039→`sub_A6C560`、6077→`sub_A65CA0`、6082→`sub_A72F90`、
 6122→`sub_A71A60`、6140→`sub_A65D30`、6009→`sub_A72440`、6007→`sub_A6C920`。
 `LABEL_96`＝`sub_A70070`（15010/15005-15006 經此）；`LABEL_171`＝迴圈續行
-（drop）。Common `sub_5ECE70`（`__int16 *` 緩衝簽名、推式）與 GameLogic
-`sub_A28430`（拉式、選擇子 v30→v20）尚未入表——已知缺口待後輪。
+（drop）。**GameLogic `sub_A28430`**@L825938（R103）：do-while 雙泵——
+`sub_C6E6A0(&v30,&v28,Src)` 一輪 dequeue 餵兩棵路由樹（樹1 v20、樹2 v13
+同碼 v30；`*((_DWORD *)v21+88)!=1` 閘），LABEL_59@L826121＝樹2 入口，
+**79 列**（樹1 16＋樹2 63）。**rebase switch 表**（`vN -= K` 後緊隨 switch，
+臂內處理器參數明傳絕對碼自證——case 182→`sub_A2F3D0(...,6381,...)`＝6199+182）：
+v20−6199@L826031（case 0/23/182/184/191＝6199/6222/6381/6383/6390）、
+v13−8204@L826202（case 76→8280、201→8405 自證）／−7019@L826321（44→7063、
+52→7071）／−6017@L826379（42→6059、67→6084、93→6110）三段。
+LABEL_53@L826090＝vf44(v21+221)→#5/#52/#60 活者（sub_5FBBC0 模式分流）→
+`sub_5ECE70` 轉發；15010/8805/3514→`fwd:sub_5ECE70(#5/#52/#60)`。
+複合/範圍臂 doc-only（同下表紅線）：15005-15006+9303+9450（`||`）、
+6758/6760（`||`）、1501-1503（範圍）。**Common `sub_5ECE70`**@L339144
+（R103）＝推式、`__int16 *Src` 緩衝簽名（推式 **61 列**＝50 case＋11 即動
+== 單立臂；8805/6084＝`(*this)[36/49]` 虛表呼、8302＝unknown_libname_180
+留空同推式慣例）。
 
 **拉式泵比較臂（條件 verbatim、不猜入列）**——`switch` 表之外的
 if 比較樹臂逐碼判讀（紅線：合取/範圍臂不代數枚舉）：

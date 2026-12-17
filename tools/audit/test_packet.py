@@ -1230,6 +1230,60 @@ class DispatchTableTest(TestCase):
         for doc_only in ('1032', '3012', '4006', '5061', '9445', '12002'):
             self.assertNotIn(doc_only, codes)
 
+    def test_gamelogic_pump_rows(self):
+        """R103: queue-pull pump sub_A28430 (GameLogic) — dual tree: v20
+        then v13 (LABEL_59), REBASED switch tables self-validated by the
+        handler's explicit code argument (case 182 -> sub_A2F3D0(..., 6381,
+        ...) = 6199+182)."""
+        pump = [r for r in self.tsv[1:] if r.startswith('GameLogic\t')]
+        self.assertEqual(len(pump), 79)
+        by = {r.split('\t')[3]: r.split('\t')[4] for r in pump}
+        # v20 tree (rebase v20 -= 6199 @826031): case 0/23/182/184/191
+        self.assertEqual(by['6199'], 'sub_A3DFC0')
+        self.assertEqual(by['6222'], 'sub_5FBBC0')   # #5/#52/#60 by mode
+        self.assertEqual(by['6381'], 'sub_A2F3D0')   # arm arg asserts 6381
+        self.assertEqual(by['6383'], 'sub_A2F4D0')   # arm arg asserts 6383
+        self.assertEqual(by['6390'], 'sub_A2F650')   # arm arg asserts 6390
+        self.assertEqual(by['6036'], 'vf432')        # vf fallback
+        self.assertEqual(by['3514'], 'fwd:sub_5ECE70(#5/#52/#60)')
+        self.assertEqual(by['15010'], 'fwd:sub_5ECE70(#5/#52/#60)')
+        self.assertEqual(by['1004'], 'sub_A37FD0')
+        self.assertIn('v20 -= 6199;', self.lines[826031])
+        self.assertIn('LABEL_53:', self.lines[826090])
+        # v13 tree (LABEL_59): rebases 8204/7019/6017 — each group carries
+        # at least one arm whose handler arg states the absolute code
+        self.assertEqual(by['8280'], 'sub_A2C910')   # 8204+76 (arg 8280)
+        self.assertEqual(by['8405'], 'sub_A2C910')   # 8204+201 (arg 8405)
+        self.assertEqual(by['7063'], 'sub_A2D2A0')   # 7019+44 (arg 7063)
+        self.assertEqual(by['7071'], 'sub_A2A940')   # 7019+52 (arg 7071)
+        self.assertEqual(by['6059'], 'sub_A2FC10')   # 6017+42 (arg 6059)
+        self.assertEqual(by['6084'], 'sub_A3D320')   # 6017+67 (arg 6084)
+        self.assertEqual(by['6110'], 'sub_A2A7F0')   # 6017+93 (arg 6110)
+        self.assertEqual(by['6017'], 'vf328')
+        self.assertEqual(by['5002'], 'vf264')
+        self.assertEqual(by['3008'], 'sub_A2D5E0')
+        self.assertIn('v13 -= 8204;', self.lines[826202])
+        self.assertIn('v13 -= 7019;', self.lines[826321])
+        self.assertIn('v13 -= 6017;', self.lines[826379])
+        # compound / range compare arms stay doc-only (peer.md §17)
+        for doc_only in ('6758', '6760', '9450', '15005', '15006'):
+            self.assertNotIn(doc_only, by)
+
+    def test_common_push_rows(self):
+        """R103: push-style dispatcher sub_5ECE70 (Common; ``__int16 *Src``
+        buffer signature) — 50 switch cases + 11 == literals = 61 rows."""
+        rows = [r for r in self.tsv[1:] if r.startswith('Common\t')]
+        self.assertEqual(len(rows), 61)
+        by = {r.split('\t')[3]: r.split('\t')[4] for r in rows}
+        self.assertEqual(by['1503'], 'sub_602ED0')
+        self.assertEqual(by['3514'], 'sub_5EDA10')
+        self.assertEqual(by['15010'], 'sub_5F4970')
+        self.assertEqual(by['1004'], 'sub_5F0CD0')
+        self.assertEqual(by['8280'], 'sub_5EE800')
+        self.assertEqual(by['8805'], '')   # (*this)[36] virtual call
+        self.assertEqual(by['8302'], '')   # unknown_libname_180
+        self.assertEqual(by['6084'], '')   # (*this)[49] virtual call
+
     def test_line_anchors(self):
         rows = {r.split('\t')[3]: r.split('\t')[2] for r in self.tsv[1:]
                 if r.startswith('CInterfaceLayer_Room\t')}
@@ -1381,7 +1435,7 @@ class ChatFamilyTest(TestCase):
         tsv = (root / 'docs' / 'generated' / 'dispatch-layers.tsv').read_text(
             encoding='utf-8')
         rows = [r for r in tsv.splitlines()[1:] if r.split('\t')[3] == '5002']
-        self.assertEqual(len(rows), 18)  # +VSLogic pump row (R102)
+        self.assertEqual(len(rows), 19)  # +VSLogic pump (R102) +GameLogic (R103)
         self.assertIn('sub_70C350', tsv)
         self.assertIn('sub_819DD0', tsv)
 
@@ -1751,7 +1805,7 @@ class PacketSemanticsTest(TestCase):
 
     def test_coverage_shape(self):
         rows = self.tsv.splitlines()
-        self.assertEqual(len(rows) - 1, 1284)  # union IDs (5 sources, +VSLogic R102)
+        self.assertEqual(len(rows) - 1, 1288)  # union IDs (+VSLogic R102, +GameLogic/Common R103)
         named = sum(1 for r in rows[1:] if r.split('\t')[2] != '—')
         self.assertEqual(named, 489)               # legacy-named IDs
         multi = sum(1 for r in rows[1:] if ',' in r.split('\t')[2])
@@ -1759,7 +1813,7 @@ class PacketSemanticsTest(TestCase):
         fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
         self.assertEqual(fields, 100)              # header field comments
         purpose = sum(1 for r in rows[1:] if r.split('\t')[9] != '—')
-        self.assertEqual(purpose, 1284)            # full purpose coverage
+        self.assertEqual(purpose, 1288)            # full purpose coverage
         blank = sum(1 for r in rows[1:] if r.split('\t')[11] == '—')
         self.assertEqual(blank, 0)                 # every ID has >=1 source
 

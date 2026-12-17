@@ -2,20 +2,20 @@
 
 [主線索引](opcodes.md) · [舊名聯查](legacy-ids.md) · [文案交集](packet-text.md) · [出站 body](outbound-bodies.tsv via ../tcp.md) · [總樞紐](../packet.md)
 
-聯合 1284 個 ID：舊標頭命名 **489**（五標頭 825 行定義，其中 **100** 帶欄位/沿革註解）、出站組裝 410、入站分派 713、Asset 文案相關 309。每一 ID 的名稱來源（檔:行）、標頭欄位註解、組裝站、body 形、收方層、文案鍵、交叉狀態皆在 [packet-semantics.tsv](packet-semantics.tsv)。
+聯合 1288 個 ID：舊標頭命名 **489**（五標頭 825 行定義，其中 **100** 帶欄位/沿革註解）、出站組裝 410、入站分派 726、Asset 文案相關 309。每一 ID 的名稱來源（檔:行）、標頭欄位註解、組裝站、body 形、收方層、文案鍵、交叉狀態皆在 [packet-semantics.tsv](packet-semantics.tsv)。
 
 ## 交叉狀態分佈
 
 | 狀態 | 數 | 義 |
 | --- | --- | --- |
-| evidence-only | 795 | 僅線上證據（台版新碼或舊名缺列） |
-| named+evidence | 221 | 舊名方向與線上證據吻合（名實對號） |
-| named-only | 165 | 僅見舊名（台版無收送證據） |
-| named+evidence+multi-name | 34 | 舊名方向與線上證據吻合（名實對號） |
+| evidence-only | 799 | 僅線上證據（台版新碼或舊名缺列） |
+| named+evidence | 222 | 舊名方向與線上證據吻合（名實對號） |
+| named-only | 164 | 僅見舊名（台版無收送證據） |
+| named+evidence+multi-name | 36 | 舊名方向與線上證據吻合（名實對號） |
 | named+one-side | 18 | 命名＋單向證據（另一向未見） |
 | named+bidir-evidence | 15 | 命名＋收送雙向證據 |
-| named-only+multi-name | 10 | 僅見舊名（台版無收送證據） |
 | named+alias+multi-name | 10 | 同 ID 多名（跨標頭別名組） |
+| named-only+multi-name | 8 | 僅見舊名（台版無收送證據） |
 | named+other-dir | 6 | 非 C2S/S2C 方向命名（場上/中繼） |
 | named+bidir-evidence+multi-name | 5 | 命名＋收送雙向證據 |
 | named+one-side+multi-name | 3 | 命名＋單向證據（另一向未見） |
@@ -50,8 +50,8 @@
 | 6500–6599 | 2 | 14 | 6500=H2C_AI_CHARACTER;6501=H2C_AI_STATEFIX | Host AI 場上族（6500=H2C_AI_CHARACTER 命名） |
 | 6600–6699 | 20 | 0 | 6600=H2C_PG_PLAYSCENE_FULL;6601=H2C_PG_PLAYSCENE | — |
 | 6700–6799 | 5 | 60 | 6702=C2H_PG_GOALIN;6703=C2H_PG_GOALREQ | 場上動作族（6702=C2H_PG_GOALIN 命名） |
-| 6800–6899 | 0 | 53 | — | 遊戲內狀態/UI 事件族（6835 累加包、6895/6896 UserList、6863 BG（peer.md §20、flows.md）） |
-| 7000–7099 | 41 | 25 | 7001=S2C_QUARTER_START;7003=C2S_EXTRA_QUARTER_START | 節次流程族（7001=S2C_QUARTER_START 命名） |
+| 6800–6899 | 0 | 54 | — | 遊戲內狀態/UI 事件族（6835 累加包、6895/6896 UserList、6863 BG（peer.md §20、flows.md）） |
+| 7000–7099 | 41 | 26 | 7001=S2C_QUARTER_START;7003=C2S_EXTRA_QUARTER_START | 節次流程族（7001=S2C_QUARTER_START 命名） |
 | 7100–7199 | 8 | 4 | 7101=C2S_EXIT_TRAINING_REQ;7102=S2C_EXIT_TRAINING_RES | — |
 | 7200–7299 | 4 | 0 | 7201=S2C_POSITION_SELECT_REQ;7202=C2S_POSITION_SELECT_RES | — |
 | 7300–7399 | 8 | 0 | 7301=S2C_TEAM_INFO_IN_ROOM;7302=C2S_TEAM_INFO_IN_ROOM | — |
@@ -59,7 +59,7 @@
 | 8000–8099 | 34 | 29 | 8001=C2S_WAIT_TEAM_LIST_REQ;8002=S2C_WAIT_TEAM_LIST_RES | 房間等待/隊伍族（8001=C2S_WAIT_TEAM_LIST_REQ 命名） |
 | 8100–8199 | 6 | 1 | 8100=C2S_GET_DUPLICATION_GAMEID_REQ;8101=S2C_GET_DUPLICATION_GAMEID_RES | — |
 | 8200–8299 | 0 | 19 | — | Room AI 族（收層證據）（分派層 Room_AI） |
-| 8300–8399 | 0 | 55 | — | 商店/帳戶族（收層證據）（分派層 ItemShop/SkillShop/MyItemShop） |
+| 8300–8399 | 0 | 56 | — | 商店/帳戶族（收層證據）（分派層 ItemShop/SkillShop/MyItemShop） |
 | 8400–8499 | 0 | 39 | — | 商店/帳戶族（收層證據）（分派層 ItemShop/SkillShop/MyItemShop） |
 | 8500–8599 | 0 | 11 | — | — |
 | 8600–8699 | 0 | 15 | — | 賽事錦標族（收層證據）（分派層 TOTournamentWholeList／TournamentMatchList） |
@@ -100,5 +100,5 @@
 * 名稱為**舊標頭行為級語意**（請求/回應/事件名），可作伺服器 API 命名；數值/規則語意不推測（紅線：遊戲語意不猜）。
 * 同 ID 多名（別名組）表示舊標頭跨用途複用——台版用途須以線上證據為準，不以單名代全。
 * 「僅線上證據」＝台版新碼或舊名缺列（legacy-ids.md「台表未列」不證實不存在）；「僅見舊名」＝此端無收送證據。
-* 語意覆蓋：**1284/1284**（含至少一項證據令牌）；餘 0 碼無名/文案/族/帶例資證，依紅線**留白**（不臆造用途）。
+* 語意覆蓋：**1288/1288**（含至少一項證據令牌）；餘 0 碼無名/文案/族/帶例資證，依紅線**留白**（不臆造用途）。
 * 文案鍵為**同函式共現**線索（packet-text.md 方法論），非執行路徑證明。

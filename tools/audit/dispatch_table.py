@@ -55,16 +55,29 @@ EXTRA = [
     ('CLogicLayer_GamePlayGround', 'sub_982800', 747685, 'v26', 'a3'),
 ]
 
-# queue-pull pumps: (layer, fn, def-line-1based, code var, body var)
-PULL_EXTRA = [
-    ('VSLogic', 'sub_A60CD0', 850040, 'v8', 'Src'),
+# pump / push extras not matched by DEF_RE:
+#   (kind, layer, fn, def-line-1based, subjects, body var, label tokens)
+# ``pull``  = queue-pull pump: sub_C6E6A0(&code, &len, body) then route.
+#             A function can carry two dispatch trees over the same dequeue
+#             (GameLogic: v20 tree then v13 tree at LABEL_59).  Switch tables
+#             may be REBASED (``v20 -= 6199; switch (v20)`` -> case 0 = code
+#             6199); the offset applies to the switch that follows the
+#             subtract statement on the same variable.  Rebase groups are
+#             self-validated: arms pass the absolute code to their handler
+#             (e.g. case 182 -> sub_A2F3D0(..., 6381, ...) = 6199+182).
+# ``push``  = push-style dispatcher with a buffer pointer type DEF_RE misses
+#             (``__int16 *Src``).
+# label tokens are grounded in the label bodies (pinned in test_packet.py).
+EXTRA = [
+    ('pull', 'VSLogic', 'sub_A60CD0', 850040, ('v8',), 'Src',
+     {'LABEL_133': 'delegate#62.vf172', 'LABEL_96': 'sub_A70070',
+      'LABEL_171': 'drop'}),
+    ('pull', 'GameLogic', 'sub_A28430', 825938, ('v20', 'v13'), 'Src',
+     {'LABEL_53': 'fwd:sub_5ECE70(#5/#52/#60)', 'LABEL_59': 'tree2'}),
+    ('push', 'Common', 'sub_5ECE70', 339144, ('a2',), 'Src', {}),
+    ('push', 'CLogicLayer_GamePlayGround', 'sub_982800', 747685,
+     ('v26',), 'a3', {}),
 ]
-# shared-tail label -> route token (label bodies pinned in test_packet.py)
-PULL_LABELS = {
-    'LABEL_133': 'delegate#62.vf172',
-    'LABEL_96': 'sub_A70070',
-    'LABEL_171': 'drop',
-}
 CASE_ANY_RE = re.compile(r'case (0x[0-9A-Fa-f]+u?|\d+u?):')
 GOTO_RE = re.compile(r'goto (LABEL_\d+)')
 
@@ -82,8 +95,6 @@ def discover(lines: list[str]) -> list[tuple[str, str, int, str, str]]:
         if m:
             cls = (m.group(1) or 'free_')[:-2] if m.group(1) else 'free_fn'
             out.append((cls, m.group(2), i, 'a2', m.group(3)))
-    for cls, fn, start, subject, buf in EXTRA:
-        out.append((cls, fn, start, subject, buf))
     out.sort(key=lambda t: t[2])
     return out
 
@@ -144,16 +155,21 @@ def entries(lines: list[str], start: int, end: int, subject: str, buf: str):
 
 
 def pump_entries(lines: list[str], start: int, end: int,
-                 subj: str, buf: str) -> list[tuple[int, str, str]]:
-    """One row per routed code of a queue-pull pump (VSLogic sub_A60CD0).
+                 subjects: tuple[str, ...], buf: str,
+                 labels: dict[str, str]) -> list[tuple[int, str, str]]:
+    """One row per routed code of a queue-pull pump.
 
     Case labels (decimal or hex, optional ``u`` suffix) fall through to a
-    shared arm; every label of the group shares the arm action.  Singleton
-    ``== N`` compare arms with an immediate call/goto action are rows too;
-    compound (|| / &&) and range conditions are deliberately left to the
-    verbatim table in docs/peer.md §17.  Handler tokens: first ``sub_`` call
-    in the arm, else the PULL_LABELS resolution of the arm's goto, else
-    ``drop`` when the arm ends the loop (no action).
+    shared arm; consecutive labels with no body lines between them share the
+    arm action.  Switch tables on a REBASED subject (``vN -= K; switch
+    (vN)``) get code = label + K (self-validated by handler args in the
+    source).  Singleton ``== N`` compare arms with an immediate action are
+    rows too; compound (|| / &&) and range conditions are documented
+    verbatim in docs/peer.md §17 instead of being guessed into rows.
+    Handler tokens: first ``sub_`` call in the arm, else the labels
+    resolution of the arm's goto / label body, else ``vfN`` for a lone
+    virtual call ``(*vX + N)(...)``, else ``drop``.  The arm accumulates
+    until a terminal (break / return / goto) or the next code label.
     """
     rows: list[tuple[int, str, str]] = []
 
@@ -165,12 +181,21 @@ def pump_entries(lines: list[str], start: int, end: int,
         for ln in arm:
             m = GOTO_RE.search(ln)
             if m:
-                return PULL_LABELS[m.group(1)]
+                return labels[m.group(1)]
+            lm = re.match(r'\s*(LABEL_\d+):', ln)
+            if lm:
+                return labels[lm.group(1)]
+        for ln in arm:
+            vm = re.search(r'\+ (\d+)\)\)\(', ln)
+            if vm:
+                return 'vf' + vm.group(1)
         return 'drop'
 
     codes: list[tuple[int, str]] = []   # (line, code-decimal)
     arm: list[str] = []
-    switch_on = ''
+    switch_subj = ''
+    pending_rebase = {subj: 0 for subj in subjects}
+    active_rebase = 0
 
     def flush() -> None:
         nonlocal codes, arm
@@ -181,41 +206,61 @@ def pump_entries(lines: list[str], start: int, end: int,
         codes = []
         arm = []
 
-    act_re = re.compile(r'\b(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\(|return\b)')
+    act_re = re.compile(
+        r'(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\(|return\b|\+ \d+\)\)\()')
     for i in range(start, end):
         line = lines[i]
         if line.strip().startswith('switch ('):
-            switch_on = line
-        m = CASE_ANY_RE.search(line) if subj in switch_on else None
-        if m:
-            codes.append((i, str(int(m.group(1).rstrip('u'), 0))))
+            switch_subj = ''
+            active_rebase = 0
+            for subj in subjects:
+                if subj in line:
+                    switch_subj = subj
+                    active_rebase = pending_rebase[subj]
+                    pending_rebase[subj] = 0
+                    break
             continue
-        cm = re.search(re.escape(subj) + r' == (\d+)', line)
-        if cm and '||' not in line and '&&' not in line:
+        rm = re.match(r'\s*(\w+) -= (\d+);', line)
+        if rm and rm.group(1) in pending_rebase:
+            pending_rebase[rm.group(1)] = int(rm.group(2))
+            continue
+        m = CASE_ANY_RE.search(line) if switch_subj else None
+        if m:
+            if codes and arm:
+                flush()
+            codes.append((i, str(int(m.group(1).rstrip('u'), 0) + active_rebase)))
+            continue
+        hit = False
+        for subj in subjects:
+            cm = re.search(re.escape(subj) + r' == (\d+)', line)
+            if not cm or '||' in line or '&&' in line:
+                continue
+            hit = True
             after = line[cm.end():]
             act = ''
             am = re.search(r'\) ?(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\()', after)
             if am:
-                act = am.group(1)
+                act = action_of([after])
             elif after.rstrip().endswith(')') and i + 1 < end:
                 nxt = lines[i + 1].strip()
                 if nxt == '{' and i + 2 < end:
                     nxt = lines[i + 2].strip()
-                nm = re.match(r'(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\()', nxt)
-                if nm and not nxt.startswith(('||', '&&')):
-                    act = nm.group(1)
+                lm = re.match(r'(LABEL_\d+):', nxt)
+                if lm:
+                    act = labels[lm.group(1)]
+                elif not nxt.startswith(('||', '&&')) and act_re.search(nxt):
+                    act = action_of([nxt])
             if act:
-                codes.append((i, cm.group(1)))
-                arm = [act]
-                flush()
-                continue
+                rows.append((i, cm.group(1), act))
+            break
+        if hit:
+            continue
         if codes:
-            am = act_re.search(line)
-            if am and line.strip() != 'return result;':
-                arm = [line]
+            if line.strip() in ('break;', 'return;') or GOTO_RE.search(line):
+                arm.append(line)
                 flush()
-            elif line.strip() in ('break;', 'return;'):
-                flush()
+            elif line.strip() != 'return result;':
+                arm.append(line)
     flush()
     return rows
 
@@ -223,15 +268,20 @@ def pump_entries(lines: list[str], start: int, end: int,
 def build() -> str:
     lines = [''] + SOURCE.read_text(encoding='utf-8', errors='replace').split('\n')
     rows = ['layer\tfunction\tline\tcode\thandler']
-    pumps = {(fn) for _l, fn, _s, _v, _b in PULL_EXTRA}
+    extras = {(fn): (kind, subj, labels)
+              for kind, _l, fn, _s, subj, _b, labels in EXTRA}
     found: list[tuple[str, str, int, str, str]] = discover(lines)
-    for layer, fn, start, subj, buf in PULL_EXTRA:
+    for kind, layer, fn, start, subj, buf, labels in EXTRA:
         found.append((layer, fn, start, subj, buf))
     found.sort(key=lambda t: t[2])
     for cls, fn, start, subject, buf in found:
         s, e = body_range(lines, start)
-        if fn in pumps:
-            got = pump_entries(lines, s, e, subject, buf)
+        if fn in extras:
+            kind, subj, labels = extras[fn]
+            if kind == 'pull':
+                got = pump_entries(lines, s, e, subj, buf, labels)
+            else:
+                got = entries(lines, s, e, subj[0], buf)
         else:
             got = entries(lines, s, e, subject, buf)
         for line, code, handler in got:
