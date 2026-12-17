@@ -1,77 +1,86 @@
 /**
- * 3002 (S2C_ROOM_INFO) list framing — the full sub_709E00 assignment map
- * (packet-layout-audit.md §8.6):
+ * 3002 case-1/2 room ROW frame (correction #9, R101). Verbatim source:
+ * sub_709E00 head reads v110=*a2, v111=a2[1] (the case), cursor a2+2;
+ * cases 1/2 share the row arm (lobby-lists.md read-VA table, input
+ * offsets include the 8B preamble). ONE frame = ONE room row:
  *
- *   [branch preamble: 2–4 dwords, conditional]  ← zeroed here (kept length)
- *   [header object chain 91B]:
- *     dw4@0; cp33 name@4; cp17@37; dw4@54; dw4 COUNT@58; dw4@62; dw4@66;
- *     dw4@70; byte1@74; dw4@78; dw4@82; dw4@86; w2@90; w2@92
- *   [N × entry 10B]: dw4 →v109[3i+20]; w2 →v109[3i+21]; dw4 →v109[3i+22]
+ *   [dw v110@0][dw case@4 = 1|2]
+ *   row@8 (91B):
+ *     dw4@0   狀態圖／單選 (state icon — asset-mapped, honest 0)
+ *     cp33@4  房名 (room name)
+ *     cp17@37 第二字串／18 (second string — no source, honest empty)
+ *     dw4@54  列鍵／房號 (row key = room number)
+ *     dw4@58  人數 n (occupied slot count)
+ *     dw4@62  容量圖分支 (capacity icon branch — asset-mapped)
+ *     dw4@66  未定
+ *     dw4@70  練習圖分支 (practice icon branch)
+ *     b1@74   觀戰圖 (spectate icon)
+ *     dw4@75  練習圖號 (practice icon number)
+ *     dw4@79  未定
+ *     dw4@83  未定
+ *     w2@87   人數統計 (players — §8.21 R91)
+ *     w2@89   觀戰統計 (watchers — §8.21 R91)
+ *   entries@91 (n × 10B wire, local stride 12):
+ *     dw4 側 (side = team slot)
+ *     w2  未定
+ *     dw4 位置圖號 (position icon number — asset-mapped)
  *
- * Count field = L464881 (`v109[15] = *(_DWORD *)Src` → for-cond).
- * The 172B blocks seen near the loop are qmemcpy UI-internal transfers
- * (widget sync), NOT wire data — the entry is exactly 10B (R62
- * correction of the earlier 1,046B claim).
- * The preamble width is branch-dependent in the client (2–4 dwords); the
- * encoder emits the maximal 4-dword form zeroed (the client's first three
- * reads v110/v111/v112 are unconditional; the 4th is the either-branch
- * state dword — exactly one is consumed).
+ * Total 99+10n (lobby-lists.md 輸入位移 verbatim). case 0 is a
+ * page-state arm ([dw v112][opt dw page]) — not a row.
  */
-export const PREAMBLE_DWORDS = 4;
-export const HEADER_CHAIN_LEN = 91;
-export const ENTRY_LEN = 10;
-export const COUNT_OFFSET = 58; // within the header chain
-
-export interface RoomEntry {
-  a: number; // dw4 → v109[3i+20]
-  b: number; // w2 → v109[3i+21]
-  c: number; // dw4 → v109[3i+22]
+export interface Slot3002 {
+  side: number; // 側 (dw4) — team slot, real per 6020 tracking
+  slot84: number; // w2 未定 (honest 0)
+  posIcon: number; // 位置圖號 (dw4) — asset icon number, honest 0
 }
 
-/** Real-data header fills (§8.6/§8.21 TRUE offsets) — the no-zero-fill
- * directive: every value is real (IDs, counts) or an honest empty. */
-export interface RoomHeaderStats {
-  channelId: number; // dw@54 = v109[14] ID slot (proven, §8.21)
-  name17: string; // cp17@37 second name block (17B)
-  counts: [number, number, number]; // dw@62/66/75 — real server counts
-  players: number; // w2@87 (v109[18] lo — real count)
-  watchers: number; // w2@89 (v109[18] hi — 0 = none, truthful)
+export interface RoomRow3002 {
+  v110: number; // dw@0 state-family key (unconsumed in the row arm)
+  stateIcon: number; // 狀態圖 (asset-mapped — honest 0)
+  name: string; // 房名 (cp33)
+  name17: string; // 第二字串 (cp17) — honest empty
+  roomNo: number; // 房號 (row key)
+  slots: Slot3002[]; // n member slots (人數 n = slots.length)
+  capacityIcon: number; // 容量圖分支 (asset-mapped)
+  undec66: number;
+  practiceBranch: number; // 練習圖分支
+  watchFlag: number; // 觀戰圖 (1B)
+  practiceIcon: number; // 練習圖號
+  undec79: number;
+  undec83: number;
+  players: number; // w2@87 real count
+  watchers: number; // w2@89 honest 0 (none tracked)
 }
 
-export function encodeRoomList(
-  name: string,
-  entries: RoomEntry[],
-  stats?: RoomHeaderStats,
-): Uint8Array {
-  const total =
-    PREAMBLE_DWORDS * 4 + HEADER_CHAIN_LEN + entries.length * ENTRY_LEN;
-  const body = new Uint8Array(total);
+export function encodeRoomRow3002(r: RoomRow3002): Uint8Array {
+  const n = r.slots.length;
+  const body = new Uint8Array(99 + 10 * n);
   const view = new DataView(body.buffer);
-  const headerOff = PREAMBLE_DWORDS * 4;
-  // name: NUL-padded 33B at chain@4
-  for (let i = 0; i < Math.min(name.length, 32); i++) {
-    body[headerOff + 4 + i] = name.charCodeAt(i);
+  view.setUint32(0, r.v110 >>> 0, true);
+  view.setUint32(4, 1, true); // case = 1 (row arm)
+  view.setUint32(8, r.stateIcon >>> 0, true);
+  for (let i = 0; i < 33 && i < r.name.length; i++) {
+    body[12 + i] = r.name.charCodeAt(i) & 0xff;
   }
-  if (stats) {
-    // TRUE chain offsets (sub_709E00 Src advances verbatim, §8.21):
-    // dw@54 = the ID slot (v109[14]) — real channel ID, never a stat.
-    view.setUint32(headerOff + 54, stats.channelId >>> 0, true);
-    view.setUint32(headerOff + 62, stats.counts[0] >>> 0, true);
-    view.setUint32(headerOff + 66, stats.counts[1] >>> 0, true);
-    view.setUint32(headerOff + 75, stats.counts[2] >>> 0, true);
-    for (let k = 0; k < 17 && k < stats.name17.length; k++) {
-      body[headerOff + 37 + k] = stats.name17.charCodeAt(k) & 0xff;
-    }
-    view.setUint16(headerOff + 87, stats.players & 0xffff, true);
-    view.setUint16(headerOff + 89, stats.watchers & 0xffff, true);
+  for (let i = 0; i < 17 && i < r.name17.length; i++) {
+    body[45 + i] = r.name17.charCodeAt(i) & 0xff;
   }
-  view.setUint32(headerOff + COUNT_OFFSET, entries.length, true);
-  let off = headerOff + HEADER_CHAIN_LEN;
-  for (const e of entries) {
-    view.setUint32(off, e.a >>> 0, true);
-    view.setUint16(off + 4, e.b & 0xffff, true);
-    view.setUint32(off + 6, e.c >>> 0, true);
-    off += ENTRY_LEN;
+  view.setUint32(62, r.roomNo >>> 0, true);
+  view.setUint32(66, n, true);
+  view.setUint32(70, r.capacityIcon >>> 0, true);
+  view.setUint32(74, r.undec66 >>> 0, true);
+  view.setUint32(78, r.practiceBranch >>> 0, true);
+  body[82] = r.watchFlag & 0xff;
+  view.setUint32(83, r.practiceIcon >>> 0, true);
+  view.setUint32(87, r.undec79 >>> 0, true);
+  view.setUint32(91, r.undec83 >>> 0, true);
+  view.setUint16(95, r.players & 0xffff, true);
+  view.setUint16(97, r.watchers & 0xffff, true);
+  for (let i = 0; i < n; i++) {
+    const off = 99 + 10 * i;
+    view.setUint32(off, r.slots[i]!.side >>> 0, true);
+    view.setUint16(off + 4, r.slots[i]!.slot84 & 0xffff, true);
+    view.setUint32(off + 6, r.slots[i]!.posIcon >>> 0, true);
   }
   return body;
 }

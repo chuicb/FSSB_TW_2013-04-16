@@ -142,29 +142,24 @@ describe('server e2e', () => {
     expect(authCmd).toBe(MSG.S2C_USERCERT_RESULT);
     expect(authCode).toBe(0);
 
-    // 5. room list 3001 → 3002 framed response (§8.6: preamble 4dws +
-    //    header 91B with count@58; empty list = count 0, no entries)
+    // 5. room list 3001 -> one 3002 room ROW per room (correction #9).
+    //    Empty list = zero frames (nothing to assert beyond silence).
     socket.write(wire.encodeC(MSG.C2S_REQ_ROOMLIST, new Uint8Array(0)));
-    const d4 = Date.now() + 5000;
-    let roomCmd = -1;
-    let roomLen = -1;
-    while (Date.now() < d4 && roomCmd < 0) {
-      await Bun.sleep(20);
-      if (buf.length >= 8) {
-        const got = wire.decodeS(buf);
-        if (got.status === 'ok') {
-          buf = buf.subarray(8 + got.body.length);
-          if (got.cmd === MSG.S2C_ROOM_INFO) roomCmd = got.cmd;
-          roomLen = got.body.length;
-          if (roomLen >= 4 * 4 + 58 + 4) {
-            const v = new DataView(got.body.buffer, got.body.byteOffset);
-            expect(v.getUint32(4 * 4 + 58, true)).toBe(0); // count=0
+    {
+      const quiet = Date.now() + 300;
+      let saw = false;
+      while (Date.now() < quiet) {
+        await Bun.sleep(20);
+        if (buf.length >= 8) {
+          const got = wire.decodeS(buf);
+          if (got.status === 'ok') {
+            buf = buf.subarray(8 + got.body.length);
+            if (got.cmd === MSG.S2C_ROOM_INFO) saw = true;
           }
         }
       }
+      expect(saw).toBe(false); // no rooms -> no row frames
     }
-    expect(roomCmd).toBe(MSG.S2C_ROOM_INFO);
-    expect(roomLen).toBe(4 * 4 + 91); // preamble + header chain only
 
     // 6. create room 3005 → 3006 (§8.7: kind@0=1, ErrorCode@8=0)
     const name = new Uint8Array(15);
@@ -380,6 +375,41 @@ describe('server e2e', () => {
       expect(nm).toBe('tester');
       expect(v.getUint32(23, true)).toBe(1);
       expect(v.getUint32(39, true)).toBe(0);
+    }
+
+    // 8d2. room list after create/join: one row frame (99+10n)
+    socket.write(wire.encodeC(MSG.C2S_REQ_ROOMLIST, new Uint8Array(0)));
+    const d7d2 = Date.now() + 5000;
+    let rrCmd = -1;
+    let rrBody: Uint8Array | null = null;
+    while (Date.now() < d7d2 && rrCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_ROOM_INFO) {
+            rrCmd = got.cmd;
+            rrBody = got.body;
+          }
+        }
+      }
+    }
+    expect(rrCmd).toBe(MSG.S2C_ROOM_INFO);
+    {
+      // one room with one member: 99+10 = 109B; case=1, 房名=court,
+      // 房號=1, n=1, slot side=1 (team changed in 8d)
+      expect(rrBody!.length).toBe(109);
+      const v = new DataView(rrBody!.buffer, rrBody!.byteOffset);
+      expect(v.getUint32(4, true)).toBe(1);
+      let nm = '';
+      for (let i = 0; i < 33 && rrBody![12 + i]; i++) {
+        nm += String.fromCharCode(rrBody![12 + i]!);
+      }
+      expect(nm).toBe('court');
+      expect(v.getUint32(62, true)).toBe(1); // 房號
+      expect(v.getUint32(66, true)).toBe(1); // 人數 n
+      expect(v.getUint32(99, true)).toBe(1); // 側 = team 1
     }
 
     // 8e. 32118 delivery report + 3003 signals survive (R98, C4 e2e)

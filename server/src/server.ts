@@ -17,11 +17,14 @@ import {
   encode6017Op1,
   encode6017Op2,
   encode6030,
-  encodeRoomList,
+  encodeRoomRow3002,
+  type RoomRow3002,
+  type Slot3002,
   encodeRoomPass6054,
-  type RoomEntry,
 } from './roomlist';
-import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
+import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult,
+  encodeStartGameRes6025,
+} from './roomflow';
 import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
 import {
@@ -124,34 +127,47 @@ handlers.set(MSG.C2S_REQ_USERCERT, (s, body) => {
 
 // --- Lobby flow: room list / create / join (§8.6–§8.7 framing) --------
 
-function roomEntry(room: { id: number; name: string; members: number[] }): RoomEntry {
-  // 10B entry (§8.6 corrected): dw4/w2/dw4 — id/member-count as
-  // behavior-level placeholders; semantics stay open.
+/** One 3002 room row (correction #9): real name/roomNo/slot sides. */
+function roomRow(
+  room: {
+    id: number;
+    name: string;
+    members: number[];
+    teams?: Map<number, number>;
+  },
+): RoomRow3002 {
+  const slots: Slot3002[] = room.members.map((uid) => ({
+    side: room.teams?.get(uid) ?? 0, // 側 = real team slot (6020)
+    slot84: 0, // undecoded short (honest 0)
+    posIcon: 0, // 位置圖號 = asset icon number (no source, honest 0)
+  }));
   return {
-    a: room.id,
-    b: room.members.length,
-    c: 0,
+    v110: 0, // state-family key — unconsumed in the row arm
+    stateIcon: 0, // asset-mapped icon (honest 0)
+    name: room.name, // 房名 real
+    name17: '', // 第二字串 — no source (honest empty)
+    roomNo: room.id, // 房號 real
+    slots,
+    capacityIcon: 0, // asset-mapped capacity icon (no source yet)
+    undec66: 0,
+    practiceBranch: 0, // not a practice room (truthful)
+    watchFlag: 0,
+    practiceIcon: 0,
+    undec79: 0,
+    undec83: 0,
+    players: room.members.length, // real count
+    watchers: 0, // none tracked (truthful)
   };
 }
 
 handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
-  // Framing per packet-layout-audit.md §8.6 (sub_709E00 assignment map):
-  // [preamble 4dws][header 91B incl. count@58][N×1,046B entries].
-  const list = rooms.list().map(roomEntry);
-  // Real header values (no-zero-fill): channel ID in the proven ID
-  // slot (dw@54), real server counts in the stat slots (§8.21).
-  const online = [...sessions.values()].filter((o) => o.state === 'authed').length;
-  s.sendMsg(
-    MSG.S2C_ROOM_INFO,
-    encodeRoomList('', list, {
-      channelId: 1, // real channel id (single-channel server)
-      name17: '', // second name block: no channel alias (honest empty)
-      counts: [online, rooms.list().length, list.reduce((s2, e) => s2 + e.b, 0)],
-      players: list.reduce((s2, e) => s2 + e.b, 0),
-      watchers: 0, // truthful: no watchers tracked
-    }),
-  );
+  // Framing per packet-layout-audit.md §8.6 + correction #9 (R101):
+  // 3002 case-1/2 = ONE room row per frame (99+10n); the room list is
+  // one frame per room. Slot sides are real team values.
   void body;
+  for (const room of rooms.list()) {
+    s.sendMsg(MSG.S2C_ROOM_INFO, encodeRoomRow3002(roomRow(room)));
+  }
 });
 
 handlers.set(MSG.C2S_REQ_ROOM_USER_STATE, (s, body) => {
@@ -259,12 +275,14 @@ handlers.set(MSG.C2S_READY_TOGGLE, (s, body) => {
 const startSignals = new Map<string, number>();
 
 handlers.set(MSG.C2S_REQ_GAME_START, (s, body) => {
-  // R100: 6022 (sub_812240(1), body [dw 0]) — game-start request.
-  // Match flow is game-semantics red-line: count only, no fabricated
-  // reply (6025 reply form/trigger not evidenced yet).
+  // R100/R101: 6022 (sub_812240(1), body [dw 0]) -> 6025 Process_StartGame
+  // result [dw ErrorCode]. ErrorCode 0 = success (sub_AAB840: the non-null
+  // branch is the error-popup path). The 12-code match state machine
+  // (6033/6039/6041/6047) is still red-line — the reply pins the FORM and
+  // pairing; match-state driving is the documented gap.
   void body;
-  void s;
   startSignals.set('6022', (startSignals.get('6022') ?? 0) + 1);
+  s.sendMsg(MSG.S2C_GAMESTART_RES, encodeStartGameRes6025(0));
 });
 
 handlers.set(MSG.C2S_REQ_PAUSE, (s, body) => {

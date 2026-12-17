@@ -37,6 +37,15 @@ export function encodeJoinRoomResult(
   return body;
 }
 
+/** 6025 Process_StartGame result (R101, sub_AAB840 "Process_StartGame
+ * ErrCode"): [dw ErrorCode] — 0 = success (the != null branch skips the
+ * error popup), −1 -> T_MSG_NET_012, −2 -> T_MSG_NET_025. */
+export function encodeStartGameRes6025(errorCode: number): Uint8Array {
+  const body = new Uint8Array(4);
+  new DataView(body.buffer).setUint32(0, errorCode >>> 0, true);
+  return body;
+}
+
 export interface Room {
   id: number;
   name: string;

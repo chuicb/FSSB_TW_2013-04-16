@@ -4,61 +4,73 @@
  */
 import { describe, expect, test } from 'bun:test';
 import {
-  COUNT_OFFSET,
-  ENTRY_LEN,
-  HEADER_CHAIN_LEN,
-  PREAMBLE_DWORDS,
   type Entry6030,
+  type RoomRow3002,
   encode6017Op0or4,
   encode6017Op2,
   encode6017Op3,
   encode6030,
   encodeBoolSignal,
   encodeName6132,
-  encodeRoomList,
   encodeRoomPass6054,
+  encodeRoomRow3002,
   encodeUiRefresh6122,
-  type RoomEntry,
 } from '../src/roomlist';
 
-function mkEntry(seed: number): RoomEntry {
+function mkRow(nSlots: number): RoomRow3002 {
   return {
-    a: seed,
-    b: seed & 0xffff,
-    c: seed + 1,
+    v110: 0,
+    stateIcon: 0,
+    name: 'court',
+    name17: '',
+    roomNo: 7,
+    slots: Array.from({ length: nSlots }, () => ({
+      side: 0,
+      slot84: 0,
+      posIcon: 0,
+    })),
+    capacityIcon: 0,
+    undec66: 0,
+    practiceBranch: 0,
+    watchFlag: 0,
+    practiceIcon: 0,
+    undec79: 0,
+    undec83: 0,
+    players: nSlots,
+    watchers: 0,
   };
 }
 
-describe('encodeRoomList', () => {
-  test('empty list = preamble + header only, count=0', () => {
-    const body = encodeRoomList('', []);
-    expect(body.length).toBe(PREAMBLE_DWORDS * 4 + HEADER_CHAIN_LEN);
-    const view = new DataView(body.buffer, body.byteOffset);
-    expect(view.getUint32(PREAMBLE_DWORDS * 4 + COUNT_OFFSET, true)).toBe(0);
+describe('encodeRoomRow3002 (correction #9: one room row per frame)', () => {
+  test('size = 99+10n; case@4=1; name@12; roomNo@62; n@66', () => {
+    const body = encodeRoomRow3002(mkRow(2));
+    expect(body.length).toBe(99 + 20);
+    const v = new DataView(body.buffer);
+    expect(v.getUint32(4, true)).toBe(1); // case = 1 (row arm)
+    expect(v.getUint32(62, true)).toBe(7); // 房號
+    expect(v.getUint32(66, true)).toBe(2); // 人數 n
+    let name = '';
+    for (let i = 0; i < 33 && body[12 + i]; i++) {
+      name += String.fromCharCode(body[12 + i]!);
+    }
+    expect(name).toBe('court'); // 房名 at wire@12
   });
 
-  test('name lands at chain@4 (33B NUL-padded)', () => {
-    const body = encodeRoomList('hall', []);
-    const off = PREAMBLE_DWORDS * 4 + 4;
-    expect(body[off]).toBe('h'.charCodeAt(0));
-    expect(body[off + 3]).toBe('l'.charCodeAt(0));
-    expect(body[off + 4]).toBe(0);
-    expect(body[off + 32]).toBe(0);
+  test('slot entries @99: [dw side][w2][dw posIcon] 10B wire', () => {
+    const row = mkRow(1);
+    row.slots[0] = { side: 1, slot84: 0, posIcon: 0 };
+    const body = encodeRoomRow3002(row);
+    const v = new DataView(body.buffer);
+    expect(v.getUint32(99, true)).toBe(1); // 側 = team
+    expect(v.getUint16(103, true)).toBe(0);
+    expect(v.getUint32(105, true)).toBe(0); // 位置圖號
   });
 
-  test('N entries: size formula + count + entry field offsets (10B each)', () => {
-    const body = encodeRoomList('x', [mkEntry(5), mkEntry(9)]);
-    expect(body.length).toBe(PREAMBLE_DWORDS * 4 + HEADER_CHAIN_LEN + 2 * ENTRY_LEN);
-    const view = new DataView(body.buffer, body.byteOffset);
-    expect(view.getUint32(PREAMBLE_DWORDS * 4 + COUNT_OFFSET, true)).toBe(2);
-    const e0 = PREAMBLE_DWORDS * 4 + HEADER_CHAIN_LEN;
-    expect(view.getUint32(e0, true)).toBe(5);
-    expect(view.getUint16(e0 + 4, true)).toBe(5);
-    expect(view.getUint32(e0 + 6, true)).toBe(6);
-    // second entry starts exactly ENTRY_LEN (10B) later
-    const e1 = e0 + ENTRY_LEN;
-    expect(view.getUint32(e1, true)).toBe(9);
-    expect(view.getUint32(e1 + 6, true)).toBe(10);
+  test('players/watchers w2 @95/97', () => {
+    const body = encodeRoomRow3002(mkRow(3));
+    const v = new DataView(body.buffer);
+    expect(v.getUint16(95, true)).toBe(3);
+    expect(v.getUint16(97, true)).toBe(0);
   });
 });
 

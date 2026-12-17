@@ -1897,10 +1897,10 @@ class RoomListFramingTest(TestCase):
         root = Path(__file__).resolve().parents[2]
         src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
             encoding='utf-8')
-        self.assertIn('COUNT_OFFSET = 58', src)
-        self.assertIn('ENTRY_LEN = 10', src)
-        self.assertIn('HEADER_CHAIN_LEN = 91', src)
-        self.assertIn('PREAMBLE_DWORDS = 4', src)
+        # correction #9: one room row per frame, 99+10n, case arm at dw@4
+        self.assertIn('99 + 10 * n', src)
+        self.assertIn('case = 1', src)
+        self.assertIn('ONE frame = ONE room row', src)
 
     def test_count_read_assignment_verbatim(self):
         root = Path(__file__).resolve().parents[2]
@@ -2386,9 +2386,10 @@ class ChainOffsets3002Test(TestCase):
         root = Path(__file__).resolve().parents[2]
         src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
             encoding='utf-8')
-        self.assertIn('headerOff + 54', src)   # point slots
-        self.assertIn('headerOff + 87', src)   # word pair lo
-        self.assertIn('headerOff + 89', src)   # word pair hi
+        # correction #9 wire offsets: roomNo@62, players/watchers w2@95/97
+        self.assertIn('setUint32(62, r.roomNo', src)
+        self.assertIn('setUint16(95, r.players', src)
+        self.assertIn('setUint16(97, r.watchers', src)
         self.assertNotIn('headerOff + 96', src)  # old wrong slot gone
 
     def test_section_821_present(self):
@@ -2494,7 +2495,7 @@ class AuditInventoryTest(TestCase):
         root = Path(__file__).resolve().parents[2]
         src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
             encoding='utf-8')
-        self.assertIn('channelId', src)              # real ID in ID slot
+        self.assertIn('roomNo', src)  # real room number in the key slot (#9)
         self.assertNotIn('topPoints', src)           # old wrong API gone
 
     def test_section_824_present(self):
@@ -2697,3 +2698,28 @@ class RoomControlTest(TestCase):
             encoding='utf-8')
         self.assertIn('R100 房控請求族', audit)
         self.assertIn('R+704=status/準備槽', audit)
+
+
+class RoomRow3002CorrectionTest(TestCase):
+    """R101 correction #9: 3002 = one room row per frame (99+10n)."""
+
+    def test_dispatch_head_and_row_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        i = src.index('v111 = a2[1];')
+        head = src[i:i + 900]
+        self.assertIn('switch ( v111 )', head)
+        self.assertIn('case 1:', head)
+        # case-0 page arm reads v112 conditionally
+        self.assertIn('v112 = *(_DWORD *)Src;', head)
+        # 6025 = Process_StartGame [dw ErrorCode]
+        j = src.rindex('sub_AAB840(_DWORD **this, _DWORD *a2, int a3)')
+        body = src[j:j + 12000]  # huge frame decls push the body deep
+        self.assertIn('Process_StartGame ErrCode', body)
+        self.assertIn('T_MSG_NET_012', body)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('3002 真形', audit)
+        self.assertIn('修正案#9', audit)
+        self.assertIn('6025=Process_StartGame', audit)
