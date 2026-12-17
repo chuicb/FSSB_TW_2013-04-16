@@ -2392,3 +2392,38 @@ class ChainOffsets3002Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.21 3002 鏈真偏移修正', md)
         self.assertIn('off-by-3', md)
+
+
+class Assembly8043Test(TestCase):
+    """8043 five-site family (§8.22) — variant A/B/C shapes verbatim."""
+
+    def test_variant_a_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[399906:399916])
+        self.assertIn('*(_DWORD *)v7 = 0', body)               # key 0
+        self.assertIn('memcpy(&v7[4], (const void *)(this + 332), 0x17u)', body)
+        self.assertIn('*(_DWORD *)&v7[31] = v6', body)         # -1 sentinel
+        self.assertIn('sub_C6E600(8043', body)
+
+    def test_variant_b_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[399931:399941])
+        self.assertIn('*(_DWORD *)v7 = 1', body)               # key 1
+        self.assertIn('*(_DWORD *)&v7[43] = a6', body)         # 5th param dw
+
+    def test_five_sites(self):
+        root = Path(__file__).resolve().parents[2]
+        text = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertEqual(text.count('sub_C6E600(8043'), 7)      # seven call sites
+
+    def test_section_822_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.22 8043 七組裝站三形定案', md)
+        self.assertIn('35B', md)
