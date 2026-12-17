@@ -12,7 +12,14 @@ import { CTRL, FRAME_HEADER, MSG } from './protocol';
 import { MASK_CKEY, MASK_SKEY } from './wire';
 import { Session, type Handler } from './session';
 import { parseAuthBody } from './auth';
-import { type Entry6030, encode6030, encodeRoomList, encodeRoomPass6054, type RoomEntry } from './roomlist';
+import {
+  type Entry6030,
+  encode6017Op1,
+  encode6030,
+  encodeRoomList,
+  encodeRoomPass6054,
+  type RoomEntry,
+} from './roomlist';
 import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
 import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
@@ -99,6 +106,11 @@ handlers.set(MSG.C2S_REQ_USERCERT, (s, body) => {
   const acct = db
     .query('SELECT id FROM accounts WHERE login_id = ?1')
     .get(auth.userId) as { id: number };
+  // users row (game_id/gender/level/club_num) feeds the 6017 member
+  // record (R96) — defaults are the honest initial state.
+  db.query(
+    'INSERT INTO users (account_id, game_id) VALUES (?1, ?2) ON CONFLICT(game_id) DO NOTHING',
+  ).run(acct.id, auth.userId);
   s.userId = acct.id;
   s.state = 'authed';
   // S2C_USERCERT_RESULT: ErrorCode(int)=0 + trailing data per PacketDef variant.
@@ -147,6 +159,52 @@ handlers.set(MSG.C2S_REQ_ROOM_USER_STATE, (s, body) => {
   void body;
   const room = s.userId != null ? rooms.findUserRoom(s.userId) : undefined;
   s.sendMsg(MSG.S2C_ROOM_USER_STATE, encode6030(room ? roomUserEntries(room) : []));
+});
+
+handlers.set(MSG.C2S_REQ_USER_RECORD, (s, body) => {
+  // R95/R96: 6016 request (sub_711D60, body [dw 0]) -> reply 6017 op-1
+  // member record of the requesting user. Reply scope (self record vs
+  // full roster sync) is behavior-level; "self record" is the documented
+  // choice (§8.18 R95 note). Field map = room-roster.md 38-point table.
+  void body;
+  const uid = s.userId ?? 0;
+  const user = db
+    .query('SELECT game_id, gender, level, club_num FROM users WHERE account_id = ?1')
+    .get(uid) as { game_id: string; gender: number; level: number; club_num: number } | null;
+  const room = rooms.findUserRoom(uid);
+  s.sendMsg(
+    MSG.S2C_TEAM_MEMBER_RES,
+    encode6017Op1({
+      teamId: 0, // no team tracking in room state yet (documented proxy)
+      gameId: user?.game_id ?? accountName(uid),
+      chief: room && room.hostUserId === uid ? 1 : 0,
+      readyFlag: 0, // ready slot R+704 — no ready state tracked (honest 0)
+      slot708: 0,
+      slot710: 0,
+      sex: user?.gender ?? 0,
+      inPcRoom: 0, // no PC-room concept server-side (truthful)
+      level: user?.level ?? 1,
+      slot976: 0,
+      slot692: 0,
+      position: 0, // avatar field slots: 8036 payload is opaque here
+      characterType: 0, // (red-line variant semantics) — honest 0
+      face: 0,
+      height: 0,
+      catalog: [], // inventory list red-line (§8.5) — empty truthful
+      clubNum: user?.club_num ?? 0,
+      emblemNum: 0,
+      clubGrade: 0,
+      uniformNum: 0,
+      clubName: '', // no club name source (honest empty)
+      mission: [0, 0, 0, 0, 0, 0], // mission slots red-line (R+928+4j)
+      clubLogo: 0,
+      slotNum: room ? room.members.indexOf(uid) : 0,
+      slot920: 0,
+      slot924: 0,
+      slot992: 0,
+      slot996: 0,
+    }),
+  );
 });
 
 handlers.set(MSG.C2S_REQ_CREATE_ROOM, (s, body) => {

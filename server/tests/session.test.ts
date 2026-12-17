@@ -310,6 +310,40 @@ describe('server e2e', () => {
       expect(rqBody!.length).toBe(125); // 4+121+8*0
     }
 
+    // 8c. 6016 request -> 6017 op-1 member record (R96 pairing)
+    socket.write(wire.encodeC(MSG.C2S_REQ_USER_RECORD, new Uint8Array(4)));
+    const d7c = Date.now() + 5000;
+    let mrCmd = -1;
+    let mrBody: Uint8Array | null = null;
+    while (Date.now() < d7c && mrCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_TEAM_MEMBER_RES) {
+            mrCmd = got.cmd;
+            mrBody = got.body;
+          }
+        }
+      }
+    }
+    expect(mrCmd).toBe(MSG.S2C_TEAM_MEMBER_RES);
+    {
+      // room-roster.md 38-point map: op@0=1, team@4, GameID@8, chief@23,
+      // level@37; size = 150+4n with n=0
+      expect(mrBody!.length).toBe(150);
+      const v = new DataView(mrBody!.buffer, mrBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(1); // op = 1
+      let gid = '';
+      for (let i = 0; i < 15 && mrBody![8 + i]; i++) {
+        gid += String.fromCharCode(mrBody![8 + i]!);
+      }
+      expect(gid).toBe('tester'); // users.game_id = login id
+      expect(v.getUint32(23, true)).toBe(1); // iChief=1 (room host)
+      expect(v.getUint32(37, true)).toBe(1); // iLevel = DB default
+    }
+
     // 9. exit room 4001 → 4002 empty body (§8.10: layout red-lined)
     socket.write(wire.encodeC(MSG.C2S_REQ_EXIT_ROOM, new Uint8Array(0)));
     const d8 = Date.now() + 5000;

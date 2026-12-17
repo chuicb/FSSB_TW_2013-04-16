@@ -604,6 +604,19 @@ def build() -> str:
          'v7=v3+4728、v7+12≡v3+4740 同槽雙讀）；推斷回 **6030**'
          '（room-user-state §8.18）。**server 已實裝 6029→6030**'
          '（findUserRoom+encode6030）；6016→6017 待回形字段映射。'),
+        ('- **【R96 6017 op 形全圖】**（docs/generated/room-roster.md 38 複製點'
+         '＝權威；§8.18 A+B+C 為 R75 粗圖）：6017=[dw 操作@0][dw iTeamID@4]＋'
+         '操作臂。**op 1**（成員記錄，150+4n）：[15B GameID@8][dw iChief@23]'
+         '[dw R+704 ready@27][w2@31][w2@33][b Sex@35][b PCRoom@36][dw Level@37]'
+         '[dw@41][dw@45][dw Position@49][dw CharType@53][dw Face@57][dw Height@61]'
+         '[dw n@65][n×dw 目錄@69][dw ClubNum@69+4n][dw Emblem@73+4n]'
+         '[dw ClubGrade@77+4n][dw Uniform@81+4n][17B ClubName@85+4n]'
+         '[6dw Mission@102+4n][dw ClubLogo@126+4n][dw SlotNum@130+4n]'
+         '[dw@134/138/142/146+4n]。**op 0**=8B 標記／**op 2**=查名改隊'
+         '（27B 缺名/43B 命中）／**op 3**=23B／**op 4**=8B 刪除（room.md L111 語意）。'
+         '**server 已實裝 encode6017Op1＋6016 回自身記錄**（game_id/sex/level/'
+         'club_num=DB 真值、chief=host 真值、slotNum=房內位真值；avatar 四槽'
+         '（position/type/face/height）＝8036 不透明體紅線、目錄/mission＝紅線 0。'),
         '',
         '### 8.19 12 碼族逐個開圖（R79）',
         '',

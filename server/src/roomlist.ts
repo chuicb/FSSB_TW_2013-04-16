@@ -163,3 +163,84 @@ export function encodeRoomPass6054(password: string): Uint8Array {
   }
   return body;
 }
+
+/** 6017 op-1 member record (§8.18 + docs/generated/room-roster.md 38-point
+ * map, sub_813C60). Frame = [dw op@0=1][dw iTeamID@4] + op-1 fields;
+ * total 150+4n (n = catalog keys). Field values follow the no-zero-fill
+ * directive: real where the server has data, honest 0/empty where the
+ * semantic slot is red-line or has no decoded source. */
+export interface Member6017 {
+  teamId: number; // dw@4 -> R+16 (roster team slot)
+  gameId: string; // 15B@8 -> name lookup key (GameID)
+  chief: number; // dw@23 -> R+736 iChief (0 member / 1 host / 2 alt)
+  readyFlag: number; // dw@27 -> R+704 (ready toggle slot, room-ready.md)
+  slot708: number; // w2@31 -> R+708 (undecoded, honest 0)
+  slot710: number; // w2@33 -> R+710 (undecoded, honest 0)
+  sex: number; // b@35 btUserSex
+  inPcRoom: number; // b@36 btInPCRoom (0 outside PC rooms, truthful)
+  level: number; // dw@37 iLevel
+  slot976: number; // dw@41 -> R+976 (undecoded)
+  slot692: number; // dw@45 -> R+692 (undecoded)
+  position: number; // dw@49 iPosition
+  characterType: number; // dw@53 iCharacterType
+  face: number; // dw@57 iFace
+  height: number; // dw@61 iHeight
+  catalog: number[]; // n dws@69 -> R+36 catalog keys (inventory red-line)
+  clubNum: number; // dw@69+4n iClubNum
+  emblemNum: number; // dw@73+4n iEmblemNum
+  clubGrade: number; // dw@77+4n iClubGrade
+  uniformNum: number; // dw@81+4n iUniformNum
+  clubName: string; // 17B@85+4n ClubName
+  mission: number[]; // 6 dws@102+4n Mission%d (R+928+4j)
+  clubLogo: number; // dw@126+4n iClubLogo
+  slotNum: number; // dw@130+4n iSlotNum
+  slot920: number; // dw@134+4n (undecoded)
+  slot924: number; // dw@138+4n (undecoded)
+  slot992: number; // dw@142+4n (undecoded)
+  slot996: number; // dw@146+4n (undecoded)
+}
+
+export function encode6017Op1(m: Member6017): Uint8Array {
+  const n = m.catalog.length;
+  const body = new Uint8Array(150 + 4 * n);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 1, true); // op = 1 (member record arm)
+  view.setUint32(4, m.teamId >>> 0, true);
+  for (let i = 0; i < 15 && i < m.gameId.length; i++) {
+    body[8 + i] = m.gameId.charCodeAt(i) & 0xff;
+  }
+  view.setUint32(23, m.chief >>> 0, true);
+  view.setUint32(27, m.readyFlag >>> 0, true);
+  view.setUint16(31, m.slot708 & 0xffff, true);
+  view.setUint16(33, m.slot710 & 0xffff, true);
+  body[35] = m.sex & 0xff;
+  body[36] = m.inPcRoom & 0xff;
+  view.setUint32(37, m.level >>> 0, true);
+  view.setUint32(41, m.slot976 >>> 0, true);
+  view.setUint32(45, m.slot692 >>> 0, true);
+  view.setUint32(49, m.position >>> 0, true);
+  view.setUint32(53, m.characterType >>> 0, true);
+  view.setUint32(57, m.face >>> 0, true);
+  view.setUint32(61, m.height >>> 0, true);
+  view.setUint32(65, n, true);
+  for (let i = 0; i < n; i++) {
+    view.setUint32(69 + 4 * i, m.catalog[i]! >>> 0, true);
+  }
+  view.setUint32(69 + 4 * n, m.clubNum >>> 0, true);
+  view.setUint32(73 + 4 * n, m.emblemNum >>> 0, true);
+  view.setUint32(77 + 4 * n, m.clubGrade >>> 0, true);
+  view.setUint32(81 + 4 * n, m.uniformNum >>> 0, true);
+  for (let i = 0; i < 17 && i < m.clubName.length; i++) {
+    body[85 + 4 * n + i] = m.clubName.charCodeAt(i) & 0xff;
+  }
+  for (let j = 0; j < 6; j++) {
+    view.setUint32(102 + 4 * n + 4 * j, (m.mission[j] ?? 0) >>> 0, true);
+  }
+  view.setUint32(126 + 4 * n, m.clubLogo >>> 0, true);
+  view.setUint32(130 + 4 * n, m.slotNum >>> 0, true);
+  view.setUint32(134 + 4 * n, m.slot920 >>> 0, true);
+  view.setUint32(138 + 4 * n, m.slot924 >>> 0, true);
+  view.setUint32(142 + 4 * n, m.slot992 >>> 0, true);
+  view.setUint32(146 + 4 * n, m.slot996 >>> 0, true);
+  return body;
+}

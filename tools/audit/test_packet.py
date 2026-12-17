@@ -2587,3 +2587,23 @@ class RequestPairingTest(TestCase):
         audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
             encoding='utf-8')
         self.assertIn('R95 請求對偶', audit)
+
+
+class Member6017MapTest(TestCase):
+    """R96: 6017 op-forms (room-roster.md 38-point map is the authority)."""
+
+    def test_op1_field_map_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        roster = (root / 'docs' / 'generated' / 'room-roster.md').read_text(
+            encoding='utf-8')
+        for anchor in ['| 1 | 8 | 15 | 813D69 | EBP-1123 | GameID',
+                       '| 1 | 23 | 4 | 813ED6 | R+736 | iChief',
+                       '| 1 | 35 | 1 | 813FBD | R+700 | btUserSex',
+                       '| 1 | 37 | 4 | 813FFF | R+684 | iLevel',
+                       '| 1 | 65 | 4 | 8140D7 | EBP-64 | n',
+                       '| 1 | 102+4n | 4 | 8142F9 | R+928+4j | Mission%d']:
+            self.assertIn(anchor, roster, anchor)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('6017 op 形全圖', audit)
+        self.assertIn('encode6017Op1', audit)
