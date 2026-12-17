@@ -2280,7 +2280,12 @@ class RoomFlow6017Test(TestCase):
         # Section B: variant key (1|2) — R75
         bsec = '\n'.join(lines[579919:579952])
         self.assertIn('v246 == 1 || v246 == 2', bsec)               # variant
-        self.assertIn('for ( k = 0; k < 10', '\n'.join(lines[580109:580125]))
+        # Section C (R86 correction): single 15B read; the 10-iter loop
+        # is UI-only (no Src reads after the cp15).
+        csec = '\n'.join(lines[580109:580310])
+        self.assertIn('memcpy(Str2, Src, 0xFu)', csec)
+        self.assertIn('Src = (char *)Src + 15', csec)
+        self.assertIn('for ( k = 0; k < 10', csec)                  # UI loop
 
     def test_section_818_present(self):
         root = Path(__file__).resolve().parents[2]
