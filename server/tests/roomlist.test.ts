@@ -8,6 +8,8 @@ import {
   ENTRY_LEN,
   HEADER_CHAIN_LEN,
   PREAMBLE_DWORDS,
+  type Entry6030,
+  encode6030,
   encodeRoomList,
   type RoomEntry,
 } from '../src/roomlist';
@@ -50,5 +52,44 @@ describe('encodeRoomList', () => {
     const e1 = e0 + ENTRY_LEN;
     expect(view.getUint32(e1, true)).toBe(9);
     expect(view.getUint32(e1 + 6, true)).toBe(10);
+  });
+});
+
+describe('encode6030 (§8.18 room-user-state)', () => {
+  test('entry layout: count + 121+8n bytes per entry', () => {
+    const entry = {
+      name: 'alice',
+      flags: [1, 2] as [number, number],
+      head4: [10, 20, 30, 40],
+      mid1: 50,
+      equip14: Array.from({ length: 14 }, (_, i) => i + 1),
+      tail5: [7, 8, 9, 10, 11],
+      items: [[100, 200] as [number, number], [300, 400] as [number, number]],
+      final: 99,
+    };
+    const b = encode6030([entry]);
+    expect(b.length).toBe(4 + 121 + 16);
+    const v = new DataView(b.buffer);
+    expect(v.getUint32(0, true)).toBe(1); // count
+    expect(b[4]).toBe('a'.charCodeAt(0)); // name
+    expect(b[19]).toBe(1); // flags[0]
+    expect(v.getUint32(21, true)).toBe(10); // head4[0]
+    expect(v.getUint32(37, true)).toBe(50); // mid1
+    expect(v.getUint32(41, true)).toBe(1); // equip[0]
+    expect(v.getUint32(97, true)).toBe(7); // tail5[0]
+    expect(v.getUint32(117, true)).toBe(2); // item count
+    expect(v.getUint32(121, true)).toBe(100); // item0.a
+    expect(v.getUint32(137, true)).toBe(99); // final
+  });
+
+  test('invariants enforced', () => {
+    const base = {
+      name: 'a', flags: [0, 0] as [number, number], head4: [0, 0, 0, 0],
+      mid1: 0, equip14: new Array(14).fill(0), tail5: [0, 0, 0, 0, 0],
+      items: [], final: 0,
+    };
+    expect(() => encode6030([{ ...base, head4: [1] }])).toThrow();
+    expect(() => encode6030([{ ...base, equip14: [1] }])).toThrow();
+    expect(() => encode6030([{ ...base, tail5: [1] }])).toThrow();
   });
 });
