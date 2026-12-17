@@ -153,3 +153,14 @@ export function encodeName6122(name: string): Uint8Array {
   }
   return body;
 }
+
+/** 6054 room-password frame (§8.23, sub_836CC0): [17B password@0] —
+ * feeds the textinput_roompass widget; the verified prefix is the 17B
+ * block (the tail after Src=a2+17 is helper-mediated, red-line). */
+export function encodeRoomPass6054(password: string): Uint8Array {
+  const body = new Uint8Array(17);
+  for (let i = 0; i < 17 && i < password.length; i++) {
+    body[i] = password.charCodeAt(i) & 0xff;
+  }
+  return body;
+}

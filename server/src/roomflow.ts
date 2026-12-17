@@ -42,18 +42,20 @@ export interface Room {
   name: string;
   hostUserId: number;
   members: number[];
+  password?: string; // 6054 room-password (§8.23)
 }
 
 export class RoomState {
   private rooms = new Map<number, Room>();
   private nextId = 1;
 
-  create(name: string, hostUserId: number): Room {
+  create(name: string, hostUserId: number, password?: string): Room {
     const room: Room = {
       id: this.nextId++,
       name,
       hostUserId,
       members: [hostUserId],
+      password,
     };
     this.rooms.set(room.id, room);
     return room;

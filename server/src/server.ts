@@ -12,7 +12,7 @@ import { CTRL, FRAME_HEADER, MSG } from './protocol';
 import { MASK_CKEY, MASK_SKEY } from './wire';
 import { Session, type Handler } from './session';
 import { parseAuthBody } from './auth';
-import { type Entry6030, encode6030, encodeRoomList, type RoomEntry } from './roomlist';
+import { type Entry6030, encode6030, encodeRoomList, encodeRoomPass6054, type RoomEntry } from './roomlist';
 import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
 import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
@@ -144,10 +144,14 @@ handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
 });
 
 handlers.set(MSG.C2S_REQ_CREATE_ROOM, (s, body) => {
-  // 3005 body: room name slot (evidence: 15B cp-family — raw NUL-trim).
+  // 3005 body: room name slot (evidence: 15B cp-family — raw NUL-trim)
+  // + optional password tail (§8.23 room-password flow).
   const name = new TextDecoder().decode(body.subarray(0, Math.min(15, body.length)))
     .replace(/\0.*$/, '');
-  const room = rooms.create(name || 'room', s.userId ?? 0);
+  const password = body.length > 15
+    ? new TextDecoder().decode(body.subarray(15)).replace(/\0.*$/, '')
+    : undefined;
+  const room = rooms.create(name || 'room', s.userId ?? 0, password || undefined);
   // 3006 per §8.7: dw kind@0 (1 = created); dw slot@4; dw ErrorCode@8.
   s.sendMsg(MSG.S2C_CREATE_ROOM_RESULT, encodeCreateRoomResult(1, room.id, 0));
 });
@@ -166,7 +170,13 @@ handlers.set(MSG.C2S_REQ_JOIN_ROOM, (s, body) => {
       ? encodeJoinRoomResult(1, room.members.length - 1, 0, 0)
       : encodeJoinRoomResult(0, -1, 0, -20),
   );
-  if (room) broadcastRoomUserState(room); // 6030 room-user-state (§8.18)
+  if (room) {
+    broadcastRoomUserState(room); // 6030 room-user-state (§8.18)
+    if (room.password) {
+      // 6054 room-password delivery to the joiner (§8.23)
+      s.sendMsg(MSG.S2C_ROOM_PASS, encodeRoomPass6054(room.password));
+    }
+  }
 });
 
 // --- Exit flows: 3013 channel / 4001 room (§8.10) ---------------------

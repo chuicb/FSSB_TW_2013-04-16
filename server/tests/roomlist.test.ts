@@ -13,6 +13,7 @@ import {
   encodeBoolSignal,
   encodeName6122,
   encodeRoomList,
+  encodeRoomPass6054,
   encodeUiRefresh6090,
   type RoomEntry,
 } from '../src/roomlist';
@@ -117,5 +118,17 @@ describe('6084/6087/6090/6122 small frames (§8.20)', () => {
     expect(b[5]).toBe(0); // NUL-padded
     const long = encodeName6122('x'.repeat(20));
     expect(long.length).toBe(15); // capped at 15B
+  });
+});
+
+describe('encodeRoomPass6054 (§8.23 room-password)', () => {
+  test('[17B password@0] with NUL padding', () => {
+    const b = encodeRoomPass6054('secret');
+    expect(b.length).toBe(17);
+    expect(b[0]).toBe('s'.charCodeAt(0));
+    expect(b[5]).toBe('t'.charCodeAt(0));
+    expect(b[6]).toBe(0); // NUL-padded
+    const long = encodeRoomPass6054('x'.repeat(20));
+    expect(long.length).toBe(17); // capped at 17B
   });
 });
