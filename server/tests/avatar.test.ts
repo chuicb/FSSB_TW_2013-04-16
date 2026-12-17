@@ -5,12 +5,16 @@ import { describe, expect, test } from 'bun:test';
 import {
   AVATAR_REQ_LENGTHS,
   AvatarStore,
+  encode8043A,
+  encode8043B,
+  encode8043C,
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
   encodeSpecial8044,
   encodeSpecial8044v2,
   encodeSpecial8052,
   encodeSpecial8054,
+  parse8043,
   parseAvatarReq8036,
 } from '../src/avatar';
 
@@ -111,5 +115,49 @@ describe('8038/8039', () => {
     expect(v.getUint32(6 + 54, true)).toBe(1); // entry1 starts at +54
     const bad = { ...entry, block: new Uint8Array(22) };
     expect(() => encodeSpecial8052([bad])).toThrow();
+  });
+});
+
+describe('8043 family (§8.22) — three shapes round-trip', () => {
+  const block = new Uint8Array(23).fill(0xab);
+
+  test('variant A: 35B with -1 sentinel', () => {
+    const b = encode8043A(block, 7);
+    expect(b.length).toBe(35);
+    const p = parse8043(b)!;
+    expect(p.key).toBe(0);
+    expect(p.variant.kind).toBe('A');
+    if (p.variant.kind === 'A') {
+      expect(p.variant.d27).toBe(7);
+      expect(p.variant.d31).toBe(0xffffffff); // -1 sentinel
+    }
+    expect(p.block23[0]).toBe(0xab);
+  });
+
+  test('variant B: 47B with 5 params', () => {
+    const b = encode8043B(block, [1, 2, 3, 4, 5]);
+    expect(b.length).toBe(47);
+    const p = parse8043(b)!;
+    expect(p.variant.kind).toBe('B');
+    if (p.variant.kind === 'B') expect(p.variant.params).toEqual([1, 2, 3, 4, 5]);
+    expect(() => encode8043B(block, [1])).toThrow();
+  });
+
+  test('variant C: 82B with mode key and name', () => {
+    const b = encode8043C(9, 'alice', block, [10, 20, 30, 40, 50, 60], 2, 0xffffffff, 1, 2);
+    expect(b.length).toBe(82);
+    const p = parse8043(b)!;
+    expect(p.key).toBe(9);
+    expect(p.variant.kind).toBe('C');
+    if (p.variant.kind === 'C') {
+      expect(p.variant.name).toBe('alice');
+      expect(p.variant.mode).toBe(2);
+      expect(p.variant.d70).toBe(0xffffffff);
+      expect(p.variant.d62).toBe(60);
+    }
+  });
+
+  test('parse rejects short bodies', () => {
+    expect(parse8043(new Uint8Array(34))).toBeNull();
   });
 });

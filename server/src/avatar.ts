@@ -164,6 +164,122 @@ export function encodeSpecial8052(entries: Entry8052[]): Uint8Array {
   return body;
 }
 
+// --- 8043 assembly family (§8.22) — three frame shapes ----------------
+
+export interface Parsed8043 {
+  key: number; // dispatch: 0 = A, 1 = B, other = C
+  block23: Uint8Array; // shared identity/state block (this+332)
+  variant:
+    | { kind: 'A'; d27: number; d31: number } // 35B (d31 = -1 sentinel)
+    | { kind: 'B'; params: number[] } // 47B (5 dw params)
+    | {
+        kind: 'C';
+        name: string; // 15B
+        d42: number; // 6 dw @42..61
+        d46: number;
+        d50: number;
+        d54: number;
+        d58: number;
+        d62: number;
+        mode: number; // dw@66 = 2/4/1 dispatch
+        d70: number; // -1 sentinel or state value
+        d74: number;
+        d78: number;
+      };
+}
+
+export function parse8043(body: Uint8Array): Parsed8043 | null {
+  const view = new DataView(body.buffer, body.byteOffset);
+  if (body.length < 35) return null;
+  const key = view.getUint32(0, true);
+  if (key === 0 && body.length >= 35) {
+    return {
+      key,
+      block23: body.slice(4, 27),
+      variant: { kind: 'A', d27: view.getUint32(27, true), d31: view.getUint32(31, true) },
+    };
+  }
+  if (key === 1 && body.length >= 47) {
+    const params: number[] = [];
+    for (let i = 0; i < 5; i++) params.push(view.getUint32(27 + i * 4, true));
+    return { key, block23: body.slice(4, 27), variant: { kind: 'B', params } };
+  }
+  if (body.length >= 82) {
+    let name = '';
+    for (let i = 0; i < 15 && body[4 + i]; i++) name += String.fromCharCode(body[4 + i]!);
+    return {
+      key,
+      block23: body.slice(19, 42),
+      variant: {
+        kind: 'C',
+        name,
+        d42: view.getUint32(42, true),
+        d46: view.getUint32(46, true),
+        d50: view.getUint32(50, true),
+        d54: view.getUint32(54, true),
+        d58: view.getUint32(58, true),
+        d62: view.getUint32(62, true),
+        mode: view.getUint32(66, true),
+        d70: view.getUint32(70, true),
+        d74: view.getUint32(74, true),
+        d78: view.getUint32(78, true),
+      },
+    };
+  }
+  return null;
+}
+
+/** 8043 variant A (§8.22): [dw 0][23B][dw@27][dw@31] = 35B. */
+export function encode8043A(block23: Uint8Array, d27: number, d31 = -1): Uint8Array {
+  if (block23.length !== 23) throw new Error('8043A: block must be 23B');
+  const body = new Uint8Array(35);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 0, true);
+  body.set(block23, 4);
+  view.setUint32(27, d27 >>> 0, true);
+  view.setUint32(31, d31 >>> 0, true);
+  return body;
+}
+
+/** 8043 variant B: [dw 1][23B][5 × dw params] = 47B. */
+export function encode8043B(block23: Uint8Array, params: number[]): Uint8Array {
+  if (block23.length !== 23) throw new Error('8043B: block must be 23B');
+  if (params.length !== 5) throw new Error('8043B: need 5 params');
+  const body = new Uint8Array(47);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 1, true);
+  body.set(block23, 4);
+  for (let i = 0; i < 5; i++) view.setUint32(27 + i * 4, params[i]! >>> 0, true);
+  return body;
+}
+
+/** 8043 variant C: [dw key][15B name][23B][6dw@42..61][dw mode@66]
+ * [dw@70][dw@74][dw@78] = 82B. */
+export function encode8043C(
+  key: number,
+  name: string,
+  block23: Uint8Array,
+  mid6: number[],
+  mode: number,
+  d70: number,
+  d74: number,
+  d78: number,
+): Uint8Array {
+  if (block23.length !== 23) throw new Error('8043C: block must be 23B');
+  if (mid6.length !== 6) throw new Error('8043C: need 6 mid dw');
+  const body = new Uint8Array(82);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, key >>> 0, true);
+  for (let i = 0; i < 15 && i < name.length; i++) body[4 + i] = name.charCodeAt(i) & 0xff;
+  body.set(block23, 19);
+  for (let i = 0; i < 6; i++) view.setUint32(42 + i * 4, mid6[i]! >>> 0, true);
+  view.setUint32(66, mode >>> 0, true);
+  view.setUint32(70, d70 >>> 0, true);
+  view.setUint32(74, d74 >>> 0, true);
+  view.setUint32(78, d78 >>> 0, true);
+  return body;
+}
+
 /** Per-user opaque avatar store (creation data kept verbatim). */
 export class AvatarStore {
   private store = new Map<string, Uint8Array>();
