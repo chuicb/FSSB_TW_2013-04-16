@@ -2476,3 +2476,30 @@ class Semantics6054Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('6054 17B 塊＝房間密碼', md)
         self.assertIn('textinput_roompass', md)
+
+
+class AuditInventoryTest(TestCase):
+    """R91 three-class inventory (§8.24) — fixes locked, lists present."""
+
+    def test_no_synthetic_names_in_server(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'server.ts').read_text(
+            encoding='utf-8')
+        self.assertNotIn('`u${s.userId}`', src)     # synthetic sender gone
+        self.assertNotIn('`u${other.userId}`', src)  # synthetic target gone
+        self.assertIn('accountName(s.userId)', src)
+        self.assertIn('accountName(other.userId', src)
+
+    def test_id_slot_not_corrupted(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('channelId', src)              # real ID in ID slot
+        self.assertNotIn('topPoints', src)           # old wrong API gone
+
+    def test_section_824_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.24 疑慮/硬編碼/缺失三類盤點', md)
+        self.assertIn('修正案 **7 件**', md)

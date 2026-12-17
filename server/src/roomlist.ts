@@ -28,13 +28,14 @@ export interface RoomEntry {
   c: number; // dw4 → v109[3i+22]
 }
 
-/** Real-data header fills (§8.6 offsets) — the no-zero-fill directive:
- * names/points come from the actual DB users where available. */
+/** Real-data header fills (§8.6/§8.21 TRUE offsets) — the no-zero-fill
+ * directive: every value is real (IDs, counts) or an honest empty. */
 export interface RoomHeaderStats {
-  topNames: [string, string, string]; // 15B names @38/53/68
-  topPoints: [number, number, number]; // dw stats @22/26/30
-  players: number; // w2 @88 (real count)
-  watchers: number; // w2 @96 (0 = none, truthful)
+  channelId: number; // dw@54 = v109[14] ID slot (proven, §8.21)
+  name17: string; // cp17@37 second name block (17B)
+  counts: [number, number, number]; // dw@62/66/75 — real server counts
+  players: number; // w2@87 (v109[18] lo — real count)
+  watchers: number; // w2@89 (v109[18] hi — 0 = none, truthful)
 }
 
 export function encodeRoomList(
@@ -52,18 +53,15 @@ export function encodeRoomList(
     body[headerOff + 4 + i] = name.charCodeAt(i);
   }
   if (stats) {
-    // TRUE chain offsets (sub_709E00 Src advances verbatim, §8.6
-    // corrected): dw@54/62/66 are the three stat slots around COUNT@58.
-    view.setUint32(headerOff + 54, stats.topPoints[0] >>> 0, true);
-    view.setUint32(headerOff + 62, stats.topPoints[1] >>> 0, true);
-    view.setUint32(headerOff + 66, stats.topPoints[2] >>> 0, true);
-    // Second name block = cp17@37 (17B); the third name has no slot in
-    // the 91B chain — topNames[2] is API-only, never written.
-    for (let k = 0; k < 17 && k < stats.topNames[1].length; k++) {
-      body[headerOff + 37 + k] = stats.topNames[1].charCodeAt(k) & 0xff;
+    // TRUE chain offsets (sub_709E00 Src advances verbatim, §8.21):
+    // dw@54 = the ID slot (v109[14]) — real channel ID, never a stat.
+    view.setUint32(headerOff + 54, stats.channelId >>> 0, true);
+    view.setUint32(headerOff + 62, stats.counts[0] >>> 0, true);
+    view.setUint32(headerOff + 66, stats.counts[1] >>> 0, true);
+    view.setUint32(headerOff + 75, stats.counts[2] >>> 0, true);
+    for (let k = 0; k < 17 && k < stats.name17.length; k++) {
+      body[headerOff + 37 + k] = stats.name17.charCodeAt(k) & 0xff;
     }
-    // User word pair = v109[18] lo/hi at w2@87 + w2@89 (the old 8B
-    // user-entry claim was wrong — it is a 4B word pair).
     view.setUint16(headerOff + 87, stats.players & 0xffff, true);
     view.setUint16(headerOff + 89, stats.watchers & 0xffff, true);
   }

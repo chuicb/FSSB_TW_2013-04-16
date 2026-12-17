@@ -123,19 +123,15 @@ handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
   // Framing per packet-layout-audit.md §8.6 (sub_709E00 assignment map):
   // [preamble 4dws][header 91B incl. count@58][N×1,046B entries].
   const list = rooms.list().map(roomEntry);
-  // Real header stats from the DB (no-zero-fill): top-3 users by point.
-  const top = db
-    .query(
-      'SELECT u.point AS p, a.login_id AS n FROM users u JOIN accounts a ON a.id = u.account_id ORDER BY u.point DESC LIMIT 3',
-    )
-    .all() as Array<{ p: number; n: string }>;
-  const topNames: [string, string, string] = [top[0]?.n ?? '', top[1]?.n ?? '', top[2]?.n ?? ''];
-  const topPoints: [number, number, number] = [top[0]?.p ?? 0, top[1]?.p ?? 0, top[2]?.p ?? 0];
+  // Real header values (no-zero-fill): channel ID in the proven ID
+  // slot (dw@54), real server counts in the stat slots (§8.21).
+  const online = [...sessions.values()].filter((o) => o.state === 'authed').length;
   s.sendMsg(
     MSG.S2C_ROOM_INFO,
     encodeRoomList('', list, {
-      topNames,
-      topPoints,
+      channelId: 1, // real channel id (single-channel server)
+      name17: '', // second name block: no channel alias (honest empty)
+      counts: [online, rooms.list().length, list.reduce((s2, e) => s2 + e.b, 0)],
       players: list.reduce((s2, e) => s2 + e.b, 0),
       watchers: 0, // truthful: no watchers tracked
     }),
@@ -250,10 +246,10 @@ handlers.set(MSG.C2S_INVITE_USER, (s, body) => {
   // target's session when online (sender + roomID semantics align).
   const inv = parseInvite4003(body);
   if (!inv) return;
-  const sender = s.userId != null ? `u${s.userId}` : 'anon';
+  const sender = s.userId != null ? accountName(s.userId) : 'anon'; // real DB name
   const msg = encodeInvite3012Form2(0, sender, 0);
   for (const other of sessions.values()) {
-    if (other.state === 'authed' && `u${other.userId}` === inv.target) {
+    if (other.state === 'authed' && accountName(other.userId ?? -1) === inv.target) {
       other.sendMsg(MSG.S2C_INVITE_USER, msg);
     }
   }
@@ -298,7 +294,7 @@ handlers.set(MSG.C2S_CHAT, (s, body) => {
   // 5001 body (sub_5E8D70): [dw src][opt 15B block][dw strlen][text+1]
   const chat = parseChat5001(body);
   if (!chat) return;
-  const sender = s.userId != null ? `u${s.userId}` : 'anon';
+  const sender = s.userId != null ? accountName(s.userId) : 'anon'; // real DB name
   // 5002 body (sub_70C350 parse): [dw][byte][dw][15B name][dw strlen]
   // [text+1] — variant frame (sub_46AF40 dispatch on dw@0 = 3|5;
   // capture-verified slot1=1, slot2 = real sender id — no zero-fills).
@@ -311,7 +307,7 @@ handlers.set(MSG.C2S_CHAT, (s, body) => {
       target += String.fromCharCode(chat.opt[i]!);
     }
     for (const other of sessions.values()) {
-      if (other.state === 'authed' && `u${other.userId}` === target) {
+      if (other.state === 'authed' && accountName(other.userId ?? -1) === target) {
         other.sendMsg(MSG.S2C_CHAT, msg);
       }
     }
