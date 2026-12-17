@@ -2564,3 +2564,26 @@ class FormDispatch3004LockTest(TestCase):
         self.assertIn('3004 形態分派表', audit)
         self.assertIn('UserInfo 鏈形', audit)
 
+
+
+class RequestPairingTest(TestCase):
+    """R95: 6016/6029 request senders (verbatim) + the {0,16} guard."""
+
+    def test_request_senders_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        # 6016 sender: body [dw 0] via sub_C6E600
+        i = src.index('sub_C6E600(6016,')
+        body16 = src[i - 700:i + 200]
+        self.assertIn('v1 = 0;', body16)
+        self.assertIn('sub_C6E650(32118, 6016, v4, v3)', body16)
+        # 6029 sender: body [dw Src], guard slot v3+4740 in {0,16}
+        j = src.index('sub_C6E600(6029,')
+        body29 = src[j - 900:j + 200]
+        self.assertIn('v4 = Src;', body29)
+        self.assertIn('*(_DWORD *)(v3 + 4740) == 0', body29)
+        self.assertIn('sub_C6E650(32118, 6029, v8, v6)', body29)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('R95 請求對偶', audit)

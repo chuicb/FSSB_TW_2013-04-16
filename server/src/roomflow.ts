@@ -90,4 +90,12 @@ export class RoomState {
   get(id: number): Room | undefined {
     return this.rooms.get(id);
   }
+
+  /** First room containing userId (6029 room-user-state request context). */
+  findUserRoom(userId: number): Room | undefined {
+    for (const room of this.rooms.values()) {
+      if (room.members.includes(userId)) return room;
+    }
+    return undefined;
+  }
 }

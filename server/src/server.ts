@@ -139,6 +139,16 @@ handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
   void body;
 });
 
+handlers.set(MSG.C2S_REQ_ROOM_USER_STATE, (s, body) => {
+  // R95: 6029 request (sub_A2BCC0, body [dw Src], guard state{0,16})
+  // -> reply 6030 room-user-state (§8.18 sub_816B00 form). Src is the
+  // UI-context selector (semi-open) — the request arrives from the room
+  // UI, so the requesting session's current room is the live context.
+  void body;
+  const room = s.userId != null ? rooms.findUserRoom(s.userId) : undefined;
+  s.sendMsg(MSG.S2C_ROOM_USER_STATE, encode6030(room ? roomUserEntries(room) : []));
+});
+
 handlers.set(MSG.C2S_REQ_CREATE_ROOM, (s, body) => {
   // 3005 body: room name slot (evidence: 15B cp-family — raw NUL-trim)
   // + optional password tail (§8.23 room-password flow).

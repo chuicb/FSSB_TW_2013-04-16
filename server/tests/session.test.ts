@@ -281,6 +281,35 @@ describe('server e2e', () => {
       expect(String.fromCharCode(chBody![28]!)).toBe('g');
     }
 
+    // 8b. 6029 request -> 6030 room-user-state reply (R95 pairing)
+    socket.write(wire.encodeC(MSG.C2S_REQ_ROOM_USER_STATE, (() => {
+      const b = new Uint8Array(4);
+      new DataView(b.buffer).setUint32(0, 0, true); // [dw Src]
+      return b;
+    })()));
+    const d7b = Date.now() + 5000;
+    let rqCmd = -1;
+    let rqBody: Uint8Array | null = null;
+    while (Date.now() < d7b && rqCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_ROOM_USER_STATE) {
+            rqCmd = got.cmd;
+            rqBody = got.body;
+          }
+        }
+      }
+    }
+    expect(rqCmd).toBe(MSG.S2C_ROOM_USER_STATE);
+    {
+      const v = new DataView(rqBody!.buffer, rqBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(1); // one member in room
+      expect(rqBody!.length).toBe(125); // 4+121+8*0
+    }
+
     // 9. exit room 4001 → 4002 empty body (§8.10: layout red-lined)
     socket.write(wire.encodeC(MSG.C2S_REQ_EXIT_ROOM, new Uint8Array(0)));
     const d8 = Date.now() + 5000;

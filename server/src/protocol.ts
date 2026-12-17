@@ -45,6 +45,9 @@ export const MSG = {
   C2S_REQ_CHOOSE_CHANNEL: 2001,
   S2C_CHOOSE_CHANNEL_RESULT: 2002,
   C2S_REQ_ROOMLIST: 3001,
+  // R95 request pairing (send-site verbatim; N+1 reply convention):
+  C2S_REQ_USER_RECORD: 6016, // sub_711D60: body [dw 0] -> reply 6017
+  C2S_REQ_ROOM_USER_STATE: 6029, // sub_A2BCC0: body [dw Src], guard state{0,16} -> reply 6030
   S2C_ROOM_INFO: 3002,
   S2C_ROOM_USER_STATE: 6030, // room-user-state entries (§8.18)
   S2C_ROOM_FLAG_6087: 6087, // [dw bool@0] 4B (§8.20, this+1640 flag)
