@@ -2321,3 +2321,40 @@ class RoomFamily6033Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.19 12 碼族逐個開圖', md)
         self.assertIn('24B', md)
+
+
+class RoomFamilyCompleteTest(TestCase):
+    """12-code family completion (§8.20) — 6084/6087/6090/6122/6054 shapes."""
+
+    def test_boolean_pair_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        b84 = '\n'.join(lines[586094:586109])
+        self.assertIn('*(this + 1640) = *a2 != 0', b84)  # 6084 flag
+        self.assertIn('*(this + 1641) = *a2 != 0', b84)  # 6087 flag
+
+    def test_6090_zero_wire_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[577248:577269])
+        self.assertIn('v7 = 10', body)
+        self.assertIn('v7 = 6', body)                    # state==5 → 6
+        self.assertIn('for ( i = 0; i < v7; ++i )', body)
+
+    def test_block_heads_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        b6122 = '\n'.join(lines[596348:596353])
+        self.assertIn('memcpy((void *)(this + 1703), a2, 0xFu)', b6122)
+        b6054 = '\n'.join(lines[594243:594248])
+        self.assertIn('Src = (void *)(a2 + 17)', b6054)  # 17B block
+
+    def test_section_820_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.20 12 碼族全表定案', md)
+        self.assertIn('12/12 全開圖', md)
