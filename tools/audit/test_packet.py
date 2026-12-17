@@ -2540,3 +2540,27 @@ class DispatchPairingLockTest(TestCase):
         self.assertIn('case 6132:\n          sub_83BDF0', body)   # 6132=name
         # 6084 is a vtable call (method 196) — NOT sub_823BA0
         self.assertIn('case 6084:\n          (*(void (__thiscall **)', body)
+
+
+class FormDispatch3004LockTest(TestCase):
+    """R94: 3004 S→C form-dispatch table (sub_644C40, selector a2=v19)."""
+
+    def test_3004_form_dispatch_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        for anchor in ['CInterfaceLayer_ClubLobby::sub_644C40(unsigned __int8 *this, int a2, char *a3',
+                       'v19 = a2;', 'else if ( v19 == 1021 )']:
+            self.assertIn(anchor, src)
+        i = src.rindex('CInterfaceLayer_ClubLobby::sub_644C40(unsigned __int8 *this, int a2, char *a3')
+        body = src[i:i + 60000]
+        for marker in ['case 0:', 'case 2:', 'case 3:', 'case 4:', 'case 41:',
+                       'v70 = *(_DWORD *)a3;', 'v58 = *a3;',
+                       'memcpy(v65, a3, 0x21u)', 'v63 = *(_WORD *)(a3 + 51)',
+                       'memcpy(&v66, v69, 2 * v63)']:
+            self.assertIn(marker, body, marker)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('3004 形態分派表', audit)
+        self.assertIn('UserInfo 鏈形', audit)
+
