@@ -244,3 +244,55 @@ export function encode6017Op1(m: Member6017): Uint8Array {
   view.setUint32(146 + 4 * n, m.slot996 >>> 0, true);
   return body;
 }
+
+/** 6017 op arm frames (room-roster.md): op 0/4 = 8B header-only arms
+ * ([dw op@0][dw iTeamID@4], mark / mark-clear semantics, room.md L111
+ * example); op 3 = 23B ([15B name@8] lookup arm). The mark machinery is
+ * behavior-level — the server sends these as documented forms. */
+export function encode6017Op0or4(op: 0 | 4, teamId: number): Uint8Array {
+  const body = new Uint8Array(8);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, op, true);
+  view.setUint32(4, teamId >>> 0, true);
+  return body;
+}
+
+export function encode6017Op3(gameId: string): Uint8Array {
+  const body = new Uint8Array(23);
+  new DataView(body.buffer).setUint32(0, 3, true);
+  for (let i = 0; i < 15 && i < gameId.length; i++) {
+    body[8 + i] = gameId.charCodeAt(i) & 0xff;
+  }
+  return body;
+}
+
+/** 6017 op-2 hit arm (43B): name lookup hit updates team/slot/chief
+ * (room.md L107: 命中才再讀 16B，可改隊、槽和 chief). The server only
+ * emits the hit form — it always knows the member. */
+export interface Op2Update {
+  teamId: number; // dw@4 -> R+16 (new team)
+  gameId: string; // 15B@8 lookup key
+  chief: number; // dw@23 -> R+736 (0/1/2)
+  slot704: number; // dw@27 -> R+704 ready slot
+  slot708: number; // w2@31 -> R+708
+  slot710: number; // w2@33 -> R+710
+  clubLogo: number; // dw@35 -> R+48
+  slotNum: number; // dw@39 -> R+696
+}
+
+export function encode6017Op2(u: Op2Update): Uint8Array {
+  const body = new Uint8Array(43);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 2, true);
+  view.setUint32(4, u.teamId >>> 0, true);
+  for (let i = 0; i < 15 && i < u.gameId.length; i++) {
+    body[8 + i] = u.gameId.charCodeAt(i) & 0xff;
+  }
+  view.setUint32(23, u.chief >>> 0, true);
+  view.setUint32(27, u.slot704 >>> 0, true);
+  view.setUint16(31, u.slot708 & 0xffff, true);
+  view.setUint16(33, u.slot710 & 0xffff, true);
+  view.setUint32(35, u.clubLogo >>> 0, true);
+  view.setUint32(39, u.slotNum >>> 0, true);
+  return body;
+}

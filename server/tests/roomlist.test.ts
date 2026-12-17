@@ -9,6 +9,9 @@ import {
   HEADER_CHAIN_LEN,
   PREAMBLE_DWORDS,
   type Entry6030,
+  encode6017Op0or4,
+  encode6017Op2,
+  encode6017Op3,
   encode6030,
   encodeBoolSignal,
   encodeName6132,
@@ -130,5 +133,41 @@ describe('encodeRoomPass6054 (§8.23 room-password)', () => {
     expect(b[6]).toBe(0); // NUL-padded
     const long = encodeRoomPass6054('x'.repeat(20));
     expect(long.length).toBe(17); // capped at 17B
+  });
+});
+
+describe('6017 op arms (room-roster.md)', () => {
+  test('op0/4 header-only 8B, op3 name arm 23B', () => {
+    for (const op of [0, 4] as const) {
+      const body = encode6017Op0or4(op, 3);
+      expect(body.length).toBe(8);
+      const v = new DataView(body.buffer);
+      expect(v.getUint32(0, true)).toBe(op);
+      expect(v.getUint32(4, true)).toBe(3);
+    }
+    const op3 = encode6017Op3('B');
+    expect(op3.length).toBe(23);
+    expect(new DataView(op3.buffer).getUint32(0, true)).toBe(3);
+    expect(op3[8]).toBe('B'.charCodeAt(0));
+  });
+
+  test('op2 hit arm = 43B with team/chief/slot updates', () => {
+    const body = encode6017Op2({
+      teamId: 0,
+      gameId: 'B',
+      chief: 2,
+      slot704: 0,
+      slot708: 0,
+      slot710: 0,
+      clubLogo: 0,
+      slotNum: 1,
+    });
+    expect(body.length).toBe(43);
+    const v = new DataView(body.buffer);
+    expect(v.getUint32(0, true)).toBe(2); // op
+    expect(v.getUint32(4, true)).toBe(0); // new team
+    expect(body[8]).toBe('B'.charCodeAt(0));
+    expect(v.getUint32(23, true)).toBe(2); // chief=2 (room.md example)
+    expect(v.getUint32(39, true)).toBe(1); // slotNum
   });
 });

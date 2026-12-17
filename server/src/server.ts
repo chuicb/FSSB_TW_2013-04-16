@@ -15,6 +15,7 @@ import { parseAuthBody } from './auth';
 import {
   type Entry6030,
   encode6017Op1,
+  encode6017Op2,
   encode6030,
   encodeRoomList,
   encodeRoomPass6054,
@@ -161,6 +162,33 @@ handlers.set(MSG.C2S_REQ_ROOM_USER_STATE, (s, body) => {
   s.sendMsg(MSG.S2C_ROOM_USER_STATE, encode6030(room ? roomUserEntries(room) : []));
 });
 
+handlers.set(MSG.C2S_REQ_CHANGE_TEAM, (s, body) => {
+  // R97: 6020 (sub_8120C0, body [dw newTeam] = 1-current on the client,
+  // room.md L211). Update the member's team slot, then broadcast 6017
+  // op-2 (hit form, 43B) so the room roster re-targets the row.
+  const uid = s.userId ?? 0;
+  const room = rooms.findUserRoom(uid);
+  if (!room) return;
+  const v = new DataView(body.buffer, body.byteOffset, body.byteLength);
+  const newTeam = body.length >= 4 ? v.getUint32(0, true) : 0;
+  rooms.setTeam(room, uid, newTeam);
+  const update = encode6017Op2({
+    teamId: newTeam,
+    gameId: accountName(uid),
+    chief: room.hostUserId === uid ? 1 : 0,
+    slot704: 0, // ready slot R+704 — no ready state tracked (honest 0)
+    slot708: 0,
+    slot710: 0,
+    clubLogo: 0, // no club logo source (honest 0)
+    slotNum: room.members.indexOf(uid),
+  });
+  for (const other of sessions.values()) {
+    if (other.state === 'authed' && room.members.includes(other.userId ?? -1)) {
+      other.sendMsg(MSG.S2C_TEAM_MEMBER_RES, update);
+    }
+  }
+});
+
 handlers.set(MSG.C2S_REQ_USER_RECORD, (s, body) => {
   // R95/R96: 6016 request (sub_711D60, body [dw 0]) -> reply 6017 op-1
   // member record of the requesting user. Reply scope (self record vs
@@ -175,7 +203,7 @@ handlers.set(MSG.C2S_REQ_USER_RECORD, (s, body) => {
   s.sendMsg(
     MSG.S2C_TEAM_MEMBER_RES,
     encode6017Op1({
-      teamId: 0, // no team tracking in room state yet (documented proxy)
+      teamId: room ? rooms.teamOf(room, uid) : 0, // real team slot (6020)
       gameId: user?.game_id ?? accountName(uid),
       chief: room && room.hostUserId === uid ? 1 : 0,
       readyFlag: 0, // ready slot R+704 — no ready state tracked (honest 0)
@@ -332,11 +360,13 @@ function accountName(userId: number): string {
   return row?.login_id ?? `u${userId}`;
 }
 
-function roomUserEntries(room: { members: number[] }): Entry6030[] {
+function roomUserEntries(room: { members: number[]; teams?: Map<number, number> }): Entry6030[] {
   return room.members.map((uid) => ({
     name: accountName(uid), // real account name (no zero-fill)
     flags: [1, 2] as [number, number], // behavior-level documented proxy
-    head4: [1, 0, 0, 0], // behavior-level slots (documented proxies)
+    // head4 = R+716/R+20/隊 R+16/R+32 (room-roster.md 6030 map): the team
+    // slot is real (6020 tracking); the rest stay documented proxies.
+    head4: [1, 0, room.teams?.get(uid) ?? 0, 0],
     mid1: 0,
     // Equipment/item semantics are red-lined (§8.5) — zeros here mean
     // "no decoded values", which is the truthful state.

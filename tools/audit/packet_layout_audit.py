@@ -617,6 +617,14 @@ def build() -> str:
          '**server 已實裝 encode6017Op1＋6016 回自身記錄**（game_id/sex/level/'
          'club_num=DB 真值、chief=host 真值、slotNum=房內位真值；avatar 四槽'
          '（position/type/face/height）＝8036 不透明體紅線、目錄/mission＝紅線 0。'),
+        ('- **【R97 op 族＋6020 改隊】**：**6020**（sub_8120C0@L578507）＝'
+         'body [dw newTeam]（4B；客戶端送 1−原隊，room.md L211）→server 更新'
+         '隊槽後廣播 **6017 op-2**（hit 43B：[dw 2][dw 隊][15B 名][dw chief]'
+         '[dw@27][w2@31][w2@33][dw ClubLogo@35][dw SlotNum@39]——room.md L107 '
+         '「命中才再讀 16B，可改隊、槽和 chief」）。op 0/4＝8B 頭臂'
+         '（標記/清標語意，room.md L111 範例）、op 3＝23B [15B 名] 查名臂。'
+         '**server 已實裝** encode6017Op0or4/Op2/Op3＋6020 handler＋'
+         'Room.teams 連動（6030 head4[2]＝隊真值、op1 teamId 真值）。'),
         '',
         '### 8.19 12 碼族逐個開圖（R79）',
         '',

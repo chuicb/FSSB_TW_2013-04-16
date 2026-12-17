@@ -344,6 +344,44 @@ describe('server e2e', () => {
       expect(v.getUint32(37, true)).toBe(1); // iLevel = DB default
     }
 
+    // 8d. 6020 team change -> 6017 op-2 broadcast (R97)
+    {
+      const t = new Uint8Array(4);
+      new DataView(t.buffer).setUint32(0, 1, true); // newTeam = 1
+      socket.write(wire.encodeC(MSG.C2S_REQ_CHANGE_TEAM, t));
+    }
+    const d7d = Date.now() + 5000;
+    let tcCmd = -1;
+    let tcBody: Uint8Array | null = null;
+    while (Date.now() < d7d && tcCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_TEAM_MEMBER_RES) {
+            tcCmd = got.cmd;
+            tcBody = got.body;
+          }
+        }
+      }
+    }
+    expect(tcCmd).toBe(MSG.S2C_TEAM_MEMBER_RES);
+    {
+      // op-2 hit arm 43B: op@0=2, team@4=1, name@8, chief@23=1, slot@39=0
+      expect(tcBody!.length).toBe(43);
+      const v = new DataView(tcBody!.buffer, tcBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(2);
+      expect(v.getUint32(4, true)).toBe(1);
+      let nm = '';
+      for (let i = 0; i < 15 && tcBody![8 + i]; i++) {
+        nm += String.fromCharCode(tcBody![8 + i]!);
+      }
+      expect(nm).toBe('tester');
+      expect(v.getUint32(23, true)).toBe(1);
+      expect(v.getUint32(39, true)).toBe(0);
+    }
+
     // 9. exit room 4001 → 4002 empty body (§8.10: layout red-lined)
     socket.write(wire.encodeC(MSG.C2S_REQ_EXIT_ROOM, new Uint8Array(0)));
     const d8 = Date.now() + 5000;

@@ -2607,3 +2607,26 @@ class Member6017MapTest(TestCase):
             encoding='utf-8')
         self.assertIn('6017 op 形全圖', audit)
         self.assertIn('encode6017Op1', audit)
+
+
+class TeamChange6020Test(TestCase):
+    """R97: 6020 team-change sender + 6017 op-2 hit arm map."""
+
+    def test_6020_and_op2_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        i = src.index('sub_C6E600(6020,')
+        body = src[i - 500:i + 200]
+        self.assertIn('v2 = Src;', body)
+        self.assertIn('sub_C6E650(32118, 6020, v5, v4)', body)
+        roster = (root / 'docs' / 'generated' / 'room-roster.md').read_text(
+            encoding='utf-8')
+        for anchor in ['| 2 | 27 | 4 | 815831 | R+704',
+                       '| 2 | 35 | 4 | 815900 | R+48 | iClubLogo',
+                       '| 2 | 39 | 4 | 815924 | R+696 | iSlotNum',
+                       '| 3 | 8 | 15 | 815F15 | EBP-44 | 查名']:
+            self.assertIn(anchor, roster, anchor)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('op 族＋6020 改隊', audit)

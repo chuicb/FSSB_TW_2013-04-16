@@ -43,6 +43,9 @@ export interface Room {
   hostUserId: number;
   members: number[];
   password?: string; // 6054 room-password (§8.23)
+  /** Per-member team slot (6020 change -> 6017 op-2, room-roster.md
+   * iTeamID -> R+16). Default 0 until a change request arrives. */
+  teams: Map<number, number>;
 }
 
 export class RoomState {
@@ -56,6 +59,7 @@ export class RoomState {
       hostUserId,
       members: [hostUserId],
       password,
+      teams: new Map(),
     };
     this.rooms.set(room.id, room);
     return room;
@@ -97,5 +101,14 @@ export class RoomState {
       if (room.members.includes(userId)) return room;
     }
     return undefined;
+  }
+
+  /** 6020 team change: newTeam = 1 - current on the client (room.md). */
+  setTeam(room: Room, userId: number, team: number): void {
+    room.teams.set(userId, team);
+  }
+
+  teamOf(room: Room, userId: number): number {
+    return room.teams.get(userId) ?? 0;
   }
 }
