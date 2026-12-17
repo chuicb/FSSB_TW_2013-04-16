@@ -85,7 +85,7 @@ export const MSG = {
   // --- room / game state ---
   S2C_TEAM_MEMBER_RES: 6017, // RoomUserList (case-1: 15 named fields)
   S2C_INITIALGAME_REQ: 6030, // initial-game phase block
-  S2C_GAMESTART_RES: 6025,
+  S2C_GAMESTART_RES: 6025, // Process_StartGame [dw ErrorCode] (§8.18 R101)
 
   // --- reliable transport (321xx) ---
   RELIABLE_BEGIN: 32100, // S2C_REQUIRE_UDP_PACKET

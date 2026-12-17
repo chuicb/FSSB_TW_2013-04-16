@@ -457,7 +457,8 @@ type-2 分歧的讀法因命名而深化：Room/VSLobby 形＝更新 `{iChief, 1
 `(..., (unsigned )?__int16 a2, int *<buf>, (unsigned )?__int16 a4)`（buffer 參數名
 `a3`/`Src` 等變體）。自動發現 **30 個分派器定義**；`dispatch_table.py` 逐體抽取
 頂層分支（`a2 == N` 比較樹＋`switch (a2)` 表，嵌套 switch 去雜），共
-**1,113 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)。
+**1,334 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)
+（推式 1,113＋拉式泵 VSLogic 221）。
 每列記錄分支首個含 buffer 引數之呼叫（無者取末呼）為主要餵入/處理函數。
 
 **核心泵**（列數／定義行）：SpecialTeamList 174（`sub_867CB0`@L615971）、
@@ -467,6 +468,47 @@ ClubManage 92、VSLobby 88（`sub_A879E0`@L868888）、共享核 80
 ClubLobby 58、MyItemShop 47、TournamentMatchList 26（`sub_8B7850`@L652311）。
 GamePlayGround `sub_982800`@L747685 非消息碼分派：`switch (v26)` 子碼 1/2/3
 （全量拷貝／iChief 15B+4B／15B 移除→`sub_981FE0`）。
+
+**拉式泵（queue-pull，R102 補全）**——第二種泵架構：簽名 `(..., int a2)`、
+自 `sub_C6E6A0(&v8, &v5, (char *)Src)` 離隊（w16 碼→v8、長→v5、8KB body→Src）
+後路由。**VSLogic `sub_A60CD0`**@L850040（遊戲層主泵）：214 個 switch case
+＋7 個即動 `==` 單立臂＝**221 列**，三路由——**131 碼→`delegate#62.vf172`**
+（LABEL_133 尾：`vf44(this+12)→vf44(62)→vf172(code, Src, len)`＝轉發內嵌
+房間子層）、**90 碼→專屬 `sub_A6xxxx/A7xxxx` 處理器**、0 靜默。房間族塊
+`[6017, 6025, 6026, 6030, 6033, 6041, 6047, 6054-6057, 6076, 6084, 6110,
+6132, 6142, 6144, 6146, 6171, 6186, 6222]` 全數 delegate（同臂落穿）；
+比賽流專屬臂：6039→`sub_A6C560`、6077→`sub_A65CA0`、6082→`sub_A72F90`、
+6122→`sub_A71A60`、6140→`sub_A65D30`、6009→`sub_A72440`、6007→`sub_A6C920`。
+`LABEL_96`＝`sub_A70070`（15010/15005-15006 經此）；`LABEL_171`＝迴圈續行
+（drop）。Common `sub_5ECE70`（`__int16 *` 緩衝簽名、推式）與 GameLogic
+`sub_A28430`（拉式、選擇子 v30→v20）尚未入表——已知缺口待後輪。
+
+**拉式泵比較臂（條件 verbatim、不猜入列）**——`switch` 表之外的
+if 比較樹臂逐碼判讀（紅線：合取/範圍臂不代數枚舉）：
+
+| 碼 | 路由 | verbatim 依據 |
+|---|---|---|
+| 1004 | delegate | `!= 1004`@L850686 落穿→`goto LABEL_133`@L850692 |
+| 1032 | `sub_A71E80` | `!= 1032`@L850684 落穿→尾呼@L850694 |
+| 1501–1503 | delegate | `v8 < 0x5DDu \|\| v8 > 0x5DFu && v8 != 3012`@L850680 否則臂→`goto LABEL_133`@L850682 |
+| 3012 | delegate | 同臂 `!= 3012` 排除落穿 |
+| 3506 | delegate | `!= 4006 && != 3506 && (<= 0xDB9u \|\| > 0xDBBu)`@L850668 落穿→`goto LABEL_133`@L850672 |
+| 3514–3515 | delegate | 同臂範圍內（0xDBA–0xDBB） |
+| 4006 | delegate | 同臂字面落穿 |
+| 4010 | delegate | `!= 4010`@L850665 落穿→`goto LABEL_133`@L850672 |
+| 5061 | delegate | `!= 5061`@L850640 落穿→`goto LABEL_133`@L850657 |
+| 6751 | delegate | A 鏈（`> 0x1A5Fu`@L850425／`!= 6751`@L850510）尾落穿→`goto LABEL_133`@L850561 |
+| 6901 | delegate | 同鏈尾（E 體 `!= 6901`@L850489 落穿） |
+| 7201 | delegate | 同鏈尾（B/E 判別 `!= 7201`@L850470 落穿） |
+| 8002 | delegate | 同鏈尾（D 體 `!= 8002`@L850451 落穿） |
+| 9445 | delegate | `!= 9445`@L850153 落穿順入 `LABEL_133` 體@L850333 |
+| 9450 | delegate | `== 12002 \|\| == 9450 \|\| (> 0x2725u && <= 0x2727u)`@L850410 合取臂→`goto LABEL_133`@L850414 |
+| 10022–10023 | delegate | 同臂範圍（0x2726–0x2727） |
+| 12002 | delegate | 同臂字面 |
+| 15005–15006 | `sub_A70070` | `>= 0x3A9Du && <= 0x3A9Eu`@L850405 範圍臂→`LABEL_96`@L850406 |
+
+（即動 `==` 單立臂 4014/6300→delegate、1024→`sub_A71AC0`、6007→`sub_A6C920`、
+9101→`sub_A65B80`、15008→`sub_A6F3E0`、15021→`sub_A701B0` 已入 TSV 列。）
 
 **已析家族的跨層路由**（共享＝B0 族餵入器；各層消費＝twin）：
 

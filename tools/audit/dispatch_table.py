@@ -20,6 +20,17 @@ ingest feeder) when present, else the last call in the branch.
 
 Output: docs/generated/dispatch-layers.tsv
 
+Queue-pull pumps (PULL_EXTRA) are the second pump architecture: the pump
+signature is ``(this, <arg>)`` and it dequeues wire messages itself via
+``sub_C6E6A0(&code, &len, buf)`` before routing on the code.  Their case
+arms route three ways: a direct ``sub_...`` handler, a ``goto LABEL_n``
+shared tail, or drop.  Shared-tail actions are grounded in the label body
+itself (LABEL_133 = nested ``vf44(this+12) -> vf44(62) -> vf172`` delegate,
+LABEL_96 = ``sub_A70070``, LABEL_171 = loop-continue = drop) and pinned by
+test_packet.py.  Singleton compare arms (``== N`` with an immediate action)
+are rows too; compound/range compare arms are documented verbatim in
+docs/peer.md §17 instead of being guessed into rows.
+
 Usage: python3 dispatch_table.py [--check]
 """
 
@@ -43,6 +54,19 @@ DEF_RE = re.compile(
 EXTRA = [
     ('CLogicLayer_GamePlayGround', 'sub_982800', 747685, 'v26', 'a3'),
 ]
+
+# queue-pull pumps: (layer, fn, def-line-1based, code var, body var)
+PULL_EXTRA = [
+    ('VSLogic', 'sub_A60CD0', 850040, 'v8', 'Src'),
+]
+# shared-tail label -> route token (label bodies pinned in test_packet.py)
+PULL_LABELS = {
+    'LABEL_133': 'delegate#62.vf172',
+    'LABEL_96': 'sub_A70070',
+    'LABEL_171': 'drop',
+}
+CASE_ANY_RE = re.compile(r'case (0x[0-9A-Fa-f]+u?|\d+u?):')
+GOTO_RE = re.compile(r'goto (LABEL_\d+)')
 
 ENTRY_RE = re.compile(r'a2 == (\d+)')
 CASE_RE = re.compile(r'case (\d+):')
@@ -119,12 +143,98 @@ def entries(lines: list[str], start: int, end: int, subject: str, buf: str):
     return out
 
 
+def pump_entries(lines: list[str], start: int, end: int,
+                 subj: str, buf: str) -> list[tuple[int, str, str]]:
+    """One row per routed code of a queue-pull pump (VSLogic sub_A60CD0).
+
+    Case labels (decimal or hex, optional ``u`` suffix) fall through to a
+    shared arm; every label of the group shares the arm action.  Singleton
+    ``== N`` compare arms with an immediate call/goto action are rows too;
+    compound (|| / &&) and range conditions are deliberately left to the
+    verbatim table in docs/peer.md §17.  Handler tokens: first ``sub_`` call
+    in the arm, else the PULL_LABELS resolution of the arm's goto, else
+    ``drop`` when the arm ends the loop (no action).
+    """
+    rows: list[tuple[int, str, str]] = []
+
+    def action_of(arm: list[str]) -> str:
+        for ln in arm:
+            m = re.search(r'\b(sub_[0-9A-Fa-f]{5,8})\(', ln)
+            if m:
+                return m.group(1)
+        for ln in arm:
+            m = GOTO_RE.search(ln)
+            if m:
+                return PULL_LABELS[m.group(1)]
+        return 'drop'
+
+    codes: list[tuple[int, str]] = []   # (line, code-decimal)
+    arm: list[str] = []
+    switch_on = ''
+
+    def flush() -> None:
+        nonlocal codes, arm
+        if codes:
+            act = action_of(arm)
+            for ln, code in codes:
+                rows.append((ln, code, act))
+        codes = []
+        arm = []
+
+    act_re = re.compile(r'\b(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\(|return\b)')
+    for i in range(start, end):
+        line = lines[i]
+        if line.strip().startswith('switch ('):
+            switch_on = line
+        m = CASE_ANY_RE.search(line) if subj in switch_on else None
+        if m:
+            codes.append((i, str(int(m.group(1).rstrip('u'), 0))))
+            continue
+        cm = re.search(re.escape(subj) + r' == (\d+)', line)
+        if cm and '||' not in line and '&&' not in line:
+            after = line[cm.end():]
+            act = ''
+            am = re.search(r'\) ?(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\()', after)
+            if am:
+                act = am.group(1)
+            elif after.rstrip().endswith(')') and i + 1 < end:
+                nxt = lines[i + 1].strip()
+                if nxt == '{' and i + 2 < end:
+                    nxt = lines[i + 2].strip()
+                nm = re.match(r'(goto LABEL_\w+|sub_[0-9A-Fa-f]{5,8}\()', nxt)
+                if nm and not nxt.startswith(('||', '&&')):
+                    act = nm.group(1)
+            if act:
+                codes.append((i, cm.group(1)))
+                arm = [act]
+                flush()
+                continue
+        if codes:
+            am = act_re.search(line)
+            if am and line.strip() != 'return result;':
+                arm = [line]
+                flush()
+            elif line.strip() in ('break;', 'return;'):
+                flush()
+    flush()
+    return rows
+
+
 def build() -> str:
     lines = [''] + SOURCE.read_text(encoding='utf-8', errors='replace').split('\n')
     rows = ['layer\tfunction\tline\tcode\thandler']
-    for cls, fn, start, subject, buf in discover(lines):
+    pumps = {(fn) for _l, fn, _s, _v, _b in PULL_EXTRA}
+    found: list[tuple[str, str, int, str, str]] = discover(lines)
+    for layer, fn, start, subj, buf in PULL_EXTRA:
+        found.append((layer, fn, start, subj, buf))
+    found.sort(key=lambda t: t[2])
+    for cls, fn, start, subject, buf in found:
         s, e = body_range(lines, start)
-        for line, code, handler in entries(lines, s, e, subject, buf):
+        if fn in pumps:
+            got = pump_entries(lines, s, e, subject, buf)
+        else:
+            got = entries(lines, s, e, subject, buf)
+        for line, code, handler in got:
             rows.append(f'{cls}\t{fn}\t{line}\t{code}\t{handler}')
     return '\n'.join(rows) + '\n'
 

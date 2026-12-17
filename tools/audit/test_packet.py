@@ -1184,6 +1184,52 @@ class DispatchTableTest(TestCase):
             self.assertTrue(rows, f'{layer}/{code} missing')
             self.assertIn(handler, rows[0])
 
+    def test_vslogic_pump_rows(self):
+        """R102: queue-pull pump sub_A60CD0 (VSLogic) — 221 routed codes."""
+        pump = [r for r in self.tsv[1:] if r.startswith('VSLogic\t')]
+        self.assertEqual(len(pump), 221)
+        by = {r.split('\t')[3]: r.split('\t')[4] for r in pump}
+        want = {
+            '6017': 'delegate#62.vf172', '6025': 'delegate#62.vf172',
+            '6026': 'delegate#62.vf172', '6030': 'delegate#62.vf172',
+            '6047': 'delegate#62.vf172', '6132': 'delegate#62.vf172',
+            '6039': 'sub_A6C560', '6077': 'sub_A65CA0',
+            '6082': 'sub_A72F90', '6122': 'sub_A71A60',
+            '6140': 'sub_A65D30', '6009': 'sub_A72440',
+            '6007': 'sub_A6C920', '9101': 'sub_A65B80',
+            '15008': 'sub_A6F3E0', '15021': 'sub_A701B0',
+            '5002': 'sub_A68840', '15010': 'sub_A70070',
+            '4014': 'delegate#62.vf172', '6300': 'delegate#62.vf172',
+            '1024': 'sub_A71AC0',
+        }
+        for code, handler in want.items():
+            self.assertEqual(by.get(code), handler, code)
+        self.assertEqual(
+            sum(1 for r in pump if r.split('\t')[4] == 'delegate#62.vf172'), 131)
+
+    def test_vslogic_label_tails(self):
+        """Shared-tail tokens grounded in the label bodies, verbatim."""
+        self.assertEqual(self.lines[850333].strip(), 'LABEL_133:')
+        tail = '\n'.join(self.lines[850333:850342])
+        self.assertIn('(this + 12) + 44', tail)       # vf44(this+12)
+        self.assertIn(')(v3, 62);', tail)             # vf44(62)
+        self.assertIn('*(_DWORD *)v7 + 172', tail)    # vf172 delegate
+        self.assertIn('(unsigned __int16)v8,', tail)  # code arg
+        self.assertEqual(self.lines[850406].strip(), 'LABEL_96:')
+        self.assertIn('sub_A70070', self.lines[850407])
+
+    def test_vslogic_compare_arms_documented(self):
+        """Compound/range compare arms stay doc-only (peer.md §17 table)."""
+        root = Path(__file__).resolve().parents[2]
+        peer = (root / 'docs' / 'peer.md').read_text(encoding='utf-8')
+        for anchor in ('0x5DDu', '0xDBA', '0x2726', '0x3A9Du',
+                       '== 12002', '!= 9445', '221 列'):
+            self.assertIn(anchor, peer)
+        pump = [r for r in self.tsv[1:] if r.startswith('VSLogic\t')]
+        codes = {r.split('\t')[3] for r in pump}
+        for doc_only in ('1032', '3012', '4006', '5061', '9445', '12002'):
+            self.assertNotIn(doc_only, codes)
+
     def test_line_anchors(self):
         rows = {r.split('\t')[3]: r.split('\t')[2] for r in self.tsv[1:]
                 if r.startswith('CInterfaceLayer_Room\t')}
@@ -1335,7 +1381,7 @@ class ChatFamilyTest(TestCase):
         tsv = (root / 'docs' / 'generated' / 'dispatch-layers.tsv').read_text(
             encoding='utf-8')
         rows = [r for r in tsv.splitlines()[1:] if r.split('\t')[3] == '5002']
-        self.assertEqual(len(rows), 17)
+        self.assertEqual(len(rows), 18)  # +VSLogic pump row (R102)
         self.assertIn('sub_70C350', tsv)
         self.assertIn('sub_819DD0', tsv)
 
@@ -1705,7 +1751,7 @@ class PacketSemanticsTest(TestCase):
 
     def test_coverage_shape(self):
         rows = self.tsv.splitlines()
-        self.assertEqual(len(rows) - 1, 1280)      # union IDs (5 sources)
+        self.assertEqual(len(rows) - 1, 1284)  # union IDs (5 sources, +VSLogic R102)
         named = sum(1 for r in rows[1:] if r.split('\t')[2] != '—')
         self.assertEqual(named, 489)               # legacy-named IDs
         multi = sum(1 for r in rows[1:] if ',' in r.split('\t')[2])
@@ -1713,7 +1759,7 @@ class PacketSemanticsTest(TestCase):
         fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
         self.assertEqual(fields, 100)              # header field comments
         purpose = sum(1 for r in rows[1:] if r.split('\t')[9] != '—')
-        self.assertEqual(purpose, 1280)            # full purpose coverage
+        self.assertEqual(purpose, 1284)            # full purpose coverage
         blank = sum(1 for r in rows[1:] if r.split('\t')[11] == '—')
         self.assertEqual(blank, 0)                 # every ID has >=1 source
 
