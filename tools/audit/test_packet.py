@@ -1968,3 +1968,38 @@ class ReadExtractStrictTest(TestCase):
         self.assertIn('LOWORD(v109[3 * i + 21]) = *(_WORD *)Src', loop)
         self.assertIn('v109[3 * i + 22] = *(_DWORD *)Src', loop)
         self.assertNotIn('qmemcpy', loop)        # UI transfer, not wire
+
+
+class ChatWireTest(TestCase):
+    """5001/5002 chat wire shapes (§8.9) — chat.ts tracks."""
+
+    def test_5001_assembly_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[336845:336882])   # sub_5E8D70
+        self.assertIn('memcpy(v9, a3, sizeof(v9))', body)   # 15B opt block
+        self.assertIn('*v4 = v7', body)                      # strlen dword
+        self.assertIn('memcpy(v5, Destination, v7 + 1)', body)  # text+NUL
+
+    def test_5002_parse_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[465730:465747])   # sub_70C350 parse
+        self.assertIn('memcpy(Source, Src, 0xFu)', body)    # 15B name@9
+        self.assertIn('v62 = *(_DWORD *)Src', body)         # strlen@24
+        self.assertIn('strcpy(Destination, (const char *)Src)', body)
+
+    def test_chat_ts_tracks_offsets(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'chat.ts').read_text(encoding='utf-8')
+        for anchor in ('off + 15', '24, text.length', 'body.set(textBytes, 28)'):
+            self.assertIn(anchor, src)
+
+    def test_section_89_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.9 5001/5002 聊天雙體全形', md)
+        self.assertIn('選配塊 15B@4', md)

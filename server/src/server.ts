@@ -14,6 +14,7 @@ import { Session, type Handler } from './session';
 import { parseAuthBody } from './auth';
 import { encodeRoomList, type RoomEntry } from './roomlist';
 import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
+import { encodeChat5002, parseChat5001 } from './chat';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -137,6 +138,21 @@ handlers.set(MSG.C2S_REQ_JOIN_ROOM, (s, body) => {
       ? encodeJoinRoomResult(1, room.members.length - 1, 0, 0)
       : encodeJoinRoomResult(0, -1, 0, -20),
   );
+});
+
+// --- Chat: 5001 parse → 5002 broadcast (§8.9 twin wire) ---------------
+
+handlers.set(MSG.C2S_CHAT, (s, body) => {
+  // 5001 body (sub_5E8D70): [dw src][opt 15B block][dw strlen][text+1]
+  const chat = parseChat5001(body);
+  if (!chat) return;
+  const sender = s.userId != null ? `u${s.userId}` : 'anon';
+  // 5002 body (sub_70C350 parse): [dw][byte][dw][15B name][dw strlen]
+  // [text+1] — leading slots behavior-level (zeroed).
+  const msg = encodeChat5002(0, 0, 0, sender, chat.text);
+  for (const other of sessions.values()) {
+    if (other.state === 'authed') other.sendMsg(MSG.S2C_CHAT, msg);
+  }
 });
 
 // --- TCP accept loop ------------------------------------------------

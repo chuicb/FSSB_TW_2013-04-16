@@ -216,6 +216,37 @@ describe('server e2e', () => {
       expect(v.getInt32(12, true)).toBe(0); // ErrorCode=0
     }
 
+    // 8. chat 5001 → 5002 broadcast (sub_5E8D70 / sub_70C350 layouts)
+    const text = 'gg';
+    const chat = new Uint8Array(4 + 4 + text.length + 1);
+    const cv = new DataView(chat.buffer);
+    cv.setUint32(0, 0, true); // src slot
+    cv.setUint32(4, text.length, true);
+    for (let i = 0; i < text.length; i++) chat[8 + i] = text.charCodeAt(i);
+    socket.write(wire.encodeC(MSG.C2S_CHAT, chat));
+    const d7 = Date.now() + 5000;
+    let chCmd = -1;
+    let chBody: Uint8Array | null = null;
+    while (Date.now() < d7 && chCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          chCmd = got.cmd;
+          chBody = got.body;
+        }
+      }
+    }
+    expect(chCmd).toBe(MSG.S2C_CHAT);
+    {
+      // 5002: name@9, strlen@24, text@28
+      expect(chBody!.length).toBe(28 + 3); // 'gg' + NUL
+      const v = new DataView(chBody!.buffer, chBody!.byteOffset);
+      expect(v.getUint32(24, true)).toBe(2);
+      expect(String.fromCharCode(chBody![28]!)).toBe('g');
+    }
+
     socket.end();
   }, 20000);
 });
