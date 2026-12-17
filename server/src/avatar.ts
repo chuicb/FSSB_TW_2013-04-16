@@ -296,3 +296,25 @@ export class AvatarStore {
     return this.store.get(String(userId));
   }
 }
+
+/** Per-user 8043 state store (§8.22) — last block per variant key. */
+export class State8043Store {
+  private store = new Map<string, Parsed8043>();
+
+  put(userId: number, parsed: Parsed8043): void {
+    this.store.set(`${userId}:${parsed.key}`, parsed);
+  }
+
+  get(userId: number, key: number): Parsed8043 | undefined {
+    return this.store.get(`${userId}:${key}`);
+  }
+
+  keysOf(userId: number): number[] {
+    const prefix = `${userId}:`;
+    const out: number[] = [];
+    for (const k of this.store.keys()) {
+      if (k.startsWith(prefix)) out.push(Number(k.slice(prefix.length)));
+    }
+    return out;
+  }
+}

@@ -5,6 +5,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   AVATAR_REQ_LENGTHS,
   AvatarStore,
+  State8043Store,
   encode8043A,
   encode8043B,
   encode8043C,
@@ -159,5 +160,27 @@ describe('8043 family (§8.22) — three shapes round-trip', () => {
 
   test('parse rejects short bodies', () => {
     expect(parse8043(new Uint8Array(34))).toBeNull();
+  });
+});
+
+describe('State8043Store (§8.22)', () => {
+  test('per-user per-key storage', () => {
+    const store = new State8043Store();
+    const block = new Uint8Array(23);
+    const a = parse8043(encode8043A(block, 1))!;
+    const b = parse8043(encode8043B(block, [1, 2, 3, 4, 5]))!;
+    store.put(7, a);
+    store.put(7, b);
+    store.put(8, a);
+    expect(store.get(7, 0)?.variant.kind).toBe('A');
+    expect(store.get(7, 1)?.variant.kind).toBe('B');
+    expect(store.get(8, 0)?.variant.kind).toBe('A');
+    expect(store.get(9, 0)).toBeUndefined();
+    expect(store.keysOf(7).sort()).toEqual([0, 1]);
+    // same key overwrites
+    store.put(7, parse8043(encode8043A(block, 2))!);
+    if (store.get(7, 0)!.variant.kind === 'A') {
+      expect((store.get(7, 0)!.variant as { d27: number }).d27).toBe(2);
+    }
   });
 });

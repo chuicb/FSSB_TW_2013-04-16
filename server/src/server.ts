@@ -18,8 +18,10 @@ import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
 import {
   AvatarStore,
+  State8043Store,
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
+  parse8043,
   parseAvatarReq8036,
 } from './avatar';
 import { ReportCounter, parseReport32118 } from './reliable';
@@ -219,6 +221,16 @@ handlers.set(MSG.C2S_FS_AVATAR_DELETE_REQ, (s, body) => {
   // 8039: 3×dw form (4×3 receive trace).
   s.sendMsg(MSG.S2C_FS_AVATAR_DELETE_RES, encodeAvatarDelRes8039(0));
   void body;
+});
+
+// --- 8043 state blocks (§8.22) — parse + store, no response ----------
+
+const state8043 = new State8043Store();
+
+handlers.set(MSG.C2S_STATE_8043, (s, body) => {
+  const parsed = parse8043(body);
+  if (!parsed || s.userId == null) return;
+  state8043.put(s.userId, parsed);
 });
 
 // --- Invite: 4003 parse → 3012 relay (§8.11) --------------------------
