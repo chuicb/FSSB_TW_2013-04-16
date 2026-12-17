@@ -382,6 +382,42 @@ describe('server e2e', () => {
       expect(v.getUint32(39, true)).toBe(0);
     }
 
+    // 8e. 32118 delivery report + 3003 signals survive (R98, C4 e2e)
+    {
+      const rep = new Uint8Array(18); // §8.14: [w2 id][dw][dw] + tail
+      const rv = new DataView(rep.buffer);
+      rv.setUint16(0, 7, true);
+      rv.setUint32(2, 1, true);
+      rv.setUint32(6, 2, true);
+      socket.write(wire.encodeC(MSG.RELIABLE_REPORT, rep));
+      const trunc = new Uint8Array(6); // <10B -> parseReport32118 null
+      socket.write(wire.encodeC(MSG.RELIABLE_REPORT, trunc));
+      socket.write(wire.encodeC(MSG.C2S_FLOW_SIGNAL_3003, new Uint8Array(0)));
+      const sig4 = new Uint8Array(4);
+      new DataView(sig4.buffer).setUint32(0, 2, true);
+      socket.write(wire.encodeC(MSG.C2S_FLOW_SIGNAL_3003, sig4));
+      const sig8 = new Uint8Array(8);
+      const sv = new DataView(sig8.buffer);
+      sv.setUint32(0, 0, true);
+      sv.setUint32(4, 7, true);
+      socket.write(wire.encodeC(MSG.C2S_FLOW_SIGNAL_3003, sig8));
+    }
+    // liveness probe: a known-good request still round-trips
+    socket.write(wire.encodeC(MSG.C2S_REQ_ROOM_USER_STATE, new Uint8Array(4)));
+    const d7e = Date.now() + 5000;
+    let lvCmd = -1;
+    while (Date.now() < d7e && lvCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_ROOM_USER_STATE) lvCmd = got.cmd;
+        }
+      }
+    }
+    expect(lvCmd).toBe(MSG.S2C_ROOM_USER_STATE);
+
     // 9. exit room 4001 → 4002 empty body (§8.10: layout red-lined)
     socket.write(wire.encodeC(MSG.C2S_REQ_EXIT_ROOM, new Uint8Array(0)));
     const d8 = Date.now() + 5000;

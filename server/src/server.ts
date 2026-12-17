@@ -303,6 +303,22 @@ handlers.set(MSG.RELIABLE_REPORT, (s, body) => {
   void s;
 });
 
+// --- 3003 flow-signal family (§8.21.2, R98) ---------------------------
+// Six-form C→S control family (0/4/8B, keys 0/2) — game-flow signal
+// semantics are behavior-level red-line. The server counts the forms
+// (no reply: no reply-pair evidence exists) and keeps the connection.
+
+const signals3003 = new Map<string, number>();
+
+handlers.set(MSG.C2S_FLOW_SIGNAL_3003, (s, body) => {
+  const key = body.length >= 4
+    ? new DataView(body.buffer, body.byteOffset).getUint32(0, true)
+    : -1;
+  const form = body.length === 0 ? 'empty' : body.length === 4 ? `[${key}]` : `[${key}]+arg`;
+  signals3003.set(form, (signals3003.get(form) ?? 0) + 1);
+  void s;
+});
+
 // --- Avatar: 8036/8038 create/delete (§8.12) --------------------------
 
 handlers.set(MSG.C2S_CREATE_AVATAR_REQ, (s, body) => {

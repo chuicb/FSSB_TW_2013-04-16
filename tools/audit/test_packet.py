@@ -2630,3 +2630,24 @@ class TeamChange6020Test(TestCase):
         audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
             encoding='utf-8')
         self.assertIn('op 族＋6020 改隊', audit)
+
+
+class FlowSignal3003Test(TestCase):
+    """R98: 3003 six-form C→S family (§8.21.2) — senders locked."""
+
+    def test_3003_six_senders_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        self.assertNotIn('case 3003:', src)  # C→S only, no receiver
+        for anchor in ['sub_C6E600(3003, 0, v3)',                       # empty
+                       'sub_C6E600(3003, (char *)&v2 - (char *)&v1, &v1)',  # [dw 2]
+                       'sub_C6E600(3003, v14 - (_BYTE *)v13, v13)',     # [dw 2][dw 0]
+                       'sub_C6E600(3003, (char *)&v4 - (char *)v3, v3)',   # [dw k][dw a2]
+                       'sub_C6E600(3003, (char *)&v3 - (char *)v2, v2)',   # [dw 0][dw a1]
+                       'sub_C6E600(3003, (char *)&v3 - (char *)&v2, &v2)']:  # [dw Src]
+            self.assertIn(anchor, src, anchor)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('3003 六形表', audit)
+        self.assertIn('3003 段界問題就此了結', audit)
