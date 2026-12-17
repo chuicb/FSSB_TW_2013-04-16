@@ -2453,7 +2453,7 @@ class Semantics6122Test(TestCase):
         root = Path(__file__).resolve().parents[2]
         md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
               ).read_text(encoding='utf-8')
-        self.assertIn('### 8.23 6122 玩家鍵＋6054 房密碼', md)
+        self.assertIn('### 8.23 6132 玩家鍵＋6054 房密碼', md)
         self.assertIn('玩家比對鍵', md)
 
 
@@ -2524,3 +2524,19 @@ class InviteForm1Test(TestCase):
             encoding='utf-8')
         self.assertIn('encodeInvite3012Form1', src)
         self.assertIn('new Uint8Array(63)', src)
+
+
+class DispatchPairingLockTest(TestCase):
+    """R93 correction #8 — the 6084-6132 dispatch pairing (raw verbatim)."""
+
+    def test_pairing_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[576668:576692])
+        self.assertIn('case 6087:\n          sub_823BA0', body)   # 6087=flag1640
+        self.assertIn('case 6090:\n          sub_823C00', body)   # 6090=flag1641
+        self.assertIn('case 6122:\n          sub_80EF80', body)   # 6122=refresh
+        self.assertIn('case 6132:\n          sub_83BDF0', body)   # 6132=name
+        # 6084 is a vtable call (method 196) — NOT sub_823BA0
+        self.assertIn('case 6084:\n          (*(void (__thiscall **)', body)
