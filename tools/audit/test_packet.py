@@ -2277,6 +2277,10 @@ class RoomFlow6017Test(TestCase):
         self.assertIn('for ( i = 0; i < v239; ++i )', body)         # loop
         self.assertIn('memcpy(m + 952, Src, 0x11u)', body)          # 17B
         self.assertIn('for ( j = 0; j < 6; ++j )', body)            # 6dw loop
+        # Section B: variant key (1|2) — R75
+        bsec = '\n'.join(lines[579919:579952])
+        self.assertIn('v246 == 1 || v246 == 2', bsec)               # variant
+        self.assertIn('for ( k = 0; k < 10', '\n'.join(lines[580109:580125]))
 
     def test_section_818_present(self):
         root = Path(__file__).resolve().parents[2]
