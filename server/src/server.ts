@@ -25,11 +25,13 @@ import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomf
 import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
 import {
+  type AvatarForm8036,
   AvatarStore,
   State8043Store,
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
   parse8043,
+  parseAvatarForm8036,
   parseAvatarReq8036,
 } from './avatar';
 import { ReportCounter, parseReport32118 } from './reliable';
@@ -214,10 +216,10 @@ handlers.set(MSG.C2S_REQ_USER_RECORD, (s, body) => {
       level: user?.level ?? 1,
       slot976: 0,
       slot692: 0,
-      position: 0, // avatar field slots: 8036 payload is opaque here
-      characterType: 0, // (red-line variant semantics) — honest 0
-      face: 0,
-      height: 0,
+      position: avatarForms.get(uid)?.position ?? 0, // +208 real (0/1/2)
+      characterType: avatarForms.get(uid)?.charactertype ?? 0, // +212 real (1-5)
+      face: 0, // iFace source slot not pinned yet (honest 0)
+      height: avatarForms.get(uid)?.height ?? 0, // +220 身高 real
       catalog: [], // inventory list red-line (§8.5) — empty truthful
       clubNum: user?.club_num ?? 0,
       emblemNum: 0,
@@ -321,15 +323,31 @@ handlers.set(MSG.C2S_FLOW_SIGNAL_3003, (s, body) => {
 
 // --- Avatar: 8036/8038 create/delete (§8.12) --------------------------
 
+// Decoded 8036 create forms (key 2) per user — feeds the 6017 avatar
+// quad with real values (R99: position/type/height slots).
+const avatarForms = new Map<number, AvatarForm8036>();
+
 handlers.set(MSG.C2S_CREATE_AVATAR_REQ, (s, body) => {
-  // 8036: five variant lengths (4/20/24/34/73B) — opaque payload.
+  // 8036 five-form family (§8.12.1): keys 0/1/2/3/5, lengths 24/34/
+  // 73/4/20. The key-2 create form carries the avatar config.
+  const form = parseAvatarForm8036(body);
   const data = parseAvatarReq8036(body);
-  if (!data) {
+  if (!form || !data) {
     // 8037 case 2: [dw 2][dw result] — −1 = generic error
     s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(-1));
     return;
   }
   avatars.put(s.userId ?? 0, data);
+  if (form.key === 2) {
+    avatarForms.set(s.userId ?? 0, form);
+    // btUserSex derives from charactertype (1-3 male, 4-5 female;
+    // creation-normal.md T_INFO_DATA_062-064/139/140) — real linkage.
+    const gender = form.charactertype >= 4 ? 1 : 0;
+    db.query('UPDATE users SET gender = ?1 WHERE account_id = ?2').run(
+      gender,
+      s.userId ?? 0,
+    );
+  }
   // 8037 case 2: result 1 = success (button_character_top_create UI).
   s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(1));
 });

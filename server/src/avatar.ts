@@ -15,6 +15,71 @@
 
 export const AVATAR_REQ_LENGTHS = [4, 20, 24, 34, 73] as const;
 
+/** 8036 five-form map (R99, verbatim assembly sites L393505-393712 +
+ * creation-normal.md slot names). Key = dw@0 (0/1/2/3/5); every form
+ * carries state = this+252 byte at dw@4 (except the 4B key-3 form):
+ *   key 0 (24B): [dw 0][dw state][4 args]            sub_664590
+ *   key 1 (34B): [dw 1][dw state][dw a2][dw a4][dw a3][dw a5][dw a6]
+ *                [dw a7][w2 slot]                    sub_664DC0
+ *   key 2 (73B): [dw 2][dw state][15B name][dw position@23]
+ *                [dw charactertype@27][dw skincolor@31][dw height@35]
+ *                [dw@39][dw style@43][dw@47][dw@51][dw@55][dw mode@59]
+ *                [dw item@63][dw@67][w2 type6@71]    sub_664730 (create)
+ *   key 3 (4B):  [dw 3]                              sub_664CC0 (name check)
+ *   key 5 (20B): [dw 5][dw state][3 args]            sub_664FE0 (guard type6==6)
+ * Slot names: +208 position (center/forward/guard 0/1/2), +212
+ * charactertype (1-3 male 1-3, 4-5 female 1-2), +216 skincolor, +220
+ * height, +240 style, +248 page -> mode key (5/6->1, 4->2, else 0),
+ * +252 state byte, +284 type6 (w2). +236/+244/+452/+456/+460 undecoded
+ * (+452 = item-id column per creation-forms.md). */
+export interface AvatarForm8036 {
+  key: number; // dw@0 (0/1/2/3/5)
+  state: number; // dw@4 = this+252 byte (not present on key 3)
+  name: string; // 15B@8 (key 2 only) — charid textinput
+  position: number; // dw@23 (key 2) — 0 center / 1 forward / 2 guard
+  charactertype: number; // dw@27 (key 2) — 1-5
+  skincolor: number; // dw@31 (key 2)
+  height: number; // dw@35 (key 2)
+  style: number; // dw@43 (key 2) — +240 風格
+  mode: number; // dw@59 (key 2) — map(+248): 5/6->1, 4->2, else 0
+  raw: Uint8Array;
+}
+
+export function parseAvatarForm8036(body: Uint8Array): AvatarForm8036 | null {
+  if (!(AVATAR_REQ_LENGTHS as readonly number[]).includes(body.length)) {
+    return null;
+  }
+  const view = new DataView(body.buffer, body.byteOffset, body.byteLength);
+  const key = view.getUint32(0, true);
+  // key <-> length consistency (the five forms are distinct shapes)
+  const want: Record<number, number> = { 0: 24, 1: 34, 2: 73, 3: 4, 5: 20 };
+  if (want[key] !== body.length) return null;
+  const form: AvatarForm8036 = {
+    key,
+    state: body.length >= 8 ? view.getUint32(4, true) : 0,
+    name: '',
+    position: 0,
+    charactertype: 0,
+    skincolor: 0,
+    height: 0,
+    style: 0,
+    mode: 0,
+    raw: body.slice(),
+  };
+  if (key === 2 && body.length === 73) {
+    for (let i = 0; i < 15 && body[8 + i]; i++) {
+      form.name += String.fromCharCode(body[8 + i]!);
+    }
+    form.position = view.getUint32(23, true);
+    form.charactertype = view.getUint32(27, true);
+    form.skincolor = view.getUint32(31, true);
+    form.height = view.getUint32(35, true);
+    form.style = view.getUint32(43, true);
+    form.mode = view.getUint32(59, true);
+  }
+  return form;
+}
+
 export function parseAvatarReq8036(body: Uint8Array): Uint8Array | null {
   // accept the five verified variant lengths (opaque payload)
   if (!(AVATAR_REQ_LENGTHS as readonly number[]).includes(body.length)) {

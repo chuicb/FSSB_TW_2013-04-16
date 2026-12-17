@@ -11,6 +11,7 @@ import {
   encode8043C,
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
+  parseAvatarForm8036,
   encodeSpecial8044,
   encodeSpecial8044v2,
   encodeSpecial8052,
@@ -182,5 +183,47 @@ describe('State8043Store (§8.22)', () => {
     if (store.get(7, 0)!.variant.kind === 'A') {
       expect((store.get(7, 0)!.variant as { d27: number }).d27).toBe(2);
     }
+  });
+});
+
+describe('8036 five-form parse (R99)', () => {
+  test('key-2 create form decodes named slots', () => {
+    const body = new Uint8Array(73);
+    const v = new DataView(body.buffer);
+    v.setUint32(0, 2, true); // key
+    v.setUint32(4, 7, true); // state = this+252
+    for (let i = 0; i < 4; i++) body[8 + i] = 'lane'.charCodeAt(i);
+    v.setUint32(23, 1, true); // position = forward
+    v.setUint32(27, 4, true); // charactertype = 女子1
+    v.setUint32(31, 2, true); // skincolor
+    v.setUint32(35, 180, true); // height
+    v.setUint32(43, 3, true); // style
+    v.setUint32(59, 1, true); // mode
+    const form = parseAvatarForm8036(body)!;
+    expect(form.key).toBe(2);
+    expect(form.state).toBe(7);
+    expect(form.name).toBe('lane');
+    expect(form.position).toBe(1);
+    expect(form.charactertype).toBe(4);
+    expect(form.skincolor).toBe(2);
+    expect(form.height).toBe(180);
+    expect(form.style).toBe(3);
+    expect(form.mode).toBe(1);
+  });
+
+  test('key 0/1/3/5 forms parse by length and key', () => {
+    const k3 = new Uint8Array(4);
+    new DataView(k3.buffer).setUint32(0, 3, true);
+    expect(parseAvatarForm8036(k3)!.key).toBe(3);
+    const k0 = new Uint8Array(24);
+    new DataView(k0.buffer).setUint32(0, 0, true);
+    expect(parseAvatarForm8036(k0)!.key).toBe(0);
+    const k1 = new Uint8Array(34);
+    new DataView(k1.buffer).setUint32(0, 1, true);
+    expect(parseAvatarForm8036(k1)!.key).toBe(1);
+    const k5 = new Uint8Array(20);
+    new DataView(k5.buffer).setUint32(0, 5, true);
+    expect(parseAvatarForm8036(k5)!.key).toBe(5);
+    expect(parseAvatarForm8036(new Uint8Array(9))).toBeNull();
   });
 });

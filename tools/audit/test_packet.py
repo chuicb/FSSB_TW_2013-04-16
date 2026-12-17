@@ -2651,3 +2651,29 @@ class FlowSignal3003Test(TestCase):
             encoding='utf-8')
         self.assertIn('3003 六形表', audit)
         self.assertIn('3003 段界問題就此了結', audit)
+
+
+class AvatarForm8036Test(TestCase):
+    """R99: 8036 five-form map (verbatim senders + creation-normal names)."""
+
+    def test_five_form_map_locked(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        for anchor in ['sub_C6E600(8036, (char *)&v8 - (char *)v7, v7)',    # key0 24B
+                       'sub_C6E600(8036, v10 - v9, v9)',                    # key2 73B
+                       'sub_C6E600(8036, (char *)&v8 - (char *)&v7, &v7)',  # key3 4B
+                       'sub_C6E600(8036, (char *)&v10 - (char *)v9, v9)',   # key1 34B
+                       'sub_C6E600(8036, (char *)&v6 - (char *)v5, v5)']:   # key5 20B
+            self.assertIn(anchor, src, anchor)
+        # key anchors: Src=2 create, Src=3 name check, key5 guard +284==6
+        self.assertIn('Src = 2;', src)
+        self.assertIn('if ( result == 6 )', src)
+        creation = (root / 'docs' / 'generated' / 'creation-normal.md').read_text(
+            encoding='utf-8')
+        for anchor in ['膚色碼 +216 | 身高 +220', 'charactertype +212',
+                       'skincolor +216', '各寫 +208＝0 / 1 / 2']:
+            self.assertIn(anchor, creation, anchor)
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn('8036 五形表', audit)

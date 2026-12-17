@@ -532,6 +532,30 @@ def build() -> str:
         ('- **8038/8039 刪角**：8038 直送 15B；8039 收軌跡＝**3×dw**'
          '（4×3 淨——primary-receive.md L1058）。'),
         '',
+                '### 8.12.1 8036 五形表（R99：五送站 verbatim＋creation-normal.md 槽命名）',
+        '',
+        ('**8036＝建角五形族**（key=dw@0∈{0,1,2,3,5}；除 key3 外 dw@4='
+         'state=this+252 byte）：'),
+        '',
+        '| key | 長 | 送函 | 體 | 語意 |',
+        '|---|---|---|---|---|',
+        '| 0 | 24B | sub_664590(a2..a5) | [dw 0][dw state][4×dw arg] | 頁面切換信號（66236F 順呼） |',
+        '| 1 | 34B | sub_664DC0(a2..a7) | [dw 1][dw state][dw a2][dw **a4**][dw **a3**][dw a5][dw a6][dw a7][w2 +284] | 頁面切換信號（注意 a4/a3 交錯序） |',
+        '| 2 | **73B** | sub_664730() | [dw 2][dw state][15B charid@8][dw **position**@23][dw **charactertype**@27][dw **skincolor**@31][dw **height**@35][dw@39][dw **style**@43][dw@47][dw@51][dw@55][dw **mode**@59][dw **item**@63][dw@67][w2 +284@71] | **建角主形**（守衛 +284≠6；mode=map(+248):5/6→1,4→2,else 0） |',
+        '| 3 | 4B | sub_664CC0() | [dw 3] | 名查核（textinput_charid） |',
+        '| 5 | 20B | sub_664FE0(a2..a4) | [dw 5][dw state][3×dw arg] | 守衛 +284==6 |',
+        '',
+        ('**槽命名**（creation-normal.md L7-15＋L46-53）：**+208=position**'
+         '（center/forward/guard=0/1/2，65FE70 比對寫入）；**+212=charactertype**'
+         '（1-5=男1-3/女1-2，T_INFO_DATA_062-064/139/140）；**+216=skincolor**；'
+         ' **+220=身高 height**；+224 體重/+228 下限/+232 上限（**不入形**）；'
+         '**+240=風格 style**；+248=頁值→mode；+252=1B 分流值；+284=16 位型鍵'
+         '（=6 分流 key5 形）。+236/+244/+452（item-id 欄）/456/460 未解。'),
+        '',
+        ('**R99 連動**：server 解形存 avatarForms；**gender=派生'
+         '（charactertype≥4→1）寫 users.gender**；6017 op-1 的 position/'
+         'characterType/height＝**真值**（face 未釘仍 0 誠實）。'),
+        '',
         '### 8.13 8037 子型分層（R68 case-2 建角結果定案）',
         '',
         ('case-2 體＝**8B** [dw kind=2@0][dw result@4]——伺服器 '
