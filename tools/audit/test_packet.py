@@ -2358,3 +2358,37 @@ class RoomFamilyCompleteTest(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.20 12 碼族全表定案', md)
         self.assertIn('12/12 全開圖', md)
+
+
+class ChainOffsets3002Test(TestCase):
+    """3002 chain TRUE offsets (§8.21) — the R53 off-by-3 correction."""
+
+    def test_src_advances_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[464872:464907])
+        # The b1 read then +1 — the source of the old off-by-3
+        self.assertIn('LOBYTE(v109[39]) = *(_BYTE *)Src', body)
+        self.assertIn('Src = (char *)Src + 1', body)
+        # word pair = ONE v109[18] slot (the real "user entry")
+        self.assertIn('LOWORD(v109[18]) = *(_WORD *)Src', body)
+        self.assertIn('HIWORD(v109[18]) = *(_WORD *)Src', body)
+        # entry loop dw+w2+dw
+        self.assertIn('LOWORD(v109[3 * i + 21]) = *(_WORD *)Src', body)
+
+    def test_avatar_ts_true_slots(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('headerOff + 54', src)   # point slots
+        self.assertIn('headerOff + 87', src)   # word pair lo
+        self.assertIn('headerOff + 89', src)   # word pair hi
+        self.assertNotIn('headerOff + 96', src)  # old wrong slot gone
+
+    def test_section_821_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.21 3002 鏈真偏移修正', md)
+        self.assertIn('off-by-3', md)

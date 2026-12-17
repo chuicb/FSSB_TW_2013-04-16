@@ -52,23 +52,20 @@ export function encodeRoomList(
     body[headerOff + 4 + i] = name.charCodeAt(i);
   }
   if (stats) {
-    view.setUint32(headerOff + 22, stats.topPoints[0] >>> 0, true);
-    view.setUint32(headerOff + 26, stats.topPoints[1] >>> 0, true);
-    view.setUint32(headerOff + 30, stats.topPoints[2] >>> 0, true);
-    const nameSlots = [38, 53, 68] as const;
-    stats.topNames.forEach((n, i) => {
-      for (let k = 0; k < 15 && k < n.length; k++) {
-        body[headerOff + nameSlots[i]! + k] = n.charCodeAt(k) & 0xff;
-      }
-    });
-    // User entry slot: w2 @88 fits the 91B chain; the doc's second slot
-    // (@96) crosses the verified chain boundary — left unwritten (= 0 in
-    // the frame, truthful for "no watchers").
-    view.setUint16(headerOff + 88, stats.players & 0xffff, true);
-    if (stats.watchers !== 0) {
-      // watchers have no verified wire slot in the 91B chain (§8.6) —
-      // kept as an API field for future evidence; never zero-filled here.
+    // TRUE chain offsets (sub_709E00 Src advances verbatim, §8.6
+    // corrected): dw@54/62/66 are the three stat slots around COUNT@58.
+    view.setUint32(headerOff + 54, stats.topPoints[0] >>> 0, true);
+    view.setUint32(headerOff + 62, stats.topPoints[1] >>> 0, true);
+    view.setUint32(headerOff + 66, stats.topPoints[2] >>> 0, true);
+    // Second name block = cp17@37 (17B); the third name has no slot in
+    // the 91B chain — topNames[2] is API-only, never written.
+    for (let k = 0; k < 17 && k < stats.topNames[1].length; k++) {
+      body[headerOff + 37 + k] = stats.topNames[1].charCodeAt(k) & 0xff;
     }
+    // User word pair = v109[18] lo/hi at w2@87 + w2@89 (the old 8B
+    // user-entry claim was wrong — it is a 4B word pair).
+    view.setUint16(headerOff + 87, stats.players & 0xffff, true);
+    view.setUint16(headerOff + 89, stats.watchers & 0xffff, true);
   }
   view.setUint32(headerOff + COUNT_OFFSET, entries.length, true);
   let off = headerOff + HEADER_CHAIN_LEN;
