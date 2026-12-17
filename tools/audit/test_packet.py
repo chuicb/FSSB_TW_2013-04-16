@@ -2252,3 +2252,35 @@ class Special8044V2Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.17 8044-Special2', md)
         self.assertIn('變體分派族', md)
+
+
+class RoomFlow6017Test(TestCase):
+    """6017/6030 receive maps (§8.18) — room-advanced flow family."""
+
+    def test_6030_frame_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[580385:580560])
+        self.assertIn('v43 = *a2', body)                       # count@0
+        self.assertIn('for ( i = 0; i < v43; ++i )', body)     # entry loop
+        self.assertIn('memcpy(Str1, Src, 0xFu)', body)         # 15B name
+        self.assertIn('for ( j = 0; j < 14; ++j )', body)      # 14dw loop
+        self.assertIn('for ( k = 0; k < v53; ++k )', body)     # item loop
+
+    def test_6017_handler_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[579295:579410])
+        self.assertIn('memcpy((char *)v238 + 1, Src, 0xFu)', body)  # name
+        self.assertIn('for ( i = 0; i < v239; ++i )', body)         # loop
+        self.assertIn('memcpy(m + 952, Src, 0x11u)', body)          # 17B
+        self.assertIn('for ( j = 0; j < 6; ++j )', body)            # 6dw loop
+
+    def test_section_818_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.18 房進階流 6017/6030 收方 map', md)
+        self.assertIn('12 碼族 dispatch', md)
