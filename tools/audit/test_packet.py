@@ -2003,3 +2003,35 @@ class ChatWireTest(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.9 5001/5002 聊天雙體全形', md)
         self.assertIn('選配塊 15B@4', md)
+
+
+class ExitFlowTest(TestCase):
+    """3012 dual-form + exit-flow facts (§8.10) — server tracks."""
+
+    def test_3012_dual_form_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[466068:466144])
+        self.assertIn('memcpy(&v21, (const void *)a2, sizeof(v21))', body)
+        self.assertIn('memcpy(&v24[10], Src, 0x21u)', body)   # form1 cp33
+        self.assertIn('for ( i = 0; i < 5; ++i )', body)      # fixed 5-loop
+        self.assertIn('memcpy(v24, Src, 0xFu)', body)         # form2 cp15
+
+    def test_section_810_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.10 3012 用戶狀態雙形', md)
+        self.assertIn('63B', md)
+        self.assertIn('23B', md)
+
+    def test_server_exit_flow_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        proto = (root / 'server' / 'src' / 'protocol.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('C2S_REQ_EXIT_CHANNEL: 3013', proto)
+        self.assertIn('C2S_REQ_EXIT_ROOM: 4001', proto)
+        flow = (root / 'server' / 'src' / 'roomflow.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('leaveAll', flow)

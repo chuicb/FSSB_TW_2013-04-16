@@ -140,6 +140,21 @@ handlers.set(MSG.C2S_REQ_JOIN_ROOM, (s, body) => {
   );
 });
 
+// --- Exit flows: 3013 channel / 4001 room (§8.10) ---------------------
+
+handlers.set(MSG.C2S_REQ_EXIT_CHANNEL, (s, body) => {
+  // 3014 is doc-only (no dispatch rows) — clear state, send nothing.
+  if (s.userId != null) rooms.leaveAll(s.userId);
+  void body;
+});
+
+handlers.set(MSG.C2S_REQ_EXIT_ROOM, (s, body) => {
+  // 4002 body layout is helper-mediated (red line) — empty response.
+  if (s.userId != null) rooms.leaveAll(s.userId);
+  s.sendMsg(MSG.S2C_EXIT_ROOM_RESULT, new Uint8Array(0));
+  void body;
+});
+
 // --- Chat: 5001 parse → 5002 broadcast (§8.9 twin wire) ---------------
 
 handlers.set(MSG.C2S_CHAT, (s, body) => {
@@ -176,6 +191,7 @@ const server = Bun.listen<TcpSocket>({
         },
         (s) => {
           sessions.delete(s.id);
+          if (s.userId != null) rooms.leaveAll(s.userId); // disconnect cleanup
         },
       );
       sessions.set(id, session);

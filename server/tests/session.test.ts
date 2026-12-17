@@ -247,6 +247,25 @@ describe('server e2e', () => {
       expect(String.fromCharCode(chBody![28]!)).toBe('g');
     }
 
+    // 9. exit room 4001 → 4002 empty body (§8.10: layout red-lined)
+    socket.write(wire.encodeC(MSG.C2S_REQ_EXIT_ROOM, new Uint8Array(0)));
+    const d8 = Date.now() + 5000;
+    let exCmd = -1;
+    let exLen = -1;
+    while (Date.now() < d8 && exCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          exCmd = got.cmd;
+          exLen = got.body.length;
+        }
+      }
+    }
+    expect(exCmd).toBe(MSG.S2C_EXIT_ROOM_RESULT);
+    expect(exLen).toBe(0);
+
     socket.end();
   }, 20000);
 });

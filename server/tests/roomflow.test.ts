@@ -44,4 +44,18 @@ describe('RoomState', () => {
     expect(st.join(99, 300)).toBeNull();
     expect(st.get(1)!.name).toBe('court');
   });
+
+  test('leaveAll: member leaves, host leaves → room dropped', () => {
+    const st = new RoomState();
+    st.create('a', 1); // room 1 (host 1)
+    st.create('b', 2); // room 2 (host 2)
+    st.join(1, 9);
+    expect(st.leaveAll(9)).toEqual([1]); // member exit: room 1 lives
+    expect(st.get(1)!.members).toEqual([1]);
+    expect(st.leaveAll(1)).toEqual([1]); // host exit: room 1 dropped
+    expect(st.get(1)).toBeUndefined();
+    expect(st.leaveAll(2)).toEqual([2]);
+    expect(st.list()).toHaveLength(0);
+    expect(st.leaveAll(999)).toEqual([]); // unknown user: no-op
+  });
 });

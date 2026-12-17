@@ -52,6 +52,10 @@ export const MSG = {
   S2C_CREATE_ROOM_RESULT: 3006, // dw kind;dw slot;dw ErrorCode (§8.7)
   C2S_REQ_JOIN_ROOM: 3007,
   S2C_JOIN_ROOM_RESULT: 3008, // dw mode;dw seat;dw flag;dw ErrorCode (§8.7)
+  C2S_REQ_EXIT_CHANNEL: 3013, // doc-only reply (3014 not consumed, §8.10)
+  S2C_EXIT_CHANNEL_RESULT: 3014,
+  C2S_REQ_EXIT_ROOM: 4001,
+  S2C_EXIT_ROOM_RESULT: 4002, // body helper-mediated (red line) — empty
   C2S_CHAT: 5001, // [opt block]→strlen→strChat (R54 wire order)
   S2C_CHAT: 5002, // strSenderID→strlen→strChat (R54)
 

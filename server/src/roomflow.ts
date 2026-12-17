@@ -66,6 +66,21 @@ export class RoomState {
     return room;
   }
 
+  /** Remove a user from every room; drop rooms that lose their host. */
+  leaveAll(userId: number): number[] {
+    const left: number[] = [];
+    for (const [id, room] of this.rooms) {
+      const idx = room.members.indexOf(userId);
+      if (idx === -1) continue;
+      room.members.splice(idx, 1);
+      left.push(id);
+      if (room.members.length === 0 || room.hostUserId === userId) {
+        this.rooms.delete(id);
+      }
+    }
+    return left;
+  }
+
   list(): Room[] {
     return [...this.rooms.values()];
   }
