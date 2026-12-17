@@ -182,6 +182,20 @@ handlers.set(MSG.C2S_CHAT, (s, body) => {
   // 5002 body (sub_70C350 parse): [dw][byte][dw][15B name][dw strlen]
   // [text+1] — leading slots behavior-level (zeroed).
   const msg = encodeChat5002(0, 0, 0, sender, chat.text);
+  if (chat.opt) {
+    // whisper form: the 15B block carries a target name (ID-shaped —
+    // behavior-level); deliver to that session only.
+    let target = '';
+    for (let i = 0; i < 15 && chat.opt[i]; i++) {
+      target += String.fromCharCode(chat.opt[i]!);
+    }
+    for (const other of sessions.values()) {
+      if (other.state === 'authed' && `u${other.userId}` === target) {
+        other.sendMsg(MSG.S2C_CHAT, msg);
+      }
+    }
+    return;
+  }
   for (const other of sessions.values()) {
     if (other.state === 'authed') other.sendMsg(MSG.S2C_CHAT, msg);
   }

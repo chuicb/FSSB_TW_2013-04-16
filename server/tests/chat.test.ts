@@ -23,14 +23,19 @@ describe('parseChat5001', () => {
     const text = 'hi';
     const body = new Uint8Array(4 + 15 + 4 + text.length + 1);
     const view = new DataView(body.buffer);
-    body[4] = 0x2a; // opt block first byte
+    for (let i = 0; i < 3; i++) body[4 + i] = 'bob'.charCodeAt(i); // whisper target
     view.setUint32(19, text.length, true);
     for (let i = 0; i < text.length; i++) body[23 + i] = text.charCodeAt(i);
     body[23 + text.length] = 0;
     const got = parseChat5001(body);
     expect(got!.opt).not.toBeNull();
     expect(got!.opt!.length).toBe(15);
-    expect(got!.opt![0]).toBe(0x2a);
+    // whisper target name (NUL-trimmed 15B block)
+    let target = '';
+    for (let i = 0; i < 15 && got!.opt![i]; i++) {
+      target += String.fromCharCode(got!.opt![i]!);
+    }
+    expect(target).toBe('bob');
     expect(got!.text).toBe('hi');
   });
 

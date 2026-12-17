@@ -524,22 +524,29 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 
 **棧定案**：TypeScript（registry 最新 7.x stable=7.0.2；7.1 未發布——實裝取 7.0.2 並如實記錄）＋ Bun 1.4.5 ＋ SQLite（`bun:sqlite`）。程式碼在 [`server/`](../server/)，bun test＋tsc --noEmit 為其門。
 
-### 9.1 已實作（wire 閉環＋握手＋心跳＋認證骨架）
+### 9.1 已實作（R56–65 十模組全鏈；e2e 九步真 TCP）
 
 | 模組 | 內容 | 對號 |
 |---|---|---|
-| `src/wire.ts` | TCPWire 逐位元移植（encode_c/s＋decode_c/s＋body XOR 尾 8/4/3/2/1＋雙流 tag 計數＋key 演化） | 主向量 `encodeC(1003,010203)=cdfa888c11881212101312` 對號 Python 參考；round-trip/badtag/tag 演化 7 測 |
-| `src/protocol.ts` | 控制碼 10/11/12（flows.md §7.1 握手序）、GAMEKEY、消息 ID（命名實證子集）、尺寸常數（_ID128 雙值註記） | 五標頭＋仲裁表（R54） |
-| `src/session.ts` | 緩衝重組＋decodeC 掃描（短/壞tag 滑動 1 位元組＝客戶端 DecodePacket/scan 鏈同構）＋handler 分派 | – |
-| `src/server.ts` | Bun.listen 0.0.0.0:8460；**握手**：收 10(hello)→生鍵→送 11(3B+skey^MASK_SKEY+ckey^MASK_CKEY+8B≥16B)→收 12(ready)→編碼線；心跳 20000→20002、版檢 1001→1002、認證 1003（**UserID[15]→UKey[33] 序＝R54 仲裁序**）→1004 | e2e 實測（真 TCP 全鏈）8/8 |
-| `src/db.ts` | SQLite accounts/users/sessions（WAL、FK） | – |
+| `src/wire.ts` | TCPWire 逐位元移植（encode_c/s＋decode_c/s＋body XOR 尾 8/4/3/2/1＋雙流 tag 計數＋key 演化） | 主向量 `encodeC(1003,010203)=cdfa888c11881212101312`；7 測 |
+| `src/protocol.ts` | 控制碼 10/11/12（flows.md §7.1）、GAMEKEY、消息 ID 全流（認證/房/聊/邀/離）、_ID128 雙值註記 | 五標頭＋仲裁表 |
+| `src/generated/parsers.ts` | **C→S 解碼描述**（gen_parsers.py：outbound-fills 機械普查→46 碼/145 欄/形狀變體） | 產生器測鎖＋bun 5 測 |
+| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**73 碼嚴謹子集**——R62 三重嚴謹化後） | 產生器測鎖＋bun 5 測 |
+| `src/decode.ts` | C→S 執行期解碼（變體雙權評分：欄合身數＋extent） | 1003 雙形實測 |
+| `src/encode.ts` | S→C 編碼（wire 序填裝、計數/尺寸拒收） | 3002 讀序實測 |
+| `src/auth.ts` | 1003 雙形解析（205B 形 UserID@70/UKey@85、135B 形 GAMEKEY@0+UserID@66） | R54 仲裁序＋4 測 |
+| `src/roomlist.ts` | 3002 全框（表頭 91B 含計數@58＋**N×10B 項**——R62 反轉定案） | §8.6＋4 測 |
+| `src/roomflow.ts` | 3006/3008 結果體（§8.7 分配 map）＋RoomState（建/加/離/斷線清掃） | 9 步 e2e |
+| `src/chat.ts` | 5001 雙形解析＋5002 全形組包（§8.9）＋**密語路由**（選配塊 15B=目標名） | 4 測＋e2e |
+| `src/invite.ts` | 4003（19B）→3012 形2（23B）中繼（§8.11） | 3 測 |
+| `src/server.ts`＋`db.ts` | Bun.listen :8460＋握手＋10 handler（20000/1001/1003/3001/3005/3007/3013/4001/4003/5001）＋SQLite 三表 | **e2e 九步全鏈** |
 
 ### 9.2 待實作（按協議面優先序，§8.5 面表為綱）
 
-1. **C→S 收方表面全解析**（410 碼/946 組裝點的鏡像解碼——outbound-bodies.tsv 定案表直接驅動）
-2. **S→C 發方表面**（~982 ID 發送器——missing-structures.md 四級表驅動）
-3. 大廳/頻道/房間/隊伍流程（30xx/6017/6030 家族——peer.md §9–15 佈局）
-4. 可靠層（321xx 紅線內：伺服器做端點不做中繼）
-5. 副線 9000 族（secondary.md）
+1. **C→S 收方表面擴充**（現 10/410 碼——parsers.ts 46 碼描述待接 handler）
+2. **S→C 發方表面擴充**（現 9 發——encoders 73 碼描述待接流程）
+3. 大廳/頻道/房間進階流（3003→3004 用戶列＝UserInfo 段紅線待錄包、6017/6030 家族）
+4. 可靠層 321xx 端點（紅線內：伺服器做端點不做中繼）
+5. 個人資料 8xxx 流（8036-8039 avatar 族——asset 231 域）＋副線 9000 族
 
 **紅線沿用**（§8.4）：常數 ID↔結構不臆造、可靠層內部、三分歧、遊戲數值/規則語意留空、P2P、錄包樣本閘。行為級語意（旗、格號、資源碼）可設計。

@@ -2065,3 +2065,26 @@ class InviteFlowTest(TestCase):
             encoding='utf-8')
         self.assertIn('new Uint8Array(23)', src)   # form2 body
         self.assertIn('body.length < 19', src)     # 4003 size floor
+
+
+class UserInfoSegmentTest(TestCase):
+    """3004 UserInfo segment evidence narrowing (R66, 8.8)."""
+
+    def test_real_parse_locus_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        decl = lines[379767]                       # L379768
+        self.assertIn('CInterfaceLayer_ClubLobby::sub_644C40', decl)
+        body = '\n'.join(lines[379880:380095])
+        self.assertIn('memcpy(v74, a3, 0x21u)', body)      # cp33 name
+        self.assertIn('memcpy(v75, a3 + 33, 0x11u)', body) # cp17 @33
+        self.assertIn('memcpy(Str, a3, 0xFu)', body)       # cp15 form
+
+    def test_thunk_has_no_body_reads(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        thunk = '\n'.join(lines[379582:379595])   # sub_644670
+        self.assertIn('+ 160)', thunk)            # vtable-160 dispatch
+        self.assertNotIn('memcpy', thunk)         # pure thunk
