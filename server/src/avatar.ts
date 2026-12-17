@@ -62,6 +62,19 @@ export function encodeAvatarItemList8037Case1(
   return body;
 }
 
+/** 8054 special-avatar form (§8.15, sub_668D90): [dw@0][dw@4]
+ * [12 × dw@8..55] = 56B — the 12 values feed an 8-byte-strided
+ * value/percent array (percent fixed 100 client-side). */
+export function encodeSpecial8054(slot0: number, slot1: number, values: number[]): Uint8Array {
+  if (values.length !== 12) throw new Error('8054: need exactly 12 values');
+  const body = new Uint8Array(56);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, slot0 >>> 0, true);
+  view.setUint32(4, slot1 >>> 0, true);
+  for (let i = 0; i < 12; i++) view.setUint32(8 + i * 4, values[i]! >>> 0, true);
+  return body;
+}
+
 /** Per-user opaque avatar store (creation data kept verbatim). */
 export class AvatarStore {
   private store = new Map<string, Uint8Array>();

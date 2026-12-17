@@ -7,6 +7,7 @@ import {
   AvatarStore,
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
+  encodeSpecial8054,
   parseAvatarReq8036,
 } from '../src/avatar';
 
@@ -44,5 +45,16 @@ describe('8038/8039', () => {
     expect(st.delete(7)).toBe(true);
     expect(st.get(7)).toBeUndefined();
     expect(st.delete(7)).toBe(false);
+  });
+
+  test('8054: [dw][dw][12×dw] = 56B', () => {
+    const b = encodeSpecial8054(1, 2, Array.from({ length: 12 }, (_, i) => i + 1));
+    expect(b.length).toBe(56);
+    const v = new DataView(b.buffer);
+    expect(v.getUint32(0, true)).toBe(1);
+    expect(v.getUint32(4, true)).toBe(2);
+    expect(v.getUint32(8, true)).toBe(1);
+    expect(v.getUint32(52, true)).toBe(12);
+    expect(() => encodeSpecial8054(0, 0, [1])).toThrow(); // exactly 12
   });
 });

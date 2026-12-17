@@ -2158,3 +2158,31 @@ class ReliableEndpointTest(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.14 32118 可靠送達回報端點', md)
         self.assertIn('2,4,4', md)
+
+
+class Special8054Test(TestCase):
+    """8054 full frame (§8.15) — avatar.ts encodeSpecial8054 tracks."""
+
+    def test_8054_frame_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[395190:395211])
+        self.assertIn('*(_DWORD *)(this + 500) = *a2', body)     # dw@0
+        self.assertIn('memcpy((void *)(this + 484), a2 + 1, 4u)', body)  # dw@4
+        self.assertIn('for ( i = 0; i < 12; ++i )', body)        # 12-loop
+        self.assertIn('*(_DWORD *)(this + 8 * i + 220) = *Src++', body)
+
+    def test_avatar_ts_8054_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'avatar.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('new Uint8Array(56)', src)
+        self.assertIn('8 + i * 4', src)
+
+    def test_section_815_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.15 8054 建角特化全框', md)
+        self.assertIn('56B', md)
