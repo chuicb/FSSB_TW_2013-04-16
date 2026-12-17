@@ -1,0 +1,73 @@
+/**
+ * Protocol constants — every value is pinned to recovered evidence
+ * (tools/audit + docs/generated). Message IDs whose semantics are
+ * established (legacy names + wire evidence) live in MSG; the numeric
+ * constants come from the five old headers and the audited binary.
+ */
+
+/** GAMEKEY string constant ("A187FC0631150D53", >=13 occurrences in src). */
+export const GAMEKEY = 'A187FC0631150D53';
+
+/** TCP application frame: 8-byte header + body (usPacketNum at +4). */
+export const FRAME_HEADER = 8;
+
+/** Handshake control codes on the plain 8-byte frame (flows.md §7.1).
+ * Frame: [0..3]=0, [4..5]=usPacketNum, [6..7]=body len, [8..]=body. */
+export const CTRL = {
+  /** client→server hello (sub_C72AF0). */
+  HELLO: 10,
+  /** server→client key material: 3B + <skey^MASK_SKEY><ckey^MASK_CKEY>
+   * + 8B pad, len >= 16 (ProcessCoderPacket gate). */
+  KEY_MATERIAL: 11,
+  /** client→server ready — codec live afterwards. */
+  READY: 12,
+} as const;
+
+/**
+ * Established message IDs (name from the five headers; wire evidence in
+ * docs/generated/packet-semantics.tsv). Server-relevant subset; extend
+ * as handlers land.
+ */
+export const MSG = {
+  // --- auth / session (NexusCommon.h) ---
+  C2S_REQ_CHECK_VERSION: 1001, // iGameType(int), strVersion(char[MAX_VERSION_LENGTH])
+  S2C_CHECK_VER: 1002, // ErrorCode(int)
+  C2S_REQ_USERCERT: 1003, // strUserID, strUkey  (wire order: UserID→UKey, R54)
+  S2C_USERCERT_RESULT: 1004, // ErrorCode(int), ...
+  C2S_REQ_USERCERT2: 1023, // two ID/UKey pairs (dual-login form)
+  S2C_USERCERT2_RESULT: 1024,
+
+  // --- heartbeat (TW wire: 20000 family) ---
+  HEARTBEAT: 20000,
+  HEARTBEAT_REPLY: 20002,
+
+  // --- lobby / channel (FSGameCommon.h names) ---
+  C2S_REQ_CHOOSE_CHANNEL: 2001,
+  S2C_CHOOSE_CHANNEL_RESULT: 2002,
+  C2S_REQ_ROOMLIST: 3001,
+  S2C_ROOM_INFO: 3002,
+  S2C_CREATE_ROOM_RESULT: 3006,
+  S2C_JOIN_ROOM_RESULT: 3008, // ErrorCode(int), RoomInfo (cond., omitted on error)
+  C2S_CHAT: 5001, // [opt block]→strlen→strChat (R54 wire order)
+  S2C_CHAT: 5002, // strSenderID→strlen→strChat (R54)
+
+  // --- room / game state ---
+  S2C_TEAM_MEMBER_RES: 6017, // RoomUserList (case-1: 15 named fields)
+  S2C_INITIALGAME_REQ: 6030, // initial-game phase block
+  S2C_GAMESTART_RES: 6025,
+
+  // --- reliable transport (321xx) ---
+  RELIABLE_BEGIN: 32100, // S2C_REQUIRE_UDP_PACKET
+  RELIABLE_DATA: 32101, // C2S_UDP_DATA
+} as const;
+
+/** Field size constants (NexusCommon.h; note _ID128 dual-define!). */
+export const SIZES = {
+  /** 14 (else-branch) or 128 (_ID128) — R53/R54 ambiguity. */
+  LOGIN_ID: 14,
+  LOGIN_ID_ID128: 128,
+  /** 33 on the wire (szUKey[33] = MAX_USERKEY_LENGTH(32)+1, R54). */
+  UKEY: 33,
+  GAME_ID: 15, // szGameID[15] = 14+NUL
+  PASSWORD: 8,
+} as const;

@@ -519,3 +519,27 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 | 傳輸控制 | 控制碼 2＋32xxx 傳輸族（32101–32117） | 可靠層內部（紅線 2） | – |
 
 出站長度式語言：116 碼常數 0、其餘 294 碼為指標差（`(char*)&vN - (char*)vM` 緩衝填裝型）或倍數式——**無非零常數長**，body 形狀須逐函看填裝碼（領域工具如 `creation_forms.py`/`board_return.py` 已持各域 site→內容錨）。
+
+## 9. 實作工流：TypeScript + Bun + SQLite 伺服器（R56 起）
+
+**棧定案**：TypeScript（registry 最新 7.x stable=7.0.2；7.1 未發布——實裝取 7.0.2 並如實記錄）＋ Bun 1.4.5 ＋ SQLite（`bun:sqlite`）。程式碼在 [`server/`](../server/)，bun test＋tsc --noEmit 為其門。
+
+### 9.1 已實作（wire 閉環＋握手＋心跳＋認證骨架）
+
+| 模組 | 內容 | 對號 |
+|---|---|---|
+| `src/wire.ts` | TCPWire 逐位元移植（encode_c/s＋decode_c/s＋body XOR 尾 8/4/3/2/1＋雙流 tag 計數＋key 演化） | 主向量 `encodeC(1003,010203)=cdfa888c11881212101312` 對號 Python 參考；round-trip/badtag/tag 演化 7 測 |
+| `src/protocol.ts` | 控制碼 10/11/12（flows.md §7.1 握手序）、GAMEKEY、消息 ID（命名實證子集）、尺寸常數（_ID128 雙值註記） | 五標頭＋仲裁表（R54） |
+| `src/session.ts` | 緩衝重組＋decodeC 掃描（短/壞tag 滑動 1 位元組＝客戶端 DecodePacket/scan 鏈同構）＋handler 分派 | – |
+| `src/server.ts` | Bun.listen 0.0.0.0:8460；**握手**：收 10(hello)→生鍵→送 11(3B+skey^MASK_SKEY+ckey^MASK_CKEY+8B≥16B)→收 12(ready)→編碼線；心跳 20000→20002、版檢 1001→1002、認證 1003（**UserID[15]→UKey[33] 序＝R54 仲裁序**）→1004 | e2e 實測（真 TCP 全鏈）8/8 |
+| `src/db.ts` | SQLite accounts/users/sessions（WAL、FK） | – |
+
+### 9.2 待實作（按協議面優先序，§8.5 面表為綱）
+
+1. **C→S 收方表面全解析**（410 碼/946 組裝點的鏡像解碼——outbound-bodies.tsv 定案表直接驅動）
+2. **S→C 發方表面**（~982 ID 發送器——missing-structures.md 四級表驅動）
+3. 大廳/頻道/房間/隊伍流程（30xx/6017/6030 家族——peer.md §9–15 佈局）
+4. 可靠層（321xx 紅線內：伺服器做端點不做中繼）
+5. 副線 9000 族（secondary.md）
+
+**紅線沿用**（§8.4）：常數 ID↔結構不臆造、可靠層內部、三分歧、遊戲數值/規則語意留空、P2P、錄包樣本閘。行為級語意（旗、格號、資源碼）可設計。

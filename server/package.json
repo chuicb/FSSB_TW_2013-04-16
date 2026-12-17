@@ -1,0 +1,15 @@
+{
+  "name": "fssb-tw-server",
+  "version": "0.1.0",
+  "description": "FreeStyle TW 2013-04-16 server — wire-compatible game server",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "7.0.2"
+  }
+}

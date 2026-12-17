@@ -1,0 +1,146 @@
+/**
+ * End-to-end handshake + codec loop over a real TCP socket.
+ * Flow pinned to flows.md §7.1: hello(10) → key-material(11) → ready(12)
+ * → codec-live frames.
+ */
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { spawn, type Subprocess } from 'bun';
+import { CTRL, FRAME_HEADER, MSG } from '../src/protocol';
+import { MASK_CKEY, MASK_SKEY, TCPWire } from '../src/wire';
+
+const PORT = 18461;
+let proc: Subprocess<'ignore', 'pipe', 'pipe'> | null = null;
+
+function plainFrame(num: number, body: Uint8Array): Uint8Array {
+  const frame = new Uint8Array(FRAME_HEADER + body.length);
+  const v = new DataView(frame.buffer);
+  v.setUint16(4, num, true);
+  v.setUint16(6, body.length, true);
+  frame.set(body, FRAME_HEADER);
+  return frame;
+}
+
+function parsePlain(
+  buf: Uint8Array,
+): { num: number; body: Uint8Array; used: number } | 'short' {
+  if (buf.length < FRAME_HEADER) return 'short';
+  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const num = v.getUint16(4, true);
+  const len = v.getUint16(6, true);
+  if (buf.length < FRAME_HEADER + len) return 'short';
+  return {
+    num,
+    body: buf.subarray(FRAME_HEADER, FRAME_HEADER + len),
+    used: FRAME_HEADER + len,
+  };
+}
+
+beforeAll(async () => {
+  proc = spawn({
+    cmd: ['bun', 'run', 'src/server.ts'],
+    cwd: import.meta.dir + '/..',
+    env: { ...process.env, PORT: String(PORT) },
+    stdout: 'pipe',
+    stderr: 'pipe',
+  });
+  const reader = proc.stdout.getReader();
+  const deadline = Date.now() + 8000;
+  while (Date.now() < deadline) {
+    const { value } = await reader.read();
+    if (value && new TextDecoder().decode(value).includes('listening')) break;
+  }
+});
+
+afterAll(() => {
+  proc?.kill();
+});
+
+describe('server e2e', () => {
+  test('handshake → heartbeat → auth round-trip', async () => {
+    let buf = new Uint8Array(0);
+    const socket = await Bun.connect({
+      hostname: '127.0.0.1',
+      port: PORT,
+      socket: {
+        data(_s, d) {
+          const m = new Uint8Array(buf.length + d.length);
+          m.set(buf);
+          m.set(d, buf.length);
+          buf = m;
+        },
+        open() {},
+        close() {},
+        error() {},
+      },
+    });
+
+    // 1. hello (plain frame 10)
+    socket.write(plainFrame(CTRL.HELLO, new Uint8Array(0)));
+
+    // wait for key-material (plain frame 11)
+    const deadline = Date.now() + 5000;
+    let km: Uint8Array | null = null;
+    while (Date.now() < deadline && !km) {
+      await Bun.sleep(20);
+      const got = parsePlain(buf);
+      if (got !== 'short' && got.num === CTRL.KEY_MATERIAL) {
+        km = got.body;
+        buf = buf.subarray(got.used);
+      }
+    }
+    expect(km).not.toBeNull();
+    expect(km!.length).toBeGreaterThanOrEqual(16);
+    const kv = new DataView(km!.buffer, km!.byteOffset, km!.byteLength);
+    const skey = (kv.getUint32(3, true) ^ MASK_SKEY) >>> 0;
+    const ckey = (kv.getUint32(7, true) ^ MASK_CKEY) >>> 0;
+
+    // 2. ready (plain frame 12) → codec-live
+    socket.write(plainFrame(CTRL.READY, new Uint8Array(0)));
+    const wire = new TCPWire(skey, ckey);
+
+    // 3. heartbeat over the codec
+    socket.write(wire.encodeC(MSG.HEARTBEAT, new Uint8Array(0)));
+    const d2 = Date.now() + 5000;
+    let hbCmd = -1;
+    while (Date.now() < d2 && hbCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          hbCmd = got.cmd;
+        }
+      }
+    }
+    expect(hbCmd).toBe(MSG.HEARTBEAT_REPLY);
+
+    // 4. auth 1003 (wire order per R54: szUserID[15] → szUKey[33])
+    const body = new Uint8Array(15 + 33);
+    new TextEncoder().encodeInto('tester', body);
+    body[15] = 0x41;
+    socket.write(wire.encodeC(MSG.C2S_REQ_USERCERT, body));
+    const d3 = Date.now() + 5000;
+    let authCmd = -1;
+    let authCode = -1;
+    while (Date.now() < d3 && authCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          authCmd = got.cmd;
+          if (got.body.length >= 4) {
+            authCode = new DataView(
+              got.body.buffer,
+              got.body.byteOffset,
+            ).getUint32(0, true);
+          }
+        }
+      }
+    }
+    expect(authCmd).toBe(MSG.S2C_USERCERT_RESULT);
+    expect(authCode).toBe(0);
+
+    socket.end();
+  }, 20000);
+});
