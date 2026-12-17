@@ -2121,4 +2121,15 @@ class AvatarFlowTest(TestCase):
             encoding='utf-8')
         self.assertIn('4, 20, 24, 34, 73', src)
         self.assertIn('new Uint8Array(12)', src)  # 8039 body
-        self.assertIn('new Uint8Array(4)', src)   # 8037 body
+        self.assertIn('new Uint8Array(8)', src)   # 8037 case-2 body
+
+    def test_8037_case2_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[393885:393895])
+        self.assertIn('v115 = *(_DWORD *)Src', body)      # result dword
+        item = '\n'.join(lines[393838:393862])
+        self.assertIn('button_character_top_create', '\n'.join(
+            lines[393930:393945]))                        # success UI anchor
+        self.assertIn('for ( i = 0; i < (int)v118; ++i )', item)

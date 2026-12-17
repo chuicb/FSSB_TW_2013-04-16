@@ -4,9 +4,11 @@
  *   8036 C2S_CREATE_AVATAR_REQ: five send-length variants (4/20/24/34/73B
  *     — opcodes.md send-length set); body fields are game-semantic
  *     parameter blocks (red line) — kept opaque.
- *   8037 S2C_CREATE_AVATAR_RES (sub_665170@L393705): [dw ErrorCode@0]
- *     first (1004-style); error switch family −1/−2/−3/−4/−5/−6/−7/
- *     −10/−11/−22/−110; success payload (avatar data loops) is red-line.
+ *   8037 S2C_CREATE_AVATAR_RES (sub_665170@L393705): [dw subtype@0]
+ *     — case 2 = create result [dw kind=2][dw result@4] (result 1 =
+ *     success UI button_character_top_create, −N = error family
+ *     −1/−2/−3/−4/−5/−6/−7/−10/−11/−22/−110); case 1 = item list
+ *     [dw][dw][dw][dw][dw count][count × dw item IDs]
  *   8038 C2S_FS_AVATAR_DELETE_REQ: 15B send.
  *   8039 S2C_FS_AVATAR_DELETE_RES: [dw ErrorCode][dw][dw] (4×3 trace).
  */
@@ -21,10 +23,15 @@ export function parseAvatarReq8036(body: Uint8Array): Uint8Array | null {
   return body.slice();
 }
 
-export function encodeAvatarRes8037(errorCode: number): Uint8Array {
-  // error-path minimal: ErrorCode first dword; success payload red-lined
-  const body = new Uint8Array(4);
-  new DataView(body.buffer).setUint32(0, errorCode >>> 0, true);
+export function encodeAvatarRes8037(result: number): Uint8Array {
+  // case-2 create-result form (§8.13): [dw kind=2][dw result]
+  // — result 1 = success, −N = error family (−1/−2/−3/−4/−5/−6/−7/
+  // −10/−11/−22/−110). Case-1 item-list form (4 dw + count + item IDs)
+  // serves other sub-flows; create replies use case 2.
+  const body = new Uint8Array(8);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 2, true);
+  view.setUint32(4, result >>> 0, true);
   return body;
 }
 

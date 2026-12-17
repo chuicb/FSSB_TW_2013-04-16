@@ -19,12 +19,14 @@ describe('8036/8037', () => {
     expect(parseAvatarReq8036(new Uint8Array(0))).toBeNull();
   });
 
-  test('8037: ErrorCode first dword (1004-style)', () => {
-    const ok = encodeAvatarRes8037(0);
-    expect(ok.length).toBe(4);
-    expect(new DataView(ok.buffer).getUint32(0, true)).toBe(0);
+  test('8037 case-2 form: [dw kind=2][dw result]', () => {
+    const ok = encodeAvatarRes8037(1);
+    expect(ok.length).toBe(8);
+    const v = new DataView(ok.buffer);
+    expect(v.getUint32(0, true)).toBe(2); // subtype = create result
+    expect(v.getInt32(4, true)).toBe(1); // success
     const err = encodeAvatarRes8037(-1);
-    expect(new DataView(err.buffer).getInt32(0, true)).toBe(-1);
+    expect(new DataView(err.buffer).getInt32(4, true)).toBe(-1);
   });
 });
 

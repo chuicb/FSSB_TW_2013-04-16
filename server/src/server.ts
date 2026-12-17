@@ -169,12 +169,13 @@ handlers.set(MSG.C2S_CREATE_AVATAR_REQ, (s, body) => {
   // 8036: five variant lengths (4/20/24/34/73B) — opaque payload.
   const data = parseAvatarReq8036(body);
   if (!data) {
+    // 8037 case 2: [dw 2][dw result] — −1 = generic error
     s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(-1));
     return;
   }
   avatars.put(s.userId ?? 0, data);
-  // 8037: ErrorCode first (success payload red-lined — minimal honest).
-  s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(0));
+  // 8037 case 2: result 1 = success (button_character_top_create UI).
+  s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(1));
 });
 
 handlers.set(MSG.C2S_FS_AVATAR_DELETE_REQ, (s, body) => {

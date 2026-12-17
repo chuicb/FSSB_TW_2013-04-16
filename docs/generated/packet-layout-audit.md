@@ -98,5 +98,9 @@ sub_709E00 全解析（L464683）＝**分支前導＋表頭對象鏈＋計數循
 ### 8.12 8xxx 建角/刪角流全形（R67）
 
 - **8036 C2S_CREATE_AVATAR_REQ**：直送 **5 長度變體**（4/20/24/34/73B——opcodes.md 送點長度集）；fills 雙形＝L393603 清潔塊（dw@51/55/59/63/67＋w@71＝22B@51）＋L393664 2B 步進「dw」（6/8/10/12/14＋w@16＝decompiler 擴寬偽影，實 5×16-bit 欄）。
-- **8037 S2C_CREATE_AVATAR_RES**（收方 sub_665170@L393705）：**dw ErrorCode@0 首欄**（同 1004 型）——switch(−1/−2/−3/−4/−5/−6/−7/−10/−11/−22/−110) 錯誤族；success 讀角資料（count 迴圈＋12 迴圈——欄位語意紅線）。
+- **8037 S2C_CREATE_AVATAR_RES**（收方 sub_665170@L393705）：dw subtype@0 分層——**case 2＝建角結果** [dw kind=2][dw result]（result 1＝成功 UI button_character_top_create、−N＝錯碼族 −1/−2/−3/−4/−5/−6/−7/−10/−11/−22/−110）；**case 1＝道具列** [dw×4][dw count][count×dw item-ID]（customize\item\i%4d.xml＝道具資源 ID——資產語意可設計）。
 - **8038/8039 刪角**：8038 直送 15B；8039 收軌跡＝**3×dw**（4×3 淨——primary-receive.md L1058）。
+
+### 8.13 8037 子型分層（R68 case-2 建角結果定案）
+
+case-2 體＝**8B** [dw kind=2@0][dw result@4]——伺服器 avatar.ts 直取（成功 result=1、錯 −N）；case-1 道具列體（4dw+count+ID 迴圈）服務他子流。8037 全語意＝資產/道具域（i%4d.xml 資源碼錨——行為級可設計）。
