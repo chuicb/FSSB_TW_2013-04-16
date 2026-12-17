@@ -142,6 +142,30 @@ describe('server e2e', () => {
     expect(authCmd).toBe(MSG.S2C_USERCERT_RESULT);
     expect(authCode).toBe(0);
 
+    // 5. room list 3001 → 3002 framed response (§8.6: preamble 4dws +
+    //    header 91B with count@58; empty list = count 0, no entries)
+    socket.write(wire.encodeC(MSG.C2S_REQ_ROOMLIST, new Uint8Array(0)));
+    const d4 = Date.now() + 5000;
+    let roomCmd = -1;
+    let roomLen = -1;
+    while (Date.now() < d4 && roomCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          roomCmd = got.cmd;
+          roomLen = got.body.length;
+          if (roomLen >= 4 * 4 + 58 + 4) {
+            const v = new DataView(got.body.buffer, got.body.byteOffset);
+            expect(v.getUint32(4 * 4 + 58, true)).toBe(0); // count=0
+          }
+        }
+      }
+    }
+    expect(roomCmd).toBe(MSG.S2C_ROOM_INFO);
+    expect(roomLen).toBe(4 * 4 + 91); // preamble + header chain only
+
     socket.end();
   }, 20000);
 });

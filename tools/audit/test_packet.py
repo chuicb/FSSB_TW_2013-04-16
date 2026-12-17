@@ -1878,3 +1878,30 @@ class GenS2CTest(TestCase):
         self.assertIn('  3002: [', ts)
         self.assertIn('[4, 4, 4, 4, 33, 17', ts)   # room-list read order
         self.assertIn("3002: 'S2C_ROOM_INFO'", ts)
+
+
+class RoomListFramingTest(TestCase):
+    """3002 list framing (§8.6) anchors — server/src/roomlist.ts tracks."""
+
+    def test_layout_audit_section_86_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.6 3002 列表框架全解', md)
+        self.assertIn('L464881', md)               # count read
+        self.assertIn('每項 1,046B', md)           # entry size
+
+    def test_roomlist_ts_tracks_constants(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'roomlist.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('COUNT_OFFSET = 58', src)
+        self.assertIn('ENTRY_LEN = 1046', src)
+        self.assertIn('HEADER_CHAIN_LEN = 91', src)
+        self.assertIn('PREAMBLE_DWORDS = 4', src)
+
+    def test_count_read_assignment_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        line = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()[464880]  # L464881
+        self.assertIn('v109[15] = *(_DWORD *)Src', line)

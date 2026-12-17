@@ -12,6 +12,7 @@ import { CTRL, FRAME_HEADER, MSG } from './protocol';
 import { MASK_CKEY, MASK_SKEY } from './wire';
 import { Session, type Handler } from './session';
 import { parseAuthBody } from './auth';
+import { encodeRoomList } from './roomlist';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -89,6 +90,16 @@ handlers.set(MSG.C2S_REQ_USERCERT, (s, body) => {
   const reply = new Uint8Array(4);
   new DataView(reply.buffer).setUint32(0, 0, true);
   s.sendMsg(MSG.S2C_USERCERT_RESULT, reply);
+});
+
+// --- Lobby flow: 3001 room-list request → 3002 framed response --------
+
+handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
+  // Framing per packet-layout-audit.md §8.6 (sub_709E00 assignment map):
+  // [preamble 4dws][header 91B incl. count@58][N×1,046B entries].
+  // Empty list first (count=0) — entries land with room state (next).
+  s.sendMsg(MSG.S2C_ROOM_INFO, encodeRoomList('', []));
+  void body;
 });
 
 // --- TCP accept loop ------------------------------------------------
