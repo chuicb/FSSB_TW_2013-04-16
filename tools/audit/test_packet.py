@@ -2432,3 +2432,26 @@ class Assembly8043Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.22 8043 七組裝站三形定案', md)
         self.assertIn('35B', md)
+
+
+class Semantics6122Test(TestCase):
+    """6122 name = player-match key (§8.23) — consumption-side evidence."""
+
+    def test_consumption_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[567429:567437])
+        self.assertIn('strcmp((const char *)(this + 1703), '
+                      '(const char *)(this + 60 * n + 352))', body)
+        # local-player slot + sprite_my_pog highlight branch
+        ctx = '\n'.join(lines[567419:567428])
+        self.assertIn('sprite_my_pog', ctx)
+        self.assertIn('this + 1688', ctx)
+
+    def test_section_823_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.23 6122/6054 塊頭語意', md)
+        self.assertIn('玩家比對鍵', md)
