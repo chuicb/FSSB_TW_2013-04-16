@@ -91,6 +91,47 @@ export function encodeSpecial8044(
   return body;
 }
 
+/** 8044-Special2 variant family (§8.17, sub_6746A0) — first dw dispatches:
+ * v136 in {0,4}: empty; v136==1: [3 dw][dw n][n × dw]; v136==2: [dw v131]
+ * plus (v131==11) 2 dw. The 13-dw + conditional 12-dw tail belongs to a
+ * deeper branch and depends on receiver-object state. Variants are NOT
+ * interchangeable frames. */
+export function encodeSpecial8044v2(
+  variant: 0 | 1 | 2,
+  branch1?: { mid3: number[]; loopValues: number[] },
+  branch2?: { v131: number; pair2: [number, number] },
+): Uint8Array {
+  if (variant === 0) {
+    const body = new Uint8Array(4);
+    new DataView(body.buffer).setUint32(0, 0, true);
+    return body;
+  }
+  if (variant === 1) {
+    if (!branch1) throw new Error('8044v2: variant 1 needs branch1');
+    const { mid3, loopValues } = branch1;
+    if (mid3.length !== 3) throw new Error('8044v2: variant 1 needs 3 dw');
+    const body = new Uint8Array(4 + 12 + 4 + loopValues.length * 4);
+    const view = new DataView(body.buffer);
+    view.setUint32(0, 1, true);
+    for (let i = 0; i < 3; i++) view.setUint32(4 + i * 4, mid3[i]! >>> 0, true);
+    view.setUint32(16, loopValues.length, true);
+    for (let i = 0; i < loopValues.length; i++)
+      view.setUint32(20 + i * 4, loopValues[i]! >>> 0, true);
+    return body;
+  }
+  if (!branch2) throw new Error('8044v2: variant 2 needs branch2');
+  const body = new Uint8Array(4 + 4 + 8);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 2, true);
+  view.setUint32(4, branch2.v131 >>> 0, true);
+  if (branch2.v131 === 11) {
+    view.setUint32(8, branch2.pair2[0] >>> 0, true);
+    view.setUint32(12, branch2.pair2[1] >>> 0, true);
+    return body.subarray(0, 16);
+  }
+  return body.subarray(0, 8);
+}
+
 export interface Entry8052 {
   a: number; // dw
   block: Uint8Array; // 23B

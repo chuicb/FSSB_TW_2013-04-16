@@ -8,6 +8,7 @@ import {
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
   encodeSpecial8044,
+  encodeSpecial8044v2,
   encodeSpecial8052,
   encodeSpecial8054,
   parseAvatarReq8036,
@@ -58,6 +59,27 @@ describe('8038/8039', () => {
     expect(v.getUint32(8, true)).toBe(1);
     expect(v.getUint32(52, true)).toBe(12);
     expect(() => encodeSpecial8054(0, 0, [1])).toThrow(); // exactly 12
+  });
+
+  test('8044-Special2: variant-dispatched family (first dw keys)', () => {
+    // variant 0: empty frame
+    expect(encodeSpecial8044v2(0).length).toBe(4);
+    // variant 1: [dw 1][3dw][dw n][n×dw]
+    const v1 = encodeSpecial8044v2(1, { mid3: [7, 8, 9], loopValues: [10, 20] });
+    expect(v1.length).toBe(4 + 12 + 4 + 8);
+    const w1 = new DataView(v1.buffer);
+    expect(w1.getUint32(0, true)).toBe(1);
+    expect(w1.getUint32(4, true)).toBe(7);
+    expect(w1.getUint32(16, true)).toBe(2);  // loop count
+    expect(w1.getUint32(20, true)).toBe(10); // loop[0]
+    // variant 2: [dw 2][dw v131] + (11 → 2 dw)
+    const v2 = encodeSpecial8044v2(2, undefined, { v131: 11, pair2: [1, 2] });
+    expect(v2.length).toBe(16);
+    expect(new DataView(v2.buffer).getUint32(4, true)).toBe(11);
+    const v2b = encodeSpecial8044v2(2, undefined, { v131: 5, pair2: [1, 2] });
+    expect(v2b.length).toBe(8); // no pair when v131 != 11
+    expect(() => encodeSpecial8044v2(1)).toThrow(); // variant 1 needs data
+    expect(() => encodeSpecial8044v2(2)).toThrow();
   });
 
   test('8044-Special1: [guard][13dw][12dw] = 104B', () => {

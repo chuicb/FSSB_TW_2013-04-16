@@ -2223,3 +2223,32 @@ class Special80448052Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.16 8044-Special1/8052 全框逐讀 map', md)
         self.assertIn('104B', md)
+
+
+class Special8044V2Test(TestCase):
+    """8044-Special2 full frame (§8.17) — avatar.ts encodeSpecial8044v2 tracks."""
+
+    def test_frame_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[400248:400290])
+        self.assertIn('v136 = *a2', body)                         # dispatch dw
+        self.assertIn('if ( v136 == 1 )', body)                   # variant branch
+        self.assertIn('for ( i = 0; i < (int)v133; ++i )', body)  # variant-1 loop
+        tail = '\n'.join(lines[400613:400621])
+        self.assertIn('== 15 )', tail)                            # state guard
+        self.assertIn('for ( j = 0; j < 12; ++j )', tail)         # 12-tail loop
+
+    def test_avatar_ts_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'avatar.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('encodeSpecial8044v2', src)
+
+    def test_section_817_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.17 8044-Special2', md)
+        self.assertIn('變體分派族', md)
