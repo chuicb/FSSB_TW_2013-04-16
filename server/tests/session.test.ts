@@ -108,7 +108,7 @@ describe('server e2e', () => {
         const got = wire.decodeS(buf);
         if (got.status === 'ok') {
           buf = buf.subarray(8 + got.body.length);
-          hbCmd = got.cmd;
+          if (got.cmd === MSG.HEARTBEAT_REPLY) hbCmd = got.cmd;
         }
       }
     }
@@ -129,7 +129,7 @@ describe('server e2e', () => {
         const got = wire.decodeS(buf);
         if (got.status === 'ok') {
           buf = buf.subarray(8 + got.body.length);
-          authCmd = got.cmd;
+          if (got.cmd === MSG.S2C_USERCERT_RESULT) authCmd = got.cmd;
           if (got.body.length >= 4) {
             authCode = new DataView(
               got.body.buffer,
@@ -154,7 +154,7 @@ describe('server e2e', () => {
         const got = wire.decodeS(buf);
         if (got.status === 'ok') {
           buf = buf.subarray(8 + got.body.length);
-          roomCmd = got.cmd;
+          if (got.cmd === MSG.S2C_ROOM_INFO) roomCmd = got.cmd;
           roomLen = got.body.length;
           if (roomLen >= 4 * 4 + 58 + 4) {
             const v = new DataView(got.body.buffer, got.body.byteOffset);
@@ -179,7 +179,7 @@ describe('server e2e', () => {
         const got = wire.decodeS(buf);
         if (got.status === 'ok') {
           buf = buf.subarray(8 + got.body.length);
-          crCmd = got.cmd;
+          if (got.cmd === MSG.S2C_CREATE_ROOM_RESULT) crCmd = got.cmd;
           crBody = got.body;
         }
       }

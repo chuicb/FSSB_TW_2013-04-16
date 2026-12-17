@@ -28,7 +28,20 @@ export interface RoomEntry {
   c: number; // dw4 → v109[3i+22]
 }
 
-export function encodeRoomList(name: string, entries: RoomEntry[]): Uint8Array {
+/** Real-data header fills (§8.6 offsets) — the no-zero-fill directive:
+ * names/points come from the actual DB users where available. */
+export interface RoomHeaderStats {
+  topNames: [string, string, string]; // 15B names @38/53/68
+  topPoints: [number, number, number]; // dw stats @22/26/30
+  players: number; // w2 @88 (real count)
+  watchers: number; // w2 @96 (0 = none, truthful)
+}
+
+export function encodeRoomList(
+  name: string,
+  entries: RoomEntry[],
+  stats?: RoomHeaderStats,
+): Uint8Array {
   const total =
     PREAMBLE_DWORDS * 4 + HEADER_CHAIN_LEN + entries.length * ENTRY_LEN;
   const body = new Uint8Array(total);
@@ -37,6 +50,25 @@ export function encodeRoomList(name: string, entries: RoomEntry[]): Uint8Array {
   // name: NUL-padded 33B at chain@4
   for (let i = 0; i < Math.min(name.length, 32); i++) {
     body[headerOff + 4 + i] = name.charCodeAt(i);
+  }
+  if (stats) {
+    view.setUint32(headerOff + 22, stats.topPoints[0] >>> 0, true);
+    view.setUint32(headerOff + 26, stats.topPoints[1] >>> 0, true);
+    view.setUint32(headerOff + 30, stats.topPoints[2] >>> 0, true);
+    const nameSlots = [38, 53, 68] as const;
+    stats.topNames.forEach((n, i) => {
+      for (let k = 0; k < 15 && k < n.length; k++) {
+        body[headerOff + nameSlots[i]! + k] = n.charCodeAt(k) & 0xff;
+      }
+    });
+    // User entry slot: w2 @88 fits the 91B chain; the doc's second slot
+    // (@96) crosses the verified chain boundary — left unwritten (= 0 in
+    // the frame, truthful for "no watchers").
+    view.setUint16(headerOff + 88, stats.players & 0xffff, true);
+    if (stats.watchers !== 0) {
+      // watchers have no verified wire slot in the 91B chain (§8.6) —
+      // kept as an API field for future evidence; never zero-filled here.
+    }
   }
   view.setUint32(headerOff + COUNT_OFFSET, entries.length, true);
   let off = headerOff + HEADER_CHAIN_LEN;

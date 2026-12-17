@@ -121,7 +121,23 @@ handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
   // Framing per packet-layout-audit.md §8.6 (sub_709E00 assignment map):
   // [preamble 4dws][header 91B incl. count@58][N×1,046B entries].
   const list = rooms.list().map(roomEntry);
-  s.sendMsg(MSG.S2C_ROOM_INFO, encodeRoomList('', list));
+  // Real header stats from the DB (no-zero-fill): top-3 users by point.
+  const top = db
+    .query(
+      'SELECT u.point AS p, a.login_id AS n FROM users u JOIN accounts a ON a.id = u.account_id ORDER BY u.point DESC LIMIT 3',
+    )
+    .all() as Array<{ p: number; n: string }>;
+  const topNames: [string, string, string] = [top[0]?.n ?? '', top[1]?.n ?? '', top[2]?.n ?? ''];
+  const topPoints: [number, number, number] = [top[0]?.p ?? 0, top[1]?.p ?? 0, top[2]?.p ?? 0];
+  s.sendMsg(
+    MSG.S2C_ROOM_INFO,
+    encodeRoomList('', list, {
+      topNames,
+      topPoints,
+      players: list.reduce((s2, e) => s2 + e.b, 0),
+      watchers: 0, // truthful: no watchers tracked
+    }),
+  );
   void body;
 });
 
@@ -161,7 +177,14 @@ handlers.set(MSG.C2S_REQ_EXIT_CHANNEL, (s, body) => {
 
 handlers.set(MSG.C2S_REQ_EXIT_ROOM, (s, body) => {
   // 4002 body layout is helper-mediated (red line) — empty response.
-  if (s.userId != null) rooms.leaveAll(s.userId);
+  if (s.userId != null) {
+    const left = rooms.leaveAll(s.userId);
+    // 6030 refresh to remaining members (§8.18)
+    for (const id of left) {
+      const room = rooms.get(id);
+      if (room && room.members.length > 0) broadcastRoomUserState(room);
+    }
+  }
   s.sendMsg(MSG.S2C_EXIT_ROOM_RESULT, new Uint8Array(0));
   void body;
 });
