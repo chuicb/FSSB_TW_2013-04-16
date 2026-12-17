@@ -2288,3 +2288,36 @@ class RoomFlow6017Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.18 房進階流 6017/6030 收方 map', md)
         self.assertIn('12 碼族 dispatch', md)
+
+
+class RoomFamily6033Test(TestCase):
+    """6033 full frame + 6039/6041 key heads (§8.19) — 12-code family."""
+
+    def test_6033_frame_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[581591:581612])
+        self.assertIn('v10 = *a2', body)            # dw@0
+        self.assertIn('v9 = a2[1]', body)           # dw@4
+        self.assertIn('result[1188] = a2[3]', body)  # dw@12 (a2[2] skipped)
+        self.assertIn('v8 = a2[4]', body)           # dw@16 mode key
+        self.assertIn('result[1192] = a2[5]', body)  # dw@20
+        self.assertIn('v10 == 1 && v9 == 0', body)  # guard
+
+    def test_6039_6041_key_heads(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        b39 = '\n'.join(lines[582535:582552])
+        self.assertIn('v20 = *a2', b39)             # byte variant key
+        self.assertIn('if ( v20 == 1 )', b39)
+        b41 = '\n'.join(lines[582597:582604])
+        self.assertIn('v16 = *a2', b41)             # byte key != 0
+
+    def test_section_819_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.19 12 碼族逐個開圖', md)
+        self.assertIn('24B', md)
