@@ -1815,3 +1815,23 @@ class PacketLayoutAuditTest(TestCase):
         sizes = Counter(dec[3012]['sub_70CD10'])
         self.assertEqual(sizes[15], 1)             # szUserID[15] read
         self.assertEqual(sizes[33], 2)             # szUKey[33] reads
+
+
+class GenParsersTest(TestCase):
+    """TS body-decoder descriptor generator lock."""
+
+    def test_parsers_ts_up_to_date(self):
+        from pathlib import Path
+
+        import gen_parsers
+        root = Path(__file__).resolve().parents[2]
+        out = root / 'server' / 'src' / 'generated' / 'parsers.ts'
+        self.assertEqual(out.read_text(encoding='utf-8'), gen_parsers.build())
+
+    def test_descriptor_shape(self):
+        import gen_parsers
+        ts = gen_parsers.build()
+        self.assertIn("1003: 'C2S_REQ_USERCERT'", ts)   # main-line name wins
+        self.assertIn("  1003: [", ts)
+        self.assertIn("off: 70, len: 15", ts)            # szUserID[15]
+        self.assertIn("off: 85, len: 33", ts)            # szUKey[33]
