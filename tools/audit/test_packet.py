@@ -2453,5 +2453,26 @@ class Semantics6122Test(TestCase):
         root = Path(__file__).resolve().parents[2]
         md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
               ).read_text(encoding='utf-8')
-        self.assertIn('### 8.23 6122/6054 塊頭語意', md)
+        self.assertIn('### 8.23 6122 玩家鍵＋6054 房密碼', md)
         self.assertIn('玩家比對鍵', md)
+
+
+class Semantics6054Test(TestCase):
+    """6054 17B block = room password (§8.23) — UI anchor evidence."""
+
+    def test_roompass_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[594244:594256])
+        self.assertIn('memcpy(Source, (const void *)a2, 0x11u)', body)
+        self.assertIn('"textinput_roompass"', body)     # UI anchor
+        self.assertIn('strcpy(v11 + 1269, Source)', body)  # stored
+        self.assertIn('strlen(Source) != 0', body)      # has-password state
+
+    def test_section_823_updated(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('6054 17B 塊＝房間密碼', md)
+        self.assertIn('textinput_roompass', md)
