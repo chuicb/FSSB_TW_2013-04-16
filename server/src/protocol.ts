@@ -56,6 +56,8 @@ export const MSG = {
   S2C_EXIT_CHANNEL_RESULT: 3014,
   C2S_REQ_EXIT_ROOM: 4001,
   S2C_EXIT_ROOM_RESULT: 4002, // body helper-mediated (red line) — empty
+  C2S_INVITE_USER: 4003, // 19B: [dw kind][15B target] (§8.11)
+  S2C_INVITE_USER: 3012, // dual form (§8.10): form2=[dw][15B sender][dw roomID]
   C2S_CHAT: 5001, // [opt block]→strlen→strChat (R54 wire order)
   S2C_CHAT: 5002, // strSenderID→strlen→strChat (R54)
 

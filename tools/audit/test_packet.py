@@ -2035,3 +2035,33 @@ class ExitFlowTest(TestCase):
         flow = (root / 'server' / 'src' / 'roomflow.ts').read_text(
             encoding='utf-8')
         self.assertIn('leaveAll', flow)
+
+
+class InviteFlowTest(TestCase):
+    """4003/3012 invite wire shapes (§8.11) — invite.ts tracks."""
+
+    def test_4003_assembly_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        # buffer gap: v406[19] @esp+4A00 → v407 @esp+4A13 = 19B body
+        decls = '\n'.join(lines[587299:587312])
+        self.assertIn('_BYTE v406[19]', decls)
+        self.assertIn('_BYTE v407[8173]', decls)
+        site = '\n'.join(lines[588376:588382])
+        self.assertIn('*(_DWORD *)v406 = v411', site)
+        self.assertIn('memcpy(&v406[4], v410, 0xFu)', site)
+
+    def test_section_811_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.11 4003/3012 邀請流全形', md)
+        self.assertIn('體長 19B', md)
+
+    def test_invite_ts_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'invite.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('new Uint8Array(23)', src)   # form2 body
+        self.assertIn('body.length < 19', src)     # 4003 size floor

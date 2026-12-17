@@ -15,6 +15,7 @@ import { parseAuthBody } from './auth';
 import { encodeRoomList, type RoomEntry } from './roomlist';
 import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
 import { encodeChat5002, parseChat5001 } from './chat';
+import { encodeInvite3012Form2, parseInvite4003 } from './invite';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -153,6 +154,22 @@ handlers.set(MSG.C2S_REQ_EXIT_ROOM, (s, body) => {
   if (s.userId != null) rooms.leaveAll(s.userId);
   s.sendMsg(MSG.S2C_EXIT_ROOM_RESULT, new Uint8Array(0));
   void body;
+});
+
+// --- Invite: 4003 parse → 3012 relay (§8.11) --------------------------
+
+handlers.set(MSG.C2S_INVITE_USER, (s, body) => {
+  // 4003 (19B): [dw kind][15B target name] — relay 3012 form 2 to the
+  // target's session when online (sender + roomID semantics align).
+  const inv = parseInvite4003(body);
+  if (!inv) return;
+  const sender = s.userId != null ? `u${s.userId}` : 'anon';
+  const msg = encodeInvite3012Form2(0, sender, 0);
+  for (const other of sessions.values()) {
+    if (other.state === 'authed' && `u${other.userId}` === inv.target) {
+      other.sendMsg(MSG.S2C_INVITE_USER, msg);
+    }
+  }
 });
 
 // --- Chat: 5001 parse → 5002 broadcast (§8.9 twin wire) ---------------
