@@ -457,12 +457,17 @@ type-2 分歧的讀法因命名而深化：Room/VSLobby 形＝更新 `{iChief, 1
 `(..., (unsigned )?__int16 a2, int *<buf>, (unsigned )?__int16 a4)`（buffer 參數名
 `a3`/`Src` 等變體）。自動發現 **30 個分派器定義**；`dispatch_table.py` 逐體抽取
 頂層分支（`a2 == N` 比較樹＋`switch (a2)` 表，嵌套 switch 去雜），共
-**1,474 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)
-（推式 1,174＝舊推式 1,113＋Common 61；拉式泵 300＝VSLogic 221＋GameLogic 79）。
+**1,548 列**全表＝[docs/generated/dispatch-layers.tsv](generated/dispatch-layers.tsv)
+（推式 1,248；拉式泵 300＝VSLogic 221＋GameLogic 79）。case 標籤十進/十六進
+（可 `u` 尾）全收（R104 hex 補完：Channel 41、Item 19、IDCheck 7、Login 7
+共 **74 列**曾因十進-only 規則式系統性漏收；`case (0x…u?|\d+u?):` 逐標籤
+對表機械稽核常駐測試）。純轉發體兩枚無分派列（doc-only）：AllUserPaper
+`sub_6119D0`@L356625→`sub_5EB290`、Mission `sub_ADC410`@L909862→共享核。
 每列記錄分支首個含 buffer 引數之呼叫（無者取末呼）為主要餵入/處理函數。
 
 **核心泵**（列數／定義行）：SpecialTeamList 174（`sub_867CB0`@L615971）、
-GameLogic 79（`sub_A28430`@L825938）、Room 107（`sub_80D250`@L576310）、
+GameLogic 79（`sub_A28430`@L825938）、Channel 41（`sub_617160`@L359241）、
+Room 107（`sub_80D250`@L576310）、
 Lobby 96（`sub_6F4690`@L454251）、ClubManage 92、VSLobby 88（`sub_A879E0`@L868888）、
 共享核 80、Common 61（`sub_5ECE70`@L339144）
 （`sub_5EB290`/`sub_5ECE70` 系——Mission `sub_ADC410` 等純轉發體）、

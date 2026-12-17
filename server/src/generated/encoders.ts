@@ -6,12 +6,18 @@
 
 /** Per code: body-layout variants as field-size sequences. */
 export const S2C_LAYOUTS: Record<number, number[][]> = {
+  1004: [
+    [21, 4, 4, 4, 4, 4, 37],
+  ],
   3002: [
     [4, 4, 4, 4, 33, 17, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 4, 2, 4, 4],
   ],
   3012: [
     [33, 4, 2, 2, 2, 4, 15, 4],
     [33, 4, 2, 2, 15, 4],
+  ],
+  3506: [
+    [4, 4, 4, 4, 4, 4, 4],
   ],
   4010: [
     [4, 33, 17, 4, 2, 2, 4, 2, 4, 4, 4, 4, 4, 4],
@@ -26,8 +32,13 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   5314: [
     [33, 15, 15, 15],
   ],
+  5555: [
+    [300],
+  ],
   6009: [
+    [15],
     [15, 201],
+    [15, 201, 201],
   ],
   6011: [
     [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 4, 4],
@@ -46,7 +57,11 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   6039: [
     [2],
   ],
+  6066: [
+    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+  ],
   6068: [
+    [4, 4, 4, 4, 4, 4, 4, 4, 4],
     [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
     [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
   ],
@@ -58,6 +73,9 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   ],
   6094: [
     [15],
+  ],
+  6100: [
+    [4, 4, 4, 15, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
   ],
   6106: [
     [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
@@ -212,12 +230,18 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
   7086: [
     [4, 4],
   ],
+  7114: [
+    [31],
+  ],
   7201: [
     [4, 4, 4, 4, 4, 4],
     [4, 4, 4, 4, 4, 4, 4],
   ],
   7301: [
     [33, 33],
+  ],
+  7418: [
+    [4],
   ],
   8002: [
     [4, 4, 4, 4, 4, 4, 33, 17, 4, 2, 2, 4, 4, 2, 4, 4],
@@ -318,6 +342,7 @@ export const S2C_LAYOUTS: Record<number, number[][]> = {
 };
 
 export const S2C_NAMES: Record<number, string> = {
+  1004: 'S2C_USERCERT_RESULT',
   3002: 'S2C_ROOM_INFO',
   3012: 'S2C_INVITE_USER',
   4010: 'S2C_ROOM_INFO_IN_ROOM',
@@ -326,6 +351,7 @@ export const S2C_NAMES: Record<number, string> = {
   6017: 'S2C_TEAM_MEMBER_RES',
   6030: 'S2C_INITIALGAME_REQ',
   6039: 'S2C_USER_INFO_RES',
+  6066: 'S2C_USERITEM_LIST_RES',
   6068: 'S2C_SHOPITEM_LIST_RES',
   6070: 'S2C_ITEM_SELECT_RES',
   6077: 'S2C_MONEY_CHANGE_RES',

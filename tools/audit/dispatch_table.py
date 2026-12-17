@@ -81,8 +81,10 @@ EXTRA = [
 CASE_ANY_RE = re.compile(r'case (0x[0-9A-Fa-f]+u?|\d+u?):')
 GOTO_RE = re.compile(r'goto (LABEL_\d+)')
 
-ENTRY_RE = re.compile(r'a2 == (\d+)')
-CASE_RE = re.compile(r'case (\d+):')
+# decimal or hex, optional u suffix; the lookbehind rejects pointer
+# derefs (`*a2 == 0x2000` is a flag test, not a dispatch compare).
+ENTRY_RE = re.compile(r'(?<![A-Za-z0-9_*])a2 == (0x[0-9A-Fa-f]+u?|\d+u?)')
+CASE_RE = re.compile(r'case (0x[0-9A-Fa-f]+u?|\d+u?):')
 SWITCH_RE = re.compile(r'switch \(([^)]*)\)')
 CALL_RE = re.compile(r'\b(sub_[0-9A-Fa-f]{5,8})\(')
 TOP_DEF_RE = re.compile(r'^[_a-zA-Z].*\(')
@@ -135,11 +137,11 @@ def entries(lines: list[str], start: int, end: int, subject: str, buf: str):
         code = None
         em = ENTRY_RE.search(line) if subject == 'a2' else None
         if em:
-            code = em.group(1)
+            code = str(int(em.group(1).rstrip('u'), 0))
         else:
             cm = CASE_RE.search(line)
             if cm and switch_subject == subject:
-                code = cm.group(1)
+                code = str(int(cm.group(1).rstrip('u'), 0))
         if code is not None:
             flush()
             pending = (i, code)

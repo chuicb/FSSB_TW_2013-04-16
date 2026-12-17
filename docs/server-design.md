@@ -531,7 +531,7 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 | `src/wire.ts` | TCPWire 逐位元移植（encode_c/s＋decode_c/s＋body XOR 尾 8/4/3/2/1＋雙流 tag 計數＋key 演化） | 主向量 `encodeC(1003,010203)=cdfa888c11881212101312`；7 測 |
 | `src/protocol.ts` | 控制碼 10/11/12（flows.md §7.1）、GAMEKEY、消息 ID 全流（認證/房/聊/邀/離）、_ID128 雙值註記 | 五標頭＋仲裁表 |
 | `src/generated/parsers.ts` | **C→S 解碼描述**（gen_parsers.py：outbound-fills 機械普查→46 碼/145 欄/形狀變體） | 產生器測鎖＋bun 5 測 |
-| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**99 碼**佈局序列——R62 三重嚴謹化後覆蓋隨分派全表擴充） | 產生器測鎖＋bun 5 測 |
+| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**106 碼**佈局序列——R62 三重嚴謹化後覆蓋隨分派全表擴充） | 產生器測鎖＋bun 5 測 |
 | `src/decode.ts` | C→S 執行期解碼（變體雙權評分：欄合身數＋extent） | 1003 雙形實測 |
 | `src/encode.ts` | S→C 編碼（wire 序填裝、計數/尺寸拒收） | 3002 讀序實測 |
 | `src/auth.ts` | 1003 雙形解析（205B 形 UserID@70/UKey@85、135B 形 GAMEKEY@0+UserID@66） | R54 仲裁序＋4 測 |

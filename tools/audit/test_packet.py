@@ -1284,6 +1284,58 @@ class DispatchTableTest(TestCase):
         self.assertEqual(by['8302'], '')   # unknown_libname_180
         self.assertEqual(by['6084'], '')   # (*this)[49] virtual call
 
+    def test_hex_case_completeness(self):
+        """R104: case labels are decimal OR hex (optional u suffix) — every
+        label of every tracked dispatcher body must surface as a row.
+        The decimal-only CASE_RE had silently dropped 74 rows (Channel 41,
+        Item 19, IDCheck 7, Login 7)."""
+        import re
+
+        import dispatch_table as dt
+        lines = self.lines
+        found = dt.discover(lines) + [
+            (l, fn, st, v, b) for _k, l, fn, st, v, b, _lab in dt.EXTRA]
+        rows_by = {}
+        for r in self.tsv[1:]:
+            f = r.split('\t')
+            rows_by.setdefault(f[1], []).append((int(f[2]), f[3], f[4]))
+        case_re = re.compile(r'case (0x[0-9A-Fa-f]+u?|\d+u?):')
+        for cls, fn, start, subject, buf in found:
+            s0, e = dt.body_range(lines, start)
+            want = [(i, str(int(m.group(1).rstrip('u'), 0)))
+                    for i in range(s0, e)
+                    for m in [case_re.search(lines[i])] if m]
+            have = [(ln, code) for ln, code, _h in rows_by.get(fn, [])]
+            # rebase switch tables add a fixed offset to the label
+            # (self-validated per group in test_gamelogic_pump_rows);
+            # completeness here guards against SILENT drops: every label
+            # line must carry a row with the label (+ a known rebase).
+            rebases = (0, 6199, 8204, 7019, 6017)
+            for ln, code in want:
+                label = int(code)
+                want_codes = {str(label + k) for k in rebases}
+                got = {c for l, c in have if l == ln}
+                self.assertTrue(got & want_codes,
+                                f'{fn}: case@{ln} label {code} dropped')
+        # gameid duplication pair (FSLoginCommon.h:82-86) surfaced:
+        idcheck = {code: handler for _ln, code, handler in rows_by['sub_6AD9F0']}
+        self.assertEqual(idcheck['8103'], 'sub_6AED50')
+        self.assertEqual(idcheck['8105'], 'sub_6AF160')
+        self.assertEqual(idcheck['10011'], 'sub_6AF440')
+        # Channel/Login hex cases decoded: 0x3EC=1004, 0x4E21=20001
+        chan = {code: handler for _ln, code, handler in rows_by['sub_617160']}
+        self.assertEqual(chan['1004'], 'sub_620DF0')
+        login = {code: handler for _ln, code, handler in rows_by['sub_72AE20']}
+        self.assertEqual(login['20001'], 'sub_72C230')
+        # sentinel/flag tests must NOT leak as codes (ENTRY_RE lookbehind)
+        allcodes = {f[3] for f in (r.split('\t') for r in self.tsv[1:])}
+        self.assertNotIn('0', allcodes)
+        self.assertNotIn('32768', allcodes)
+        self.assertNotIn('65535', allcodes)
+        # pure forwarders stay row-free (documented in peer.md §17)
+        self.assertNotIn('sub_6119D0', rows_by)   # AllUserPaper -> sub_5EB290
+        self.assertNotIn('sub_ADC410', rows_by)   # Mission -> shared core
+
     def test_line_anchors(self):
         rows = {r.split('\t')[3]: r.split('\t')[2] for r in self.tsv[1:]
                 if r.startswith('CInterfaceLayer_Room\t')}
@@ -1435,7 +1487,7 @@ class ChatFamilyTest(TestCase):
         tsv = (root / 'docs' / 'generated' / 'dispatch-layers.tsv').read_text(
             encoding='utf-8')
         rows = [r for r in tsv.splitlines()[1:] if r.split('\t')[3] == '5002']
-        self.assertEqual(len(rows), 19)  # +VSLogic pump (R102) +GameLogic (R103)
+        self.assertEqual(len(rows), 20)  # +VSLogic/GameLogic pumps +Item hex (R104)
         self.assertIn('sub_70C350', tsv)
         self.assertIn('sub_819DD0', tsv)
 
@@ -1805,7 +1857,7 @@ class PacketSemanticsTest(TestCase):
 
     def test_coverage_shape(self):
         rows = self.tsv.splitlines()
-        self.assertEqual(len(rows) - 1, 1288)  # union IDs (+VSLogic R102, +GameLogic/Common R103)
+        self.assertEqual(len(rows) - 1, 1289)  # union IDs (+pumps R102-103, +hex sweep R104)
         named = sum(1 for r in rows[1:] if r.split('\t')[2] != '—')
         self.assertEqual(named, 489)               # legacy-named IDs
         multi = sum(1 for r in rows[1:] if ',' in r.split('\t')[2])
@@ -1813,7 +1865,7 @@ class PacketSemanticsTest(TestCase):
         fields = sum(1 for r in rows[1:] if r.split('\t')[4] != '—')
         self.assertEqual(fields, 100)              # header field comments
         purpose = sum(1 for r in rows[1:] if r.split('\t')[9] != '—')
-        self.assertEqual(purpose, 1288)            # full purpose coverage
+        self.assertEqual(purpose, 1289)            # full purpose coverage
         blank = sum(1 for r in rows[1:] if r.split('\t')[11] == '—')
         self.assertEqual(blank, 0)                 # every ID has >=1 source
 
