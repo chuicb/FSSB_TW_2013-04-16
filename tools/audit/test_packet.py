@@ -2088,3 +2088,37 @@ class UserInfoSegmentTest(TestCase):
         thunk = '\n'.join(lines[379582:379595])   # sub_644670
         self.assertIn('+ 160)', thunk)            # vtable-160 dispatch
         self.assertNotIn('memcpy', thunk)         # pure thunk
+
+
+class AvatarFlowTest(TestCase):
+    """8xxx avatar flow facts (§8.12) — avatar.ts tracks."""
+
+    def test_8036_send_lengths_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        row = next(r for r in (root / 'docs' / 'generated' / 'opcodes.md'
+                              ).read_text(encoding='utf-8').splitlines()
+                   if r.startswith('| 8036 |'))
+        self.assertIn('4,20,24,34,73', row)      # five variant lengths
+
+    def test_8037_errorcode_first(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[393829:393845])
+        self.assertIn('v122 = *a2', body)        # ErrorCode first dword
+        self.assertIn('switch ( v122 )', body)
+
+    def test_8039_three_dw_trace(self):
+        root = Path(__file__).resolve().parents[2]
+        row = next(r for r in (root / 'docs' / 'generated'
+                              / 'primary-receive.md').read_text(
+            encoding='utf-8').splitlines() if r.startswith('| 8039 |'))
+        self.assertIn('4×3', row)
+
+    def test_avatar_ts_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'avatar.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('4, 20, 24, 34, 73', src)
+        self.assertIn('new Uint8Array(12)', src)  # 8039 body
+        self.assertIn('new Uint8Array(4)', src)   # 8037 body

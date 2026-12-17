@@ -16,6 +16,12 @@ import { encodeRoomList, type RoomEntry } from './roomlist';
 import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
 import { encodeChat5002, parseChat5001 } from './chat';
 import { encodeInvite3012Form2, parseInvite4003 } from './invite';
+import {
+  AvatarStore,
+  encodeAvatarDelRes8039,
+  encodeAvatarRes8037,
+  parseAvatarReq8036,
+} from './avatar';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -31,6 +37,7 @@ const db = openDb();
 const handlers = new Map<number, Handler>();
 const sessions = new Map<number, Session>();
 const rooms = new RoomState();
+const avatars = new AvatarStore();
 let nextSessionId = 1;
 
 // --- plain-frame helpers (pre-codec stage) ---------------------------
@@ -153,6 +160,27 @@ handlers.set(MSG.C2S_REQ_EXIT_ROOM, (s, body) => {
   // 4002 body layout is helper-mediated (red line) — empty response.
   if (s.userId != null) rooms.leaveAll(s.userId);
   s.sendMsg(MSG.S2C_EXIT_ROOM_RESULT, new Uint8Array(0));
+  void body;
+});
+
+// --- Avatar: 8036/8038 create/delete (§8.12) --------------------------
+
+handlers.set(MSG.C2S_CREATE_AVATAR_REQ, (s, body) => {
+  // 8036: five variant lengths (4/20/24/34/73B) — opaque payload.
+  const data = parseAvatarReq8036(body);
+  if (!data) {
+    s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(-1));
+    return;
+  }
+  avatars.put(s.userId ?? 0, data);
+  // 8037: ErrorCode first (success payload red-lined — minimal honest).
+  s.sendMsg(MSG.S2C_CREATE_AVATAR_RES, encodeAvatarRes8037(0));
+});
+
+handlers.set(MSG.C2S_FS_AVATAR_DELETE_REQ, (s, body) => {
+  avatars.delete(s.userId ?? 0);
+  // 8039: 3×dw form (4×3 receive trace).
+  s.sendMsg(MSG.S2C_FS_AVATAR_DELETE_RES, encodeAvatarDelRes8039(0));
   void body;
 });
 

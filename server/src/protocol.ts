@@ -60,6 +60,10 @@ export const MSG = {
   S2C_INVITE_USER: 3012, // dual form (§8.10): form2=[dw][15B sender][dw roomID]
   C2S_CHAT: 5001, // [opt block]→strlen→strChat (R54 wire order)
   S2C_CHAT: 5002, // strSenderID→strlen→strChat (R54)
+  C2S_CREATE_AVATAR_REQ: 8036, // 5 send-length variants (§8.12)
+  S2C_CREATE_AVATAR_RES: 8037, // dw ErrorCode@0 first (1004-style)
+  C2S_FS_AVATAR_DELETE_REQ: 8038, // 15B send
+  S2C_FS_AVATAR_DELETE_RES: 8039, // 3×dw (4×3 trace)
 
   // --- room / game state ---
   S2C_TEAM_MEMBER_RES: 6017, // RoomUserList (case-1: 15 named fields)
