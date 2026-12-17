@@ -1,0 +1,76 @@
+/**
+ * Room-flow result bodies — 3006/3008 mechanical layouts
+ * (packet-layout-audit.md §8.7):
+ *
+ *   3006 S2C_CREATE_ROOM_RESULT: dw kind@0 (0/1); dw slot@4;
+ *        dw ErrorCode@8 (switch −20/−21/−31; success = kind 1 ∧ code 0)
+ *   3008 S2C_JOIN_ROOM_RESULT:   dw mode@0 (0/1); dw seat@4 (−1 sentinel);
+ *        dw flag@8; dw ErrorCode@12 (switch −1/−2/−5/−6/−20/−21/−31)
+ *
+ * The documented RoomInfo full segment has no explicit read in the
+ * current binary's handler (helper-mediated or dropped) — red line, not
+ * emitted. Behavior-level slot choices are server policy; slot semantics
+ * stay open.
+ */
+
+export function encodeCreateRoomResult(kind: number, slot: number, errorCode: number): Uint8Array {
+  const body = new Uint8Array(12);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, kind >>> 0, true);
+  view.setUint32(4, slot >>> 0, true);
+  view.setUint32(8, errorCode >>> 0, true);
+  return body;
+}
+
+export function encodeJoinRoomResult(
+  mode: number,
+  seat: number,
+  flag: number,
+  errorCode: number,
+): Uint8Array {
+  const body = new Uint8Array(16);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, mode >>> 0, true);
+  view.setUint32(4, seat >>> 0, true); // −1 sentinel passes as 0xFFFFFFFF
+  view.setUint32(8, flag >>> 0, true);
+  view.setUint32(12, errorCode >>> 0, true);
+  return body;
+}
+
+export interface Room {
+  id: number;
+  name: string;
+  hostUserId: number;
+  members: number[];
+}
+
+export class RoomState {
+  private rooms = new Map<number, Room>();
+  private nextId = 1;
+
+  create(name: string, hostUserId: number): Room {
+    const room: Room = {
+      id: this.nextId++,
+      name,
+      hostUserId,
+      members: [hostUserId],
+    };
+    this.rooms.set(room.id, room);
+    return room;
+  }
+
+  join(id: number, userId: number): Room | null {
+    const room = this.rooms.get(id);
+    if (!room) return null;
+    if (!room.members.includes(userId)) room.members.push(userId);
+    return room;
+  }
+
+  list(): Room[] {
+    return [...this.rooms.values()];
+  }
+
+  get(id: number): Room | undefined {
+    return this.rooms.get(id);
+  }
+}

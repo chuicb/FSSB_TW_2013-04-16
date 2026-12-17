@@ -431,6 +431,23 @@ def build() -> str:
         ('計數欄＝L464881 實證（`v109[15] = *(_DWORD *)Src` 進 for 條件）——'
          '伺服器組包 [前導][表頭含計數][N×1,046B 項] 依此'
          '（server/src/roomlist.ts）。'),
+        '',
+        '### 8.7 3006/3008 房流結果體逐讀 map（R61）',
+        '',
+        ('- **3008 S2C_JOIN_ROOM_RESULT**（sub_7083E0@L463898）：'
+         'dw v48@0、dw v49@4、dw v51@8、**dw ErrorCode(v50)@12**'
+         '——前 if(v51==1∧v50==−1) 專路＋switch(−2/−5/−6/−20/−21/−31)'
+         '＝錯誤 UI 字串族（T_MSG_MATCH_027/037/053、T_MSG_TOURNAMENT_014、'
+         'T_MSG_MATCH_072）；success 路僅用 v48（0/1 模式）、'
+         'v49（−1 哨兵/座位元組）、v51（旗）——**RoomInfo 全段無顯式讀'
+         '（helper 介讀不可見）＝錄包紅線再證**。文件側「ErrorCode 首欄」'
+         '被機械否證（實為第 4 dword）；'),
+        ('- **3006 S2C_CREATE_ROOM_RESULT**（sub_707E00@L463701）：'
+         'dw v30@0（0/1 結果類）、dw v32@4、**dw ErrorCode(v31)@8**'
+         '——switch(−20/−21/−31)＋v30==1&&v31==0 成功路。'),
+        '',
+        ('兩碼皆**無通用前導**（1004 反證：sub_707910 的 v26=*a2 即'
+         ' ErrorCode 首 dword）——各族體形逐碼獨立實證，不作跨碼推定。'),
     ]
     return '\n'.join(md) + '\n'
 

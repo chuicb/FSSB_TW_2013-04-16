@@ -1905,3 +1905,33 @@ class RoomListFramingTest(TestCase):
         line = (root / 'FreeStyleU_DEVM.exe.c').read_text(
             encoding='utf-8', errors='replace').splitlines()[464880]  # L464881
         self.assertIn('v109[15] = *(_DWORD *)Src', line)
+
+
+class RoomFlowFramingTest(TestCase):
+    """3006/3008 result-body map (§8.7) anchors — roomflow.ts tracks."""
+
+    def test_section_87_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.7 3006/3008 房流結果體逐讀 map', md)
+        self.assertIn('dw ErrorCode(v50)@12', md)   # 3008 ErrorCode position
+        self.assertIn('dw ErrorCode(v31)@8', md)    # 3006 ErrorCode position
+
+    def test_roomflow_ts_tracks_offsets(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'roomflow.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('new Uint8Array(12)', src)   # 3006 body
+        self.assertIn('new Uint8Array(16)', src)   # 3008 body
+
+    def test_join_room_switch_codes_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[463897:464137])
+        # −1 is an if-branch before the switch; the switch holds the rest
+        self.assertIn('v51 == 1 && v50 == -1', body)
+        for code in ('case -2:', 'case -5:', 'case -6:',
+                     'case -20:', 'case -21:', 'case -31:'):
+            self.assertIn(code, body)

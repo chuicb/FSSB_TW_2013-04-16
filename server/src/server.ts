@@ -12,7 +12,8 @@ import { CTRL, FRAME_HEADER, MSG } from './protocol';
 import { MASK_CKEY, MASK_SKEY } from './wire';
 import { Session, type Handler } from './session';
 import { parseAuthBody } from './auth';
-import { encodeRoomList } from './roomlist';
+import { encodeRoomList, type RoomEntry } from './roomlist';
+import { RoomState, encodeCreateRoomResult, encodeJoinRoomResult } from './roomflow';
 import { openDb } from './db';
 
 /** Bun TCP socket carrying per-connection state in `data`. */
@@ -27,6 +28,7 @@ type SocketState = {
 const db = openDb();
 const handlers = new Map<number, Handler>();
 const sessions = new Map<number, Session>();
+const rooms = new RoomState();
 let nextSessionId = 1;
 
 // --- plain-frame helpers (pre-codec stage) ---------------------------
@@ -92,14 +94,51 @@ handlers.set(MSG.C2S_REQ_USERCERT, (s, body) => {
   s.sendMsg(MSG.S2C_USERCERT_RESULT, reply);
 });
 
-// --- Lobby flow: 3001 room-list request → 3002 framed response --------
+// --- Lobby flow: room list / create / join (§8.6–§8.7 framing) --------
+
+function roomEntry(room: { id: number; name: string; members: number[] }): RoomEntry {
+  // 6 × 172B blocks are game-semantic red-line slots — zeroed; the dw/w
+  // slots carry id/member-count as behavior-level placeholders.
+  return {
+    a: room.id,
+    b: room.members.length,
+    c: 0,
+    d: 0,
+    blocks: Array.from({ length: 6 }, () => new Uint8Array(172)),
+  };
+}
 
 handlers.set(MSG.C2S_REQ_ROOMLIST, (s, body) => {
   // Framing per packet-layout-audit.md §8.6 (sub_709E00 assignment map):
   // [preamble 4dws][header 91B incl. count@58][N×1,046B entries].
-  // Empty list first (count=0) — entries land with room state (next).
-  s.sendMsg(MSG.S2C_ROOM_INFO, encodeRoomList('', []));
+  const list = rooms.list().map(roomEntry);
+  s.sendMsg(MSG.S2C_ROOM_INFO, encodeRoomList('', list));
   void body;
+});
+
+handlers.set(MSG.C2S_REQ_CREATE_ROOM, (s, body) => {
+  // 3005 body: room name slot (evidence: 15B cp-family — raw NUL-trim).
+  const name = new TextDecoder().decode(body.subarray(0, Math.min(15, body.length)))
+    .replace(/\0.*$/, '');
+  const room = rooms.create(name || 'room', s.userId ?? 0);
+  // 3006 per §8.7: dw kind@0 (1 = created); dw slot@4; dw ErrorCode@8.
+  s.sendMsg(MSG.S2C_CREATE_ROOM_RESULT, encodeCreateRoomResult(1, room.id, 0));
+});
+
+handlers.set(MSG.C2S_REQ_JOIN_ROOM, (s, body) => {
+  // 3007 body: room id slot (first dword — behavior-level, evidence-pending).
+  const id = body.length >= 4
+    ? new DataView(body.buffer, body.byteOffset).getUint32(0, true)
+    : 0;
+  const room = rooms.join(id, s.userId ?? 0);
+  // 3008 per §8.7: dw mode@0; dw seat@4 (−1 sentinel = unassigned);
+  // dw flag@8; dw ErrorCode@12. Error codes (−2/−20/…) when not found.
+  s.sendMsg(
+    MSG.S2C_JOIN_ROOM_RESULT,
+    room
+      ? encodeJoinRoomResult(1, room.members.length - 1, 0, 0)
+      : encodeJoinRoomResult(0, -1, 0, -20),
+  );
 });
 
 // --- TCP accept loop ------------------------------------------------

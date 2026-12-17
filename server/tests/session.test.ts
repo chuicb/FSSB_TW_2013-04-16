@@ -166,6 +166,56 @@ describe('server e2e', () => {
     expect(roomCmd).toBe(MSG.S2C_ROOM_INFO);
     expect(roomLen).toBe(4 * 4 + 91); // preamble + header chain only
 
+    // 6. create room 3005 → 3006 (§8.7: kind@0=1, ErrorCode@8=0)
+    const name = new Uint8Array(15);
+    new TextEncoder().encodeInto('court', name);
+    socket.write(wire.encodeC(MSG.C2S_REQ_CREATE_ROOM, name));
+    const d5 = Date.now() + 5000;
+    let crCmd = -1;
+    let crBody: Uint8Array | null = null;
+    while (Date.now() < d5 && crCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          crCmd = got.cmd;
+          crBody = got.body;
+        }
+      }
+    }
+    expect(crCmd).toBe(MSG.S2C_CREATE_ROOM_RESULT);
+    {
+      const v = new DataView(crBody!.buffer, crBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(1); // kind=1 created
+      expect(v.getUint32(8, true)).toBe(0); // ErrorCode=0
+    }
+
+    // 7. join room 3007 → 3008 (§8.7: mode@0, seat@4, flag@8, ErrorCode@12)
+    const joinReq = new Uint8Array(4);
+    new DataView(joinReq.buffer).setUint32(0, 1, true); // room id 1
+    socket.write(wire.encodeC(MSG.C2S_REQ_JOIN_ROOM, joinReq));
+    const d6 = Date.now() + 5000;
+    let jrCmd = -1;
+    let jrBody: Uint8Array | null = null;
+    while (Date.now() < d6 && jrCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          jrCmd = got.cmd;
+          jrBody = got.body;
+        }
+      }
+    }
+    expect(jrCmd).toBe(MSG.S2C_JOIN_ROOM_RESULT);
+    {
+      const v = new DataView(jrBody!.buffer, jrBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(1); // mode=1
+      expect(v.getInt32(12, true)).toBe(0); // ErrorCode=0
+    }
+
     socket.end();
   }, 20000);
 });

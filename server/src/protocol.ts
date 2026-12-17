@@ -46,8 +46,12 @@ export const MSG = {
   S2C_CHOOSE_CHANNEL_RESULT: 2002,
   C2S_REQ_ROOMLIST: 3001,
   S2C_ROOM_INFO: 3002,
-  S2C_CREATE_ROOM_RESULT: 3006,
-  S2C_JOIN_ROOM_RESULT: 3008, // ErrorCode(int), RoomInfo (cond., omitted on error)
+  C2S_REQ_L_USERLIST: 3003,
+  S2C_L_USER_INFO: 3004,
+  C2S_REQ_CREATE_ROOM: 3005,
+  S2C_CREATE_ROOM_RESULT: 3006, // dw kind;dw slot;dw ErrorCode (§8.7)
+  C2S_REQ_JOIN_ROOM: 3007,
+  S2C_JOIN_ROOM_RESULT: 3008, // dw mode;dw seat;dw flag;dw ErrorCode (§8.7)
   C2S_CHAT: 5001, // [opt block]→strlen→strChat (R54 wire order)
   S2C_CHAT: 5002, // strSenderID→strlen→strChat (R54)
 
