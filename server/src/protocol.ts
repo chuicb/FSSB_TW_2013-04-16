@@ -47,6 +47,10 @@ export const MSG = {
   C2S_REQ_ROOMLIST: 3001,
   S2C_ROOM_INFO: 3002,
   S2C_ROOM_USER_STATE: 6030, // room-user-state entries (§8.18)
+  S2C_ROOM_FLAG_6084: 6084, // [dw bool@0] 4B (§8.20, this+1640 flag)
+  S2C_ROOM_FLAG_6087: 6087, // [dw bool@0] 4B (§8.20, this+1641 flag)
+  S2C_ROOM_UI_REFRESH: 6090, // zero-wire UI refresh (§8.20, 3014 class)
+  S2C_ROOM_NAME_6122: 6122, // [15B name@0] (§8.20, cp15→this+1703)
   C2S_REQ_L_USERLIST: 3003,
   S2C_L_USER_INFO: 3004,
   C2S_REQ_CREATE_ROOM: 3005,

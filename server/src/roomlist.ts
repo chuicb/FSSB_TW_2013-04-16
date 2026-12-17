@@ -131,3 +131,28 @@ export function encode6030(entries: Entry6030[]): Uint8Array {
   }
   return body;
 }
+
+// --- 6084/6087/6090/6122 small room frames (§8.20) --------------------
+
+/** 6084/6087 boolean signal frames: [dw bool@0] = 4B (verified: the
+ * receiver sets a single UI flag from *a2 != 0). */
+export function encodeBoolSignal(on: boolean): Uint8Array {
+  const body = new Uint8Array(4);
+  new DataView(body.buffer).setUint32(0, on ? 1 : 0, true);
+  return body;
+}
+
+/** 6090 zero-wire UI refresh: the receiver reads nothing from the body
+ * (§8.20 — same class as 3014). Empty body is the faithful frame. */
+export function encodeUiRefresh6090(): Uint8Array {
+  return new Uint8Array(0);
+}
+
+/** 6122 name frame: [15B name@0] (cp15 → this+1703). */
+export function encodeName6122(name: string): Uint8Array {
+  const body = new Uint8Array(15);
+  for (let i = 0; i < 15 && i < name.length; i++) {
+    body[i] = name.charCodeAt(i) & 0xff;
+  }
+  return body;
+}

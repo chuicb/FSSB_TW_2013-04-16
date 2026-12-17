@@ -10,7 +10,10 @@ import {
   PREAMBLE_DWORDS,
   type Entry6030,
   encode6030,
+  encodeBoolSignal,
+  encodeName6122,
   encodeRoomList,
+  encodeUiRefresh6090,
   type RoomEntry,
 } from '../src/roomlist';
 
@@ -91,5 +94,28 @@ describe('encode6030 (§8.18 room-user-state)', () => {
     expect(() => encode6030([{ ...base, head4: [1] }])).toThrow();
     expect(() => encode6030([{ ...base, equip14: [1] }])).toThrow();
     expect(() => encode6030([{ ...base, tail5: [1] }])).toThrow();
+  });
+});
+
+describe('6084/6087/6090/6122 small frames (§8.20)', () => {
+  test('boolean signal: [dw bool@0] = 4B', () => {
+    const on = encodeBoolSignal(true);
+    expect(on.length).toBe(4);
+    expect(new DataView(on.buffer).getUint32(0, true)).toBe(1);
+    expect(new DataView(encodeBoolSignal(false).buffer).getUint32(0, true)).toBe(0);
+  });
+
+  test('6090 zero-wire refresh: empty body', () => {
+    expect(encodeUiRefresh6090().length).toBe(0);
+  });
+
+  test('6122 name frame: [15B name@0]', () => {
+    const b = encodeName6122('alice');
+    expect(b.length).toBe(15);
+    expect(b[0]).toBe('a'.charCodeAt(0));
+    expect(b[4]).toBe('e'.charCodeAt(0));
+    expect(b[5]).toBe(0); // NUL-padded
+    const long = encodeName6122('x'.repeat(20));
+    expect(long.length).toBe(15); // capped at 15B
   });
 });
