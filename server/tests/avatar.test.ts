@@ -7,6 +7,8 @@ import {
   AvatarStore,
   encodeAvatarDelRes8039,
   encodeAvatarRes8037,
+  encodeSpecial8044,
+  encodeSpecial8052,
   encodeSpecial8054,
   parseAvatarReq8036,
 } from '../src/avatar';
@@ -56,5 +58,36 @@ describe('8038/8039', () => {
     expect(v.getUint32(8, true)).toBe(1);
     expect(v.getUint32(52, true)).toBe(12);
     expect(() => encodeSpecial8054(0, 0, [1])).toThrow(); // exactly 12
+  });
+
+  test('8044-Special1: [guard][13dw][12dw] = 104B', () => {
+    const params = Array.from({ length: 13 }, (_, i) => i + 1);
+    const values = Array.from({ length: 12 }, (_, i) => 100 + i);
+    const b = encodeSpecial8044(params, values);
+    expect(b.length).toBe(104);
+    const v = new DataView(b.buffer);
+    expect(v.getUint32(0, true)).toBe(0); // guard
+    expect(v.getUint32(4, true)).toBe(1); // param 0
+    expect(v.getUint32(56, true)).toBe(100); // value 0
+    expect(v.getUint32(100, true)).toBe(111); // value 11
+    expect(() => encodeSpecial8044([1], values)).toThrow();
+    expect(() => encodeSpecial8044(params, [1])).toThrow();
+  });
+
+  test('8052: [w2][dw count][count × 54B entries]', () => {
+    const block = new Uint8Array(23);
+    block[0] = 0x7f;
+    const entry = { a: 1, block, b: 2, c: 3, d: 4, words: [5, 6, 7, 8, 9, 10, 11], flag: 0x2a };
+    const b = encodeSpecial8052([entry, entry]);
+    expect(b.length).toBe(6 + 108);
+    const v = new DataView(b.buffer);
+    expect(v.getUint32(2, true)).toBe(2); // count
+    expect(v.getUint32(6, true)).toBe(1); // entry0 a
+    expect(b[10]).toBe(0x7f); // block first byte
+    expect(v.getUint16(6 + 39, true)).toBe(5); // word0
+    expect(b[6 + 53]).toBe(0x2a); // flag
+    expect(v.getUint32(6 + 54, true)).toBe(1); // entry1 starts at +54
+    const bad = { ...entry, block: new Uint8Array(22) };
+    expect(() => encodeSpecial8052([bad])).toThrow();
   });
 });

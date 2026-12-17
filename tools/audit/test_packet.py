@@ -2186,3 +2186,40 @@ class Special8054Test(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.15 8054 建角特化全框', md)
         self.assertIn('56B', md)
+
+
+class Special80448052Test(TestCase):
+    """8044-Special1/8052 full frames (§8.16) — avatar.ts tracks."""
+
+    def test_8044_frame_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[395586:395611])
+        self.assertIn('if ( *a2 == 0 )', body)               # guard
+        self.assertIn('*(this + 79) = a2[1]', body)          # 13 params
+        self.assertIn('Src = a2 + 14', body)                 # values start
+        self.assertIn('for ( i = 0; i < 12; ++i )', body)    # 12-loop
+
+    def test_8052_frame_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[395230:395262])
+        self.assertIn('*(_DWORD *)(this + 496) = *(_DWORD *)(a2 + 2)', body)
+        self.assertIn('for ( i = 0; i < *(_DWORD *)(this + 496); ++i )', body)
+        self.assertIn('memcpy(&v7[1], Src, 0x17u)', body)    # 23B block
+
+    def test_avatar_ts_frames_track(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'avatar.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('new Uint8Array(104)', src)   # 8044 frame
+        self.assertIn('entries.length * 54', src)   # 8052 entry size
+
+    def test_section_816_present(self):
+        root = Path(__file__).resolve().parents[2]
+        md = (root / 'docs' / 'generated' / 'packet-layout-audit.md'
+              ).read_text(encoding='utf-8')
+        self.assertIn('### 8.16 8044-Special1/8052 全框逐讀 map', md)
+        self.assertIn('104B', md)

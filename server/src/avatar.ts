@@ -75,6 +75,54 @@ export function encodeSpecial8054(slot0: number, slot1: number, values: number[]
   return body;
 }
 
+/** 8044-Special1 form (§8.16, sub_66A070, *a2==0 guard):
+ * [dw guard@0][13 dw params@4..55][12 × dw values@56..103] = 104B. */
+export function encodeSpecial8044(
+  params: number[],
+  values: number[],
+): Uint8Array {
+  if (params.length !== 13) throw new Error('8044: need exactly 13 params');
+  if (values.length !== 12) throw new Error('8044: need exactly 12 values');
+  const body = new Uint8Array(104);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 0, true); // subtype guard
+  for (let i = 0; i < 13; i++) view.setUint32(4 + i * 4, params[i]! >>> 0, true);
+  for (let i = 0; i < 12; i++) view.setUint32(56 + i * 4, values[i]! >>> 0, true);
+  return body;
+}
+
+export interface Entry8052 {
+  a: number; // dw
+  block: Uint8Array; // 23B
+  b: number; // dw
+  c: number; // dw
+  d: number; // dw
+  words: number[]; // exactly 7 × u16
+  flag: number; // byte
+}
+
+/** 8052 form (§8.16, sub_668E70): [w2@0][dw count@2][count × 54B entry]. */
+export function encodeSpecial8052(entries: Entry8052[]): Uint8Array {
+  const body = new Uint8Array(2 + 4 + entries.length * 54);
+  const view = new DataView(body.buffer);
+  view.setUint16(0, 0, true);
+  view.setUint32(2, entries.length, true);
+  let off = 6;
+  for (const e of entries) {
+    if (e.block.length !== 23) throw new Error('8052: block must be 23B');
+    if (e.words.length !== 7) throw new Error('8052: need exactly 7 words');
+    view.setUint32(off, e.a >>> 0, true);
+    body.set(e.block, off + 4);
+    view.setUint32(off + 27, e.b >>> 0, true);
+    view.setUint32(off + 31, e.c >>> 0, true);
+    view.setUint32(off + 35, e.d >>> 0, true);
+    for (let i = 0; i < 7; i++) view.setUint16(off + 39 + i * 2, e.words[i]! & 0xffff, true);
+    body[off + 53] = e.flag & 0xff;
+    off += 54;
+  }
+  return body;
+}
+
 /** Per-user opaque avatar store (creation data kept verbatim). */
 export class AvatarStore {
   private store = new Map<string, Uint8Array>();
