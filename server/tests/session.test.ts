@@ -216,6 +216,37 @@ describe('server e2e', () => {
       expect(v.getInt32(12, true)).toBe(0); // ErrorCode=0
     }
 
+    // 7b. 6030 room-user-state broadcast (§8.18) — real account name
+    const d6b = Date.now() + 5000;
+    let usCmd = -1;
+    let usBody: Uint8Array | null = null;
+    while (Date.now() < d6b && usCmd < 0) {
+      await Bun.sleep(20);
+      if (buf.length >= 8) {
+        const got = wire.decodeS(buf);
+        if (got.status === 'ok') {
+          buf = buf.subarray(8 + got.body.length);
+          if (got.cmd === MSG.S2C_ROOM_USER_STATE) {
+            usCmd = got.cmd;
+            usBody = got.body;
+          }
+        }
+      }
+    }
+    expect(usCmd).toBe(MSG.S2C_ROOM_USER_STATE);
+    {
+      const v = new DataView(usBody!.buffer, usBody!.byteOffset);
+      expect(v.getUint32(0, true)).toBe(1); // one member
+      // entry[0] name@4 = the real account login_id ('tester')
+      let name = '';
+      for (let i = 0; i < 15 && usBody![4 + i]; i++) {
+        name += String.fromCharCode(usBody![4 + i]!);
+      }
+      expect(name).toBe('tester');
+      // entry size 121+8n with n=0 → total 4+121
+      expect(usBody!.length).toBe(125);
+    }
+
     // 8. chat 5001 → 5002 broadcast (sub_5E8D70 / sub_70C350 layouts)
     const text = 'gg';
     const chat = new Uint8Array(4 + 4 + text.length + 1);
