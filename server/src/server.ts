@@ -221,8 +221,9 @@ handlers.set(MSG.C2S_CHAT, (s, body) => {
   if (!chat) return;
   const sender = s.userId != null ? `u${s.userId}` : 'anon';
   // 5002 body (sub_70C350 parse): [dw][byte][dw][15B name][dw strlen]
-  // [text+1] — leading slots behavior-level (zeroed).
-  const msg = encodeChat5002(0, 0, 0, sender, chat.text);
+  // [text+1] — variant frame (sub_46AF40 dispatch on dw@0 = 3|5;
+  // capture-verified slot1=1, slot2 = real sender id — no zero-fills).
+  const msg = encodeChat5002(5, 1, s.userId ?? 1, sender, chat.text);
   if (chat.opt) {
     // whisper form: the 15B block carries a target name (ID-shaped —
     // behavior-level); deliver to that session only.

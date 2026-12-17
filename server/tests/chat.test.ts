@@ -63,4 +63,13 @@ describe('encodeChat5002', () => {
     expect(b[28]).toBe('h'.charCodeAt(0));
     expect(b[31]).toBe(0); // NUL terminator
   });
+
+  test('5002 variant truth: type 3|5, slot1=1, real id — no zero-fills', () => {
+    const b = encodeChat5002(5, 1, 0x1bc08e, 'alice', 'hey');
+    const view = new DataView(b.buffer);
+    expect(view.getUint32(0, true)).toBe(5);        // variant key (capture)
+    expect(b[4]).toBe(1);                           // capture-verified byte
+    expect(view.getUint32(5, true)).toBe(0x1bc08e); // real id (capture form)
+    expect(new DataView(encodeChat5002(3, 1, 1, 'a', 'b').buffer).getUint32(0, true)).toBe(3);
+  });
 });

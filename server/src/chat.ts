@@ -8,7 +8,8 @@
  *     dw@0; byte@4; dw@5; 15B sender name@9; dw strlen@24;
  *     text@28 (strlen+1, NUL-terminated)
  *
- * The 5002 leading dw/byte/dw slots are behavior-level (semantics open);
+ * The 5002 leading slots are VARIANT-KEYED (sub_46AF40@L153376: dw@0
+ * dispatches 3|5 — both capture-verified; byte@4 = 1; dw@5 = v26 id);
  * the sender-name/text core is the R28/R54 twin arbitration
  * (15B name → dword len → var-len text).
  */
