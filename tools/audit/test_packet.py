@@ -1859,3 +1859,22 @@ class AuthShapesTest(TestCase):
         src = (root / 'server' / 'src' / 'auth.ts').read_text(encoding='utf-8')
         for anchor in ('70, 15', '85, 33', '66, 15', '81, 37', '0, 41'):
             self.assertIn(anchor, src)
+
+
+class GenS2CTest(TestCase):
+    """S→C read-sequence encoder generator lock."""
+
+    def test_encoders_ts_up_to_date(self):
+        from pathlib import Path
+
+        import gen_s2c
+        root = Path(__file__).resolve().parents[2]
+        out = root / 'server' / 'src' / 'generated' / 'encoders.ts'
+        self.assertEqual(out.read_text(encoding='utf-8'), gen_s2c.build())
+
+    def test_read_sequences_verbatim(self):
+        import gen_s2c
+        ts = gen_s2c.build()
+        self.assertIn('  3002: [', ts)
+        self.assertIn('[4, 4, 4, 4, 33, 17', ts)   # room-list read order
+        self.assertIn("3002: 'S2C_ROOM_INFO'", ts)
