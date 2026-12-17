@@ -47,3 +47,30 @@ export function encodeInvite3012Form2(
   view.setUint32(19, roomID >>> 0, true);
   return body;
 }
+
+/** 3012 form 1 (63B) — sub_70CD10@L466069 verbatim (§8.11 extended):
+ * [dw form=1@0][cp33 name@4][dw@37][w2@41][5 × w2@43..52][5 × w2@53..62].
+ * The two 5-word loops are the paired stat rows (behavior-level). */
+export function encodeInvite3012Form1(
+  name: string,
+  d37: number,
+  w41: number,
+  rowA: number[], // exactly 5 × u16
+  rowB: number[], // exactly 5 × u16
+): Uint8Array {
+  if (rowA.length !== 5) throw new Error('3012f1: need 5 rowA words');
+  if (rowB.length !== 5) throw new Error('3012f1: need 5 rowB words');
+  const body = new Uint8Array(63);
+  const view = new DataView(body.buffer);
+  view.setUint32(0, 1, true); // form key = 1
+  for (let i = 0; i < 33 && i < name.length; i++) {
+    body[4 + i] = name.charCodeAt(i) & 0xff;
+  }
+  view.setUint32(37, d37 >>> 0, true);
+  view.setUint16(41, w41 & 0xffff, true);
+  for (let i = 0; i < 5; i++) {
+    view.setUint16(43 + i * 2, rowA[i]! & 0xffff, true);
+    view.setUint16(53 + i * 2, rowB[i]! & 0xffff, true);
+  }
+  return body;
+}

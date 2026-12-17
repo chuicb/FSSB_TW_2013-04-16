@@ -2503,3 +2503,24 @@ class AuditInventoryTest(TestCase):
               ).read_text(encoding='utf-8')
         self.assertIn('### 8.24 疑慮/硬編碼/缺失三類盤點', md)
         self.assertIn('修正案 **7 件**', md)
+
+
+class InviteForm1Test(TestCase):
+    """3012 form 1 (63B) verbatim (§8.11 extended, R92)."""
+
+    def test_form1_verbatim(self):
+        root = Path(__file__).resolve().parents[2]
+        lines = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace').splitlines()
+        body = '\n'.join(lines[466062:466088])
+        self.assertIn('if ( v21 == 1 )', body)               # form key
+        self.assertIn('memcpy(&v24[10], Src, 0x21u)', body)  # cp33 name
+        self.assertIn('for ( i = 0; i < 5; ++i )', body)     # 5-word rows
+        self.assertIn('memcpy((char *)&v22[1] + 2 * i, Src, 2u)', body)
+
+    def test_avatar_ts_tracks(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'server' / 'src' / 'invite.ts').read_text(
+            encoding='utf-8')
+        self.assertIn('encodeInvite3012Form1', src)
+        self.assertIn('new Uint8Array(63)', src)
