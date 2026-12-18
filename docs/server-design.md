@@ -531,7 +531,7 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 | `src/wire.ts` | TCPWire 逐位元移植（encode_c/s＋decode_c/s＋body XOR 尾 8/4/3/2/1＋雙流 tag 計數＋key 演化） | 主向量 `encodeC(1003,010203)=cdfa888c11881212101312`；7 測 |
 | `src/protocol.ts` | 控制碼 10/11/12（flows.md §7.1）、GAMEKEY、消息 ID 全流（認證/房/聊/邀/離）、_ID128 雙值註記 | 五標頭＋仲裁表 |
 | `src/generated/parsers.ts` | **C→S 解碼描述**（gen_parsers.py：outbound-fills 機械普查→46 碼/145 欄/形狀變體） | 產生器測鎖＋bun 5 測 |
-| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**106 碼**佈局序列——R62 三重嚴謹化後覆蓋隨分派全表擴充） | 產生器測鎖＋bun 5 測 |
+| `src/generated/encoders.ts` | **S→C 讀序描述**（gen_s2c.py：R55 讀序→**166 碼**佈局序列——R62 三重嚴謹化；R105 修 `_`-起函體盲區＋`(_BYTE *)` 寬則） | 產生器測鎖＋bun 5 測 |
 | `src/decode.ts` | C→S 執行期解碼（變體雙權評分：欄合身數＋extent） | 1003 雙形實測 |
 | `src/encode.ts` | S→C 編碼（wire 序填裝、計數/尺寸拒收） | 3002 讀序實測 |
 | `src/auth.ts` | 1003 雙形解析（205B 形 UserID@70/UKey@85、135B 形 GAMEKEY@0+UserID@66） | R54 仲裁序＋4 測 |
@@ -541,12 +541,13 @@ UI/邏輯套用。斷線 `sub_C728F0`（shutdown+closesocket+state=0+事件 5）
 | `src/invite.ts` | 4003（19B）→3012 形2（23B）中繼（§8.11） | 3 測 |
 | `src/avatar.ts` | 8036 五變體＋8037 子型＋8039＋8054 56B＋**8043 三形編解碼＋State8043Store**（§8.12–8.22） | **12 測** |
 | `src/reliable.ts` | 32118 送達回報端點（體 `2,4,4`——計數不中繼，§8.14） | 4 測 |
-| `src/server.ts`＋`db.ts` | Bun.listen :8460＋握手＋**14 handler**（20000/1001/1003/3001/3005/3007/3013/4001/4003/5001/8036/8038/8043/32118）＋SQLite 三表＋6030 join/leave 廣播＋3002 真統計 | **e2e 九步全鏈** |
+| `src/gameid.ts` | gameid 更名流 8100–8105（[peer.md §21](peer.md)）：parse 8102/8104 `[dw id][15B name]`、encode 8101 kind0/1、8103 `[dw result]`、8105 `[b result]`＋驗名（2 中文/4 英數下限，T_MSG_RENAME_005）＋game_id UNIQUE 回碼 | **6 測** |
+| `src/server.ts`＋`db.ts` | Bun.listen :8460＋握手＋**17 handler**（20000/1001/1003/3001/3005/3007/3013/4001/4003/5001/8036/8038/8043/32118/8100/8102/8104）＋SQLite 三表＋6030 join/leave 廣播＋3002 真統計＋gameid 更名（users.game_id UNIQUE） | **e2e 九步全鏈** |
 
 ### 9.2 待實作（按協議面優先序，§8.5 面表為綱）
 
-1. **C→S 收方表面擴充**（現 13/410 碼——parsers.ts 46 碼描述待接 handler）
-2. **S→C 發方表面擴充**（現 12 發——encoders 73 碼描述待接流程）
+1. **C→S 收方表面擴充**（現 16/410 碼——parsers.ts 46 碼描述待接 handler）
+2. **S→C 發方表面擴充**（現 15 發——encoders 166 碼描述待接流程）
 3. 大廳/頻道/房間進階流（3003→3004 用戶列＝UserInfo 段紅線待錄包、6017/6030 家族）
 4. **8xxx 特化流續**（8044/8052 全框逐讀 map——§8.15 軌跡已錄；8043 五變體）
 5. 副線 9000 族（secondary.md）

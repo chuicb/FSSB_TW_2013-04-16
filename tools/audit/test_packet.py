@@ -2875,3 +2875,104 @@ class RoomRow3002CorrectionTest(TestCase):
         self.assertIn('3002 真形', audit)
         self.assertIn('修正案#9', audit)
         self.assertIn('6025=Process_StartGame', audit)
+
+
+class GameidRenameFlowTest(TestCase):
+    """R105 gameid rename flow: request send sites + receiver read arms +
+    UI id/name slots + message-text semantics (both sides of the wire)."""
+
+    def test_request_send_sites(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        # 8100: empty-body build (PopupRenameConfirm mode case 0)
+        i = src.index('v7 = sub_C6E600(8100, 0, v5);')
+        win = src[i - 300:i + 100]
+        self.assertIn('*(_DWORD *)(this + 188) == 0', win)
+        # 8102 (PopupRename::sub_7C2B00): [dw id=v27[240]][cp15 name=v27+221]
+        i = src.index('v62 = sub_C6E600(8102, v60 - v59, v59);')
+        win = src[i - 300:i + 100]
+        self.assertIn('*(_DWORD *)v59 = *((_DWORD *)v27 + 60);', win)
+        self.assertIn('memcpy(&v59[4], v27 + 221, 0xFu);', win)
+        # 8104 (PopupRenameConfirm): [dw id=this+740][cp15 name=this+721]
+        j = src.index('v38 = sub_C6E600(8104, v36 - v35, v35);')
+        win = src[j - 300:j + 100]
+        self.assertIn('*(_DWORD *)v35 = *(_DWORD *)(this + 740);', win)
+        self.assertIn('memcpy(&v35[4], (const void *)(this + 721), 0xFu);', win)
+
+    def test_receiver_read_arms(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        # 8101 kind1 (sub_6AE790): [b kind][b sub][dw id@2][cp15 name@6][dw A@21][dw B@25]
+        i = src.index('__thiscall sub_6AE790(int this, _BYTE *a2, int a3)\n{')
+        win = src[i:i + 2000]
+        self.assertIn('v32 = *a2;', win)            # b kind@0
+        self.assertIn('Src = a2 + 1;', win)         # cursor +1 (byte field)
+        self.assertIn('v31 = *(_BYTE *)Src;', win)  # b sub@1
+        self.assertIn('*(_DWORD *)(this + 192) = *(_DWORD *)Src;', win)  # dw id@2
+        self.assertIn('memcpy((void *)(this + 196), Src, 0xFu);', win)   # name@6
+        self.assertIn('v34 = *(_DWORD *)Src;', win)  # dw A@21
+        self.assertIn('v33 = *(_DWORD *)Src;', win)  # dw B@25
+        # 8103 (sub_6AED50): [dw result@0] (a2 is int* — a2+1 = +4)
+        j = src.index('__thiscall sub_6AED50(_DWORD **this, int *a2, int a3)\n{')
+        win = src[j:j + 1500]
+        self.assertIn('v31 = *a2;', win)
+        self.assertIn('Src = a2 + 1;', win)
+        # 8105 (sub_6AF160): [b result@0] (a2 is char* — a2+1 = +1)
+        k = src.index('__thiscall sub_6AF160(_DWORD **this, char *a2, int a3)\n{')
+        win = src[k:k + 1500]
+        self.assertIn('v24 = *a2;', win)
+        self.assertIn('Src = a2 + 1;', win)
+
+    def test_ui_id_name_slots(self):
+        # PopupRename::sub_7C2830 case 0/3 fill this+240 (id) and the
+        # +204/+221 name slots; the 8102 builder sends v27[240]/v27+221.
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        i = src.index(
+            'PopupRename::sub_7C2830(int this, int a2, int a3, int a4)\n{')
+        win = src[i:i + 2500]
+        self.assertIn('switch ( *(_DWORD *)(this + 188) )', win)
+        self.assertIn('case 0:', win)
+        self.assertIn('case 3:', win)
+        self.assertIn('*(_DWORD *)(this + 240) = *Src;', win)
+        self.assertIn('memcpy((void *)(this + 221), (const void *)(a3 + 32), 0xFu);',
+                      win)
+
+    def test_message_text_semantics(self):
+        root = Path(__file__).resolve().parents[2]
+        src = (root / 'FreeStyleU_DEVM.exe.c').read_text(
+            encoding='utf-8', errors='replace')
+        # 8103 result texts: 1 ok / 0 taken / -1 charset (T_MSG_CHAR_012/013)
+        self.assertIn('T_MSG_CHAR_012', src)
+        self.assertIn('T_MSG_CHAR_013', src)
+        # 8105 result text: T_MSG_CHAR_020 (change failure)
+        self.assertIn('T_MSG_CHAR_020', src)
+        # rename-family texts: 001/002 暱稱變更, 003 帳號變更, 005 名稱規則
+        self.assertIn('T_MSG_RENAME_001', src)
+        self.assertIn('T_MSG_RENAME_003', src)
+        self.assertIn('T_MSG_RENAME_005', src)
+        self.assertIn('T_MSG_RENAME_007', src)
+
+    def test_census_fixes_locked(self):
+        # R105 census: underscore-returning handler bodies + (_BYTE*) width
+        root = Path(__file__).resolve().parents[2]
+        audit = (root / 'tools' / 'audit' / 'packet_layout_audit.py').read_text(
+            encoding='utf-8')
+        self.assertIn("line[:1] == '_'", audit)
+        self.assertIn('READ_B_RE', audit)
+
+    def test_server_side_binds_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        gid = (root / 'server' / 'src' / 'gameid.ts').read_text(encoding='utf-8')
+        self.assertIn('sub_6AE790', gid)
+        self.assertIn('L543683', gid)
+        self.assertIn('L544469', gid)
+        self.assertIn('L544484', gid)
+        proto = (root / 'server' / 'src' / 'protocol.ts').read_text(encoding='utf-8')
+        for mid in ('C2S_REQ_GAMEID: 8100', 'S2C_GAMEID_INFO: 8101',
+                    'C2S_REQ_RENAME_GAMEID: 8102', 'S2C_RENAME_GAMEID_RES: 8103',
+                    'C2S_REQ_CHANGE_GAMEID: 8104', 'S2C_CHANGE_GAMEID_RES: 8105'):
+            self.assertIn(mid, proto)

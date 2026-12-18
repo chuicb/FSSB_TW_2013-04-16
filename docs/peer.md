@@ -630,3 +630,36 @@ N × (15B name                           # sub_5A8980 名查人（v12=player）
 計數以 dword 位型進 float 型局部（`SLODWORD` 取位型——反編譯型別假象，線上即 4B 整數）；`delta` 為真 float **累加**進玩家 stat 塊（`result+108`、0x230 區）。R24「sub_5A8980=GamePlayGround 子分派」標籤在本用法為**名查人助手**——用途依呼叫點，勿單標。
 
 主線出站實證（含 R31 的 9302/6750）統一收錄於 [tcp.md](tcp.md) 出站節；副線出站見 [secondary.md](generated/secondary.md)。
+
+## 21. gameid 更名流（8100–8105 兩側對質，R105）
+
+**流**：PopupRename（暱稱變更）8102→8103；PopupRenameConfirm（帳號變更）
+8104→8105；查詢 8100→8101。送出點與收方臂兩側 verbatim 對質後由
+[server/src/gameid.ts](../server/src/gameid.ts) 落實（parse 8100/8102/8104
+＋encode 8101/8103/8105）。
+
+**wire 佈局**（body bytes）：
+
+| 碼 | 向 | 佈局 | 送/收點 |
+|---|---|---|---|
+| 8100 | C→S | 空 | 組裝 `sub_C6E600(8100, 0, v5)`（PopupRenameConfirm 模式 case 0，this+188） |
+| 8101 | S→C | kind0=`[b 0]`；kind1=`[b 1][b sub@1][dw id@2][15B name@6][dw A@21][dw B@25]` | 讀序 `sub_6AE790`（游標 +1/+1/+4/+15/+4/+4） |
+| 8102 | C→S | `[dw id@0][15B name@4]` | 組裝 `*((_DWORD *)v27 + 60)→v59[0..3]`＋`v27+221→v59[4..18]`（PopupRename::sub_7C2B00） |
+| 8103 | S→C | `[dw result@0]` | 讀序 `sub_6AED50`（a2 為 int*——游標 +4） |
+| 8104 | C→S | `[dw id@0][15B name@4]` | 組裝 this+740（id）/this+721（名）（PopupRenameConfirm） |
+| 8105 | S→C | `[b result@0]` | 讀序 `sub_6AF160`（a2 為 char*——游標 +1） |
+
+**result 語意**（文案錨）：8103 1=過／0=T_MSG_CHAR_012「暱稱已被使用」／
+−1=T_MSG_CHAR_013「限英文、數字、中文」；8105 1=過／0=T_MSG_CHAR_020
+「帳號變更失敗」（無 −1 例）。名稱規則 T_MSG_RENAME_005：中文 2 字、
+英文/數字 4 字下限；族=001/002 暱稱變更、003 帳號變更、007 同族。
+
+**UI 槽回帶**：PopupRename::sub_7C2830（this+188 分派）case 0/3 填
+this+240（id）與 +204/+221（名槽）——8102 組裝取 v27[240]/v27+221
+（v27＝同類 this）；8101 讀序臂 sub_6AE790 寫 this+192（id）/this+196（名）。
+8102/8104 的 dw@0＝更名目標 id（行為語意；user/char 實體未證）。
+
+**紅線註記**：8101 kind1 的 A/B（dw@21/@25）與 sub byte 語意不推測
+（遊戲語意紅線）——server 端透傳為 0；驗名規則為行為級設計
+（文案語意可設計）。8102/8104 對同一 id/name 對映（暱稱/帳號為
+UI 層分野，實體關係未證）。

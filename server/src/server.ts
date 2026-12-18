@@ -37,6 +37,15 @@ import {
   parseAvatarForm8036,
   parseAvatarReq8036,
 } from './avatar';
+import {
+  dbToBytes,
+  encodeChangeResult,
+  encodeGameidInfo,
+  encodeGameidNone,
+  encodeRenameResult,
+  parseNameRequest,
+  renameGameid,
+} from './gameid';
 import { ReportCounter, parseReport32118 } from './reliable';
 import { openDb } from './db';
 
@@ -503,6 +512,46 @@ handlers.set(MSG.C2S_CHAT, (s, body) => {
   for (const other of sessions.values()) {
     if (other.state === 'authed') other.sendMsg(MSG.S2C_CHAT, msg);
   }
+});
+
+// --- gameid rename flow (R105: 8100→8101, 8102→8103, 8104→8105) -------
+
+/** Session's users row (seeded at usercert; game_id starts as the login id). */
+function sessionUser(s: Session): { id: number; game_id: string } | null {
+  return db
+    .query('SELECT id, game_id FROM users WHERE account_id = ?1')
+    .get(s.userId ?? -1) as { id: number; game_id: string } | null;
+}
+
+handlers.set(MSG.C2S_REQ_GAMEID, (s, body) => {
+  // Empty request (build @L544484) -> 8101 kind1 with the session's
+  // gameid row (id/name); kind0 when no row exists. A/B stay opaque 0
+  // (their semantics are not established — game-semantics red line).
+  void body;
+  const row = sessionUser(s);
+  if (!row) {
+    s.sendMsg(MSG.S2C_GAMEID_INFO, encodeGameidNone());
+    return;
+  }
+  s.sendMsg(MSG.S2C_GAMEID_INFO, encodeGameidInfo(0, row.id, dbToBytes(row.game_id)));
+});
+
+handlers.set(MSG.C2S_REQ_RENAME_GAMEID, (s, body) => {
+  // [dw id][cp15 name] -> 8103 [dw result] 1 ok / 0 taken / -1 rules
+  // (T_MSG_CHAR_012「暱稱已被使用」/ T_MSG_CHAR_013「限英文、數字、中文」).
+  const req = parseNameRequest(body);
+  const row = sessionUser(s);
+  const result = req && row && req.id === row.id ? renameGameid(db, req.id, req.name) : 0;
+  s.sendMsg(MSG.S2C_RENAME_GAMEID_RES, encodeRenameResult(result));
+});
+
+handlers.set(MSG.C2S_REQ_CHANGE_GAMEID, (s, body) => {
+  // [dw id][cp15 name] -> 8105 [b result] 1 ok / 0 fail (T_MSG_CHAR_020
+  // family: no -1 case; rules failures collapse to fail).
+  const req = parseNameRequest(body);
+  const row = sessionUser(s);
+  const result = req && row && req.id === row.id ? renameGameid(db, req.id, req.name) : 0;
+  s.sendMsg(MSG.S2C_CHANGE_GAMEID_RES, encodeChangeResult(result === 1 ? 1 : 0));
 });
 
 // --- TCP accept loop ------------------------------------------------

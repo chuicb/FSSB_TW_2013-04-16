@@ -151,6 +151,13 @@ READ_DW_RE = re.compile(
     r'\*\(_DWORD \*\)\s*(?:\([^)]*\)\s*)?(Src|a2)\b')
 READ_W_RE = re.compile(
     r'\*\(_WORD \*\)\s*(?:\([^)]*\)\s*)?(Src|a2)\b')
+# R105: explicit `(_BYTE *)` cast derefs are the same evidence class as
+# the _DWORD/_WORD rules (the R55 census simply lacked the byte width).
+# Bare typed derefs (`v = *a2`) stay OUT: their width is only reliable
+# from the parser-cursor advance (`Src = a2 + 1`) — see the gameid
+# trio's hand-verified layouts in server/src/gameid.ts.
+READ_B_RE = re.compile(
+    r'\*\(_BYTE \*\)\s*(?:\([^)]*\)\s*)?(Src|a2)\b')
 
 
 def handler_reads() -> dict[int, dict[str, list[int]]]:
@@ -170,7 +177,11 @@ def handler_reads() -> dict[int, dict[str, list[int]]]:
     lines = src.splitlines()
     bodies: dict[str, tuple[int, int]] = {}
     for i, line in enumerate(lines):
-        if line[:1].isalpha() and not line.rstrip().endswith(';') \
+        # R105: `line[:1].isalpha()` dropped every `_DWORD *`-returning
+        # handler definition (leading underscore) — the read census was
+        # blind to all of them (e.g. the whole IDCheck rename family).
+        if (line[:1].isalpha() or line[:1] == '_') \
+                and not line.rstrip().endswith(';') \
                 and '(' in line and not line.startswith(' '):
             for h in want:
                 if h + '(' in line and h not in bodies:
@@ -200,6 +211,8 @@ def handler_reads() -> dict[int, dict[str, list[int]]]:
                     sizes.append(4)
                 elif READ_W_RE.search(rhs):
                     sizes.append(2)
+                elif READ_B_RE.search(rhs):
+                    sizes.append(1)
             if sizes:
                 out[code][h] = sizes
     return out

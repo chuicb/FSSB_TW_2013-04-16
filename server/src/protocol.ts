@@ -74,6 +74,14 @@ export const MSG = {
   S2C_INVITE_USER: 3012, // dual form (§8.10): form2=[dw][15B sender][dw roomID]
   C2S_CHAT: 5001, // [opt block]→strlen→strChat (R54 wire order)
   S2C_CHAT: 5002, // strSenderID→strlen→strChat (R54)
+  // --- gameid rename flow (R105: PopupRename 8102→8103 / confirm 8104→8105) ---
+  C2S_REQ_GAMEID: 8100, // empty body -> 8101 (kind0/1), build @L544484
+  S2C_GAMEID_INFO: 8101, // [b kind]; kind1 [b sub][dw id@2][cp15 name@6][dw A@21][dw B@25]
+  C2S_REQ_RENAME_GAMEID: 8102, // [dw id][cp15 name] (T_MSG_RENAME_*) -> 8103
+  S2C_RENAME_GAMEID_RES: 8103, // [dw result] 1 ok / 0 taken / -1 charset-or-length
+  C2S_REQ_CHANGE_GAMEID: 8104, // [dw id][cp15 name] (T_MSG_CHAR_*) -> 8105
+  S2C_CHANGE_GAMEID_RES: 8105, // [b result] 1 ok / 0 fail
+
   C2S_CREATE_AVATAR_REQ: 8036, // 5 send-length variants (§8.12)
   S2C_CREATE_AVATAR_RES: 8037, // dw ErrorCode@0 first (1004-style)
   C2S_FS_AVATAR_DELETE_REQ: 8038, // 15B send
